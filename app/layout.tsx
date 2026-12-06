@@ -7,7 +7,7 @@ import { ThemeProvider } from "@/providers/theme-provider";
 import { Toaster } from "@/components/ui/sonner";
 
 // Light's default. Each of the other 5 themes swaps `--font-sans` to its own family below
-// (see the per-theme `--font-sans` overrides in globals.css) — all are loaded up front so
+// (see the per-theme `--font-sans` overrides in globals.css) â€” all are loaded up front so
 // switching themes changes the font instantly, with no reload or flash of a missing font.
 const inter = Inter({ subsets: ["latin"], variable: "--font-sans" });
 const manrope = Manrope({ subsets: ["latin"], variable: "--font-dark" });
@@ -26,7 +26,7 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-const SITE_URL = process.env.NEXTAUTH_URL || "http://localhost:3000";
+const SITE_URL = process.env.NEXTAUTH_URL || "https://accoraacademy.com";
 const SITE_TITLE = "Accora Academy | Master Accounting Certifications";
 const SITE_DESCRIPTION =
   "AI-powered platform for CPA, CMA, ACCA and more. Practice smarter with personalized study plans and instant explanations.";

@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 import { prisma } from "@/lib/prisma";
 import { listPublishedPosts } from "@/services/blog.service";
 
-const SITE_URL = process.env.NEXTAUTH_URL || "http://localhost:3000";
+const SITE_URL = process.env.NEXTAUTH_URL || "https://accoraacademy.com";
 
 const STATIC_ROUTES = ["", "/features", "/pricing", "/certifications", "/about", "/contact", "/blog"];
 

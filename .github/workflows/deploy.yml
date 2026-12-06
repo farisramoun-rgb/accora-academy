@@ -39,6 +39,8 @@ jobs:
         run: pnpm run build:cf
         env:
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          # Baked into prerendered pages (sitemap, metadata, RSS) at build time.
+          NEXTAUTH_URL: https://accoraacademy.com
 
       - name: Deploy to Cloudflare Workers
         run: pnpm exec wrangler deploy
