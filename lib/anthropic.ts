@@ -1,7 +1,9 @@
 import Anthropic from "@anthropic-ai/sdk";
 
+// Placeholder fallback keeps module import safe during prerender/CI builds without
+// ANTHROPIC_API_KEY; real calls use the env key at runtime.
 export const anthropic = new Anthropic({
-  apiKey: process.env.ANTHROPIC_API_KEY,
+  apiKey: process.env.ANTHROPIC_API_KEY ?? "missing_at_build_only",
 });
 
 export const AI_MODELS = {

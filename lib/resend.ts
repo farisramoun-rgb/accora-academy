@@ -1,6 +1,8 @@
 import { Resend } from "resend";
 
-export const resend = new Resend(process.env.RESEND_API_KEY);
+// Fallback placeholder prevents a module-load throw during CI/prerender builds
+// where RESEND_API_KEY is intentionally absent; real sends use the env key at runtime.
+export const resend = new Resend(process.env.RESEND_API_KEY ?? "re_missing_at_build_only");
 
 export const EMAIL_SENDER = {
   name: "Accora Academy",

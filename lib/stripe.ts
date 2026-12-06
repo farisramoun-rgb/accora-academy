@@ -1,7 +1,9 @@
 ﻿import Stripe from "stripe";
 import { PLANS, type PlanType } from "@/lib/plan-config";
 
-export const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!, {
+// Placeholder fallback keeps module import safe during prerender/CI builds without
+// STRIPE_SECRET_KEY; real API calls use the env key at runtime.
+export const stripe = new Stripe(process.env.STRIPE_SECRET_KEY ?? "sk_test_missing_at_build_only", {
   apiVersion: "2026-06-24.dahlia",
   typescript: true,
 });
