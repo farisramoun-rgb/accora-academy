@@ -7,7 +7,7 @@ import { ThemeProvider } from "@/providers/theme-provider";
 import { Toaster } from "@/components/ui/sonner";
 
 // Light's default. Each of the other 5 themes swaps `--font-sans` to its own family below
-// (see the per-theme `--font-sans` overrides in globals.css) â€” all are loaded up front so
+// (see the per-theme `--font-sans` overrides in globals.css) — all are loaded up front so
 // switching themes changes the font instantly, with no reload or flash of a missing font.
 const inter = Inter({ subsets: ["latin"], variable: "--font-sans" });
 const manrope = Manrope({ subsets: ["latin"], variable: "--font-dark" });

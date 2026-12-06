@@ -11,7 +11,7 @@ function xmlEscape(s: string): string {
     .replace(/'/g, "&apos;");
 }
 
-/** RSS 2.0 feed of published posts â€” plain text excerpts only (no CDATA, no HTML). Post URLs
+/** RSS 2.0 feed of published posts — plain text excerpts only (no CDATA, no HTML). Post URLs
  *  come from the DB slugs, so the feed can never list a post the site doesn't serve. */
 export async function GET() {
   const posts = await listPublishedPosts();

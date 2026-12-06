@@ -23,7 +23,7 @@ interface MarketingLayoutProps {
 
 const SITE_URL = process.env.NEXTAUTH_URL || "https://accoraacademy.com";
 
-// Real, verifiable fields only (name/url/logo/description) â€” no `sameAs` social links, since
+// Real, verifiable fields only (name/url/logo/description) — no `sameAs` social links, since
 // none exist anywhere else on the site (checked the footer); adding invented profile URLs would
 // be exactly the kind of fabricated signal this project's no-fabrication policy exists to avoid.
 const organizationJsonLd = {
