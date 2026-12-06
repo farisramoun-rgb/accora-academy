@@ -1,0 +1,132 @@
+[
+  {
+    "topicId": "cmw9m35jf00gqxj9nnq2ryy70",
+    "conceptIndex": 3,
+    "spec": {
+      "kind": "scenario",
+      "title": "Wealth Maximization in Capital Allocation, Pay and Risk",
+      "caption": "Judge each choice on intrinsic value (present value of cash flows), not this quarter's EPS. Amounts are illustrative round numbers.",
+      "insight": "Every dollar must pass the intrinsic-value test: compensation should reward long-term value (for example restricted stock vesting over 5 years), and managing downside risk matters because bankruptcy can destroy 100% of shareholder equity.",
+      "params": [
+        { "name": "cash_invested", "label": "Cash Invested Now", "min": 100000, "max": 5000000, "step": 50000, "default": 1000000, "unit": "$" },
+        { "name": "pv_cash_flows", "label": "PV of Future Cash Flows", "min": 100000, "max": 8000000, "step": 50000, "default": 1600000, "unit": "$" },
+        { "name": "shortterm_profit", "label": "Short-Term Accounting Profit", "min": 0, "max": 2000000, "step": 25000, "default": 400000, "unit": "$" },
+        { "name": "downside_loss", "label": "Downside Loss if It Fails", "min": 0, "max": 4000000, "step": 50000, "default": 300000, "unit": "$" }
+      ],
+      "outputs": [
+        { "name": "wealth_gain", "label": "Wealth Gain (PV - Cash Invested)", "formula": "pv_cash_flows - cash_invested", "precision": 0, "emphasis": true },
+        { "name": "accounting_profit_view", "label": "Short-Term Accounting Profit", "formula": "shortterm_profit", "precision": 0 },
+        { "name": "gain_after_downside", "label": "Wealth Gain Less Downside Loss", "formula": "pv_cash_flows - cash_invested - downside_loss", "precision": 0 }
+      ],
+      "scenarios": [
+        { "label": "Positive intrinsic-value project", "description": "Capital allocation passes the wealth test: discounted cash flows exceed cash invested, even if this quarter's EPS barely moves.", "changes": [{ "name": "cash_invested", "value": 1000000 }, { "name": "pv_cash_flows", "value": 1600000 }, { "name": "shortterm_profit", "value": 100000 }, { "name": "downside_loss", "value": 200000 }] },
+        { "label": "EPS boost, value destroyer", "description": "A project that flatters short-term accounting profit but whose cash flows are worth less than the cash put in destroys wealth.", "changes": [{ "name": "cash_invested", "value": 1000000 }, { "name": "pv_cash_flows", "value": 700000 }, { "name": "shortterm_profit", "value": 400000 }, { "name": "downside_loss", "value": 100000 }] },
+        { "label": "Long-term vesting compensation", "description": "Restricted stock vesting over 5 years ties pay to intrinsic value creation instead of rewarding short-term accounting manipulation.", "changes": [{ "name": "cash_invested", "value": 500000 }, { "name": "pv_cash_flows", "value": 1200000 }, { "name": "shortterm_profit", "value": 50000 }, { "name": "downside_loss", "value": 100000 }] },
+        { "label": "Bet the firm", "description": "A high-PV gamble whose downside could wipe out equity: wealth maximization inherently requires managing this downside risk.", "changes": [{ "name": "cash_invested", "value": 2000000 }, { "name": "pv_cash_flows", "value": 3500000 }, { "name": "shortterm_profit", "value": 200000 }, { "name": "downside_loss", "value": 3000000 }] }
+      ],
+      "chart": { "sweep": "pv_cash_flows", "series": ["wealth_gain"], "xAxisLabel": "PV of Future Cash Flows ($)", "yAxisLabel": "Wealth Gain ($)" }
+    }
+  },
+  {
+    "topicId": "cmw9m35jf00gqxj9nnq2ryy70",
+    "conceptIndex": 4,
+    "spec": {
+      "kind": "scenario",
+      "title": "The Short-Term Earnings Trap the CMA Must Resist",
+      "caption": "Cutting R&D and maintenance boosts this period's profit and can trigger bonuses, but the lost long-term value is the other side of the trade (illustrative amounts).",
+      "insight": "Slashing R&D and maintenance to hit a short-term earnings target can pay an executive bonus while destroying long-term competitive advantage. The CMA must champion long-term wealth over short-term profit.",
+      "params": [
+        { "name": "rd_cut", "label": "R&D Cut This Period", "min": 0, "max": 2000000, "step": 25000, "default": 500000, "unit": "$" },
+        { "name": "maintenance_cut", "label": "Maintenance Cut This Period", "min": 0, "max": 1000000, "step": 25000, "default": 200000, "unit": "$" },
+        { "name": "longterm_value_lost", "label": "PV of Long-Term Value Lost", "min": 0, "max": 5000000, "step": 50000, "default": 1800000, "unit": "$" },
+        { "name": "executive_bonus", "label": "Short-Term Executive Bonus (illustrative)", "min": 0, "max": 1000000, "step": 25000, "default": 250000, "unit": "$" }
+      ],
+      "outputs": [
+        { "name": "shortterm_profit_boost", "label": "Short-Term Profit Boost (Cuts)", "formula": "rd_cut + maintenance_cut", "precision": 0, "emphasis": true },
+        { "name": "net_wealth_effect", "label": "Net Wealth Effect (Cuts - Value Lost)", "formula": "rd_cut + maintenance_cut - longterm_value_lost", "precision": 0, "emphasis": true },
+        { "name": "bonus_share_of_boost", "label": "Bonus as % of Profit Boost", "formula": "executive_bonus / (rd_cut + maintenance_cut + 1000) * 100", "precision": 1 }
+      ],
+      "scenarios": [
+        { "label": "Slash R&D and maintenance", "description": "The CFO hits the earnings target and triggers a bonus, while the lost competitive advantage exceeds the profit boost many times over.", "changes": [{ "name": "rd_cut", "value": 500000 }, { "name": "maintenance_cut", "value": 200000 }, { "name": "longterm_value_lost", "value": 1800000 }, { "name": "executive_bonus", "value": 250000 }] },
+        { "label": "Maintain investment", "description": "No cuts: no short-term boost or bonus, but no long-term value is destroyed either.", "changes": [{ "name": "rd_cut", "value": 0 }, { "name": "maintenance_cut", "value": 0 }, { "name": "longterm_value_lost", "value": 0 }, { "name": "executive_bonus", "value": 0 }] },
+        { "label": "Small trim, small harm", "description": "A modest cut with limited long-term damage can be defensible; the CMA's job is to price the trade-off explicitly.", "changes": [{ "name": "rd_cut", "value": 100000 }, { "name": "maintenance_cut", "value": 50000 }, { "name": "longterm_value_lost", "value": 120000 }, { "name": "executive_bonus", "value": 25000 }] }
+      ],
+      "chart": { "sweep": "longterm_value_lost", "series": ["net_wealth_effect"], "xAxisLabel": "Long-Term Value Lost ($)", "yAxisLabel": "Net Wealth Effect ($)" }
+    }
+  },
+  {
+    "topicId": "cmw9m35jf00gqxj9nnq2ryy70",
+    "conceptIndex": 5,
+    "spec": {
+      "kind": "formula",
+      "title": "NPV: Wealth Maximization Made Mathematical",
+      "caption": "Discount a level stream of annual cash flows (illustrative $150,000 for 5 years at 10%). NPV is the direct application of wealth maximization; compare it with the undiscounted total accounting-style sum.",
+      "insight": "Wealth maximization relies on discounting future cash flows (Topic 2.3 TVM, Topic 4.2 NPV), with the board solving the agency problem (10.1) and ethics underpinning stakeholder trust and long-term wealth (9.1).",
+      "params": [
+        { "name": "initial_investment", "label": "Initial Investment", "min": 50000, "max": 2000000, "step": 25000, "default": 500000, "unit": "$" },
+        { "name": "annual_cash_flow", "label": "Annual Cash Flow", "min": 10000, "max": 1000000, "step": 10000, "default": 150000, "unit": "$" },
+        { "name": "project_years", "label": "Project Life", "min": 1, "max": 10, "step": 1, "default": 5, "unit": "years" },
+        { "name": "discount_pct", "label": "Discount Rate", "min": 1, "max": 25, "step": 1, "default": 10, "unit": "%" }
+      ],
+      "outputs": [
+        { "name": "pv_inflows", "label": "PV of Cash Inflows", "formula": "annual_cash_flow * (1 - 1 / pow(1 + discount_pct / 100, project_years)) / (discount_pct / 100)", "precision": 0, "emphasis": true },
+        { "name": "npv", "label": "Net Present Value", "formula": "pv_inflows - initial_investment", "precision": 0, "emphasis": true },
+        { "name": "undiscounted_total", "label": "Undiscounted Cash Total", "formula": "annual_cash_flow * project_years", "precision": 0 }
+      ],
+      "chart": { "sweep": "discount_pct", "series": ["npv", "undiscounted_total"], "xAxisLabel": "Discount Rate (%)", "yAxisLabel": "Value ($)" }
+    }
+  },
+  {
+    "topicId": "cmw9m366p00gwxj9ns9jijh2y",
+    "conceptIndex": 0,
+    "spec": {
+      "kind": "scenario",
+      "title": "Classifying Markets: Maturity and Issuance",
+      "caption": "Pick an instrument. Money markets are short-term (1 year or less); capital markets are long-term or no-maturity. Only primary-market purchases send cash to the issuer (0 years = no maturity, e.g. stock).",
+      "insight": "Classify on two dimensions: maturity (money <= 1 year, capital > 1 year) and issuance (primary: cash investor-to-issuer; secondary: cash to the selling investor, zero to the issuer, providing liquidity and price discovery).",
+      "params": [
+        { "name": "amount_invested", "label": "Amount Invested", "min": 10000, "max": 5000000, "step": 10000, "default": 100000, "unit": "$" },
+        { "name": "years_to_maturity", "label": "Years to Maturity (0 = no maturity)", "min": 0, "max": 30, "step": 1, "default": 1, "unit": "years" },
+        { "name": "pct_to_issuer", "label": "Share of Cash Reaching Issuer", "min": 0, "max": 100, "step": 100, "default": 100, "unit": "%" }
+      ],
+      "outputs": [
+        { "name": "cash_to_issuer", "label": "Cash Reaching the Issuing Company", "formula": "amount_invested * pct_to_issuer / 100", "precision": 0, "emphasis": true },
+        { "name": "cash_to_seller", "label": "Cash Reaching the Previous Holder", "formula": "amount_invested - cash_to_issuer", "precision": 0 }
+      ],
+      "scenarios": [
+        { "label": "Treasury Bill (money market)", "description": "Short-term, highly liquid, low-risk debt of 1 year or less: corporate cash parked in the money market, bought in the primary market.", "changes": [{ "name": "years_to_maturity", "value": 1 }, { "name": "pct_to_issuer", "value": 100 }] },
+        { "label": "Corporate Bond (capital market)", "description": "Long-term debt over 1 year that raises permanent capital for strategic investment, issued in the primary market.", "changes": [{ "name": "years_to_maturity", "value": 10 }, { "name": "pct_to_issuer", "value": 100 }] },
+        { "label": "IPO shares (primary)", "description": "Stock has no maturity and is capital-market equity; in the IPO the cash flows directly from investor to the issuing company.", "changes": [{ "name": "years_to_maturity", "value": 0 }, { "name": "pct_to_issuer", "value": 100 }] },
+        { "label": "Buying Apple on NASDAQ (secondary)", "description": "You buy existing shares from another investor: the company receives zero cash, yet the trade provides liquidity and a fair market price.", "changes": [{ "name": "years_to_maturity", "value": 0 }, { "name": "pct_to_issuer", "value": 0 }] },
+        { "label": "Existing bond traded second-hand", "description": "A previously issued bond changes hands: all $100,000 goes to the selling holder, none to the issuer.", "changes": [{ "name": "years_to_maturity", "value": 8 }, { "name": "pct_to_issuer", "value": 0 }] }
+      ],
+      "chart": { "sweep": "amount_invested", "series": ["cash_to_issuer", "cash_to_seller"], "xAxisLabel": "Amount Invested ($)", "yAxisLabel": "Cash ($)" }
+    }
+  },
+  {
+    "topicId": "cmw9m366p00gwxj9ns9jijh2y",
+    "conceptIndex": 1,
+    "spec": {
+      "kind": "scenario",
+      "title": "Financial Intermediaries: Banks, Underwriters, Funds",
+      "caption": "Each intermediary does a different job with other people's money (illustrative $000 amounts): maturity transformation by commercial banks, primary-market underwriting by investment banks, and pooling by mutual/pension funds.",
+      "insight": "Intermediaries exist because of transaction costs and asymmetric information: commercial banks transform short-term deposits into long-term loans, investment banks underwrite new securities and advise on M&A, and funds pool small savings for diversification and scale.",
+      "params": [
+        { "name": "deposits_k", "label": "Short-Term Deposits Taken", "min": 0, "max": 2000000, "step": 50000, "default": 800000, "unit": "$000" },
+        { "name": "longterm_loans_k", "label": "Long-Term Loans Made", "min": 0, "max": 2000000, "step": 50000, "default": 750000, "unit": "$000" },
+        { "name": "underwritten_k", "label": "New Securities Underwritten", "min": 0, "max": 2000000, "step": 50000, "default": 0, "unit": "$000" },
+        { "name": "pooled_funds_k", "label": "Pooled Investor Funds", "min": 0, "max": 5000000, "step": 50000, "default": 0, "unit": "$000" }
+      ],
+      "outputs": [
+        { "name": "maturity_gap_k", "label": "Maturity Gap (Loans - Deposits)", "formula": "longterm_loans_k - deposits_k", "precision": 0, "emphasis": true },
+        { "name": "total_intermediated_k", "label": "Total Intermediated Through This Channel", "formula": "deposits_k + underwritten_k + pooled_funds_k", "precision": 0, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Commercial bank", "description": "Takes short-term deposits and makes long-term loans: maturity transformation, bridging savers who want liquidity and borrowers who want term funding.", "changes": [{ "name": "deposits_k", "value": 800000 }, { "name": "longterm_loans_k", "value": 750000 }, { "name": "underwritten_k", "value": 0 }, { "name": "pooled_funds_k", "value": 0 }] },
+        { "label": "Investment bank", "description": "Underwrites new securities in the primary market and advises on M&A; it does not typically take traditional deposits.", "changes": [{ "name": "deposits_k", "value": 0 }, { "name": "longterm_loans_k", "value": 0 }, { "name": "underwritten_k", "value": 500000 }, { "name": "pooled_funds_k", "value": 0 }] },
+        { "label": "Mutual / pension fund", "description": "Pools small amounts from millions of investors to achieve diversification and economies of scale that individuals cannot reach alone.", "changes": [{ "name": "deposits_k", "value": 0 }, { "name": "longterm_loans_k", "value": 0 }, { "name": "underwritten_k", "value": 0 }, { "name": "pooled_funds_k", "value": 2500000 }] }
+      ],
+      "chart": { "sweep": "pooled_funds_k", "series": ["total_intermediated_k"], "xAxisLabel": "Pooled Funds ($000)", "yAxisLabel": "Total Intermediated ($000)" }
+    }
+  }
+]

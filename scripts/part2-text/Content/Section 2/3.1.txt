@@ -1,0 +1,479 @@
+﻿3.1 Cost of Capital
+━━━━━━━━━━━━━━━━━━━━━━
+🟢 Learning Objective
+By the end of this topic, you will be able to:
+Explain the economic meaning of the cost of capital as the minimum required return that compensates all capital providers (debt holders, preferred shareholders, and common equity holders) for the risk they bear.
+Calculate the component costs of capital: the after-tax cost of debt, the cost of preferred stock, and the cost of common equity using both the Capital Asset Pricing Model (CAPM) and the Dividend Discount Model (DDM) approach.
+Apply the CAPM formula to estimate the cost of equity, correctly identifying the risk-free rate, beta, and the market risk premium (as distinct from the market return).
+Compute the Weighted Average Cost of Capital (WACC) using target capital structure weights, and explain why market-value weights are preferred over book-value weights.
+Recognize high-frequency CMA exam traps involving the omission of the tax shield on debt, the confusion of the market risk premium with the market return, the use of book-value weights instead of market-value weights, and the failure to use marginal (not historical) costs.
+Duration: 25 minutes | Difficulty: [Very Hard]
+━━━━━━━━━━━━━━━━━━━━━━
+🟡 Concept Explanation
+What is this topic and why does it matter?
+You already know from Topic 2.4 that a bond's yield to maturity represents the return demanded by debt investors. You know from Topic 2.5 that the Gordon Growth Model implies a required return for equity investors. And you know from Topic 2.3 that the discount rate is the engine behind every present value calculation.
+Now we bring all of these together into one critical number: the Weighted Average Cost of Capital (WACC). This single number is the discount rate used in virtually every capital budgeting decision (NPV, IRR), every corporate valuation, and every strategic investment analysis. Get the WACC wrong, and every project evaluation, every acquisition price, and every strategic decision built on top of it will be wrong.
+The cost of capital is not a single number chosen by management. It is the blended required return demanded by all the people who gave the company money: the banks that lent it cash, the bondholders who bought its debt, the preferred shareholders who bought its preferred stock, and the common shareholders who own the residual equity. Each group demands a different return because each group bears a different level of risk.
+💡 Analogy: The Restaurant InvestorsImagine you open a restaurant and raise money from three sources:
+Your parents lend you $50,000 at 5% interest (debt). They take the least risk—they get paid first.
+Your friend invests $30,000 for preferred shares paying 8% annually. She takes moderate risk—she gets paid after the parents but before you.
+You invest $20,000 of your own money as the common equity owner. You take the most risk—you get whatever is left over.
+Your "cost of capital" is the weighted average of what each group demands. The parents want 5%, the friend wants 8%, and you (the residual owner) demand 15% because you bear the most risk. Your blended cost reflects the capital structure and the risk of each layer.
+Deep Dive: Why the Cost of Capital Is the "Hurdle Rate"
+The cost of capital serves as the minimum acceptable return on any new investment. If a project cannot earn at least the WACC, it destroys value. Think of it as a hurdle: projects must jump over it to create value.
+If a project's return > WACC → The project creates value (positive NPV). Accept it.
+If a project's return = WACC → The project exactly compensates investors. Indifferent.
+If a project's return < WACC → The project destroys value (negative NPV). Reject it.
+Concept: The Three Component Costs
+1. Cost of Debt (r_d) The cost of debt is the yield to maturity (YTM) on the company's existing bonds or the interest rate on new borrowing. It represents what lenders demand to lend money to the company.
+Critical adjustment: Interest payments are tax-deductible. This creates a "tax shield" that reduces the effective cost of debt.
+After-Tax Cost of Debt = r_d × (1 - Tax Rate)
+Example: If a company borrows at 8% and the tax rate is 30%, the after-tax cost of debt is 8% × (1 - 0.30) = 8% × 0.70 = 5.6%. The government is effectively "subsidizing" the cost of debt by 2.4 percentage points.
+🎯 Exam Trap: The "Forgetting the Tax Shield" TrapThe most common error on CMA exams is using the pre-tax cost of debt in the WACC formula. You must always multiply the cost of debt by (1 - tax rate). Debt is the only component that gets a tax adjustment because interest is tax-deductible. Dividends on preferred and common stock are NOT tax-deductible, so no tax adjustment is applied to them.
+2. Cost of Preferred Stock (r_p) Preferred stock pays a fixed dividend and has no maturity. It is valued as a perpetuity (Topic 2.5).
+Formula: r_p = D_p / P_net
+Where:
+D_p = Annual preferred dividend (stated rate × par value)
+P_net = Net issue price (market price minus flotation costs, if applicable)
+Example: An 8% preferred stock with $100 par, currently trading at $95: r_p = ($100 × 8%) / $95 = $8 / $95 = 8.42%
+No tax adjustment because preferred dividends are not tax-deductible.
+3. Cost of Common Equity (r_e) This is the hardest component to estimate because common stock has no fixed payment. There are two primary approaches:
+Approach A: CAPM (Capital Asset Pricing Model) The CAPM estimates the required return on equity based on systematic risk (beta).
+Formula: r_e = r_f + β × (r_m - r_f)
+Where:
+r_e = Required return on equity (cost of equity)
+r_f = Risk-free rate (typically the yield on long-term government bonds)
+β = Beta coefficient (measures the stock's sensitivity to market movements)
+r_m = Expected return on the market portfolio
+(r_m - r_f) = Market Risk Premium (the extra return investors demand for bearing market risk)
+🎯 Exam Trap: The "Market Return vs. Market Risk Premium" TrapThe CMA exam will give you "the expected return on the market is 12%" and "the risk-free rate is 4%." The market risk premium is (12% - 4%) = 8%. But sometimes the exam will directly state "the market risk premium is 8%." You must read carefully: if they give you r_m, subtract r_f to get the premium. If they give you the premium directly, do NOT subtract r_f again.
+Approach B: Dividend Discount Model (DDM) Approach Rearranging the Gordon Growth Model (Topic 2.5):
+Formula: r_e = (D₁ / P₀) + g
+Where:
+D₁ = Expected dividend next year
+P₀ = Current stock price
+g = Constant dividend growth rate
+This approach is only valid for companies that pay stable, growing dividends. It cannot be used for companies that don't pay dividends.
+Concept: WACC Formula The WACC blends the three component costs using the proportion of each capital source in the company's capital structure.
+Formula:
+WACC = w_d × r_d × (1 - T) + w_p × r_p + w_e × r_e
+Where:
+w_d = Weight (proportion) of debt in the capital structure
+w_p = Weight of preferred stock
+w_e = Weight of common equity
+r_d = Pre-tax cost of debt
+T = Corporate tax rate
+r_p = Cost of preferred stock
+r_e = Cost of common equity
+w_d + w_p + w_e = 1.0 (weights must sum to 100%)
+Critical Rule: Use Market-Value Weights, Not Book-Value Weights
+The WACC should use market-value weights because market values reflect the current opportunity cost to investors. Book values are historical and do not represent what investors could earn elsewhere today.
+Concept: Marginal vs. Historical Cost
+The WACC should reflect the marginal cost of capital—the cost of raising the next dollar of capital—not the historical cost of capital already raised. If a company issued bonds 5 years ago at 6% but current market rates are 9%, the relevant cost of debt for new projects is 9%, not 6%.
+✅ Insight: The Risk-Matching PrincipleThe WACC is appropriate as a discount rate only for projects that have the same risk profile as the company's existing operations. If a company is evaluating a project in a completely different industry (higher or lower risk), it must use a project-specific discount rate, not the corporate WACC.
+From a Managerial Decision-Making Perspective:
+Capital Budgeting: Every NPV calculation (Topic 4.2) uses the WACC as the discount rate. An incorrect WACC leads to incorrect accept/reject decisions.
+Corporate Valuation: In discounted cash flow (DCF) valuations for M&A, the WACC discounts free cash flows to determine enterprise value.
+Performance Evaluation: Economic Value Added (EVA) compares a division's operating profit to the cost of the capital employed. The cost of capital is the "charge" against which performance is measured.
+Capital Structure Optimization: The CFO seeks the capital structure that minimizes WACC (Topic 3.2), thereby maximizing firm value.
+Why the CMA Tests This Foundation:
+The cost of capital is the single most important input in corporate finance. A common real-world trap is a company that uses its historical cost of debt (e.g., 4% from bonds issued during a low-rate environment) instead of the current marginal cost (e.g., 8% in today's market), leading to a WACC that is too low. This causes the company to accept value-destroying projects that appear to have positive NPV only because the discount rate is artificially suppressed.
+This topic directly connects to:
+Time Value of Money (2.3): WACC is the discount rate used in all TVM calculations.
+Bond Valuation (2.4): The YTM on existing bonds is the starting point for the cost of debt.
+Stock Valuation (2.5): The Gordon Growth Model provides an alternative estimate of the cost of equity.
+Capital Structure Decisions (3.2): The optimal capital structure minimizes WACC.
+NPV (4.2) & IRR (4.3): WACC is the discount rate for NPV and the hurdle rate for IRR.
+CAPM & Beta (8.4): The CAPM is explored in depth in the investment section.
+Economic Value Added (Topic in Section 3): EVA uses the WACC as the capital charge.
+━━━━━━━━━━━━━━━━━━━━━━
+🔵 Core Framework / Formula / Logic
+Complete Cost of Capital Formula Matrix
+Component
+Formula
+Tax Adjustment?
+Key Notes
+After-Tax Cost of Debt
+r_d × (1 - T)
+Yes (interest is tax-deductible)
+r_d = YTM on existing bonds or current borrowing rate.
+Cost of Preferred Stock
+D_p / P_net
+No (dividends not tax-deductible)
+D_p = stated rate × par value. P_net = price after flotation costs.
+Cost of Equity (CAPM)
+r_f + β × (r_m - r_f)
+No
+Most widely used method. Requires beta estimate.
+Cost of Equity (DDM)
+(D₁ / P₀) + g
+No
+Only valid for stable dividend-paying companies.
+WACC
+w_d × r_d(1-T) + w_p × r_p + w_e × r_e
+Debt only
+Weights must sum to 1.0. Use market-value weights.
+CAPM Component Breakdown
+Variable
+Definition
+Typical Source
+Common Exam Values
+r_f (Risk-Free Rate)
+Return on a default-free investment.
+Yield on 10-year or 30-year U.S. Treasury bonds.
+3% to 5%
+β (Beta)
+Sensitivity of the stock to market movements. β=1 means the stock moves with the market.
+Regression of stock returns vs. market returns.
+0.5 to 2.0
+r_m (Market Return)
+Expected return on the overall market portfolio (e.g., S&P 500).
+Historical average or analyst forecasts.
+8% to 12%
+(r_m - r_f) (Market Risk Premium)
+Extra return for bearing market risk.
+Calculated as r_m minus r_f.
+4% to 8%
+Critical Distinction:
+If the problem says "the market return is 12% and the risk-free rate is 4%," then the market risk premium = 12% - 4% = 8%.
+If the problem says "the market risk premium is 8%," use 8% directly. Do NOT subtract the risk-free rate again.
+WACC Weight Determination Matrix
+Weight Type
+Source
+When to Use
+CMA Exam Preference
+Market-Value Weights
+Current market prices × shares/bonds outstanding.
+Preferred. Reflects current opportunity cost.
+Always use market-value weights unless told otherwise.
+Book-Value Weights
+Balance sheet carrying amounts.
+Rarely appropriate. Historical, not current.
+Avoid. Only use if market values are unavailable.
+Target Capital Structure
+Management's stated long-term debt/equity goal.
+Used when the company plans to maintain a specific mix.
+Use if the problem specifies "target weights."
+Cost of Capital Decision Flow
+Step 1: Identify the capital structure components
+(Debt, Preferred Stock, Common Equity)
+↓
+Step 2: Determine the MARKET-VALUE weight of each component
+w_d + w_p + w_e = 1.0
+↓
+Step 3: Calculate the component cost of each
+• Debt: YTM × (1 - Tax Rate)
+• Preferred: D_p / P_net
+• Equity: CAPM or DDM
+↓
+Step 4: Calculate WACC
+WACC = w_d × r_d(1-T) + w_p × r_p + w_e × r_e
+↓
+Step 5: Use WACC as the discount rate / hurdle rate
+for NPV, IRR, and valuation decisions
+Diagnostic Reasoning Table: WACC Patterns
+Observation
+Interpretation
+Action/Implication
+WACC is increasing over time.
+Market interest rates have risen, or the company's credit risk (beta) has increased.
+Re-evaluate all pending projects with the new, higher hurdle rate.
+Cost of debt is much lower than cost of equity.
+Debt holders bear less risk (senior claim, tax shield).
+This is normal. The tax shield makes debt the cheapest capital source.
+Company's beta is 1.5.
+The stock is 50% more volatile than the market.
+Cost of equity will be high. WACC will be elevated.
+Company's beta is 0.5.
+The stock is less volatile than the market (defensive).
+Cost of equity will be lower. WACC will be reduced.
+Market-value weight of debt is 60%, but book-value weight is 40%.
+Bonds are trading above par (premium), or equity market cap has shrunk.
+Use the 60% market-value weight for WACC. Book weights would understate debt's influence.
+Memory Aid: "D-P-E" (The Capital Stack)
+Debt: Cheapest (tax shield). Senior claim. Lowest risk.
+Preferred: Middle. Fixed dividend. No tax shield.
+Equity: Most expensive. Residual claim. Highest risk.
+The capital stack is like a waterfall: debt gets paid first, preferred second, equity gets whatever is left. More risk = more required return.
+Exam Logic Shortcuts:
+If the question asks for the cost of debt, always multiply by (1 - T).
+If the question gives you "market return" and "risk-free rate," subtract to get the market risk premium.
+If the question gives you "market risk premium" directly, use it as-is. Do not subtract again.
+If the question asks for WACC weights, use market values, not book values.
+If the question asks about a project in a different industry, do NOT use the corporate WACC. Use a project-specific rate.
+Preferred stock cost = Dividend / Price. No tax adjustment.
+If beta = 0, the cost of equity = risk-free rate (no market risk).
+If beta = 1, the cost of equity = market return (average market risk).
+━━━━━━━━━━━━━━━━━━━━━━
+🟣 Worked Example (Very Important)
+Scenario: Apex Manufacturing is evaluating a new factory expansion. The CFO needs to calculate the WACC to use as the discount rate for the project's NPV analysis. The following data is available:
+Capital Structure (Market Values):
+Debt: $400 million in outstanding bonds (market value)
+Preferred Stock: $100 million (market value)
+Common Equity: $500 million (market value, based on stock price × shares outstanding)
+Total Capital: $1,000 million
+Component Costs:
+The company's bonds have a YTM of 9%. The corporate tax rate is 30%.
+The preferred stock pays an 8% dividend on a $100 par value and currently trades at $92 per share.
+The common stock has a beta of 1.2. The risk-free rate is 4%. The expected return on the market is 11%.
+Required:
+Calculate the market-value weight of each component.
+Calculate the after-tax cost of debt.
+Calculate the cost of preferred stock.
+Calculate the cost of common equity using CAPM.
+Calculate the WACC.
+If the new factory project has an expected return of 11.5%, should the company proceed?
+Step-by-Step Solution
+Step 1: Calculate Market-Value Weights
+w_d (Debt) = $400M / $1,000M = 0.40 (40%)
+w_p (Preferred) = $100M / $1,000M = 0.10 (10%)
+w_e (Equity) = $500M / $1,000M = 0.50 (50%)
+Check: 0.40 + 0.10 + 0.50 = 1.00 ✓
+Step 2: After-Tax Cost of Debt
+Pre-tax cost of debt (r_d) = YTM = 9%
+Tax rate (T) = 30%
+After-tax cost of debt = 9% × (1 - 0.30) = 9% × 0.70 = 6.3%
+Step 3: Cost of Preferred Stock
+Annual preferred dividend (D_p) = 8% × $100 = $8.00
+Current price (P_net) = $92.00
+Cost of preferred stock (r_p) = $8.00 / $92.00 = 8.70%
+Step 4: Cost of Common Equity (CAPM)
+Risk-free rate (r_f) = 4%
+Beta (β) = 1.2
+Market return (r_m) = 11%
+Market Risk Premium = r_m - r_f = 11% - 4% = 7%
+Cost of equity (r_e) = r_f + β × (r_m - r_f) = 4% + 1.2 × 7% = 4% + 8.4% = 12.4%
+Step 5: Calculate WACC
+WACC = w_d × r_d × (1-T) + w_p × r_p + w_e × r_e
+WACC = (0.40 × 6.3%) + (0.10 × 8.70%) + (0.50 × 12.4%)
+WACC = 2.52% + 0.87% + 6.20%
+WACC = 9.59%
+Step 6: Investment Decision
+Project expected return: 11.5%
+WACC (hurdle rate): 9.59%
+Since 11.5% > 9.59%, the project's return exceeds the cost of capital.
+Decision: Accept the project. It creates value for shareholders because it earns more than the minimum required return.
+🎯 Exam Trap: The "Market Risk Premium" TrapIn Step 4, the problem gave us the market return (11%) and the risk-free rate (4%). We had to calculate the market risk premium as 11% - 4% = 7%. If the problem had instead said "the market risk premium is 7%," we would have used 7% directly. The CMA exam tests whether you can distinguish between these two presentations. If you mistakenly used 11% as the premium (instead of 7%), your cost of equity would be 4% + 1.2 × 11% = 17.2%, and your WACC would be wildly wrong.
+🎯 Exam Trap: The "Tax Shield Only on Debt" TrapNotice that we applied the tax adjustment (1 - T) only to the cost of debt. We did NOT apply it to preferred stock or common equity. This is because interest is tax-deductible, but dividends are not.
+✅ Key Takeaway: WACC is a weighted average of the after-tax cost of debt, the cost of preferred stock, and the cost of equity. Always use market-value weights. Always apply the tax shield to debt only. Always verify that the market risk premium is correctly identified before plugging into CAPM.
+━━━━━━━━━━━━━━━━━━━━━━
+🔴 Common Mistakes
+❌ Mistake
+✅ Correction
+Why It Happens
+Using the pre-tax cost of debt in WACC.
+Always multiply the cost of debt by (1 - T). Interest is tax-deductible.
+Forgetting that the tax shield reduces the effective cost of debt.
+Confusing "market return" (r_m) with "market risk premium" (r_m - r_f).
+If given r_m, subtract r_f. If given the premium directly, use it as-is.
+The CMA exam deliberately tests this distinction.
+Using book-value weights for WACC.
+Use market-value weights. Book values are historical and do not reflect current opportunity cost.
+Defaulting to balance sheet numbers because they are easier to find.
+Applying the tax shield to preferred stock or common equity.
+The tax shield applies ONLY to debt. Preferred and common dividends are not tax-deductible.
+Overgeneralizing the tax adjustment to all capital components.
+Using the historical cost of debt (e.g., old bond coupon rate) instead of the current YTM.
+Use the current YTM or current borrowing rate. WACC reflects marginal cost.
+Confusing the coupon rate (fixed at issuance) with the current market yield.
+Using the corporate WACC for a project in a completely different industry.
+Use a project-specific discount rate that reflects the project's unique risk.
+Assuming one WACC fits all projects.
+Forgetting that weights must sum to 1.0 (100%).
+Verify: w_d + w_p + w_e = 1.0. If they don't, recalculate.
+Arithmetic errors or omitting one component.
+Using D₀ instead of D₁ in the DDM approach to cost of equity.
+r_e = (D₁ / P₀) + g. D₁ = D₀ × (1+g).
+Confusing the just-paid dividend with next year's expected dividend.
+━━━━━━━━━━━━━━━━━━━━━━
+🟠 Exam Strategy & Tips
+CMA questions on the cost of capital will test your ability to calculate component costs, assemble the WACC, and apply it to investment decisions. Expect multi-step problems that require you to calculate YTM, apply CAPM, determine weights, and combine everything.
+If you see this phrasing, think this:
+Exam Phrasing
+What It's Really Asking
+Your Answer
+"The yield to maturity on the company's bonds is X%"
+Cost of debt (before tax)
+r_d = X%. Then multiply by (1-T) for WACC.
+"The risk-free rate is X% and the market return is Y%"
+Calculate the market risk premium
+Market Risk Premium = Y% - X%.
+"The market risk premium is X%"
+Use directly in CAPM
+Do NOT subtract the risk-free rate again.
+"The company's beta is X"
+Systematic risk multiplier for CAPM
+Plug into r_e = r_f + β(r_m - r_f).
+"The target capital structure is X% debt, Y% equity"
+Use these as WACC weights
+w_d = X%, w_e = Y%.
+"The tax rate is X%"
+Apply to cost of debt only
+After-tax cost of debt = r_d × (1 - X%).
+"The project is in a different industry with different risk"
+Do NOT use corporate WACC
+Use a project-specific discount rate.
+"Preferred stock pays X% on $Y par, trading at $Z"
+Cost of preferred stock
+r_p = (X% × Y) / Z. No tax adjustment.
+Computation Shortcuts:
+The Tax Shield: After-tax debt cost = Pre-tax cost × (1 - T). Memorize this. It appears on almost every WACC question.
+The CAPM Triangle: r_e = r_f + β × Premium. Three inputs, one formula.
+The Weight Check: All weights must sum to 1.0. If they don't, you've made an error.
+The Preferred Stock Shortcut: r_p = Dividend / Price. No growth. No tax adjustment. It's a perpetuity.
+Elimination Strategy:
+If an answer choice applies the tax shield to preferred stock or equity, eliminate it immediately.
+If an answer choice uses book-value weights when market values are provided, eliminate it.
+If the problem gives r_m = 12% and r_f = 5%, and an answer choice uses 12% as the market risk premium (instead of 7%), eliminate it.
+If the WACC is lower than the after-tax cost of debt, eliminate it. WACC must be between the cheapest and most expensive component.
+Time Management: WACC problems are multi-step. Organize your work:
+Write down the three weights first. Verify they sum to 1.0.
+Calculate each component cost separately. Label them clearly.
+Plug into the WACC formula as the final step.
+Do not try to do everything in one equation. Break it into parts.
+Most Students Fail Because They:
+Forget the (1 - T) tax adjustment on debt.
+Confuse r_m (market return) with (r_m - r_f) (market risk premium).
+Use book-value weights instead of market-value weights.
+Use the coupon rate instead of the YTM for the cost of debt.
+Apply the WACC to a project with a different risk profile than the company.
+━━━━━━━━━━━━━━━━━━━━━━
+🧠 Memory Aids & Shortcuts
+The WACC Mantra: "Weight each cost, tax the debt, sum them up."
+The Tax Shield Rule: "Debt gets the tax break. Preferred and equity do not."
+The CAPM Formula: "Risk-Free plus Beta times the Premium."
+The Premium Check: "Market Return minus Risk-Free = Premium. If they give you the Premium directly, use it as-is."
+The Weight Rule: "Market values, not book values. And they must add up to one."
+The Capital Stack Waterfall: "Debt drinks first. Preferred drinks second. Equity gets the leftovers. More risk = more return demanded."
+Managerial Shortcut:
+Need the cost of debt? YTM × (1 - Tax Rate).
+Need the cost of equity? CAPM: r_f + β(r_m - r_f).
+Need the cost of preferred? Dividend / Price. No tax.
+Need the WACC? Weight each component. Sum them up.
+Evaluating a project? Compare its return to the WACC. Above = accept. Below = reject.
+━━━━━━━━━━━━━━━━━━━━━━
+🟢 Quick Check (Self-Test)
+Q1 (Conceptual): A company has a pre-tax cost of debt of 10% and a corporate tax rate of 25%. What is the after-tax cost of debt used in the WACC calculation? A) 10.0% B) 7.5% C) 2.5% D) 12.5%
+✅ Answer: B Explanation: After-tax cost of debt = Pre-tax cost × (1 - Tax Rate) = 10% × (1 - 0.25) = 10% × 0.75 = 7.5%. The tax deductibility of interest reduces the effective cost of debt. This is the only component that receives a tax adjustment.
+Q2 (Scenario/Application): A company's stock has a beta of 0.8. The risk-free rate is 3% and the expected return on the market is 10%. What is the cost of common equity using CAPM? A) 8.0% B) 8.6% C) 11.0% D) 13.0%
+✅ Answer: B Explanation: Market Risk Premium = r_m - r_f = 10% - 3% = 7%. Cost of Equity = r_f + β × (r_m - r_f) = 3% + 0.8 × 7% = 3% + 5.6% = 8.6%. Trap: If you mistakenly used 10% as the market risk premium (instead of 7%), you would get 3% + 0.8 × 10% = 11.0% (Answer C), which is incorrect.
+Q3 (Managerial Interpretation): A company's capital structure consists of 40% debt and 60% equity (market-value weights). The after-tax cost of debt is 5% and the cost of equity is 14%. What is the WACC? A) 9.5% B) 10.4% C) 11.0% D) 12.0%
+✅ Answer: B Explanation: WACC = (0.40 × 5%) + (0.60 × 14%) = 2.0% + 8.4% = 10.4%. Note: The cost of debt used here is already after-tax (5%), so we do not apply the tax adjustment again.
+Q4 (Scenario/Application): A company has 8% preferred stock with a $100 par value. The preferred stock currently trades at $80 per share. What is the cost of preferred stock? A) 8.0% B) 10.0% C) 6.4% D) 12.5%
+✅ Answer: B Explanation: Annual preferred dividend = 8% × $100 = $8.00. Cost of preferred stock = D_p / P_net = $8.00 / $80.00 = 10.0%. The preferred stock trades at a discount to par, which increases the effective cost above the stated 8%. No tax adjustment is applied because preferred dividends are not tax-deductible.
+Q5 (Mini-Essay/TBS Style): Apex Corp is evaluating two projects. Project A is an expansion of the company's existing product line (same risk as the company). Project B is an investment in a completely new industry with significantly higher risk. The company's WACC is 10%. The CFO proposes using the 10% WACC as the discount rate for both projects. As the CMA, evaluate this proposal.
+✅ Model Answer:
+Project A (Same Risk): Using the corporate WACC of 10% is appropriate because Project A has the same risk profile as the company's existing operations. The WACC accurately reflects the required return for this risk level.
+Project B (Higher Risk): Using the corporate WACC of 10% is inappropriate. Project B is in a different industry with higher risk. The discount rate should be higher than 10% to compensate for the additional risk. Using 10% would understate the risk and could lead to accepting a value-destroying project.
+Recommended Approach: For Project B, the CFO should estimate a project-specific discount rate. This could be done by identifying comparable companies in the new industry, estimating their beta, and using CAPM to derive a higher cost of equity. Alternatively, the CFO could add a risk premium to the corporate WACC (e.g., 10% + 3% risk adjustment = 13%).
+Conclusion: A single WACC cannot be applied to all projects. The discount rate must match the risk of the cash flows being discounted. Using too low a rate for a risky project inflates its NPV and leads to poor capital allocation.
+━━━━━━━━━━━━━━━━━━━━━━
+🟣 Scenario-Based Application
+Scenario: TechGrow Inc. is planning a major acquisition and needs to determine its WACC to value the target company. The CFO has gathered the following data:
+Market Values:
+Outstanding bonds: $300 million (market value). The bonds have a 7% coupon but are currently trading at a YTM of 10%.
+Preferred stock: $50 million (market value). Pays a 6% dividend on $100 par. Currently trading at $75 per share.
+Common equity: 20 million shares outstanding, trading at $40 per share. Market value = $800 million.
+Other Data:
+Corporate tax rate: 35%
+Risk-free rate: 4.5%
+Expected market return: 11.5%
+Company beta: 1.3
+The CFO is unsure whether to use the 7% coupon rate or the 10% YTM for the cost of debt. She also asks whether to use book values or market values for the weights.
+Managerial Analysis & Decision Impact:
+Step 1: Resolve the Cost of Debt Question The CFO should use the YTM of 10%, not the 7% coupon rate. The coupon rate is a historical rate set when the bonds were issued. The YTM reflects the current market's required return on the company's debt. WACC uses marginal (current) costs, not historical costs.
+After-tax cost of debt = 10% × (1 - 0.35) = 10% × 0.65 = 6.5%
+Step 2: Resolve the Weight Question The CFO should use market-value weights, not book values. Market values reflect the current opportunity cost to investors. Book values are historical and irrelevant for forward-looking decisions.
+Total Market Value of Capital:
+Debt: $300 million
+Preferred: $50 million
+Equity: $800 million
+Total: $1,150 million
+Market-Value Weights:
+w_d = $300M / $1,150M = 0.2609 (26.09%)
+w_p = $50M / $1,150M = 0.0435 (4.35%)
+w_e = $800M / $1,150M = 0.6957 (69.57%)
+Check: 0.2609 + 0.0435 + 0.6957 = 1.0001 ≈ 1.00 ✓ (rounding)
+Step 3: Calculate Component Costs
+Cost of Debt (after-tax): r_d(1-T) = 10% × (1 - 0.35) = 6.5%
+Cost of Preferred Stock: D_p = 6% × $100 = $6.00 P_net = $75.00 r_p = $6.00 / $75.00 = 8.0%
+Cost of Common Equity (CAPM): Market Risk Premium = 11.5% - 4.5% = 7.0% r_e = 4.5% + 1.3 × 7.0% = 4.5% + 9.1% = 13.6%
+Step 4: Calculate WACC
+WACC = (0.2609 × 6.5%) + (0.0435 × 8.0%) + (0.6957 × 13.6%)
+WACC = 1.696% + 0.348% + 9.461%
+WACC = 11.51%
+Step 5: Application to Acquisition Valuation The WACC of 11.51% will be used as the discount rate to value the target company's free cash flows in a DCF analysis. If the target company operates in the same industry with similar risk, this WACC is appropriate. If the target is in a different industry, a different discount rate should be used.
+Diagnostic Table
+Decision Point
+Incorrect Approach
+Correct Approach
+Impact of Error
+Cost of debt
+Use 7% coupon rate
+Use 10% YTM (current market rate)
+Understates cost of debt by 3%. WACC too low.
+Tax adjustment
+Apply to all components
+Apply only to debt
+Overstates preferred/equity costs. WACC distorted.
+Weights
+Use book values
+Use market values
+Misrepresents the true capital mix.
+Market risk premium
+Use 11.5% directly
+Calculate 11.5% - 4.5% = 7.0%
+Overstates cost of equity by 5.85%. WACC too high.
+Recommended Actions:
+Use YTM, Not Coupon Rate: Always use the current market yield for the cost of debt. The coupon rate is irrelevant for WACC.
+Use Market-Value Weights: Book values are historical artifacts. Market values reflect what investors actually require today.
+Verify the Market Risk Premium: Before plugging into CAPM, confirm whether the problem gives you r_m (market return) or (r_m - r_f) (market risk premium). Do not double-subtract.
+Apply Tax Shield to Debt Only: Interest is tax-deductible. Dividends are not. This is the single most tested concept in WACC problems.
+Match Risk to Discount Rate: If the acquisition target has a different risk profile, adjust the discount rate accordingly. Do not blindly apply the corporate WACC.
+This integrated analysis ensures that TechGrow values the acquisition target using a discount rate that accurately reflects the current cost of capital, preventing overpayment or underpayment based on a miscalculated WACC.
+━━━━━━━━━━━━━━━━━━━━━━
+🟢 Final Summary Table
+Concept
+Key Point
+Formula / Logic
+Exam Trap
+Cost of Capital
+The minimum required return to compensate all capital providers.
+WACC is the weighted average of component costs.
+Using it for projects with different risk profiles.
+After-Tax Cost of Debt
+Interest is tax-deductible, reducing effective cost.
+r_d × (1 - T)
+Forgetting the (1-T) adjustment. Using coupon rate instead of YTM.
+Cost of Preferred Stock
+Fixed dividend, no maturity. Valued as a perpetuity.
+D_p / P_net. No tax adjustment.
+Applying tax shield to preferred dividends.
+Cost of Equity (CAPM)
+Required return based on systematic risk.
+r_f + β × (r_m - r_f)
+Confusing r_m with (r_m - r_f).
+Cost of Equity (DDM)
+Based on dividend yield plus growth.
+(D₁ / P₀) + g
+Using D₀ instead of D₁. Only valid for dividend-paying firms.
+WACC Weights
+Proportion of each capital source.
+w_d + w_p + w_e = 1.0
+Using book values instead of market values.
+Market Risk Premium
+Extra return for bearing market risk.
+r_m - r_f
+Using r_m directly as the premium.
+Marginal vs. Historical Cost
+WACC uses current (marginal) costs.
+Current YTM, current stock price, current rates.
+Using old coupon rates or historical costs.
+Tax Shield
+Only debt gets a tax adjustment.
+Multiply debt cost by (1-T).
+Applying tax shield to preferred or equity.
+Project-Specific Risk
+WACC is for same-risk projects only.
+Different risk → different discount rate.
+Applying corporate WACC to all projects regardless of risk.

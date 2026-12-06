@@ -1,0 +1,147 @@
+[
+  {
+    "topicId": "cmv0a2qiu008w13ikai7nde8u",
+    "conceptIndex": 6,
+    "spec": {
+      "kind": "formula",
+      "title": "Enterprise and Consumer Divisions: The Allocation Illusion",
+      "caption": "A consumer division can report a loss after corporate allocations yet still add contribution to the company.",
+      "insight": "If the consumer division's segment margin is positive, dropping it lowers company profit because the allocated corporate R&D and executive costs remain. See the economics, not the allocation.",
+      "params": [
+        { "name": "consumer_sales", "label": "Consumer Division Sales", "min": 10000, "max": 1000000, "step": 10000, "default": 400000, "unit": "$" },
+        { "name": "consumer_variable", "label": "Consumer Variable Costs", "min": 0, "max": 800000, "step": 10000, "default": 250000, "unit": "$" },
+        { "name": "consumer_traceable", "label": "Consumer Traceable Fixed Costs", "min": 0, "max": 300000, "step": 5000, "default": 60000, "unit": "$" },
+        { "name": "allocated_common", "label": "Allocated Corporate Costs", "min": 0, "max": 500000, "step": 5000, "default": 100000, "unit": "$" },
+        { "name": "enterprise_margin", "label": "Enterprise Division Margin", "min": -200000, "max": 2000000, "step": 10000, "default": 900000, "unit": "$" }
+      ],
+      "outputs": [
+        { "name": "consumer_segment_margin", "label": "Consumer Segment Margin", "formula": "consumer_sales - consumer_variable - consumer_traceable", "precision": 0, "emphasis": true },
+        { "name": "consumer_reported_income", "label": "Consumer Reported Income", "formula": "consumer_sales - consumer_variable - consumer_traceable - allocated_common", "precision": 0 },
+        { "name": "company_profit_change_if_dropped", "label": "Company Profit Change If Consumer Dropped", "formula": "-(consumer_sales - consumer_variable - consumer_traceable)", "precision": 0, "emphasis": true }
+      ],
+      "chart": { "sweep": "allocated_common", "series": ["consumer_segment_margin", "consumer_reported_income"], "xAxisLabel": "Allocated Corporate Costs ($)", "yAxisLabel": "Consumer Division ($)" }
+    }
+  },
+  {
+    "topicId": "cmv0a317h00bo13ik1slnefhh",
+    "conceptIndex": 0,
+    "spec": {
+      "kind": "scenario",
+      "title": "Control Deficiency Severity Spectrum",
+      "caption": "Classify a control failure by likelihood, potential magnitude, and pervasiveness, not by whether a misstatement has already been found.",
+      "insight": "A material weakness is defined by the reasonable possibility of a material misstatement, not by the certainty that one occurred. An unquantified flaw can still sit at the top of the severity spectrum.",
+      "params": [
+        { "name": "likelihood_percent", "label": "Likelihood of Misstatement", "min": 0, "max": 100, "step": 5, "default": 40, "unit": "%" },
+        { "name": "potential_misstatement", "label": "Potential Misstatement Amount", "min": 0, "max": 10000000, "step": 50000, "default": 500000, "unit": "$" },
+        { "name": "pervasiveness", "label": "Pervasiveness Across Statements", "min": 0, "max": 100, "step": 5, "default": 50, "unit": "score" }
+      ],
+      "outputs": [
+        { "name": "expected_misstatement", "label": "Expected Misstatement", "formula": "likelihood_percent / 100 * potential_misstatement", "precision": 0 },
+        { "name": "risk_index", "label": "Severity Risk Index", "formula": "likelihood_percent / 100 * potential_misstatement * (0.5 + pervasiveness / 200)", "precision": 0, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Control deficiency", "description": "A flaw with low likelihood and a small potential effect. It needs correction but does not rise to governance attention on its own.", "changes": [{ "name": "likelihood_percent", "value": 20 }, { "name": "potential_misstatement", "value": 50000 }, { "name": "pervasiveness", "value": 20 }] },
+        { "label": "Significant deficiency", "description": "Important enough to merit audit committee attention, but less severe than a material weakness under the auditing standards.", "changes": [{ "name": "likelihood_percent", "value": 50 }, { "name": "potential_misstatement", "value": 500000 }, { "name": "pervasiveness", "value": 60 }] },
+        { "label": "Material weakness", "description": "A reasonable possibility that a material misstatement would not be prevented or detected timely. This demands top-level attention and disclosure analysis.", "changes": [{ "name": "likelihood_percent", "value": 70 }, { "name": "potential_misstatement", "value": 5000000 }, { "name": "pervasiveness", "value": 90 }] }
+      ],
+      "chart": { "sweep": "likelihood_percent", "series": ["risk_index"], "xAxisLabel": "Likelihood of Misstatement (%)", "yAxisLabel": "Severity Risk Index" }
+    }
+  },
+  {
+    "topicId": "cmv0a317h00bo13ik1slnefhh",
+    "conceptIndex": 1,
+    "spec": {
+      "kind": "scenario",
+      "title": "Design vs. Operating Deficiency",
+      "caption": "A control can fail because it was never designed well or because a good design was not followed.",
+      "insight": "Design flaws require redesign; operating flaws require enforcement or competence fixes. Either can be material even when no misstatement has been discovered yet.",
+      "params": [
+        { "name": "design_quality", "label": "Control Design Quality", "min": 0, "max": 100, "step": 5, "default": 70, "unit": "score" },
+        { "name": "operating_compliance", "label": "Operating Compliance", "min": 0, "max": 100, "step": 5, "default": 80, "unit": "score" }
+      ],
+      "outputs": [
+        { "name": "control_effectiveness", "label": "Combined Control Effectiveness", "formula": "design_quality * operating_compliance / 100", "precision": 1, "emphasis": true },
+        { "name": "residual_risk", "label": "Residual Risk", "formula": "100 - design_quality * operating_compliance / 100", "precision": 1 },
+        { "name": "weakest_link", "label": "Weakest Link Score", "formula": "min(design_quality, operating_compliance)", "precision": 0 }
+      ],
+      "scenarios": [
+        { "label": "Missing segregation of duties", "description": "The same person approves purchases and signs checks. This is a design deficiency: no amount of careful operation fixes a control that should not have been built this way.", "changes": [{ "name": "design_quality", "value": 20 }, { "name": "operating_compliance", "value": 90 }] },
+        { "label": "Rubber-stamp review", "description": "The manager is supposed to review the bank reconciliation but signs without looking. The design is sound; the operating deficiency destroys its effect.", "changes": [{ "name": "design_quality", "value": 90 }, { "name": "operating_compliance", "value": 30 }] },
+        { "label": "No misstatement yet, still weak", "description": "Numbers are currently correct, but the control leaves a reasonable possibility of a material misstatement. The absence of a discovered error does not cure the weakness.", "changes": [{ "name": "design_quality", "value": 30 }, { "name": "operating_compliance", "value": 50 }] }
+      ],
+      "chart": { "sweep": "design_quality", "series": ["control_effectiveness"], "xAxisLabel": "Control Design Quality", "yAxisLabel": "Control Effectiveness" }
+    }
+  },
+  {
+    "topicId": "cmv0a317h00bo13ik1slnefhh",
+    "conceptIndex": 2,
+    "spec": {
+      "kind": "scenario",
+      "title": "Remediation That Fixes the System",
+      "caption": "Root-cause redesign, interim compensating controls, and retesting each reduce residual exposure.",
+      "insight": "Firing the employee who made the error is not a corrective action. The process that allowed the mistake must be redesigned, supported in the interim, and retested.",
+      "params": [
+        { "name": "root_cause_fix", "label": "Root-Cause Redesign Strength", "min": 0, "max": 100, "step": 5, "default": 60, "unit": "score" },
+        { "name": "compensating_control", "label": "Interim Compensating Control", "min": 0, "max": 100, "step": 5, "default": 50, "unit": "score" },
+        { "name": "retest_strength", "label": "Retesting Strength", "min": 0, "max": 100, "step": 5, "default": 50, "unit": "score" }
+      ],
+      "outputs": [
+        { "name": "remediation_strength", "label": "Remediation Strength", "formula": "root_cause_fix * 0.5 + compensating_control * 0.2 + retest_strength * 0.3", "precision": 1, "emphasis": true },
+        { "name": "residual_exposure", "label": "Residual Exposure", "formula": "100 - (root_cause_fix * 0.5 + compensating_control * 0.2 + retest_strength * 0.3)", "precision": 1 }
+      ],
+      "scenarios": [
+        { "label": "Band-aid: fire the clerk", "description": "The employee is dismissed but the process is unchanged. With no redesign, no compensating control, and no retest, the same failure can recur immediately.", "changes": [{ "name": "root_cause_fix", "value": 10 }, { "name": "compensating_control", "value": 0 }, { "name": "retest_strength", "value": 0 }] },
+        { "label": "Interim compensating control", "description": "A supervisor now reviews the work while the permanent redesign is being built. Exposure falls, but the root cause is still only partly addressed.", "changes": [{ "name": "root_cause_fix", "value": 20 }, { "name": "compensating_control", "value": 80 }, { "name": "retest_strength", "value": 20 }] },
+        { "label": "Full remediation", "description": "The root cause is redesigned, a compensating control bridges the interim period, and the new control is tested to confirm it operates effectively.", "changes": [{ "name": "root_cause_fix", "value": 90 }, { "name": "compensating_control", "value": 80 }, { "name": "retest_strength", "value": 90 }] }
+      ],
+      "chart": { "sweep": "root_cause_fix", "series": ["remediation_strength"], "xAxisLabel": "Root-Cause Redesign Strength", "yAxisLabel": "Remediation Strength" }
+    }
+  },
+  {
+    "topicId": "cmv0a317h00bo13ik1slnefhh",
+    "conceptIndex": 3,
+    "spec": {
+      "kind": "formula",
+      "title": "The Cost of Leaving a Deficiency Unfixed",
+      "caption": "Unresolved severity drives extra substantive testing, and material weaknesses may require public disclosure under SOX 404.",
+      "insight": "Severity should drive remediation budget and urgency. Extra audit work and incident exposure make delay expensive, while a minor deficiency may need only a process tweak.",
+      "params": [
+        { "name": "severity_index", "label": "Deficiency Severity Index", "min": 0, "max": 100, "step": 5, "default": 60, "unit": "score" },
+        { "name": "baseline_audit_fee", "label": "Baseline External Audit Fee", "min": 20000, "max": 2000000, "step": 10000, "default": 300000, "unit": "$" },
+        { "name": "remediation_cost", "label": "One-Time Remediation Cost", "min": 0, "max": 1000000, "step": 10000, "default": 80000, "unit": "$" },
+        { "name": "incident_exposure", "label": "Potential Incident Exposure", "min": 0, "max": 5000000, "step": 50000, "default": 600000, "unit": "$" }
+      ],
+      "outputs": [
+        { "name": "extra_audit_fee", "label": "Extra Substantive Testing Cost", "formula": "baseline_audit_fee * severity_index / 100 * 0.5", "precision": 0, "emphasis": true },
+        { "name": "expected_cost_if_unfixed", "label": "Expected Cost If Unfixed", "formula": "baseline_audit_fee * severity_index / 100 * 0.5 + severity_index / 100 * incident_exposure", "precision": 0, "emphasis": true },
+        { "name": "cost_if_fixed_now", "label": "Cost If Remediated Now", "formula": "remediation_cost", "precision": 0 }
+      ],
+      "chart": { "sweep": "severity_index", "series": ["expected_cost_if_unfixed", "cost_if_fixed_now"], "xAxisLabel": "Deficiency Severity Index", "yAxisLabel": "Cost ($)" }
+    }
+  },
+  {
+    "topicId": "cmv0a317h00bo13ik1slnefhh",
+    "conceptIndex": 4,
+    "spec": {
+      "kind": "scenario",
+      "title": "Fix Now or Hope It Away",
+      "caption": "Compare the expected loss from an unresolved deficiency with the one-time cost to remediate it.",
+      "insight": "Treating remediation as optional because it looks expensive is a false economy. The expected cost of an unfixed deficiency usually exceeds the cost to fix it.",
+      "params": [
+        { "name": "remediation_cost", "label": "Remediation Cost", "min": 1000, "max": 500000, "step": 5000, "default": 50000, "unit": "$" },
+        { "name": "potential_loss", "label": "Potential Fraud or Restatement Loss", "min": 0, "max": 5000000, "step": 50000, "default": 800000, "unit": "$" },
+        { "name": "probability_percent", "label": "Probability of Loss If Unfixed", "min": 0, "max": 100, "step": 5, "default": 25, "unit": "%" }
+      ],
+      "outputs": [
+        { "name": "expected_loss", "label": "Expected Loss If Unfixed", "formula": "probability_percent / 100 * potential_loss", "precision": 0, "emphasis": true },
+        { "name": "net_benefit_of_fixing", "label": "Net Benefit of Fixing", "formula": "probability_percent / 100 * potential_loss - remediation_cost", "precision": 0, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Ignore because fixing is expensive", "description": "Management sees a $200,000 remediation bill, rejects it, and accepts a 30% chance of a $2,000,000 fraud or restatement loss.", "changes": [{ "name": "remediation_cost", "value": 200000 }, { "name": "potential_loss", "value": 2000000 }, { "name": "probability_percent", "value": 30 }] },
+        { "label": "Remediate promptly", "description": "A $50,000 fix eliminates a 25% chance of an $800,000 loss. The expected loss is $200,000, well above the cost to fix.", "changes": [{ "name": "remediation_cost", "value": 50000 }, { "name": "potential_loss", "value": 800000 }, { "name": "probability_percent", "value": 25 }] },
+        { "label": "Low-probability minor issue", "description": "A small deficiency with limited exposure may reasonably receive a process tweak rather than a major project; the math still makes the trade-off explicit.", "changes": [{ "name": "remediation_cost", "value": 10000 }, { "name": "potential_loss", "value": 50000 }, { "name": "probability_percent", "value": 10 }] }
+      ],
+      "chart": { "sweep": "probability_percent", "series": ["expected_loss"], "xAxisLabel": "Probability of Loss If Unfixed (%)", "yAxisLabel": "Expected Loss ($)" }
+    }
+  }
+]

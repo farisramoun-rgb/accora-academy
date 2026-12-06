@@ -1,0 +1,155 @@
+[
+  {
+    "topicId": "cmw9m3odj00lgxj9nsfnx5dbo",
+    "conceptIndex": 2,
+    "spec": {
+      "kind": "formula",
+      "title": "Financial Risk: Debt Multiplies EBIT Swings into EPS",
+      "caption": "DFL = EBIT / EBT. More interest burden, more EPS volatility for the same EBIT wobble.",
+      "insight": "Financial risk is the extra shareholder risk from debt (or preferred): drivers are debt-to-equity, interest coverage, and financial leverage. DFL = EBIT/EBT measures EPS volatility. Zero debt means DFL of 1.0 — no magnification.",
+      "params": [
+        { "name": "ebit", "label": "EBIT", "min": 10000, "max": 100000000, "step": 5000, "default": 500000, "unit": "$" },
+        { "name": "interest_expense", "label": "Interest Expense", "min": 0, "max": 900000, "step": 5000, "default": 100000, "unit": "$" }
+      ],
+      "outputs": [
+        { "name": "ebt", "label": "EBT (Pre-Tax Income)", "formula": "ebit - interest_expense", "precision": 0 },
+        { "name": "dfl", "label": "Degree of Financial Leverage", "formula": "ebit / max(1, ebit - interest_expense)", "precision": 2, "emphasis": true },
+        { "name": "eps_swing_pct", "label": "EPS Swing per 10% EBIT Swing", "formula": "ebit / max(1, ebit - interest_expense) * 10", "precision": 1, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Moderate debt", "description": "$500k EBIT, $100k interest: DFL 1.25 — EPS swings 12.5% per 10% EBIT move.", "changes": [{ "name": "interest_expense", "value": 100000 }] },
+        { "label": "Heavy debt load", "description": "Interest $300k: DFL 2.5 — EPSNow twice as sensitive.", "changes": [{ "name": "interest_expense", "value": 300000 }] },
+        { "label": "Unlevered", "description": "No debt: DFL 1.0, EPS tracks EBIT one-for-one.", "changes": [{ "name": "interest_expense", "value": 0 }] }
+      ],
+      "chart": { "sweep": "interest_expense", "series": ["dfl"], "xAxisLabel": "Interest Expense ($)", "yAxisLabel": "DFL", "samples": 37 }
+    }
+  },
+  {
+    "topicId": "cmw9m3odj00lgxj9nsfnx5dbo",
+    "conceptIndex": 3,
+    "spec": {
+      "kind": "formula",
+      "title": "Total Risk: DCL = DOL x DFL (The Offset Principle)",
+      "caption": "High business risk demands low financial risk — utilities lever up safely; tech startups must not.",
+      "insight": "DCL multiplies: DOL 3 x DFL 1.67 = 5.0 total leverage. Trap: new debt raises FINANCIAL risk, never business risk (assets/operations vs financing side). Golden rule: utilities/grocers (low DOL) carry debt to cut WACC; tech/airlines (high DOL) stay equity-funded to survive downturns.",
+      "params": [
+        { "name": "contribution", "label": "Contribution Margin", "min": 10000, "max": 10000000, "step": 5000, "default": 300000, "unit": "$" },
+        { "name": "fixed_operating", "label": "Fixed Operating Costs", "min": 0, "max": 900000, "step": 5000, "default": 200000, "unit": "$" },
+        { "name": "interest_expense", "label": "Interest Expense", "min": 0, "max": 500000, "step": 5000, "default": 40000, "unit": "$" }
+      ],
+      "outputs": [
+        { "name": "dol", "label": "DOL (Business Risk)", "formula": "contribution / max(1, contribution - fixed_operating)", "precision": 2 },
+        { "name": "dfl", "label": "DFL (Financial Risk)", "formula": "(contribution - fixed_operating) / max(1, contribution - fixed_operating - interest_expense)", "precision": 2 },
+        { "name": "dcl", "label": "DCL (Total Risk)", "formula": "contribution / max(1, contribution - fixed_operating) * ((contribution - fixed_operating) / max(1, contribution - fixed_operating - interest_expense))", "precision": 2, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Balanced manufacturer", "description": "DOL 3.0 x DFL 1.67 = DCL 5.0 — levered but survivable.", "changes": [{ "name": "contribution", "value": 300000 }, { "name": "fixed_operating", "value": 200000 }, { "name": "interest_expense", "value": 40000 }] },
+        { "label": "Utility profile (offset works)", "description": "DOL 1.2 (stable) x DFL 2.5 (heavy debt) = DCL 3.0 — safe leverage.", "changes": [{ "name": "contribution", "value": 120000 }, { "name": "fixed_operating", "value": 20000 }, { "name": "interest_expense", "value": 60000 }] },
+        { "label": "Explosive combo", "description": "DOL 6 x DFL 2.5 = DCL 15 — high operating AND financial risk: distress bait.", "changes": [{ "name": "contribution", "value": 300000 }, { "name": "fixed_operating", "value": 250000 }, { "name": "interest_expense", "value": 30000 }] }
+      ],
+      "chart": { "sweep": "interest_expense", "series": ["dcl"], "xAxisLabel": "Interest Expense ($)", "yAxisLabel": "DCL (Total Risk)", "samples": 40 }
+    }
+  },
+  {
+    "topicId": "cmw9m3odj00lgxj9nsfnx5dbo",
+    "conceptIndex": 4,
+    "spec": {
+      "kind": "formula",
+      "title": "Leverage Decisions: Downturn DFL and the Cost of Equity",
+      "caption": "Debt looks safe at peak EBIT — stress it: doubled debt in a downturn triples EPS sensitivity.",
+      "insight": "Assess business risk BEFORE issuing debt; levering into a downturn triggers distress. Unneeded financial risk raises the cost of equity and can swamp the debt tax shield. In M&A, a volatile target funded with acquisition debt compounds both risks.",
+      "params": [
+        { "name": "ebit", "label": "Current EBIT", "min": 10000, "max": 100000000, "step": 5000, "default": 500000, "unit": "$" },
+        { "name": "interest_current", "label": "Current Interest Expense", "min": 0, "max": 900000, "step": 5000, "default": 100000, "unit": "$" },
+        { "name": "ebit_downturn", "label": "Downturn EBIT", "min": 10000, "max": 100000000, "step": 5000, "default": 300000, "unit": "$" }
+      ],
+      "outputs": [
+        { "name": "dfl_current", "label": "DFL Today", "formula": "ebit / max(1, ebit - interest_current)", "precision": 2 },
+        { "name": "dfl_downturn", "label": "DFL in Downturn (Current Debt)", "formula": "ebit_downturn / max(1, ebit_downturn - interest_current)", "precision": 2, "emphasis": true },
+        { "name": "dfl_downturn_doubled_debt", "label": "DFL in Downturn if Debt Doubled", "formula": "ebit_downturn / max(1, ebit_downturn - 2 * interest_current)", "precision": 2, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Assess before issuing", "description": "DFL 1.25 today; downturn with current debt 1.5; doubled debt in downturn jumps to 3.0.", "changes": [{ "name": "ebit", "value": 500000 }, { "name": "interest_current", "value": 100000 }, { "name": "ebit_downturn", "value": 300000 }] },
+        { "label": "Cyclical peak trap", "description": "Peak EBIT flatters coverage; the downturn column tells the truth.", "changes": [{ "name": "ebit", "value": 800000 }] },
+        { "label": "Volatile M&A target", "description": "Downturn EBIT $200k with $60k interest: doubled debt DFL hits 2.5 — dangerous funding.", "changes": [{ "name": "ebit_downturn", "value": 200000 }, { "name": "interest_current", "value": 60000 }] }
+      ],
+      "chart": { "sweep": "interest_current", "series": ["dfl_current", "dfl_downturn"], "xAxisLabel": "Current Interest Expense ($)", "yAxisLabel": "DFL", "samples": 37 }
+    }
+  },
+  {
+    "topicId": "cmv0a26cw003s13ikrogt7bkj",
+    "conceptIndex": 0,
+    "spec": {
+      "kind": "formula",
+      "title": "Sales Budget: The Master Budget Engine",
+      "caption": "Prepared first: sales units drive production, which drives materials, labor, overhead, and cash.",
+      "insight": "The chain: Sales Budget -> Production Budget -> DM/DL/Overhead budgets -> S&A + Cash budgets -> pro forma statements. Because everything flows downstream, CMAs must challenge sales assumptions (e.g., is 10% growth backed by marketing and indicators?) before they compound.",
+      "params": [
+        { "name": "sales_units", "label": "Budgeted Sales Units", "min": 100, "max": 1000000, "step": 100, "default": 10000, "unit": "units" },
+        { "name": "selling_price", "label": "Selling Price per Unit", "min": 1, "max": 10000, "step": 0.5, "default": 50, "unit": "$" },
+        { "name": "beg_finished_units", "label": "Beginning Finished Goods", "min": 0, "max": 500000, "step": 100, "default": 500, "unit": "units" },
+        { "name": "end_finished_units", "label": "Desired Ending Finished Goods", "min": 0, "max": 500000, "step": 100, "default": 1500, "unit": "units" }
+      ],
+      "outputs": [
+        { "name": "sales_dollars", "label": "Budgeted Sales Revenue", "formula": "sales_units * selling_price", "precision": 0, "emphasis": true },
+        { "name": "production_units", "label": "Production Budget (units to make)", "formula": "sales_units + end_finished_units - beg_finished_units", "precision": 0, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Base budget", "description": "Sell 10,000, build stock to 1,500: produce 11,000 units.", "changes": [{ "name": "sales_units", "value": 10000 }, { "name": "end_finished_units", "value": 1500 }] },
+        { "label": "Inventory build-up", "description": "End at 3,000: production jumps to 12,500 — DM/DL budgets follow.", "changes": [{ "name": "end_finished_units", "value": 3000 }] },
+        { "label": "Inventory drawdown", "description": "End at 200 (from 500): produce only 9,700 despite selling 10,000.", "changes": [{ "name": "end_finished_units", "value": 200 }] }
+      ],
+      "chart": { "sweep": "end_finished_units", "series": ["production_units"], "xAxisLabel": "Desired Ending Finished Goods (units)", "yAxisLabel": "Production Units", "samples": 40 }
+    }
+  },
+  {
+    "topicId": "cmv0a26cw003s13ikrogt7bkj",
+    "conceptIndex": 1,
+    "spec": {
+      "kind": "scenario",
+      "title": "Forecasting Fit: History vs Novelty Picks the Method",
+      "caption": "No history, no time-series: new products demand qualitative methods; mature lines earn quantitative ones.",
+      "insight": "Quantitative: time-series (moving averages, exponential smoothing) and regression on GDP/housing starts. Qualitative: sales-force composite, Delphi consensus, market research/test markets. The exam tests appropriateness: brand-new product -> market research; mature product -> time-series.",
+      "params": [
+        { "name": "years_history", "label": "Years of Sales History", "min": 0, "max": 10, "step": 0.5, "default": 5, "unit": "years" },
+        { "name": "novelty_pct", "label": "Product Novelty (0 = mature, 100 = brand-new)", "min": 0, "max": 100, "step": 5, "default": 90, "unit": "%" }
+      ],
+      "outputs": [
+        { "name": "quantitative_score", "label": "Quantitative Method Fit (Illustrative)", "formula": "min(100, years_history * 20) * (100 - novelty_pct) / 100", "precision": 1, "emphasis": true },
+        { "name": "qualitative_score", "label": "Qualitative Method Fit (Illustrative)", "formula": "novelty_pct", "precision": 0, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Brand-new product", "description": "No history, 95% novel: quantitative fit zero — market research leads.", "changes": [{ "name": "years_history", "value": 0 }, { "name": "novelty_pct", "value": 95 }] },
+        { "label": "Mature product line", "description": "10 years of data, 10% novelty: time-series fit 90 — quantitative leads.", "changes": [{ "name": "years_history", "value": 10 }, { "name": "novelty_pct", "value": 10 }] },
+        { "label": "Seasonal relaunch", "description": "3 years history, 50% novel: blend both camps.", "changes": [{ "name": "years_history", "value": 3 }, { "name": "novelty_pct", "value": 50 }] }
+      ],
+      "chart": { "sweep": "years_history", "series": ["quantitative_score"], "xAxisLabel": "Years of Sales History", "yAxisLabel": "Quantitative Fit (Illustrative)", "samples": 21 }
+    }
+  },
+  {
+    "topicId": "cmv0a26cw003s13ikrogt7bkj",
+    "conceptIndex": 2,
+    "spec": {
+      "kind": "formula",
+      "title": "Units vs Dollars: Revenue Uses SALES Units",
+      "caption": "Production units include finished-goods adjustments; revenue never does — the classic trap overstates by $50k.",
+      "insight": "Units are the primary driver (production needs counts, not dollars). Dollars = Sales Units x Price drive the income-statement revenue line and the collections schedule. Using production units for revenue is the trap.",
+      "params": [
+        { "name": "sales_units", "label": "Budgeted Sales Units", "min": 100, "max": 1000000, "step": 100, "default": 10000, "unit": "units" },
+        { "name": "production_units", "label": "Production Units (Trap Input)", "min": 100, "max": 1000000, "step": 100, "default": 11000, "unit": "units" },
+        { "name": "selling_price", "label": "Selling Price", "min": 1, "max": 10000, "step": 0.5, "default": 50, "unit": "$" }
+      ],
+      "outputs": [
+        { "name": "revenue_correct", "label": "Correct Revenue (Sales Units x Price)", "formula": "sales_units * selling_price", "precision": 0, "emphasis": true },
+        { "name": "trap_revenue", "label": "Trap Revenue (Production Units x Price)", "formula": "production_units * selling_price", "precision": 0 },
+        { "name": "overstatement", "label": "Revenue Overstatement (Trap)", "formula": "production_units * selling_price - sales_units * selling_price", "precision": 0, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Built ahead of sales", "description": "Produce 11,000, sell 10,000: trap overstates revenue by $50k.", "changes": [{ "name": "sales_units", "value": 10000 }, { "name": "production_units", "value": 11000 }] },
+        { "label": "No FG change", "description": "Production equals sales: both formulas agree at $500k.", "changes": [{ "name": "production_units", "value": 10000 }] },
+        { "label": "Big inventory build", "description": "Produce 14,000: trap overstates revenue by $200k.", "changes": [{ "name": "production_units", "value": 14000 }] }
+      ],
+      "chart": { "sweep": "production_units", "series": ["trap_revenue", "revenue_correct"], "xAxisLabel": "Production Units", "yAxisLabel": "Revenue ($)", "samples": 40 }
+    }
+  }
+]

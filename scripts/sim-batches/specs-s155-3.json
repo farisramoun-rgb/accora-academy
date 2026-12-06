@@ -1,0 +1,149 @@
+[
+  {
+    "topicId": "cmw9m3adc00hyxj9nb2w9h69f",
+    "conceptIndex": 5,
+    "spec": {
+      "kind": "formula",
+      "title": "EOQ and the Reorder Point: Ordering vs. Holding Cost",
+      "caption": "EOQ = sqrt(2DS/H) minimizes ordering plus holding cost, and the reorder point (daily demand x lead time + safety stock) triggers the next order. Just-in-time instead drives inventory toward zero, trading holding savings for supply-disruption risk; ABC analysis applies the tightest control to high-value A items.",
+      "insight": "At the EOQ, annual ordering cost equals annual holding cost — order too often and ordering cost dominates, order too much and holding cost dominates — while the reorder point ensures stock arrives before it runs out.",
+      "params": [
+        { "name": "annual_demand_units", "label": "Annual Demand (D)", "min": 100, "max": 50000, "step": 100, "default": 10000, "unit": "units" },
+        { "name": "ordering_cost_per_order", "label": "Ordering Cost per Order (S)", "min": 5, "max": 500, "step": 5, "default": 50, "unit": "$" },
+        { "name": "holding_cost_per_unit_year", "label": "Holding Cost per Unit-Year (H)", "min": 0.5, "max": 20, "step": 0.5, "default": 2, "unit": "$/unit-yr" },
+        { "name": "daily_demand_units", "label": "Daily Demand", "min": 1, "max": 200, "step": 1, "default": 27, "unit": "units/day" },
+        { "name": "lead_time_days", "label": "Lead Time", "min": 1, "max": 30, "step": 1, "default": 5, "unit": "days" },
+        { "name": "safety_stock_units", "label": "Safety Stock", "min": 0, "max": 1000, "step": 10, "default": 100, "unit": "units" }
+      ],
+      "outputs": [
+        { "name": "eoq_units", "label": "Economic Order Quantity", "formula": "sqrt(2 * annual_demand_units * ordering_cost_per_order / holding_cost_per_unit_year)", "precision": 0, "emphasis": true },
+        { "name": "annual_relevant_cost", "label": "Annual Ordering + Holding Cost at EOQ", "formula": "(annual_demand_units / eoq_units) * ordering_cost_per_order + (eoq_units / 2) * holding_cost_per_unit_year", "precision": 0 },
+        { "name": "reorder_point_units", "label": "Reorder Point", "formula": "daily_demand_units * lead_time_days + safety_stock_units", "precision": 0, "emphasis": true }
+      ],
+      "chart": { "sweep": "annual_demand_units", "series": ["eoq_units"], "xAxisLabel": "Annual Demand (units)", "yAxisLabel": "EOQ (units)" }
+    }
+  },
+  {
+    "topicId": "cmw9m3adc00hyxj9nb2w9h69f",
+    "conceptIndex": 6,
+    "spec": {
+      "kind": "scenario",
+      "title": "Inventory Financing: Collateral Control vs. Lender Risk",
+      "caption": "Score each structure by how specific the lender's claim is, whether a third party controls the goods, and how individually items are tracked. More control and tracking lower lender risk; the score is a comparison aid, not a lending formula.",
+      "insight": "A floating lien leaves the lender with the highest risk because it has no control over specific items; trust receipts claim specific goods without possession, warehouse receipts add third-party custody, and floor planning tracks each item individually.",
+      "params": [
+        { "name": "claim_on_specific_items", "label": "Claim on Specific Items (0-100)", "min": 0, "max": 100, "step": 5, "default": 30 },
+        { "name": "third_party_custody", "label": "Third-Party Custody/Control (0-100)", "min": 0, "max": 100, "step": 5, "default": 0 },
+        { "name": "item_level_tracking", "label": "Item-Level Tracking (0-100)", "min": 0, "max": 100, "step": 5, "default": 20 }
+      ],
+      "outputs": [
+        { "name": "lender_risk_score", "label": "Illustrative Lender Risk Score", "formula": "100 - (claim_on_specific_items * 0.4 + third_party_custody * 0.35 + item_level_tracking * 0.25)", "precision": 0, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Floating lien", "description": "General claim on all inventory; the borrower can sell and replace stock freely. Highest risk to the lender, which has no control over specific items.", "changes": [{ "name": "claim_on_specific_items", "value": 10 }, { "name": "third_party_custody", "value": 0 }, { "name": "item_level_tracking", "value": 10 }] },
+        { "label": "Trust receipt", "description": "Specific inventory is held in trust for the lender and proceeds are remitted on sale. Moderate risk: a claim on specific items but no physical possession.", "changes": [{ "name": "claim_on_specific_items", "value": 70 }, { "name": "third_party_custody", "value": 0 }, { "name": "item_level_tracking", "value": 60 }] },
+        { "label": "Field warehouse", "description": "Inventory sits on the borrower's premises but is segregated and controlled by a third-party custodian. Moderate risk.", "changes": [{ "name": "claim_on_specific_items", "value": 60 }, { "name": "third_party_custody", "value": 70 }, { "name": "item_level_tracking", "value": 50 }] },
+        { "label": "Public warehouse receipt", "description": "Inventory is stored in a public warehouse whose receipts serve as collateral — lower risk through third-party custody.", "changes": [{ "name": "claim_on_specific_items", "value": 60 }, { "name": "third_party_custody", "value": 100 }, { "name": "item_level_tracking", "value": 60 }] },
+        { "label": "Floor planning", "description": "Each car or item is individually identified and financed, with a lender security interest retained until it is sold. Lower risk through item-specific tracking.", "changes": [{ "name": "claim_on_specific_items", "value": 95 }, { "name": "third_party_custody", "value": 10 }, { "name": "item_level_tracking", "value": 100 }] }
+      ],
+      "chart": { "sweep": "third_party_custody", "series": ["lender_risk_score"], "xAxisLabel": "Third-Party Custody", "yAxisLabel": "Lender Risk Score" }
+    }
+  },
+  {
+    "topicId": "cmw9m3adc00hyxj9nb2w9h69f",
+    "conceptIndex": 7,
+    "spec": {
+      "kind": "scenario",
+      "title": "Working Capital Financing: Matching vs. Conservative vs. Aggressive",
+      "caption": "Financing long-term assets with short-term debt lowers cost but raises refinancing and liquidity risk; holding a larger liquidity buffer does the reverse. The two indexes visualize that trade-off direction — they are comparison aids, not market prices.",
+      "insight": "Maturity matching pairs short-term assets with short-term debt and long-term assets with long-term debt at moderate risk and cost; conservative funding buys low risk at high cost, aggressive funding buys low cost at high risk.",
+      "params": [
+        { "name": "lt_assets_on_short_term_pct", "label": "% of Long-Term Assets on Short-Term Debt", "min": 0, "max": 100, "step": 5, "default": 20, "unit": "%" },
+        { "name": "liquidity_buffer_days", "label": "Liquidity Buffer (Days of Coverage)", "min": 0, "max": 90, "step": 5, "default": 30, "unit": "days" }
+      ],
+      "outputs": [
+        { "name": "refinancing_risk_index", "label": "Illustrative Refinancing Risk Index", "formula": "lt_assets_on_short_term_pct * 0.7 + (90 - liquidity_buffer_days) * 0.3", "precision": 0, "emphasis": true },
+        { "name": "financing_cost_index", "label": "Illustrative Financing Cost Index", "formula": "20 + liquidity_buffer_days * 0.5 + (100 - lt_assets_on_short_term_pct) * 0.2", "precision": 0 }
+      ],
+      "scenarios": [
+        { "label": "Maturity matching (hedging)", "description": "Match financing maturity to asset life: short-term assets with short-term debt, long-term assets with long-term debt. Moderate risk, moderate cost.", "changes": [{ "name": "lt_assets_on_short_term_pct", "value": 0 }, { "name": "liquidity_buffer_days", "value": 30 }] },
+        { "label": "Conservative", "description": "Finance all assets — including some short-term assets — with long-term capital, investing excess long-term funds in marketable securities. Low risk and high liquidity, at high cost because long-term debt is more expensive.", "changes": [{ "name": "lt_assets_on_short_term_pct", "value": 0 }, { "name": "liquidity_buffer_days", "value": 80 }] },
+        { "label": "Aggressive", "description": "Finance some long-term assets with short-term debt to maximize cheap short-term financing. Low cost but high risk and low liquidity.", "changes": [{ "name": "lt_assets_on_short_term_pct", "value": 70 }, { "name": "liquidity_buffer_days", "value": 5 }] }
+      ],
+      "chart": { "sweep": "lt_assets_on_short_term_pct", "series": ["refinancing_risk_index", "financing_cost_index"], "xAxisLabel": "% Long-Term Assets on Short-Term Debt", "yAxisLabel": "Index" }
+    }
+  },
+  {
+    "topicId": "cmw9m3adc00hyxj9nb2w9h69f",
+    "conceptIndex": 8,
+    "spec": {
+      "kind": "formula",
+      "title": "Every Working Capital Lever Is a Trade-Off",
+      "caption": "Cutting inventory days or collection days frees cash; stretching payable days improves the CCC arithmetically but can damage supplier relationships and forfeit early-payment discounts. Each day of CCC at your daily outflow is cash tied up in operations.",
+      "insight": "Holding more cash reduces risk but earns no return, and financing with short-term debt is cheaper but riskier — efficiency levers (lower DIO, lower DSO) free cash without the supplier-relationship cost of stretching DPO.",
+      "params": [
+        { "name": "inventory_days", "label": "Inventory Days (DIO)", "min": 0, "max": 120, "step": 5, "default": 60, "unit": "days" },
+        { "name": "collection_days", "label": "Collection Days (DSO)", "min": 0, "max": 120, "step": 5, "default": 45, "unit": "days" },
+        { "name": "payable_days", "label": "Payable Days (DPO)", "min": 0, "max": 120, "step": 5, "default": 30, "unit": "days" },
+        { "name": "daily_operating_outflow", "label": "Daily Operating Cash Outflow", "min": 1, "max": 100, "step": 1, "default": 20, "unit": "$k/day" }
+      ],
+      "outputs": [
+        { "name": "ccc_days", "label": "Cash Conversion Cycle", "formula": "inventory_days + collection_days - payable_days", "precision": 0, "emphasis": true },
+        { "name": "cash_tied_up", "label": "Cash Tied Up in Operations", "formula": "ccc_days * daily_operating_outflow", "precision": 0, "emphasis": true },
+        { "name": "operating_cycle_days", "label": "Operating Cycle (DIO + DSO)", "formula": "inventory_days + collection_days", "precision": 0 }
+      ],
+      "chart": { "sweep": "payable_days", "series": ["ccc_days"], "xAxisLabel": "Payable Days, DPO (days)", "yAxisLabel": "CCC (days)" }
+    }
+  },
+  {
+    "topicId": "cmw9m3adc00hyxj9nb2w9h69f",
+    "conceptIndex": 9,
+    "spec": {
+      "kind": "scenario",
+      "title": "Growth on Credit: Cash Trapped in Receivables",
+      "caption": "Growing sales by extending generous credit terms traps cash in uncollected receivables. Compare the cash trapped against the buffer available to pay suppliers.",
+      "insight": "A firm can grow sales rapidly on generous credit terms and still have no cash to pay suppliers, because all its capital is trapped in uncollected receivables — profit booked is not cash collected.",
+      "params": [
+        { "name": "daily_credit_sales", "label": "Daily Credit Sales", "min": 1, "max": 100, "step": 1, "default": 10, "unit": "$k/day" },
+        { "name": "collection_days_dso", "label": "Days to Collect (DSO)", "min": 5, "max": 120, "step": 5, "default": 60, "unit": "days" },
+        { "name": "cash_buffer", "label": "Cash Buffer", "min": 0, "max": 1000, "step": 25, "default": 200, "unit": "$k" },
+        { "name": "supplier_bills_per_period", "label": "Supplier Bills per Period", "min": 50, "max": 1000, "step": 25, "default": 300, "unit": "$k" }
+      ],
+      "outputs": [
+        { "name": "cash_trapped_in_receivables", "label": "Cash Trapped in Receivables", "formula": "daily_credit_sales * collection_days_dso", "precision": 0, "emphasis": true },
+        { "name": "cash_left_after_receivables", "label": "Buffer Left After Funding Receivables", "formula": "cash_buffer - cash_trapped_in_receivables", "precision": 0 },
+        { "name": "shortfall_vs_buffer", "label": "Shortfall vs. Cash Buffer", "formula": "max(cash_trapped_in_receivables - cash_buffer, 0)", "precision": 0 }
+      ],
+      "scenarios": [
+        { "label": "Generous terms fuel growth", "description": "Daily credit sales surge while customers take 90 days to pay; receivables absorb far more than the cash buffer, leaving nothing for supplier bills.", "changes": [{ "name": "daily_credit_sales", "value": 25 }, { "name": "collection_days_dso", "value": 90 }, { "name": "cash_buffer", "value": 200 }, { "name": "supplier_bills_per_period", "value": 300 }] },
+        { "label": "Disciplined collections", "description": "Moderate credit sales with 30-day collection keep the receivable trap within a healthy cash buffer.", "changes": [{ "name": "daily_credit_sales", "value": 15 }, { "name": "collection_days_dso", "value": 30 }, { "name": "cash_buffer", "value": 400 }, { "name": "supplier_bills_per_period", "value": 300 }] },
+        { "label": "Rapid growth, thin buffer", "description": "Fast growth on 75-day terms with only a small buffer: trapped receivables exceed the buffer and crowd out supplier payments.", "changes": [{ "name": "daily_credit_sales", "value": 20 }, { "name": "collection_days_dso", "value": 75 }, { "name": "cash_buffer", "value": 100 }, { "name": "supplier_bills_per_period", "value": 300 }] },
+        { "label": "Collect faster than you grow", "description": "Higher daily credit sales collected in 20 days trap less cash than slow-paying smaller sales.", "changes": [{ "name": "daily_credit_sales", "value": 30 }, { "name": "collection_days_dso", "value": 20 }, { "name": "cash_buffer", "value": 500 }, { "name": "supplier_bills_per_period", "value": 400 }] }
+      ],
+      "chart": { "sweep": "collection_days_dso", "series": ["cash_trapped_in_receivables", "cash_left_after_receivables"], "xAxisLabel": "Days to Collect (DSO)", "yAxisLabel": "$k" }
+    }
+  },
+  {
+    "topicId": "cmw9m3adc00hyxj9nb2w9h69f",
+    "conceptIndex": 10,
+    "spec": {
+      "kind": "formula",
+      "title": "CCC, Cost of Capital, and the Price of Tied-Up Cash",
+      "caption": "Liquidity analysis (CCC, current and quick ratios) is the tool kit; working capital management is the discipline: cash budgets project needs, short-term financing (lines of credit, commercial paper, factoring) funds them, and its cost feeds WACC.",
+      "insight": "Every day cut from DIO (via EOQ/JIT and forecasting) or DSO shortens the CCC and cuts the financing cost of tied-up cash — a direct reduction in a WACC component — while stretching DPO is the lever with relationship side effects.",
+      "params": [
+        { "name": "inventory_days", "label": "Inventory Days (DIO)", "min": 0, "max": 120, "step": 5, "default": 60, "unit": "days" },
+        { "name": "dso_days", "label": "Collection Days (DSO)", "min": 0, "max": 90, "step": 5, "default": 40, "unit": "days" },
+        { "name": "dpo_days", "label": "Payable Days (DPO)", "min": 0, "max": 90, "step": 5, "default": 35, "unit": "days" },
+        { "name": "daily_cash_operating_cost", "label": "Daily Operating Cash Cost", "min": 1, "max": 100, "step": 1, "default": 20, "unit": "$k/day" },
+        { "name": "financing_rate_pct", "label": "Financing Cost Rate", "min": 1, "max": 20, "step": 0.5, "default": 8, "unit": "%" }
+      ],
+      "outputs": [
+        { "name": "ccc_days", "label": "Cash Conversion Cycle", "formula": "inventory_days + dso_days - dpo_days", "precision": 0, "emphasis": true },
+        { "name": "cash_tied_up", "label": "Cash Tied Up in Operations", "formula": "ccc_days * daily_cash_operating_cost", "precision": 0 },
+        { "name": "annual_financing_cost", "label": "Annual Financing Cost of Tied-Up Cash", "formula": "cash_tied_up * financing_rate_pct / 100", "precision": 0, "emphasis": true }
+      ],
+      "chart": { "sweep": "inventory_days", "series": ["annual_financing_cost"], "xAxisLabel": "Inventory Days, DIO (days)", "yAxisLabel": "Annual Financing Cost ($k)" }
+    }
+  }
+]

@@ -1,0 +1,182 @@
+[
+  {
+    "topicId": "cmv0a20s5002c13ikoy8afton",
+    "conceptIndex": 0,
+    "spec": {
+      "kind": "formula",
+      "title": "Balance Sheet Approach: Carrying Amount vs Tax Basis",
+      "caption": "Deferred taxes come from the gap between book carrying amount and tax basis, measured at the enacted rate.",
+      "insight": "Under ASC 740 / IAS 12, deferred tax recognizes the future tax consequences of today's carrying amounts. Tax basis below carrying amount on an asset means future taxable amounts — a DTL. The reverse creates a DTA.",
+      "params": [
+        { "name": "carrying_amount", "label": "Carrying Amount (Book)", "min": 1000, "max": 10000000, "step": 10000, "default": 1000000, "unit": "$" },
+        { "name": "tax_basis", "label": "Tax Basis", "min": 0, "max": 10000000, "step": 10000, "default": 700000, "unit": "$" },
+        { "name": "tax_rate_pct", "label": "Enacted Tax Rate", "min": 1, "max": 50, "step": 0.5, "default": 21, "unit": "%" }
+      ],
+      "outputs": [
+        { "name": "temporary_difference", "label": "Temporary Difference", "formula": "carrying_amount - tax_basis", "precision": 0, "emphasis": true },
+        { "name": "deferred_tax", "label": "DTL / (DTA)", "formula": "(carrying_amount - tax_basis) * tax_rate_pct / 100", "precision": 0, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Accelerated depreciation", "description": "Tax basis $700k vs book $1M: $300k taxable difference, $63k DTL.", "changes": [{ "name": "carrying_amount", "value": 1000000 }, { "name": "tax_basis", "value": 700000 }] },
+        { "label": "Book equals tax", "description": "No temporary difference, no deferred tax.", "changes": [{ "name": "tax_basis", "value": 1000000 }] },
+        { "label": "Tax basis exceeds book", "description": "Basis $1.2M: the negative difference is a deductible difference — a $42k DTA.", "changes": [{ "name": "tax_basis", "value": 1200000 }] }
+      ],
+      "chart": { "sweep": "tax_basis", "series": ["temporary_difference", "deferred_tax"], "xAxisLabel": "Tax Basis ($)", "yAxisLabel": "Difference / Deferred Tax ($)", "samples": 40 }
+    }
+  },
+  {
+    "topicId": "cmv0a20s5002c13ikoy8afton",
+    "conceptIndex": 1,
+    "spec": {
+      "kind": "formula",
+      "title": "Permanent Differences and the Effective Tax Rate",
+      "caption": "Items that never reverse move the ETR away from the statutory rate — and never touch deferred taxes.",
+      "insight": "Tax-exempt muni interest lowers the ETR; nondeductible fines and premiums raise it. Because permanent differences never reverse, they create zero DTA/DTL — applying a tax rate to them in the deferred calculation is the classic trap.",
+      "params": [
+        { "name": "pretax_book_income", "label": "Pre-Tax Book Income", "min": 100000, "max": 100000000, "step": 100000, "default": 10000000, "unit": "$" },
+        { "name": "statutory_rate_pct", "label": "Statutory Tax Rate", "min": 1, "max": 50, "step": 0.5, "default": 21, "unit": "%" },
+        { "name": "tax_exempt_income", "label": "Tax-Exempt Income", "min": 0, "max": 20000000, "step": 50000, "default": 500000, "unit": "$", "description": "e.g. municipal bond interest in book income only." },
+        { "name": "nondeductible", "label": "Nondeductible Expenses", "min": 0, "max": 20000000, "step": 50000, "default": 300000, "unit": "$", "description": "Fines, penalties, key-executive life premiums, excess meals." }
+      ],
+      "outputs": [
+        { "name": "taxable_income", "label": "Taxable Income", "formula": "pretax_book_income - tax_exempt_income + nondeductible", "precision": 0 },
+        { "name": "current_tax", "label": "Current Tax Provision", "formula": "(pretax_book_income - tax_exempt_income + nondeductible) * statutory_rate_pct / 100", "precision": 0, "emphasis": true },
+        { "name": "etr", "label": "Effective Tax Rate", "formula": "(pretax_book_income - tax_exempt_income + nondeductible) * statutory_rate_pct / 100 / max(1, pretax_book_income) * 100", "precision": 2, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Muni-heavy investor", "description": "$2M of exempt interest pulls the ETR well below 21%.", "changes": [{ "name": "tax_exempt_income", "value": 2000000 }, { "name": "nondeductible", "value": 300000 }] },
+        { "label": "Fine-heavy year", "description": "$1M of nondeductible fines push the ETR above statutory.", "changes": [{ "name": "tax_exempt_income", "value": 0 }, { "name": "nondeductible", "value": 1000000 }] },
+        { "label": "No permanent items", "description": "ETR equals the statutory rate exactly.", "changes": [{ "name": "tax_exempt_income", "value": 0 }, { "name": "nondeductible", "value": 0 }] }
+      ],
+      "chart": { "sweep": "tax_exempt_income", "series": ["current_tax"], "xAxisLabel": "Tax-Exempt Income ($)", "yAxisLabel": "Current Tax ($)", "samples": 40 }
+    }
+  },
+  {
+    "topicId": "cmv0a20s5002c13ikoy8afton",
+    "conceptIndex": 2,
+    "spec": {
+      "kind": "formula",
+      "title": "DTLs from Accelerated Tax Depreciation",
+      "caption": "MACRS front-loads tax deductions: today's low cash taxes are an interest-free government loan, repaid as the difference reverses.",
+      "insight": "When tax depreciation beats book depreciation, taxable income < book income now and > book income later — a DTL. Management welcomes it: near-term cash flow improves and the tax shield lifts project NPV. Dividend-received deductions and other permanent items never belong here.",
+      "params": [
+        { "name": "asset_cost", "label": "Asset Cost", "min": 10000, "max": 10000000, "step": 10000, "default": 1000000, "unit": "$" },
+        { "name": "tax_depr_pct", "label": "Year-1 Tax Depreciation", "min": 5, "max": 100, "step": 5, "default": 40, "unit": "%", "description": "MACRS / bonus depreciation taken for tax." },
+        { "name": "book_depr_pct", "label": "Year-1 Book Depreciation", "min": 1, "max": 50, "step": 1, "default": 10, "unit": "%", "description": "Straight-line book depreciation." },
+        { "name": "tax_rate_pct", "label": "Tax Rate", "min": 1, "max": 50, "step": 0.5, "default": 21, "unit": "%" }
+      ],
+      "outputs": [
+        { "name": "tax_depr", "label": "Tax Depreciation (Year 1)", "formula": "asset_cost * tax_depr_pct / 100", "precision": 0 },
+        { "name": "book_depr", "label": "Book Depreciation (Year 1)", "formula": "asset_cost * book_depr_pct / 100", "precision": 0 },
+        { "name": "dtl_created", "label": "DTL Created (Year 1)", "formula": "(asset_cost * tax_depr_pct / 100 - asset_cost * book_depr_pct / 100) * tax_rate_pct / 100", "precision": 0, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "MACRS front-loaded", "description": "40% tax vs 10% book on $1M: $300k deferred, $63k DTL — cash taxes drop now.", "changes": [{ "name": "tax_depr_pct", "value": 40 }, { "name": "book_depr_pct", "value": 10 }] },
+        { "label": "Same both ways", "description": "Tax mirrors book: no temporary difference at all.", "changes": [{ "name": "tax_depr_pct", "value": 10 }] },
+        { "label": "Bonus depreciation", "description": "100% expensed for tax in year 1: a $189k interest-free loan from the government.", "changes": [{ "name": "tax_depr_pct", "value": 100 }] }
+      ],
+      "chart": { "sweep": "tax_depr_pct", "series": ["dtl_created"], "xAxisLabel": "Year-1 Tax Depreciation (%)", "yAxisLabel": "DTL Created ($)", "samples": 20 }
+    }
+  },
+  {
+    "topicId": "cmv0a20s5002c13ikoy8afton",
+    "conceptIndex": 3,
+    "spec": {
+      "kind": "formula",
+      "title": "DTAs: Expenses Now, Deductions Later",
+      "caption": "Warranty accruals, bad-debt allowances, and NOLs are deductible temporary differences — future tax savings.",
+      "insight": "Book expenses these items immediately (matching/estimation); tax deducts them only when paid, written off, or used against future income. The direction flips vs DTLs: taxable income > book income today, < book income later. Value depends on having future taxable income to absorb them.",
+      "params": [
+        { "name": "warranty_accrual", "label": "Warranty Accrual (Book Expense)", "min": 0, "max": 50000000, "step": 100000, "default": 2000000, "unit": "$" },
+        { "name": "nol_carryforward", "label": "NOL Carryforward", "min": 0, "max": 100000000, "step": 500000, "default": 0, "unit": "$", "description": "Losses available to offset future taxable income." },
+        { "name": "tax_rate_pct", "label": "Tax Rate", "min": 1, "max": 50, "step": 0.5, "default": 21, "unit": "%" }
+      ],
+      "outputs": [
+        { "name": "deductible_differences", "label": "Deductible Temporary Differences", "formula": "warranty_accrual + nol_carryforward", "precision": 0 },
+        { "name": "dta", "label": "Deferred Tax Asset", "formula": "(warranty_accrual + nol_carryforward) * tax_rate_pct / 100", "precision": 0, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Warranty accrual only", "description": "$2M expensed now, deductible when claims are paid: $420k DTA.", "changes": [{ "name": "warranty_accrual", "value": 2000000 }, { "name": "nol_carryforward", "value": 0 }] },
+        { "label": "Plus an NOL", "description": "Add a $10M loss carryforward: the DTA jumps to $2.52M.", "changes": [{ "name": "nol_carryforward", "value": 10000000 }] },
+        { "label": "Clean year", "description": "No accruals, no losses: no DTA.", "changes": [{ "name": "warranty_accrual", "value": 0 }, { "name": "nol_carryforward", "value": 0 }] }
+      ],
+      "chart": { "sweep": "warranty_accrual", "series": ["dta"], "xAxisLabel": "Warranty Accrual ($)", "yAxisLabel": "DTA ($)", "samples": 40 }
+    }
+  },
+  {
+    "topicId": "cmv0a20s5002c13ikoy8afton",
+    "conceptIndex": 4,
+    "spec": {
+      "kind": "formula",
+      "title": "Valuation Allowance: Only the Realizable DTA Survives",
+      "caption": "If realization is not more-likely-than-not (>50%), a contra-asset allowance cuts the DTA to its realizable amount.",
+      "insight": "The allowance (Dr Tax Expense, Cr Valuation Allowance) is highly subjective: setting one up depresses earnings, releasing one creates a cookie-jar boost. Auditors and investors read it as an earnings-quality signal — a history of losses almost always requires one.",
+      "params": [
+        { "name": "gross_dta", "label": "Gross Deferred Tax Asset", "min": 100000, "max": 50000000, "step": 100000, "default": 5000000, "unit": "$" },
+        { "name": "realizable_pct", "label": "Realizable Portion (MLTN)", "min": 0, "max": 100, "step": 5, "default": 60, "unit": "%", "description": "Portion expected to be realized against future income." }
+      ],
+      "outputs": [
+        { "name": "valuation_allowance", "label": "Valuation Allowance Required", "formula": "gross_dta * (1 - realizable_pct / 100)", "precision": 0, "emphasis": true },
+        { "name": "net_dta", "label": "Net Realizable DTA", "formula": "gross_dta * realizable_pct / 100", "precision": 0, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Profitable history", "description": "Full realization expected: no allowance needed.", "changes": [{ "name": "realizable_pct", "value": 100 }] },
+        { "label": "Cumulative losses", "description": "Only 20% realizable: an $4M allowance wipes out most of the asset (and earnings).", "changes": [{ "name": "realizable_pct", "value": 20 }] },
+        { "label": "Turnaround underway", "description": "60% realizable: partial allowance while forecasts rebuild.", "changes": [{ "name": "realizable_pct", "value": 60 }] }
+      ],
+      "chart": { "sweep": "realizable_pct", "series": ["net_dta", "valuation_allowance"], "xAxisLabel": "Realizable Portion (%)", "yAxisLabel": "DTA ($)", "samples": 20 }
+    }
+  },
+  {
+    "topicId": "cmv0a20s5002c13ikoy8afton",
+    "conceptIndex": 5,
+    "spec": {
+      "kind": "formula",
+      "title": "Enacted Rates Only: Remeasuring Deferred Taxes",
+      "caption": "Deferred taxes are remeasured at enacted future rates the moment a law changes — through current-period tax expense.",
+      "insight": "Never use a proposed rate. When a new rate is enacted, existing DTA/DTL balances adjust immediately through income tax expense (not prior-period adjustment): rate cuts shrink DTLs (boost) and DTAs (hit); rate hikes do the reverse.",
+      "params": [
+        { "name": "temporary_difference", "label": "Temporary Difference Balance", "min": 100000, "max": 100000000, "step": 100000, "default": 10000000, "unit": "$" },
+        { "name": "old_rate_pct", "label": "Previously Enacted Rate", "min": 1, "max": 50, "step": 0.5, "default": 35, "unit": "%" },
+        { "name": "new_rate_pct", "label": "Newly Enacted Rate", "min": 1, "max": 50, "step": 0.5, "default": 21, "unit": "%" }
+      ],
+      "outputs": [
+        { "name": "dtl_before", "label": "DTL at Old Rate", "formula": "temporary_difference * old_rate_pct / 100", "precision": 0 },
+        { "name": "dtl_after", "label": "DTL at New Enacted Rate", "formula": "temporary_difference * new_rate_pct / 100", "precision": 0, "emphasis": true },
+        { "name": "income_effect", "label": "Benefit / (Charge) to Income", "formula": "temporary_difference * old_rate_pct / 100 - temporary_difference * new_rate_pct / 100", "precision": 0, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Rate cut 35% to 21%", "description": "TCJA-style cut: the $10M DTL falls from $3.5M to $2.1M — a $1.4M one-time benefit.", "changes": [{ "name": "old_rate_pct", "value": 35 }, { "name": "new_rate_pct", "value": 21 }] },
+        { "label": "Rate hike 21% to 28%", "description": "Higher enacted rate inflates the DTL — a $700k charge to tax expense.", "changes": [{ "name": "old_rate_pct", "value": 21 }, { "name": "new_rate_pct", "value": 28 }] },
+        { "label": "Proposed, not enacted", "description": "No law change yet: balances stay put. Proposed rates are never used.", "changes": [{ "name": "old_rate_pct", "value": 21 }, { "name": "new_rate_pct", "value": 21 }] }
+      ],
+      "chart": { "sweep": "new_rate_pct", "series": ["dtl_after"], "xAxisLabel": "New Enacted Rate (%)", "yAxisLabel": "Remeasured DTL ($)", "samples": 40 }
+    }
+  },
+  {
+    "topicId": "cmv0a20s5002c13ikoy8afton",
+    "conceptIndex": 6,
+    "spec": {
+      "kind": "formula",
+      "title": "Tax Expense vs Cash Taxes: Reading the Reconciliation",
+      "caption": "Deferred taxes explain why the provision differs from cash taxes paid — the CMA's forecasting bridge.",
+      "insight": "DTLs push cash taxes below expense; DTAs and valuation-allowance releases do the reverse. Diagnostics: ETR below statutory suggests favorable permanent items; a growing DTL means accelerated deferral to model; DTA plus full allowance signals loss history; a sudden allowance release demands projection evidence. After-tax ROI/RI/EVA keeps divisional evaluation fair.",
+      "params": [
+        { "name": "tax_expense", "label": "Income Tax Expense (Book)", "min": 10000, "max": 50000000, "step": 10000, "default": 2100000, "unit": "$" },
+        { "name": "dtl_created", "label": "DTL Created This Year", "min": 0, "max": 10000000, "step": 50000, "default": 500000, "unit": "$", "description": "Deferral benefit: expense now, cash later." },
+        { "name": "dta_created", "label": "DTA Created This Year", "min": 0, "max": 10000000, "step": 50000, "default": 200000, "unit": "$", "description": "Accruals expensed now, deductible later." },
+        { "name": "va_release", "label": "Valuation Allowance Released", "min": 0, "max": 10000000, "step": 50000, "default": 0, "unit": "$", "description": "Non-cash benefit inside tax expense — add it back for cash." }
+      ],
+      "outputs": [
+        { "name": "cash_taxes", "label": "Cash Taxes Paid", "formula": "tax_expense - dtl_created + dta_created + va_release", "precision": 0, "emphasis": true },
+        { "name": "accrual_cash_gap", "label": "Expense - Cash Gap", "formula": "dtl_created - dta_created - va_release", "precision": 0, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Deferral-heavy year", "description": "Big DTL creation: $2.1M expense but only $1.8M cash taxes.", "changes": [{ "name": "dtl_created", "value": 500000 }, { "name": "dta_created", "value": 200000 }, { "name": "va_release", "value": 0 }] },
+        { "label": "Allowance-release year", "description": "An $800k VA release flatters expense; cash taxes are unchanged — scrutinize the projections.", "changes": [{ "name": "va_release", "value": 800000 }] },
+        { "label": "Reversal year", "description": "DTLs reversing exceed new deferrals: cash taxes run above expense.", "changes": [{ "name": "dtl_created", "value": 0 }] }
+      ],
+      "chart": { "sweep": "dtl_created", "series": ["cash_taxes"], "xAxisLabel": "DTL Created ($)", "yAxisLabel": "Cash Taxes Paid ($)", "samples": 40 }
+    }
+  }
+]

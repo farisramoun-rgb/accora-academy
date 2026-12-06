@@ -1,0 +1,154 @@
+[
+  {
+    "topicId": "cmv0a2obf008c13ikt7viwx11",
+    "conceptIndex": 0,
+    "spec": {
+      "kind": "scenario",
+      "title": "Split-Off: Where Joint Costs Become Sunk",
+      "caption": "Joint costs are everything before split-off; past that point they cannot be changed by any future action.",
+      "insight": "Joint products (high sales value) and by-products (low sales value) emerge simultaneously. The sunk-cost illusion: exam problems bait you into using joint costs for future decisions — after split-off they are entirely irrelevant.",
+      "params": [
+        { "name": "joint_costs", "label": "Joint Costs Before Split-Off", "min": 0, "max": 5000000, "step": 10000, "default": 500000, "unit": "$" },
+        { "name": "separable_costs", "label": "Future Separable Costs (After Split-Off)", "min": 0, "max": 2000000, "step": 10000, "default": 100000, "unit": "$", "description": "Costs you can still choose to incur or avoid." }
+      ],
+      "outputs": [
+        { "name": "sunk_joint", "label": "Sunk Joint Costs (Irrelevant)", "formula": "joint_costs", "precision": 0, "emphasis": true },
+        { "name": "relevant_future", "label": "Relevant Future Costs", "formula": "separable_costs", "precision": 0, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Typical joint process", "description": "$500k spent to split-off, $100k of separable choices remain.", "changes": [{ "name": "joint_costs", "value": 500000 }, { "name": "separable_costs", "value": 100000 }] },
+        { "label": "Expensive upstream stage", "description": "Even $2M of joint cost stays sunk — size doesn't change relevance.", "changes": [{ "name": "joint_costs", "value": 2000000 }] },
+        { "label": "Sell at split-off", "description": "No further processing: separable costs are zero and joint cost never enters the decision.", "changes": [{ "name": "separable_costs", "value": 0 }] }
+      ],
+      "chart": { "sweep": "separable_costs", "series": ["relevant_future"], "xAxisLabel": "Future Separable Costs ($)", "yAxisLabel": "Relevant Costs ($)", "samples": 40 }
+    }
+  },
+  {
+    "topicId": "cmv0a2obf008c13ikt7viwx11",
+    "conceptIndex": 1,
+    "spec": {
+      "kind": "formula",
+      "title": "Allocating Joint Costs by Sales Value at Split-Off",
+      "caption": "Match cost to revenue-generating ability: each product bears joint cost in proportion to its split-off sales value.",
+      "insight": "Sales value at split-off is the gold standard. When a product isn't marketable at split-off, use Estimated NRV instead: final sales value minus separable processing costs estimates its split-off value.",
+      "params": [
+        { "name": "joint_costs", "label": "Total Joint Costs to Allocate", "min": 10000, "max": 10000000, "step": 10000, "default": 1000000, "unit": "$" },
+        { "name": "sales_value_a", "label": "Product A Sales Value at Split-Off", "min": 0, "max": 5000000, "step": 10000, "default": 600000, "unit": "$" },
+        { "name": "sales_value_b", "label": "Product B Sales Value at Split-Off", "min": 0, "max": 5000000, "step": 10000, "default": 400000, "unit": "$" }
+      ],
+      "outputs": [
+        { "name": "alloc_a", "label": "Joint Cost Allocated to A", "formula": "joint_costs * sales_value_a / max(1, sales_value_a + sales_value_b)", "precision": 0, "emphasis": true },
+        { "name": "alloc_b", "label": "Joint Cost Allocated to B", "formula": "joint_costs * sales_value_b / max(1, sales_value_a + sales_value_b)", "precision": 0, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "60/40 split", "description": "$1M joint cost: A bears $600k, B bears $400k.", "changes": [{ "name": "sales_value_a", "value": 600000 }, { "name": "sales_value_b", "value": 400000 }] },
+        { "label": "Equal values", "description": "Identical split-off values split the cost evenly.", "changes": [{ "name": "sales_value_a", "value": 500000 }, { "name": "sales_value_b", "value": 500000 }] },
+        { "label": "Dominant main product", "description": "A is worth 9x B at split-off: B carries only $100k.", "changes": [{ "name": "sales_value_a", "value": 900000 }, { "name": "sales_value_b", "value": 100000 }] }
+      ],
+      "chart": { "sweep": "sales_value_a", "series": ["alloc_a", "alloc_b"], "xAxisLabel": "Product A Split-Off Value ($)", "yAxisLabel": "Allocated Joint Cost ($)", "samples": 40 }
+    }
+  },
+  {
+    "topicId": "cmv0a2obf008c13ikt7viwx11",
+    "conceptIndex": 2,
+    "spec": {
+      "kind": "formula",
+      "title": "By-Products: Two Ways to Shrink Main-Product Cost",
+      "caption": "Production method credits NRV immediately; sales method waits until the by-product actually sells.",
+      "insight": "By-products have low relative sales value, so skip complex allocation. Production method: inventory at NRV the moment it's produced, immediately reducing main-product cost. Sales method: no inventory; 'Other Income' (or COGS reduction) only when sold.",
+      "params": [
+        { "name": "joint_costs", "label": "Joint Costs (Main Products)", "min": 10000, "max": 5000000, "step": 10000, "default": 1000000, "unit": "$" },
+        { "name": "byproduct_nrv", "label": "By-Product NRV at Production", "min": 0, "max": 1000000, "step": 5000, "default": 50000, "unit": "$" },
+        { "name": "byproduct_sold", "label": "By-Product Actually Sold For", "min": 0, "max": 1000000, "step": 5000, "default": 30000, "unit": "$" }
+      ],
+      "outputs": [
+        { "name": "main_cost_production", "label": "Main Cost (Production Method)", "formula": "joint_costs - byproduct_nrv", "precision": 0, "emphasis": true },
+        { "name": "main_cost_sales", "label": "Main Cost (Sales Method)", "formula": "joint_costs", "precision": 0 },
+        { "name": "other_income", "label": "Other Income (Sales Method)", "formula": "byproduct_sold", "precision": 0, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Typical by-product", "description": "NRV $50k credited at production; sales method books $30k only when sold.", "changes": [{ "name": "byproduct_nrv", "value": 50000 }, { "name": "byproduct_sold", "value": 30000 }] },
+        { "label": "Unsold stockpile", "description": "Nothing sold yet: sales method recognizes $0, production method already took the credit.", "changes": [{ "name": "byproduct_sold", "value": 0 }] },
+        { "label": "Valuable by-product", "description": "NRV of $200k is no longer trivial — production-method credit is material.", "changes": [{ "name": "byproduct_nrv", "value": 200000 }] }
+      ],
+      "chart": { "sweep": "byproduct_nrv", "series": ["main_cost_production", "main_cost_sales"], "xAxisLabel": "By-Product NRV ($)", "yAxisLabel": "Main-Product Cost ($)", "samples": 40 }
+    }
+  },
+  {
+    "topicId": "cmv0a2obf008c13ikt7viwx11",
+    "conceptIndex": 3,
+    "spec": {
+      "kind": "formula",
+      "title": "Sell or Process Further: Joint Cost Is Not Incremental",
+      "caption": "Compare only the extra revenue with the separable processing cost — allocated joint cost is a sunk trap.",
+      "insight": "The critical decision: incremental revenue vs separable cost. Including allocated joint cost flips profitable 'process further' calls to wrong rejections. Accurate allocation also keeps high-value products from being underpriced.",
+      "params": [
+        { "name": "price_at_splitoff", "label": "Price at Split-Off (per unit)", "min": 1, "max": 1000, "step": 1, "default": 50, "unit": "$" },
+        { "name": "price_after_processing", "label": "Price After Further Processing", "min": 1, "max": 1000, "step": 1, "default": 80, "unit": "$" },
+        { "name": "separable_cost", "label": "Separable Processing Cost (per unit)", "min": 0, "max": 500, "step": 1, "default": 20, "unit": "$" },
+        { "name": "allocated_joint", "label": "Allocated Joint Cost (Trap)", "min": 0, "max": 500, "step": 1, "default": 35, "unit": "$", "description": "Sunk allocation — must NOT enter this decision." }
+      ],
+      "outputs": [
+        { "name": "incremental_revenue", "label": "Incremental Revenue", "formula": "price_after_processing - price_at_splitoff", "precision": 0 },
+        { "name": "incremental_profit", "label": "True Incremental Profit (Process Further)", "formula": "(price_after_processing - price_at_splitoff) - separable_cost", "precision": 0, "emphasis": true },
+        { "name": "trap_profit", "label": "Profit If Joint Cost Wrongly Included", "formula": "(price_after_processing - price_at_splitoff) - separable_cost - allocated_joint", "precision": 0, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Process further wins", "description": "+$30 revenue for $20 cost: +$10 true profit (trap says -$25, reject — wrong).", "changes": [{ "name": "price_at_splitoff", "value": 50 }, { "name": "price_after_processing", "value": 80 }, { "name": "separable_cost", "value": 20 }, { "name": "allocated_joint", "value": 35 }] },
+        { "label": "Processing too expensive", "description": "Separable cost of $35 exceeds the $30 uplift: sell at split-off.", "changes": [{ "name": "separable_cost", "value": 35 }] },
+        { "label": "Small joint allocation", "description": "With only $5 allocated, even the trap analysis reaches the right answer.", "changes": [{ "name": "allocated_joint", "value": 5 }] }
+      ],
+      "chart": { "sweep": "separable_cost", "series": ["incremental_profit", "trap_profit"], "xAxisLabel": "Separable Cost per Unit ($)", "yAxisLabel": "Profit per Unit ($)", "samples": 40 }
+    }
+  },
+  {
+    "topicId": "cmv0a2obf008c13ikt7viwx11",
+    "conceptIndex": 4,
+    "spec": {
+      "kind": "formula",
+      "title": "The $350k Mistake: Rejecting Profit on Sunk Costs",
+      "caption": "Including allocated joint cost in an incremental decision destroys measurable value.",
+      "insight": "The classic trap: a manager rejects a profitable process-further opportunity because allocated joint costs make it look unprofitable. The CMA's job is to strip sunk allocations out of forward decisions and prevent distorted costing.",
+      "params": [
+        { "name": "true_incremental_profit", "label": "True Incremental Profit (per unit)", "min": -100, "max": 500, "step": 1, "default": 10, "unit": "$" },
+        { "name": "joint_cost_included", "label": "Joint Cost Wrongly Included (per unit)", "min": 0, "max": 500, "step": 1, "default": 35, "unit": "$" },
+        { "name": "units", "label": "Units Affected", "min": 100, "max": 1000000, "step": 100, "default": 10000, "unit": "units" }
+      ],
+      "outputs": [
+        { "name": "perceived_profit", "label": "Perceived Total Profit (With Error)", "formula": "(true_incremental_profit - joint_cost_included) * units", "precision": 0, "emphasis": true },
+        { "name": "true_total_profit", "label": "True Total Profit Forgone", "formula": "true_incremental_profit * units", "precision": 0, "emphasis": true },
+        { "name": "value_destroyed", "label": "Value Destroyed by the Error", "formula": "joint_cost_included * units", "precision": 0 }
+      ],
+      "scenarios": [
+        { "label": "Textbook trap", "description": "+$10 true profit/unit looks like -$25 with joint cost: 10,000 units, $350k destroyed.", "changes": [{ "name": "true_incremental_profit", "value": 10 }, { "name": "joint_cost_included", "value": 35 }] },
+        { "label": "Small allocation", "description": "Only $5/unit allocated: perceived profit stays positive and the project proceeds.", "changes": [{ "name": "joint_cost_included", "value": 5 }] },
+        { "label": "Correct analysis", "description": "Joint cost excluded: perceived equals true, decision is right.", "changes": [{ "name": "joint_cost_included", "value": 0 }] }
+      ],
+      "chart": { "sweep": "joint_cost_included", "series": ["perceived_profit"], "xAxisLabel": "Joint Cost Wrongly Included ($/unit)", "yAxisLabel": "Perceived Total Profit ($)", "samples": 40 }
+    }
+  },
+  {
+    "topicId": "cmv0a2obf008c13ikt7viwx11",
+    "conceptIndex": 5,
+    "spec": {
+      "kind": "scenario",
+      "title": "Decision Quality Rests on Relevant Costing",
+      "caption": "Sunk-vs-incremental discipline (8.3) drives variance interpretation (5.2) and throughput strategy (8.4).",
+      "insight": "This topic is the ultimate relevant-costing test: joint allocations that pollute incremental decisions also distort standard-cost variances, while clean incremental logic optimizes throughput across product lines. Waste streams identified as by-products can even become secondary revenue.",
+      "params": [
+        { "name": "relevant_discipline", "label": "Relevant-Costing Discipline", "min": 0, "max": 100, "step": 5, "default": 70, "description": "Sunk vs incremental separation (illustrative)." },
+        { "name": "throughput_focus", "label": "Throughput Optimization Focus", "min": 0, "max": 100, "step": 5, "default": 65, "description": "Resource allocation across product lines (illustrative)." }
+      ],
+      "outputs": [
+        { "name": "decision_quality", "label": "Decision Quality Index (Illustrative)", "formula": "min(relevant_discipline, throughput_focus)", "precision": 0, "emphasis": true },
+        { "name": "combined_index", "label": "Combined Index (Illustrative)", "formula": "(relevant_discipline + throughput_focus) / 2", "precision": 1 }
+      ],
+      "scenarios": [
+        { "label": "Sunk-cost fixation", "description": "Great throughput instincts, but joint costs pollute every incremental call.", "changes": [{ "name": "relevant_discipline", "value": 25 }, { "name": "throughput_focus", "value": 85 }] },
+        { "label": "Strategic optimizer", "description": "Clean incremental logic applied across the whole portfolio.", "changes": [{ "name": "relevant_discipline", "value": 85 }, { "name": "throughput_focus", "value": 90 }] },
+        { "label": "Balanced basics", "description": "Solid foundations on both dimensions.", "changes": [{ "name": "relevant_discipline", "value": 70 }, { "name": "throughput_focus", "value": 70 }] }
+      ],
+      "chart": { "sweep": "relevant_discipline", "series": ["decision_quality", "combined_index"], "xAxisLabel": "Relevant-Costing Discipline", "yAxisLabel": "Index (Illustrative)", "samples": 20 }
+    }
+  }
+]

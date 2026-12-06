@@ -1,0 +1,321 @@
+﻿5.4 Overhead Variances
+━━━━━━━━━━━━━━━━━━━━━━
+🟢 Learning Objective By the end of this topic, you will be able to:
+• Deconstruct total manufacturing overhead variance into its four fundamental components: Variable Overhead Spending, Variable Overhead Efficiency, Fixed Overhead Spending, and Fixed Overhead Volume
+• Calculate each variance using standard costing formulas, ensuring the correct application of actual hours, standard hours allowed, denominator capacity, and predetermined overhead rates (POR)
+• Apply specific managerial action triggers for each variance type to diagnose root causes, ranging from procurement and utility rate reviews to production scheduling and capacity utilization analysis
+• Evaluate the ethical and financial reporting risks of using Fixed Overhead Volume Variances to manipulate net income through intentional overproduction (absorption costing profit manipulation)
+• Recognize high-frequency CMA exam traps involving the misinterpretation of the Variable Overhead Efficiency Variance, the confusion of Fixed Overhead Volume Variance as a cost control metric, and the miscalculation of applied overhead
+Duration: 25 minutes | Difficulty: [Very Hard]
+━━━━━━━━━━━━━━━━━━━━━━
+🟡 Concept Explanation
+What is this topic and why does it matter?
+Overhead variance analysis is the most complex area of standard costing because, unlike direct materials and direct labor, manufacturing overhead cannot be directly traced to a unit of product. It must be allocated using a predetermined rate and an estimated allocation base (e.g., direct labor hours or machine hours). This indirect nature creates a "variance maze" where cost control issues, efficiency issues, and capacity utilization issues are mathematically intertwined.
+For CMAs, mastering this topic is critical not only for accurate inventory valuation and variance reporting but also for detecting earnings management and ensuring that factory operations are genuinely efficient, not just producing favorable accounting variances.
+Deep Dive: The Overhead Allocation Paradigm & The "Efficiency" Trap
+The fundamental challenge of overhead variances is that they are derived from applied overhead, not actual overhead.
+Applied Overhead = Standard Hours Allowed for Actual Output × Predetermined Overhead Rate (POR).
+The VOH Efficiency Trap: The Variable Overhead Efficiency Variance does not measure how efficiently the factory used variable overhead resources (like electricity or indirect supplies). Instead, it measures how efficiently the factory used the allocation base (e.g., direct labor hours). If workers take more hours than standard to build a product, the VOH Efficiency Variance will be unfavorable, even if the factory used exactly the standard amount of electricity per hour. Therefore, VOH Efficiency Variance is mathematically identical to the Direct Labor Efficiency Variance multiplied by the VOH standard rate.
+Concept: Variable Overhead Spending Variance Explanation:
+Measures the difference between the actual variable overhead incurred and the budgeted variable overhead for the actual hours worked.
+Formula:
+Actual VOH – (Actual Hours × Standard VOH Rate)
+Root Causes: Changes in the prices of indirect materials, changes in utility rates, or poor consumption of indirect resources (e.g., leaving machines running idle, wasting indirect supplies).
+Managerial Action Trigger (Unfavorable):  Review indirect material purchase prices, audit utility meter readings/rates, investigate factory supervisor overtime, and check for idle machine time wasting electricity.
+Concept: Variable Overhead Efficiency Variance Explanation:
+Measures the difference between the budgeted variable overhead for the actual hours worked and the variable overhead applied to production (based on standard hours).
+Formula:
+(Actual Hours × Standard VOH Rate) – (Standard Hours Allowed × Standard VOH Rate)
+Root Causes: This variance is purely driven by the efficiency of the allocation base. If the base is direct labor hours, any cause of labor inefficiency (machine breakdowns, poor training, substandard materials causing rework) will cause an unfavorable VOH Efficiency Variance.
+Managerial Action Trigger (Unfavorable): 🚨 Investigate direct labor/machine efficiency bottlenecks, review production scheduling, assess worker training programs, and evaluate material quality (since bad materials cause labor/machine delays).
+Concept: Fixed Overhead Spending (Budget) Variance Explanation:
+Measures the difference between the actual fixed overhead incurred and the original static budgeted fixed overhead. Because fixed costs do not change with production volume within the relevant range, this variance is strictly a price or expenditure control issue.
+Formula:
+Actual FOH – Budgeted FOH
+Root Causes: Unanticipated increases in property taxes, insurance premiums, factory rent, or depreciation (if new equipment was purchased mid-year without updating the budget).
+Managerial Action Trigger (Unfavorable): 🚨 Audit long-term facility contracts (leases, insurance), verify property tax assessments, review depreciation schedules for unauthorized capital additions, and scrutinize salaried factory management compensation.
+Concept: Fixed Overhead Volume Variance Explanation:
+Measures the difference between the budgeted fixed overhead and the fixed overhead applied to production. This variance isolates the financial impact of capacity utilization. It reveals whether the company produced more or less than the denominator level (budgeted capacity) used to set the POR.
+Formula:
+Budgeted FOH – Applied FOH (Standard Hours Allowed × Standard FOH Rate)
+• Interpretation:
+Favorable: Actual production > Denominator capacity. The company over-absorbed fixed costs into inventory.
+Unfavorable: Actual production < Denominator capacity. The company under-absorbed fixed costs, leaving a portion as a period expense.
+Managerial Action Trigger (Unfavorable): 🚨 Review sales demand forecasts, assess market share losses, evaluate production scheduling constraints, and analyze whether the denominator capacity level was set unrealistically high.
+Managerial Action Trigger (Favorable): ⚠️ Warning: A favorable volume variance might indicate intentional overproduction to hide fixed costs in inventory and artificially inflate current-period net income. Verify that production aligns with actual sales orders.
+Concept: Total Overhead Variance & The 4-Way Analysis Explanation:
+The total overhead variance is simply the difference between what was actually spent and what was applied to inventory.
+Total OH Variance = Actual Total OH – Applied Total OH
+4-Way Breakdown: Total Variance = VOH Spending + VOH Efficiency + FOH Spending + FOH Volume.
+Managerial Insight: The 4-way analysis is the most granular tool for responsibility accounting. It separates the purchasing/price function (VOH Spending), the production floor's time management (VOH Efficiency), the executive team's fixed cost negotiation (FOH Spending), and the strategic capacity/sales planning function (FOH Volume).
+From a Managerial Decision-Making Perspective:
+The Overproduction Trap (Earnings Management): Under absorption costing, fixed overhead is attached to units produced. If a manager intentionally produces 20% more units than sales demand to generate a massive Favorable FOH Volume Variance, the unallocated fixed costs are hidden in ending inventory on the balance sheet rather than hitting the income statement as Cost of Goods Sold. This artificially inflates current net income. CMAs must monitor FOH Volume Variances alongside Inventory Turnover ratios to detect this unethical behavior.
+Pricing and Bidding: Accurate overhead variance analysis ensures that the standard costs used for cost-plus pricing and special-order bidding reflect true operational efficiency, not just historical accounting anomalies.
+━━━━━━━━━━━━━━━━━━━━━━
+🔵 Core Framework / Formula / Logic
+The 4-Way Overhead Variance Framework
+Actual VOH Incurred ─-------─┐
+├─→ [VOH Spending Variance]
+Budgeted VOH (Actual Hrs) ─┘
+Budgeted VOH (Actual Hrs) ─┐
+├─→ [VOH Efficiency Variance]
+Applied VOH (Standard Hrs) ─┘
+Actual FOH Incurred ──┐
+├─→ [FOH Spending Variance]
+Budgeted FOH (Static) ─┘
+Budgeted FOH (Static) ──┐
+├─→ [FOH Volume Variance]
+Applied FOH (Std Hrs) ──┘
+Variance Calculation & Managerial Action Matrix
+Variance Type
+Formula
+What It Measures
+Managerial Action Trigger (If Unfavorable)
+VOH Spending
+Actual VOH – (Actual Hrs × Std VOH Rate)
+Price of VOH resources & consumption waste
+🚨 Review indirect material prices, utility rates, and idle machine time.
+VOH Efficiency
+(Actual Hrs × Std VOH Rate) – (Std Hrs × Std VOH Rate)
+Efficiency of the allocation base (e.g., labor)
+🚨 Investigate labor/machine bottlenecks, training, and material quality.
+FOH Spending
+Actual FOH – Budgeted FOH
+Expenditure control of fixed costs
+🚨 Audit facility leases, insurance, property taxes, and depreciation.
+FOH Volume
+Budgeted FOH – (Std Hrs × Std FOH Rate)
+Capacity Utilization (Production vs. Denominator)
+🚨 Review sales demand, market share, and production scheduling.
+Key Formulas & Calculation Logic
+Concept
+Formula
+Application
+Exam Shortcut
+Applied VOH
+Standard Hours Allowed × Std VOH Rate
+Overhead attached to WIP inventory
+Always use Standard Hours for Actual Output, never actual hours.
+Applied FOH
+Standard Hours Allowed × Std FOH Rate
+Overhead attached to WIP inventory
+Std FOH Rate = Budgeted FOH ÷ Denominator Hours.
+VOH Efficiency
+(Actual Hrs – Std Hrs Allowed) × Std VOH Rate
+Isolates base inefficiency
+Mathematically equals: Labor Efficiency Variance × Std VOH Rate.
+FOH Volume
+Budgeted FOH – Applied FOH
+Isolates capacity under/over-utilization
+If Std Hrs > Denominator Hrs → Variance is Favorable.
+Total OH Variance
+Actual Total OH – Total Applied OH
+Overall overhead control
+Must equal the sum of all 4 individual variances.
+Diagnostic Reasoning Table: Overhead Variance Patterns
+Observation
+Possible Managerial Explanation
+Action/Recommendation
+Favorable VOH Spending, Unfavorable VOH Efficiency
+Cheap indirect materials were bought, but they caused machine jams or required more labor hours to use.
+Evaluate Total Cost of Ownership (TCO); do not buy cheap indirect supplies if they disrupt production flow.
+Favorable FOH Volume, Declining Inventory Turnover
+Intentional overproduction to absorb fixed costs into inventory and inflate net income.
+Investigate production schedules; align manufacturing with actual sales orders; adjust bonus metrics to penalize excess inventory buildup.
+Unfavorable FOH Spending, Favorable FOH Volume
+Fixed costs spiked (e.g., emergency equipment rental), but production volume was high enough to absorb it.
+Review capital expenditure approval processes; ensure emergency rentals are justified by actual production needs.
+Unfavorable VOH Efficiency, Favorable Labor Efficiency
+The allocation base is Machine Hours, not Labor. Machines ran slower than standard, but workers were highly efficient monitoring them.
+Verify the chosen allocation base; if labor and machine efficiency decouple, consider Activity-Based Costing (ABC).
+Memory Aid: "S-E-S-V" (The 4 Variances)
+Spending (Variable) = Price of VOH
+Efficiency (Variable) = Speed of the Base (Labor/Machine)
+Spending (Fixed) = Price of FOH
+Volume (Fixed) = Capacity Utilization
+Exam Logic Shortcuts:
+VOH Efficiency is never about how well you managed the electricity bill; it is about how well you managed the hours worked.
+FOH Volume is never a cost control variance; it is strictly a production volume/capacity variance.
+Denominator Hours are used only to calculate the Predetermined Overhead Rate (POR) and the Budgeted FOH. They are never used in the efficiency or volume variance formulas directly (those use Standard Hours Allowed).
+Favorable FOH Volume can be a red flag for earnings management if inventory levels are rising disproportionately to sales.
+━━━━━━━━━━━━━━━━━━━━━━
+🟣 Worked Example (Very Important) Scenario:
+Apex Manufacturing uses direct labor hours (DLH) as its allocation base for overhead. The static budget for 2024 was based on a denominator capacity of 10,000 DLH.
+Budgeted Data: Variable OH = $20,000 ($2.00/DLH); Fixed OH = $50,000 ($5.00/DLH). Total POR = $7.00/DLH.
+Actual 2024 Results:
+Production: 2,100 units. Standard time allowed is 5 DLH per unit.
+Actual DLH worked: 10,800 hours.
+Actual Variable OH incurred: $22,500.
+Actual Fixed OH incurred: $52,000.
+Required:
+Calculate the Standard Hours Allowed (SHA) for actual production.
+Calculate the four individual overhead variances (VOH Spending, VOH Efficiency, FOH Spending, FOH Volume).
+Calculate the Total Overhead Variance and verify it matches the sum of the four variances.
+Provide the managerial action triggers for the unfavorable variances identified.
+Step-by-Step Solution
+Step 1: Calculate Standard Hours Allowed (SHA)
+SHA = Actual Units Produced × Standard Hours per Unit
+SHA = 2,100 units × 5 DLH/unit = 10,500 DLH
+Step 2: Calculate the Four Variances
+Note: We need three key hour/amount benchmarks: Actual VOH/FOH, Budgeted VOH based on Actual Hours, and Applied OH based on Standard Hours.
+Actual VOH = $22,500
+Budgeted VOH (Actual Hrs) = 10,800 hrs × $2.00 = $21,600
+Applied VOH (Std Hrs) = 10,500 hrs × $2.00 = $21,000
+Actual FOH = $52,000
+Budgeted FOH (Static) = $50,000
+Applied FOH (Std Hrs) = 10,500 hrs × $5.00 = $52,500
+VOH Spending Variance: Actual VOH – Budgeted VOH (Actual Hrs) = $22,500 – $21,600 = $900 Unfavorable (U)
+VOH Efficiency Variance: Budgeted VOH (Actual Hrs) – Applied VOH = $21,600 – $21,000 = $600 Unfavorable (U)
+FOH Spending Variance: Actual FOH – Budgeted FOH = $52,000 – $50,000 = $2,000 Unfavorable (U)
+FOH Volume Variance: Budgeted FOH – Applied FOH = $50,000 – $52,500 = $2,500 Favorable (F) (Because 10,500 SHA > 10,000 Denominator Hrs)
+Step 3: Total Overhead Variance & Verification
+Total Actual OH = $22,500 (V) + $52,000 (F) = $74,500
+Total Applied OH = $21,000 (V) + $52,500 (F) = $73,500
+Total OH Variance = $74,500 – $73,500 = $1,000 Unfavorable (U) Verification: $900 U + $600 U + $2,000 U + $2,500 F = $1,000 U. The math holds perfectly.
+Step 4: Managerial Action Triggers
+VOH Spending ($900 U): 🚨 Trigger: Investigate why indirect materials or utilities cost more than the $2.00/hr standard. Check for waste, leaks, or rate hikes from utility providers.
+VOH Efficiency ($600 U): 🚨 Trigger: Workers took 10,800 hours but should have taken 10,500 hours. Investigate factory floor bottlenecks, machine downtime, or worker fatigue.
+FOH Spending ($2,000 U): 🚨 Trigger: Fixed costs exceeded the $50,000 budget. Audit the factory lease, insurance premiums, and property tax bills to find the $2,000 overrun.
+FOH Volume ($2,500 F): ⚠️ Trigger: Production (10,500 hrs) exceeded denominator capacity (10,000 hrs). While this looks good, verify that the 2,100 units produced were actually demanded by sales. If inventory is piling up, this is a red flag for overproduction to manipulate net income.
+✅ Key Takeaway: Overhead variances require strict adherence to the allocation base. The VOH Efficiency variance mirrors labor efficiency, while the FOH Volume variance is a pure capacity utilization metric, not a cost control metric.
+━━━━━━━━━━━━━━━━━━━━━━
+🔴 Common Mistakes
+❌ Mistake
+✅ Correction
+Why It Happens
+Using Actual Hours to calculate Applied Overhead
+Applied OH always uses Standard Hours Allowed for actual output.
+Confusing the budgeting phase (actual hours) with the product costing phase (standard hours).
+Treating FOH Volume Variance as a cost control issue
+FOH Volume measures capacity utilization, not spending control.
+Misinterpreting the word "variance" as always meaning "someone spent too much money."
+Using the Denominator Hours in the Efficiency formula
+Efficiency uses Actual Hours vs. Standard Hours Allowed. Denominator hours are only for the POR.
+Mixing up the static budget capacity with the flexible budget capacity.
+Assuming a Favorable FOH Volume Variance is always good
+It may indicate unethical overproduction to hide fixed costs in inventory.
+Failing to link the variance to inventory turnover and sales demand.
+Calculating VOH Efficiency using Actual VOH rates
+VOH Efficiency uses the Standard VOH Rate to isolate the time difference.
+Forgetting that variances must isolate one variable (time) by holding the other (price) constant.
+━━━━━━━━━━━━━━━━━━━━━━
+🟠 Exam Strategy & Tips
+CMA overhead variance questions are highly computational and require careful mapping of the "Actual vs. Budgeted vs. Applied" matrix. Distractors frequently swap actual and standard hours or misclassify the FOH Volume variance.
+If you see this phrasing, think this:
+Exam Phrasing
+What It's Really Asking
+Your Answer
+"Variable overhead efficiency variance"
+Root cause identification
+Driven by the efficiency of the allocation base (e.g., direct labor or machine hours), not VOH spending.
+"Fixed overhead volume variance is favorable"
+Capacity & Ethical implication
+Production exceeded denominator capacity. Check for inventory buildup/overproduction.
+"Denominator level of activity"
+POR calculation base
+Used only to calculate the Predetermined Overhead Rate and Budgeted FOH.
+"Total applied overhead"
+Inventory valuation
+Standard Hours Allowed × Total Predetermined Overhead Rate.
+"Manager responsible for VOH Efficiency"
+Responsibility accounting
+Production Manager (controls the floor efficiency/labor hours).
+Computation Shortcuts:
+VOH Spending = Actual VOH – (Actual Hrs × Std VOH Rate)
+VOH Efficiency = (Actual Hrs – Std Hrs) × Std VOH Rate
+FOH Spending = Actual FOH – Budgeted FOH
+FOH Volume = Budgeted FOH – (Std Hrs × Std FOH Rate)
+Elimination Strategy:
+If an answer calculates Applied Overhead using Actual Hours, eliminate.
+If it attributes the FOH Volume variance to the purchasing department, eliminate.
+If it calculates VOH Efficiency using Actual VOH incurred, eliminate.
+Time Management:
+Set up a 3-column table on scratch paper: Actual | Budgeted (Flex) | Applied (Std). Fill in the dollar amounts for VOH and FOH separately. This visual map prevents 99% of formula errors.
+Most Students Fail Because They:
+Use Denominator Hours instead of Standard Hours Allowed when calculating Applied Overhead.
+Misinterpret the VOH Efficiency Variance as a measure of utility/indirect material waste.
+Fail to recognize that a Favorable FOH Volume Variance can be a symptom of destructive overproduction.
+Miscalculate the Predetermined Overhead Rate by using actual costs instead of budgeted costs.
+━━━━━━━━━━━━━━━━━━━━━━
+🧠 Memory Aids & Shortcuts
+The 4-Way Map: "Variable gets Spending & Efficiency; Fixed gets Spending & Volume."
+The Base Trap: "VOH Efficiency is just Labor/Machine Efficiency in disguise."
+The Capacity Rule: "FOH Volume = Budgeted Capacity vs. Actual Production."
+Managerial Shortcut:
+Spending = "Did we pay the right price?"
+Efficiency = "Did we use the right amount of time?"
+Volume = "Did we use the factory's capacity?"
+━━━━━━━━━━━━━━━━━━━━━━
+🟢 Quick Check (Self-Test)
+Q1 (Conceptual): The variable overhead efficiency variance is most closely related to which of the following variances?
+A) Variable overhead spending variance
+B) Direct material quantity variance
+C) Direct labor efficiency variance
+D) Fixed overhead volume variance
+✅ Answer: C Explanation: The VOH efficiency variance measures the difference between actual hours worked and standard hours allowed, multiplied by the standard VOH rate. If the allocation base is direct labor hours, this variance is mathematically identical to the direct labor efficiency variance multiplied by the VOH rate. It measures the efficiency of the base, not the overhead itself.
+Q2 (Computational): A company has a denominator capacity of 50,000 machine hours. Budgeted fixed overhead is $100,000. The standard fixed overhead rate is $2.00 per machine hour. If actual production required 45,000 standard machine hours, what is the fixed overhead volume variance?
+A) $10,000 Favorable
+B) $10,000 Unfavorable
+C) $5,000 Favorable
+D) $5,000 Unfavorable
+✅ Answer: B Explanation: Applied FOH = 45,000 std hrs × $2.00 = $90,000. Budgeted FOH = $100,000. FOH Volume Variance = Budgeted FOH ($100,000) – Applied FOH ($90,000) = $10,000 Unfavorable. Because the company produced less than its denominator capacity, it failed to absorb all of its budgeted fixed costs into inventory.
+Q3 (Managerial Interpretation): A division manager reports a massive Favorable Fixed Overhead Volume Variance at the end of the year. However, the company's inventory turnover ratio has dropped significantly, and ending finished goods inventory has doubled. What is the most likely explanation?
+A) The factory achieved unprecedented operational efficiency and reduced waste.
+B) The manager intentionally overproduced to absorb fixed costs into inventory, artificially inflating current-period net income.
+C) The purchasing department negotiated a highly favorable long-term lease for the factory.
+D) Sales demand exceeded all forecasts, requiring maximum capacity utilization.
+✅ Answer: B Explanation: A favorable FOH volume variance means production exceeded denominator capacity. However, if inventory is piling up and turnover is dropping, it indicates that the goods produced are not being sold. The manager likely overproduced to shift fixed costs off the income statement and onto the balance sheet (inventory), a classic earnings management tactic.
+Q4 (Scenario/Application): Which of the following variances should primarily trigger a review of the factory's utility meters and indirect material purchase prices?
+A) Variable overhead spending variance
+B) Variable overhead efficiency variance
+C) Fixed overhead spending variance
+D) Fixed overhead volume variance
+✅ Answer: A Explanation: The VOH spending variance isolates the price paid for variable overhead resources and the physical consumption of those resources (waste). Unfavorable variances here directly trigger audits of utility rates, meter leaks, and indirect material procurement.
+Q5 (Mini-Essay/TBS Style): Apex Corp.'s plant manager is evaluated and bonused based on divisional net income under absorption costing. In Q4, the plant manager orders a massive production run of slow-moving products, resulting in a $500,000 Favorable Fixed Overhead Volume Variance and a significant boost to Q4 net income. As the CMA, how would you analyze this situation, and what structural changes would you recommend to the performance evaluation system?
+✅ Model Answer:
+Analysis: The plant manager has exploited the mechanics of absorption costing. By overproducing, the manager allocated more fixed overhead to ending inventory (an asset) rather than to Cost of Goods Sold (an expense). This artificially inflates Q4 net income and secures their bonus, but it ties up cash in unsold inventory, increases holding costs, and risks future obsolescence.
+Ethical Concern: This violates the spirit of performance evaluation, as the profit increase is driven by accounting manipulation, not genuine market demand or operational excellence.
+Structural Recommendations:
+Change the Costing Method for Internal Reporting: Evaluate divisional performance using Variable (Marginal) Costing for internal management reports. Under variable costing, all fixed overhead is expensed in the period incurred, completely eliminating the FOH Volume Variance and removing the incentive to overproduce.
+Adjust Bonus Metrics: Tie the plant manager's bonus to Inventory Turnover and Days Sales in Inventory (DSI) metrics, penalizing them for building excess, un-sold inventory.
+Implement Non-GAAP Adjustments: If absorption costing must be used externally, internally deduct the favorable FOH Volume Variance from the division's operating income before calculating bonus payouts.
+━━━━━━━━━━━━━━━━━━━━━━
+🟣 Scenario-Based Application Scenario:
+TechGrow Inc. manufactures high-end server racks. The factory operates on a standard costing system. In Q3, a major supply chain disruption causes a shortage of direct materials, halting the production line for two weeks. At the end of the quarter, the CMA reviews the overhead variances and notes:
+VOH Spending Variance: $2,000 Favorable
+VOH Efficiency Variance: $45,000 Unfavorable
+FOH Spending Variance: $0
+FOH Volume Variance: $60,000 Unfavorable
+Managerial Analysis & Decision Impact:
+Diagnosing the Chain Reaction: The supply chain disruption (lack of materials) caused the production line to stop.
+VOH Spending (F): Because machines were idle, the factory consumed less electricity and indirect supplies than budgeted.
+VOH Efficiency (U): Workers were paid for their time (or machines were scheduled), but zero units were produced, resulting in a massive waste of the allocation base.
+FOH Volume (U): Because production halted, actual output plummeted far below the denominator capacity, leaving massive amounts of fixed overhead (rent, depreciation) unabsorbed and expensed immediately.
+Strategic Takeaway: The CMA must communicate to the executive board that these variances are not the result of poor factory management or wasteful spending. They are the direct financial footprint of a systemic supply chain failure.
+Action Plan: The CMA should recommend isolating these variances as "Supply Chain Disruption Exceptions" rather than penalizing the plant manager's performance evaluation. Furthermore, the CMA should use the $60,000 FOH Volume Variance as quantitative justification to invest in supply chain resilience (e.g., dual-sourcing critical materials or increasing safety stock), proving that the cost of resilience is lower than the cost of idle capacity.
+━━━━━━━━━━━━━━━━━━━━━━
+🟢 Final Summary Table
+Concept
+Key Point
+Formula / Logic
+Managerial Action Trigger (If U)
+VOH Spending
+Price & consumption of VOH resources
+Actual VOH – (Actual Hrs × Std Rate)
+🚨 Review utility rates, indirect material prices, waste.
+VOH Efficiency
+Efficiency of the allocation base
+(Actual Hrs – Std Hrs) × Std VOH Rate
+🚨 Investigate labor/machine bottlenecks, training, material quality.
+FOH Spending
+Expenditure control of fixed costs
+Actual FOH – Budgeted FOH
+🚨 Audit leases, insurance, property taxes, depreciation.
+FOH Volume
+Capacity Utilization (Not cost control)
+Budgeted FOH – (Std Hrs × Std FOH Rate)
+🚨 Review sales demand, market share, production scheduling.
+Total OH Variance
+Overall overhead absorption
+Actual Total OH – Applied Total OH
+Sum of the 4 variances; dictates COGS adjustment.

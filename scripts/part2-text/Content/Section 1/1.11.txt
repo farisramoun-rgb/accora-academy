@@ -1,0 +1,298 @@
+﻿1.11 Inventory & Asset Analysis
+━━━━━━━━━━━━━━━━━━━━━━
+🟢 Learning Objective
+By the end of this topic, you will be able to:
+Analyze the financial statement effects of different inventory valuation methods (FIFO, LIFO, Weighted-Average), particularly in inflationary environments.
+Apply the Lower of Cost or Net Realizable Value (LCNRV) rule to ensure inventory is not overstated on the balance sheet.
+Execute the two-step asset impairment test under U.S. GAAP and contrast it with the one-step recoverable amount test under IFRS.
+Calculate the financial impact of inventory write-downs and asset impairment losses on key metrics like Net Income, Total Assets, and Return on Assets (ROA).
+Recognize high-frequency CMA exam traps involving the confusion of U.S. GAAP and IFRS impairment rules, the misuse of discounted cash flows in the U.S. GAAP recoverability test, and the assumption that LIFO is universally permitted.
+Duration: 18 minutes | Difficulty: [Medium]
+━━━━━━━━━━━━━━━━━━━━━━
+🟡 Concept Explanation
+What is this topic and why does it matter?
+You already know from Topic 1.8 that aggressive accounting can distort earnings. Two of the most common areas where management can subtly (or overtly) manipulate the balance sheet and income statement are inventory valuation and asset impairment.
+Inventory valuation dictates how costs flow to the Income Statement (COGS) versus the Balance Sheet (Ending Inventory). Asset impairment ensures that long-lived assets are not carried on the books at values higher than what the company can actually recover from them.
+💡 Analogy: The Grocery Store vs. The Cracked PhoneThink of Inventory Valuation like a grocery store. If milk prices are rising, selling the oldest milk first (FIFO) means your Cost of Goods Sold reflects the older, cheaper prices, making your profit look higher. Selling the newest milk first (LIFO) means your COGS reflects the newer, expensive prices, making your profit look lower (but saving you on taxes).
+Think of Asset Impairment like dropping your smartphone and cracking the screen. The phone’s "book value" might still be $800, but its actual "fair value" is now $300. Accounting rules require you to admit the loss and write the asset down to $300 immediately. You can't pretend it's still worth $800.
+Deep Dive: Inventory Valuation Effects
+The choice of inventory method has a cascading effect on the financial statements, especially when prices are changing.
+In an Inflationary Environment (Rising Prices):
+FIFO (First-In, First-Out): Assigns older, cheaper costs to COGS. Result: Higher Net Income, Higher Taxes, Higher Ending Inventory.
+LIFO (Last-In, First-Out): Assigns newer, expensive costs to COGS. Result: Lower Net Income, Lower Taxes, Lower Ending Inventory.
+LCNRV Rule: Inventory must be reported at the lower of its historical cost or its Net Realizable Value (Estimated Selling Price minus Costs to Complete and Sell). This is a conservative principle that prevents companies from carrying obsolete or damaged goods at inflated values.
+Concept: Asset Impairment Analysis
+An impairment occurs when the carrying amount (book value) of a long-lived asset exceeds its recoverable value. The rules differ significantly between U.S. GAAP and IFRS, making this a prime testing area.
+U.S. GAAP (Two-Step Process for assets held and used):
+Step 1: Recoverability Test. Compare the asset's Carrying Amount to the sum of its Undiscounted Future Cash Flows. If Carrying Amount > Undiscounted Cash Flows, the asset is impaired. (If not, stop. No impairment).
+Step 2: Measurement. If impaired, the Impairment Loss = Carrying Amount - Fair Value.
+IFRS (One-Step Process):
+Compare Carrying Amount to the Recoverable Amount. The Recoverable Amount is the higher of (1) Fair Value less costs to sell, or (2) Value in Use (Present Value of future cash flows). If Carrying Amount > Recoverable Amount, recognize the impairment loss immediately.
+🎯 Exam Trap: The "Discounted Cash Flow" Trap in U.S. GAAPThe CMA exam will describe a U.S. GAAP impairment scenario and provide both discounted and undiscounted cash flow figures. Your instinct will be to use the discounted (Present Value) figure because it's more "accurate." Do not do this. U.S. GAAP Step 1 strictly requires undiscounted cash flows for the recoverability test. Using discounted cash flows here is a fatal error.
+✅ Insight: The "LIFO Conformity Rule"Under U.S. tax law, if a company uses LIFO for tax reporting (to get the tax benefit of lower income), it must also use LIFO for its external financial reporting. This is why many U.S. companies stick with LIFO despite the lower reported Net Income. Note: LIFO is strictly prohibited under IFRS.
+From a Managerial Decision-Making Perspective:
+Tax Strategy vs. Earnings Presentation: Management must weigh the cash flow benefit of lower taxes (LIFO) against the desire to report higher earnings to shareholders (FIFO).
+Capital Allocation: Recognizing an impairment loss is a painful but necessary admission that a past capital investment failed. It frees the company from carrying "ghost assets" and allows for a realistic assessment of future ROA.
+Covenant Compliance: Large inventory write-downs or asset impairments reduce Total Equity and Net Income, which can trigger violations of debt covenants (e.g., Debt-to-Equity ratios).
+Why the CMA Tests This Foundation:
+Management accountants must ensure that asset valuations reflect economic reality, not just historical accounting entries. A common real-world trap is a company that refuses to write down obsolete inventory or impaired machinery because it would "hurt this quarter's earnings," ultimately leading to a massive, catastrophic restatement later.
+This topic directly connects to:
+Quality of Earnings (1.8): Delaying inventory write-downs or impairment losses is a classic aggressive accounting tactic.
+Ratio Analysis (1.2 & 1.3): Inventory and asset values directly impact Current Ratio, Asset Turnover, and ROA.
+IFRS vs. U.S. GAAP (1.14): The differing impairment and inventory rules are a major focus of cross-border financial analysis.
+━━━━━━━━━━━━━━━━━━━━━━
+🔵 Core Framework / Formula / Logic
+Inventory Valuation Effects Matrix (Inflationary Environment)
+Metric
+FIFO (First-In, First-Out)
+LIFO (Last-In, First-Out)
+Cost of Goods Sold (COGS)
+Lower (uses older, cheaper costs)
+Higher (uses newer, expensive costs)
+Net Income
+Higher
+Lower
+Income Tax Expense
+Higher
+Lower
+Ending Inventory (Balance Sheet)
+Higher (newer, expensive costs remain)
+Lower (older, cheaper costs remain)
+Operating Cash Flow
+Lower (due to higher tax payments)
+Higher (due to lower tax payments)
+Note: In a deflationary environment, all these effects are exactly reversed.
+Asset Impairment Matrix: U.S. GAAP vs. IFRS
+Feature
+U.S. GAAP (Assets Held and Used)
+IFRS (IAS 36)
+Framework
+Two-Step Process
+One-Step Process
+Step 1: Trigger/Test
+Carrying Amount > Undiscounted Future Cash Flows
+Carrying Amount > Recoverable Amount
+Recoverable Amount Def.
+N/A
+Higher of: (1) Fair Value less costs to sell, OR (2) Value in Use (Discounted CF)
+Step 2: Measurement
+Impairment Loss = Carrying Amount - Fair Value
+Impairment Loss = Carrying Amount - Recoverable Amount
+Reversal of Impairment
+Prohibited for assets held and used.
+Permitted if economic conditions improve (up to original carrying amount).
+Key Formulas & Calculation Logic
+Concept
+Formula
+Application
+Exam Shortcut
+Net Realizable Value (NRV)
+Estimated Selling Price - Costs to Complete and Sell
+Used for LCNRV inventory valuation.
+If NRV < Cost, write down inventory. Loss hits COGS or a separate expense line.
+U.S. GAAP Impairment Loss
+Carrying Amount - Fair Value
+Only calculated if Step 1 (Undiscounted CF test) is failed.
+Never use Discounted CF for U.S. GAAP Step 1.
+IFRS Impairment Loss
+Carrying Amount - Recoverable Amount
+Single step. Compare to the higher of FV less costs to sell or Value in Use.
+"Recoverable Amount" is the keyword for IFRS.
+Diagnostic Reasoning Table: Valuation Patterns
+Observation
+Possible Managerial Explanation
+Action/Recommendation
+FIFO company in inflation reports record profits, but cash flow is tight
+High tax burden is draining cash; inventory is tying up capital.
+Evaluate LIFO election for tax savings, or improve inventory turnover.
+U.S. GAAP company refuses to write down obsolete inventory
+Management is trying to avoid hitting Net Income and violating debt covenants.
+Enforce LCNRV rule; calculate the NRV and book the necessary write-down.
+IFRS company reverses a prior year's impairment loss
+Economic conditions improved, increasing the asset's recoverable amount.
+Verify the new cash flow projections are realistic and not manipulated.
+Memory Aid: "F-L-U" & "U-I"
+FIFO = Fake (Higher) Income in inflation.
+LIFO = Lower Income (but saves Taxes).
+Undiscounted for U.S. GAAP Step 1.
+IFRS = Immediate one-step test (and allows reversals).
+Exam Logic Shortcuts:
+If the question specifies U.S. GAAP impairment, immediately look for the word "Undiscounted" for the recoverability test.
+If the question asks about inventory in an inflationary period and wants the method that minimizes taxes, the answer is always LIFO.
+If a question mentions "Value in Use," it is an IFRS question. U.S. GAAP does not use this term for impairment.
+━━━━━━━━━━━━━━━━━━━━━━
+🟣 Worked Example (Very Important)
+Scenario: Apex Manufacturing is analyzing its financial statements for the year ended December 31. The company operates in an inflationary environment.
+Part 1: Inventory Apex has 1,000 units of a specific component in ending inventory.
+Beginning Inventory: 0 units.
+Purchase 1 (Jan): 600 units @ $10/unit.
+Purchase 2 (Nov): 400 units @ $15/unit.
+Units Sold during the year: 500 units.
+Current Net Realizable Value (NRV) per unit: $12.
+Part 2: Asset Impairment (U.S. GAAP) Apex owns a specialized machine with a Carrying Amount (Book Value) of $200,000. Due to a decline in market demand, management estimates the machine will generate Undiscounted future cash flows of $180,000. The machine's current Fair Value is $150,000.
+Required:
+Calculate the Ending Inventory value and COGS under both FIFO and LIFO. Apply the LCNRV rule to the FIFO ending inventory.
+Determine if the machine is impaired under U.S. GAAP. If so, calculate the impairment loss.
+Step-by-Step Solution
+Step 1: Inventory Valuation
+FIFO:
+COGS (500 units): All from Jan purchase = 500 × $10 = $5,000
+Ending Inventory (500 units): 100 units @ $10 (from Jan) + 400 units @ $15 (from Nov) = $1,000 + $6,000 = $7,000
+LCNRV Check: FIFO Ending Inventory Cost = $7,000. NRV = 500 units × $12 = $6,000. Since NRV ($6,000) < Cost ($7,000), inventory must be written down to $6,000. A $1,000 loss is recognized.
+LIFO:
+COGS (500 units): All from Nov purchase = 400 × $15 + 100 × $10 = $6,000 + $1,000 = $7,000
+Ending Inventory (500 units): All from Jan purchase = 500 × $10 = $5,000
+LCNRV Check: LIFO Ending Inventory Cost = $5,000. NRV = $6,000. Cost is lower, so inventory remains at $5,000.
+Step 2: U.S. GAAP Asset Impairment
+Step 1: Recoverability Test. Compare Carrying Amount ($200,000) to Undiscounted Future Cash Flows ($180,000).
+Since $200,000 > $180,000, the asset is impaired. (We proceed to Step 2).
+Step 2: Measurement. Impairment Loss = Carrying Amount ($200,000) - Fair Value ($150,000) = $50,000.
+Journal Entry: Debit Impairment Loss $50,000; Credit Accumulated Depreciation (or the Asset directly) $50,000. The new carrying amount is $150,000.
+🎯 Exam Trap: The "LCNRV Application" TrapNotice that for FIFO, we applied the LCNRV rule to the total ending inventory value ($7,000 cost vs. $6,000 NRV), resulting in a write-down. For LIFO, the cost ($5,000) was already lower than NRV ($6,000), so no write-down was needed. LIFO's conservative nature sometimes naturally satisfies LCNRV, but you must always check.
+✅ Key Takeaway: In inflation, LIFO yields higher COGS and lower taxes, but FIFO yields higher reported profits. However, conservative accounting rules like LCNRV and Impairment will always force write-downs if economic reality dictates, regardless of the inventory method chosen.
+━━━━━━━━━━━━━━━━━━━━━━
+🔴 Common Mistakes
+❌ Mistake
+✅ Correction
+Why It Happens
+Using Discounted Cash Flows for U.S. GAAP Step 1 impairment test.
+U.S. GAAP Step 1 strictly uses Undiscounted Future Cash Flows.
+Assuming "Present Value" is always the correct, more rigorous metric.
+Assuming LIFO is allowed under IFRS.
+LIFO is strictly prohibited under IFRS.
+Generalizing U.S. GAAP rules to international standards.
+Applying the LCNRV rule to LIFO inventory when Cost is already lower than NRV.
+Only write down inventory if NRV is strictly less than Cost.
+Forcing a write-down when the conservative LIFO method already resulted in a lower value.
+Believing U.S. GAAP allows the reversal of impairment losses for held assets.
+U.S. GAAP prohibits the reversal of impairment losses for assets held and used.
+Confusing U.S. GAAP with IFRS, which permits reversals if conditions improve.
+Calculating U.S. GAAP impairment loss as Carrying Amount - Undiscounted CF.
+Impairment Loss = Carrying Amount - Fair Value.
+Mixing up the metric used in Step 1 (Undiscounted CF) with the metric used in Step 2 (Fair Value).
+━━━━━━━━━━━━━━━━━━━━━━
+🟠 Exam Strategy & Tips
+CMA questions on this topic will test your ability to calculate inventory values under different methods, apply LCNRV, or execute the impairment test. Distractors frequently mix up U.S. GAAP and IFRS rules or use the wrong cash flow metric.
+If you see this phrasing, think this:
+Exam Phrasing
+What It's Really Asking
+Your Answer
+"In an inflationary environment, minimize tax liability"
+Identify the inventory method
+LIFO
+"U.S. GAAP recoverability test"
+Identify the correct cash flow metric
+Undiscounted Future Cash Flows
+"Higher of Fair Value less costs to sell or Value in Use"
+Identify the framework/metric
+IFRS Recoverable Amount
+"Inventory market value drops below cost"
+Identify the required action
+Apply Lower of Cost or Net Realizable Value (LCNRV)
+"Economic conditions improve for a previously impaired asset (U.S. GAAP)"
+Identify the accounting treatment
+No reversal allowed. Asset remains at impaired value.
+Computation Shortcuts:
+FIFO in Inflation: COGS = Old/Cheap. Ending Inv = New/Expensive.
+LIFO in Inflation: COGS = New/Expensive. Ending Inv = Old/Cheap.
+U.S. GAAP Impairment: Step 1: Is Book Value > Undiscounted CF? If yes, Step 2: Loss = Book Value - Fair Value.
+Elimination Strategy:
+If an answer choice uses LIFO for an IFRS-based company, eliminate it immediately.
+If a U.S. GAAP impairment question uses Discounted Cash Flows for the Step 1 recoverability test, eliminate it.
+If an answer choice suggests reversing a U.S. GAAP impairment loss due to market recovery, eliminate it.
+Time Management: When faced with an impairment question, immediately write "Step 1: Undiscounted CF" and "Step 2: Fair Value" on your scratch paper. This prevents you from grabbing the wrong number from the problem description.
+Most Students Fail Because They:
+Use Discounted Cash Flows for the U.S. GAAP Step 1 recoverability test.
+Forget to apply the LCNRV rule after calculating the initial FIFO/LIFO ending inventory.
+Confuse the measurement step of U.S. GAAP impairment (Fair Value) with the trigger step (Undiscounted CF).
+Assume LIFO is a globally accepted accounting principle.
+━━━━━━━━━━━━━━━━━━━━━━
+🧠 Memory Aids & Shortcuts
+The Inflation Mantra: "FIFO = Fake High Income. LIFO = Lower Income, Lower Taxes."
+The U.S. GAAP Impairment Rule: "Step 1: Undiscounted (The Trigger). Step 2: Fair Value (The Loss)."
+The IFRS Impairment Rule: "One step: Recoverable Amount (Higher of FV less costs to sell or Value in Use)."
+The LCNRV Check: "Cost vs. NRV. Pick the pessimist's number."
+Managerial Shortcut:
+Want to save on taxes in inflation? LIFO.
+Want to show higher profits to investors? FIFO.
+Asset is broken or obsolete? Impair it immediately.
+━━━━━━━━━━━━━━━━━━━━━━
+🟢 Quick Check (Self-Test)
+Q1 (Conceptual): In a period of rising prices, which of the following statements is true regarding a company that uses LIFO compared to a company that uses FIFO? A) LIFO will report higher Net Income and higher Ending Inventory. B) LIFO will report lower Net Income and lower Ending Inventory. C) LIFO will report higher Operating Cash Flow due to higher Net Income. D) LIFO is required under both U.S. GAAP and IFRS.
+✅ Answer: B Explanation: In an inflationary environment, LIFO assigns the most recent, higher costs to COGS, resulting in lower Net Income and lower taxes. It also leaves the older, cheaper costs in Ending Inventory, resulting in a lower balance sheet value. LIFO is prohibited under IFRS (D is wrong).
+Q2 (Computational): A U.S. GAAP company has a machine with a carrying amount of $500,000. The estimated undiscounted future cash flows are $480,000, and the discounted future cash flows (Value in Use) are $450,000. The fair value of the machine is $460,000. What is the impairment loss? A) $0 B) $20,000 C) $40,000 D) $50,000
+✅ Answer: C Explanation: Step 1 (Recoverability): Carrying Amount ($500,000) > Undiscounted CF ($480,000). The asset is impaired. Step 2 (Measurement): Impairment Loss = Carrying Amount ($500,000) - Fair Value ($460,000) = $40,000. (Note: The discounted CF of $450,000 is a distractor and is not used in U.S. GAAP impairment testing).
+Q3 (Managerial Interpretation): A company's inventory has a historical cost of $100,000. Due to a sudden technological shift, the estimated selling price of the inventory is now $90,000, and it will cost $5,000 to prepare the goods for sale. What is the correct balance sheet value for this inventory under the LCNRV rule? A) $100,000 B) $95,000 C) $90,000 D) $85,000
+✅ Answer: D Explanation: Net Realizable Value (NRV) = Estimated Selling Price ($90,000) - Costs to Complete and Sell ($5,000) = $85,000. Under LCNRV, inventory is reported at the lower of Cost ($100,000) or NRV ($85,000). Therefore, the correct value is $85,000, and a $15,000 write-down is required.
+Q4 (Scenario/Application): An IFRS-reporting company previously recognized a $50,000 impairment loss on a piece of manufacturing equipment. Due to a sudden surge in market demand, the equipment's recoverable amount now exceeds its current carrying amount by $30,000. How should the company account for this under IFRS? A) No reversal is permitted under any circumstances. B) Reverse the impairment loss by $30,000, increasing Net Income. C) Reverse the impairment loss by $50,000 to restore the original carrying amount. D) Record the $30,000 increase as a revaluation surplus in Other Comprehensive Income (OCI).
+✅ Answer: B Explanation: Unlike U.S. GAAP, IFRS permits the reversal of impairment losses for assets held and used if there is an indication that the impairment has decreased. The reversal is recognized in Net Income, up to the amount of the new recoverable amount (capped at what the carrying amount would have been had no impairment been recognized).
+Q5 (Mini-Essay/TBS Style): TechGrow Inc. uses FIFO for inventory valuation and U.S. GAAP for financial reporting. The CFO is concerned that a recent economic downturn will cause Net Income to drop significantly. To "smooth" earnings, the CFO proposes two actions: (1) Delaying the write-down of $200,000 in obsolete inventory until next year, and (2) Using discounted cash flows instead of undiscounted cash flows for the Step 1 impairment test on a struggling division, which would allow the division to pass the test and avoid a $500,000 impairment loss. As the CMA, evaluate these proposals.
+✅ Model Answer:
+Evaluate Proposal 1 (Inventory): I must reject this proposal. Under the LCNRV rule, inventory must be written down to its Net Realizable Value in the period the decline in value occurs. Delaying this write-down violates the conservatism principle and overstates current assets and Net Income, constituting aggressive accounting.
+Evaluate Proposal 2 (Impairment): I must firmly reject this proposal. U.S. GAAP explicitly requires the use of undiscounted future cash flows for the Step 1 recoverability test. Using discounted cash flows is a direct violation of U.S. GAAP (ASC 360) and would inappropriately avoid recognizing a valid impairment loss.
+Conclusion: Both proposals are attempts to manipulate earnings. As a CMA, I am obligated by the IMA Statement of Ethical Professional Practice to uphold the credibility of financial reporting. I must insist on applying LCNRV immediately and using the correct U.S. GAAP undiscounted cash flow test, escalating to the Audit Committee if the CFO persists.
+━━━━━━━━━━━━━━━━━━━━━━
+🟣 Scenario-Based Application
+Scenario: Apex Automotive is facing a severe industry shift toward electric vehicles, causing demand for its traditional combustion engine parts to plummet. The CMA is conducting a year-end asset and inventory review.
+Data reveals:
+Inventory: $2 million of specialized engine parts. Historical cost is $2M. Due to obsolescence, the estimated selling price is $800,000, and disposal costs are $100,000.
+Machinery: A dedicated assembly line with a carrying amount of $5 million. Undiscounted future cash flows are estimated at $3 million. Discounted future cash flows (Value in Use) are $2.5 million. Fair value is $2.8 million.
+The CEO argues, "If we take these write-downs, our Debt-to-Equity ratio will spike, and we might breach our bank covenants. Let's carry the assets at book value and hope the market turns around next year."
+Managerial Analysis & Decision Impact:
+The Flaw in the CEO's Logic: The CEO is prioritizing short-term covenant compliance over GAAP compliance and economic reality. Carrying assets at inflated values is a form of financial statement fraud that will only lead to a larger, more devastating collapse later.
+The Accounting Reality:
+Inventory: NRV = $800,000 - $100,000 = $700,000. Since NRV ($700k) < Cost ($2M), a $1.3 million write-down is mandatory under LCNRV.
+Machinery (U.S. GAAP): Step 1: Carrying Amount ($5M) > Undiscounted CF ($3M). Impairment is triggered. Step 2: Impairment Loss = Carrying Amount ($5M) - Fair Value ($2.8M) = $2.2 million loss. (Note: The $2.5M discounted CF is ignored for U.S. GAAP).
+Strategic Recommendation: The CMA must insist on booking the total $3.5 million in write-downs. Hiding this reality violates accounting standards and misleads stakeholders. Instead of hiding the loss, the CMA should work with the CEO to proactively approach the bank, present the realistic (post-impairment) financials, and negotiate a covenant waiver or restructuring based on the company's transition plan to electric vehicle parts.
+Diagnostic Table
+Asset / Observation
+GAAP Requirement
+Financial Statement Impact
+Obsolete Inventory ($2M Cost, $700k NRV)
+Mandatory LCNRV write-down.
+Assets ↓ $1.3M, Equity (Net Income) ↓ $1.3M.
+Impaired Machinery ($5M Book, $3M Undiscounted CF)
+U.S. GAAP 2-step test triggered. Loss = Book - FV.
+Assets ↓ $2.2M, Equity (Net Income) ↓ $2.2M.
+CEO's desire to delay write-downs
+Violates conservatism and GAAP.
+High risk of regulatory enforcement and loss of auditor trust.
+Recommended Actions:
+Execute Write-Downs: Immediately record the $1.3M inventory write-down and the $2.2M impairment loss in the current fiscal year.
+Covenant Management: Proactively engage with lenders. Banks prefer bad news early and honestly presented, rather than discovering hidden insolvency later.
+Strategic Pivot: Use the impairment as a catalyst to formally approve a strategic plan to repurpose or liquidate the obsolete assembly line and reallocate capital to growing product lines.
+This integrated analysis ensures that Apex Automotive faces its operational realities head-on, maintaining the integrity of its financial reporting and building trust with creditors through transparency, rather than deception.
+━━━━━━━━━━━━━━━━━━━━━━
+🟢 Final Summary Table
+Concept
+Key Point
+Formula / Logic
+Exam Trap
+FIFO (Inflation)
+Higher COGS? No. Higher NI and Higher Ending Inv.
+Old costs to COGS, New costs to Inventory.
+Assuming FIFO saves taxes (it doesn't, it increases them).
+LIFO (Inflation)
+Lower COGS? No. Lower NI and Lower Ending Inv.
+New costs to COGS, Old costs to Inventory.
+Assuming LIFO is allowed under IFRS (it is prohibited).
+LCNRV
+Inventory valued at lower of Cost or Net Realizable Value.
+NRV = Est. Selling Price - Costs to Complete/Sell.
+Forgetting to subtract disposal costs when calculating NRV.
+U.S. GAAP Impairment (Step 1)
+Recoverability test.
+Carrying Amount > Undiscounted Future CF.
+Using Discounted CF (Present Value) for Step 1.
+U.S. GAAP Impairment (Step 2)
+Measurement of loss.
+Loss = Carrying Amount - Fair Value.
+Subtracting Undiscounted CF instead of Fair Value.
+IFRS Impairment
+One-step test.
+Loss = Carrying Amount - Recoverable Amount (Higher of FV less costs to sell or Value in Use).
+Assuming IFRS prohibits impairment reversals (it permits them).
+LIFO Conformity Rule
+U.S. tax rule.
+If LIFO is used for taxes, it must be used for external reporting.
+Assuming a company can use FIFO for reporting and LIFO for taxes.

@@ -1,0 +1,114 @@
+[
+  {
+    "topicId": "cmv0a1t2u000i13ikpwkyh48s",
+    "conceptIndex": 0,
+    "spec": {
+      "kind": "formula",
+      "title": "Accrual Basis: Recognize When the Event Occurs, Not When Cash Moves",
+      "caption": "An expense is incurred in December but paid later. Set Payment Lag to 0 and cash and accrual agree; set it to 1+ month and December cash expense falls to zero while the accrual expense stays.",
+      "insight": "Accrual accounting recognizes expenses when incurred regardless of cash timing, aligning costs with the benefits they generate and giving a truer picture of period performance than cash timing alone.",
+      "params": [
+        { "name": "expense_amt", "label": "December Expense Incurred", "min": 1000, "max": 200000, "step": 1000, "default": 50000, "unit": "$" },
+        { "name": "payment_lag_months", "label": "Payment Lag After December", "min": 0, "max": 3, "step": 1, "default": 1, "unit": "months" }
+      ],
+      "outputs": [
+        { "name": "accrual_dec_expense", "label": "December Expense (Accrual)", "formula": "expense_amt", "precision": 0, "emphasis": true },
+        { "name": "cash_dec_expense", "label": "December Expense (Cash Paid)", "formula": "expense_amt * (1 - min(payment_lag_months, 1))", "precision": 0, "emphasis": true },
+        { "name": "timing_gap", "label": "Accrual-Cash Timing Gap", "formula": "accrual_dec_expense - cash_dec_expense", "precision": 0 }
+      ],
+      "chart": { "sweep": "expense_amt", "series": ["accrual_dec_expense", "cash_dec_expense"], "xAxisLabel": "Expense Incurred ($)", "yAxisLabel": "December Expense ($)" }
+    }
+  },
+  {
+    "topicId": "cmv0a1t2u000i13ikpwkyh48s",
+    "conceptIndex": 1,
+    "spec": {
+      "kind": "scenario",
+      "title": "Matching Principle: Match Cost to the Benefit Period",
+      "caption": "December machine maintenance of $50,000 enables January production. Compare paying in December with paying in January; the matched expense belongs with the benefit, not the payment.",
+      "insight": "Match expenses to the period of the revenues/benefits they help generate, using benefit timing (incurred, consumed, benefit received), not payment timing, so product profitability and pricing are measured correctly.",
+      "params": [
+        { "name": "maintenance_cost", "label": "Maintenance Cost", "min": 1000, "max": 200000, "step": 1000, "default": 50000, "unit": "$" },
+        { "name": "paid_in_january", "label": "Paid in January? (1=yes, 0=no)", "min": 0, "max": 1, "step": 1, "default": 1 },
+        { "name": "jan_revenue", "label": "January Revenue (illustrative)", "min": 10000, "max": 1000000, "step": 10000, "default": 200000, "unit": "$" }
+      ],
+      "outputs": [
+        { "name": "matched_dec_expense", "label": "Matched December Expense", "formula": "maintenance_cost", "precision": 0, "emphasis": true },
+        { "name": "cash_dec_expense", "label": "December Cash Paid", "formula": "maintenance_cost * (1 - paid_in_january)", "precision": 0 },
+        { "name": "jan_contribution_after_cost", "label": "January Revenue Less Maintenance", "formula": "jan_revenue - maintenance_cost", "precision": 0 }
+      ],
+      "scenarios": [
+        { "label": "Paid in January, benefit in December", "description": "Cash leaves in January, but the benefit (machine readiness) is received in December, so December accrual recognizes the $50,000 cost.", "changes": [{ "name": "paid_in_january", "value": 1 }, { "name": "maintenance_cost", "value": 50000 }] },
+        { "label": "Paid in December", "description": "Cash and benefit coincide in December: accrual and cash expense are the same, so no adjusting entry is needed.", "changes": [{ "name": "paid_in_january", "value": 0 }, { "name": "maintenance_cost", "value": 50000 }] },
+        { "label": "Larger maintenance bill", "description": "Doubling the maintenance cost doubles the accrual; January pricing must still recover the true resources consumed.", "changes": [{ "name": "paid_in_january", "value": 1 }, { "name": "maintenance_cost", "value": 100000 }] }
+      ],
+      "chart": { "sweep": "maintenance_cost", "series": ["matched_dec_expense", "cash_dec_expense"], "xAxisLabel": "Maintenance Cost ($)", "yAxisLabel": "December Expense ($)" }
+    }
+  },
+  {
+    "topicId": "cmv0a1t2u000i13ikpwkyh48s",
+    "conceptIndex": 2,
+    "spec": {
+      "kind": "formula",
+      "title": "Accrual vs Cash Basis: Performance vs Liquidity",
+      "caption": "A $100,000 project is completed in December but paid in February. Compare December revenue on each basis, then reconcile accrual income toward operating cash flow by adding back depreciation and adjusting for working-capital growth.",
+      "insight": "Accrual shows December performance ($100,000 earned) while cash shows February liquidity. Managers need both: reconcile accrual net income to operating cash flow (add back depreciation, adjust receivables, payables and inventory).",
+      "params": [
+        { "name": "earned_dec", "label": "Revenue Earned in December", "min": 10000, "max": 500000, "step": 10000, "default": 100000, "unit": "$" },
+        { "name": "collected_feb", "label": "Collected in February? (1=yes)", "min": 0, "max": 1, "step": 1, "default": 1 },
+        { "name": "depreciation_exp", "label": "Non-Cash Depreciation (illustrative)", "min": 0, "max": 100000, "step": 5000, "default": 20000, "unit": "$" },
+        { "name": "wc_increase", "label": "Working-Capital Increase (illustrative)", "min": 0, "max": 150000, "step": 5000, "default": 75000, "unit": "$" }
+      ],
+      "outputs": [
+        { "name": "accrual_dec_revenue", "label": "December Revenue (Accrual)", "formula": "earned_dec", "precision": 0, "emphasis": true },
+        { "name": "cash_dec_revenue", "label": "December Revenue (Cash)", "formula": "earned_dec * (1 - collected_feb)", "precision": 0, "emphasis": true },
+        { "name": "cfo_illustrative", "label": "Illustrative CFO Adjustment", "formula": "depreciation_exp - wc_increase", "precision": 0 }
+      ],
+      "chart": { "sweep": "earned_dec", "series": ["accrual_dec_revenue", "cash_dec_revenue"], "xAxisLabel": "Revenue Earned in December ($)", "yAxisLabel": "December Revenue ($)" }
+    }
+  },
+  {
+    "topicId": "cmv0a1t2u000i13ikpwkyh48s",
+    "conceptIndex": 3,
+    "spec": {
+      "kind": "formula",
+      "title": "Matching Mechanisms: Prepaid, Accruals, Depreciation and Deferred Revenue",
+      "caption": "Four mechanisms spread or pull recognition to the benefit period. Change the prepaid benefit months or the deferred-revenue earning period and watch the monthly recognition move.",
+      "insight": "Prepaids, accrued liabilities, depreciation/amortization and deferred revenues all operationalize matching: assets or liabilities bridge the gap when cash timing differs from benefit timing, so no period is front- or back-loaded.",
+      "params": [
+        { "name": "prepaid_amt", "label": "Prepaid Amount Paid", "min": 1000, "max": 120000, "step": 1000, "default": 24000, "unit": "$" },
+        { "name": "benefit_months", "label": "Months Benefit Is Consumed", "min": 1, "max": 24, "step": 1, "default": 12, "unit": "months" },
+        { "name": "accrued_amt", "label": "Expense Incurred, Not Yet Paid", "min": 0, "max": 100000, "step": 1000, "default": 10000, "unit": "$" },
+        { "name": "deferred_rev", "label": "Cash Received, Not Yet Earned", "min": 0, "max": 200000, "step": 5000, "default": 60000, "unit": "$" },
+        { "name": "earn_months", "label": "Months Over Which Revenue Is Earned", "min": 1, "max": 24, "step": 1, "default": 6, "unit": "months" }
+      ],
+      "outputs": [
+        { "name": "prepaid_monthly_expense", "label": "Monthly Prepaid Expense", "formula": "prepaid_amt / benefit_months", "precision": 0, "emphasis": true },
+        { "name": "deferred_monthly_revenue", "label": "Monthly Revenue Recognized", "formula": "deferred_rev / earn_months", "precision": 0, "emphasis": true },
+        { "name": "accrued_expense_now", "label": "Accrued Expense This Period", "formula": "accrued_amt", "precision": 0 }
+      ],
+      "chart": { "sweep": "benefit_months", "series": ["prepaid_monthly_expense"], "xAxisLabel": "Benefit Months", "yAxisLabel": "Monthly Expense ($)" }
+    }
+  },
+  {
+    "topicId": "cmv0a1t2u000i13ikpwkyh48s",
+    "conceptIndex": 4,
+    "spec": {
+      "kind": "formula",
+      "title": "Prepaid Expenses as Management Signals",
+      "caption": "A $120,000 12-month software license amortizes at $10,000/month if used evenly. Set the share of benefit consumed in month 1 to model front-loaded usage.",
+      "insight": "The prepaid amortization pattern signals expected consumption: straight $10,000/month signals even use, front-loaded usage argues for a usage-based license, and a rising prepaid balance may mean strategic prepayment or delayed consumption.",
+      "params": [
+        { "name": "prepaid_amt", "label": "Prepaid License Amount", "min": 12000, "max": 500000, "step": 6000, "default": 120000, "unit": "$" },
+        { "name": "license_months", "label": "License Term", "min": 1, "max": 24, "step": 1, "default": 12, "unit": "months" },
+        { "name": "month1_usage_pct", "label": "Benefit Consumed in Month 1", "min": 1, "max": 80, "step": 1, "default": 8, "unit": "%" }
+      ],
+      "outputs": [
+        { "name": "straight_monthly", "label": "Straight-Line Monthly Expense", "formula": "prepaid_amt / license_months", "precision": 0, "emphasis": true },
+        { "name": "usage_month1_expense", "label": "Month 1 Expense (Usage-Based)", "formula": "prepaid_amt * month1_usage_pct / 100", "precision": 0, "emphasis": true },
+        { "name": "month1_gap", "label": "Usage Minus Straight-Line (Month 1)", "formula": "usage_month1_expense - straight_monthly", "precision": 0 }
+      ],
+      "chart": { "sweep": "month1_usage_pct", "series": ["usage_month1_expense", "straight_monthly"], "xAxisLabel": "Month 1 Usage (%)", "yAxisLabel": "Month 1 Expense ($)" }
+    }
+  }
+]

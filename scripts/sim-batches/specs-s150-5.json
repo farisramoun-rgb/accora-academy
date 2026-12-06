@@ -1,0 +1,108 @@
+[
+  {
+    "topicId": "cmw9m36u400h2xj9nupszaq7z",
+    "conceptIndex": 4,
+    "spec": {
+      "kind": "formula",
+      "title": "EAR: Monthly 12% Is Really 12.68%",
+      "caption": "Nominal APR ignores frequency; (1 + r/m)^m catches the intra-year compounding lenders count on.",
+      "insight": "EAR = (1 + r/m)^m − 1 converts any stated rate to its true annual cost. Monthly compounding at 12% nominal yields 12.68% effective; daily approaches the continuous limit ~12.75%. Compare borrowing alternatives on EAR, never APR.",
+      "params": [
+        { "name": "nominal_pct", "label": "Nominal Rate (APR)", "min": 0.5, "max": 30, "step": 0.25, "default": 12, "unit": "%" },
+        { "name": "compounds_m", "label": "Compounding Periods per Year (m)", "min": 1, "max": 365, "step": 1, "default": 12, "unit": "per year" },
+        { "name": "principal", "label": "Principal", "min": 100, "max": 100000000, "step": 100, "default": 10000, "unit": "$" }
+      ],
+      "outputs": [
+        { "name": "ear_pct", "label": "Effective Annual Rate", "formula": "(pow(1 + nominal_pct / 100 / compounds_m, compounds_m) - 1) * 100", "precision": 2, "emphasis": true },
+        { "name": "fv_1yr", "label": "Value After 1 Year", "formula": "principal * pow(1 + nominal_pct / 100 / compounds_m, compounds_m)", "precision": 0, "emphasis": true },
+        { "name": "extra_vs_annual", "label": "Extra vs Annual Compounding", "formula": "principal * pow(1 + nominal_pct / 100 / compounds_m, compounds_m) - principal * (1 + nominal_pct / 100)", "precision": 0 }
+      ],
+      "scenarios": [
+        { "label": "Monthly compounding", "description": "12% nominal monthly: EAR 12.68%, $10,000 becomes $11,268 in a year.", "changes": [{ "name": "nominal_pct", "value": 12 }, { "name": "compounds_m", "value": 12 }] },
+        { "label": "Annual compounding", "description": "m = 1: EAR equals nominal at exactly 12%.", "changes": [{ "name": "compounds_m", "value": 1 }] },
+        { "label": "Daily compounding", "description": "m = 365: EAR 12.72% — most of the way to continuous.", "changes": [{ "name": "compounds_m", "value": 365 }] }
+      ],
+      "chart": { "sweep": "compounds_m", "series": ["ear_pct"], "xAxisLabel": "Compounding Periods per Year", "yAxisLabel": "EAR (%)", "samples": 24 }
+    }
+  },
+  {
+    "topicId": "cmw9m36u400h2xj9nupszaq7z",
+    "conceptIndex": 5,
+    "spec": {
+      "kind": "formula",
+      "title": "Bond Price = Coupon Annuity + Face Lump Sum",
+      "caption": "At 8% yield this 5% bond prices at $79,869 — a $20,131 discount to par, all TVM arithmetic.",
+      "insight": "Every bond prices as PV(coupons) + PV(face). Yield above coupon → discount; below → premium; equal → par. The same discounting machinery drives NPV (4.2), dividend-discount stock value (2.5), and the interest/principal split in loan amortization.",
+      "params": [
+        { "name": "coupon_annual", "label": "Annual Coupon Payment", "min": 100, "max": 1000000, "step": 100, "default": 5000, "unit": "$" },
+        { "name": "face_value", "label": "Face (Par) Value", "min": 1000, "max": 100000000, "step": 1000, "default": 100000, "unit": "$" },
+        { "name": "years", "label": "Years to Maturity", "min": 1, "max": 40, "step": 1, "default": 10, "unit": "years" },
+        { "name": "yield_pct", "label": "Market Yield", "min": 0.5, "max": 30, "step": 0.25, "default": 8, "unit": "%" }
+      ],
+      "outputs": [
+        { "name": "pv_coupons", "label": "PV of Coupons", "formula": "coupon_annual * ((1 - pow(1 + yield_pct / 100, -years)) / (yield_pct / 100))", "precision": 0 },
+        { "name": "pv_face", "label": "PV of Face Value", "formula": "face_value * pow(1 + yield_pct / 100, -years)", "precision": 0 },
+        { "name": "bond_price", "label": "Bond Price", "formula": "pv_coupons + pv_face", "precision": 0, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Discount bond (yield > coupon)", "description": "8% yield vs 5% coupon: price $79,869 — buyers demand the discount.", "changes": [{ "name": "yield_pct", "value": 8 }] },
+        { "label": "Premium bond (yield < coupon)", "description": "At 4% yield the same bond prices at ~$108,110.", "changes": [{ "name": "yield_pct", "value": 4 }] },
+        { "label": "Priced at par", "description": "Yield equals coupon (5%): price exactly $100,000.", "changes": [{ "name": "yield_pct", "value": 5 }] }
+      ],
+      "chart": { "sweep": "yield_pct", "series": ["bond_price"], "xAxisLabel": "Market Yield (%)", "yAxisLabel": "Bond Price ($)", "samples": 40 }
+    }
+  },
+  {
+    "topicId": "cmw9m36u400h2xj9nupszaq7z",
+    "conceptIndex": 6,
+    "spec": {
+      "kind": "scenario",
+      "title": "The Undiscounted Trap: '50% Return' That Loses $150k",
+      "caption": "$1M today vs $1.5M in five years looks like +50% — discounted at 12%, it's worth only $850k.",
+      "insight": "TVM is the language of corporate finance, not a memorized formula. Comparing undiscounted sums across years manufactures fake returns and approves value-destroying projects. Discount first, then decide — the present value tells the truth the nominal multiple hides.",
+      "params": [
+        { "name": "investment_today", "label": "Investment Today", "min": 10000, "max": 1000000000, "step": 10000, "default": 1000000, "unit": "$" },
+        { "name": "revenue_future", "label": "Future Revenue (Year 5)", "min": 10000, "max": 1000000000, "step": 10000, "default": 1500000, "unit": "$" },
+        { "name": "years", "label": "Years Away", "min": 1, "max": 30, "step": 1, "default": 5, "unit": "years" },
+        { "name": "discount_rate_pct", "label": "Discount Rate", "min": 0.5, "max": 30, "step": 0.25, "default": 12, "unit": "%" }
+      ],
+      "outputs": [
+        { "name": "naive_return_pct", "label": "Naive 'Return' (Undiscounted)", "formula": "(revenue_future / max(1, investment_today) - 1) * 100", "precision": 1 },
+        { "name": "pv_revenue", "label": "PV of Future Revenue", "formula": "revenue_future * pow(1 + discount_rate_pct / 100, -years)", "precision": 0, "emphasis": true },
+        { "name": "verdict_gap", "label": "True Gain/(Loss) in PV Terms", "formula": "revenue_future * pow(1 + discount_rate_pct / 100, -years) - investment_today", "precision": 0, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Textbook trap", "description": "'50% return' undiscounted; at 12% the $1.5M is worth $850k — a $150k loss.", "changes": [{ "name": "discount_rate_pct", "value": 12 }] },
+        { "label": "Cheap capital rescues it", "description": "At 5% discount the PV is $1.176M: genuinely profitable.", "changes": [{ "name": "discount_rate_pct", "value": 5 }] },
+        { "label": "Expensive capital kills it", "description": "At 15% the PV falls to ~$745k — the illusion deepens.", "changes": [{ "name": "discount_rate_pct", "value": 15 }] }
+      ],
+      "chart": { "sweep": "discount_rate_pct", "series": ["pv_revenue"], "xAxisLabel": "Discount Rate (%)", "yAxisLabel": "PV of Revenue ($)", "samples": 40 }
+    }
+  },
+  {
+    "topicId": "cmw9m36u400h2xj9nupszaq7z",
+    "conceptIndex": 7,
+    "spec": {
+      "kind": "formula",
+      "title": "Lease PV: Annuities Due Appear Everywhere",
+      "caption": "Four beginning-of-year $20k payments at 7%: $75,041 due vs $70,131 ordinary — timing is money.",
+      "insight": "Lease payments are annuities due (3.6). Bonds are coupon annuity + lump sum (2.4); stocks are growing perpetuities (2.5, Gordon model); the discount rate itself is WACC (3.1); NPV/IRR (4.2–4.3) are built entirely from this machinery.",
+      "params": [
+        { "name": "lease_pmt", "label": "Lease Payment", "min": 100, "max": 10000000, "step": 100, "default": 20000, "unit": "$" },
+        { "name": "years", "label": "Payments (years)", "min": 1, "max": 40, "step": 1, "default": 4, "unit": "years" },
+        { "name": "rate_pct", "label": "Discount Rate", "min": 0.5, "max": 30, "step": 0.25, "default": 7, "unit": "%" }
+      ],
+      "outputs": [
+        { "name": "pv_ordinary", "label": "PV if Ordinary (End-of-Period)", "formula": "lease_pmt * ((1 - pow(1 + rate_pct / 100, -years)) / (rate_pct / 100))", "precision": 0 },
+        { "name": "pv_due", "label": "PV Annuity Due (Correct for Leases)", "formula": "pv_ordinary * (1 + rate_pct / 100)", "precision": 0, "emphasis": true },
+        { "name": "due_premium", "label": "Timing Premium", "formula": "pv_due - pv_ordinary", "precision": 0, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Base lease", "description": "4 x $20k at 7% beginning-of-year: due PV $75,041 vs ordinary $70,131.", "changes": [{ "name": "lease_pmt", "value": 20000 }, { "name": "years", "value": 4 }, { "name": "rate_pct", "value": 7 }] },
+        { "label": "Rate shock", "description": "At 10% the timing premium widens to ~$6,340 on the same payments.", "changes": [{ "name": "rate_pct", "value": 10 }] },
+        { "label": "Longer lease", "description": "10 payments: both PVs grow; the due premium compounds too.", "changes": [{ "name": "years", "value": 10 }] }
+      ],
+      "chart": { "sweep": "years", "series": ["pv_due", "pv_ordinary"], "xAxisLabel": "Number of Payments", "yAxisLabel": "Present Value ($)", "samples": 40 }
+    }
+  }
+]

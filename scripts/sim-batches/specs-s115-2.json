@@ -1,0 +1,142 @@
+[
+  {
+    "topicId": "cmw9m3p0e00lmxj9nmuubm25k",
+    "conceptIndex": 6,
+    "spec": {
+      "kind": "scenario",
+      "title": "Why the CMA Tests Probability and Expected Value",
+      "caption": "See when a simple EMV calculation is testable and reliable, when sequential stages demand a decision tree, and when missing probabilities make EMV inapplicable.",
+      "insight": "Probability and expected value are the backbone of decision analysis under risk: candidates must construct decision trees and calculate EMV precisely, combining mathematical precision with strategic judgment.",
+      "params": [
+        { "name": "prob_known", "label": "Probability Data Reliability (0-100)", "min": 0, "max": 100, "step": 5, "default": 80 },
+        { "name": "stages", "label": "Sequential Decision Stages", "min": 1, "max": 5, "step": 1, "default": 1, "unit": "stages" },
+        { "name": "payoff_spread", "label": "Payoff Spread (High - Low)", "min": 0, "max": 500000, "step": 10000, "default": 200000, "unit": "$" }
+      ],
+      "outputs": [
+        { "name": "simple_emv_suitability", "label": "Simple Single-Stage EMV Suitability (index)", "formula": "max(0, min(100, prob_known - (stages - 1) * 15))", "precision": 0, "emphasis": true },
+        { "name": "unresolved_spread", "label": "Payoff Spread Left Unresolved by Missing Probabilities", "formula": "payoff_spread * (100 - prob_known) / 100", "precision": 0 }
+      ],
+      "scenarios": [
+        { "label": "Given probabilities, one stage", "description": "Probabilities are supplied and there is one chance event. A direct EMV calculation answers the question.", "changes": [{ "name": "prob_known", "value": 90 }, { "name": "stages", "value": 1 }, { "name": "payoff_spread", "value": 200000 }] },
+        { "label": "Sequential R&D decisions", "description": "Research, then development, then commercialisation. Probabilities exist but stages multiply, so roll back a full decision tree instead of a one-line EMV.", "changes": [{ "name": "prob_known", "value": 70 }, { "name": "stages", "value": 4 }, { "name": "payoff_spread", "value": 500000 }] },
+        { "label": "True uncertainty", "description": "No reliable probability data. EMV cannot be computed; use maximin, maximax, or minimax regret and qualitative judgment.", "changes": [{ "name": "prob_known", "value": 10 }, { "name": "stages", "value": 2 }, { "name": "payoff_spread", "value": 300000 }] }
+      ],
+      "chart": { "sweep": "prob_known", "series": ["simple_emv_suitability", "unresolved_spread"], "xAxisLabel": "Probability Reliability", "yAxisLabel": "Index / $" }
+    }
+  },
+  {
+    "topicId": "cmw9m3p0e00lmxj9nmuubm25k",
+    "conceptIndex": 7,
+    "spec": {
+      "kind": "scenario",
+      "title": "Where Expected Value Connects Across the CMA",
+      "caption": "Switch between downstream uses — capital budgeting, Monte Carlo, scenario analysis, real options — and see which inputs EMV needs from each.",
+      "insight": "EMV links risk analysis (6.1), simulation and forecasting (6.3), sensitivity and scenario analysis (4.5), capital budgeting (4.1), real options (4.6), and regression and correlation (6.4): each supplies or consumes probabilities.",
+      "params": [
+        { "name": "prob_reliability", "label": "Probability / Distribution Reliability (0-100)", "min": 0, "max": 100, "step": 5, "default": 75 },
+        { "name": "scenario_count", "label": "Demand Scenarios Modelled", "min": 1, "max": 6, "step": 1, "default": 3, "unit": "scenarios" },
+        { "name": "stages", "label": "Sequential Stages (Real Options)", "min": 1, "max": 5, "step": 1, "default": 1, "unit": "stages" }
+      ],
+      "outputs": [
+        { "name": "emv_input_readiness", "label": "EMV Input Readiness (index)", "formula": "max(0, min(100, prob_reliability * 0.6 + scenario_count * 8 + 20 - (stages - 1) * 5))", "precision": 0, "emphasis": true },
+        { "name": "tree_need", "label": "Need for a Sequential Tree (index)", "formula": "(stages - 1) * 25", "precision": 0 }
+      ],
+      "scenarios": [
+        { "label": "Capital budgeting project (4.1)", "description": "Scenario probabilities for high, medium, and low demand (4.5) feed EMV of uncertain project cash flows.", "changes": [{ "name": "prob_reliability", "value": 75 }, { "name": "scenario_count", "value": 3 }, { "name": "stages", "value": 1 }] },
+        { "label": "Monte Carlo simulation (6.3)", "description": "Simulation generates full probability distributions that then feed EMV, sharpening the risk quantified in 6.1.", "changes": [{ "name": "prob_reliability", "value": 90 }, { "name": "scenario_count", "value": 6 }, { "name": "stages", "value": 1 }] },
+        { "label": "Real options (4.6)", "description": "Sequential exercise of options is modelled as a decision tree, so the tree-need index rises with stages.", "changes": [{ "name": "prob_reliability", "value": 60 }, { "name": "scenario_count", "value": 3 }, { "name": "stages", "value": 4 }] }
+      ],
+      "chart": { "sweep": "prob_reliability", "series": ["emv_input_readiness", "tree_need"], "xAxisLabel": "Probability Reliability", "yAxisLabel": "Index" }
+    }
+  },
+  {
+    "topicId": "cmv0a2mnm008013ikccbodc4i",
+    "conceptIndex": 0,
+    "spec": {
+      "kind": "formula",
+      "title": "The Work-in-Process Problem in Process Costing",
+      "caption": "Month-end partial units did not consume full resources. Convert work in process to equivalent units instead of dividing costs by physical units.",
+      "insight": "Continuous production rarely starts and finishes all units together, so partially completed units must be translated into a common denominator before computing cost per unit.",
+      "params": [
+        { "name": "completed_units", "label": "Units Completed", "min": 0, "max": 50000, "step": 500, "default": 8000, "unit": "units" },
+        { "name": "wip_units", "label": "Ending Work in Process (Physical)", "min": 0, "max": 20000, "step": 500, "default": 2000, "unit": "units" },
+        { "name": "wip_completion", "label": "WIP Percent Complete", "min": 0, "max": 100, "step": 5, "default": 50, "unit": "%" }
+      ],
+      "outputs": [
+        { "name": "wip_eup", "label": "WIP Equivalent Units", "formula": "wip_units * wip_completion / 100", "precision": 0 },
+        { "name": "total_eup", "label": "Total Equivalent Units", "formula": "completed_units + wip_eup", "precision": 0, "emphasis": true },
+        { "name": "physical_units", "label": "Total Physical Units", "formula": "completed_units + wip_units", "precision": 0 }
+      ],
+      "chart": { "sweep": "wip_completion", "series": ["total_eup", "physical_units"], "xAxisLabel": "WIP Percent Complete (%)", "yAxisLabel": "Units" }
+    }
+  },
+  {
+    "topicId": "cmv0a2mnm008013ikccbodc4i",
+    "conceptIndex": 1,
+    "spec": {
+      "kind": "formula",
+      "title": "Equivalent Units of Production (EUP)",
+      "caption": "Materials and conversion are often added at different points, so each cost category gets its own equivalent-unit count.",
+      "insight": "1,000 units that are 50% complete equal 500 equivalent units. Computing EUP separately for materials and conversion lets cost per equivalent unit reflect resources actually consumed.",
+      "params": [
+        { "name": "completed_units", "label": "Units Completed", "min": 0, "max": 50000, "step": 500, "default": 8000, "unit": "units" },
+        { "name": "wip_units", "label": "Ending WIP (Physical)", "min": 0, "max": 20000, "step": 500, "default": 2000, "unit": "units" },
+        { "name": "mat_completion", "label": "Materials Percent Complete", "min": 0, "max": 100, "step": 5, "default": 100, "unit": "%" },
+        { "name": "conv_completion", "label": "Conversion Percent Complete", "min": 0, "max": 100, "step": 5, "default": 50, "unit": "%" }
+      ],
+      "outputs": [
+        { "name": "mat_eup", "label": "Materials Equivalent Units", "formula": "completed_units + wip_units * mat_completion / 100", "precision": 0, "emphasis": true },
+        { "name": "conv_eup", "label": "Conversion Equivalent Units", "formula": "completed_units + wip_units * conv_completion / 100", "precision": 0, "emphasis": true },
+        { "name": "eup_gap", "label": "Materials EUP Minus Conversion EUP", "formula": "mat_eup - conv_eup", "precision": 0 }
+      ],
+      "chart": { "sweep": "conv_completion", "series": ["mat_eup", "conv_eup"], "xAxisLabel": "Conversion Percent Complete (%)", "yAxisLabel": "Equivalent Units" }
+    }
+  },
+  {
+    "topicId": "cmv0a2mnm008013ikccbodc4i",
+    "conceptIndex": 2,
+    "spec": {
+      "kind": "formula",
+      "title": "Weighted-Average Process Costing",
+      "caption": "Blend beginning inventory with current-period costs and units, then divide by weighted-average equivalent units.",
+      "insight": "Weighted-average treats all units completed in the period as identical regardless of when the work was done, blending beginning and current costs into one cost per equivalent unit.",
+      "params": [
+        { "name": "beg_cost", "label": "Beginning Inventory Cost", "min": 0, "max": 500000, "step": 5000, "default": 20000, "unit": "$" },
+        { "name": "current_cost", "label": "Current Period Cost", "min": 0, "max": 1000000, "step": 5000, "default": 180000, "unit": "$" },
+        { "name": "completed_units", "label": "Units Completed in Period", "min": 100, "max": 50000, "step": 500, "default": 9000, "unit": "units" },
+        { "name": "ending_wip", "label": "Ending WIP (Physical)", "min": 0, "max": 20000, "step": 500, "default": 2000, "unit": "units" },
+        { "name": "ending_completion", "label": "Ending WIP Percent Complete", "min": 0, "max": 100, "step": 5, "default": 50, "unit": "%" }
+      ],
+      "outputs": [
+        { "name": "wa_eup", "label": "Weighted-Average Equivalent Units", "formula": "completed_units + ending_wip * ending_completion / 100", "precision": 0 },
+        { "name": "wa_cost_per_eup", "label": "Weighted-Average Cost per EUP", "formula": "(beg_cost + current_cost) / wa_eup", "precision": 2, "emphasis": true },
+        { "name": "ending_wip_cost", "label": "Cost Assigned to Ending WIP", "formula": "ending_wip * ending_completion / 100 * wa_cost_per_eup", "precision": 0 }
+      ],
+      "chart": { "sweep": "ending_completion", "series": ["wa_cost_per_eup", "ending_wip_cost"], "xAxisLabel": "Ending WIP Percent Complete (%)", "yAxisLabel": "$" }
+    }
+  },
+  {
+    "topicId": "cmv0a2mnm008013ikccbodc4i",
+    "conceptIndex": 3,
+    "spec": {
+      "kind": "formula",
+      "title": "FIFO Process Costing vs Weighted-Average",
+      "caption": "FIFO separates beginning inventory and counts only work done this period in its denominator and numerator. Contrast its cost per EUP with a weighted-average rate that illustratively bakes in $15,000 of beginning cost.",
+      "insight": "Under FIFO the cost-per-EUP numerator is current-period cost only. Including beginning inventory costs in a FIFO question accidentally reproduces weighted-average - the classic blending trap.",
+      "params": [
+        { "name": "beg_units", "label": "Beginning WIP Units", "min": 0, "max": 10000, "step": 100, "default": 1000, "unit": "units" },
+        { "name": "beg_completion", "label": "Beginning WIP Already Complete", "min": 0, "max": 100, "step": 5, "default": 40, "unit": "%" },
+        { "name": "started_completed", "label": "Units Started and Completed This Period", "min": 1000, "max": 50000, "step": 500, "default": 8000, "unit": "units" },
+        { "name": "ending_wip", "label": "Ending WIP (Physical)", "min": 0, "max": 20000, "step": 500, "default": 2000, "unit": "units" },
+        { "name": "ending_completion", "label": "Ending WIP Percent Complete", "min": 0, "max": 100, "step": 5, "default": 50, "unit": "%" },
+        { "name": "current_cost", "label": "Current Period Cost (FIFO Numerator)", "min": 1000, "max": 1000000, "step": 5000, "default": 180000, "unit": "$" }
+      ],
+      "outputs": [
+        { "name": "fifo_eup", "label": "FIFO Equivalent Units (This Period Work)", "formula": "beg_units * (100 - beg_completion) / 100 + started_completed + ending_wip * ending_completion / 100", "precision": 0 },
+        { "name": "fifo_cost_per_eup", "label": "FIFO Cost per EUP (Current Cost Only)", "formula": "current_cost / fifo_eup", "precision": 2, "emphasis": true },
+        { "name": "wa_cost_per_eup", "label": "Weighted-Average Cost per EUP (for Contrast*)", "formula": "(15000 + current_cost) / (beg_units + started_completed + ending_wip * ending_completion / 100)", "precision": 2 }
+      ],
+      "chart": { "sweep": "ending_completion", "series": ["fifo_cost_per_eup", "wa_cost_per_eup"], "xAxisLabel": "Ending WIP Percent Complete (%)", "yAxisLabel": "Cost per EUP ($)" }
+    }
+  }
+]

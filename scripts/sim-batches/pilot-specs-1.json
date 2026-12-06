@@ -1,0 +1,86 @@
+[
+  {
+    "topicId": "cmv0a1tuc000o13ikl8layc0a",
+    "conceptIndex": 1,
+    "spec": {
+      "kind": "formula",
+      "title": "The Hierarchy of Asset Measurement - Current Asset Write-Down",
+      "caption": "Set inventory cost and net realizable value to see the carrying amount and write-down required for a current asset. Long-lived assets follow a different basis (amortized cost, tested for impairment).",
+      "insight": "Current assets are reported at the lower of cost or net realizable value so the balance sheet reflects what can actually be realized; long-lived assets stay at amortized cost unless an impairment test is triggered.",
+      "params": [
+        { "name": "cost", "label": "Inventory Cost", "min": 1000, "max": 500000, "step": 1000, "default": 100000, "unit": "$" },
+        { "name": "nrv", "label": "Net Realizable Value", "min": 0, "max": 500000, "step": 1000, "default": 85000, "unit": "$" }
+      ],
+      "outputs": [
+        { "name": "carrying", "label": "Reported Carrying Amount", "formula": "min(cost, nrv)", "precision": 0, "emphasis": true },
+        { "name": "write_down", "label": "Write-Down Recognized", "formula": "max(0, cost - nrv)", "precision": 0, "emphasis": true },
+        { "name": "write_down_pct", "label": "Write-Down as % of Cost", "formula": "max(0, cost - nrv) / max(1, cost) * 100", "precision": 1 }
+      ],
+      "chart": { "sweep": "nrv", "series": ["carrying", "write_down"], "xAxisLabel": "Net Realizable Value ($)", "yAxisLabel": "Amount ($)" }
+    }
+  },
+  {
+    "topicId": "cmv0a1tuc000o13ikl8layc0a",
+    "conceptIndex": 2,
+    "spec": {
+      "kind": "formula",
+      "title": "Cash & Cash Equivalents - The Three-Month Maturity Test",
+      "caption": "A money market fund is reclassified as its original maturity moves past three months: at three months or less it is a cash equivalent at face value; beyond that it becomes a short-term investment.",
+      "insight": "Original maturity of three months or less is the line between a cash equivalent and a short-term investment, and only the cash-equivalent portion counts toward the cash reported on the balance sheet.",
+      "params": [
+        { "name": "demand_deposits", "label": "Demand Deposits", "min": 0, "max": 500000, "step": 1000, "default": 20000, "unit": "$" },
+        { "name": "fund_balance", "label": "Money Market Fund Balance", "min": 0, "max": 500000, "step": 1000, "default": 50000, "unit": "$" },
+        { "name": "maturity_months", "label": "Original Maturity", "min": 0, "max": 24, "step": 1, "default": 2, "unit": "months" }
+      ],
+      "outputs": [
+        { "name": "cash_equiv", "label": "Fund Portion Treated as Cash Equivalent", "formula": "fund_balance * min(1, max(0, 4 - maturity_months))", "precision": 0, "emphasis": true },
+        { "name": "short_term_inv", "label": "Fund Portion Treated as Short-Term Investment", "formula": "fund_balance - fund_balance * min(1, max(0, 4 - maturity_months))", "precision": 0 },
+        { "name": "total_cash", "label": "Total Cash & Cash Equivalents", "formula": "demand_deposits + fund_balance * min(1, max(0, 4 - maturity_months))", "precision": 0, "emphasis": true }
+      ],
+      "chart": { "sweep": "maturity_months", "series": ["cash_equiv", "short_term_inv"], "xAxisLabel": "Original Maturity (months)", "yAxisLabel": "Reported Amount ($)", "samples": 25 }
+    }
+  },
+  {
+    "topicId": "cmv0a1tuc000o13ikl8layc0a",
+    "conceptIndex": 3,
+    "spec": {
+      "kind": "formula",
+      "title": "Receivables - Net Realizable Value and the Allowance Adjustment",
+      "caption": "Gross receivables, an estimated uncollectible percentage, and the existing allowance balance drive net receivables and the bad debt adjustment needed to reach the required allowance.",
+      "insight": "Accounts receivable are measured at net realizable value, and the period's bad debt adjustment is the gap between the required allowance and what is already on the books, not the full allowance balance.",
+      "params": [
+        { "name": "gross_ar", "label": "Gross Accounts Receivable", "min": 0, "max": 1000000, "step": 5000, "default": 200000, "unit": "$" },
+        { "name": "est_pct", "label": "Estimated Uncollectible", "min": 0, "max": 100, "step": 0.5, "default": 4, "unit": "%" },
+        { "name": "existing_allowance", "label": "Existing Allowance Balance", "min": 0, "max": 200000, "step": 1000, "default": 5000, "unit": "$" }
+      ],
+      "outputs": [
+        { "name": "required_allowance", "label": "Required Allowance", "formula": "gross_ar * est_pct / 100", "precision": 0, "emphasis": true },
+        { "name": "net_ar", "label": "Net Realizable Receivables", "formula": "gross_ar - gross_ar * est_pct / 100", "precision": 0, "emphasis": true },
+        { "name": "adjustment", "label": "Bad Debt Adjustment This Period", "formula": "gross_ar * est_pct / 100 - existing_allowance", "precision": 0 }
+      ],
+      "chart": { "sweep": "est_pct", "series": ["net_ar", "required_allowance"], "xAxisLabel": "Estimated Uncollectible (%)", "yAxisLabel": "Amount ($)" }
+    }
+  },
+  {
+    "topicId": "cmv0a1tuc000o13ikl8layc0a",
+    "conceptIndex": 4,
+    "spec": {
+      "kind": "formula",
+      "title": "Inventory - Lower of Cost or Market with Ceiling and Floor",
+      "caption": "Replacement cost is the starting point for U.S. GAAP market, but it is capped at NRV (ceiling) and floored at NRV less a normal profit margin. The reported amount is the lower of cost or that bounded market value.",
+      "insight": "U.S. GAAP market is replacement cost bounded by a ceiling (NRV) and a floor (NRV less normal profit); IFRS skips that machinery and simply compares cost with NRV.",
+      "params": [
+        { "name": "cost", "label": "Inventory Cost", "min": 1000, "max": 500000, "step": 1000, "default": 100000, "unit": "$" },
+        { "name": "replacement_cost", "label": "Replacement Cost", "min": 0, "max": 500000, "step": 1000, "default": 90000, "unit": "$" },
+        { "name": "nrv", "label": "Net Realizable Value (Ceiling)", "min": 0, "max": 500000, "step": 1000, "default": 95000, "unit": "$" },
+        { "name": "normal_profit", "label": "Normal Profit Margin", "min": 0, "max": 100000, "step": 1000, "default": 10000, "unit": "$" }
+      ],
+      "outputs": [
+        { "name": "market", "label": "U.S. GAAP Market Value", "formula": "min(max(replacement_cost, nrv - normal_profit), nrv)", "precision": 0, "emphasis": true },
+        { "name": "carrying", "label": "Reported Inventory (Lower of Cost or Market)", "formula": "min(cost, min(max(replacement_cost, nrv - normal_profit), nrv))", "precision": 0, "emphasis": true },
+        { "name": "write_down", "label": "Write-Down to Market", "formula": "max(0, cost - min(max(replacement_cost, nrv - normal_profit), nrv))", "precision": 0 }
+      ],
+      "chart": { "sweep": "replacement_cost", "series": ["market", "carrying"], "xAxisLabel": "Replacement Cost ($)", "yAxisLabel": "Amount ($)", "samples": 24 }
+    }
+  }
+]

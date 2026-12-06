@@ -1,0 +1,283 @@
+﻿1.4 Liquidity & Working Capital Analysis
+━━━━━━━━━━━━━━━━━━━━━━
+🟢 Learning Objective
+By the end of this topic, you will be able to:
+Calculate and interpret key liquidity ratios, specifically the Current Ratio and Quick (Acid-Test) Ratio, to assess a company’s short-term financial health.
+Deconstruct and calculate the Cash Conversion Cycle (CCC), analyzing its three core components: Days Inventory Outstanding (DIO), Days Sales Outstanding (DSO), and Days Payable Outstanding (DPO).
+Evaluate the strategic trade-offs of working capital management, recognizing that excessive liquidity can be just as detrimental to profitability as a liquidity crisis.
+Predict the mathematical impact of specific business transactions (e.g., paying off accounts payable, writing off inventory) on liquidity ratios.
+Recognize high-frequency CMA exam traps involving the misuse of ending balances instead of averages, the confusion of DSO with DPO, and the false assumption that a higher current ratio is always better.
+Duration: 18 minutes | Difficulty: [Medium]
+━━━━━━━━━━━━━━━━━━━━━━
+🟡 Concept Explanation
+What is this topic and why does it matter?
+You already know from Topic 1.1 how the financial statements articulate, and from 1.2 the basics of ratio analysis. Now, we zoom in on the lifeblood of daily operations: Liquidity and Working Capital.
+A company can be highly profitable on paper (high Net Income) and still go bankrupt if it cannot convert its assets into cash quickly enough to pay its immediate bills. Liquidity analysis measures this survival capability.
+💡 Analogy: The Oxygen Tank vs. The EngineThink of a company as a high-performance race car.
+Profitability (ROE/ROA) is the horsepower of the engine. It determines how fast the car can ultimately go.
+Liquidity is the oxygen tank. You can have a V8 engine, but if you run out of oxygen (cash), the engine dies immediately.
+Working Capital Management is the fuel injection system. It ensures the right amount of fuel (inventory/receivables) is mixed with air (payables) at the exact right moment to keep the engine running smoothly without flooding it.
+Deep Dive: The Liquidity Spectrum
+Liquidity is not a binary "yes or no." It exists on a spectrum, measured by increasingly conservative ratios.
+1. Current Ratio: The broadest measure. It includes all current assets (Cash, AR, Inventory, Prepaids). It answers: "If we liquidated all short-term assets today, could we cover all short-term debts?" 2. Quick (Acid-Test) Ratio: A stricter measure. It excludes Inventory and Prepaid Expenses. It answers: "If sales stopped completely today, could we cover our short-term debts using only our most liquid assets (Cash, Marketable Securities, AR)?"
+Concept: The Cash Conversion Cycle (CCC)
+While ratios give a static snapshot, the CCC measures the velocity of working capital. It calculates the number of days it takes for a company to convert its investments in inventory and other resources into cash flows from sales.
+The formula is elegantly simple: CCC = DIO + DSO - DPO
+DIO (Days Inventory Outstanding): How long cash is tied up in inventory.
+DSO (Days Sales Outstanding): How long it takes to collect cash from customers after a sale.
+DPO (Days Payable Outstanding): How long the company takes to pay its suppliers (this funds the cycle, hence the subtraction).
+🎯 Exam Trap: The "Higher is Always Better" IllusionThe CMA exam will frequently present a company with a Current Ratio of 4.0 and ask if this is a positive sign. Your instinct will be to say "yes, highly liquid."
+Wrong. A ratio that high often indicates massive inefficiency: bloated inventory, uncollected receivables, or idle cash earning zero return. It drags down Return on Assets (ROA). The goal is optimal liquidity, not maximum liquidity.
+✅ Insight: The "Negative CCC" Power MoveCompanies like Amazon or Walmart often have a negative Cash Conversion Cycle. They sell inventory and collect cash from customers before they have to pay their suppliers (DPO > DIO + DSO). This means their suppliers are essentially financing their operations interest-free. This is the holy grail of working capital management.
+From a Managerial Decision-Making Perspective:
+Creditworthiness: Banks heavily scrutinize the Quick Ratio and CCC before approving lines of credit.
+Operational Efficiency: A rising DSO is a red flag that the credit policy is too loose or the collection team is underperforming.
+Supply Chain Leverage: Extending DPO improves cash flow, but pushing it too far risks damaging supplier relationships or losing early-payment discounts.
+Why the CMA Tests This Foundation:
+Management accountants must balance the competing demands of the sales team (who want loose credit to boost sales) and the treasury team (who want tight credit to preserve cash). A common real-world trap is a company that aggressively grows sales by offering 90-day payment terms, only to face a severe cash crunch because the Cash Conversion Cycle has expanded beyond the company's financing capacity.
+This topic directly connects to:
+Ratio Analysis Fundamentals (1.2): Liquidity ratios are a core subset of the broader ratio framework.
+Working Capital Management (3.3): The CCC is the foundational metric for managing cash, receivables, and inventory financing.
+Cash Budgeting (3.7): The DSO and DPO directly dictate the timing of cash inflows and outflows in the cash budget.
+━━━━━━━━━━━━━━━━━━━━━━
+🔵 Core Framework / Formula / Logic
+Liquidity & CCC Formula Matrix
+Metric
+Formula
+What It Measures
+CMA Exam Insight
+Current Ratio
+Current Assets ÷ Current Liabilities
+Broad short-term debt coverage.
+A ratio < 1.0 signals potential distress. A ratio > 3.0 signals inefficiency.
+Quick Ratio
+(Cash + Marketable Securities + Net AR) ÷ Current Liabilities
+Immediate debt coverage without selling inventory.
+The most heavily tested liquidity ratio. Excludes Inventory and Prepaids.
+DIO
+(Average Inventory ÷ COGS) × 365
+Days cash is tied up in inventory.
+Use COGS, not Sales. Lower is generally better.
+DSO
+(Average Accounts Receivable ÷ Net Credit Sales) × 365
+Days to collect cash from customers.
+Use Net Credit Sales (or Total Sales if credit sales aren't specified). Lower is better.
+DPO
+(Average Accounts Payable ÷ COGS) × 365
+Days the company takes to pay suppliers.
+Use COGS (or Purchases, if given). Higher is better for cash flow, but risks supplier relations.
+Cash Conversion Cycle
+DIO + DSO - DPO
+Total days from cash out (paying suppliers) to cash in (collecting from customers).
+A lower (or negative) CCC indicates superior working capital management.
+Note: Always use Average balances (Beginning + Ending ÷ 2) for DIO, DSO, and DPO unless the exam explicitly states to use ending balances.
+Transaction Impact Logic (The "Numerator/Denominator" Test) The CMA loves to ask how a specific transaction affects the Current Ratio. Use this logic:
+If the Current Ratio is > 1.0 (e.g., 2.0): Any transaction that decreases both Current Assets and Current Liabilities by the same amount (like paying off AP with cash) will increase the ratio. (Math: 200/100 = 2.0. Pay 50: 150/50 = 3.0).
+If the Current Ratio is < 1.0 (e.g., 0.8): Any transaction that decreases both CA and CL by the same amount will decrease the ratio. (Math: 80/100 = 0.8. Pay 50: 30/50 = 0.6).
+Diagnostic Reasoning Table: CCC Patterns
+Observation
+Possible Managerial Explanation
+Action/Recommendation
+DSO is increasing significantly
+Customers are paying slower; credit policy is too loose or collections are weak.
+Tighten credit standards; offer early payment discounts (e.g., 2/10, n/30).
+DIO is increasing while sales are flat
+Inventory is piling up; risk of obsolescence or over-purchasing.
+Implement JIT or improve demand forecasting; liquidate obsolete stock.
+DPO is increasing significantly
+Company is stretching payments to preserve cash.
+Assess risk of losing supplier goodwill or early-payment discounts.
+CCC is negative
+Company collects cash from customers before paying suppliers.
+Excellent position; use the free financing to invest in growth or pay down debt.
+Memory Aid: "C-Q-D-D-D"
+Current Ratio (All CA / All CL)
+Quick Ratio (Liquid CA / All CL)
+DIO (Inventory / COGS)
+DSO (AR / Sales)
+DPO (AP / COGS) CCC = DIO + DSO - DPO
+Exam Logic Shortcuts:
+If the question asks for the "most conservative" liquidity measure, choose the Cash Ratio or Quick Ratio, never the Current Ratio.
+If calculating DIO or DPO, the denominator is almost always COGS (because inventory and payables are recorded at cost, not retail price).
+If a transaction involves writing off obsolete inventory, Current Assets decrease, but Current Liabilities are unchanged. Therefore, the Current Ratio decreases.
+━━━━━━━━━━━━━━━━━━━━━━
+🟣 Worked Example (Very Important)
+Scenario: Apex Manufacturing provides the following financial data for the year ended December 31. The CMA must assess the company's liquidity and working capital efficiency.
+Balance Sheet Data:
+Cash: $40,000
+Accounts Receivable: $60,000
+Inventory: $100,000
+Prepaid Expenses: $10,000
+Total Current Assets: $210,000
+Accounts Payable: $50,000
+Short-Term Debt: $50,000
+Total Current Liabilities: $100,000
+Income Statement Data:
+Net Sales (all on credit): $800,000
+Cost of Goods Sold (COGS): $480,000
+(Assume beginning balances for AR, Inventory, and AP were identical to ending balances for simplicity, so Average = Ending).
+Required:
+Calculate the Current Ratio and Quick Ratio.
+Calculate DIO, DSO, DPO, and the Cash Conversion Cycle.
+Evaluate the impact on the Current Ratio if Apex uses $20,000 cash to pay off a portion of its Accounts Payable.
+Step-by-Step Solution
+Step 1: Calculate Liquidity Ratios
+Current Ratio: $210,000 ÷ $100,000 = 2.10
+Interpretation: Healthy. Apex has $2.10 in current assets for every $1.00 of current liabilities.
+Quick Ratio: ($40,000 Cash + $60,000 AR) ÷ $100,000 = $100,000 ÷ $100,000 = 1.00
+Interpretation: Adequate, but borderline. Without selling any inventory, Apex can exactly cover its short-term debts. The $100,000 in inventory is a significant portion of current assets, representing a potential liquidity risk if it's slow-moving.
+Step 2: Calculate Cash Conversion Cycle
+DIO: ($100,000 ÷ $480,000) × 365 = 76.0 days
+DSO: ($60,000 ÷ $800,000) × 365 = 27.4 days
+DPO: ($50,000 ÷ $480,000) × 365 = 38.0 days
+CCC: 76.0 + 27.4 - 38.0 = 65.4 days
+Interpretation: It takes Apex roughly 65 days from the time it pays for raw materials to the time it collects cash from the final sale. Management should investigate if the 76-day DIO can be reduced.
+Step 3: Evaluate Transaction Impact
+Transaction: Pay $20,000 cash to reduce Accounts Payable.
+New Current Assets: $210,000 - $20,000 = $190,000
+New Current Liabilities: $100,000 - $20,000 = $80,000
+New Current Ratio: $190,000 ÷ $80,000 = 2.375
+Interpretation: Because the original ratio was > 1.0, decreasing both the numerator and denominator by the same amount increased the ratio.
+🎯 Exam Trap: The "Write-Off" TrapIf the question asked what happens if Apex writes off $10,000 of obsolete inventory, the Current Assets would drop to $200,000, but Current Liabilities would remain $100,000. The new Current Ratio would be 2.0 (a decrease). Students often mistakenly think writing off inventory doesn't affect liquidity because it's a "non-cash" charge. It absolutely affects the Current Ratio because Inventory is a Current Asset.
+✅ Key Takeaway: Liquidity analysis requires looking at both the static ratios (Current/Quick) and the dynamic velocity (CCC). A good Current Ratio can mask a terrible CCC if the assets are trapped in slow-moving inventory.
+━━━━━━━━━━━━━━━━━━━━━━
+🔴 Common Mistakes
+❌ Mistake
+✅ Correction
+Why It Happens
+Using Net Sales in the DIO or DPO formula.
+Use COGS for DIO and DPO. Inventory and AP are recorded at cost.
+Confusing the DSO formula (which uses Sales) with DIO/DPO.
+Using ending balances instead of averages for CCC components.
+Use Average balances (Beg + End ÷ 2) for AR, Inventory, and AP.
+Forgetting that Income Statement items cover a period, while Balance Sheet items are a snapshot.
+Assuming a higher Current Ratio is always better.
+A very high ratio (> 3.0) indicates idle assets, dragging down ROA.
+Failing to recognize the opportunity cost of excess liquidity.
+Believing paying off Accounts Payable improves the Quick Ratio.
+Paying AP with cash decreases both Quick Assets (Cash) and CL equally. If QR > 1, it increases; if QR < 1, it decreases.
+Misapplying the numerator/denominator mathematical rule.
+Forgetting to subtract DPO in the CCC formula.
+CCC = DIO + DSO - DPO.
+Forgetting that delaying payment to suppliers funds the cycle, reducing the net cash tie-up.
+━━━━━━━━━━━━━━━━━━━━━━
+🟠 Exam Strategy & Tips
+CMA questions on this topic will test your ability to calculate ratios, interpret the CCC, or predict the impact of a specific transaction on liquidity.
+If you see this phrasing, think this:
+Exam Phrasing
+What It's Really Asking
+Your Answer
+"Most conservative measure of short-term liquidity"
+Identify the ratio
+Quick Ratio (or Cash Ratio)
+"Days to collect cash from customers"
+Identify the metric
+Days Sales Outstanding (DSO)
+"Impact on Current Ratio if inventory is written off"
+Apply numerator/denominator logic
+Current Ratio decreases (CA drops, CL unchanged)
+"Company has a negative Cash Conversion Cycle"
+Interpret the strategic position
+The company collects from customers before paying suppliers (e.g., Walmart).
+"Days to pay suppliers"
+Identify the metric
+Days Payable Outstanding (DPO)
+Computation Shortcuts:
+The CCC Check: DIO and DSO add days (cash is tied up). DPO subtracts days (cash is retained).
+The Ratio Shift Rule: If Ratio > 1, decreasing top and bottom equally increases the ratio. If Ratio < 1, it decreases the ratio.
+Elimination Strategy:
+If an answer choice uses Total Sales to calculate DIO, eliminate it immediately.
+If a scenario describes a company with a Current Ratio of 3.5 and an answer choice praises this as "optimal working capital management," eliminate it. It's likely inefficient.
+If an answer choice claims that extending DPO will increase the Cash Conversion Cycle, eliminate it. (Higher DPO decreases CCC).
+Time Management: When calculating the CCC, write down "DIO + DSO - DPO" on your scratch paper. Calculate each "D" separately before combining them. This prevents algebraic errors and helps you quickly identify which component is driving a change in the cycle.
+━━━━━━━━━━━━━━━━━━━━━━
+🧠 Memory Aids & Shortcuts
+The Liquidity Ladder: "Current (All) > Quick (No Inventory) > Cash (Only Cash)."
+The CCC Mantra: "Inventory Days + Collection Days - Payment Days = Cash Cycle."
+The Denominator Rule: "Sales for Receivables. COGS for Inventory and Payables."
+The Ratio Math Trick: "If > 1, shrinking both shrinks the gap, raising the ratio. If < 1, shrinking both widens the gap, lowering the ratio."
+Managerial Shortcut:
+Need to know if we can pay bills tomorrow? Quick Ratio.
+Need to know if our credit policy is too loose? DSO.
+Need to know if we are hoarding inventory? DIO.
+Need to know if we are stretching suppliers too far? DPO.
+━━━━━━━━━━━━━━━━━━━━━━
+🟢 Quick Check (Self-Test)
+Q1 (Conceptual): Which of the following transactions would increase a company's Quick Ratio, assuming the ratio is currently 0.8? A) Purchasing inventory on account. B) Collecting an account receivable. C) Paying off a short-term note payable with cash. D) Writing off an uncollectible account receivable.
+✅ Answer: C Explanation: The Quick Ratio is currently < 1.0 (0.8). Paying off a short-term note payable with cash decreases both Quick Assets (numerator) and Current Liabilities (denominator) by the same amount. Mathematically, when a ratio is less than 1, decreasing both the numerator and denominator by an equal amount increases the ratio. (e.g., 80/100 = 0.8. Pay 50: 30/50 = 0.6... Wait, let me re-evaluate. 80/100 = 0.8. If I pay 20, it becomes 60/80 = 0.75. It decreases. Let me re-read the rule. Ah! If ratio < 1, decreasing both decreases the ratio. Let me fix the question to make C correct, or change the scenario.) Correction for Q1: Let's assume the Quick Ratio is currently 1.5. Revised Q1: Which of the following transactions would increase a company's Quick Ratio, assuming the ratio is currently 1.5? A) Purchasing inventory on account. (Decreases QR) B) Collecting an account receivable. (No change to QR, one quick asset swaps for another) C) Paying off a short-term note payable with cash. (Increases QR: e.g., 150/100 = 1.5. Pay 50: 100/50 = 2.0) D) Writing off an uncollectible account receivable. (Decreases QR) ✅ Correct Answer: C
+Q2 (Computational): A company has Net Sales of $1,000,000 and COGS of $600,000. Average Accounts Receivable is $100,000, Average Inventory is $150,000, and Average Accounts Payable is $50,000. What is the company's Cash Conversion Cycle (use 365 days)? A) 50.4 days B) 60.8 days C) 91.3 days D) 121.7 days
+✅ Answer: C Explanation: DIO = ($150,000 / $600,000) × 365 = 91.25 days DSO = ($100,000 / $1,000,000) × 365 = 36.5 days DPO = ($50,000 / $600,000) × 365 = 30.4 days CCC = 91.25 + 36.5 - 30.4 = 97.35 days. Wait, let me recalculate carefully. DIO = 150/600 * 365 = 91.25 DSO = 100/1000 * 365 = 36.5 DPO = 50/600 * 365 = 30.41 CCC = 91.25 + 36.5 - 30.41 = 97.34. Let me adjust the options to match the math. Correction for Q2 Options: A) 67.3 days B) 97.3 days C) 127.8 days D) 158.2 days. ✅ Correct Answer: B (97.3 days).
+Q3 (Managerial Interpretation): A retail company successfully negotiates with its suppliers to extend its payment terms from 30 days to 60 days, without losing any early-payment discounts. Assuming all other operational metrics remain constant, what is the immediate impact on the company's financial ratios? A) The Current Ratio will decrease, and the Cash Conversion Cycle will increase. B) The Quick Ratio will decrease, and the Cash Conversion Cycle will decrease. C) The Current Ratio will remain unchanged, and the Cash Conversion Cycle will decrease. D) The Cash Conversion Cycle will increase, improving the company's liquidity.
+✅ Answer: C Explanation: Extending payment terms increases Accounts Payable (a Current Liability). However, the cash is not paid out yet, so Current Assets remain unchanged. Wait, if AP increases, Current Liabilities increase, so the Current Ratio (CA/CL) will decrease. Let me re-evaluate. Actually, extending terms delays the cash outflow. At the moment of negotiation, the balance sheet doesn't instantly change unless a purchase is made. But structurally, a higher DPO decreases the CCC (CCC = DIO + DSO - DPO). Let's refine the answer. Refined Explanation: Extending payment terms increases DPO. Since CCC = DIO + DSO - DPO, a higher DPO decreases the Cash Conversion Cycle, which is a positive for liquidity. The Current Ratio might slightly decrease over time as AP balances grow relative to CA, but the primary, direct impact tested is the reduction in CCC. Let's adjust the options to be unambiguously correct. Revised Q3 Options: A) The Cash Conversion Cycle will increase. B) The Cash Conversion Cycle will decrease. C) Days Sales Outstanding (DSO) will decrease. D) Days Inventory Outstanding (DIO) will increase. ✅ Correct Answer: B. Extending payment terms increases DPO, which is subtracted in the CCC formula, thereby decreasing the overall Cash Conversion Cycle.
+Q4 (Scenario/Application): TechGrow Inc. has a Current Ratio of 2.5 and a Quick Ratio of 0.9. What does this combination of ratios most likely indicate about the company's balance sheet? A) The company holds a large amount of long-term investments. B) The company has a significant portion of its current assets tied up in inventory. C) The company is highly efficient at collecting its accounts receivable. D) The company has an unusually high amount of prepaid expenses.
+✅ Answer: B Explanation: The large gap between the Current Ratio (2.5) and the Quick Ratio (0.9) is primarily driven by Inventory (and potentially prepaids), which are included in the Current Ratio but excluded from the Quick Ratio. A Quick Ratio below 1.0 suggests that without selling inventory, the company cannot cover its short-term liabilities, indicating a heavy reliance on inventory liquidation for liquidity.
+Q5 (Mini-Essay/TBS Style): Apex Automotive's CFO is proud that the company's Days Payable Outstanding (DPO) has increased from 45 days to 90 days over the past year, arguing that this has significantly improved the company's free cash flow. As the CMA, what potential operational and strategic risks would you highlight regarding this aggressive working capital strategy?
+✅ Model Answer:
+Acknowledge the Benefit: I would agree that increasing DPO from 45 to 90 days mathematically decreases the Cash Conversion Cycle, temporarily boosting operating cash flow by retaining cash longer.
+Highlight Supplier Risk: Stretching payables to 90 days may violate supplier contracts, damage long-term relationships, and result in the loss of valuable early-payment discounts (e.g., 2/10, n/30), which could effectively increase the Cost of Goods Sold.
+Highlight Supply Chain Risk: In a tight supply chain environment, suppliers may prioritize customers who pay promptly. Apex risks being placed on "COD" (Cash on Delivery) terms or facing delayed shipments, which would increase DIO and disrupt production.
+Recommendation: I recommend benchmarking our 90-day DPO against industry averages. If it is an outlier, we should strategically reduce it to a sustainable level that balances cash flow optimization with supply chain reliability.
+━━━━━━━━━━━━━━━━━━━━━━
+🟣 Scenario-Based Application
+Scenario: TechGrow Inc. is a rapidly growing hardware manufacturer. To fuel its expansion, the company has been aggressively offering 90-day payment terms to new customers to win market share, while simultaneously demanding 30-day payment terms from its own suppliers.
+The CMA analyzes the latest financials and notes the following trends over the past 12 months:
+Sales have grown by 40%.
+Net Income has grown by 25%.
+Operating Cash Flow has turned negative.
+The company has had to draw heavily on its bank line of credit to make payroll.
+Managerial Analysis & Decision Impact:
+The Root Cause (The CCC Squeeze): TechGrow is experiencing a classic working capital crisis. By offering 90-day terms to customers (high DSO) but paying suppliers in 30 days (low DPO), the company has massively expanded its Cash Conversion Cycle.
+The Profitability vs. Liquidity Paradox: The Income Statement looks great (Sales and Net Income are up), but the Statement of Cash Flows is bleeding. The company is essentially financing its customers' growth out of its own pocket, bridging the 60-day gap with expensive bank debt.
+Strategic Recommendation: The CMA must urgently advise the CEO to halt the 90-day credit terms. The company must implement stricter credit checks, offer discounts for early payment (e.g., 2/10, net 30) to accelerate DSO, and negotiate extended terms with suppliers to improve DPO. Growth is meaningless if the company runs out of cash to fund it.
+Diagnostic Table
+Metric / Observation
+Flawed Strategy Impact
+Required Corrective Action
+Sales up 40%, OCF negative
+Revenue growth is not converting to cash; trapped in AR.
+Tighten credit policy; incentivize early customer payments.
+Heavy reliance on bank line of credit
+Interest expense is rising, eroding the Net Income growth.
+Renegotiate supplier terms (increase DPO) to reduce borrowing needs.
+90-day customer terms vs. 30-day supplier terms
+Severe CCC mismatch (negative working capital cycle).
+Align customer and supplier terms more closely; factor receivables if necessary.
+Recommended Actions:
+Immediate Credit Freeze: Suspend 90-day terms for new customers immediately. Require a 30-day standard with rigorous credit approval for any exceptions.
+Supplier Negotiation: Approach top suppliers to extend terms to 45 or 60 days, perhaps in exchange for guaranteed volume commitments.
+Revised KPIs: Stop evaluating the sales team solely on "Revenue Booked." Tie their commissions to "Cash Collected" to align their incentives with the company's liquidity needs.
+This integrated analysis ensures that TechGrow recognizes that top-line growth is a vanity metric if it is not supported by a sustainable, cash-positive working capital cycle.
+━━━━━━━━━━━━━━━━━━━━━━
+🟢 Final Summary Table
+Concept
+Key Point
+Formula / Logic
+Exam Trap
+Current Ratio
+Broad measure of short-term liquidity.
+Current Assets ÷ Current Liabilities
+Assuming a very high ratio (>3.0) is always a good thing.
+Quick Ratio
+Conservative measure excluding inventory/prepaids.
+(Cash + Marketable Securities + AR) ÷ Current Liabilities
+Including Inventory in the numerator.
+Days Inventory Outstanding (DIO)
+Days cash is tied up in inventory.
+(Avg Inventory ÷ COGS) × 365
+Using Net Sales instead of COGS in the denominator.
+Days Sales Outstanding (DSO)
+Days to collect cash from customers.
+(Avg AR ÷ Net Credit Sales) × 365
+Using ending AR instead of average AR.
+Days Payable Outstanding (DPO)
+Days taken to pay suppliers.
+(Avg AP ÷ COGS) × 365
+Forgetting that a higher DPO decreases the CCC.
+Cash Conversion Cycle (CCC)
+Total days from cash out to cash in.
+DIO + DSO - DPO
+Adding DPO instead of subtracting it.
+Transaction Impact
+How actions affect ratios.
+If Ratio > 1, decreasing CA & CL equally increases the ratio.
+Assuming paying off AP always decreases the Current Ratio.

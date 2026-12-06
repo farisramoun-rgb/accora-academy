@@ -1,0 +1,121 @@
+[
+  {
+    "topicId": "cmv0a2d49005k13ikhtpc0c5x",
+    "conceptIndex": 0,
+    "spec": {
+      "kind": "formula",
+      "title": "Standard vs. Actual: Management by Exception",
+      "caption": "Compare the 'should be' standard cost with actual cost. The total and percentage variances show whether the deviation is large enough to investigate.",
+      "insight": "Standard costing sets what cost ought to be under efficient conditions; management by exception focuses attention only on significant variances, not every small deviation.",
+      "params": [
+        { "name": "standard_cost", "label": "Standard Cost per Unit", "min": 50, "max": 200, "step": 5, "default": 100, "unit": "$" },
+        { "name": "actual_cost", "label": "Actual Cost per Unit", "min": 50, "max": 200, "step": 1, "default": 112, "unit": "$" },
+        { "name": "units_produced", "label": "Units Produced", "min": 100, "max": 10000, "step": 100, "default": 1000, "unit": "units" },
+        { "name": "threshold_pct", "label": "Investigation Threshold", "min": 1, "max": 30, "step": 1, "default": 5, "unit": "%" }
+      ],
+      "outputs": [
+        { "name": "total_variance", "label": "Total Variance (Actual - Standard)", "formula": "(actual_cost - standard_cost) * units_produced", "precision": 0, "emphasis": true },
+        { "name": "variance_pct", "label": "Variance % of Standard", "formula": "(actual_cost - standard_cost) / standard_cost * 100", "precision": 1 },
+        { "name": "excess_over_threshold", "label": "Excess Over Threshold (pts)", "formula": "max(0, abs((actual_cost - standard_cost) / standard_cost * 100) - threshold_pct)", "precision": 1 }
+      ],
+      "chart": { "sweep": "actual_cost", "series": ["total_variance"], "xAxisLabel": "Actual Cost per Unit ($)", "yAxisLabel": "Total Variance ($)" }
+    }
+  },
+  {
+    "topicId": "cmv0a2d49005k13ikhtpc0c5x",
+    "conceptIndex": 1,
+    "spec": {
+      "kind": "scenario",
+      "title": "Ideal vs. Normal (Practical) Standards",
+      "caption": "An ideal standard allows zero waste, so any actual use looks unfavorable. A normal standard builds in reasonable waste, making the variance meaningful.",
+      "insight": "Ideal standards are unattainable and demotivating, with always-unfavorable variances; normal practical standards are challenging but achievable and pinpoint real inefficiencies.",
+      "params": [
+        { "name": "base_qty", "label": "Zero-Waste Quantity per Unit", "min": 1, "max": 5, "step": 0.1, "default": 2.5, "unit": "lbs/unit" },
+        { "name": "price_per_lb", "label": "Material Price Standard", "min": 1, "max": 20, "step": 0.5, "default": 5, "unit": "$/lb" },
+        { "name": "waste_allowance_pct", "label": "Waste Allowance in Standard", "min": 0, "max": 25, "step": 1, "default": 10, "unit": "%" },
+        { "name": "actual_qty", "label": "Actual Quantity Used per Unit", "min": 1, "max": 5, "step": 0.1, "default": 2.8, "unit": "lbs/unit" }
+      ],
+      "outputs": [
+        { "name": "allowed_qty", "label": "Standard Quantity Allowed per Unit", "formula": "base_qty * (1 + waste_allowance_pct / 100)", "precision": 2, "emphasis": true },
+        { "name": "qty_variance_per_unit", "label": "Qty Variance per Unit (Actual - Allowed)", "formula": "actual_qty - allowed_qty", "precision": 2 },
+        { "name": "qty_variance_cost", "label": "Qty Variance Cost per Unit", "formula": "(actual_qty - allowed_qty) * price_per_lb", "precision": 2 }
+      ],
+      "scenarios": [
+        { "label": "Ideal standard", "description": "Zero waste allowance assumes no breakdowns, scrap, or idle time. Performance at 2.8 lbs looks unfavorable and employees see the goal as impossible.", "changes": [{ "name": "waste_allowance_pct", "value": 0 }, { "name": "actual_qty", "value": 2.8 }] },
+        { "label": "Normal standard, typical performance", "description": "A 10% allowance for normal scrap makes the allowed quantity 2.75 lbs, so 2.8 lbs is only a small, investigable variance.", "changes": [{ "name": "waste_allowance_pct", "value": 10 }, { "name": "actual_qty", "value": 2.8 }] },
+        { "label": "Normal standard, exceptional effort", "description": "Using 2.6 lbs against a 2.75 lb normal allowance produces a favorable variance that signals exceptional effort.", "changes": [{ "name": "waste_allowance_pct", "value": 10 }, { "name": "actual_qty", "value": 2.6 }] }
+      ],
+      "chart": { "sweep": "waste_allowance_pct", "series": ["qty_variance_cost"], "xAxisLabel": "Waste Allowance (%)", "yAxisLabel": "Qty Variance Cost ($/unit)" }
+    }
+  },
+  {
+    "topicId": "cmv0a2d49005k13ikhtpc0c5x",
+    "conceptIndex": 2,
+    "spec": {
+      "kind": "formula",
+      "title": "Anatomy of a Standard Cost Card",
+      "caption": "Build the total standard cost per unit from its separated price/rate and quantity/efficiency components for materials, labor, and overhead.",
+      "insight": "Multiplying each price standard by its quantity standard gives the component cost; separating price from quantity lets variances identify whether price or usage caused a deviation.",
+      "params": [
+        { "name": "dm_price", "label": "DM Price Standard", "min": 1, "max": 20, "step": 0.5, "default": 5, "unit": "$/lb" },
+        { "name": "dm_qty", "label": "DM Quantity Standard", "min": 0.5, "max": 5, "step": 0.1, "default": 2.5, "unit": "lbs/unit" },
+        { "name": "dl_rate", "label": "DL Rate Standard", "min": 10, "max": 50, "step": 1, "default": 25, "unit": "$/hr" },
+        { "name": "dl_hours", "label": "DL Efficiency Standard", "min": 0.1, "max": 3, "step": 0.1, "default": 1.2, "unit": "hrs/unit" },
+        { "name": "vmoh_rate", "label": "Variable MOH Rate", "min": 0, "max": 15, "step": 0.5, "default": 4, "unit": "$/DLH" },
+        { "name": "fmoh_rate", "label": "Fixed MOH Rate", "min": 0, "max": 15, "step": 0.5, "default": 6, "unit": "$/DLH" }
+      ],
+      "outputs": [
+        { "name": "dm_cost", "label": "Standard Direct Materials Cost", "formula": "dm_price * dm_qty", "precision": 2, "emphasis": true },
+        { "name": "dl_cost", "label": "Standard Direct Labor Cost", "formula": "dl_rate * dl_hours", "precision": 2, "emphasis": true },
+        { "name": "total_std_cost", "label": "Total Standard Cost per Unit", "formula": "dm_cost + dl_cost + (vmoh_rate + fmoh_rate) * dl_hours", "precision": 2, "emphasis": true }
+      ],
+      "chart": { "sweep": "dl_hours", "series": ["dl_cost", "total_std_cost"], "xAxisLabel": "DL Hours per Unit", "yAxisLabel": "Standard Cost ($/unit)" }
+    }
+  },
+  {
+    "topicId": "cmv0a2d49005k13ikhtpc0c5x",
+    "conceptIndex": 3,
+    "spec": {
+      "kind": "formula",
+      "title": "Standards vs. Budgets: Per Unit vs. Total",
+      "caption": "A standard is a per-unit benchmark; a budget multiplies it by a planned volume. Comparing actual volume with budgeted volume isolates the volume effect.",
+      "insight": "Total budgeted cost equals standard cost per unit times budgeted volume; a budget gap may be only a volume difference, not operational inefficiency.",
+      "params": [
+        { "name": "std_cost_per_unit", "label": "Standard Cost per Unit", "min": 5, "max": 50, "step": 1, "default": 15, "unit": "$" },
+        { "name": "budgeted_units", "label": "Budgeted Activity Volume", "min": 1000, "max": 20000, "step": 500, "default": 10000, "unit": "units" },
+        { "name": "actual_units", "label": "Actual Activity Volume", "min": 1000, "max": 20000, "step": 500, "default": 9000, "unit": "units" }
+      ],
+      "outputs": [
+        { "name": "static_budget_cost", "label": "Total Budgeted Cost (Static)", "formula": "std_cost_per_unit * budgeted_units", "precision": 0, "emphasis": true },
+        { "name": "flexible_budget_cost", "label": "Flexible Budget at Actual Volume", "formula": "std_cost_per_unit * actual_units", "precision": 0, "emphasis": true },
+        { "name": "volume_effect", "label": "Volume Effect vs. Static Budget", "formula": "flexible_budget_cost - static_budget_cost", "precision": 0 }
+      ],
+      "chart": { "sweep": "actual_units", "series": ["flexible_budget_cost", "static_budget_cost"], "xAxisLabel": "Actual Units", "yAxisLabel": "Cost ($)" }
+    }
+  },
+  {
+    "topicId": "cmv0a2d49005k13ikhtpc0c5x",
+    "conceptIndex": 4,
+    "spec": {
+      "kind": "scenario",
+      "title": "Setting Standards: Cross-Functional Collaboration",
+      "caption": "Each function supplies a different part of the standard. Use the scenarios to see why accounting-only, historical standards perpetuate past inefficiencies.",
+      "insight": "Engineering sets quantities, procurement sets material prices, HR sets labor rates, and accounting aggregates them; the CMA facilitates so standards reflect future operations, not history.",
+      "params": [
+        { "name": "engineering_score", "label": "Engineering Quantity Input (0-100)", "min": 0, "max": 100, "step": 5, "default": 80 },
+        { "name": "procurement_score", "label": "Procurement Price Input (0-100)", "min": 0, "max": 100, "step": 5, "default": 70 },
+        { "name": "hr_score", "label": "HR Labor Rate Input (0-100)", "min": 0, "max": 100, "step": 5, "default": 60 },
+        { "name": "accounting_score", "label": "Accounting Aggregation (0-100)", "min": 0, "max": 100, "step": 5, "default": 75 }
+      ],
+      "outputs": [
+        { "name": "collaboration_coverage", "label": "Average Collaboration Coverage", "formula": "(engineering_score + procurement_score + hr_score + accounting_score) / 4", "precision": 0, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Cross-functional team", "description": "Engineering uses bills of materials and time studies, procurement uses contracts and forecasts, HR uses labor agreements, and accounting designs variance reporting.", "changes": [{ "name": "engineering_score", "value": 85 }, { "name": "procurement_score", "value": 80 }, { "name": "hr_score", "value": 75 }, { "name": "accounting_score", "value": 80 }] },
+        { "label": "Accounting-only standards", "description": "Accounting sets standards alone from historical averages, embedding past waste and inefficiency into the new 'should be' costs.", "changes": [{ "name": "engineering_score", "value": 20 }, { "name": "procurement_score", "value": 20 }, { "name": "hr_score", "value": 20 }, { "name": "accounting_score", "value": 90 }] },
+        { "label": "Lean transformation", "description": "Engineering tightens quantity standards for reduced waste while procurement and HR update price and rate standards to future conditions.", "changes": [{ "name": "engineering_score", "value": 90 }, { "name": "procurement_score", "value": 70 }, { "name": "hr_score", "value": 65 }, { "name": "accounting_score", "value": 85 }] }
+      ],
+      "chart": { "sweep": "engineering_score", "series": ["collaboration_coverage"], "xAxisLabel": "Engineering Input", "yAxisLabel": "Collaboration Coverage" }
+    }
+  }
+]

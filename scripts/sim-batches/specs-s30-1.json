@@ -1,0 +1,150 @@
+[
+  {
+    "topicId": "cmv0a36ol00d213iksbtrs6tu",
+    "conceptIndex": 0,
+    "spec": {
+      "kind": "formula",
+      "title": "The CIA Triad - Security Is Only as Strong as Its Weakest Pillar",
+      "caption": "Set the control coverage for confidentiality, integrity, and availability. The overall security score tracks the weakest pillar, not the average.",
+      "insight": "All three CIA pillars must hold: a gap in confidentiality, integrity, or availability is enough to undermine the whole control environment, so managers fund the weakest area first.",
+      "params": [
+        { "name": "confidentiality_controls", "label": "Confidentiality Controls", "min": 0, "max": 100, "step": 5, "default": 75, "unit": "%", "description": "Coverage of access controls that keep data from unauthorized eyes." },
+        { "name": "integrity_controls", "label": "Integrity Controls", "min": 0, "max": 100, "step": 5, "default": 65, "unit": "%", "description": "Coverage of controls that detect tampering and keep records accurate." },
+        { "name": "availability_controls", "label": "Availability Controls", "min": 0, "max": 100, "step": 5, "default": 70, "unit": "%", "description": "Coverage of redundancy and denial-of-service defenses that keep systems up." }
+      ],
+      "outputs": [
+        { "name": "security_score", "label": "Overall Security Score (Weakest Pillar)", "formula": "min(confidentiality_controls, integrity_controls, availability_controls)", "precision": 0, "emphasis": true },
+        { "name": "average_coverage", "label": "Average Control Coverage", "formula": "(confidentiality_controls + integrity_controls + availability_controls) / 3", "precision": 0 }
+      ],
+      "chart": { "sweep": "confidentiality_controls", "series": ["security_score", "average_coverage"], "xAxisLabel": "Confidentiality Control Coverage (%)", "yAxisLabel": "Score (0-100)", "samples": 20 }
+    }
+  },
+  {
+    "topicId": "cmv0a36ol00d213iksbtrs6tu",
+    "conceptIndex": 1,
+    "spec": {
+      "kind": "formula",
+      "title": "Symmetric vs. Asymmetric Key Management",
+      "caption": "Add users to see how many shared secret keys a symmetric scheme needs versus the key pairs required for public-key encryption.",
+      "insight": "A shared-secret scheme needs n(n-1)/2 keys, so key distribution and storage grow quadratically; public-key pairs grow linearly and solve distribution, but stay slower for bulk data.",
+      "params": [
+        { "name": "users", "label": "Users Needing to Communicate", "min": 2, "max": 500, "step": 2, "default": 50, "unit": "users" },
+        { "name": "new_users_per_month", "label": "New Users per Month", "min": 0, "max": 50, "step": 1, "default": 5, "unit": "users" }
+      ],
+      "outputs": [
+        { "name": "symmetric_keys", "label": "Shared Secret Keys Required", "formula": "users * (users - 1) / 2", "precision": 0, "emphasis": true },
+        { "name": "asymmetric_pairs", "label": "Public/Private Key Pairs Required", "formula": "users", "precision": 0, "emphasis": true },
+        { "name": "keys_added_per_month", "label": "New Shared Keys per Month", "formula": "new_users_per_month * (2 * users + new_users_per_month - 1) / 2", "precision": 0 }
+      ],
+      "chart": { "sweep": "users", "series": ["symmetric_keys"], "xAxisLabel": "Users", "yAxisLabel": "Shared Keys Required", "samples": 25 }
+    }
+  },
+  {
+    "topicId": "cmv0a36ol00d213iksbtrs6tu",
+    "conceptIndex": 2,
+    "spec": {
+      "kind": "scenario",
+      "title": "Incident Response Lifecycle - Downtime and Cost",
+      "caption": "Walk the six IRP phases (Preparation, Identification, Containment, Eradication, Recovery, Lessons Learned) by setting the hours spent in each response stage. Unplugging a server is containment; wiping malware and patching the flaw is eradication.",
+      "insight": "Downtime accumulates across identification, containment, eradication, and recovery, so delays in any phase compound cost; containment stops the spread but does not remove the malware.",
+      "params": [
+        { "name": "identification_hours", "label": "Identification Time", "min": 0, "max": 72, "step": 1, "default": 4, "unit": "hours", "description": "Time to detect and confirm the security event." },
+        { "name": "containment_hours", "label": "Containment Time", "min": 0, "max": 72, "step": 1, "default": 2, "unit": "hours", "description": "Time to isolate affected systems and stop the spread." },
+        { "name": "eradication_hours", "label": "Eradication Time", "min": 0, "max": 120, "step": 1, "default": 8, "unit": "hours", "description": "Time to remove malware and patch the exploited vulnerability." },
+        { "name": "recovery_hours", "label": "Recovery Time", "min": 0, "max": 120, "step": 1, "default": 12, "unit": "hours", "description": "Time to restore systems and validate normal operation." },
+        { "name": "cost_per_hour", "label": "Business Cost per Down Hour", "min": 0, "max": 100000, "step": 500, "default": 5000, "unit": "$" }
+      ],
+      "outputs": [
+        { "name": "total_downtime_hours", "label": "Total Downtime", "formula": "identification_hours + containment_hours + eradication_hours + recovery_hours", "precision": 0, "emphasis": true },
+        { "name": "incident_cost", "label": "Estimated Incident Cost", "formula": "(identification_hours + containment_hours + eradication_hours + recovery_hours) * cost_per_hour", "precision": 0, "emphasis": true },
+        { "name": "time_before_containment", "label": "Hours Until Threat Is Contained", "formula": "identification_hours + containment_hours", "precision": 0 }
+      ],
+      "scenarios": [
+        { "label": "Rapid containment", "description": "Monitoring detects the intrusion quickly and the team isolates the infected server within two hours. The malware is then wiped and the patch applied before recovery.", "changes": [{ "name": "identification_hours", "value": 1 }, { "name": "containment_hours", "value": 2 }, { "name": "eradication_hours", "value": 6 }, { "name": "recovery_hours", "value": 8 }] },
+        { "label": "Delayed identification", "description": "The breach runs unnoticed for two days. Containment starts only after a customer complaint, so the team spends far longer isolating systems and rebuilding trust.", "changes": [{ "name": "identification_hours", "value": 48 }, { "name": "containment_hours", "value": 8 }, { "name": "eradication_hours", "value": 16 }, { "name": "recovery_hours", "value": 24 }] },
+        { "label": "Containment mistaken for eradication", "description": "The team unplugs the server and declares victory, but the malware persists. The threat re-emerges, forcing a second containment and a much longer recovery.", "changes": [{ "name": "identification_hours", "value": 6 }, { "name": "containment_hours", "value": 4 }, { "name": "eradication_hours", "value": 40 }, { "name": "recovery_hours", "value": 36 }] }
+      ],
+      "chart": { "sweep": "containment_hours", "series": ["total_downtime_hours"], "xAxisLabel": "Containment Time (hours)", "yAxisLabel": "Total Downtime (hours)", "samples": 20 }
+    }
+  },
+  {
+    "topicId": "cmv0a36ol00d213iksbtrs6tu",
+    "conceptIndex": 3,
+    "spec": {
+      "kind": "scenario",
+      "title": "Cyber Risk Quantification - Is the Control Worth Its Cost?",
+      "caption": "Compare the expected breach loss without a preventive control against the expected loss plus the control's annual cost. Adjust breach probability, loss size, and control effectiveness.",
+      "insight": "Cyber spending is a risk trade-off, not a pure IT expense: a control creates value only when the expected loss it prevents exceeds its cost, and compliance or reputation losses belong in that expected loss.",
+      "params": [
+        { "name": "breach_probability", "label": "Annual Breach Probability", "min": 0, "max": 100, "step": 1, "default": 20, "unit": "%" },
+        { "name": "breach_loss", "label": "Loss per Breach", "min": 10000, "max": 5000000, "step": 10000, "default": 500000, "unit": "$", "description": "Direct response, business interruption, regulatory, and reputation cost." },
+        { "name": "control_cost", "label": "Annual Preventive Control Cost", "min": 0, "max": 500000, "step": 5000, "default": 50000, "unit": "$" },
+        { "name": "control_effectiveness", "label": "Control Effectiveness", "min": 0, "max": 95, "step": 5, "default": 60, "unit": "%" }
+      ],
+      "outputs": [
+        { "name": "expected_loss_uncontrolled", "label": "Expected Loss Without Control", "formula": "breach_probability / 100 * breach_loss", "precision": 0 },
+        { "name": "expected_loss_with_control", "label": "Expected Loss With Control", "formula": "breach_probability / 100 * (1 - control_effectiveness / 100) * breach_loss", "precision": 0, "emphasis": true },
+        { "name": "net_benefit", "label": "Net Benefit of the Control", "formula": "breach_probability / 100 * breach_loss - breach_probability / 100 * (1 - control_effectiveness / 100) * breach_loss - control_cost", "precision": 0, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Underfunded IT view", "description": "Leadership treats security as a discretionary IT cost. A cheap control leaves most of the exposure in place, so a single breach dwarfs the savings.", "changes": [{ "name": "control_cost", "value": 10000 }, { "name": "control_effectiveness", "value": 20 }, { "name": "breach_probability", "value": 30 }] },
+        { "label": "Risk-based funding", "description": "Management funds a control whose cost is justified by the expected loss it removes, after weighing probability and severity.", "changes": [{ "name": "control_cost", "value": 50000 }, { "name": "control_effectiveness", "value": 70 }, { "name": "breach_probability", "value": 20 }] },
+        { "label": "Over-engineered control", "description": "A gold-plated control costs more than the expected loss it prevents, consuming budget that could address a larger exposure elsewhere.", "changes": [{ "name": "control_cost", "value": 400000 }, { "name": "control_effectiveness", "value": 90 }, { "name": "breach_probability", "value": 5 }, { "name": "breach_loss", "value": 300000 }] }
+      ],
+      "chart": { "sweep": "control_effectiveness", "series": ["expected_loss_with_control", "net_benefit"], "xAxisLabel": "Control Effectiveness (%)", "yAxisLabel": "Amount ($)", "samples": 20 }
+    }
+  },
+  {
+    "topicId": "cmv0a36ol00d213iksbtrs6tu",
+    "conceptIndex": 4,
+    "spec": {
+      "kind": "scenario",
+      "title": "The Cost of Treating Cybersecurity as an IT Expense",
+      "caption": "Set the total IT budget, the share devoted to cyber controls, and the insurance coverage. See the annual funding gap and the loss the company retains after a breach.",
+      "insight": "Chronic underfunding happens when cyber is viewed as a discretionary IT line item: a low budget share creates a persistent gap and leaves a large retained loss when an incident occurs.",
+      "params": [
+        { "name": "it_budget", "label": "Annual IT Budget", "min": 100000, "max": 10000000, "step": 50000, "default": 2000000, "unit": "$" },
+        { "name": "cyber_share", "label": "Share of IT Budget for Cyber", "min": 0, "max": 30, "step": 1, "default": 3, "unit": "%" },
+        { "name": "target_share", "label": "Risk-Based Target Share", "min": 1, "max": 30, "step": 1, "default": 10, "unit": "%" },
+        { "name": "incident_cost", "label": "Cost of a Major Breach", "min": 100000, "max": 20000000, "step": 100000, "default": 5000000, "unit": "$" },
+        { "name": "insurance_coverage", "label": "Insurance Coverage", "min": 0, "max": 100, "step": 5, "default": 40, "unit": "%" }
+      ],
+      "outputs": [
+        { "name": "annual_cyber_spend", "label": "Annual Cyber Spend", "formula": "it_budget * cyber_share / 100", "precision": 0, "emphasis": true },
+        { "name": "funding_gap", "label": "Gap to Risk-Based Target", "formula": "max(0, it_budget * target_share / 100 - it_budget * cyber_share / 100)", "precision": 0, "emphasis": true },
+        { "name": "retained_loss", "label": "Retained Loss After Insurance", "formula": "incident_cost * (1 - insurance_coverage / 100)", "precision": 0 }
+      ],
+      "scenarios": [
+        { "label": "Cyber as IT expense", "description": "Security is folded into the general IT budget with minimal dedicated funding and thin insurance. The company saves on premiums and controls but retains most of a catastrophic loss.", "changes": [{ "name": "cyber_share", "value": 2 }, { "name": "target_share", "value": 10 }, { "name": "insurance_coverage", "value": 20 }] },
+        { "label": "Risk-based funding", "description": "The board approves a cyber budget aligned to the assessed threat and buys meaningful insurance, closing most of the funding gap.", "changes": [{ "name": "cyber_share", "value": 10 }, { "name": "target_share", "value": 10 }, { "name": "insurance_coverage", "value": 70 }] },
+        { "label": "Resilient program", "description": "Cyber is funded above the minimum target with strong coverage, so a breach is absorbed rather than threatening the business.", "changes": [{ "name": "cyber_share", "value": 16 }, { "name": "target_share", "value": 10 }, { "name": "insurance_coverage", "value": 90 }] }
+      ],
+      "chart": { "sweep": "cyber_share", "series": ["annual_cyber_spend", "funding_gap"], "xAxisLabel": "Cyber Share of IT Budget (%)", "yAxisLabel": "Annual Amount ($)", "samples": 20 }
+    }
+  },
+  {
+    "topicId": "cmv0a36ol00d213iksbtrs6tu",
+    "conceptIndex": 5,
+    "spec": {
+      "kind": "scenario",
+      "title": "Connecting Cyber Risk to ERM, ITGC, and Business Continuity",
+      "caption": "Rate the maturity of the three connected programs. Overall resilience follows the weakest program, exposing the cost of siloed ownership.",
+      "insight": "Cyber risk is an enterprise risk that only holds together when ERM oversight, IT general controls, and business continuity planning mature together; a strong average cannot compensate for one missing link.",
+      "params": [
+        { "name": "erm_oversight", "label": "ERM Cyber Oversight", "min": 0, "max": 100, "step": 5, "default": 70, "unit": "%" },
+        { "name": "itgc_strength", "label": "IT General Control Strength", "min": 0, "max": 100, "step": 5, "default": 65, "unit": "%" },
+        { "name": "bcp_readiness", "label": "Business Continuity Readiness", "min": 0, "max": 100, "step": 5, "default": 60, "unit": "%" }
+      ],
+      "outputs": [
+        { "name": "integration_resilience", "label": "Integrated Cyber Resilience", "formula": "min(erm_oversight, itgc_strength, bcp_readiness)", "precision": 0, "emphasis": true },
+        { "name": "average_program_strength", "label": "Average Program Strength", "formula": "(erm_oversight + itgc_strength + bcp_readiness) / 3", "precision": 0 }
+      ],
+      "scenarios": [
+        { "label": "Siloed ownership", "description": "IT owns technical controls, risk management watches from a distance, and continuity planning is outdated. Each function reports progress, but the weakest link defines real readiness.", "changes": [{ "name": "erm_oversight", "value": 80 }, { "name": "itgc_strength", "value": 75 }, { "name": "bcp_readiness", "value": 30 }] },
+        { "label": "Integrated program", "description": "Board-level ERM sets cyber appetite, ITGCs enforce it in systems, and continuity plans are rehearsed against the same threat scenarios.", "changes": [{ "name": "erm_oversight", "value": 85 }, { "name": "itgc_strength", "value": 85 }, { "name": "bcp_readiness", "value": 80 }] },
+        { "label": "Board-led but operationally weak", "description": "Leadership talks about cyber constantly, yet access controls and recovery plans lag. Oversight without operational follow-through leaves the organization exposed.", "changes": [{ "name": "erm_oversight", "value": 95 }, { "name": "itgc_strength", "value": 40 }, { "name": "bcp_readiness", "value": 45 }] }
+      ],
+      "chart": { "sweep": "erm_oversight", "series": ["integration_resilience", "average_program_strength"], "xAxisLabel": "ERM Cyber Oversight (%)", "yAxisLabel": "Readiness Score (0-100)", "samples": 20 }
+    }
+  }
+]

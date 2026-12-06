@@ -1,0 +1,324 @@
+﻿5.3 Pricing Decisions
+━━━━━━━━━━━━━━━━━━━━━━
+🟢 Learning Objective By the end of this topic, you will be able to:
+Differentiate between cost-based pricing (cost-plus) and market-based pricing (target costing), and calculate the target cost given a competitive market price and desired profit margin.
+Calculate and interpret the price elasticity of demand, and explain how elasticity dictates the relationship between price changes and total revenue.
+Evaluate competitive pricing strategies, including market skimming, penetration pricing, and going-rate pricing, identifying the appropriate market conditions for each.
+Apply relevant cost analysis to special order pricing decisions, correctly incorporating incremental variable costs and opportunity costs while excluding sunk or unavoidable fixed costs.
+Recognize high-frequency CMA exam traps involving the confusion of markup on cost versus markup on selling price, the misapplication of the elasticity formula, and the inclusion of allocated fixed overhead in special order minimum pricing.
+Duration: 18 minutes | Difficulty: [Medium]
+━━━━━━━━━━━━━━━━━━━━━━
+🟡 Concept Explanation
+What is this topic and why does it matter?
+You already know from Topics 5.1 and 5.2 how to isolate relevant costs and calculate contribution margins. But knowing your costs is only half the battle. The other half is determining what the market is willing to pay.
+Pricing decisions are among the most critical strategic choices a company makes. Set the price too high, and you lose market share to competitors. Set it too low, and you leave money on the table or fail to cover your costs. The CMA exam tests your ability to bridge the gap between internal cost accounting and external market realities.
+💡 Analogy: The Lemonade Stand vs. The Luxury WatchThink of a Lemonade Stand. There are 10 other stands on the block. You can't charge $10 a cup; the market dictates the price is $2. You must figure out how to make the lemonade for $1.50 so you can make a $0.50 profit. This is Target Costing (Market Price drives Cost).
+Now think of a Luxury Swiss Watch. The materials cost $500, but the brand prestige allows the company to charge $10,000. They start with the $500 cost, add a massive 1,900% markup, and set the price. This is Cost-Plus Pricing (Cost drives Price).
+Understanding which paradigm your company operates in is the first step in pricing.
+Deep Dive: Cost-Based vs. Market-Based Pricing
+1. Cost-Plus Pricing (Cost-Based) The company calculates the total cost to produce a product and adds a desired markup percentage.
+Formula (Markup on Cost): Selling Price = Total Cost × (1 + Markup %)
+Formula (Markup on Selling Price): Selling Price = Total Cost / (1 - Markup %)
+Best for: Custom orders, government contracts, or companies with strong market power and unique products.
+2. Target Costing (Market-Based) The company starts with the competitive market price and subtracts the desired profit margin to arrive at the maximum allowable cost. If the current cost is higher than the target cost, the company must use value engineering to reduce costs.
+Formula: Target Cost = Estimated Market Selling Price - Desired Profit
+Best for: Highly competitive markets, commoditized products, and new product development.
+Concept: Price Elasticity of Demand
+Elasticity measures how sensitive customer demand is to a change in price. It is the ultimate reality check for any pricing strategy.
+Formula: Price Elasticity of Demand (Ed) = (% Change in Quantity Demanded) / (% Change in Price)
+Note: The result is typically negative (because price and quantity move in opposite directions), but we interpret it using its absolute value.
+Elastic Demand (|Ed| > 1): Customers are highly sensitive to price. A 10% price drop leads to a >10% increase in quantity sold. Result: Lowering the price increases total revenue.
+Inelastic Demand (|Ed| < 1): Customers are insensitive to price (e.g., life-saving medicine, gasoline). A 10% price drop leads to a <10% increase in quantity. Result: Lowering the price decreases total revenue. Raising the price increases total revenue.
+Unit Elastic (|Ed| = 1): Price changes are exactly offset by quantity changes. Total revenue remains unchanged.
+Concept: Competitive Pricing Strategies
+Market Skimming: Setting a high initial price to "skim" maximum revenue from early adopters who are less price-sensitive, then gradually lowering the price. (e.g., New iPhone releases).
+Penetration Pricing: Setting a low initial price to quickly gain market share and discourage competitors, then raising prices later or relying on volume. (e.g., New streaming services).
+Going-Rate (Competitive) Pricing: Setting the price based on what competitors charge, common in oligopolies or commoditized markets (e.g., gasoline, basic raw materials).
+Concept: Special Order Pricing
+A special order is a one-time request, usually at a discounted price, often from a new customer or a different geographic market.
+The Golden Rule of Special Orders: The minimum acceptable price is the incremental (relevant) cost of fulfilling the order plus any opportunity cost of displaced regular sales.
+Variable costs are almost always relevant.
+Fixed costs are irrelevant unless the special order causes them to increase (e.g., renting a new machine specifically for this order).
+Allocated corporate overhead is always irrelevant.
+🎯 Exam Trap: The "Markup" TrapThe CMA exam will state: "The company wants a 20% markup on the selling price." Students instinctively calculate: Cost × 1.20. Wrong. A 20% markup on selling price means the cost is 80% of the selling price. The correct formula is: Selling Price = Cost / (1 - 0.20) = Cost / 0.80.
+✅ Insight: The Capacity ConstraintIf a company has idle capacity, the opportunity cost of a special order is zero. The minimum price is just the variable cost. If the company is at full capacity, accepting a special order means displacing regular, higher-margin sales. The minimum price must include the lost contribution margin from those regular sales.
+From a Managerial Decision-Making Perspective:
+Product Lifecycle: Pricing must adapt. Skimming works in the introduction phase; competitive or penetration pricing may be needed in maturity.
+Value Engineering: If target costing reveals a cost gap, management must work with engineers to redesign the product or negotiate with suppliers, rather than simply accepting a lower profit margin.
+Customer Perception: Drastic price cuts for special orders can anger regular customers or trigger price wars with competitors. Qualitative factors matter.
+━━━━━━━━━━━━━━━━━━━━━━
+🔵 Core Framework / Formula / Logic
+Pricing Formulas Matrix
+Pricing Method
+Formula
+When to Use
+Markup on Cost
+Selling Price = Cost × (1 + Markup %)
+Custom jobs, cost-plus contracts.
+Markup on Selling Price
+Selling Price = Cost / (1 - Markup %)
+Retail, when margin is expressed as a % of revenue.
+Target Costing
+Target Cost = Market Price - Desired Profit
+Competitive markets, new product development.
+Special Order Min. Price
+Incremental Variable Costs + Opportunity Cost
+One-time orders, idle vs. full capacity scenarios.
+Price Elasticity & Revenue Matrix
+Elasticity Type
+Key Point
+Formula / Logic
+Exam Trap
+Elastic Demand (
+Ed
+> 1)
+Highly sensitive; many substitutes available.
+Inelastic Demand (
+Ed
+< 1)
+Insensitive; necessities, few substitutes.
+Unit Elastic (
+Ed
+= 1)
+Proportional response to price changes.
+Pricing Strategy Alignment Matrix
+Elasticity
+Optimal Pricing Strategy
+Managerial Rationale
+Elastic (> 1)
+Penetration Pricing / Promotional Discounts
+Lowering prices drives massive volume and market share, increasing total revenue.
+Inelastic (< 1)
+Premium Pricing / Market Skimming
+Focus on brand value, convenience, or necessity. Raising prices increases total revenue without losing significant volume.
+Unit Elastic (= 1)
+Revenue Optimization
+Price is perfectly balanced. Management should shift focus to cost leadership to maximize profit margins.
+🔵 Diagnostic Reasoning Table: Pricing Patterns
+Observation
+Interpretation
+Action
+Ed
+is calculated as 1.5.
+Ed
+is calculated as 0.6.
+A price cut results in lower total revenue.
+Demand is inelastic (
+Ed
+Total revenue remains unchanged after a price change.
+Demand is unit elastic (
+Ed
+A product has no close substitutes and is a strict necessity.
+Demand will be highly inelastic.
+The company has significant pricing power; can sustain higher margins.
+Memory Aid: "T-E-S" (The Pricing Trinity)
+Target Costing: Price minus Profit equals Cost. (Market dictates).
+Elasticity: >1 means drop price to boost revenue. <1 means raise price to boost revenue.
+Special Orders: Only variable costs + opportunity costs matter. Fixed costs are ghosts.
+Exam Logic Shortcuts:
+If the problem says "markup on selling price," divide by (1 - markup %). Do not multiply.
+If demand is elastic, price and total revenue move in opposite directions.
+If a special order uses idle capacity, opportunity cost is $0.
+Target cost is a ceiling, not a suggestion. If actual cost > target cost, the product is not viable without redesign.
+━━━━━━━━━━━━━━━━━━━━━━
+🟣 Worked Example (Very Important)
+Scenario: Apex Tech manufactures a smart home device.
+Current manufacturing cost: $80 per unit.
+The market is highly competitive, and the maximum price customers will pay is $100 per unit.
+Apex requires a 20% profit margin on the selling price.
+Additionally, a new customer offers a one-time special order for 1,000 units at $75 per unit. Apex currently has idle capacity. The variable cost per unit is $60. Fixed manufacturing overhead is $20 per unit (based on normal capacity). Accepting this order will require a one-time $5,000 setup cost for custom packaging.
+Required:
+Calculate the target cost per unit and determine if the current product is viable.
+Calculate the minimum acceptable price for the special order.
+Should Apex accept the special order at $75 per unit?
+Step-by-Step Solution
+Step 1: Target Costing Analysis
+Market Selling Price = $100
+Desired Profit = 20% of Selling Price = 0.20 × $100 = $20
+Target Cost = $100 - $20 = $80 per unit
+Viability: The current manufacturing cost is exactly $80. The product is barely viable. Apex meets the target cost, but has no room for error. Management should explore value engineering to reduce costs below $80 to increase the profit margin.
+Step 2: Special Order Minimum Price
+Incremental Variable Cost = $60 per unit
+Incremental Fixed Cost = $5,000 / 1,000 units = $5 per unit
+Opportunity Cost = $0 (because there is idle capacity; no regular sales are displaced).
+Minimum Acceptable Price = $60 + $5 + $0 = $65 per unit
+(Note: The $20 per unit of allocated fixed manufacturing overhead is irrelevant because it will be incurred regardless of the special order).
+Step 3: Special Order Decision
+Offered Price = $75 per unit
+Minimum Acceptable Price = $65 per unit
+Incremental Profit per unit = $75 - $65 = $10
+Total Incremental Profit = 1,000 units × $10 = $10,000
+Decision: Accept the special order. It generates $10,000 in additional contribution toward covering fixed costs and profit, and it utilizes otherwise idle capacity.
+🎯 Exam Trap: The "Fixed Overhead" TrapStudents often see the $20 fixed overhead and add it to the $60 variable cost, concluding the cost is $80, and therefore reject the $75 special order. Wrong. Allocated fixed overhead is irrelevant. Only the incremental $5,000 setup cost is relevant.
+✅ Key Takeaway: Target costing looks outward to the market to set a cost ceiling. Special order pricing looks inward to identify only the costs that change as a result of the decision.
+━━━━━━━━━━━━━━━━━━━━━━
+🔴 Common Mistakes
+❌ Mistake
+✅ Correction
+Why It Happens
+Calculating markup on selling price as Cost × (1 + Markup %).
+Use: Selling Price = Cost / (1 - Markup %).
+Confusing the base of the percentage (cost vs. selling price).
+Assuming a price decrease always increases total revenue.
+Only true if demand is elastic (
+Ed
+Including allocated fixed overhead in special order pricing.
+Fixed overhead is irrelevant unless it specifically increases.
+Habit from absorption costing; failing to apply relevant cost logic.
+Ignoring opportunity cost when at full capacity.
+Minimum price must include lost contribution margin of regular sales.
+Forgetting that resources are scarce and have alternative uses.
+Treating target cost as a flexible guideline.
+Target cost is a strict ceiling. If unmet, the product must be redesigned or dropped.
+Viewing target costing as traditional cost-plus in reverse.
+━━━━━━━━━━━━━━━━━━━━━━
+🟠 Exam Strategy & Tips
+CMA questions on pricing will test your ability to calculate target costs, interpret elasticity, and evaluate special orders using relevant costs.
+If you see this phrasing, think this:
+Exam Phrasing
+What It's Really Asking
+Your Answer
+"Desires a 25% markup on the selling price"
+Calculate price from cost.
+Price = Cost / (1 - 0.25) = Cost / 0.75.
+"Price elasticity of demand is 0.8"
+Interpret elasticity.
+Inelastic. Raising price will increase total revenue.
+"Company has idle capacity"
+Opportunity cost of special order.
+Opportunity cost = $0.
+"Company is operating at full capacity"
+Opportunity cost of special order.
+Must include lost contribution margin of regular sales.
+"Target market price is $X, desired profit is $Y"
+Calculate target cost.
+Target Cost = $X - $Y.
+"Value engineering"
+How to close a target cost gap.
+Redesign product or processes to reduce cost without sacrificing quality.
+Computation Shortcuts:
+Elasticity Revenue Rule: Elastic (>1) = Price and Revenue move oppositely. Inelastic (<1) = Price and Revenue move together.
+Special Order Floor: Variable Cost + (Total Incremental Fixed Costs / Units) + Opportunity Cost per unit.
+Target Cost Gap: Current Cost - Target Cost. If positive, cost reduction is mandatory.
+Elimination Strategy:
+If an answer choice includes sunk costs or allocated fixed overhead in a special order minimum price, eliminate it.
+If an answer choice suggests lowering the price of an inelastic product to increase revenue, eliminate it.
+If an answer choice calculates markup on selling price by multiplying cost by (1 + markup), eliminate it.
+Time Management: For special order questions, immediately ask: "Is there idle capacity?" If yes, opportunity cost is zero. If no, calculate the lost contribution margin. Then, sum only the incremental costs. This takes 30 seconds and prevents major errors.
+━━━━━━━━━━━━━━━━━━━━━━
+🧠 Memory Aids & Shortcuts
+The Markup Mantra: "On cost? Multiply. On selling price? Divide by the complement."
+The Elasticity Rule: "Elastic means customers flee when prices rise. Inelastic means they stay and pay."
+The Target Cost Formula: "Market Price minus Profit equals the Cost ceiling."
+The Special Order Rule: "Variable costs yes, incremental fixed yes, allocated fixed no, opportunity cost maybe."
+Managerial Shortcut:
+Need to enter a new, price-sensitive market? Penetration pricing.
+Have a breakthrough, patented product? Market skimming.
+Received a one-time bulk order with idle factory space? Accept if price > variable + incremental costs.
+━━━━━━━━━━━━━━━━━━━━━━
+🟢 Quick Check (Self-Test)
+Q1 (Conceptual): A company wants to achieve a 30% gross profit margin on the selling price of a new product. The total cost to produce the product is $70. What should the selling price be? A) $91.00 B) $100.00 C) $233.33 D) $98.00
+✅ Answer: B Explanation: A 30% margin on selling price means the cost represents the remaining 70% of the selling price. Selling Price = Cost / (1 - Margin %) = $70 / (1 - 0.30) = $70 / 0.70 = $100.00. (If you chose A, you incorrectly calculated $70 × 1.30, which is a markup on cost, not selling price).
+Q2 (Scenario/Application): The price elasticity of demand for a company's product is calculated to be 1.4. The company is considering a 10% price increase. What will be the most likely impact on total revenue? A) Total revenue will increase because the product is inelastic. B) Total revenue will decrease because the product is elastic. C) Total revenue will remain unchanged because demand is unit elastic. D) Total revenue will increase because the product is elastic.
+✅ Answer: B Explanation: An elasticity of 1.4 means demand is elastic (|Ed| > 1). Customers are highly sensitive to price. A 10% price increase will cause quantity demanded to fall by 14% (10% × 1.4). Because the percentage drop in quantity is greater than the percentage increase in price, total revenue will decrease.
+Q3 (Managerial Interpretation): A company receives a special order for 5,000 units at $15 per unit. The variable cost is $10 per unit. The company has ample idle capacity. Allocated fixed overhead is $4 per unit. Accepting the order requires a $10,000 one-time shipping fee. What is the minimum price the company should accept? A) $10.00 B) $12.00 C) $14.00 D) $16.00
+✅ Answer: B Explanation: Minimum Price = Variable Cost + (Incremental Fixed Costs / Units) + Opportunity Cost. Minimum Price = $10 + ($10,000 / 5,000) + $0 = $10 + $2 = $12.00. The $4 allocated fixed overhead is irrelevant. Since $15 > $12, the order should be accepted.
+Q4 (Scenario/Application): A company is operating at 100% capacity. It receives a special order for 1,000 units at $50 per unit. The variable cost is $30 per unit. Regular customers pay $80 per unit, and the variable cost for regular units is also $30. What is the minimum price the company should charge for the special order? A) $30 B) $50 C) $80 D) $110
+✅ Answer: C Explanation: Because the company is at full capacity, accepting the special order means giving up regular sales. The opportunity cost is the lost contribution margin of regular sales ($80 - $30 = $50). Minimum Price = Variable Cost ($30) + Opportunity Cost ($50) = $80. The company should not accept anything less than what it already earns from regular customers.
+Q5 (Mini-Essay/TBS Style): Apex Corp has developed a new software platform. The estimated market price is $200 per license, and the company requires a 25% profit margin on the selling price. The current estimated cost to develop and support the software is $160 per license. The VP of Engineering says, "Our costs are close enough; let's launch and try to improve margins later." As the CMA, evaluate this proposal.
+✅ Model Answer:
+Calculate Target Cost: Target Cost = Market Price ($200) - Desired Profit (25% of $200 = $50) = $150.
+Identify the Gap: Current cost ($160) exceeds the target cost ($150) by $10 per license.
+Evaluate the VP's Proposal: Launching with a cost of $160 will yield a profit of only $40 per license (20% margin), failing to meet the 25% strategic requirement. "Trying to improve margins later" is a dangerous strategy that often leads to sustained unprofitability.
+Recommendation: I recommend delaying the launch until the engineering team can perform value engineering to reduce the cost by at least $10 per license without degrading the features that justify the $200 market price. If the cost cannot be reduced, the company must either raise the market price (if demand allows) or abandon the project.
+━━━━━━━━━━━━━━━━━━━━━━
+🟣 Scenario-Based Application
+Scenario: TechGrow Inc. is preparing to launch a new smartwatch.
+Market Research: Competitors are pricing similar watches at $300. TechGrow believes it can capture 10% market share at this price.
+Financial Goal: Management requires a 20% profit margin on the selling price.
+Current Cost Estimate: Engineering estimates the total cost will be $260 per unit.
+Special Order: A corporate client offers to buy 5,000 units at $220 per unit, but with a custom logo. TechGrow has idle capacity. Variable cost is $180/unit. The custom logo requires a $50,000 one-time setup fee. Normal allocated fixed overhead is $60/unit.
+Managerial Analysis & Decision Impact:
+Step 1: Target Costing Analysis
+Target Selling Price = $300
+Desired Profit = 20% × $300 = $60
+Target Cost = $300 - $60 = $240
+Cost Gap = Current Cost ($260) - Target Cost ($240) = $20 per unit.
+Implication: The product is currently unviable at the target market price. TechGrow must find $20 per unit in cost savings through value engineering (e.g., cheaper materials, streamlined assembly) before launch.
+Step 2: Special Order Analysis
+Incremental Variable Cost = $180
+Incremental Fixed Cost = $50,000 / 5,000 units = $10
+Opportunity Cost = $0 (idle capacity)
+Minimum Acceptable Price = $180 + $10 + $0 = $190
+Decision: The corporate client's offer of $220 exceeds the minimum of $190. The order generates $30 per unit × 5,000 = $150,000 in incremental profit. Accept the order, provided it does not anger regular retail customers or violate MAP (Minimum Advertised Price) agreements.
+Diagnostic Table
+Metric
+Current State
+Target State
+Action Required
+Selling Price
+$300
+$300
+Maintain competitive positioning.
+Required Margin
+20% ($60)
+20% ($60)
+Non-negotiable financial goal.
+Total Cost
+$260
+$240
+Reduce cost by $20/unit via value engineering.
+Special Order Price
+$220
+> $190
+Accept; generates $150k incremental profit.
+Recommended Actions:
+Halt Launch Until Cost Target is Met: Do not launch at a $260 cost. Initiate a cross-functional value engineering team to redesign the watch or renegotiate supplier contracts to bridge the $20 gap.
+Accept the Special Order: It utilizes idle capacity and contributes $150,000 to fixed costs and profit, but ensure the custom branding is distinct enough to avoid cannibalizing regular $300 sales.
+Monitor Elasticity Post-Launch: Once launched, track how a 5% or 10% price change affects volume to empirically determine the price elasticity of demand for the new product.
+━━━━━━━━━━━━━━━━━━━━━━
+🟢 Final Summary Table
+Concept
+Key Point
+Formula / Logic
+Exam Trap
+Markup on Cost
+Price is cost plus a % of cost.
+Price = Cost × (1 + Markup %)
+Using this when the problem specifies markup on selling price.
+Markup on Selling Price
+Cost is a % of the final price.
+Price = Cost / (1 - Markup %)
+Multiplying by (1 + Markup %) instead of dividing by the complement.
+Target Costing
+Market-driven cost ceiling.
+Target Cost = Market Price - Desired Profit
+Treating target cost as a flexible suggestion rather than a strict limit.
+Price Elasticity (>1)
+Demand is elastic.
+Price ↓ = Revenue ↑. Price ↑ = Revenue ↓.
+Assuming a price drop always increases revenue.
+Price Elasticity (<1)
+Demand is inelastic.
+Price ↓ = Revenue ↓. Price ↑ = Revenue ↑.
+Confusing elastic and inelastic revenue impacts.
+Special Order (Idle Capacity)
+Minimum price covers only incremental costs.
+Min Price = Variable Cost + Incremental Fixed Costs.
+Including allocated fixed overhead in the minimum price.
+Special Order (Full Capacity)
+Minimum price includes opportunity cost.
+Min Price = Variable Cost + Lost Contribution Margin.
+Forgetting to add the lost contribution margin of regular sales.
+Market Skimming
+High initial price, lowered over time.
+Best for unique, innovative products with inelastic early demand.
+Confusing skimming with penetration pricing.
+Penetration Pricing
+Low initial price to gain share.
+Best for price-sensitive markets with high competition.
+Using skimming in a highly commoditized market.
+Value Engineering
+Redesigning to meet target cost.
+Cross-functional effort to cut cost without cutting customer value.
+Assuming cost cuts must degrade product quality.

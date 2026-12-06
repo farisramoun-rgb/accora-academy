@@ -1,0 +1,186 @@
+[
+  {
+    "topicId": "cmv0a2lzu007u13ikj5unb7p8",
+    "conceptIndex": 0,
+    "spec": {
+      "kind": "scenario",
+      "title": "The Job Cost Sheet: Manufacturing Costs Only",
+      "caption": "Direct materials + direct labor + applied overhead. Everything else — especially SG&A — stays off the sheet.",
+      "insight": "The job cost sheet is the receipt for a unique batch. The period-cost illusion: sales commissions and factory security salaries are SG&A and must be excluded, however prominently the scenario lists them.",
+      "params": [
+        { "name": "direct_materials", "label": "Direct Materials (Traced)", "min": 0, "max": 1000000, "step": 1000, "default": 40000, "unit": "$" },
+        { "name": "direct_labor", "label": "Direct Labor (Traced)", "min": 0, "max": 1000000, "step": 1000, "default": 25000, "unit": "$" },
+        { "name": "applied_overhead", "label": "Applied Manufacturing Overhead", "min": 0, "max": 1000000, "step": 1000, "default": 15000, "unit": "$" },
+        { "name": "sga_amount", "label": "SG&A Mentioned in Scenario", "min": 0, "max": 1000000, "step": 1000, "default": 10000, "unit": "$", "description": "Trap input: commissions, security — excluded from the sheet." },
+        { "name": "units_in_job", "label": "Units in the Job", "min": 1, "max": 10000, "step": 1, "default": 100, "unit": "units" }
+      ],
+      "outputs": [
+        { "name": "job_cost", "label": "Total Job Cost", "formula": "direct_materials + direct_labor + applied_overhead", "precision": 0, "emphasis": true },
+        { "name": "cost_per_unit", "label": "Cost per Unit", "formula": "(direct_materials + direct_labor + applied_overhead) / max(1, units_in_job)", "precision": 2, "emphasis": true },
+        { "name": "sga_excluded", "label": "SG&A Correctly Excluded", "formula": "sga_amount", "precision": 0 }
+      ],
+      "scenarios": [
+        { "label": "Standard custom job", "description": "$40k materials + $25k labor + $15k overhead = $80k job cost.", "changes": [{ "name": "direct_materials", "value": 40000 }, { "name": "direct_labor", "value": 25000 }, { "name": "applied_overhead", "value": 15000 }, { "name": "sga_amount", "value": 10000 }] },
+        { "label": "SG&A-heavy trap", "description": "$80k of commissions waved at you: still excluded, cost unchanged.", "changes": [{ "name": "sga_amount", "value": 80000 }] },
+        { "label": "Overhead-heavy job", "description": "Machine-intensive job: $60k applied overhead dominates the sheet.", "changes": [{ "name": "applied_overhead", "value": 60000 }] }
+      ],
+      "chart": { "sweep": "applied_overhead", "series": ["job_cost"], "xAxisLabel": "Applied Overhead ($)", "yAxisLabel": "Total Job Cost ($)", "samples": 40 }
+    }
+  },
+  {
+    "topicId": "cmv0a2lzu007u13ikj5unb7p8",
+    "conceptIndex": 1,
+    "spec": {
+      "kind": "formula",
+      "title": "POHR: Estimated Overhead / Estimated Activity",
+      "caption": "Both the numerator and denominator are budgeted figures — never actuals.",
+      "insight": "You cannot wait for the year-end electricity bill to cost a job. POHR = Estimated Total Overhead / Estimated Total Activity Base, calculated at the start of the year and applied as work progresses. Using actuals in the rate is the trap.",
+      "params": [
+        { "name": "est_overhead", "label": "Estimated Total Overhead", "min": 10000, "max": 10000000, "step": 10000, "default": 1000000, "unit": "$" },
+        { "name": "est_activity", "label": "Estimated Activity Base", "min": 1000, "max": 500000, "step": 1000, "default": 50000, "unit": "DLH", "description": "e.g. direct labor hours or machine hours." },
+        { "name": "job_activity", "label": "Activity for This Job", "min": 1, "max": 50000, "step": 1, "default": 100, "unit": "DLH" }
+      ],
+      "outputs": [
+        { "name": "pohr", "label": "Predetermined Overhead Rate", "formula": "est_overhead / max(1, est_activity)", "precision": 2, "emphasis": true },
+        { "name": "applied_to_job", "label": "Overhead Applied to This Job", "formula": "est_overhead / max(1, est_activity) * job_activity", "precision": 0, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Textbook rate", "description": "$1M estimated overhead over 50,000 DLH = $20/DLH; a 100-hour job absorbs $2,000.", "changes": [{ "name": "est_overhead", "value": 1000000 }, { "name": "est_activity", "value": 50000 }] },
+        { "label": "Activity underestimated", "description": "Budget only 40,000 hours: the rate balloons to $25/DLH and jobs over-absorb.", "changes": [{ "name": "est_activity", "value": 40000 }] },
+        { "label": "Overhead estimate rises", "description": "$1.2M estimated overhead lifts the rate to $24/DLH.", "changes": [{ "name": "est_overhead", "value": 1200000 }] }
+      ],
+      "chart": { "sweep": "est_activity", "series": ["pohr"], "xAxisLabel": "Estimated Activity (DLH)", "yAxisLabel": "POHR ($/DLH)", "samples": 40 }
+    }
+  },
+  {
+    "topicId": "cmv0a2lzu007u13ikj5unb7p8",
+    "conceptIndex": 2,
+    "spec": {
+      "kind": "formula",
+      "title": "Underapplied vs Overapplied Overhead",
+      "caption": "Applied (POHR x actual activity) rarely equals actual bills — the gap is under- or overapplied.",
+      "insight": "Applied less than actually spent = underapplied (negative below). Applied more = overapplied. Because the rate is built from estimates, a year-end gap is normal; its size tells you how good the estimates were.",
+      "params": [
+        { "name": "applied_overhead", "label": "Overhead Applied to Jobs", "min": 0, "max": 10000000, "step": 5000, "default": 960000, "unit": "$" },
+        { "name": "actual_overhead", "label": "Actual Overhead Incurred", "min": 0, "max": 10000000, "step": 5000, "default": 1000000, "unit": "$" }
+      ],
+      "outputs": [
+        { "name": "variance", "label": "Applied - Actual (+ = Overapplied)", "formula": "applied_overhead - actual_overhead", "precision": 0, "emphasis": true },
+        { "name": "variance_pct", "label": "Variance as % of Actual", "formula": "(applied_overhead - actual_overhead) / max(1, actual_overhead) * 100", "precision": 1, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Underapplied", "description": "Applied $960k vs $1M actual: $40k underapplied (jobs undercosted).", "changes": [{ "name": "applied_overhead", "value": 960000 }, { "name": "actual_overhead", "value": 1000000 }] },
+        { "label": "Overapplied", "description": "Applied $1.05M vs $1M actual: jobs carried $50k too much overhead.", "changes": [{ "name": "applied_overhead", "value": 1050000 }] },
+        { "label": "Perfect estimates", "description": "Applied equals actual: the rare clean year-end.", "changes": [{ "name": "applied_overhead", "value": 1000000 }] }
+      ],
+      "chart": { "sweep": "actual_overhead", "series": ["variance"], "xAxisLabel": "Actual Overhead ($)", "yAxisLabel": "Applied - Actual ($)", "samples": 40 }
+    }
+  },
+  {
+    "topicId": "cmv0a2lzu007u13ikj5unb7p8",
+    "conceptIndex": 3,
+    "spec": {
+      "kind": "formula",
+      "title": "Job Profitability: Price the Whole Sheet",
+      "caption": "Accurate sheets stop you underpricing complex custom work that quietly eats resources.",
+      "insight": "Per-job gross margin reveals which clients truly profit; comparing actual usage to sheet estimates spots shop-floor waste. Underprice the overhead-heavy job and the 'profitable' order loses money.",
+      "params": [
+        { "name": "job_price", "label": "Quoted Job Price", "min": 1000, "max": 1000000, "step": 1000, "default": 100000, "unit": "$" },
+        { "name": "direct_materials", "label": "Direct Materials", "min": 0, "max": 1000000, "step": 1000, "default": 40000, "unit": "$" },
+        { "name": "direct_labor", "label": "Direct Labor", "min": 0, "max": 1000000, "step": 1000, "default": 25000, "unit": "$" },
+        { "name": "job_dlh", "label": "Job Direct Labor Hours", "min": 1, "max": 10000, "step": 1, "default": 100, "unit": "DLH" },
+        { "name": "pohr", "label": "POHR", "min": 1, "max": 200, "step": 1, "default": 20, "unit": "$/DLH" }
+      ],
+      "outputs": [
+        { "name": "job_cost", "label": "Total Job Cost", "formula": "direct_materials + direct_labor + job_dlh * pohr", "precision": 0 },
+        { "name": "gross_margin", "label": "Job Gross Margin", "formula": "job_price - (direct_materials + direct_labor + job_dlh * pohr)", "precision": 0, "emphasis": true },
+        { "name": "margin_pct", "label": "Margin % of Price", "formula": "(job_price - (direct_materials + direct_labor + job_dlh * pohr)) / max(1, job_price) * 100", "precision": 1, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Profitable custom job", "description": "$100k price against $67k of sheet cost: 33% margin.", "changes": [{ "name": "job_price", "value": 100000 }, { "name": "pohr", "value": 20 }] },
+        { "label": "Underpriced order", "description": "Same job quoted at $60k: the sheet says -$7k — a loss disguised as a win.", "changes": [{ "name": "job_price", "value": 60000 }] },
+        { "label": "Overhead surge", "description": "POHR jumps to $40/DLH: margin compresses to 31% at full price.", "changes": [{ "name": "pohr", "value": 40 }] }
+      ],
+      "chart": { "sweep": "pohr", "series": ["gross_margin"], "xAxisLabel": "POHR ($/DLH)", "yAxisLabel": "Job Gross Margin ($)", "samples": 40 }
+    }
+  },
+  {
+    "topicId": "cmv0a2lzu007u13ikj5unb7p8",
+    "conceptIndex": 4,
+    "spec": {
+      "kind": "formula",
+      "title": "Plant-Wide Rates Create Cross-Subsidies",
+      "caption": "One plant-wide rate makes simple jobs subsidize complex ones when departments' drivers differ.",
+      "insight": "Using a single plant-wide rate when departments have different cost drivers misprices everything: simple jobs absorb overhead belonging to complex jobs. Correct inventory valuation and job profitability both demand driver-accurate rates (see ABC, Topic 7.6).",
+      "params": [
+        { "name": "plantwide_rate", "label": "Plant-Wide POHR", "min": 1, "max": 200, "step": 1, "default": 20, "unit": "$/DLH" },
+        { "name": "simple_dept_rate", "label": "Simple Dept's Own Rate", "min": 1, "max": 200, "step": 1, "default": 5, "unit": "$/DLH" },
+        { "name": "job_dlh", "label": "Job Labor Hours (Each Job)", "min": 1, "max": 1000, "step": 1, "default": 10, "unit": "DLH" }
+      ],
+      "outputs": [
+        { "name": "simple_plantwide", "label": "Simple Job Charged (Plant-Wide)", "formula": "plantwide_rate * job_dlh", "precision": 0 },
+        { "name": "simple_departmental", "label": "Simple Job True Overhead (Dept Rate)", "formula": "simple_dept_rate * job_dlh", "precision": 0, "emphasis": true },
+        { "name": "cross_subsidy", "label": "Subsidy Paid by Each Simple Job", "formula": "plantwide_rate * job_dlh - simple_dept_rate * job_dlh", "precision": 0, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Two-speed factory", "description": "Plant-wide $20 vs simple dept's true $5: every simple job overpays $150.", "changes": [{ "name": "plantwide_rate", "value": 20 }, { "name": "simple_dept_rate", "value": 5 }] },
+        { "label": "Rates converge", "description": "Department drivers similar to plant average: subsidy nearly vanishes.", "changes": [{ "name": "simple_dept_rate", "value": 18 }] },
+        { "label": "Bigger jobs, bigger distortion", "description": "100-hour jobs: the subsidy per job jumps tenfold.", "changes": [{ "name": "job_dlh", "value": 100 }] }
+      ],
+      "chart": { "sweep": "plantwide_rate", "series": ["simple_plantwide", "simple_departmental"], "xAxisLabel": "Plant-Wide Rate ($/DLH)", "yAxisLabel": "Overhead per Job ($)", "samples": 40 }
+    }
+  },
+  {
+    "topicId": "cmv0a2lzu007u13ikj5unb7p8",
+    "conceptIndex": 5,
+    "spec": {
+      "kind": "scenario",
+      "title": "Job Order Costing Connects to ABC, Variances, and Inventory",
+      "caption": "ABC sharpens the rate, under/overapplied overhead is a variance, and sheets value WIP and finished goods.",
+      "insight": "Job order costing frequently uses activity-based costing (7.6) for driver-accurate application. Under/overapplied overhead behaves like a spending-and-volume variance (5.4), and job cost sheets determine Work in Process and Finished Goods inventory values (1.4).",
+      "params": [
+        { "name": "total_overhead", "label": "Total Plant Overhead", "min": 10000, "max": 10000000, "step": 10000, "default": 1000000, "unit": "$" },
+        { "name": "abc_allocated", "label": "Overhead Allocated via ABC Drivers", "min": 0, "max": 10000000, "step": 10000, "default": 700000, "unit": "$" }
+      ],
+      "outputs": [
+        { "name": "plantwide_remainder", "label": "Remainder via Plant-Wide Rate", "formula": "total_overhead - abc_allocated", "precision": 0 },
+        { "name": "abc_coverage_pct", "label": "ABC Coverage (%)", "formula": "abc_allocated / max(1, total_overhead) * 100", "precision": 1, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Mostly ABC", "description": "70% of overhead follows real activity drivers.", "changes": [{ "name": "abc_allocated", "value": 700000 }] },
+        { "label": "Full ABC", "description": "Every dollar driver-allocated: cross-subsidies minimized.", "changes": [{ "name": "abc_allocated", "value": 1000000 }] },
+        { "label": "Plant-wide only", "description": "Traditional single rate: simple jobs subsidize complex ones.", "changes": [{ "name": "abc_allocated", "value": 0 }] }
+      ],
+      "chart": { "sweep": "abc_allocated", "series": ["abc_coverage_pct"], "xAxisLabel": "Overhead Allocated via ABC ($)", "yAxisLabel": "ABC Coverage (%)", "samples": 40 }
+    }
+  },
+  {
+    "topicId": "cmv0a2lzu007u13ikj5unb7p8",
+    "conceptIndex": 6,
+    "spec": {
+      "kind": "formula",
+      "title": "Aerospace Job Flow: Trace, Apply, Invoice",
+      "caption": "Materials requisitioned, hours logged to the job number, machine-hour POHR applied as CNC machines run.",
+      "insight": "The completed cost sheet moves parts to Finished Goods and prices the invoice to the airline. Tracing DM and DL while applying overhead on machine hours is the whole system — and estimating well is what keeps year-end true-ups small.",
+      "params": [
+        { "name": "direct_materials", "label": "Materials Requisitioned to Job", "min": 0, "max": 5000000, "step": 1000, "default": 60000, "unit": "$" },
+        { "name": "dl_hours", "label": "Direct Labor Hours Logged", "min": 1, "max": 100000, "step": 1, "default": 200, "unit": "hours" },
+        { "name": "wage_rate", "label": "Wage Rate", "min": 5, "max": 300, "step": 1, "default": 45, "unit": "$/hr" },
+        { "name": "machine_hours", "label": "CNC Machine Hours", "min": 1, "max": 100000, "step": 1, "default": 80, "unit": "MH" },
+        { "name": "pohr_mh", "label": "POHR per Machine Hour", "min": 1, "max": 1000, "step": 5, "default": 150, "unit": "$/MH" },
+        { "name": "units_in_job", "label": "Blades in the Job", "min": 1, "max": 1000, "step": 1, "default": 4, "unit": "units" }
+      ],
+      "outputs": [
+        { "name": "applied_overhead", "label": "Overhead Applied (MH x POHR)", "formula": "machine_hours * pohr_mh", "precision": 0 },
+        { "name": "job_cost", "label": "Total Job Cost", "formula": "direct_materials + dl_hours * wage_rate + machine_hours * pohr_mh", "precision": 0, "emphasis": true },
+        { "name": "cost_per_unit", "label": "Cost per Blade", "formula": "(direct_materials + dl_hours * wage_rate + machine_hours * pohr_mh) / max(1, units_in_job)", "precision": 0, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Turbine blade job", "description": "$60k materials, 200 DLH, 80 MH at $150: $81k sheet total.", "changes": [{ "name": "direct_materials", "value": 60000 }, { "name": "dl_hours", "value": 200 }, { "name": "machine_hours", "value": 80 }] },
+        { "label": "Overtime wage pressure", "description": "$60/hr skilled labor: job cost rises $3k on the same hours.", "changes": [{ "name": "wage_rate", "value": 60 }] },
+        { "label": "Long CNC run", "description": "160 machine hours double the applied overhead.", "changes": [{ "name": "machine_hours", "value": 160 }] }
+      ],
+      "chart": { "sweep": "machine_hours", "series": ["applied_overhead", "job_cost"], "xAxisLabel": "CNC Machine Hours", "yAxisLabel": "Dollars ($)", "samples": 40 }
+    }
+  }
+]

@@ -1,0 +1,79 @@
+[
+  {
+    "topicId": "cmw9m3qbv00lyxj9n8v1qgdqa",
+    "conceptIndex": 5,
+    "spec": {
+      "kind": "formula",
+      "title": "Regression at Work: Budgets, Forecasts, Investigations",
+      "caption": "Intercept = fixed cost, slope = variable rate — then actuals vs predicted drive the investigation.",
+      "insight": "Cost estimation separates fixed from variable for CVP. Sales regressed on advertising/economy/seasonality forecasts revenue. Budgets built from regression beat arbitrary % increases. Big actual-vs-predicted gaps trigger investigation; low R² flags forecast uncertainty.",
+      "params": [
+        { "name": "fixed_intercept", "label": "Fixed Cost (Intercept a)", "min": 0, "max": 1000000, "step": 1000, "default": 50000, "unit": "$" },
+        { "name": "variable_rate", "label": "Variable Rate (Slope b)", "min": 0, "max": 1000, "step": 0.25, "default": 8, "unit": "$/unit" },
+        { "name": "activity_planned", "label": "Planned Activity", "min": 0, "max": 1000000, "step": 500, "default": 10000, "unit": "units" },
+        { "name": "activity_actual", "label": "Actual Activity", "min": 0, "max": 1000000, "step": 500, "default": 10500, "unit": "units" },
+        { "name": "actual_cost", "label": "Actual Total Cost", "min": 0, "max": 10000000, "step": 1000, "default": 138000, "unit": "$" }
+      ],
+      "outputs": [
+        { "name": "budget_at_planned", "label": "Budget at Planned Activity", "formula": "fixed_intercept + variable_rate * activity_planned", "precision": 0 },
+        { "name": "predicted_at_actual", "label": "Predicted at Actual Activity", "formula": "fixed_intercept + variable_rate * activity_actual", "precision": 0, "emphasis": true },
+        { "name": "variance_to_investigate", "label": "Residual to Investigate (Actual − Predicted)", "formula": "actual_cost - (fixed_intercept + variable_rate * activity_actual)", "precision": 0, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Small residual", "description": "Predicted $134k vs actual $138k: $4k to explain — routine.", "changes": [{ "name": "activity_planned", "value": 10000 }, { "name": "activity_actual", "value": 10500 }, { "name": "actual_cost", "value": 138000 }] },
+        { "label": "Investigate this", "description": "Actual $160k vs $134k predicted: a $26k gap — find the cause.", "changes": [{ "name": "actual_cost", "value": 160000 }] },
+        { "label": "Volume surge budget", "description": "15,000 actual units: regression budget flexes to $170k automatically.", "changes": [{ "name": "activity_actual", "value": 15000 }] }
+      ],
+      "chart": { "sweep": "activity_actual", "series": ["predicted_at_actual"], "xAxisLabel": "Actual Activity (units)", "yAxisLabel": "Predicted Cost ($)", "samples": 40 }
+    }
+  },
+  {
+    "topicId": "cmw9m3qbv00lyxj9n8v1qgdqa",
+    "conceptIndex": 6,
+    "spec": {
+      "kind": "scenario",
+      "title": "Three Ways to Fail a Regression Question",
+      "caption": "Confuse r with R², extrapolate past the data, or claim causation — the exam's favorite traps.",
+      "insight": "Regression is the most-used tool in management accounting, and the CMA tests interpretation, reliability judgment, and the correlation–causation fallacy. Confusing r with R² or forecasting beyond the observed range fails every regression question in the set.",
+      "params": [
+        { "name": "r_value", "label": "Correlation r", "min": -1, "max": 1, "step": 0.05, "default": 0.9, "unit": "r" },
+        { "name": "observed_max_x", "label": "Max X in Observed Data", "min": 100, "max": 1000000, "step": 100, "default": 10000, "unit": "units" },
+        { "name": "forecast_x", "label": "Forecast X", "min": 0, "max": 1000000, "step": 500, "default": 20000, "unit": "units" }
+      ],
+      "outputs": [
+        { "name": "r_squared", "label": "R Squared (Explained %)", "formula": "r_value * r_value", "precision": 2, "emphasis": true },
+        { "name": "extrapolation_multiple", "label": "Forecast Beyond Data (x)", "formula": "forecast_x / max(1, observed_max_x)", "precision": 2, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "In-range forecast", "description": "Forecast at 8,000 vs 10,000 observed max: interpolation, safe.", "changes": [{ "name": "forecast_x", "value": 8000 }] },
+        { "label": "Double extrapolation", "description": "Forecasting at 20,000 — twice the data range: the line is guessing.", "changes": [{ "name": "forecast_x", "value": 20000 }] },
+        { "label": "The r/R² confusion", "description": "r = 0.5 explains only 25% — reporting '50% explained' is the classic error.", "changes": [{ "name": "r_value", "value": 0.5 }] }
+      ],
+      "chart": { "sweep": "forecast_x", "series": ["extrapolation_multiple"], "xAxisLabel": "Forecast X (units)", "yAxisLabel": "Multiple of Observed Max", "samples": 40 }
+    }
+  },
+  {
+    "topicId": "cmw9m3qbv00lyxj9n8v1qgdqa",
+    "conceptIndex": 7,
+    "spec": {
+      "kind": "scenario",
+      "title": "Regression Feeds EMV, Simulation, and Learning Curves",
+      "caption": "Fit quality times input quality caps forecast reliability downstream (illustrative product).",
+      "insight": "Regression outputs feed probability distributions for expected-value decisions (6.2) and Monte Carlo input distributions (6.3). Learning curves (6.5) are nonlinear-regression applications. Cost estimation (5.2) splits fixed/variable for contribution analysis, and regression is the primary data-driven budgeting/forecasting engine.",
+      "params": [
+        { "name": "model_r2_pct", "label": "Model Fit R²", "min": 0, "max": 100, "step": 1, "default": 85, "unit": "%" },
+        { "name": "input_quality_pct", "label": "Input Distribution Quality", "min": 0, "max": 100, "step": 5, "default": 80, "unit": "%", "description": "How trustworthy the fitted inputs are (illustrative)." }
+      ],
+      "outputs": [
+        { "name": "reliability_index", "label": "Forecast Reliability (Illustrative)", "formula": "model_r2_pct * input_quality_pct / 100", "precision": 1, "emphasis": true },
+        { "name": "weakest_link", "label": "Weakest Link", "formula": "min(model_r2_pct, input_quality_pct)", "precision": 0, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Strong model, good inputs", "description": "R² 95 with 90% input quality: simulation outputs are credible.", "changes": [{ "name": "model_r2_pct", "value": 95 }, { "name": "input_quality_pct", "value": 90 }] },
+        { "label": "Weak fit", "description": "R² of 30% caps reliability at 27 no matter how clean the inputs.", "changes": [{ "name": "model_r2_pct", "value": 30 }] },
+        { "label": "Garbage inputs", "description": "Great fit on rotten distributions: Monte Carlo precision theater.", "changes": [{ "name": "model_r2_pct", "value": 85 }, { "name": "input_quality_pct", "value": 20 }] }
+      ],
+      "chart": { "sweep": "model_r2_pct", "series": ["reliability_index"], "xAxisLabel": "Model Fit R² (%)", "yAxisLabel": "Reliability (Illustrative)", "samples": 21 }
+    }
+  }
+]

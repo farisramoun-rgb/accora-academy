@@ -1,0 +1,113 @@
+[
+  {
+    "topicId": "cmv0a1v7s001013ikgno135ta",
+    "conceptIndex": 4,
+    "spec": {
+      "kind": "formula",
+      "title": "Book vs Tax Depreciation: Two Different Jobs",
+      "caption": "MACRS accelerates cash taxes deferred (DTL + shield); book method choice moves ROI, RI, and bonuses.",
+      "insight": "Book depreciation drives reported returns — accelerated methods suppress early ROI/RI/EVA and can distort divisional bonuses. Tax depreciation (MACRS) drives cash: the timing gap creates DTLs but accelerates cash flow. NPV must use the tax shield from tax depreciation, never book; replacement timing should follow economic life, not bloated book values.",
+      "params": [
+        { "name": "asset_cost", "label": "Asset Cost", "min": 10000, "max": 20000000, "step": 10000, "default": 1000000, "unit": "$" },
+        { "name": "book_life_years", "label": "Book Useful Life (Straight-Line)", "min": 1, "max": 40, "step": 1, "default": 10, "unit": "years" },
+        { "name": "tax_depr_pct_y1", "label": "Year-1 Tax Depreciation (MACRS)", "min": 1, "max": 100, "step": 1, "default": 40, "unit": "%" },
+        { "name": "tax_rate_pct", "label": "Tax Rate", "min": 1, "max": 50, "step": 0.5, "default": 21, "unit": "%" }
+      ],
+      "outputs": [
+        { "name": "book_depr_y1", "label": "Book Depreciation Year 1", "formula": "asset_cost / book_life_years", "precision": 0 },
+        { "name": "tax_shield_y1", "label": "Year-1 Tax Shield (Cash Saved)", "formula": "asset_cost * tax_depr_pct_y1 / 100 * tax_rate_pct / 100", "precision": 0, "emphasis": true },
+        { "name": "dtl_created_y1", "label": "DTL Created Year 1", "formula": "(asset_cost * tax_depr_pct_y1 / 100 - asset_cost / book_life_years) * tax_rate_pct / 100", "precision": 0, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "MACRS acceleration", "description": "40% tax vs 10% book on $1M: $84k shield, $63k DTL — cash now, catch-up later.", "changes": [{ "name": "tax_depr_pct_y1", "value": 40 }] },
+        { "label": "Tax mirrors book", "description": "10% both ways: no timing difference, no DTL.", "changes": [{ "name": "tax_depr_pct_y1", "value": 10 }] },
+        { "label": "Bonus depreciation", "description": "100% expensed for tax: $210k shield in year 1.", "changes": [{ "name": "tax_depr_pct_y1", "value": 100 }] }
+      ],
+      "chart": { "sweep": "tax_depr_pct_y1", "series": ["tax_shield_y1", "dtl_created_y1"], "xAxisLabel": "Year-1 Tax Depreciation (%)", "yAxisLabel": "Dollars ($)", "samples": 40 }
+    }
+  },
+  {
+    "topicId": "cmv0a1v7s001013ikgno135ta",
+    "conceptIndex": 5,
+    "spec": {
+      "kind": "formula",
+      "title": "Component Depreciation: IFRS Requires, GAAP Rarely",
+      "caption": "Roof, machinery, and structure wear at different speeds — IFRS depreciates each; GAAP often blends.",
+      "insight": "IFRS requires significant parts with different lives to be depreciated separately and permits revaluation (increases to equity, reversals allowed). U.S. GAAP permits but rarely requires components, prohibits revaluation, and bars upward reversals. Unspecified? Default to U.S. GAAP.",
+      "params": [
+        { "name": "total_cost", "label": "Total Plant Cost", "min": 100000, "max": 100000000, "step": 10000, "default": 1000000, "unit": "$" },
+        { "name": "roof_cost", "label": "Roof Component Cost", "min": 0, "max": 10000000, "step": 5000, "default": 200000, "unit": "$" },
+        { "name": "roof_life", "label": "Roof Life", "min": 1, "max": 50, "step": 1, "default": 15, "unit": "years" },
+        { "name": "machinery_cost", "label": "Machinery Component Cost", "min": 0, "max": 10000000, "step": 5000, "default": 300000, "unit": "$" },
+        { "name": "machinery_life", "label": "Machinery Life", "min": 1, "max": 40, "step": 1, "default": 10, "unit": "years" },
+        { "name": "structure_life", "label": "Structure (Remainder) Life", "min": 1, "max": 60, "step": 1, "default": 30, "unit": "years" }
+      ],
+      "outputs": [
+        { "name": "roof_depr", "label": "Roof Depreciation / Year", "formula": "roof_cost / roof_life", "precision": 0 },
+        { "name": "machinery_depr", "label": "Machinery Depreciation / Year", "formula": "machinery_cost / machinery_life", "precision": 0 },
+        { "name": "ifrs_component_total", "label": "IFRS Component Total / Year", "formula": "roof_cost / roof_life + machinery_cost / machinery_life + (total_cost - roof_cost - machinery_cost) / structure_life", "precision": 0, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Plant example", "description": "$1M plant: roof $200k/15y, machines $300k/10y, structure $500k/30y → $60k/yr.", "changes": [{ "name": "total_cost", "value": 1000000 }, { "name": "roof_cost", "value": 200000 }, { "name": "roof_life", "value": 15 }, { "name": "machinery_cost", "value": 300000 }, { "name": "machinery_life", "value": 10 }] },
+        { "label": "Short-lived machinery", "description": "Machines churn every 5 years: component charge jumps above $100k/yr.", "changes": [{ "name": "machinery_life", "value": 5 }] }
+      ],
+      "chart": { "sweep": "machinery_life", "series": ["ifrs_component_total"], "xAxisLabel": "Machinery Life (years)", "yAxisLabel": "Annual Depreciation ($)", "samples": 40 }
+    }
+  },
+  {
+    "topicId": "cmv0a1v7s001013ikgno135ta",
+    "conceptIndex": 6,
+    "spec": {
+      "kind": "scenario",
+      "title": "Accelerated Book Depreciation Distorts ROI",
+      "caption": "Same division, same cash: method choice alone can cut reported ROI from 20% to 5%.",
+      "insight": "The trap: using accelerated depreciation for reporting to cut earnings misaligns KPIs and incentives. Management accountants must keep asset accounting tied to operational reality while advising on investment timing and tax optimization — connecting budgeting (Section 2), variances (Section 3), cost management (Section 4), and controls (Section 5).",
+      "params": [
+        { "name": "operating_income_before_depr", "label": "Operating Income Before Depreciation", "min": 0, "max": 50000000, "step": 10000, "default": 500000, "unit": "$" },
+        { "name": "sl_depreciation", "label": "Straight-Line Depreciation", "min": 0, "max": 5000000, "step": 5000, "default": 100000, "unit": "$" },
+        { "name": "accel_depreciation", "label": "Accelerated Depreciation", "min": 0, "max": 5000000, "step": 5000, "default": 200000, "unit": "$" },
+        { "name": "capital_employed", "label": "Capital Employed", "min": 100000, "max": 100000000, "step": 10000, "default": 2000000, "unit": "$" }
+      ],
+      "outputs": [
+        { "name": "roi_sl", "label": "ROI under Straight-Line", "formula": "(operating_income_before_depr - sl_depreciation) / max(1, capital_employed) * 100", "precision": 1, "emphasis": true },
+        { "name": "roi_accel", "label": "ROI under Accelerated", "formula": "(operating_income_before_depr - accel_depreciation) / max(1, capital_employed) * 100", "precision": 1, "emphasis": true },
+        { "name": "roi_distortion_pp", "label": "ROI Distortion (pp)", "formula": "(operating_income_before_depr - sl_depreciation) / max(1, capital_employed) * 100 - (operating_income_before_depr - accel_depreciation) / max(1, capital_employed) * 100", "precision": 1 }
+      ],
+      "scenarios": [
+        { "label": "Base distortion", "description": "SL ROI 20% vs accelerated 15%: 5pp of pure method effect.", "changes": [{ "name": "accel_depreciation", "value": 200000 }] },
+        { "label": "Aggressive acceleration", "description": "$400k accelerated charge: ROI collapses to 5% with identical operations.", "changes": [{ "name": "accel_depreciation", "value": 400000 }] },
+        { "label": "Methods aligned", "description": "Accelerated equals straight-line: no distortion.", "changes": [{ "name": "accel_depreciation", "value": 100000 }] }
+      ],
+      "chart": { "sweep": "accel_depreciation", "series": ["roi_accel"], "xAxisLabel": "Accelerated Depreciation ($)", "yAxisLabel": "ROI under Accelerated (%)", "samples": 40 }
+    }
+  },
+  {
+    "topicId": "cmv0a1v7s001013ikgno135ta",
+    "conceptIndex": 7,
+    "spec": {
+      "kind": "formula",
+      "title": "Fleet Economics: Miles, Not Calendar, Drive Wear",
+      "caption": "Units-of-production tracks route profitability; straight-line smooths it away.",
+      "insight": "Logistics case: UOP aligns truck cost with actual mileage for route-level profit analysis, while SL may understate early costs as maintenance climbs. Disposals of old trucks crystallize book losses but free capital for efficient models; MACRS (tax) vs SL (book) must be reconciled for NPV shield vs ROI.",
+      "params": [
+        { "name": "truck_cost", "label": "Truck Cost", "min": 10000, "max": 1000000, "step": 5000, "default": 150000, "unit": "$" },
+        { "name": "salvage", "label": "Residual Value", "min": 0, "max": 500000, "step": 1000, "default": 30000, "unit": "$" },
+        { "name": "total_miles", "label": "Lifetime Miles", "min": 10000, "max": 5000000, "step": 10000, "default": 300000, "unit": "miles" },
+        { "name": "miles_this_year", "label": "Miles This Year", "min": 0, "max": 500000, "step": 1000, "default": 60000, "unit": "miles" },
+        { "name": "life_years", "label": "Straight-Line Life", "min": 1, "max": 30, "step": 1, "default": 5, "unit": "years" },
+        { "name": "maintenance_y1", "label": "Maintenance Cost Year 1", "min": 0, "max": 200000, "step": 500, "default": 5000, "unit": "$" }
+      ],
+      "outputs": [
+        { "name": "uop_depr_y1", "label": "UOP Depreciation Year 1", "formula": "(truck_cost - salvage) / max(1, total_miles) * miles_this_year", "precision": 0, "emphasis": true },
+        { "name": "sl_depr_y1", "label": "Straight-Line Year 1", "formula": "(truck_cost - salvage) / life_years", "precision": 0 },
+        { "name": "y1_total_uop_basis", "label": "Year-1 Cost (UOP + Maintenance)", "formula": "(truck_cost - salvage) / max(1, total_miles) * miles_this_year + maintenance_y1", "precision": 0, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Normal year", "description": "60k of 300k lifetime miles: UOP $24k vs SL $24k — methods agree when use is even.", "changes": [{ "name": "miles_this_year", "value": 60000 }] },
+        { "label": "Heavy-use year", "description": "Budget-busting 100k miles: UOP charges $40k, SL still $24k — routes look falsely fat.", "changes": [{ "name": "miles_this_year", "value": 100000 }] },
+        { "label": "Light year", "description": "20k miles: UOP $8k exposes the idle truck SL would hide at $24k.", "changes": [{ "name": "miles_this_year", "value": 20000 }] }
+      ],
+      "chart": { "sweep": "miles_this_year", "series": ["uop_depr_y1", "sl_depr_y1"], "xAxisLabel": "Miles This Year", "yAxisLabel": "Year-1 Depreciation ($)", "samples": 40 }
+    }
+  }
+]

@@ -1,0 +1,135 @@
+[
+  {
+    "topicId": "cmv0a1wlu001c13ik98554d93",
+    "conceptIndex": 5,
+    "spec": {
+      "kind": "scenario",
+      "title": "Why the CMA Tests This Foundation: Real EPS vs. Engineered EPS",
+      "caption": "Contrast genuine operational improvement with a buyback used to hit an EPS target, and an unsustainable dividend that depletes liquidity — the traps this foundation is designed to catch.",
+      "insight": "Management accountants must flag when EPS growth comes from treasury stock buybacks rather than operations, or when dividends appease shareholders while depleting working capital.",
+      "params": [
+        { "name": "net_income", "label": "Net Income", "min": 1000000, "max": 50000000, "step": 500000, "default": 10000000, "unit": "$" },
+        { "name": "shares_outstanding", "label": "Shares Outstanding", "min": 1000000, "max": 20000000, "step": 100000, "default": 5000000, "unit": "shares" },
+        { "name": "buyback_pct", "label": "Share Count Reduction from Buyback", "min": 0, "max": 50, "step": 1, "default": 0, "unit": "%" },
+        { "name": "payout_pct", "label": "Dividend Payout Ratio", "min": 0, "max": 100, "step": 1, "default": 40, "unit": "%" }
+      ],
+      "outputs": [
+        { "name": "eps_before", "label": "EPS Before Buyback", "formula": "net_income / shares_outstanding", "precision": 2 },
+        { "name": "eps_after", "label": "EPS After Buyback", "formula": "net_income / (shares_outstanding * (1 - buyback_pct / 100))", "precision": 2, "emphasis": true },
+        { "name": "eps_uplift_pct", "label": "EPS Uplift From Buyback Alone", "formula": "(net_income / (shares_outstanding * (1 - buyback_pct / 100)) - net_income / shares_outstanding) / (net_income / shares_outstanding) * 100", "precision": 1 }
+      ],
+      "scenarios": [
+        { "label": "Operational improvement", "description": "Net income grows with no buyback: EPS rises because performance improved. This is the legitimate source of EPS growth.", "changes": [{ "name": "net_income", "value": 14000000 }, { "name": "buyback_pct", "value": 0 }] },
+        { "label": "Financial engineering", "description": "Net income is flat but 20% of shares are repurchased to hit the EPS target without improving operations.", "changes": [{ "name": "net_income", "value": 10000000 }, { "name": "buyback_pct", "value": 20 }] },
+        { "label": "Unsustainable dividend", "description": "A 95% payout ratio appeases shareholders while retaining almost nothing, depleting working capital and flexibility.", "changes": [{ "name": "payout_pct", "value": 95 }] },
+        { "label": "Sustainable dividend", "description": "A moderate 40% payout signals maturity and predictable cash flows while preserving liquidity for reinvestment.", "changes": [{ "name": "payout_pct", "value": 40 }] }
+      ],
+      "chart": { "sweep": "buyback_pct", "series": ["eps_after"], "xAxisLabel": "Share Count Reduction (%)", "yAxisLabel": "EPS After Buyback ($)" }
+    }
+  },
+  {
+    "topicId": "cmv0a1wlu001c13ik98554d93",
+    "conceptIndex": 6,
+    "spec": {
+      "kind": "scenario",
+      "title": "Real-World Implications: $50M Dividend vs. Buyback",
+      "caption": "A mature manufacturer weighs a $50M cash dividend against a $50M buyback, checks how much retained earnings covenants actually leave distributable, and considers a 10% stock dividend that spends no cash.",
+      "insight": "Dividends give predictable returns but consume liquidity; buybacks boost EPS/ROE and can be paused in downturns — and misreading restricted RE can trigger a technical default.",
+      "params": [
+        { "name": "cash_return", "label": "Cash to Return", "min": 1000000, "max": 200000000, "step": 1000000, "default": 50000000, "unit": "$" },
+        { "name": "shares_outstanding", "label": "Shares Outstanding", "min": 1000000, "max": 50000000, "step": 500000, "default": 10000000, "unit": "shares" },
+        { "name": "share_price", "label": "Share Price", "min": 5, "max": 200, "step": 1, "default": 50, "unit": "$" },
+        { "name": "retained_earnings", "label": "Retained Earnings", "min": 10000000, "max": 500000000, "step": 5000000, "default": 200000000, "unit": "$" },
+        { "name": "restricted_re", "label": "Restricted Retained Earnings", "min": 0, "max": 400000000, "step": 5000000, "default": 150000000, "unit": "$" }
+      ],
+      "outputs": [
+        { "name": "distributable_re", "label": "Actually Distributable RE", "formula": "max(0, retained_earnings - restricted_re)", "precision": 0, "emphasis": true },
+        { "name": "dividend_per_share", "label": "Dividend per Share", "formula": "cash_return / shares_outstanding", "precision": 2 },
+        { "name": "pct_shares_retired", "label": "Share Count Retired by Buyback", "formula": "cash_return / share_price / shares_outstanding * 100", "precision": 1 }
+      ],
+      "scenarios": [
+        { "label": "Cash dividend", "description": "Pay $50M in cash dividends for predictable shareholder returns, accepting the liquidity reduction.", "changes": [{ "name": "cash_return", "value": 50000000 }] },
+        { "label": "Buyback (pausable)", "description": "Repurchase $50M of stock to reduce shares outstanding and lift EPS/ROE — with the flexibility to pause buybacks in a downturn.", "changes": [{ "name": "cash_return", "value": 50000000 }, { "name": "share_price", "value": 50 }] },
+        { "label": "Restricted RE trap", "description": "RE of $200M with $150M restricted by covenants leaves only $50M distributable; paying more invites technical default.", "changes": [{ "name": "retained_earnings", "value": 200000000 }, { "name": "restricted_re", "value": 150000000 }] },
+        { "label": "10% stock dividend", "description": "A 10% stock dividend signals confidence while preserving all cash, reallocating RE to Common Stock/APIC and widening share count for retail accessibility.", "changes": [{ "name": "cash_return", "value": 0 }] }
+      ],
+      "chart": { "sweep": "cash_return", "series": ["dividend_per_share"], "xAxisLabel": "Cash Returned ($)", "yAxisLabel": "Dividend per Share ($)" }
+    }
+  },
+  {
+    "topicId": "cmw9m46p400qaxj9nrkn60wqy",
+    "conceptIndex": 0,
+    "spec": {
+      "kind": "scenario",
+      "title": "IMA Six-Step Ethical Conflict Resolution Process",
+      "caption": "The IMA prescribes a sequence: discuss with your immediate supervisor (documented in writing), escalate through management, report to the Audit Committee, then the Board, with the confidential IMA Ethics Helpline available at any point. First-recipient codes: 1=Supervisor, 2=Next level up, 3=CEO/Audit route, 4=Audit Committee, 5=Board.",
+      "insight": "Follow the prescribed sequence and skip any level that is itself involved in the violation; if senior management is implicated, the Audit Committee and Board — not the chain of command — are the appropriate authorities.",
+      "params": [
+        { "name": "involved_level", "label": "Highest Level Involved (0-4)", "min": 0, "max": 4, "step": 1, "default": 0, "description": "0=junior employee, 1=immediate supervisor, 2=CFO, 3=CEO, 4=Audit Committee" },
+        { "name": "documented_writing", "label": "Discussion Documented in Writing (0-100)", "min": 0, "max": 100, "step": 5, "default": 80 },
+        { "name": "unresolved", "label": "Issue Unresolved at Current Level (0-100)", "min": 0, "max": 100, "step": 5, "default": 0 }
+      ],
+      "outputs": [
+        { "name": "first_recipient_code", "label": "First Appropriate Recipient (code, see caption)", "formula": "min(5, involved_level + 1)", "precision": 0, "emphasis": true },
+        { "name": "paper_trail", "label": "Paper Trail Strength", "formula": "documented_writing", "precision": 0 }
+      ],
+      "scenarios": [
+        { "label": "Supervisor is the problem", "description": "Step 1 exception: if the immediate supervisor is involved, skip to Step 2, the next level of management, and document in writing.", "changes": [{ "name": "involved_level", "value": 1 }, { "name": "documented_writing", "value": 90 }] },
+        { "label": "CEO involved", "description": "Escalate past the CEO directly to the Audit Committee, the independent body overseeing financial reporting and internal controls.", "changes": [{ "name": "involved_level", "value": 3 }] },
+        { "label": "Audit Committee involved", "description": "If the Audit Committee itself is involved or does not resolve the issue, report to the full Board of Directors.", "changes": [{ "name": "involved_level", "value": 4 }] },
+        { "label": "Unresolved — keep escalating", "description": "If discussion at one level does not resolve the issue, move up the sequence rather than dropping it; the IMA Helpline can be contacted confidentially at any point.", "changes": [{ "name": "involved_level", "value": 0 }, { "name": "unresolved", "value": 95 }, { "name": "documented_writing", "value": 85 }] }
+      ]
+    }
+  },
+  {
+    "topicId": "cmw9m46p400qaxj9nrkn60wqy",
+    "conceptIndex": 1,
+    "spec": {
+      "kind": "scenario",
+      "title": "Escalation Hierarchy: When to Skip Levels",
+      "caption": "First-recipient codes: 1=Immediate Supervisor, 2=Next level (Department Head/CFO), 3=CEO or Audit Committee route, 4=Audit Committee, 5=Full Board. Set the highest level involved and see where the report should start and how many levels are skipped.",
+      "insight": "Never report a violation to the person committing it: skip the supervisor if they are involved, the CFO if they are involved, the CEO if they are involved, and go straight to the Board if the Audit Committee is involved.",
+      "params": [
+        { "name": "involved_level", "label": "Highest Level Involved (0-4)", "min": 0, "max": 4, "step": 1, "default": 0, "description": "0=junior employee, 1=immediate supervisor, 2=CFO, 3=CEO, 4=Audit Committee" }
+      ],
+      "outputs": [
+        { "name": "first_recipient_code", "label": "First Appropriate Recipient (code, see caption)", "formula": "min(5, involved_level + 1)", "precision": 0, "emphasis": true },
+        { "name": "levels_skipped", "label": "Levels Skipped", "formula": "involved_level", "precision": 0 }
+      ],
+      "scenarios": [
+        { "label": "Lower-level employee", "description": "Violation by a junior employee: use the normal hierarchy, starting with the immediate supervisor.", "changes": [{ "name": "involved_level", "value": 0 }] },
+        { "label": "Supervisor involved", "description": "Skip the supervisor and go directly to the next level, such as the Department Head or CFO.", "changes": [{ "name": "involved_level", "value": 1 }] },
+        { "label": "CFO involved", "description": "Skip the CFO and go directly to the CEO or the Audit Committee.", "changes": [{ "name": "involved_level", "value": 2 }] },
+        { "label": "CEO involved", "description": "Skip the CEO and report directly to the Audit Committee.", "changes": [{ "name": "involved_level", "value": 3 }] },
+        { "label": "Audit Committee involved", "description": "Go directly to the full Board of Directors, the ultimate authority.", "changes": [{ "name": "involved_level", "value": 4 }] }
+      ],
+      "chart": { "sweep": "involved_level", "series": ["first_recipient_code"], "xAxisLabel": "Highest Level Involved", "yAxisLabel": "First Recipient Code" }
+    }
+  },
+  {
+    "topicId": "cmw9m46p400qaxj9nrkn60wqy",
+    "conceptIndex": 2,
+    "spec": {
+      "kind": "scenario",
+      "title": "Legal Protections & Limits for Whistleblowers",
+      "caption": "SOX Section 806 protects employees of public companies who report securities fraud; Dodd-Frank Section 922 pays 10-30% of sanctions over $1M to those who report to the SEC. The award range below applies only when those prerequisites are met — and protections are far weaker outside public companies.",
+      "insight": "Protections depend on employer type and reporting channel: the IMA Ethics Helpline gives confidential guidance but no legal protection, and private-company employees may have few or none of these statutory shields.",
+      "params": [
+        { "name": "sanctions", "label": "SEC Sanctions Imposed", "min": 0, "max": 10000000, "step": 100000, "default": 2000000, "unit": "$" },
+        { "name": "public_company", "label": "Public Company Employee (1=yes, 0=no)", "min": 0, "max": 1, "step": 1, "default": 1 },
+        { "name": "reported_to_sec", "label": "Reported to SEC / Congress / Supervisor (1=yes, 0=no)", "min": 0, "max": 1, "step": 1, "default": 1 }
+      ],
+      "outputs": [
+        { "name": "sox_protected", "label": "SOX Section 806 Protected (100=yes)", "formula": "public_company * reported_to_sec * 100", "precision": 0, "emphasis": true },
+        { "name": "dodd_frank_low", "label": "Dodd-Frank Award Low Estimate (10%)", "formula": "sanctions * 0.1", "precision": 0 },
+        { "name": "dodd_frank_high", "label": "Dodd-Frank Award High Estimate (30%)", "formula": "sanctions * 0.3", "precision": 0 }
+      ],
+      "scenarios": [
+        { "label": "Public company, reports to SEC", "description": "SOX 806 bars retaliation and Dodd-Frank 922 may pay 10-30% of sanctions over $1M — try sanctions of $2M for a $200K-$600K range.", "changes": [{ "name": "public_company", "value": 1 }, { "name": "reported_to_sec", "value": 1 }, { "name": "sanctions", "value": 2000000 }] },
+        { "label": "Private company employee", "description": "Protections apply primarily to publicly traded companies; private, nonprofit, and government employees may have different or fewer protections.", "changes": [{ "name": "public_company", "value": 0 }] },
+        { "label": "IMA Helpline only", "description": "The helpline provides confidential guidance but no legal protection — consult an attorney before external reporting.", "changes": [{ "name": "public_company", "value": 0 }, { "name": "reported_to_sec", "value": 0 }] }
+      ],
+      "chart": { "sweep": "sanctions", "series": ["dodd_frank_low", "dodd_frank_high"], "xAxisLabel": "SEC Sanctions ($)", "yAxisLabel": "Potential Award ($)" }
+    }
+  }
+]

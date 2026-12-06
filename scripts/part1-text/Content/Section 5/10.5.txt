@@ -1,0 +1,259 @@
+﻿10.5 Segregation of Duties
+━━━━━━━━━━━━━━━━━━━━━━
+🟢 Learning Objective
+By the end of this topic, you will be able to:
+Define Segregation of Duties (SoD) and explain its critical role in preventing both fraudulent activities and unintentional errors within an organization.
+Master the "ARC" framework by accurately classifying business functions into Authorization, Recordkeeping, and Custody.
+Identify common Segregation of Duties conflicts in core business cycles, such as Accounts Payable, Accounts Receivable, and Payroll.
+Design and implement effective compensating controls when physical segregation of duties is impossible due to staff limitations.
+Recognize high-frequency CMA exam traps involving the misclassification of IT system access as mere "recordkeeping" rather than "custody," and the confusion of supervisory review with true segregation.
+Duration: 12 minutes | Difficulty: [Medium]
+━━━━━━━━━━━━━━━━━━━━━━
+🟡 Concept Explanation
+What is this topic and why does it matter?
+You already know from Topic 10.3 that internal controls exist to safeguard assets and ensure reliable reporting. But a control policy is useless if the person writing the check is the same person reconciling the bank account.
+Segregation of Duties (SoD) is the ultimate fail-safe. It ensures that no single individual has the power to both commit and conceal a fraud or error. If you don't separate these duties, you are essentially leaving the vault unlocked and handing the keys to everyone.
+💡 Analogy: The Restaurant KitchenThink of a busy restaurant. The Chef prepares the food (Custody/Execution). The Manager approves the comped meals and discounts (Authorization). The Cashier records the sales and handles the money (Recordkeeping/Custody).
+If the Chef could also ring up the sale, pocket the cash, and alter the kitchen log to hide the missing food, the restaurant would go bankrupt in a week. SoD ensures the Chef, Manager, and Cashier must work together to complete a transaction.
+Deep Dive: The ARC Framework
+To properly segregate duties, you must first break down every business process into three distinct functions. The CMA exam tests this using the ARC framework.
+A is for Authorization. This is the power to approve a transaction. It is the "yes" or "no" decision. Examples include a manager approving a purchase order, a supervisor approving overtime, or a VP signing a contract.
+R is for Recordkeeping. This is the act of logging the transaction into the company’s books or systems. It includes data entry, maintaining the general ledger, and reconciling accounts.
+C is for Custody. This is the physical possession of, or direct access to, the asset. It includes holding the cash, having the keys to the warehouse, or possessing the company credit card.
+🎯 Exam Trap: The "IT Access" IllusionThe CMA exam will frequently describe an employee who can "enter data and change master files in the ERP system." You might think this is just Recordkeeping.
+In modern accounting, logical access to change master files (like adding a new vendor) is considered Custody. If the person who enters invoices (Recordkeeping) can also add new vendors (Custody/Authorization), they can create a fake vendor and pay themselves.
+Concept: The Golden Rule of SoD
+The golden rule is simple: No single person should ever perform more than one of the ARC functions for the same transaction.
+If one person authorizes a payment and also has custody of the checkbook, they can write a check to themselves. If they also do the recordkeeping, they can hide the theft by altering the ledger. Separation breaks this chain.
+✅ Insight: The "Two-Person" MinimumAt an absolute minimum, every transaction cycle requires at least two people. One person handles the asset (Custody), and a completely different person records it (Recordkeeping). Authorization should ideally be a third person, or at least a supervisor outside the immediate cycle.
+Concept: Compensating Controls
+What happens if you are a small business with only three employees? You physically cannot separate all ARC duties.
+When strict segregation is impossible, you must implement compensating controls. These are alternative procedures that mitigate the risk. Examples include mandatory vacations, dual signatures on large checks, or the business owner personally reviewing the bank statements and signing all checks.
+From a Managerial Decision-Making Perspective:
+Fraud Deterrence: SoD is the strongest deterrent against internal theft. It forces collusion (two or more people working together) to commit fraud, which is much harder to organize and easier to detect.
+Error Detection: Even honest employees make mistakes. If a different person records the transaction, they are highly likely to catch the original employee's math or data-entry errors.
+Audit Efficiency: External auditors rely heavily on SoD. If duties are well-segregated, auditors can reduce their substantive testing, saving the company audit fees.
+Why the CMA Tests This Foundation:
+Management accountants must design systems that are inherently resistant to manipulation. A common real-world trap is a trusted, long-term employee who is given "system admin" rights to "help out," inadvertently giving them the keys to commit and conceal massive fraud.
+This topic directly connects to:
+COSO Internal Control (10.3): SoD is a primary Control Activity within the COSO framework.
+Fraud Prevention (10.7): SoD directly attacks the "Opportunity" leg of the Fraud Triangle.
+IT General Controls (10.6): Logical segregation of duties within information systems.
+━━━━━━━━━━━━━━━━━━━━━━
+🔵 Core Framework / Formula / Logic
+The ARC Framework Matrix Memorize this table. The exam will give you a job duty, and you must instantly classify it as A, R, or C.
+ARC Function
+Definition
+Real-World Examples
+Authorization
+Approving or initiating a transaction.
+Approving purchase orders, signing checks, approving credit limits, approving timecards.
+Recordkeeping
+Logging the transaction in the accounting system.
+Data entry, maintaining the general ledger, preparing bank reconciliations, issuing invoices.
+Custody
+Physical or logical access to the asset.
+Handling cash receipts, holding inventory keys, possessing blank checks, IT admin access to master files.
+The "Do Not Combine" Conflict Matrix These are the classic SoD violations the CMA exam loves to test.
+Function 1
+Function 2
+The Risk (Why it's bad)
+Custody of Cash Receipts
+Recordkeeping of Accounts Receivable
+Employee can steal a customer's cash payment and write off the customer's account as a "bad debt" to hide the theft.
+Authorization of Purchases
+Custody of Receiving
+Employee can order goods for personal use and receive them at their home without anyone knowing.
+Recordkeeping of Payroll
+Custody of Payroll Checks
+Employee can add a "ghost employee" to the payroll system and mail the paycheck to their own house.
+Authorization to Write Checks
+Recordkeeping of Bank Reconciliations
+Employee can write a check to themselves and alter the bank reconciliation to hide the missing funds.
+Custody of Blank Checks
+Recordkeeping of Accounts Payable
+Employee can sign a blank check and record a fake invoice to justify the payment.
+Compensating Controls Matrix When you cannot separate duties, use these mitigations.
+Situation
+Compensating Control
+How it Mitigates Risk
+Small staff; one person handles cash and records AR.
+Owner reviews daily cash receipts and independently calls customers to confirm balances.
+Owner's independent verification catches discrepancies the employee might hide.
+One person processes payroll and distributes checks.
+Mandatory consecutive 2-week vacation; dual signatures on checks over $5,000.
+Fraud requires continuous effort to conceal. Vacations force a replacement who might spot the scheme.
+IT admin has access to both code and production data.
+Automated system logs all changes; monthly review of logs by an independent manager.
+Creates an audit trail that deters the admin from making unauthorized changes.
+Memory Aid: "ARC"
+Approve it (Authorization).
+Record it (Recordkeeping).
+Control it (Custody). Rule: One person, one letter. Never two.
+Exam Logic Shortcuts:
+If the scenario involves cash, inventory, or blank checks, it is Custody.
+If the scenario involves ledgers, journals, or reconciliations, it is Recordkeeping.
+If the scenario involves signatures, approvals, or credit limits, it is Authorization.
+Bank Reconciliations are always Recordkeeping. The person who handles cash (Custody) must never do the bank rec.
+━━━━━━━━━━━━━━━━━━━━━━
+🟣 Worked Example (Very Important)
+Scenario: Apex Manufacturing is a mid-sized company. The CMA is reviewing the internal controls of the Accounts Payable (AP) department. The AP Manager, Sarah, has been with the company for 10 years and is highly trusted.
+Currently, Sarah’s daily responsibilities include:
+Reviewing and approving vendor invoices for payment.
+Entering the approved invoices into the ERP system.
+Printing and signing checks for amounts under $10,000.
+Reconciling the AP sub-ledger to the general ledger at month-end.
+Required:
+Classify each of Sarah’s duties using the ARC framework.
+Identify the specific Segregation of Duties conflicts.
+Recommend corrective actions to fix the control environment.
+Step-by-Step Solution
+Step 1: Classify the Duties (ARC)
+Approving vendor invoices = Authorization.
+Entering invoices into ERP = Recordkeeping.
+Printing and signing checks = Custody (and Authorization).
+Reconciling AP sub-ledger = Recordkeeping.
+Step 2: Identify the Conflicts Sarah is performing all three ARC functions.
+Conflict 1: She authorizes the invoice (1) and has custody of the check (3). She can approve a fake invoice and pay it.
+Conflict 2: She has custody of the check (3) and does the recordkeeping/reconciliation (4). If she pays herself, she can alter the reconciliation to hide the missing cash.
+🎯 Exam Trap: The "Trusted Employee" TrapThe scenario explicitly states Sarah is "highly trusted." The CMA exam uses this phrase to tempt you into thinking the controls are fine. Trust is not a control. Fraud is most often committed by trusted, long-term employees who know how to bypass the system.
+Step 3: Recommend Corrective Actions
+Action 1: Strip Sarah of the ability to sign checks. Checks should be signed by the Treasurer or CFO (separating Custody from AP Recordkeeping).
+Action 2: The monthly bank reconciliation and AP sub-ledger reconciliation must be performed by someone outside the AP department, such as the General Ledger accountant.
+Action 3: If the company is too small to hire a new person, the owner must personally review all vendor setups in the ERP system and sign all checks, regardless of amount, acting as a compensating control.
+✅ Key Takeaway: Never allow the person who initiates or approves a transaction to also possess the asset or record the transaction. Break the chain at the Custody/Recordkeeping intersection.
+━━━━━━━━━━━━━━━━━━━━━━
+🔴 Common Mistakes
+❌ Mistake
+✅ Correction
+Why It Happens
+Believing that a manager's "review" constitutes segregation.
+A review is a detective control, not a preventive segregation of duties.
+Confusing supervisory oversight with the actual separation of ARC functions.
+Classifying IT system access as just "Recordkeeping."
+The ability to change master data (like adding a vendor) is Custody or Authorization.
+Failing to recognize that logical access in an ERP system is the modern equivalent of holding the physical keys.
+Assuming Segregation of Duties prevents all fraud.
+SoD prevents individual fraud. It requires collusion (two people) to bypass.
+Overestimating the absolute power of SoD and ignoring the risk of collusion.
+Combining "issuing invoices" with "handling cash receipts."
+The person who bills the customer (Recordkeeping) must not collect the cash (Custody).
+Thinking that because both tasks deal with "customers," they belong to the same person.
+Ignoring the risk of "ghost employees."
+The person who maintains the payroll master file (Custody/Auth) must not distribute the checks (Custody).
+Forgetting that payroll is a high-risk area for SoD violations.
+━━━━━━━━━━━━━━━━━━━━━━
+🟠 Exam Strategy & Tips
+CMA questions on Segregation of Duties are almost always scenario-based. The exam will give you a list of employee responsibilities and ask you to identify the violation, or it will ask you to select the best compensating control.
+If you see this phrasing, think this:
+Exam Phrasing
+What It's Really Asking
+Your Answer
+"Employee handles cash receipts and updates the AR ledger"
+Identify the SoD conflict
+Custody and Recordkeeping combined. High risk of lapping or theft.
+"Small company with limited staff"
+Identify the need for alternative controls
+Look for "Compensating Controls" like owner review, mandatory vacations, or dual signatures.
+"IT administrator can create vendors and process payments"
+Identify the logical SoD conflict
+Logical Custody and Recordkeeping combined. High risk of fake vendor fraud.
+"Mandatory consecutive vacation"
+Identify the purpose of the control
+It is a compensating control designed to detect fraud that requires continuous effort to conceal.
+Computation/Logic Shortcuts:
+The Bank Rec Rule: The person who touches the cash (Custody) never does the bank reconciliation (Recordkeeping).
+The Payroll Rule: The person who sets up the employees in the system (Custody/Auth) never hands out the paychecks (Custody).
+The Purchasing Rule: The person who buys the goods (Authorization) never receives the goods at the dock (Custody).
+Elimination Strategy:
+If an answer choice suggests that "trust" or "long tenure" justifies combining duties, eliminate it immediately.
+If a scenario describes a small business and an answer choice recommends "hiring three new accountants," eliminate it. Look for the compensating control answer (e.g., owner review).
+If an answer choice classifies "approving a credit memo" as Recordkeeping, eliminate it. It is Authorization.
+Time Management: When reading an SoD scenario, immediately write "A", "R", or "C" next to each duty listed in the prompt. If you see two letters assigned to the same person for the same cycle, you have found your answer.
+Most Students Fail Because They:
+Fail to recognize that IT master file access is a form of Custody.
+Choose "management review" as a substitute for actual Segregation of Duties.
+Do not understand that SoD requires collusion to be bypassed, but does not prevent collusion.
+Misclassify bank reconciliations as a Custody function rather than Recordkeeping.
+━━━━━━━━━━━━━━━━━━━━━━
+🧠 Memory Aids & Shortcuts
+The ARC Mantra: "Approve it, Record it, Control it. One person, one job."
+The Bank Rec Rule: "Cash handlers don't do the recs."
+The IT Trap: "Logical access is physical custody in the digital world."
+The Trust Fallacy: "Trust is not a control. Collusion beats SoD."
+Managerial Shortcut:
+Need to prevent theft? Separate Custody from Recordkeeping.
+Need to prevent fake transactions? Separate Authorization from Custody.
+Can't hire more staff? Implement Compensating Controls (Owner review, vacations).
+━━━━━━━━━━━━━━━━━━━━━━
+🟢 Quick Check (Self-Test)
+Q1 (Conceptual): Which of the following combinations of duties represents the highest risk of fraud and violates the Segregation of Duties principle? A) The warehouse manager receives goods, and the accountant records the inventory receipt. B) The accounts receivable clerk handles incoming cash checks, and the credit manager approves customer credit limits. C) The payroll administrator maintains the employee master file, and the payroll manager distributes the physical paychecks. D) The purchasing agent approves purchase orders, and the receiving clerk accepts the delivered goods.
+✅ Answer: C Explanation: The payroll administrator maintaining the master file has Custody/Authorization (they can add a fake "ghost" employee). If they also distribute the physical checks (Custody), they can easily pay the ghost employee and pocket the money. Options A, B, and D properly separate the ARC functions.
+Q2 (Scenario/Application): In a small retail business, the owner is the only person available to handle cash receipts and record the daily sales in the accounting system. Which of the following is the most effective compensating control to mitigate the risk of theft? A) The owner takes a one-day vacation every month. B) The owner installs a security camera pointing at the cash register. C) The owner requires all cash receipts to be deposited daily and personally reconciles the bank statement every month. D) The owner hires a part-time college student to handle the cash receipts.
+✅ Answer: C Explanation: When one person handles Custody (cash) and Recordkeeping (sales), the best compensating control is independent verification. By depositing cash daily and personally reconciling the bank statement, the owner creates an independent check against the recorded sales. A one-day vacation (A) is too short to detect ongoing schemes. A camera (B) is a physical control but doesn't verify the accounting records. Hiring a student (D) just shifts the risk.
+Q3 (Managerial Interpretation): An IT administrator at a large corporation has "super-user" access. This allows them to both create new vendor records in the ERP system and process accounts payable payments. How should the CMA classify this access? A) It is acceptable because the IT administrator is a highly trained technical expert. B) It is a Segregation of Duties violation because the administrator has both logical Custody and Recordkeeping/Authorization. C) It is a Recordkeeping function only, so it does not violate SoD. D) It is an Authorization function only, which is properly segregated from Custody.
+✅ Answer: B Explanation: In an ERP system, the ability to create a master record (like a vendor) is considered logical Custody or Authorization. Processing the payment is Recordkeeping/Custody. Combining these allows the admin to create a fake vendor and pay them. This is a critical IT SoD violation.
+Q4 (Scenario/Application): Which of the following duties should never be performed by the same person who handles the physical custody of marketable securities? A) Authorizing the purchase of the securities. B) Recording the purchase and sale of the securities in the general ledger. C) Reconciling the brokerage account statements. D) Both B and C.
+✅ Answer: D Explanation: The person with physical custody of the securities must not perform any recordkeeping functions related to those securities. This includes both recording the transactions in the ledger (B) and reconciling the external brokerage statements (C). If they do both, they can steal a security and hide it by altering the records or the reconciliation.
+Q5 (Mini-Essay/TBS Style): TechGrow Inc. is a rapidly growing startup. The CFO, who also acts as the Treasurer, currently approves all vendor invoices, signs all checks, and reconciles the bank account at the end of the month. The external auditor has flagged this as a material weakness. The CFO argues, "I am the CFO, I own 20% of the company, and I would never steal from myself. We don't have the budget to hire a separate Treasurer." As the CMA, how do you respond to the auditor's finding and the CFO's argument?
+✅ Model Answer:
+Address the CFO's Argument: I would explain that internal controls are not just about preventing intentional theft by the CFO. They are also about preventing unintentional errors, protecting the CFO from false accusations, and ensuring the financial statements are reliable for investors and lenders. "Trust" and "ownership" are not acceptable substitutes for internal controls.
+Acknowledge the Constraint: I agree that hiring a full-time Treasurer might not be financially feasible right now. Therefore, we must implement strong compensating controls.
+Recommend Compensating Controls:
+The CEO or the Board of Directors (Audit Committee) must personally review and co-sign all checks over a specific threshold (e.g., $5,000).
+The monthly bank reconciliation must be performed by an independent party, such as the external bookkeeper or a member of the Board, not the CFO.
+The Board should receive and review the unopened bank statements directly from the bank before the CFO sees them.
+━━━━━━━━━━━━━━━━━━━━━━
+🟣 Scenario-Based Application
+Scenario: Apex Automotive is a mid-sized manufacturer. The company has recently implemented a new ERP system. To save money on licensing fees, the IT department assigned "Super User" roles to the senior accountants in Accounts Payable (AP) and Accounts Receivable (AR).
+The AP Super User can now create new vendors, enter invoices, and run the weekly check batch. The AR Super User can issue credit memos to customers, record cash receipts, and write off bad debts. The CFO believes this will "speed up processing and improve efficiency."
+Managerial Analysis & Decision Impact:
+The Flaw in the CFO's Logic: The CFO is prioritizing operational speed over fundamental internal controls. By granting Super User roles, the CFO has completely destroyed the Segregation of Duties in both the AP and AR cycles.
+The AP Risk: The AP Super User can create a fake vendor (Custody/Auth), enter a fake invoice (Recordkeeping), and run the check batch to pay that vendor (Custody). The company will bleed cash with zero detection.
+The AR Risk: The AR Super User can steal a customer's cash payment (Custody). To hide the theft, they can issue a credit memo to the customer (Authorization) or write off the balance as a bad debt (Authorization), effectively erasing the customer's debt from the books (Recordkeeping).
+Diagnostic Table
+Cycle
+ARC Functions Combined
+Specific Fraud Risk
+Accounts Payable
+Vendor Creation (Auth/Custody) + Invoice Entry (Record) + Check Run (Custody)
+Fake vendor scheme; employee pays themselves for non-existent goods.
+Accounts Receivable
+Cash Receipts (Custody) + Credit Memos/Write-offs (Auth) + AR Ledger (Record)
+Lapping scheme; employee steals cash and hides it by altering customer balances.
+Recommended Actions:
+Revoke Super User Access Immediately: Strip the senior accountants of their ability to create master records (vendors/customers) and authorize credit memos/write-offs.
+Restrict Master File Access: Only the Accounting Manager or Controller should have the system rights to add new vendors or approve credit memos.
+Implement System Controls: Configure the ERP system to enforce SoD logically. If a user is assigned the "Invoice Entry" role, the system should automatically block them from accessing the "Vendor Creation" or "Check Run" modules.
+Monitor for Efficiency: If the new system roles slow down processing, address the bottleneck by hiring a junior clerk for data entry, not by compromising the control environment.
+This integrated analysis ensures that Apex Automotive does not sacrifice its financial integrity for the sake of short-term processing speed, protecting the company from catastrophic internal fraud.
+━━━━━━━━━━━━━━━━━━━━━━
+🟢 Final Summary Table
+Concept
+Key Point
+Formula / Logic
+Exam Trap
+Segregation of Duties (SoD)
+No single person should control all phases of a transaction.
+Separate Authorization, Recordkeeping, and Custody.
+Believing that "trust" or "management review" replaces SoD.
+Authorization (A)
+Approving or initiating a transaction.
+Signatures, credit approvals, purchase orders.
+Confusing data entry (Recordkeeping) with approval (Authorization).
+Recordkeeping (R)
+Logging the transaction in the books.
+General ledger, sub-ledgers, bank reconciliations.
+Assuming the person who handles cash can also do the bank rec.
+Custody (C)
+Physical or logical access to the asset.
+Holding cash, keys to inventory, IT master file access.
+Failing to recognize that IT system access is a form of Custody.
+Compensating Controls
+Alternative controls when SoD is impossible.
+Owner review, mandatory vacations, dual signatures.
+Suggesting "hiring more staff" when the scenario specifies a small business constraint.
+Collusion
+Two or more people working together to bypass SoD.
+SoD prevents individual fraud, but not collusion.
+Assuming SoD makes fraud 100% impossible.

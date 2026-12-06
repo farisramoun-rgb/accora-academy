@@ -1,0 +1,119 @@
+[
+  {
+    "topicId": "cmv0a1r7k000613ikwqfv36te",
+    "conceptIndex": 8,
+    "spec": {
+      "kind": "formula",
+      "title": "New Product Line: Integrated Impact",
+      "caption": "Trace one project across all statements: upfront equipment and inventory investment, annual revenue and costs, and simple payback on project income.",
+      "insight": "A project changes assets and liabilities, revenues and margins, and operating vs investing cash flows at once. See the business as an integrated system, not isolated reports.",
+      "params": [
+        { "name": "equipment_investment", "label": "Equipment Investment", "min": 0, "max": 2000000, "step": 10000, "default": 400000, "unit": "$" },
+        { "name": "initial_inventory", "label": "Initial Inventory", "min": 0, "max": 1000000, "step": 10000, "default": 150000, "unit": "$" },
+        { "name": "annual_revenue", "label": "Annual Revenue", "min": 0, "max": 3000000, "step": 10000, "default": 900000, "unit": "$" },
+        { "name": "annual_costs", "label": "Annual COGS + Operating Expenses", "min": 0, "max": 3000000, "step": 10000, "default": 700000, "unit": "$" }
+      ],
+      "outputs": [
+        { "name": "total_investment", "label": "Upfront Investment", "formula": "equipment_investment + initial_inventory", "precision": 0, "emphasis": true },
+        { "name": "project_income", "label": "Annual Project Income", "formula": "annual_revenue - annual_costs", "precision": 0, "emphasis": true },
+        { "name": "payback_years", "label": "Simple Payback (years)", "formula": "total_investment / max(project_income, 1000)", "precision": 1 }
+      ],
+      "chart": { "sweep": "annual_revenue", "series": ["project_income"], "xAxisLabel": "Annual Revenue ($)", "yAxisLabel": "Project Income ($)" }
+    }
+  },
+  {
+    "topicId": "cmv0a1xat001i13ik8qjiqkt2",
+    "conceptIndex": 0,
+    "spec": {
+      "kind": "scenario",
+      "title": "Strategic Role of Disclosures",
+      "caption": "Score completeness, comparability through policy explanation, and transparency about judgments into one disclosure quality index.",
+      "insight": "Disclosures fill recognition gaps, explain policy choices for comparability, and reveal judgments and related parties that could influence reported results.",
+      "params": [
+        { "name": "completeness", "label": "Completeness on Risks & Commitments (0-100)", "min": 0, "max": 100, "step": 5, "default": 60 },
+        { "name": "policy_explanation", "label": "Policy Explanation for Comparability (0-100)", "min": 0, "max": 100, "step": 5, "default": 60 },
+        { "name": "judgment_transparency", "label": "Transparency on Judgments (0-100)", "min": 0, "max": 100, "step": 5, "default": 55 }
+      ],
+      "outputs": [
+        { "name": "disclosure_quality", "label": "Disclosure Quality Score", "formula": "completeness * 0.35 + policy_explanation * 0.3 + judgment_transparency * 0.35", "precision": 0, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Opaque minimal footnote", "description": "Risks and commitments are glossed over and judgments are hidden.", "changes": [{ "name": "completeness", "value": 25 }, { "name": "policy_explanation", "value": 30 }, { "name": "judgment_transparency", "value": 20 }] },
+        { "label": "Boilerplate policies only", "description": "Policies are recited but estimation uncertainties and judgments are not revealed.", "changes": [{ "name": "completeness", "value": 55 }, { "name": "policy_explanation", "value": 75 }, { "name": "judgment_transparency", "value": 25 }] },
+        { "label": "Transparent communication", "description": "Full scope of risks, policy choices and management judgments are explained.", "changes": [{ "name": "completeness", "value": 90 }, { "name": "policy_explanation", "value": 85 }, { "name": "judgment_transparency", "value": 90 }] }
+      ],
+      "chart": { "sweep": "completeness", "series": ["disclosure_quality"], "xAxisLabel": "Completeness", "yAxisLabel": "Disclosure Quality" }
+    }
+  },
+  {
+    "topicId": "cmv0a1xat001i13ik8qjiqkt2",
+    "conceptIndex": 1,
+    "spec": {
+      "kind": "formula",
+      "title": "Significant Policies: LIFO vs FIFO Margins",
+      "caption": "Without the first-footnote policy disclosure, a LIFO manufacturer and FIFO competitor gross margins are not directly comparable. Vary the LIFO cost premium.",
+      "insight": "Significant-policy footnotes state the rules of the game. Policy changes generally need retrospective application and disclosure; estimate changes are prospective with impact disclosed.",
+      "params": [
+        { "name": "revenue", "label": "Revenue", "min": 100000, "max": 5000000, "step": 10000, "default": 1000000, "unit": "$" },
+        { "name": "fifo_cogs", "label": "COGS Under FIFO", "min": 0, "max": 4000000, "step": 10000, "default": 600000, "unit": "$" },
+        { "name": "lifo_extra_cost", "label": "Extra COGS Under LIFO", "min": 0, "max": 500000, "step": 5000, "default": 50000, "unit": "$" }
+      ],
+      "outputs": [
+        { "name": "fifo_margin_pct", "label": "FIFO Gross Margin (%)", "formula": "(revenue - fifo_cogs) / max(revenue, 1000) * 100", "precision": 1, "emphasis": true },
+        { "name": "lifo_margin_pct", "label": "LIFO Gross Margin (%)", "formula": "(revenue - fifo_cogs - lifo_extra_cost) / max(revenue, 1000) * 100", "precision": 1, "emphasis": true },
+        { "name": "margin_gap_pct", "label": "Margin Gap (points)", "formula": "lifo_extra_cost / max(revenue, 1000) * 100", "precision": 1 }
+      ],
+      "chart": { "sweep": "lifo_extra_cost", "series": ["fifo_margin_pct", "lifo_margin_pct"], "xAxisLabel": "Extra LIFO COGS ($)", "yAxisLabel": "Gross Margin (%)" }
+    }
+  },
+  {
+    "topicId": "cmv0a1xat001i13ik8qjiqkt2",
+    "conceptIndex": 2,
+    "spec": {
+      "kind": "scenario",
+      "title": "Estimates, Judgments & Critical Policies",
+      "caption": "Optimistic judgments without disclosed assumptions and sensitivity create overstatement risk in areas like technological feasibility or Level 3 fair value.",
+      "insight": "Critical policies involve significant judgment and materially affect results. Disclose nature, assumptions and sensitivity so users can judge earnings quality.",
+      "params": [
+        { "name": "judgment_optimism", "label": "Judgment Optimism (0-100)", "min": 0, "max": 100, "step": 5, "default": 50 },
+        { "name": "assumption_disclosure", "label": "Assumptions Disclosed (0-100)", "min": 0, "max": 100, "step": 5, "default": 50 },
+        { "name": "sensitivity_disclosure", "label": "Sensitivity Disclosure (0-100)", "min": 0, "max": 100, "step": 5, "default": 40 }
+      ],
+      "outputs": [
+        { "name": "overstatement_risk", "label": "Overstatement Risk", "formula": "judgment_optimism * 0.55 + (100 - assumption_disclosure) * 0.25 + (100 - sensitivity_disclosure) * 0.2", "precision": 0, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Optimistic feasibility, hidden", "description": "Software feasibility assessed too optimistically with no disclosure; assets and earnings may be overstated.", "changes": [{ "name": "judgment_optimism", "value": 90 }, { "name": "assumption_disclosure", "value": 20 }, { "name": "sensitivity_disclosure", "value": 15 }] },
+        { "label": "Level 3 fair value opaque", "description": "Unobservable inputs drive fair value but assumptions and sensitivity are undisclosed.", "changes": [{ "name": "judgment_optimism", "value": 75 }, { "name": "assumption_disclosure", "value": 30 }, { "name": "sensitivity_disclosure", "value": 20 }] },
+        { "label": "Reasonable + disclosed", "description": "Assumptions, benchmarks and sensitivity are disclosed so users can assess the estimate.", "changes": [{ "name": "judgment_optimism", "value": 40 }, { "name": "assumption_disclosure", "value": 90 }, { "name": "sensitivity_disclosure", "value": 85 }] }
+      ],
+      "chart": { "sweep": "judgment_optimism", "series": ["overstatement_risk"], "xAxisLabel": "Judgment Optimism", "yAxisLabel": "Overstatement Risk" }
+    }
+  },
+  {
+    "topicId": "cmv0a1xat001i13ik8qjiqkt2",
+    "conceptIndex": 3,
+    "spec": {
+      "kind": "scenario",
+      "title": "Subsequent Events: Type I vs Type II",
+      "caption": "Evidence that a condition existed at year-end points to Type I adjustment; a condition arising afterwards is Type II disclosure only. Weight the loss by that evidence.",
+      "insight": "Type I (recognized) adjusts the statements and Type II discloses nature and estimated impact. The cutoff is the issuance (U.S. GAAP) date between balance-sheet and issuance dates.",
+      "params": [
+        { "name": "evidence_existing", "label": "Evidence Condition Existed at Year-End (0-100)", "min": 0, "max": 100, "step": 5, "default": 80 },
+        { "name": "loss_amount", "label": "Potential Loss Amount", "min": 0, "max": 5000000, "step": 10000, "default": 800000, "unit": "$" },
+        { "name": "materiality_amount", "label": "Materiality Threshold", "min": 0, "max": 2000000, "step": 10000, "default": 200000, "unit": "$" }
+      ],
+      "outputs": [
+        { "name": "type1_weighted_exposure", "label": "Evidence-Weighted Exposure", "formula": "loss_amount * evidence_existing / 100", "precision": 0, "emphasis": true },
+        { "name": "amount_above_materiality", "label": "Amount Above Materiality", "formula": "max(loss_amount - materiality_amount, 0)", "precision": 0 }
+      ],
+      "scenarios": [
+        { "label": "Lawsuit pending at year-end settles", "description": "Settlement before issuance evidences a year-end condition: Type I, adjust the statements.", "changes": [{ "name": "evidence_existing", "value": 95 }, { "name": "loss_amount", "value": 800000 }, { "name": "materiality_amount", "value": 200000 }] },
+        { "label": "January natural disaster", "description": "Disaster after a December 31 balance sheet arose afterwards: Type II, disclose only.", "changes": [{ "name": "evidence_existing", "value": 10 }, { "name": "loss_amount", "value": 2000000 }, { "name": "materiality_amount", "value": 200000 }] },
+        { "label": "Customer bankrupt, distress at Dec 31", "description": "January bankruptcy of a customer already in distress at year-end: Type I, adjust receivable allowance.", "changes": [{ "name": "evidence_existing", "value": 85 }, { "name": "loss_amount", "value": 500000 }, { "name": "materiality_amount", "value": 150000 }] },
+        { "label": "Bankruptcy caused by January fire", "description": "January fire caused the bankruptcy: condition arose after year-end, so Type II disclosure only.", "changes": [{ "name": "evidence_existing", "value": 15 }, { "name": "loss_amount", "value": 500000 }, { "name": "materiality_amount", "value": 150000 }] }
+      ],
+      "chart": { "sweep": "evidence_existing", "series": ["type1_weighted_exposure"], "xAxisLabel": "Evidence of Year-End Condition", "yAxisLabel": "Weighted Exposure ($)" }
+    }
+  }
+]

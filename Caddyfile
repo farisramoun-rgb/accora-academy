@@ -1,0 +1,3 @@
+accoraacademy.com, www.accoraacademy.com {
+	reverse_proxy app:3000
+}

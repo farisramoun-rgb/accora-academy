@@ -1,0 +1,100 @@
+[
+  {
+    "topicId": "cmv0a270a003y13ikzv527cto",
+    "conceptIndex": 0,
+    "spec": {
+      "kind": "formula",
+      "title": "Production Budget: Production = Sales + Ending - Beginning",
+      "caption": "Production decouples the factory from daily sales swings. Budgeted production equals budgeted sales plus desired ending inventory minus beginning inventory.",
+      "insight": "Producing exactly to match sales is often impossible or costly due to setup times, labour contracts, and lead times; planned inventory lets the factory run efficiently while protecting against demand shocks.",
+      "params": [
+        { "name": "budgeted_sales", "label": "Budgeted Sales", "min": 100, "max": 50000, "step": 250, "default": 10000, "unit": "units" },
+        { "name": "beginning_fg", "label": "Beginning Finished Goods", "min": 0, "max": 20000, "step": 250, "default": 1000, "unit": "units" },
+        { "name": "desired_ending", "label": "Desired Ending Finished Goods", "min": 0, "max": 20000, "step": 250, "default": 2000, "unit": "units" }
+      ],
+      "outputs": [
+        { "name": "required_production", "label": "Required Production", "formula": "budgeted_sales + desired_ending - beginning_fg", "precision": 0, "emphasis": true },
+        { "name": "inventory_change", "label": "Planned Inventory Change (Ending - Beginning)", "formula": "desired_ending - beginning_fg", "precision": 0 },
+        { "name": "beg_coverage", "label": "Beginning Inventory Coverage of Sales", "formula": "beginning_fg * 100 / budgeted_sales", "precision": 1 }
+      ],
+      "chart": { "sweep": "budgeted_sales", "series": ["required_production", "inventory_change"], "xAxisLabel": "Budgeted Sales (units)", "yAxisLabel": "Units" }
+    }
+  },
+  {
+    "topicId": "cmv0a270a003y13ikzv527cto",
+    "conceptIndex": 2,
+    "spec": {
+      "kind": "formula",
+      "title": "Inventory Policy: Percent of Next Sales Plus Safety Stock",
+      "caption": "Desired ending inventory scales with next period's sales under a percentage policy, plus a fixed safety-stock buffer. Trade holding cost against needed production.",
+      "insight": "Ending inventory policy balances holding costs (warehousing, spoilage, tied-up capital - favouring low) against stockout costs (lost sales, reputation, expedited shipping - favouring high); premium brands accept holding cost, discounters tolerate stockouts.",
+      "params": [
+        { "name": "next_sales", "label": "Next Period Projected Sales", "min": 100, "max": 50000, "step": 250, "default": 12000, "unit": "units" },
+        { "name": "ending_pct", "label": "Ending Inventory as % of Next Sales", "min": 0, "max": 100, "step": 1, "default": 20, "unit": "%" },
+        { "name": "safety_stock", "label": "Safety Stock Buffer", "min": 0, "max": 10000, "step": 100, "default": 500, "unit": "units" },
+        { "name": "holding_cost", "label": "Holding Cost per Unit", "min": 0, "max": 20, "step": 1, "default": 2, "unit": "$/unit" },
+        { "name": "current_sales", "label": "Current Period Budgeted Sales", "min": 100, "max": 50000, "step": 250, "default": 10000, "unit": "units" },
+        { "name": "beginning_fg", "label": "Beginning Finished Goods", "min": 0, "max": 20000, "step": 250, "default": 1000, "unit": "units" }
+      ],
+      "outputs": [
+        { "name": "desired_ending", "label": "Desired Ending Inventory", "formula": "next_sales * ending_pct / 100 + safety_stock", "precision": 0, "emphasis": true },
+        { "name": "required_production", "label": "Required Current Production", "formula": "current_sales + desired_ending - beginning_fg", "precision": 0 },
+        { "name": "holding_total", "label": "Holding Cost on Ending Inventory", "formula": "desired_ending * holding_cost", "precision": 0 }
+      ],
+      "chart": { "sweep": "next_sales", "series": ["desired_ending", "required_production"], "xAxisLabel": "Next Period Sales (units)", "yAxisLabel": "Units" }
+    }
+  },
+  {
+    "topicId": "cmv0a270a003y13ikzv527cto",
+    "conceptIndex": 3,
+    "spec": {
+      "kind": "scenario",
+      "title": "Production Smoothing (Level) vs Chase Strategy",
+      "caption": "A level production plan holds output and workforce steady while inventory absorbs seasonal sales swings; a chase plan moves production with sales. Compare ending inventory under level production.",
+      "insight": "Smoothing builds inventory in slow seasons and draws it down in peaks, keeping labour stable and overhead absorption consistent, whereas chasing sales creates hiring, firing, overtime, and idle-time volatility.",
+      "params": [
+        { "name": "current_sales", "label": "This Period Sales (Seasonal)", "min": 5000, "max": 20000, "step": 250, "default": 15000, "unit": "units" },
+        { "name": "level_production", "label": "Level (Constant) Production", "min": 8000, "max": 12000, "step": 250, "default": 10000, "unit": "units" },
+        { "name": "beginning_fg", "label": "Beginning Finished Goods", "min": 1000, "max": 8000, "step": 250, "default": 5000, "unit": "units" }
+      ],
+      "outputs": [
+        { "name": "level_ending", "label": "Ending Inventory Under Level Production", "formula": "max(0, beginning_fg + level_production - current_sales)", "precision": 0, "emphasis": true },
+        { "name": "chase_production", "label": "Production Under Chase (Matches Sales)", "formula": "current_sales", "precision": 0 },
+        { "name": "level_vs_chase_gap", "label": "Level Production Minus Sales", "formula": "level_production - current_sales", "precision": 0 }
+      ],
+      "scenarios": [
+        { "label": "Peak season: draw inventory down", "description": "Sales surge to 15,000 while level production stays at 10,000. The 5,000 units built earlier sell through, ending near zero - workforce stays stable.", "changes": [{ "name": "current_sales", "value": 15000 }, { "name": "level_production", "value": 10000 }, { "name": "beginning_fg", "value": 5000 }] },
+        { "label": "Slow season: build inventory", "description": "Sales fall to 6,000 but production holds at 10,000, so inventory builds by roughly 4,000 units ready for the peak.", "changes": [{ "name": "current_sales", "value": 6000 }, { "name": "level_production", "value": 10000 }, { "name": "beginning_fg", "value": 1000 }] },
+        { "label": "Stable season: level equals chase", "description": "Sales match level production, inventory is unchanged, and both strategies coincide.", "changes": [{ "name": "current_sales", "value": 10000 }, { "name": "level_production", "value": 10000 }, { "name": "beginning_fg", "value": 3000 }] }
+      ],
+      "chart": { "sweep": "current_sales", "series": ["level_ending", "chase_production"], "xAxisLabel": "Seasonal Sales (units)", "yAxisLabel": "Units" }
+    }
+  },
+  {
+    "topicId": "cmv0a270a003y13ikzv527cto",
+    "conceptIndex": 4,
+    "spec": {
+      "kind": "scenario",
+      "title": "Production Budget Consequences: Cash Tied Up and Turnover",
+      "caption": "Every unit added to ending inventory is cash spent before it is recovered at sale. Compare overproduction, aligned production, and underproduction.",
+      "insight": "The production budget drives cash flow and working capital, feeds the direct materials budget and supplier relations, and must be monitored via inventory turnover and days sales in inventory - overproducing to absorb fixed overhead bloats inventory.",
+      "params": [
+        { "name": "beginning_fg", "label": "Beginning Finished Goods", "min": 100, "max": 5000, "step": 100, "default": 1000, "unit": "units" },
+        { "name": "units_produced", "label": "Units Produced", "min": 1000, "max": 20000, "step": 250, "default": 14000, "unit": "units" },
+        { "name": "budgeted_sales", "label": "Budgeted Sales", "min": 1000, "max": 20000, "step": 250, "default": 10000, "unit": "units" },
+        { "name": "variable_cost", "label": "Variable Cost per Unit", "min": 1, "max": 100, "step": 1, "default": 20, "unit": "$" }
+      ],
+      "outputs": [
+        { "name": "ending_fg", "label": "Ending Finished Goods", "formula": "max(0, beginning_fg + units_produced - budgeted_sales)", "precision": 0 },
+        { "name": "cash_tied", "label": "Cash Tied Up in Ending Inventory", "formula": "ending_fg * variable_cost", "precision": 0, "emphasis": true },
+        { "name": "turnover", "label": "Inventory Turnover (Sales / Avg Inventory)", "formula": "budgeted_sales * 2 / (beginning_fg + ending_fg)", "precision": 2 }
+      ],
+      "scenarios": [
+        { "label": "Aggressive overproduction", "description": "Producing 14,000 against sales of 10,000 leaves 5,000 units and $100,000 of variable cost tied up, with turnover falling to about 3.3 - bloat that can mask problems under absorption costing.", "changes": [{ "name": "beginning_fg", "value": 1000 }, { "name": "units_produced", "value": 14000 }, { "name": "budgeted_sales", "value": 10000 }, { "name": "variable_cost", "value": 20 }] },
+        { "label": "Aligned with demand", "description": "Production matches sales net of targets, ending inventory stays near beginning levels, cash tied up is modest, and turnover is healthy.", "changes": [{ "name": "beginning_fg", "value": 1000 }, { "name": "units_produced", "value": 10000 }, { "name": "budgeted_sales", "value": 10000 }, { "name": "variable_cost", "value": 20 }] },
+        { "label": "Underproduction / stockout risk", "description": "Producing only 8,000 against 10,000 sales empties finished goods - cash is freed and turnover spikes, but stockout costs and strained operations loom.", "changes": [{ "name": "beginning_fg", "value": 1000 }, { "name": "units_produced", "value": 8000 }, { "name": "budgeted_sales", "value": 10000 }, { "name": "variable_cost", "value": 20 }] }
+      ],
+      "chart": { "sweep": "units_produced", "series": ["ending_fg", "cash_tied"], "xAxisLabel": "Units Produced", "yAxisLabel": "Units / $" }
+    }
+  }
+]

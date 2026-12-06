@@ -1,0 +1,119 @@
+[
+  {
+    "topicId": "cmw9m4a1800r4xj9ni1z9q6gm",
+    "conceptIndex": 0,
+    "spec": {
+      "kind": "scenario",
+      "title": "FCPA, UK Bribery Act & GDPR: Where Liability Bites",
+      "caption": "Change facilitation payments, third-party payments and UK exposure to see which regimes create liability — including books-and-records and third-party risk.",
+      "insight": "The FCPA bans bribing foreign officials and requires accurate books, with strict liability for agents you knew or should have known about; the UK Bribery Act is broader with no facilitation exception and strict corporate liability unless adequate procedures are proven.",
+      "params": [
+        { "name": "facilitation", "label": "Facilitation Payment", "min": 0, "max": 5000, "step": 100, "default": 500, "unit": "$", "description": "Small fee to expedite a routine government action such as customs or a visa" },
+        { "name": "third_party_payment", "label": "Third-Party Agent Payment", "min": 0, "max": 100000, "step": 1000, "default": 20000, "unit": "$", "description": "Payment to a broker, consultant or joint-venture partner" },
+        { "name": "uk_nexus", "label": "UK Nexus (1=Yes)", "min": 0, "max": 1, "step": 1, "default": 0, "unit": "", "description": "1 if the company has a UK presence or nexus bringing the UK Bribery Act into play" },
+        { "name": "red_flags_ignored", "label": "Red Flags Ignored (1=Yes)", "min": 0, "max": 1, "step": 1, "default": 0, "unit": "", "description": "1 if suspicious agent payments were not investigated — knowledge under the FCPA" }
+      ],
+      "outputs": [
+        { "name": "uk_exposure", "label": "UK Bribery Act Exposure ($)", "formula": "(facilitation + third_party_payment) * uk_nexus", "precision": 0, "emphasis": true },
+        { "name": "fcpa_third_party_exposure", "label": "FCPA Third-Party Exposure ($)", "formula": "third_party_payment * (0.5 + 0.5 * red_flags_ignored)", "precision": 0, "emphasis": true },
+        { "name": "total_exposure", "label": "Combined Payment Exposure ($)", "formula": "uk_exposure + fcpa_third_party_exposure", "precision": 0 }
+      ],
+      "scenarios": [
+        { "label": "UK nexus grease payment", "description": "A small customs facilitation fee is paid and the group has a UK presence. The FCPA exception is irrelevant: under the UKBA there are zero facilitation exceptions.", "changes": [{ "name": "facilitation", "value": 500 }, { "name": "third_party_payment", "value": 0 }, { "name": "uk_nexus", "value": 1 }, { "name": "red_flags_ignored", "value": 0 }] },
+        { "label": "Broker pays a bribe, you look away", "description": "A local customs broker pays officials and management ignores red flags. Local custom is never a defence and wilful blindness satisfies FCPA knowledge.", "changes": [{ "name": "facilitation", "value": 0 }, { "name": "third_party_payment", "value": 50000 }, { "name": "uk_nexus", "value": 0 }, { "name": "red_flags_ignored", "value": 1 }] },
+        { "label": "No questionable payments", "description": "No facilitation fees and no suspicious agent payments; accurate books with no hidden consulting fees.", "changes": [{ "name": "facilitation", "value": 0 }, { "name": "third_party_payment", "value": 0 }, { "name": "uk_nexus", "value": 1 }, { "name": "red_flags_ignored", "value": 0 }] }
+      ],
+      "chart": { "sweep": "third_party_payment", "series": ["fcpa_third_party_exposure", "total_exposure"], "xAxisLabel": "Third-Party Payment ($)", "yAxisLabel": "Exposure ($)" }
+    }
+  },
+  {
+    "topicId": "cmw9m4a1800r4xj9ni1z9q6gm",
+    "conceptIndex": 1,
+    "spec": {
+      "kind": "scenario",
+      "title": "The Reputational Risk Cascade",
+      "caption": "A compliance fine is only the first hit. Add lost sales and a share-price fall to see how regulators, customers, investors and employees compound the loss.",
+      "insight": "Regulators impose fines and monitors, customers boycott or terminate, ESG investors divest so the stock can fall far beyond the fine, and talent morale suffers — the cascade is the real cost of a compliance failure.",
+      "params": [
+        { "name": "fine", "label": "Regulatory Fine", "min": 100000, "max": 10000000, "step": 100000, "default": 1000000, "unit": "$" },
+        { "name": "lost_sales", "label": "Lost Sales from Boycott / Termination", "min": 0, "max": 10000000, "step": 100000, "default": 2000000, "unit": "$" },
+        { "name": "market_value", "label": "Market Value of Company", "min": 10000000, "max": 500000000, "step": 1000000, "default": 100000000, "unit": "$" },
+        { "name": "stock_drop_pct", "label": "Share Price Fall", "min": 0, "max": 40, "step": 1, "default": 15, "unit": "%" }
+      ],
+      "outputs": [
+        { "name": "fine_plus_sales", "label": "Fine + Lost Sales ($)", "formula": "fine + lost_sales", "precision": 0, "emphasis": true },
+        { "name": "market_value_loss", "label": "Market Value Lost ($)", "formula": "market_value * stock_drop_pct / 100", "precision": 0, "emphasis": true },
+        { "name": "total_hit", "label": "Total Economic Hit ($)", "formula": "fine_plus_sales + market_value_loss", "precision": 0 }
+      ],
+      "scenarios": [
+        { "label": "Fine only", "description": "Regulators fine the company but customers and investors have not yet reacted.", "changes": [{ "name": "fine", "value": 1000000 }, { "name": "lost_sales", "value": 0 }, { "name": "stock_drop_pct", "value": 0 }] },
+        { "label": "Boycott and divestment", "description": "B2B clients terminate contracts under vendor-risk policies and ESG funds divest, driving the share price down.", "changes": [{ "name": "fine", "value": 1000000 }, { "name": "lost_sales", "value": 5000000 }, { "name": "stock_drop_pct", "value": 25 }] },
+        { "label": "Full cascade", "description": "Fine, lost sales, severe share fall and employee morale damage — the eventual cash cost dwarfs the original fine.", "changes": [{ "name": "fine", "value": 3000000 }, { "name": "lost_sales", "value": 8000000 }, { "name": "stock_drop_pct", "value": 40 }] }
+      ],
+      "chart": { "sweep": "stock_drop_pct", "series": ["market_value_loss", "total_hit"], "xAxisLabel": "Share Price Fall (%)", "yAxisLabel": "Loss ($)" }
+    }
+  },
+  {
+    "topicId": "cmw9m3isc00k2xj9nrvodktts",
+    "conceptIndex": 0,
+    "spec": {
+      "kind": "formula",
+      "title": "Two-Part Relevance Test: Future AND Differential",
+      "caption": "Only costs that are both future and differ between alternatives are relevant. Past sunk costs and same-under-both committed costs are stripped out.",
+      "insight": "A cost is relevant only if it passes both tests — it has not yet been incurred and it differs between alternatives. Failing either test (sunk or committed) makes it irrelevant.",
+      "params": [
+        { "name": "future_differential", "label": "Future Differential Cost", "min": 1000, "max": 200000, "step": 1000, "default": 40000, "unit": "$", "description": "E.g. materials needed next month, different under each alternative" },
+        { "name": "future_nondifferential", "label": "Future Same-Under-Both Cost", "min": 0, "max": 200000, "step": 1000, "default": 100000, "unit": "$", "description": "E.g. a $100,000 factory lease paid under either product" },
+        { "name": "past_sunk", "label": "Past Sunk Cost", "min": 0, "max": 500000, "step": 1000, "default": 80000, "unit": "$", "description": "Already incurred — fails the future test" }
+      ],
+      "outputs": [
+        { "name": "relevant_cost", "label": "Relevant Cost ($)", "formula": "future_differential", "precision": 0, "emphasis": true },
+        { "name": "irrelevant_cost", "label": "Irrelevant Cost ($)", "formula": "past_sunk + future_nondifferential", "precision": 0, "emphasis": true },
+        { "name": "relevant_share_pct", "label": "Relevant Share (%)", "formula": "future_differential / (future_differential + future_nondifferential + past_sunk) * 100", "precision": 1 }
+      ],
+      "chart": { "sweep": "past_sunk", "series": ["relevant_cost", "irrelevant_cost"], "xAxisLabel": "Past Sunk Cost ($)", "yAxisLabel": "Cost ($)" }
+    }
+  },
+  {
+    "topicId": "cmw9m3isc00k2xj9nrvodktts",
+    "conceptIndex": 1,
+    "spec": {
+      "kind": "formula",
+      "title": "Sunk Costs: Already Spent Is Already Gone",
+      "caption": "Continue or stop based only on future amounts. The sunk amount is shown to be excluded — increasing it does not change the continue/stop answer.",
+      "insight": "Sunk costs are already incurred and unrecoverable, so they are always irrelevant. Continue only if additional future revenues exceed additional future costs; the sunk $5m is gone either way.",
+      "params": [
+        { "name": "sunk_spent", "label": "Sunk Cost Already Spent", "min": 0, "max": 10000000, "step": 100000, "default": 5000000, "unit": "$", "description": "E.g. $5m already spent developing an obsolete product" },
+        { "name": "future_cost_to_finish", "label": "Additional Future Cost to Finish", "min": 10000, "max": 5000000, "step": 10000, "default": 800000, "unit": "$" },
+        { "name": "future_revenue", "label": "Additional Future Revenue", "min": 0, "max": 5000000, "step": 10000, "default": 600000, "unit": "$" }
+      ],
+      "outputs": [
+        { "name": "incremental_net", "label": "Incremental Net of Continuing ($)", "formula": "future_revenue - future_cost_to_finish", "precision": 0, "emphasis": true },
+        { "name": "sunk_excluded", "label": "Sunk Cost Excluded ($)", "formula": "sunk_spent", "precision": 0 },
+        { "name": "misleading_total_with_sunk", "label": "Misleading Total Incl. Sunk ($)", "formula": "future_revenue - future_cost_to_finish - sunk_spent", "precision": 0 }
+      ],
+      "chart": { "sweep": "future_revenue", "series": ["incremental_net"], "xAxisLabel": "Future Revenue ($)", "yAxisLabel": "Incremental Net ($)" }
+    }
+  },
+  {
+    "topicId": "cmw9m3isc00k2xj9nrvodktts",
+    "conceptIndex": 2,
+    "spec": {
+      "kind": "formula",
+      "title": "Committed Costs: Paid Either Way",
+      "caption": "A future lease or allocated overhead that does not change with the decision is irrelevant; only avoidable amounts that disappear if you choose differently count.",
+      "insight": "Committed costs are future but non-differential: the $100,000 lease and allocated corporate overhead are paid regardless of the product choice, so only avoidable overhead belongs in the analysis.",
+      "params": [
+        { "name": "committed_lease", "label": "Committed Lease (Unavoidable)", "min": 0, "max": 500000, "step": 10000, "default": 100000, "unit": "$" },
+        { "name": "allocated_unavoidable", "label": "Allocated Overhead Unchanged", "min": 0, "max": 1000000, "step": 10000, "default": 250000, "unit": "$", "description": "Corporate allocation that stays even if the decision changes" },
+        { "name": "avoidable_cost", "label": "Avoidable Direct Cost", "min": 0, "max": 500000, "step": 10000, "default": 120000, "unit": "$" },
+        { "name": "avoidable_overhead", "label": "Avoidable Overhead Eliminated", "min": 0, "max": 500000, "step": 10000, "default": 30000, "unit": "$", "description": "Overhead that will actually be eliminated by the decision" }
+      ],
+      "outputs": [
+        { "name": "relevant_total", "label": "Relevant Cost ($)", "formula": "avoidable_cost + avoidable_overhead", "precision": 0, "emphasis": true },
+        { "name": "irrelevant_committed", "label": "Irrelevant Committed ($)", "formula": "committed_lease + allocated_unavoidable", "precision": 0, "emphasis": true }
+      ],
+      "chart": { "sweep": "avoidable_overhead", "series": ["relevant_total"], "xAxisLabel": "Avoidable Overhead ($)", "yAxisLabel": "Relevant Cost ($)" }
+    }
+  }
+]

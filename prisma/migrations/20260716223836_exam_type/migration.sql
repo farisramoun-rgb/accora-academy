@@ -1,0 +1,2 @@
+-- AlterTable
+ALTER TABLE "Exam" ADD COLUMN     "examType" TEXT NOT NULL DEFAULT 'PRACTICE';

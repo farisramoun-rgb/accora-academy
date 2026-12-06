@@ -1,0 +1,113 @@
+[
+  {
+    "topicId": "cmv0a2oz2008i13ik8gzluvdp",
+    "conceptIndex": 0,
+    "spec": {
+      "kind": "scenario",
+      "title": "Three Methods: Accuracy vs Algebra",
+      "caption": "Direct ignores cross-services, step-down goes one way, reciprocal solves the mutual equations (illustrative error indexes).",
+      "insight": "Method choice trades accuracy against effort. Direct is fastest but blind to service-to-service flows; step-down recognizes them one-way; reciprocal recognizes everything simultaneously and is the gold standard — mathematically complex, conceptually perfect.",
+      "params": [
+        { "name": "cross_dependency_pct", "label": "Service-to-Service Dependency", "min": 0, "max": 100, "step": 5, "default": 40, "unit": "%", "description": "Share of service output consumed by other service departments (illustrative)." }
+      ],
+      "outputs": [
+        { "name": "direct_error", "label": "Direct Method Distortion (Illustrative)", "formula": "cross_dependency_pct * 0.75", "precision": 1 },
+        { "name": "stepdown_error", "label": "Step-Down Distortion (Illustrative)", "formula": "cross_dependency_pct * 0.35", "precision": 1 },
+        { "name": "reciprocal_error", "label": "Reciprocal Distortion (Illustrative)", "formula": "cross_dependency_pct * 0.05", "precision": 1, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Low interdependence", "description": "Services barely use each other: even the direct method is nearly accurate.", "changes": [{ "name": "cross_dependency_pct", "value": 10 }] },
+        { "label": "Moderate web", "description": "40% cross-service flow: direct distortion becomes material.", "changes": [{ "name": "cross_dependency_pct", "value": 40 }] },
+        { "label": "Dense mutual support", "description": "Automated plant where IT and Maintenance serve each other constantly: only reciprocal holds up.", "changes": [{ "name": "cross_dependency_pct", "value": 85 }] }
+      ],
+      "chart": { "sweep": "cross_dependency_pct", "series": ["direct_error", "stepdown_error", "reciprocal_error"], "xAxisLabel": "Service-to-Service Dependency (%)", "yAxisLabel": "Distortion Index (Illustrative)", "samples": 21 }
+    }
+  },
+  {
+    "topicId": "cmv0a2oz2008i13ik8gzluvdp",
+    "conceptIndex": 1,
+    "spec": {
+      "kind": "formula",
+      "title": "Direct Method: Ignore the Neighbors",
+      "caption": "Service costs go only to production, renormalized — IT/HR cross-flows are pretended away.",
+      "insight": "Fast but inaccurate: direct ignores services departments provide each other (IT <-> Maintenance). The ignored flows distort production-department costs exactly when inter-service dependency is high — the automated-factory trap.",
+      "params": [
+        { "name": "it_cost", "label": "IT Department Cost", "min": 10000, "max": 5000000, "step": 10000, "default": 500000, "unit": "$" },
+        { "name": "maint_cost", "label": "Maintenance Department Cost", "min": 10000, "max": 5000000, "step": 10000, "default": 300000, "unit": "$" },
+        { "name": "it_asm_pct", "label": "IT to Assembly (%)", "min": 0, "max": 90, "step": 5, "default": 50, "unit": "%" },
+        { "name": "it_maint_pct", "label": "IT to Maintenance (%)", "min": 0, "max": 90, "step": 5, "default": 20, "unit": "%" },
+        { "name": "maint_asm_pct", "label": "Maintenance to Assembly (%)", "min": 0, "max": 90, "step": 5, "default": 10, "unit": "%" },
+        { "name": "maint_it_pct", "label": "Maintenance to IT (%)", "min": 0, "max": 90, "step": 5, "default": 30, "unit": "%" }
+      ],
+      "outputs": [
+        { "name": "asm_total_direct", "label": "Assembly Overhead (Direct)", "formula": "it_cost * it_asm_pct / max(1, it_asm_pct + (100 - it_asm_pct - it_maint_pct)) + maint_cost * maint_asm_pct / max(1, maint_asm_pct + (100 - maint_asm_pct - maint_it_pct))", "precision": 0, "emphasis": true },
+        { "name": "fin_total_direct", "label": "Finishing Overhead (Direct)", "formula": "it_cost + maint_cost - asm_total_direct", "precision": 0 },
+        { "name": "ignored_cross_value", "label": "Cross-Service Value Ignored in Drivers", "formula": "it_cost * it_maint_pct / 100 + maint_cost * maint_it_pct / 100", "precision": 0, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Base flows", "description": "IT 50/20/30, Maint 10/30/60 (Asm/Maint-or-IT/Fin): $190k of cross-service value ignored.", "changes": [{ "name": "it_asm_pct", "value": 50 }, { "name": "it_maint_pct", "value": 20 }, { "name": "maint_asm_pct", "value": 10 }, { "name": "maint_it_pct", "value": 30 }] },
+        { "label": "Dense mutual support", "description": "IT-to-Maintenance at 50%: the fiction grows expensive.", "changes": [{ "name": "it_maint_pct", "value": 50 }] },
+        { "label": "Near-independent services", "description": "Only 5% cross-flow: direct method distortion is negligible.", "changes": [{ "name": "it_maint_pct", "value": 5 }, { "name": "maint_it_pct", "value": 5 }] }
+      ],
+      "chart": { "sweep": "it_maint_pct", "series": ["asm_total_direct", "ignored_cross_value"], "xAxisLabel": "IT to Maintenance (%)", "yAxisLabel": "Dollars ($)", "samples": 19 }
+    }
+  },
+  {
+    "topicId": "cmv0a2oz2008i13ik8gzluvdp",
+    "conceptIndex": 2,
+    "spec": {
+      "kind": "formula",
+      "title": "Step-Down: Order Changes the Answer",
+      "caption": "Allocating IT first vs Maintenance first moves ~$92k between Assembly and Finishing on identical data.",
+      "insight": "Step-down closes each department after allocating (one-way street, no going back). Order matters: start with the department providing the highest % to other service departments (or highest total cost). The exam expects you to compute under the prescribed order.",
+      "params": [
+        { "name": "it_cost", "label": "IT Department Cost", "min": 10000, "max": 5000000, "step": 10000, "default": 500000, "unit": "$" },
+        { "name": "maint_cost", "label": "Maintenance Department Cost", "min": 10000, "max": 5000000, "step": 10000, "default": 300000, "unit": "$" },
+        { "name": "it_asm_pct", "label": "IT to Assembly (%)", "min": 0, "max": 90, "step": 5, "default": 50, "unit": "%" },
+        { "name": "it_maint_pct", "label": "IT to Maintenance (%)", "min": 0, "max": 90, "step": 5, "default": 20, "unit": "%" },
+        { "name": "maint_asm_pct", "label": "Maintenance to Assembly (%)", "min": 0, "max": 100, "step": 5, "default": 10, "unit": "%" },
+        { "name": "maint_it_pct", "label": "Maintenance to IT (%)", "min": 0, "max": 90, "step": 5, "default": 30, "unit": "%" }
+      ],
+      "outputs": [
+        { "name": "asm_it_first", "label": "Assembly if IT Allocated First", "formula": "it_cost * it_asm_pct / 100 + (maint_cost + it_cost * it_maint_pct / 100) * maint_asm_pct / max(1, maint_asm_pct + (100 - maint_asm_pct - maint_it_pct))", "precision": 0, "emphasis": true },
+        { "name": "asm_maint_first", "label": "Assembly if Maintenance First", "formula": "maint_cost * maint_asm_pct / 100 + (it_cost + maint_cost * maint_it_pct / 100) * it_asm_pct / max(1, it_asm_pct + (100 - it_asm_pct - it_maint_pct))", "precision": 0, "emphasis": true },
+        { "name": "order_gap", "label": "Order Effect on Assembly (IT-First − Maint-First)", "formula": "asm_it_first - asm_maint_first", "precision": 0 }
+      ],
+      "scenarios": [
+        { "label": "Base flows", "description": "IT-first Assembly $307k vs Maint-first $399k: a $92k swing from sequencing alone.", "changes": [{ "name": "it_maint_pct", "value": 20 }, { "name": "maint_it_pct", "value": 30 }] },
+        { "label": "Balanced cross-flows", "description": "30/30 mutual flows shrink the order gap.", "changes": [{ "name": "it_maint_pct", "value": 30 }, { "name": "maint_it_pct", "value": 30 }] },
+        { "label": "No cross-services", "description": "Zero IT<->Maintenance flow: order becomes irrelevant.", "changes": [{ "name": "it_maint_pct", "value": 0 }, { "name": "maint_it_pct", "value": 0 }] }
+      ],
+      "chart": { "sweep": "it_maint_pct", "series": ["asm_it_first", "asm_maint_first"], "xAxisLabel": "IT to Maintenance (%)", "yAxisLabel": "Assembly Overhead ($)", "samples": 19 }
+    }
+  },
+  {
+    "topicId": "cmv0a2oz2008i13ik8gzluvdp",
+    "conceptIndex": 3,
+    "spec": {
+      "kind": "formula",
+      "title": "Reciprocal Method: Solving the Mutual Equations",
+      "caption": "T(IT) = (IT + 0.30 x Maint) / (1 − 0.20 x 0.30) — both departments grossed up for services to each other.",
+      "insight": "Reciprocal allocation solves simultaneous equations so each service department's total includes services received from the other. Mathematically complex, conceptually perfect — totals to production still equal $800k, but the Assembly/Finishing split reflects true mutual consumption.",
+      "params": [
+        { "name": "it_cost", "label": "IT Direct Cost", "min": 10000, "max": 5000000, "step": 10000, "default": 500000, "unit": "$" },
+        { "name": "maint_cost", "label": "Maintenance Direct Cost", "min": 10000, "max": 5000000, "step": 10000, "default": 300000, "unit": "$" },
+        { "name": "it_asm_pct", "label": "IT to Assembly (%)", "min": 0, "max": 90, "step": 5, "default": 50, "unit": "%" },
+        { "name": "it_maint_pct", "label": "IT to Maintenance (%)", "min": 0, "max": 90, "step": 5, "default": 20, "unit": "%" },
+        { "name": "maint_asm_pct", "label": "Maintenance to Assembly (%)", "min": 0, "max": 100, "step": 5, "default": 10, "unit": "%" },
+        { "name": "maint_it_pct", "label": "Maintenance to IT (%)", "min": 0, "max": 90, "step": 5, "default": 30, "unit": "%" }
+      ],
+      "outputs": [
+        { "name": "recip_it_total", "label": "IT Total (Grossed Up)", "formula": "(it_cost + maint_it_pct / 100 * maint_cost) / max(0.01, 1 - it_maint_pct / 100 * maint_it_pct / 100)", "precision": 0, "emphasis": true },
+        { "name": "recip_maint_total", "label": "Maintenance Total (Grossed Up)", "formula": "(maint_cost + it_maint_pct / 100 * it_cost) / max(0.01, 1 - it_maint_pct / 100 * maint_it_pct / 100)", "precision": 0, "emphasis": true },
+        { "name": "asm_reciprocal_total", "label": "Assembly Overhead (Reciprocal)", "formula": "recip_it_total * it_asm_pct / 100 + recip_maint_total * maint_asm_pct / 100", "precision": 0 }
+      ],
+      "scenarios": [
+        { "label": "Base mutual flows", "description": "IT grosses to ~$628k, Maintenance ~$426k; Assembly receives the true mutual-consumption split.", "changes": [{ "name": "it_maint_pct", "value": 20 }, { "name": "maint_it_pct", "value": 30 }] },
+        { "label": "Dense mutual web", "description": "40/40 cross-flows inflate both totals sharply (denominator 0.84).", "changes": [{ "name": "it_maint_pct", "value": 40 }, { "name": "maint_it_pct", "value": 40 }] },
+        { "label": "No cross-services", "description": "Zero mutual flow: reciprocal collapses to direct costs.", "changes": [{ "name": "it_maint_pct", "value": 0 }, { "name": "maint_it_pct", "value": 0 }] }
+      ],
+      "chart": { "sweep": "it_maint_pct", "series": ["asm_reciprocal_total"], "xAxisLabel": "IT to Maintenance (%)", "yAxisLabel": "Assembly Overhead ($)", "samples": 19 }
+    }
+  }
+]

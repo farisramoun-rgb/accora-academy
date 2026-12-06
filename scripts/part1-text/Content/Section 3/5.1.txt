@@ -1,0 +1,330 @@
+﻿5.1 Standard Costing Framework
+━━━━━━━━━━━━━━━━━━━━━━
+🟢 Learning Objective
+By the end of this topic, you will be able to:
+Differentiate between ideal (theoretical) and normal (practical/attainable) standards, and evaluate the behavioral and operational implications of selecting each type for performance evaluation
+Construct a comprehensive standard cost card by separating price/rate standards from quantity/efficiency standards for direct materials, direct labor, and manufacturing overhead
+Apply the standard setting process as a cross-functional management tool, integrating engineering, procurement, human resources, and accounting data to establish realistic operational benchmarks
+Analyze the behavioral and ethical consequences of standard costing, including management by exception, employee motivation, budgetary slack, and the continuous improvement (Kaizen) philosophy
+Recognize high-frequency CMA exam traps involving the confusion of budgets with standards, the misapplication of ideal standards for performance evaluation, and the ethical manipulation of standard costs to meet bonus targets
+Duration: 20 minutes | Difficulty: [Hard]
+━━━━━━━━━━━━━━━━━━━━━━
+🟡 Concept Explanation
+What is this topic and why does it matter?
+Standard costing is a management control system that assigns expected ("should be") costs to products and services, rather than relying solely on historical ("what was") actual costs. For CMAs, standard costing is not merely an inventory valuation mechanism; it is the foundational architecture for planning, control, and continuous improvement.
+By establishing rigorous operational benchmarks, management can isolate inefficiencies, evaluate managerial performance, and make proactive pricing and production decisions. In an era of global competition, the ability to set accurate, motivating, and ethically sound standards is a critical strategic competency.
+Deep Dive: The Philosophy of "Should Be" Costs
+Historically, companies tracked actual costs and only analyzed them after the fact. Standard costing flips this paradigm: it dictates what costs ought to be under efficient operating conditions. The variance between the "should be" (standard) and the "what is" (actual) triggers
+Management by Exception—allowing executives to ignore areas performing as expected and focus their attention solely on significant deviations (variances) that require corrective action.
+Concept: Ideal vs. Normal (Practical) Standards Explanation: The choice of standard type fundamentally dictates employee behavior and the usefulness of variance analysis.
+Ideal (Theoretical/Perfection) Standards: Represent maximum efficiency under perfect conditions. They assume zero machine breakdowns, zero material waste, 100% worker effort, and no idle time.
+Behavioral Impact: Generally dysfunctional. Because perfection is unattainable, employees quickly become frustrated, lose motivation, and may ignore the standards entirely. Variances will always be unfavorable, rendering variance analysis useless for pinpointing specific operational issues.
+Normal (Practical/Attainable) Standards: Represent costs that can be achieved under efficient but realistic operating conditions. They allow for normal machine downtime, reasonable material scrap, and standard employee rest periods.
+Behavioral Impact: Highly motivating. Employees view the standard as a challenging but achievable goal. Variances are meaningful; a favorable variance indicates exceptional effort, while an unfavorable variance signals a specific, correctable inefficiency.
+CMA Exam Insight: The CMA exam heavily favors Normal (Attainable) Standards for performance evaluation and inventory valuation. If a scenario describes a company using ideal standards and asks for the impact on employee morale or variance interpretation, the answer will always highlight the demotivating nature and the constant unfavorable variances.
+Concept: The Anatomy of a Standard Cost Card Explanation:
+A standard cost card is the blueprint for product costing. It breaks down the total unit standard cost into its fundamental components, strictly separating the Price/Rate Standard (how much we expect to pay) from the Quantity/Efficiency Standard (how much we expect to use).
+• Direct Materials (DM):
+Price Standard: Expected purchase price per unit of material (e.g., $5.00/lb), net of discounts and freight.
+Quantity Standard: Expected physical input required per unit of output (e.g., 2.5 lbs/unit), including normal waste and spoilage.
+• Direct Labor (DL):
+Rate Standard: Expected hourly wage plus applicable payroll taxes and fringe benefits (e.g., $25.00/hour).
+Efficiency Standard: Expected hours required to produce one unit (e.g., 1.2 hours/unit), including normal rest and cleanup time.
+• Manufacturing Overhead (MOH):
+Variable MOH Rate: Expected variable cost per allocation base (e.g., $4.00 per direct labor hour).
+Fixed MOH Rate: Budgeted fixed MOH ÷ Denominator Activity Level (e.g., $6.00 per direct labor hour).
+CMA Exam Insight: Exam questions frequently test your ability to separate price from quantity. If a question asks for the "standard quantity allowed for actual production," you multiply the actual units produced by the standard quantity per unit. Never use actual quantity used in this specific calculation.
+Concept: Standards vs. Budgets: Clarifying the Distinction Explanation:
+While related, standards and budgets serve different mathematical and managerial purposes.
+Standard: A per-unit benchmark (e.g., $15 of material per widget). It is a static, unit-level metric used for product costing and operational control.
+Budget: A total financial plan for a specific volume and time period (e.g., $150,000 of material for 10,000 widgets). It is an aggregate metric used for cash flow planning and financial control.
+The Link: Total Budgeted Cost = Standard Cost per Unit × Budgeted Activity Volume.
+CMA Exam Insight: A common trap is confusing a standard cost variance with a budget variance. A standard cost variance isolates operational efficiency (price and usage), while a budget variance may simply reflect a volume difference (producing 9,000 units instead of 10,000). Flexible budgeting (Topic 4.1) is required to separate volume effects from operational efficiency effects.
+Concept: The Standard Setting Process & Cross-Functional Collaboration Explanation:
+Standards cannot be set by the accounting department in a vacuum. They require rigorous cross-functional input:
+Engineering/Production: Determines the physical quantity standards (bill of materials, time-and-motion studies).
+Procurement/Purchasing: Determines material price standards based on supplier contracts, market forecasts, and bulk discount strategies.
+Human Resources: Determines labor rate standards based on union contracts, labor market conditions, and benefit structures.
+Accounting/CMA: Aggregates the data, assigns overhead rates, and designs the variance reporting system.
+Managerial Insight: If accounting sets standards unilaterally based on historical averages, the standards will perpetuate past inefficiencies. The CMA must act as a facilitator, ensuring standards reflect future operational realities and strategic goals (e.g., if the company is implementing Lean manufacturing, material quantity standards must be tightened to reflect reduced waste).
+Concept: Behavioral Implications & Ethics Explanation:
+Standard costing is deeply intertwined with human psychology and organizational ethics.
+Management by Exception: Managers should only investigate variances that are material in amount or unusual in nature. Investigating every minor variance wastes time and breeds resentment.
+Blame Culture vs. Continuous Improvement: If variances are used solely to punish managers, it encourages "gaming the system" (e.g., delaying maintenance to save short-term costs, resulting in long-term breakdowns). Modern systems use variances to identify process flaws, not human flaws.
+Kaizen (Continuous Improvement) Standards: Instead of static standards, some companies use rolling standards that are tightened periodically (e.g., reducing the standard labor hours by 2% every quarter) to force continuous process improvement.
+Ethical Risks: Managers may intentionally request overly loose standards ("budgetary slack") to guarantee favorable variances and secure bonuses. Conversely, they may refuse to update standards when market prices permanently shift, hiding structural business problems. Both violate the IMA’s standards of Competence and Credibility.
+From a Managerial Decision-Making Perspective:
+Pricing Decisions: Standard costs provide a reliable baseline for cost-plus pricing strategies and special-order decisions (relevant costing).
+Inventory Valuation: Standard costing simplifies bookkeeping (no need to track actual costs per batch) and provides a consistent valuation for the balance sheet, assuming variances are immaterial or properly allocated.
+Strategic Sourcing: A persistent unfavorable material price variance signals to procurement that the standard is outdated or that the supply chain strategy needs renegotiation.
+━━━━━━━━━━━━━━━━━━━━━━
+🔵 Core Framework / Formula / Logic
+Standard Costing & Variance Bridge Framework
+Strategic Goals → Cross-Functional Standard Setting → Standard Cost Card Creation
+↓
+Actual Operations Occur → Actual Costs Incurred
+↓
+Compare Actual vs. Standard → Calculate Variances (Price/Rate & Quantity/Efficiency)
+↓
+Management by Exception → Investigate Material Variances → Corrective Action / Kaizen
+Standard Cost Card Anatomy Matrix
+Cost Element
+Price/Rate Standard (What we pay)
+Quantity/Efficiency Standard (What we use)
+Standard Cost per Unit
+Direct Materials
+$5.00 per lb (net of discounts)
+2.5 lbs per unit (includes normal waste)
+$5.00 × 2.5 = $12.50
+Direct Labor
+$25.00 per hour (incl. taxes/benefits)
+1.2 hours per unit (incl. rest/cleanup)
+$25.00 × 1.2 = $30.00
+Variable MOH
+$4.00 per DLH
+1.2 DLH per unit
+$4.00 × 1.2 = $4.80
+Fixed MOH
+$6.00 per DLH (based on 10,000 DLH capacity)
+1.2 DLH per unit
+$6.00 × 1.2 = $7.20
+Total Standard Cost
+$54.50 per unit
+Ideal vs. Normal Standards Comparison
+Feature
+Ideal (Theoretical) Standards
+Normal (Practical/Attainable) Standards
+Definition
+Perfect efficiency; zero waste/downtime
+Efficient but realistic; allows for normal waste/downtime
+Variance Pattern
+Always Unfavorable
+Mix of Favorable and Unfavorable
+Employee Morale
+Low (frustrating, demotivating)
+High (challenging but achievable)
+Usefulness for Control
+Poor (cannot distinguish normal vs. abnormal)
+Excellent (highlights true operational anomalies)
+CMA Exam Preference
+Rarely recommended for evaluation
+Highly recommended for evaluation and pricing
+Key Formulas & Calculation Logic
+Concept
+Formula
+Application
+Exam Shortcut
+Standard Quantity Allowed
+Actual Units Produced × Standard Qty per Unit
+Benchmark for material/labor efficiency variances
+Always use Actual Production, not Budgeted Production
+Standard Hours Allowed
+Actual Units Produced × Standard Hours per Unit
+Benchmark for labor efficiency & variable OH efficiency
+The "denominator" for all efficiency/usage variances
+Total Standard Cost
+Standard Price × Standard Quantity
+Inventory valuation and COGS calculation
+Price and Qty must both be standards, never actuals
+Fixed OH Standard Rate
+Budgeted Fixed OH ÷ Denominator Activity Level
+Absorbing fixed costs into inventory
+Denominator is usually Normal Capacity, not actual
+Diagnostic Reasoning Table: Standard Setting Patterns
+Observation
+Possible Managerial Explanation
+Action/Recommendation
+Material price variances consistently unfavorable
+Procurement is failing to negotiate, or standards are based on outdated historical prices
+Update price standards to reflect current market; investigate procurement performance
+Labor efficiency variances consistently favorable
+Workers are highly skilled, or standards were set too loosely (slack)
+Verify quality metrics (are they rushing and creating defects?); tighten standards
+High volume of minor variances reported monthly
+Management is not applying "Management by Exception" materiality thresholds
+Implement a materiality threshold (e.g., only investigate variances > $5,000 or > 5%)
+Standards have not been updated in 3 years
+Complacency, or fear that updating standards will expose structural inefficiencies
+Mandate an annual standard review cycle; integrate Kaizen principles
+Memory Aid: "P-Q-S-B" (Standard Costing Elements)
+Price Standard (Rate per input)
+Quantity Standard (Inputs per output)
+Standard Cost Card (P × Q = Unit Cost)
+Behavioral Impact (Normal = Motivating; Ideal = Demotivating)
+Exam Logic Shortcuts:
+Standard Quantity Allowed is ALWAYS based on Actual Output, not Budgeted Output.
+Normal Standards include normal waste; Ideal Standards do not.
+Standards are for control and evaluation; Budgets are for planning and cash flow.
+If a variance is immaterial, ignore it. If it is material, investigate the root cause (do not just punish the manager).
+━━━━━━━━━━━━━━━━━━━━━━
+🟣 Worked Example (Very Important) Scenario: Apex Manufacturing is launching a new industrial pump. The CMA is tasked with developing the Standard Cost Card for 2025. The following cross-functional data has been gathered:
+Direct Materials: Engineering specifies 10 lbs of steel per pump, allowing for 0.5 lbs of normal scrap. Purchasing negotiated a price of $8.00 per lb, including freight, less a 2% cash discount.
+Direct Labor: Time-and-motion studies indicate it takes 3.0 hours to assemble one pump. HR allows 0.2 hours for cleanup and rest breaks per pump. The base wage is $20.00/hour, plus payroll taxes and benefits equal to 20% of the base wage.
+Variable MOH: Applied based on direct labor hours. The standard variable MOH rate is $5.00 per DLH.
+Fixed MOH: Budgeted fixed MOH is $150,000. The plant's practical capacity is 10,000 DLH, but the budgeted production for 2025 requires 7,500 DLH. Management decides to use practical capacity to set the fixed overhead rate to avoid the "death spiral."
+Required:
+Calculate the Price and Quantity standards for Direct Materials and Direct Labor.
+Calculate the Standard Cost per unit for DM, DL, Variable MOH, and Fixed MOH.
+Evaluate the behavioral impact if the CFO insisted on using Ideal Standards (0 scrap, 0 rest breaks) for performance evaluation.
+Step-by-Step Solution
+Step 1: Calculate Price and Quantity Standards
+• Direct Materials:
+Quantity Standard: 10.0 lbs (production) + 0.5 lbs (normal scrap) = 10.5 lbs per unit
+Price Standard: $8.00 × (1 - 0.02 discount) = $7.84 per lb
+• Direct Labor:
+Efficiency Standard: 3.0 hrs (assembly) + 0.2 hrs (rest/cleanup) = 3.2 DLH per unit
+Rate Standard: $20.00 × (1 + 0.20 taxes/benefits) = $24.00 per DLH
+Step 2: Calculate Total Standard Cost per Unit
+• DM: 10.5 lbs × $7.84 = $82.32
+• DL: 3.2 DLH × $24.00 = $76.80
+• Variable MOH: 3.2 DLH × $5.00 = $16.00
+• Fixed MOH:
+Rate: $150,000 ÷ 10,000 DLH (Practical Capacity) = $15.00 per DLH
+Cost per unit: 3.2 DLH × $15.00 = $48.00
+• Total Standard Cost per Pump: $82.32 + $76.80 + $16.00 + $48.00 = $223.12
+Step 3: Evaluate Behavioral Impact of Ideal Standards
+If the CFO uses Ideal Standards, the DM quantity standard would drop to 10.0 lbs, and the DL efficiency standard would drop to 3.0 hours.
+Consequence: The standard cost per unit would artificially decrease. Because normal scrap and rest breaks are unavoidable physical realities, the production manager will always generate unfavorable material and labor efficiency variances.
+Behavioral Impact: This will cause severe frustration, lower morale, and lead the manager to ignore the variance reports entirely. Furthermore, the manager might be tempted to hide the scrap or pressure workers to skip rest breaks (creating safety and quality risks) just to meet an impossible standard.
+The CMA must advise the CFO to use Normal (Attainable) Standards to ensure fair evaluation and maintain operational safety.
+✅ Key Takeaway: Standard setting requires precise separation of price and quantity, inclusion of realistic operational allowances (scrap, rest), and careful selection of the overhead denominator. The behavioral impact of the chosen standard is just as critical as the mathematical calculation.
+━━━━━━━━━━━━━━━━━━━━━━
+🔴 Common Mistakes
+❌ Mistake
+✅ Correction
+Why It Happens
+Using Budgeted Production to calculate "Standard Quantity Allowed"
+Standard Quantity Allowed = Actual Units Produced × Standard Qty per Unit
+Confusing the planning phase (budget) with the control phase (variance analysis)
+Including abnormal waste in the standard quantity
+Standards only include normal, expected waste and spoilage
+Failing to distinguish between normal process loss and abnormal inefficiency
+Forgetting to add payroll taxes/benefits to the labor rate standard
+The standard labor rate must include the fully burdened cost (taxes, insurance)
+Treating the base hourly wage as the total cost to the company
+Using Ideal Standards for performance evaluation
+Use Normal (Attainable) Standards; Ideal standards demotivate and create constant unfavorable variances
+Assuming "perfection" is the best way to drive efficiency
+Setting the Fixed OH rate using Budgeted (rather than Practical/Normal) capacity
+Using budgeted capacity can lead to the underapplied overhead death spiral in declining markets
+Misunderstanding capacity concepts and their impact on unit product costs
+━━━━━━━━━━━━━━━━━━━━━━
+🟠 Exam Strategy & Tips
+CMA standard costing questions test your ability to build the cost card, understand the behavioral nuances, and apply the concepts to management control. Distractors frequently use actual quantities instead of standard quantities allowed, or omit normal allowances like scrap.
+If you see this phrasing, think this:
+Exam Phrasing
+What It's Really Asking
+Your Answer
+"Standard quantity allowed for actual production"
+Benchmark for efficiency variance
+Actual Units Produced × Standard Qty per Unit
+"Includes normal allowance for waste"
+Quantity standard composition
+Add the normal waste to the physical input requirement
+"Perfection standards" / "Theoretical standards"
+Behavioral and variance impact
+Demotivating; will always result in unfavorable variances
+"Management by exception"
+Control philosophy
+Only investigate variances that are material or unusual
+"Death spiral"
+Fixed OH capacity issue
+Caused by using budgeted (low) volume to set the fixed OH rate
+Computation Shortcuts:
+Fully Burdened Labor Rate = Base Wage + Taxes + Benefits
+Standard Cost per Unit = (Std Price × Std Qty) for all elements
+Standard Hours Allowed = Actual Output × Std Hours per Unit
+Fixed OH Rate = Budgeted Fixed OH ÷ Denominator Capacity Level
+Elimination Strategy:
+If an answer calculates standard quantity allowed using budgeted units, eliminate.
+If it uses ideal standards for a performance evaluation scenario, eliminate.
+If it omits normal scrap from the material quantity standard, eliminate.
+Time Management:
+When building a standard cost card, set up a 4-column table: Element | Price/Rate | Quantity/Efficiency | Unit Cost. This prevents mixing up the inputs.
+Most Students Fail Because They:
+Use actual production volume instead of actual units produced to find the "standard quantity allowed."
+Forget to include normal scrap, spoilage, or rest time in the quantity/efficiency standards.
+Fail to add payroll taxes and benefits to the direct labor rate standard.
+Misunderstand the behavioral implications of ideal vs. normal standards.
+Use budgeted capacity instead of practical/normal capacity for the fixed overhead rate.
+━━━━━━━━━━━━━━━━━━━━━━
+🧠 Memory Aids & Shortcuts
+The Standard Card Rule: "Price times Quantity equals Unit Cost. Keep Price and Quantity strictly separated."
+The "Allowed" Rule: "Standard Quantity Allowed is ALWAYS based on ACTUAL output."
+Behavioral Rule: "Normal = Motivating. Ideal = Demotivating."
+The Burden Rule: "Labor Rate = Base Wage + Taxes + Benefits."
+Managerial Shortcut:
+Favorable Variance + High Quality = Good (Efficiency)
+Favorable Variance + Low Quality = Bad (Cutting corners)
+Unfavorable Variance + Machine Breakdown = System issue, not human issue.
+━━━━━━━━━━━━━━━━━━━━━━
+🟢 Quick Check (Self-Test)
+Q1 (Conceptual): Why are normal (practical) standards generally preferred over ideal (theoretical) standards for performance evaluation and variance analysis?
+A) Ideal standards are easier to calculate.
+B) Normal standards include allowances for normal waste and downtime, making them attainable and motivating for employees.
+C) Normal standards guarantee that all variances will be favorable, boosting employee morale.
+D) Ideal standards are required by U.S. GAAP for external financial reporting.
+✅ Answer: B Explanation: Normal standards account for realistic operating conditions (e.g., machine maintenance, employee rest, normal scrap). Because they are attainable, they motivate employees to achieve the goal. Ideal standards are unattainable, leading to constant unfavorable variances and employee frustration.
+Q2 (Computational): A company manufactures widgets. The bill of materials requires 5 lbs of plastic per widget. Engineering allows for 0.2 lbs of normal scrap per widget. The purchasing department negotiated a price of $4.00 per lb. What is the standard material cost per widget?
+A) $20.00
+B) $20.80
+C) $21.00
+D) $22.00
+✅ Answer: B Explanation: Standard Quantity = 5.0 lbs + 0.2 lbs (normal scrap) = 5.2 lbs. Standard Price = $4.00. Standard Cost = 5.2 lbs × $4.00 = $20.80. Choice A ignores scrap. Choice C and D miscalculate the quantity or price.
+Q3 (Managerial Interpretation): A production manager consistently reports favorable direct labor efficiency variances, but the quality control department reports a 15% increase in defective units requiring rework. What is the most likely explanation?
+A) The workers have become significantly more skilled and efficient.
+B) The standard labor rate was set too high.
+C) The manager is pushing workers to rush through production to meet the efficiency standard, sacrificing quality.
+D) The material quality has improved, making assembly faster.
+✅ Answer: C Explanation: A favorable efficiency variance means workers are using fewer hours than standard. However, if this is accompanied by a spike in defects, it indicates that the speed is being achieved by cutting corners, skipping quality checks, or rushing. This is a classic dysfunctional behavioral response to standard costing.
+Q4 (Scenario/Application): When setting the standard fixed manufacturing overhead rate, which capacity level should a company use to avoid the "death spiral" of increasing unit costs during a temporary downturn in sales?
+A) Theoretical Capacity
+B) Practical (Normal) Capacity
+C) Expected (Budgeted) Actual Capacity for the current year
+D) Master Budget Capacity
+✅ Answer: B Explanation: Using expected/budgeted capacity (C or D) during a downturn means spreading fixed costs over fewer units, artificially inflating the unit cost. This can lead to price increases, further reducing demand (the death spiral). Practical capacity (B) represents the maximum efficient output and keeps unit costs stable, highlighting the cost of unused capacity as a period expense rather than burying it in inventory.
+Q5 (Mini-Essay/TBS Style): Apex Corp.’s CFO wants to tighten the standard material quantity allowance by 10% across all product lines to force the production team to reduce waste and improve the company's reported gross margin for the upcoming year. The production manager argues this is impossible without investing in new, expensive machinery. As the CMA, how do you evaluate the CFO's proposal, and what ethical or operational risks does it present?
+✅ Model Answer:
+Operational Reality Check: I would review the engineering data and historical variance reports. If the current standard already reflects normal, attainable waste (Normal Standard), a 10% arbitrary reduction may push the standard into the realm of "Ideal Standards," making it unattainable without new technology.
+Behavioral & Ethical Risks: If forced to meet an impossible standard, the production manager may engage in unethical behavior, such as:
+Falsifying inventory records (hiding scrap).
+Deferring necessary maintenance to save time/money, risking catastrophic equipment failure.
+Using lower-quality, cheaper materials (causing unfavorable price/quality variances downstream).
+Recommendation: I would advise the CFO that standards should be driven by engineering and process improvements (Kaizen), not arbitrary financial targets. If the goal is to reduce waste, we should launch a targeted Lean/Six Sigma initiative, provide the necessary capital for machinery if the ROI is justified, and then update the standards once the new process is proven to be stable and attainable.
+━━━━━━━━━━━━━━━━━━━━━━
+🟣 Scenario-Based Application Scenario:
+TechGrow Inc. uses a standard costing system. In Q3, the market price of copper (a primary raw material) permanently increases by 25% due to global supply chain shifts. The Purchasing Manager successfully negotiates a new contract at the higher price. However, the CFO refuses to update the standard material price for the remainder of the year, arguing that "updating the standard will hide the unfavorable price variance and make us look bad to the board." Consequently, the production division reports massive, continuous unfavorable material price variances, and the production manager's bonus is entirely wiped out.
+Managerial Analysis & Decision Impact:
+The Flaw in the CFO's Logic: The CFO is confusing performance evaluation with market reality. The production manager has no control over global macroeconomic copper prices or the purchasing department's negotiated contracts. Holding the production manager accountable for an outdated standard violates the core principle of Responsibility Accounting (managers should only be evaluated on what they can control).
+Ethical & Behavioral Consequences: By refusing to update the standard, the CFO is creating a demotivating environment. The production manager will likely stop trying to control material usage (quantity), since the price variance is already so massively unfavorable that the total variance cannot be salvaged. This leads to operational apathy and potential ethical breaches (e.g., hiding scrap).
+Strategic Recommendation: The CMA must advocate for an immediate standard revision. Standards must reflect current, attainable operating conditions. The unfavorable price variance caused by the market shift prior to the revision should be reported to the board as a "Market Shock / Planning Variance," while future performance should be evaluated against the newly updated, realistic standard. This ensures fair evaluation, maintains managerial motivation, and provides the board with transparent, decision-useful information.
+━━━━━━━━━━━━━━━━━━━━━━
+🟢 Final Summary Table
+Concept
+Key Point
+Formula / Logic
+Exam Trap
+Normal vs. Ideal Standards
+Normal includes realistic allowances; Ideal assumes perfection.
+Normal = Motivating; Ideal = Demotivating
+Using Ideal standards for performance evaluation
+Standard Quantity Allowed
+The benchmark for efficiency variances.
+Actual Units Produced × Standard Qty per Unit
+Using Budgeted Units instead of Actual Units Produced
+Standard Cost Card
+Separates Price/Rate from Quantity/Efficiency.
+(Std Price × Std Qty) per element
+Including abnormal waste; forgetting labor burden/taxes
+Management by Exception
+Focus only on material/unusual variances.
+Investigate if $ > Threshold or % > Threshold
+Investigating every minor variance (wastes time)
+Fixed OH Capacity
+Denominator level for the fixed OH rate.
+Budgeted Fixed OH ÷ Practical/Normal Capacity
+Using Budgeted Actual capacity (causes death spiral)
+Behavioral/Ethics
+Standards must be attainable and fair.
+Evaluate managers only on controllable factors
+Punishing managers for outdated standards or market shocks

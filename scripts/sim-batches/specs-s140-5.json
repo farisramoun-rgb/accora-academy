@@ -1,0 +1,169 @@
+[
+  {
+    "topicId": "cmw9m3m8r00kwxj9nlc5wamwl",
+    "conceptIndex": 0,
+    "spec": {
+      "kind": "formula",
+      "title": "Special Order Rule: Price > Incremental Cost per Unit",
+      "caption": "$42 price vs $32.50 incremental cost: +$9.50/unit — the $49.50 'total cost' is the illusion.",
+      "insight": "One-time, discounted, often large orders in separate markets. Include: variable manufacturing/selling, order-triggered fixed costs, opportunity cost of displaced sales. Exclude: existing fixed overhead, allocated corporate overhead, sunk costs, unchanged selling costs. Accept iff price exceeds total incremental cost per unit.",
+      "params": [
+        { "name": "offered_price", "label": "Offered Special-Order Price /unit", "min": 1, "max": 10000, "step": 0.5, "default": 42, "unit": "$" },
+        { "name": "variable_mfg_unit", "label": "Variable Manufacturing /unit", "min": 0, "max": 10000, "step": 0.5, "default": 28, "unit": "$" },
+        { "name": "variable_selling_unit", "label": "Variable Selling /unit", "min": 0, "max": 10000, "step": 0.5, "default": 2, "unit": "$" },
+        { "name": "order_fixed_total", "label": "Order-Specific Fixed Costs (Total)", "min": 0, "max": 10000000, "step": 1000, "default": 5000, "unit": "$", "description": "Setup, special mold — only if triggered by this order." },
+        { "name": "special_units", "label": "Special Order Units", "min": 1, "max": 1000000, "step": 10, "default": 2000, "unit": "units" },
+        { "name": "allocated_oh_unit", "label": "Allocated Overhead /unit (Trap)", "min": 0, "max": 10000, "step": 0.5, "default": 17, "unit": "$", "description": "Exists regardless — never incremental." }
+      ],
+      "outputs": [
+        { "name": "incremental_cost_unit", "label": "Incremental Cost /unit", "formula": "variable_mfg_unit + variable_selling_unit + order_fixed_total / max(1, special_units)", "precision": 2, "emphasis": true },
+        { "name": "incremental_profit_unit", "label": "Incremental Profit /unit", "formula": "offered_price - (variable_mfg_unit + variable_selling_unit + order_fixed_total / max(1, special_units))", "precision": 2, "emphasis": true },
+        { "name": "total_incremental_profit", "label": "Total Incremental Profit", "formula": "(offered_price - (variable_mfg_unit + variable_selling_unit + order_fixed_total / max(1, special_units))) * special_units", "precision": 0, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Accept: below 'total cost'", "description": "$42 vs $32.50 incremental (+$17 allocated = $49.50 'total'): +$19,000 profit exists.", "changes": [{ "name": "offered_price", "value": 42 }] },
+        { "label": "Price too low", "description": "At $30 the order loses $2.50/unit — reject despite idle hands.", "changes": [{ "name": "offered_price", "value": 30 }] },
+        { "label": "Larger order spreads setup", "description": "10,000 units: fixed spread falls to $0.50/unit, profit/unit rises to $11.50.", "changes": [{ "name": "special_units", "value": 10000 }] }
+      ],
+      "chart": { "sweep": "offered_price", "series": ["incremental_profit_unit"], "xAxisLabel": "Offered Price ($)", "yAxisLabel": "Incremental Profit /unit ($)", "samples": 40 }
+    }
+  },
+  {
+    "topicId": "cmw9m3m8r00kwxj9nlc5wamwl",
+    "conceptIndex": 1,
+    "spec": {
+      "kind": "formula",
+      "title": "Capacity Decides: Idle = $0 Opportunity Cost",
+      "caption": "Displacing 1,000 regular units at $18 CM lifts the floor from $35 to $53 — above the $45 offer.",
+      "insight": "Idle capacity: accept above variable + order-fixed. Full capacity: add foregone CM on displaced units — forgetting it is the full-capacity trap. Partial: proportional lost CM. Below-total-cost illusion: allocated fixed OH is irrelevant. No-worse-off: +$5k revenue displacing $8k CM means reject.",
+      "params": [
+        { "name": "offered_price", "label": "Offered Price /unit", "min": 1, "max": 10000, "step": 0.5, "default": 45, "unit": "$" },
+        { "name": "variable_cost_unit", "label": "Variable Cost /unit", "min": 0, "max": 10000, "step": 0.5, "default": 30, "unit": "$" },
+        { "name": "fixed_increase_total", "label": "Order-Specific Fixed (Total)", "min": 0, "max": 10000000, "step": 1000, "default": 5000, "unit": "$" },
+        { "name": "special_units", "label": "Special Order Units", "min": 1, "max": 1000000, "step": 10, "default": 1000, "unit": "units" },
+        { "name": "displaced_units", "label": "Regular Units Displaced", "min": 0, "max": 1000000, "step": 10, "default": 0, "unit": "units" },
+        { "name": "regular_cm_unit", "label": "Regular Contribution Margin /unit", "min": 0, "max": 10000, "step": 0.5, "default": 18, "unit": "$" }
+      ],
+      "outputs": [
+        { "name": "min_price_idle", "label": "Minimum Price — Idle Capacity", "formula": "variable_cost_unit + fixed_increase_total / max(1, special_units)", "precision": 2 },
+        { "name": "min_price_full", "label": "Minimum Price — With Displacement", "formula": "variable_cost_unit + fixed_increase_total / max(1, special_units) + displaced_units * regular_cm_unit / max(1, special_units)", "precision": 2, "emphasis": true },
+        { "name": "profit_if_accept", "label": "Total Profit if Accepted", "formula": "(offered_price - (variable_cost_unit + fixed_increase_total / max(1, special_units) + displaced_units * regular_cm_unit / max(1, special_units))) * special_units", "precision": 0, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Idle capacity", "description": "Floor $35 vs $45 offer: +$10,000 — the below-total-cost illusion would wrongly reject.", "changes": [{ "name": "displaced_units", "value": 0 }] },
+        { "label": "Partial displacement", "description": "400 displaced: floor $42.20, still accepts at +$2,800.", "changes": [{ "name": "displaced_units", "value": 400 }] },
+        { "label": "Full displacement trap", "description": "1,000 displaced: floor $53 > $45 offer — accepting destroys $8,000. Reject.", "changes": [{ "name": "displaced_units", "value": 1000 }] }
+      ],
+      "chart": { "sweep": "displaced_units", "series": ["min_price_full"], "xAxisLabel": "Regular Units Displaced", "yAxisLabel": "Minimum Acceptable Price ($)", "samples": 40 }
+    }
+  },
+  {
+    "topicId": "cmw9m3m8r00kwxj9nlc5wamwl",
+    "conceptIndex": 2,
+    "spec": {
+      "kind": "formula",
+      "title": "Qualitative Risks Can Reverse the Math",
+      "caption": "A +$19k order minus expected price-war and repeat-demand costs lands at -$61k risk-adjusted.",
+      "insight": "Risks of accepting: pricing precedent, betrayed regulars, competitor matching/price wars, brand erosion, overtime strain, repeat-order lock-in, dumping-law exposure (foreign markets). Risks of rejecting: special customer defects, idle workers idle. Quantify the big two; judge the rest.",
+      "params": [
+        { "name": "incremental_profit", "label": "Quantitative Incremental Profit", "min": -10000000, "max": 10000000, "step": 1000, "default": 19000, "unit": "$" },
+        { "name": "war_prob_pct", "label": "Price-War Probability", "min": 0, "max": 100, "step": 1, "default": 30, "unit": "%" },
+        { "name": "war_cost", "label": "Cost if Price War Erupts", "min": 0, "max": 10000000, "step": 10000, "default": 200000, "unit": "$" },
+        { "name": "repeat_prob_pct", "label": "Repeat-Order-at-Discount Probability", "min": 0, "max": 100, "step": 1, "default": 40, "unit": "%" },
+        { "name": "repeat_loss", "label": "Loss if Locked Into Repeat Pricing", "min": 0, "max": 5000000, "step": 5000, "default": 50000, "unit": "$" }
+      ],
+      "outputs": [
+        { "name": "expected_war_cost", "label": "Expected Price-War Cost", "formula": "war_prob_pct / 100 * war_cost", "precision": 0 },
+        { "name": "expected_repeat_loss", "label": "Expected Repeat-Pricing Loss", "formula": "repeat_prob_pct / 100 * repeat_loss", "precision": 0 },
+        { "name": "risk_adjusted_profit", "label": "Risk-Adjusted Profit", "formula": "incremental_profit - war_prob_pct / 100 * war_cost - repeat_prob_pct / 100 * repeat_loss", "precision": 0, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Visible domestic discount", "description": "War 30% x $200k + repeat 40% x $50k = -$61k risk-adjusted — reject or restructure.", "changes": [{ "name": "war_prob_pct", "value": 30 }, { "name": "repeat_prob_pct", "value": 40 }] },
+        { "label": "Isolated foreign buyer", "description": "War 5%, repeat 10%: +$4k risk-adjusted — accept the one-off.", "changes": [{ "name": "war_prob_pct", "value": 5 }, { "name": "repeat_prob_pct", "value": 10 }] },
+        { "label": "Certain price war", "description": "90% war odds: -$161k expected — no spreadsheet profit survives this.", "changes": [{ "name": "war_prob_pct", "value": 90 }] }
+      ],
+      "chart": { "sweep": "war_prob_pct", "series": ["risk_adjusted_profit"], "xAxisLabel": "Price-War Probability (%)", "yAxisLabel": "Risk-Adjusted Profit ($)", "samples": 21 }
+    }
+  },
+  {
+    "topicId": "cmw9m3m8r00kwxj9nlc5wamwl",
+    "conceptIndex": 3,
+    "spec": {
+      "kind": "formula",
+      "title": "Short-Term Gain vs Long-Term Pricing Power",
+      "caption": "+$24k this quarter, -$26k net if brand damage has even odds — segmentation decides.",
+      "insight": "A special order can lift short-term profit while damaging pricing power and brand equity. At 60% utilization it absorbs fixed costs profitably; at 100% it must clear displaced CM. Safest in separate geographies/segments. Requires deep cost-behavior understanding (5.2) to know what truly changes.",
+      "params": [
+        { "name": "offered_price", "label": "Offered Price /unit", "min": 1, "max": 10000, "step": 0.5, "default": 42, "unit": "$" },
+        { "name": "variable_cost_unit", "label": "Variable Cost /unit", "min": 0, "max": 10000, "step": 0.5, "default": 30, "unit": "$" },
+        { "name": "special_units", "label": "Special Order Units", "min": 1, "max": 1000000, "step": 10, "default": 2000, "unit": "units" },
+        { "name": "brand_risk_pct", "label": "Brand/Precedent Damage Probability", "min": 0, "max": 100, "step": 1, "default": 50, "unit": "%" },
+        { "name": "lt_damage", "label": "Long-Term Damage if Triggered", "min": 0, "max": 10000000, "step": 10000, "default": 100000, "unit": "$" }
+      ],
+      "outputs": [
+        { "name": "short_term_gain", "label": "Short-Term Incremental Gain", "formula": "(offered_price - variable_cost_unit) * special_units", "precision": 0 },
+        { "name": "expected_lt_damage", "label": "Expected Long-Term Damage", "formula": "brand_risk_pct / 100 * lt_damage", "precision": 0 },
+        { "name": "net_strategic_value", "label": "Net Strategic Value", "formula": "(offered_price - variable_cost_unit) * special_units - brand_risk_pct / 100 * lt_damage", "precision": 0, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Idle plant temptation", "description": "+$24k gain vs 50%-likely $100k damage: -$26k net — the quarter isn't worth the brand.", "changes": [{ "name": "brand_risk_pct", "value": 50 }] },
+        { "label": "Segmented overseas buyer", "description": "5% damage odds: +$19k net — accept with eyes open.", "changes": [{ "name": "brand_risk_pct", "value": 5 }] },
+        { "label": "Premium brand at stake", "description": "90% damage odds: -$66k net — protect the franchise, decline.", "changes": [{ "name": "brand_risk_pct", "value": 90 }] }
+      ],
+      "chart": { "sweep": "brand_risk_pct", "series": ["net_strategic_value"], "xAxisLabel": "Brand-Damage Probability (%)", "yAxisLabel": "Net Strategic Value ($)", "samples": 21 }
+    }
+  },
+  {
+    "topicId": "cmw9m3m8r00kwxj9nlc5wamwl",
+    "conceptIndex": 4,
+    "spec": {
+      "kind": "formula",
+      "title": "Rejecting 'Below-Cost' Orders Burns $288k a Year",
+      "caption": "12 orders a year at +$24k each: the absorption-cost reflex forfeits $288k of real profit.",
+      "insight": "Among the most common CMA operational decisions: filter allocated/sunk costs, add opportunity cost by capacity, integrate qualitative factors, dodge the below-total-cost trap. Rejecting everything priced under absorption cost consistently leaves incremental profit on the table.",
+      "params": [
+        { "name": "absorption_cost_unit", "label": "Full Absorption Cost /unit", "min": 1, "max": 10000, "step": 0.5, "default": 49.5, "unit": "$" },
+        { "name": "offered_price", "label": "Offered Price /unit", "min": 1, "max": 10000, "step": 0.5, "default": 42, "unit": "$" },
+        { "name": "variable_cost_unit", "label": "Variable (Incremental) Cost /unit", "min": 0, "max": 10000, "step": 0.5, "default": 30, "unit": "$" },
+        { "name": "allocated_oh_unit", "label": "Allocated OH Inside Absorption", "min": 0, "max": 10000, "step": 0.5, "default": 17, "unit": "$" },
+        { "name": "units_per_order", "label": "Units per Order", "min": 100, "max": 1000000, "step": 100, "default": 2000, "unit": "units" },
+        { "name": "orders_per_year", "label": "Such Orders per Year", "min": 1, "max": 100, "step": 1, "default": 12, "unit": "orders" }
+      ],
+      "outputs": [
+        { "name": "below_total_cost_gap", "label": "Apparent Shortfall vs Absorption", "formula": "absorption_cost_unit - offered_price", "precision": 1 },
+        { "name": "profit_left_on_table", "label": "Profit Forgone per Order (Wrong Reject)", "formula": "(offered_price - variable_cost_unit) * units_per_order", "precision": 0, "emphasis": true },
+        { "name": "annualized_loss", "label": "Annualized Profit Forgone", "formula": "(offered_price - variable_cost_unit) * units_per_order * orders_per_year", "precision": 0, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Textbook trap", "description": "Price $42 < absorption $49.50 yet +$24k/order: rejecting 12 a year burns $288k.", "changes": [{ "name": "offered_price", "value": 42 }, { "name": "orders_per_year", "value": 12 }] },
+        { "label": "Price clears absorption", "description": "At $55 both rules accept — the trap only bites below $49.50.", "changes": [{ "name": "offered_price", "value": 55 }] },
+        { "label": "Tiny orders", "description": "100-unit orders: annualized loss shrinks to $14.4k — materiality matters.", "changes": [{ "name": "units_per_order", "value": 100 }] }
+      ],
+      "chart": { "sweep": "offered_price", "series": ["profit_left_on_table", "below_total_cost_gap"], "xAxisLabel": "Offered Price ($)", "yAxisLabel": "Dollars per Unit / Order ($)", "samples": 40 }
+    }
+  },
+  {
+    "topicId": "cmw9m3m8r00kwxj9nlc5wamwl",
+    "conceptIndex": 5,
+    "spec": {
+      "kind": "scenario",
+      "title": "Special Orders Sit at the Junction of Five Topics",
+      "caption": "Relevance test (5.1) + contribution logic (5.2) + mix opportunity costs (5.4) + pricing boundaries (5.3) + customer lifetime (5.8).",
+      "insight": "The two-part relevance test (5.1) is the foundation; marginal analysis prices incremental units (5.2); make-or-buy parallels (5.5) isolate avoidable costs; constrained capacity creates product-mix opportunity costs (5.4); special pricing probes strategy limits (5.3); and the customer's long-term profitability (5.8) can justify accepting an initially thin order — or walking away.",
+      "params": [
+        { "name": "relevance_mastery", "label": "Relevance-Test Mastery", "min": 0, "max": 100, "step": 5, "default": 85, "description": "Sunk/allocated filtering skill (illustrative)." },
+        { "name": "opportunity_sensitivity", "label": "Opportunity-Cost Sensitivity (Capacity)", "min": 0, "max": 100, "step": 5, "default": 70, "description": "Capacity-status judgment (illustrative)." }
+      ],
+      "outputs": [
+        { "name": "decision_quality", "label": "Decision Quality Floor (Illustrative)", "formula": "min(relevance_mastery, opportunity_sensitivity)", "precision": 0, "emphasis": true },
+        { "name": "combined_mastery", "label": "Combined Mastery (Illustrative)", "formula": "(relevance_mastery + opportunity_sensitivity) / 2", "precision": 1 }
+      ],
+      "scenarios": [
+        { "label": "Filter-blind analyst", "description": "Great capacity instincts, but allocated overhead still pollutes the math.", "changes": [{ "name": "relevance_mastery", "value": 30 }, { "name": "opportunity_sensitivity", "value": 85 }] },
+        { "label": "Complete decision-maker", "description": "Both skills high: pricing, mix, make-or-buy, and customer lifetime all handled.", "changes": [{ "name": "relevance_mastery", "value": 90 }, { "name": "opportunity_sensitivity", "value": 88 }] },
+        { "label": "Capacity-blind", "description": "Perfect relevance filtering, but displaced CM forgotten at full capacity.", "changes": [{ "name": "relevance_mastery", "value": 85 }, { "name": "opportunity_sensitivity", "value": 35 }] }
+      ],
+      "chart": { "sweep": "relevance_mastery", "series": ["decision_quality", "combined_mastery"], "xAxisLabel": "Relevance-Test Mastery", "yAxisLabel": "Index (Illustrative)", "samples": 21 }
+    }
+  }
+]

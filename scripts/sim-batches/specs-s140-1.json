@@ -1,0 +1,111 @@
+[
+  {
+    "topicId": "cmw9m3goc00jixj9n53anjg6j",
+    "conceptIndex": 0,
+    "spec": {
+      "kind": "formula",
+      "title": "Why One NPV Is Never Enough",
+      "caption": "Ten estimates feed NPV — any one error flips the answer. Downside cases decide, not base cases.",
+      "insight": "Sales volume, price, variable cost, fixed costs, investment, working capital, salvage, life, tax, and discount rate all carry estimation risk. A project acceptable at base case can fail under a reasonable downside — test the inputs, not just the answer.",
+      "params": [
+        { "name": "base_npv", "label": "Base-Case NPV", "min": -5000000, "max": 50000000, "step": 5000, "default": 100000, "unit": "$" },
+        { "name": "volume_change_pct", "label": "Volume Downside Change", "min": -80, "max": 1, "step": 1, "default": -20, "unit": "%" },
+        { "name": "npv_impact_per_pct_volume", "label": "NPV Impact per 1% Volume", "min": 0, "max": 1000000, "step": 1000, "default": 7500, "unit": "$/%" },
+        { "name": "rate_change_pp", "label": "Discount Rate Shock (pp)", "min": 0, "max": 10, "step": 0.25, "default": 2, "unit": "pp" },
+        { "name": "npv_impact_per_pp_rate", "label": "NPV Impact per 1pp Rate", "min": 0, "max": 1000000, "step": 1000, "default": 40000, "unit": "$/pp" }
+      ],
+      "outputs": [
+        { "name": "npv_volume_downside", "label": "NPV if Volume Disappoints", "formula": "base_npv + volume_change_pct * npv_impact_per_pct_volume", "precision": 0, "emphasis": true },
+        { "name": "npv_rate_downside", "label": "NPV if Discount Rate Rises", "formula": "base_npv - rate_change_pp * npv_impact_per_pp_rate", "precision": 0, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Plausible downside", "description": "Volume -20% wipes $150k: base +$100k becomes -$50k — reject-worthy risk hidden in the base case.", "changes": [{ "name": "volume_change_pct", "value": -20 }] },
+        { "label": "Mild miss", "description": "Volume -5%: NPV holds at +$62.5k — resilient to small errors.", "changes": [{ "name": "volume_change_pct", "value": -5 }] },
+        { "label": "Rate shock alone", "description": "+2pp discount rate: NPV thins to +$20k without any operating miss.", "changes": [{ "name": "rate_change_pp", "value": 2 }] }
+      ],
+      "chart": { "sweep": "volume_change_pct", "series": ["npv_volume_downside"], "xAxisLabel": "Volume Change (%)", "yAxisLabel": "NPV ($)", "samples": 41 }
+    }
+  },
+  {
+    "topicId": "cmw9m3goc00jixj9n53anjg6j",
+    "conceptIndex": 1,
+    "spec": {
+      "kind": "formula",
+      "title": "Sensitivity: One Variable at a Time",
+      "caption": "Volume -10% or cost +5% — whichever swings NPV most is the critical variable to manage.",
+      "insight": "Sensitivity changes ONE input, others frozen: volume -10%? variable cost +5%? rate 10%->12%? salvage to zero? The largest NPV swing marks the critical variable — focus forecasting and monitoring there. One-variable wording = sensitivity; joint story = scenario.",
+      "params": [
+        { "name": "base_npv", "label": "Base-Case NPV", "min": -5000000, "max": 50000000, "step": 5000, "default": 500000, "unit": "$" },
+        { "name": "vol_change_pct", "label": "Volume Shock", "min": -80, "max": 80, "step": 1, "default": -10, "unit": "%" },
+        { "name": "vol_sens_per_pct", "label": "NPV Sensitivity to Volume (per 1%)", "min": 0, "max": 1000000, "step": 1000, "default": 30000, "unit": "$/%" },
+        { "name": "cost_change_pct", "label": "Variable Cost Shock", "min": 0, "max": 80, "step": 1, "default": 5, "unit": "%" },
+        { "name": "cost_sens_per_pct", "label": "NPV Sensitivity to Var. Cost (per 1%)", "min": 0, "max": 1000000, "step": 1000, "default": 60000, "unit": "$/%" }
+      ],
+      "outputs": [
+        { "name": "npv_if_volume_shock", "label": "NPV if Volume Shock Hits", "formula": "base_npv + vol_change_pct * vol_sens_per_pct", "precision": 0, "emphasis": true },
+        { "name": "npv_if_cost_shock", "label": "NPV if Cost Shock Hits", "formula": "base_npv - cost_change_pct * cost_sens_per_pct", "precision": 0, "emphasis": true },
+        { "name": "largest_npv_swing", "label": "Largest Single-Variable Swing", "formula": "max(abs(vol_change_pct) * vol_sens_per_pct, cost_change_pct * cost_sens_per_pct)", "precision": 0, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Textbook shocks", "description": "Volume -10% and cost +5% each cut $300k: tied criticality at $200k NPV.", "changes": [{ "name": "vol_change_pct", "value": -10 }, { "name": "cost_change_pct", "value": 5 }] },
+        { "label": "Cost dominates", "description": "Cost +8% swings $480k — input prices become the monitoring priority.", "changes": [{ "name": "cost_change_pct", "value": 8 }] },
+        { "label": "Volume dominates", "description": "Volume -25% swings $750k, swamping the cost shock.", "changes": [{ "name": "vol_change_pct", "value": -25 }, { "name": "cost_change_pct", "value": 2 }] }
+      ],
+      "chart": { "sweep": "vol_change_pct", "series": ["npv_if_volume_shock"], "xAxisLabel": "Volume Shock (%)", "yAxisLabel": "NPV ($)", "samples": 41 }
+    }
+  },
+  {
+    "topicId": "cmw9m3goc00jixj9n53anjg6j",
+    "conceptIndex": 2,
+    "spec": {
+      "kind": "formula",
+      "title": "Scenario Analysis: Whole Stories, Not Single Dials",
+      "caption": "Recessions move volume, price, and collections together — discrete futures, honestly told.",
+      "insight": "Scenarios change many variables at once as a consistent economic story: base, best (strong demand/high price/low cost), worst, recession (weak sales + tight credit), inflation (costs + rates up). More realistic than sensitivity because variables genuinely move together.",
+      "params": [
+        { "name": "base_case_npv", "label": "Base Case NPV", "min": -5000000, "max": 50000000, "step": 5000, "default": 200000, "unit": "$" },
+        { "name": "best_case_npv", "label": "Best Case NPV", "min": -5000000, "max": 100000000, "step": 5000, "default": 800000, "unit": "$" },
+        { "name": "worst_case_npv", "label": "Worst Case NPV", "min": -10000000, "max": 50000000, "step": 5000, "default": -300000, "unit": "$" },
+        { "name": "recession_npv", "label": "Recession Case NPV", "min": -10000000, "max": 50000000, "step": 5000, "default": -100000, "unit": "$" }
+      ],
+      "outputs": [
+        { "name": "npv_range", "label": "NPV Range (Best − Worst)", "formula": "best_case_npv - worst_case_npv", "precision": 0, "emphasis": true },
+        { "name": "downside_vs_base", "label": "Worst Case vs Base", "formula": "worst_case_npv - base_case_npv", "precision": 0, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Wide-open project", "description": "Best +$800k to worst -$300k: $1.1M range around a $200k base.", "changes": [{ "name": "best_case_npv", "value": 800000 }, { "name": "worst_case_npv", "value": -300000 }] },
+        { "label": "Tight, predictable", "description": "Best $400k, worst $0: modest $400k range — bond-like project.", "changes": [{ "name": "best_case_npv", "value": 400000 }, { "name": "worst_case_npv", "value": 0 }] },
+        { "label": "Catastrophic tail", "description": "Worst -$900k: range explodes to $1.7M — approval needs deep pockets.", "changes": [{ "name": "worst_case_npv", "value": -900000 }] }
+      ],
+      "chart": { "sweep": "worst_case_npv", "series": ["npv_range"], "xAxisLabel": "Worst-Case NPV ($)", "yAxisLabel": "NPV Range ($)", "samples": 40 }
+    }
+  },
+  {
+    "topicId": "cmw9m3goc00jixj9n53anjg6j",
+    "conceptIndex": 3,
+    "spec": {
+      "kind": "formula",
+      "title": "Expected NPV: Probability-Weight the Stories",
+      "caption": "20/50/30 odds on +$800k/+$200k/-$300k give +$170k expected — accept despite the negative tail, carefully.",
+      "insight": "Expected NPV = Σ(Probability x Scenario NPV) — the long-run average across futures. It can be positive while the worst case is negative. But weight alone isn't enough: size of downside, liquidity, covenants, and strategic weight still gate the decision.",
+      "params": [
+        { "name": "prob_best", "label": "P(Best Case)", "min": 0, "max": 100, "step": 5, "default": 20, "unit": "%" },
+        { "name": "npv_best", "label": "Best Case NPV", "min": -5000000, "max": 100000000, "step": 5000, "default": 800000, "unit": "$" },
+        { "name": "prob_base", "label": "P(Base Case)", "min": 0, "max": 100, "step": 5, "default": 50, "unit": "%" },
+        { "name": "npv_base_case", "label": "Base Case NPV", "min": -5000000, "max": 50000000, "step": 5000, "default": 200000, "unit": "$" },
+        { "name": "prob_worst", "label": "P(Worst Case)", "min": 0, "max": 100, "step": 5, "default": 30, "unit": "%" },
+        { "name": "npv_worst", "label": "Worst Case NPV", "min": -10000000, "max": 50000000, "step": 5000, "default": -300000, "unit": "$" }
+      ],
+      "outputs": [
+        { "name": "prob_sum", "label": "Probability Sum (Must = 100)", "formula": "prob_best + prob_base + prob_worst", "precision": 0 },
+        { "name": "expected_npv", "label": "Expected NPV", "formula": "(prob_best * npv_best + prob_base * npv_base_case + prob_worst * npv_worst) / 100", "precision": 0, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Textbook odds", "description": "20/50/30 on +800/+200/-300 ($k): expected +$170k — acceptable with eyes open.", "changes": [{ "name": "prob_best", "value": 20 }, { "name": "prob_base", "value": 50 }, { "name": "prob_worst", "value": 30 }] },
+        { "label": "Downside-heavy", "description": "10/40/50 odds: expected NPV thins to +$10k — knife-edge approval.", "changes": [{ "name": "prob_best", "value": 10 }, { "name": "prob_base", "value": 40 }, { "name": "prob_worst", "value": 50 }] },
+        { "label": "Optimist's distribution", "description": "40/40/20: expected +$340k — sanity-check those probabilities twice.", "changes": [{ "name": "prob_best", "value": 40 }, { "name": "prob_base", "value": 40 }, { "name": "prob_worst", "value": 20 }] }
+      ],
+      "chart": { "sweep": "prob_worst", "series": ["expected_npv"], "xAxisLabel": "P(Worst Case) (%)", "yAxisLabel": "Expected NPV ($)", "samples": 21 }
+    }
+  }
+]

@@ -1,0 +1,58 @@
+[
+  {
+    "topicId": "cmw9m3k3u00kexj9nfch8tsfn",
+    "conceptIndex": 3,
+    "spec": {
+      "kind": "formula",
+      "title": "Special Orders: Incremental Cost + Opportunity Cost",
+      "caption": "Idle capacity: floor is variable cost. Full capacity: add displaced contribution. Allocated overhead never.",
+      "insight": "Golden rule: minimum price = incremental (relevant) cost + opportunity cost of displaced regular sales. Fixed costs count only if the order increases them; allocated corporate overhead is always irrelevant. Markup trap: 20% on selling price means Price = Cost / (1 − 0.20), NOT Cost x 1.20.",
+      "params": [
+        { "name": "variable_cost_unit", "label": "Variable Cost per Unit", "min": 0, "max": 10000, "step": 0.5, "default": 30, "unit": "$" },
+        { "name": "fixed_increase_total", "label": "Fixed Cost Increase (Total)", "min": 0, "max": 10000000, "step": 1000, "default": 5000, "unit": "$", "description": "e.g. renting a machine just for this order." },
+        { "name": "special_units", "label": "Special Order Units", "min": 1, "max": 1000000, "step": 10, "default": 1000, "unit": "units" },
+        { "name": "displaced_units", "label": "Regular Units Displaced", "min": 0, "max": 1000000, "step": 10, "default": 0, "unit": "units" },
+        { "name": "regular_contribution_unit", "label": "Regular Contribution per Unit", "min": 0, "max": 10000, "step": 0.5, "default": 20, "unit": "$" },
+        { "name": "markup_on_price_pct", "label": "Desired Markup on Selling Price", "min": 0, "max": 90, "step": 1, "default": 20, "unit": "%" }
+      ],
+      "outputs": [
+        { "name": "min_price_idle", "label": "Minimum Price (Idle Capacity)", "formula": "variable_cost_unit + fixed_increase_total / max(1, special_units)", "precision": 2, "emphasis": true },
+        { "name": "min_price_full", "label": "Minimum Price (Full Capacity)", "formula": "variable_cost_unit + fixed_increase_total / max(1, special_units) + displaced_units * regular_contribution_unit / max(1, special_units)", "precision": 2, "emphasis": true },
+        { "name": "price_with_markup_on_price", "label": "Price at Markup-on-Price (Correct Trap)", "formula": "(variable_cost_unit + fixed_increase_total / max(1, special_units)) / (1 - markup_on_price_pct / 100)", "precision": 2 }
+      ],
+      "scenarios": [
+        { "label": "Idle capacity", "description": "No displacement: floor is $35.00 — variable plus $5/unit fixed increase.", "changes": [{ "name": "displaced_units", "value": 0 }] },
+        { "label": "Full capacity", "description": "200 regular units displaced at $20 contribution: minimum rises to $39.00.", "changes": [{ "name": "displaced_units", "value": 200 }] },
+        { "label": "Markup-on-price trap", "description": "20% on price: $35 / 0.80 = $43.75 (the $42.00 Cost x 1.20 answer is wrong).", "changes": [{ "name": "markup_on_price_pct", "value": 20 }] }
+      ],
+      "chart": { "sweep": "displaced_units", "series": ["min_price_full"], "xAxisLabel": "Regular Units Displaced", "yAxisLabel": "Minimum Price ($)", "samples": 40 }
+    }
+  },
+  {
+    "topicId": "cmw9m3k3u00kexj9nfch8tsfn",
+    "conceptIndex": 4,
+    "spec": {
+      "kind": "formula",
+      "title": "Lifecycle Pricing and the Value-Engineering Response",
+      "caption": "Skim at introduction; compete at maturity. A cost gap demands redesign — or a consciously thinner margin.",
+      "insight": "Pricing adapts across the lifecycle. When target costing exposes a gap, work with engineers on value engineering and supplier negotiation rather than quietly accepting lower profit. And beware drastic special-order cuts: they anger regular customers and can trigger price wars.",
+      "params": [
+        { "name": "market_price", "label": "Market Price", "min": 1, "max": 100000, "step": 1, "default": 95, "unit": "$" },
+        { "name": "current_cost", "label": "Current Unit Cost", "min": 1, "max": 100000, "step": 1, "default": 80, "unit": "$" },
+        { "name": "desired_profit", "label": "Desired Profit per Unit", "min": 0, "max": 100000, "step": 1, "default": 15, "unit": "$" },
+        { "name": "ve_saving", "label": "Value-Engineering Saving /unit", "min": 0, "max": 100000, "step": 0.5, "default": 12, "unit": "$" }
+      ],
+      "outputs": [
+        { "name": "target_cost", "label": "Target Cost (Market − Desired Profit)", "formula": "market_price - desired_profit", "precision": 2 },
+        { "name": "cost_after_ve", "label": "Cost After Value Engineering", "formula": "current_cost - ve_saving", "precision": 2 },
+        { "name": "margin_after_ve", "label": "Margin After Value Engineering", "formula": "market_price - (current_cost - ve_saving)", "precision": 2, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Engineering closes the gap", "description": "$12 of redesign: cost $68 vs $80 target — margin beats plan at $27.", "changes": [{ "name": "ve_saving", "value": 12 }] },
+        { "label": "Accept thinner margin", "description": "Only $4 saved: margin $19 still clears the $15 desired profit.", "changes": [{ "name": "ve_saving", "value": 4 }] },
+        { "label": "Market price falls", "description": "At $85 market: target $70, VE cost $68, margin $17 — redesign earns its keep.", "changes": [{ "name": "market_price", "value": 85 }, { "name": "ve_saving", "value": 12 }] }
+      ],
+      "chart": { "sweep": "ve_saving", "series": ["margin_after_ve"], "xAxisLabel": "Value-Engineering Saving ($/unit)", "yAxisLabel": "Margin per Unit ($)", "samples": 40 }
+    }
+  }
+]

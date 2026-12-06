@@ -1,0 +1,154 @@
+[
+  {
+    "topicId": "cmv0a2cd2005c13ik3me5chjx",
+    "conceptIndex": 0,
+    "spec": {
+      "kind": "scenario",
+      "title": "Past Spending Does Not Justify Future Spending",
+      "caption": "ZBB and ABB replace 'how much more than last year?' with what minimum a strategic goal requires and how activities consume resources. The alignment slider shows the share of spending above the minimum that strategic justification supports; the rest must be re-earned from zero.",
+      "insight": "Resources are scarce, and every dollar allocated to a low-value activity is a dollar taken from a high-value strategic initiative — prior-year spending alone never justifies next year's budget.",
+      "params": [
+        { "name": "prior_year_budget", "label": "Prior-Year Budget", "min": 0, "max": 2000, "step": 25, "default": 500, "unit": "$k" },
+        { "name": "minimum_required", "label": "Minimum Required for the Goal", "min": 0, "max": 2000, "step": 25, "default": 250, "unit": "$k" },
+        { "name": "strategic_alignment_pct", "label": "Strategic Alignment of Excess", "min": 0, "max": 100, "step": 5, "default": 60, "unit": "%" }
+      ],
+      "outputs": [
+        { "name": "excess_over_minimum", "label": "Spending Above the Minimum", "formula": "max(prior_year_budget - minimum_required, 0)", "precision": 0 },
+        { "name": "amount_needing_justification", "label": "Excess Needing Fresh Justification", "formula": "excess_over_minimum * (1 - strategic_alignment_pct / 100)", "precision": 0, "emphasis": true },
+        { "name": "defensible_budget", "label": "Budget Defensible From Zero", "formula": "prior_year_budget - amount_needing_justification", "precision": 0, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Legacy activity, weak alignment", "description": "A long-running activity whose spending above the minimum no longer maps to strategy must re-justify itself from zero.", "changes": [{ "name": "prior_year_budget", "value": 600 }, { "name": "minimum_required", "value": 200 }, { "name": "strategic_alignment_pct", "value": 15 }] },
+        { "label": "Core activity, re-justified", "description": "High alignment means most spending above the minimum survives a zero-based review on its merits.", "changes": [{ "name": "prior_year_budget", "value": 500 }, { "name": "minimum_required", "value": 380 }, { "name": "strategic_alignment_pct", "value": 90 }] },
+        { "label": "Mostly minimum already", "description": "When the prior budget is already near the minimum required, there is little excess for justification to cut.", "changes": [{ "name": "prior_year_budget", "value": 500 }, { "name": "minimum_required", "value": 450 }, { "name": "strategic_alignment_pct", "value": 70 }] }
+      ],
+      "chart": { "sweep": "strategic_alignment_pct", "series": ["defensible_budget", "amount_needing_justification"], "xAxisLabel": "Strategic Alignment (%)", "yAxisLabel": "$k" }
+    }
+  },
+  {
+    "topicId": "cmv0a2cd2005c13ik3me5chjx",
+    "conceptIndex": 1,
+    "spec": {
+      "kind": "formula",
+      "title": "Zero-Based Budgeting: Decision Packages and Ranking",
+      "caption": "Each decision package states an activity's purpose, alternatives, consequences of not doing it, and cost at minimum, current, and enhanced service levels. Packages are ranked and funded from the top down until the budget constraint binds.",
+      "insight": "ZBB is powerful for discretionary costs like marketing, R&D, and overhead because it eliminates legacy waste, but it is time-consuming, costly, and often resisted — which is why it is rarely applied to volume-driven direct materials and labor.",
+      "params": [
+        { "name": "minimum_level_cost", "label": "Minimum Level Cost", "min": 10, "max": 500, "step": 10, "default": 100, "unit": "$k" },
+        { "name": "current_level_cost", "label": "Current Level Cost", "min": 20, "max": 800, "step": 10, "default": 200, "unit": "$k" },
+        { "name": "enhanced_level_cost", "label": "Enhanced Level Cost", "min": 30, "max": 1000, "step": 10, "default": 300, "unit": "$k" },
+        { "name": "total_budget_constraint", "label": "Total Budget Constraint", "min": 50, "max": 1000, "step": 10, "default": 450, "unit": "$k" }
+      ],
+      "outputs": [
+        { "name": "remaining_after_minimum", "label": "Remaining After Minimum Level", "formula": "total_budget_constraint - minimum_level_cost", "precision": 0 },
+        { "name": "remaining_after_current", "label": "Remaining After Current Level", "formula": "total_budget_constraint - current_level_cost", "precision": 0 },
+        { "name": "remaining_after_enhanced", "label": "Remaining After Enhanced (Negative = Unfunded)", "formula": "total_budget_constraint - enhanced_level_cost", "precision": 0, "emphasis": true }
+      ],
+      "chart": { "sweep": "total_budget_constraint", "series": ["remaining_after_minimum", "remaining_after_current", "remaining_after_enhanced"], "xAxisLabel": "Total Budget Constraint ($k)", "yAxisLabel": "Remaining ($k)" }
+    }
+  },
+  {
+    "topicId": "cmv0a2cd2005c13ik3me5chjx",
+    "conceptIndex": 2,
+    "spec": {
+      "kind": "formula",
+      "title": "Activity-Based Budgeting: From Forecast to Resource Demand",
+      "caption": "ABB reverse-engineers the budget: forecast demand, convert it to activity demand, convert activities to resources, then cost the resources. The defaults reproduce the context's example: 10,000 units, 2 setups each, 0.5 labor hours per setup.",
+      "insight": "The ABB budget is built on the 10,000 labor hours the forecast demands — not on last year's labor budget — and it exposes non-value-added activities for elimination.",
+      "params": [
+        { "name": "forecast_units", "label": "Forecast Demand", "min": 1000, "max": 50000, "step": 500, "default": 10000, "unit": "units" },
+        { "name": "setups_per_unit", "label": "Setups per Unit", "min": 0.5, "max": 5, "step": 0.5, "default": 2, "unit": "setups/unit" },
+        { "name": "labor_hours_per_setup", "label": "Labor Hours per Setup", "min": 0.1, "max": 2, "step": 0.1, "default": 0.5, "unit": "hrs/setup" },
+        { "name": "labor_rate_per_hour", "label": "Labor Rate", "min": 10, "max": 150, "step": 5, "default": 40, "unit": "$/hr" }
+      ],
+      "outputs": [
+        { "name": "setup_demand", "label": "Activity Demand (Setups)", "formula": "forecast_units * setups_per_unit", "precision": 0, "emphasis": true },
+        { "name": "labor_hours_required", "label": "Resource Demand (Labor Hours)", "formula": "setup_demand * labor_hours_per_setup", "precision": 0, "emphasis": true },
+        { "name": "activity_budget_cost", "label": "Activity-Based Budget Cost", "formula": "labor_hours_required * labor_rate_per_hour", "precision": 0 }
+      ],
+      "chart": { "sweep": "forecast_units", "series": ["setup_demand", "labor_hours_required"], "xAxisLabel": "Forecast Demand (units)", "yAxisLabel": "Setups / Labor Hours" }
+    }
+  },
+  {
+    "topicId": "cmv0a2cd2005c13ik3me5chjx",
+    "conceptIndex": 3,
+    "spec": {
+      "kind": "scenario",
+      "title": "Choosing a Cost Driver: Transaction, Duration, or Intensity",
+      "caption": "Transaction drivers count occurrences and assume each consumes equal resources; duration drivers measure time used; intensity drivers charge the actual resources consumed. Slide sophistication from counting transactions (0) through duration (50) to direct charging (100).",
+      "insight": "Match the driver to the activity: uniform, simple activities suit cheap transaction drivers, while complex, variable activities need duration or intensity drivers or the budget will misallocate resources.",
+      "params": [
+        { "name": "activity_variability", "label": "Activity Variability (0-100)", "min": 0, "max": 100, "step": 5, "default": 70 },
+        { "name": "driver_sophistication", "label": "Driver Sophistication (0=Transaction, 100=Intensity)", "min": 0, "max": 100, "step": 5, "default": 50, "description": "0 = count transactions, 50 = measure time/duration, 100 = charge actual resources used (intensity)." },
+        { "name": "measurement_cost_weight", "label": "Measurement-Cost Weight (0-1)", "min": 0, "max": 1, "step": 0.1, "default": 0.3 }
+      ],
+      "outputs": [
+        { "name": "budget_error_risk", "label": "Budget Error Risk Index", "formula": "activity_variability * (1 - driver_sophistication / 100 * 0.9)", "precision": 1, "emphasis": true },
+        { "name": "measurement_burden", "label": "Measurement Burden Index", "formula": "driver_sophistication", "precision": 0 },
+        { "name": "combined_penalty", "label": "Error + Weighted Measurement Burden", "formula": "budget_error_risk + driver_sophistication * measurement_cost_weight", "precision": 1 }
+      ],
+      "scenarios": [
+        { "label": "Uniform, simple activity", "description": "Every purchase order or setup consumes about the same resources, so a cheap transaction driver (count) is accurate enough.", "changes": [{ "name": "activity_variability", "value": 10 }, { "name": "driver_sophistication", "value": 0 }, { "name": "measurement_cost_weight", "value": 0.3 }] },
+        { "label": "Complex custom work", "description": "Setups vary enormously in complexity, so intensity drivers directly charge specialized engineering time — most accurate, most costly to measure.", "changes": [{ "name": "activity_variability", "value": 90 }, { "name": "driver_sophistication", "value": 100 }, { "name": "measurement_cost_weight", "value": 0.3 }] },
+        { "label": "Duration compromise", "description": "Measuring setup or inspection hours captures most of the variation at less cost than charging every specific resource.", "changes": [{ "name": "activity_variability", "value": 70 }, { "name": "driver_sophistication", "value": 50 }, { "name": "measurement_cost_weight", "value": 0.5 }] },
+        { "label": "Variable but measurement is costly", "description": "High variability argues for a sophisticated driver, but a heavy measurement-cost weight pulls the combined penalty back toward duration drivers.", "changes": [{ "name": "activity_variability", "value": 90 }, { "name": "driver_sophistication", "value": 50 }, { "name": "measurement_cost_weight", "value": 1 }] }
+      ],
+      "chart": { "sweep": "driver_sophistication", "series": ["budget_error_risk", "measurement_burden", "combined_penalty"], "xAxisLabel": "Driver Sophistication", "yAxisLabel": "Index" }
+    }
+  },
+  {
+    "topicId": "cmv0a2cd2005c13ik3me5chjx",
+    "conceptIndex": 4,
+    "spec": {
+      "kind": "scenario",
+      "title": "ZBB vs. ABB vs. Incremental Budgeting: Three Baselines",
+      "caption": "Incremental budgeting starts from prior-year actuals plus a percentage; ZBB starts from zero and justifies a minimum; ABB starts from forecasted activity demand. Set the three baselines and compare the budgets each method produces.",
+      "insight": "Incremental fits stable, predictable environments; ZBB fits discretionary costs, turnarounds, and strategic realignments; ABB fits complex multi-product settings with high overhead and non-value-added activities to eliminate.",
+      "params": [
+        { "name": "prior_year_spending", "label": "Prior-Year Spending", "min": 0, "max": 2000, "step": 25, "default": 500, "unit": "$k" },
+        { "name": "incremental_uplift_pct", "label": "Incremental Uplift over Prior Year", "min": 0, "max": 20, "step": 1, "default": 5, "unit": "%" },
+        { "name": "zero_based_minimum", "label": "Justified Minimum (Zero Base)", "min": 0, "max": 2000, "step": 25, "default": 350, "unit": "$k" },
+        { "name": "activity_driven_cost", "label": "Forecast Activity-Driven Cost (ABB)", "min": 0, "max": 2000, "step": 25, "default": 520, "unit": "$k" }
+      ],
+      "outputs": [
+        { "name": "incremental_budget", "label": "Incremental Budget (Prior + %)", "formula": "prior_year_spending * (1 + incremental_uplift_pct / 100)", "precision": 0, "emphasis": true },
+        { "name": "zero_based_budget", "label": "ZBB Budget (= Justified Minimum)", "formula": "zero_based_minimum", "precision": 0 },
+        { "name": "activity_based_budget", "label": "ABB Budget (= Activity Demand Cost)", "formula": "activity_driven_cost", "precision": 0 }
+      ],
+      "scenarios": [
+        { "label": "Stable, predictable operations", "description": "Costs behave predictably year to year, so prior-year actuals plus a small uplift is efficient and appropriate.", "changes": [{ "name": "prior_year_spending", "value": 500 }, { "name": "incremental_uplift_pct", "value": 5 }, { "name": "zero_based_minimum", "value": 480 }, { "name": "activity_driven_cost", "value": 510 }] },
+        { "label": "Turnaround / discretionary reset", "description": "Legacy discretionary spending must re-justify from zero; the justified minimum sits far below the prior year.", "changes": [{ "name": "prior_year_spending", "value": 600 }, { "name": "incremental_uplift_pct", "value": 5 }, { "name": "zero_based_minimum", "value": 250 }, { "name": "activity_driven_cost", "value": 320 }] },
+        { "label": "Complex multi-product overhead", "description": "Forecast activity demand, not last year, drives the budget — and the activity-based cost can far exceed the rolled-forward prior year.", "changes": [{ "name": "prior_year_spending", "value": 500 }, { "name": "incremental_uplift_pct", "value": 5 }, { "name": "zero_based_minimum", "value": 450 }, { "name": "activity_driven_cost", "value": 700 }] }
+      ],
+      "chart": { "sweep": "prior_year_spending", "series": ["incremental_budget", "zero_based_budget", "activity_based_budget"], "xAxisLabel": "Prior-Year Spending ($k)", "yAxisLabel": "Budget ($k)" }
+    }
+  },
+  {
+    "topicId": "cmv0a2cd2005c13ik3me5chjx",
+    "conceptIndex": 5,
+    "spec": {
+      "kind": "scenario",
+      "title": "Reallocating Freed Resources and Kaizen Driver Reduction",
+      "caption": "ZBB reviews free resources from low-value legacy activities for high-growth strategic initiatives, while ABB makes non-value-added activity costs visible so Kaizen budgeting can shrink their drivers year by year.",
+      "insight": "The payoff of ZBB and ABB is strategic reallocation plus continuous improvement — but ZBB's extensive documentation can cause budget fatigue, so the review burden must be managed.",
+      "params": [
+        { "name": "low_value_legacy_spending", "label": "Low-Value Legacy Spending", "min": 0, "max": 1000, "step": 25, "default": 400, "unit": "$k" },
+        { "name": "share_reallocated_pct", "label": "% of Legacy Freed & Reallocated", "min": 0, "max": 100, "step": 5, "default": 60, "unit": "%" },
+        { "name": "nonvalue_activity_cost", "label": "Non-Value-Added Activity Cost", "min": 0, "max": 1000, "step": 25, "default": 200, "unit": "$k" },
+        { "name": "annual_driver_reduction_pct", "label": "Kaizen Driver Reduction per Year", "min": 0, "max": 50, "step": 5, "default": 20, "unit": "%" }
+      ],
+      "outputs": [
+        { "name": "resources_freed", "label": "Resources Freed by ZBB Review", "formula": "low_value_legacy_spending * share_reallocated_pct / 100", "precision": 0, "emphasis": true },
+        { "name": "kaizen_saving", "label": "First-Year Kaizen Saving", "formula": "nonvalue_activity_cost * annual_driver_reduction_pct / 100", "precision": 0, "emphasis": true },
+        { "name": "total_strategic_capacity", "label": "Total Capacity Created", "formula": "resources_freed + kaizen_saving", "precision": 0 }
+      ],
+      "scenarios": [
+        { "label": "Roll the prior year forward", "description": "No zero-based challenge and no driver reduction: legacy waste and non-value-added activities persist untouched.", "changes": [{ "name": "share_reallocated_pct", "value": 0 }, { "name": "annual_driver_reduction_pct", "value": 0 }] },
+        { "label": "ZBB frees legacy spending", "description": "Decision packages are ranked and most low-value legacy spending is redirected to strategic initiatives — at the cost of extensive documentation and possible budget fatigue.", "changes": [{ "name": "low_value_legacy_spending", "value": 400 }, { "name": "share_reallocated_pct", "value": 80 }, { "name": "annual_driver_reduction_pct", "value": 0 }] },
+        { "label": "ABB/Kaizen attacks NVA drivers", "description": "Visible non-value-added costs (e.g., inspections, material moves) get budgeted driver reductions, embedding continuous improvement in the plan.", "changes": [{ "name": "low_value_legacy_spending", "value": 400 }, { "name": "share_reallocated_pct", "value": 20 }, { "name": "nonvalue_activity_cost", "value": 300 }, { "name": "annual_driver_reduction_pct", "value": 40 }] },
+        { "label": "ZBB + ABB combined", "description": "Legacy spending is reallocated while non-value-added drivers shrink — the two methods compound.", "changes": [{ "name": "low_value_legacy_spending", "value": 400 }, { "name": "share_reallocated_pct", "value": 70 }, { "name": "nonvalue_activity_cost", "value": 300 }, { "name": "annual_driver_reduction_pct", "value": 30 }] }
+      ],
+      "chart": { "sweep": "share_reallocated_pct", "series": ["resources_freed", "total_strategic_capacity"], "xAxisLabel": "% Legacy Freed & Reallocated", "yAxisLabel": "$k" }
+    }
+  }
+]

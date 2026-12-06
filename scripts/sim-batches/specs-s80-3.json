@@ -1,0 +1,120 @@
+[
+  {
+    "topicId": "cmw9m3tp200muxj9nyzcdwj6u",
+    "conceptIndex": 1,
+    "spec": {
+      "kind": "scenario",
+      "title": "Segregation of Duties: Authorization, Custody & Recordkeeping",
+      "caption": "No single person should control all three stages of a transaction. Note the trap: a monthly bank reconciliation discovers fraud after the fact, so it is detective, not preventive.",
+      "insight": "Separate authorization, custody, and recordkeeping — one person with all three can steal the asset, approve a fake transaction, and alter records to hide it. A control's cost should not exceed the benefit of the risk it mitigates.",
+      "params": [
+        { "name": "segregation_pct", "label": "Duties Separated (%)", "min": 0, "max": 100, "step": 5, "default": 50, "description": "Share of the authorization / custody / recordkeeping separation achieved." },
+        { "name": "asset_at_risk", "label": "Asset Value at Risk", "min": 0, "max": 1000000, "step": 1000, "default": 200000, "unit": "$" },
+        { "name": "control_cost", "label": "Control Implementation Cost", "min": 0, "max": 100000, "step": 1000, "default": 20000, "unit": "$" }
+      ],
+      "outputs": [
+        { "name": "residual_exposure", "label": "Residual Exposure", "formula": "asset_at_risk * (1 - segregation_pct / 100)", "precision": 0 },
+        { "name": "benefit_of_control", "label": "Risk Mitigated (Benefit)", "formula": "asset_at_risk * segregation_pct / 100", "precision": 0 },
+        { "name": "net_benefit", "label": "Net Benefit (Benefit − Cost)", "formula": "benefit_of_control - control_cost", "precision": 0, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "One person has all three duties", "description": "The same individual authorizes, holds custody of the asset, and records it — they can steal, cover it up with a fake approval, and alter the records.", "changes": [{ "name": "segregation_pct", "value": 0 }, { "name": "asset_at_risk", "value": 200000 }, { "name": "control_cost", "value": 0 }] },
+        { "label": "Full segregation of duties", "description": "Authorization, custody, and recordkeeping are split among different employees, removing the opportunity to conceal theft.", "changes": [{ "name": "segregation_pct", "value": 100 }, { "name": "asset_at_risk", "value": 200000 }, { "name": "control_cost", "value": 20000 }] },
+        { "label": "Partial segregation", "description": "Some duties are split, leaving residual exposure the remaining duties still create.", "changes": [{ "name": "segregation_pct", "value": 50 }, { "name": "asset_at_risk", "value": 200000 }, { "name": "control_cost", "value": 10000 }] },
+        { "label": "$10,000 vault for $50 of supplies", "description": "Cost-benefit violation: do not install a $10,000 biometric vault to protect $50 of office supplies — control cost exceeds risk mitigated.", "changes": [{ "name": "segregation_pct", "value": 100 }, { "name": "asset_at_risk", "value": 50 }, { "name": "control_cost", "value": 10000 }] }
+      ],
+      "chart": { "sweep": "segregation_pct", "series": ["net_benefit"], "xAxisLabel": "Duties Separated (%)", "yAxisLabel": "Net Benefit ($)" }
+    }
+  },
+  {
+    "topicId": "cmw9m3tp200muxj9nyzcdwj6u",
+    "conceptIndex": 2,
+    "spec": {
+      "kind": "scenario",
+      "title": "Compensating Controls for Small Businesses",
+      "caption": "When only one or two accounting staff make perfect segregation impossible, management adds a compensating control — for example the owner personally reviewing bank statements and receipts weekly.",
+      "insight": "A compensating control substitutes for an infeasible primary control: if the same person must handle and record cash, the owner's weekly review of bank statements and customer receipts mitigates the SoD violation.",
+      "params": [
+        { "name": "asset_at_risk", "label": "Cash / Assets at Risk", "min": 0, "max": 1000000, "step": 5000, "default": 200000, "unit": "$" },
+        { "name": "owner_review_pct", "label": "Owner Review Coverage (%)", "min": 0, "max": 100, "step": 5, "default": 90, "description": "Coverage of the owner's review of bank statements and customer receipts." },
+        { "name": "owner_review_cost", "label": "Review / Staffing Cost", "min": 0, "max": 150000, "step": 1000, "default": 5000, "unit": "$" }
+      ],
+      "outputs": [
+        { "name": "residual_exposure", "label": "Residual Exposure After Review", "formula": "asset_at_risk * (1 - owner_review_pct / 100)", "precision": 0 },
+        { "name": "loss_reduced", "label": "Exposure Reduced by Review", "formula": "asset_at_risk * owner_review_pct / 100", "precision": 0 },
+        { "name": "net_benefit", "label": "Net Benefit (Reduced − Cost)", "formula": "loss_reduced - owner_review_cost", "precision": 0, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "No compensating control", "description": "One employee handles cash receipts and records them — a segregation-of-duties violation with no mitigation.", "changes": [{ "name": "asset_at_risk", "value": 200000 }, { "name": "owner_review_pct", "value": 0 }, { "name": "owner_review_cost", "value": 0 }] },
+        { "label": "Owner weekly review", "description": "The business owner personally reviews bank statements and customer receipts every week as the compensating control.", "changes": [{ "name": "asset_at_risk", "value": 200000 }, { "name": "owner_review_pct", "value": 90 }, { "name": "owner_review_cost", "value": 5000 }] },
+        { "label": "Hire to fully segregate", "description": "Adding staff achieves full separation but at a much higher cost than the owner-review compensating control.", "changes": [{ "name": "asset_at_risk", "value": 200000 }, { "name": "owner_review_pct", "value": 100 }, { "name": "owner_review_cost", "value": 80000 }] }
+      ],
+      "chart": { "sweep": "owner_review_pct", "series": ["net_benefit"], "xAxisLabel": "Owner Review Coverage (%)", "yAxisLabel": "Net Benefit ($)" }
+    }
+  },
+  {
+    "topicId": "cmw9m3tp200muxj9nyzcdwj6u",
+    "conceptIndex": 3,
+    "spec": {
+      "kind": "formula",
+      "title": "Controls Pay Back: Fraud Prevention, Audit Fees & Reliability",
+      "caption": "Lack of controls and poor segregation are cited as top weaknesses allowing occupational fraud. Strong controls also cut external audit testing and fees, and automated IT controls prevent errors that halt production.",
+      "insight": "Good preventive and detective controls require less substantive testing from external auditors (lower fees) and improve operational reliability, on top of deterring fraud.",
+      "params": [
+        { "name": "audit_fee", "label": "External Audit Fee (Weak Controls)", "min": 10000, "max": 1000000, "step": 10000, "default": 300000, "unit": "$" },
+        { "name": "fee_reduction_pct", "label": "Fee Reduction From Strong Controls (%)", "min": 0, "max": 80, "step": 5, "default": 40, "unit": "%", "description": "Saving because strong controls mean less substantive testing." },
+        { "name": "downtime_hours_saved", "label": "Production Downtime Hours Avoided", "min": 0, "max": 500, "step": 10, "default": 120, "unit": "hrs", "description": "Hours not lost to data-entry errors halting the line (illustrative)." },
+        { "name": "downtime_cost_per_hour", "label": "Cost per Downtime Hour", "min": 0, "max": 10000, "step": 100, "default": 1000, "unit": "$/hr" }
+      ],
+      "outputs": [
+        { "name": "fee_saving", "label": "Annual Audit Fee Saving", "formula": "audit_fee * fee_reduction_pct / 100", "precision": 0 },
+        { "name": "downtime_saving", "label": "Downtime Cost Avoided", "formula": "downtime_hours_saved * downtime_cost_per_hour", "precision": 0 },
+        { "name": "total_benefit", "label": "Total Annual Benefit", "formula": "fee_saving + downtime_saving", "precision": 0, "emphasis": true }
+      ],
+      "chart": { "sweep": "fee_reduction_pct", "series": ["fee_saving", "total_benefit"], "xAxisLabel": "Fee Reduction (%)", "yAxisLabel": "Annual Benefit ($)" }
+    }
+  },
+  {
+    "topicId": "cmw9m3fc300j6xj9nudoluoib",
+    "conceptIndex": 0,
+    "spec": {
+      "kind": "formula",
+      "title": "IRR Defined: The Rate That Makes NPV Zero",
+      "caption": "Sweep the discount rate: the NPV curve crosses zero where present value of inflows exactly equals the initial investment — that crossing rate is the IRR (5-year level inflows).",
+      "insight": "IRR is the discount rate r with NPV = Σ CFt/(1+r)^t − CF0 = 0. For an independent conventional project, IRR > WACC exactly when NPV at WACC > 0, so the two rules agree.",
+      "params": [
+        { "name": "initial", "label": "Initial Investment (CF0)", "min": 10000, "max": 1000000, "step": 10000, "default": 200000, "unit": "$" },
+        { "name": "annual_cf", "label": "Annual Cash Inflow, Years 1–5", "min": 10000, "max": 500000, "step": 10000, "default": 80000, "unit": "$" },
+        { "name": "wacc", "label": "Discount Rate / WACC", "min": 1, "max": 30, "step": 0.5, "default": 10, "unit": "%" }
+      ],
+      "outputs": [
+        { "name": "pv_inflows", "label": "PV of Inflows at Discount Rate", "formula": "annual_cf * (1 - pow(1 + wacc / 100, -5)) / (wacc / 100)", "precision": 0 },
+        { "name": "npv_at_rate", "label": "NPV at Discount Rate", "formula": "pv_inflows - initial", "precision": 0, "emphasis": true },
+        { "name": "npv_pct_of_initial", "label": "NPV as % of Initial Investment", "formula": "npv_at_rate * 100 / initial", "precision": 1 }
+      ],
+      "chart": { "sweep": "wacc", "series": ["npv_at_rate"], "xAxisLabel": "Discount Rate (%) — IRR is where NPV = 0", "yAxisLabel": "NPV ($)" }
+    }
+  },
+  {
+    "topicId": "cmw9m3fc300j6xj9nudoluoib",
+    "conceptIndex": 1,
+    "spec": {
+      "kind": "formula",
+      "title": "Computing IRR by Trial-and-Error & Interpolation",
+      "caption": "IRR usually cannot be solved algebraically: guess a rate — if NPV > 0 try higher, if NPV < 0 try lower — then interpolate between a positive-NPV and negative-NPV rate.",
+      "insight": "Interpolation: IRR ≈ rL + [NPV_L / (NPV_L − NPV_H)] × (rH − rL). Do not confuse IRR (the project's own return) with WACC (investors' required hurdle) — accept only if IRR > WACC.",
+      "params": [
+        { "name": "r_low", "label": "Lower Rate rL (NPV Positive)", "min": 0, "max": 20, "step": 0.5, "default": 8, "unit": "%" },
+        { "name": "r_high", "label": "Higher Rate rH (NPV Negative)", "min": 0, "max": 30, "step": 0.5, "default": 16, "unit": "%" },
+        { "name": "npv_low", "label": "NPV at Lower Rate NPV_L", "min": 0, "max": 500000, "step": 10000, "default": 60000, "unit": "$" },
+        { "name": "npv_high", "label": "NPV at Higher Rate NPV_H (negative)", "min": -500000, "max": 1, "step": 10000, "default": -20000, "unit": "$" },
+        { "name": "wacc", "label": "WACC (Hurdle Rate)", "min": 0, "max": 30, "step": 0.5, "default": 10, "unit": "%" }
+      ],
+      "outputs": [
+        { "name": "interpolated_irr_pct", "label": "Interpolated IRR (%)", "formula": "r_low + npv_low / (npv_low - npv_high + 1) * (r_high - r_low)", "precision": 2, "emphasis": true },
+        { "name": "irr_minus_wacc", "label": "IRR Minus WACC (pp)", "formula": "interpolated_irr_pct - wacc", "precision": 2, "emphasis": true }
+      ],
+      "chart": { "sweep": "npv_low", "series": ["interpolated_irr_pct"], "xAxisLabel": "NPV at Lower Rate ($)", "yAxisLabel": "Interpolated IRR (%)" }
+    }
+  }
+]

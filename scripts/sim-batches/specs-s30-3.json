@@ -1,0 +1,162 @@
+[
+  {
+    "topicId": "cmv0a34p300ck13ik0gmrxsgo",
+    "conceptIndex": 1,
+    "spec": {
+      "kind": "scenario",
+      "title": "Match the Analytics Tool to the Business Problem",
+      "caption": "Compare four analytics use cases by implementation cost, annual value, data readiness, and adoption. Realized value depends on fit and readiness, not on how advanced the tool sounds.",
+      "insight": "Resource allocation improves when the tool matches the question: a dashboard is enough for what happened, while prescriptive optimization is justified only for complex decisions with clean data and real adoption.",
+      "params": [
+        { "name": "implementation_cost", "label": "Implementation Cost", "min": 10000, "max": 5000000, "step": 10000, "default": 250000, "unit": "$" },
+        { "name": "annual_value", "label": "Potential Annual Value", "min": 10000, "max": 20000000, "step": 10000, "default": 2000000, "unit": "$" },
+        { "name": "data_readiness", "label": "Data Readiness", "min": 0, "max": 100, "step": 5, "default": 60, "unit": "%" },
+        { "name": "adoption_rate", "label": "Manager Adoption", "min": 0, "max": 100, "step": 5, "default": 65, "unit": "%" }
+      ],
+      "outputs": [
+        { "name": "realized_annual_value", "label": "Realized Annual Value", "formula": "annual_value * data_readiness / 100 * adoption_rate / 100", "precision": 0, "emphasis": true },
+        { "name": "payback_years", "label": "Payback Period", "formula": "implementation_cost / max(1, annual_value * data_readiness / 100 * adoption_rate / 100)", "precision": 1, "emphasis": true },
+        { "name": "three_year_net", "label": "Three-Year Net Value", "formula": "3 * annual_value * data_readiness / 100 * adoption_rate / 100 - implementation_cost", "precision": 0 }
+      ],
+      "scenarios": [
+        { "label": "Descriptive dashboard", "description": "A simple, low-cost dashboard answers what happened last month. The question is straightforward, so advanced modeling would be overkill.", "changes": [{ "name": "implementation_cost", "value": 40000 }, { "name": "annual_value", "value": 200000 }, { "name": "data_readiness", "value": 85 }, { "name": "adoption_rate", "value": 90 }] },
+        { "label": "Diagnostic drill-down", "description": "Analysts investigate why a margin declined by drilling into product and region detail. Moderate cost, with value dependent on consistent source data.", "changes": [{ "name": "implementation_cost", "value": 120000 }, { "name": "annual_value", "value": 600000 }, { "name": "data_readiness", "value": 70 }, { "name": "adoption_rate", "value": 75 }] },
+        { "label": "Predictive churn model", "description": "Machine learning forecasts which customers will leave. Value is high only if the underlying customer data is complete and managers act on the scores.", "changes": [{ "name": "implementation_cost", "value": 500000 }, { "name": "annual_value", "value": 3000000 }, { "name": "data_readiness", "value": 65 }, { "name": "adoption_rate", "value": 55 }] },
+        { "label": "Prescriptive pricing engine", "description": "Optimization recommends prices and inventory levels automatically. The highest potential value, but only with strong data and deep decision integration.", "changes": [{ "name": "implementation_cost", "value": 1500000 }, { "name": "annual_value", "value": 12000000 }, { "name": "data_readiness", "value": 90 }, { "name": "adoption_rate", "value": 85 }] }
+      ],
+      "chart": { "sweep": "data_readiness", "series": ["realized_annual_value", "three_year_net"], "xAxisLabel": "Data Readiness (%)", "yAxisLabel": "Value ($)", "samples": 20 }
+    }
+  },
+  {
+    "topicId": "cmv0a34p300ck13ik0gmrxsgo",
+    "conceptIndex": 2,
+    "spec": {
+      "kind": "scenario",
+      "title": "Why Analytics ROI Depends on Data Governance",
+      "caption": "Show how a predictive analytics investment converts into reliable decision value only when the underlying data is clean; poor data leaves much of the decision value at risk.",
+      "insight": "A predictive model cannot rise above its input data: without governed, complete data the forecast is unreliable, so analytics spending is wasted regardless of model sophistication.",
+      "params": [
+        { "name": "analytics_investment", "label": "Analytics Investment", "min": 50000, "max": 10000000, "step": 50000, "default": 1000000, "unit": "$" },
+        { "name": "data_quality", "label": "Underlying Data Quality", "min": 0, "max": 100, "step": 5, "default": 55, "unit": "%" },
+        { "name": "annual_decision_value", "label": "Annual Decision Value at Stake", "min": 100000, "max": 50000000, "step": 100000, "default": 10000000, "unit": "$" }
+      ],
+      "outputs": [
+        { "name": "reliable_decision_value", "label": "Reliable Decision Value", "formula": "annual_decision_value * data_quality / 100", "precision": 0, "emphasis": true },
+        { "name": "value_at_risk", "label": "Value at Risk from Poor Data", "formula": "annual_decision_value - annual_decision_value * data_quality / 100", "precision": 0, "emphasis": true },
+        { "name": "roi_pct", "label": "Return on Analytics Investment", "formula": "(annual_decision_value * data_quality / 100 - analytics_investment) / max(1, analytics_investment) * 100", "precision": 0 }
+      ],
+      "scenarios": [
+        { "label": "Governed, clean data", "description": "Customer and sales data are complete, consistent, and owned. The predictive tool produces forecasts managers can actually use.", "changes": [{ "name": "data_quality", "value": 95 }, { "name": "annual_decision_value", "value": 10000000 }] },
+        { "label": "Duplicate-ridden data", "description": "Three records exist for the same customer and regional codes are missing. The model trains on noise, so its recommendations cannot be trusted.", "changes": [{ "name": "data_quality", "value": 40 }, { "name": "annual_decision_value", "value": 10000000 }] },
+        { "label": "No governance program", "description": "Nobody owns data quality and definitions differ by department. The company buys an advanced tool before fixing the data foundation.", "changes": [{ "name": "data_quality", "value": 20 }, { "name": "analytics_investment", "value": 3000000 }] }
+      ],
+      "chart": { "sweep": "data_quality", "series": ["reliable_decision_value", "value_at_risk"], "xAxisLabel": "Data Quality (%)", "yAxisLabel": "Annual Value ($)", "samples": 20 }
+    }
+  },
+  {
+    "topicId": "cmv0a34p300ck13ik0gmrxsgo",
+    "conceptIndex": 3,
+    "spec": {
+      "kind": "scenario",
+      "title": "The Analytics Value Chain - Governance, Forecasting, and Decision Support",
+      "caption": "Rate governed data, forecasting accuracy, and decision integration. The payoff is capped by the weakest link in the chain.",
+      "insight": "Analytics creates value end to end: high-quality governed data feeds sound forecasting, which only pays off when it is integrated into decision support and action.",
+      "params": [
+        { "name": "governance_quality", "label": "Governed Data Quality", "min": 0, "max": 100, "step": 5, "default": 70, "unit": "%" },
+        { "name": "forecast_accuracy", "label": "Forecasting Accuracy", "min": 0, "max": 100, "step": 5, "default": 65, "unit": "%" },
+        { "name": "decision_integration", "label": "Decision-Support Integration", "min": 0, "max": 100, "step": 5, "default": 50, "unit": "%" }
+      ],
+      "outputs": [
+        { "name": "analytics_payoff", "label": "Realized Analytics Payoff", "formula": "min(governance_quality, forecast_accuracy) * decision_integration / 100", "precision": 0, "emphasis": true },
+        { "name": "average_pipeline_strength", "label": "Average Pipeline Strength", "formula": "(governance_quality + forecast_accuracy + decision_integration) / 3", "precision": 0 }
+      ],
+      "scenarios": [
+        { "label": "Siloed analytics team", "description": "The analytics group builds accurate forecasts, but data definitions are inconsistent and managers keep using gut feel. Insights never reach decisions.", "changes": [{ "name": "governance_quality", "value": 45 }, { "name": "forecast_accuracy", "value": 85 }, { "name": "decision_integration", "value": 20 }] },
+        { "label": "Analytics center of excellence", "description": "Governed data and strong forecasting are in place, and dashboards feed planning meetings, though some decisions remain manual.", "changes": [{ "name": "governance_quality", "value": 85 }, { "name": "forecast_accuracy", "value": 80 }, { "name": "decision_integration", "value": 60 }] },
+        { "label": "Embedded decision support", "description": "Forecasts flow directly into pricing, inventory, and budgeting systems, so insight is converted into action automatically.", "changes": [{ "name": "governance_quality", "value": 90 }, { "name": "forecast_accuracy", "value": 85 }, { "name": "decision_integration", "value": 90 }] }
+      ],
+      "chart": { "sweep": "decision_integration", "series": ["analytics_payoff", "average_pipeline_strength"], "xAxisLabel": "Decision-Support Integration (%)", "yAxisLabel": "Payoff Score (0-100)", "samples": 20 }
+    }
+  },
+  {
+    "topicId": "cmv0a341i00ce13ikceuxioow",
+    "conceptIndex": 0,
+    "spec": {
+      "kind": "scenario",
+      "title": "Six Dimensions of Data Quality - One Weak Dimension Spoils the Record",
+      "caption": "Set accuracy, completeness, consistency, timeliness, validity, and uniqueness. Overall quality tracks the weakest dimension because a record must satisfy all six.",
+      "insight": "Data quality is not a single pass/fail trait: accuracy, completeness, consistency, timeliness, validity, and uniqueness must all hold, and fixing quality is a business responsibility rather than solely an IT task.",
+      "params": [
+        { "name": "accuracy", "label": "Accuracy", "min": 0, "max": 100, "step": 5, "default": 85, "unit": "%", "description": "Does the data reflect the real-world object or event?" },
+        { "name": "completeness", "label": "Completeness", "min": 0, "max": 100, "step": 5, "default": 80, "unit": "%", "description": "Are all required fields present?" },
+        { "name": "consistency", "label": "Consistency", "min": 0, "max": 100, "step": 5, "default": 70, "unit": "%", "description": "Is the same data identical across CRM, ERP, and reports?" },
+        { "name": "timeliness", "label": "Timeliness", "min": 0, "max": 100, "step": 5, "default": 75, "unit": "%", "description": "Is the data current and available when needed?" },
+        { "name": "validity", "label": "Validity", "min": 0, "max": 100, "step": 5, "default": 90, "unit": "%", "description": "Does the data follow defined formats and rules?" },
+        { "name": "uniqueness", "label": "Uniqueness", "min": 0, "max": 100, "step": 5, "default": 65, "unit": "%", "description": "Is the data free of duplicate records?" }
+      ],
+      "outputs": [
+        { "name": "overall_quality", "label": "Overall Quality (Weakest Dimension)", "formula": "min(accuracy, completeness, consistency, timeliness, validity, uniqueness)", "precision": 0, "emphasis": true },
+        { "name": "average_quality", "label": "Average Dimension Score", "formula": "(accuracy + completeness + consistency + timeliness + validity + uniqueness) / 6", "precision": 0 }
+      ],
+      "scenarios": [
+        { "label": "Duplicate-ridden CRM", "description": "Customer records are accurate but the same account appears three times, so reporting and targeting double-count the customer base.", "changes": [{ "name": "accuracy", "value": 90 }, { "name": "completeness", "value": 85 }, { "name": "consistency", "value": 75 }, { "name": "timeliness", "value": 85 }, { "name": "validity", "value": 90 }, { "name": "uniqueness", "value": 30 }] },
+        { "label": "Stale inventory data", "description": "The inventory count is accurate when captured but weeks old, so replenishment decisions are based on a snapshot that no longer reflects the warehouse.", "changes": [{ "name": "accuracy", "value": 90 }, { "name": "completeness", "value": 85 }, { "name": "consistency", "value": 85 }, { "name": "timeliness", "value": 20 }, { "name": "validity", "value": 90 }, { "name": "uniqueness", "value": 85 }] },
+        { "label": "Clean master data", "description": "All six dimensions are actively governed, so analytics, reporting, and operations work from the same reliable record.", "changes": [{ "name": "accuracy", "value": 95 }, { "name": "completeness", "value": 95 }, { "name": "consistency", "value": 90 }, { "name": "timeliness", "value": 90 }, { "name": "validity", "value": 95 }, { "name": "uniqueness", "value": 90 }] }
+      ],
+      "chart": { "sweep": "accuracy", "series": ["overall_quality", "average_quality"], "xAxisLabel": "Accuracy (%)", "yAxisLabel": "Quality Score (0-100)", "samples": 20 }
+    }
+  },
+  {
+    "topicId": "cmv0a341i00ce13ikceuxioow",
+    "conceptIndex": 1,
+    "spec": {
+      "kind": "scenario",
+      "title": "Data Lifecycle - Active Storage vs. Archival Cost",
+      "caption": "Model data growth and the share moved to cheaper archival storage. Keeping every record active raises annual storage cost, while governed archival lowers it.",
+      "insight": "Data moves from creation through use to archival and secure destruction; retaining everything in expensive active storage raises cost and security exposure, so archival and disposal are core governance policies.",
+      "params": [
+        { "name": "active_data_gb", "label": "Data in Active Use", "min": 100, "max": 100000, "step": 100, "default": 5000, "unit": "GB" },
+        { "name": "annual_growth_pct", "label": "Annual Data Growth", "min": 0, "max": 100, "step": 5, "default": 35, "unit": "%" },
+        { "name": "active_cost_per_gb", "label": "Active Storage Cost", "min": 1, "max": 1000, "step": 1, "default": 120, "unit": "$/GB/year" },
+        { "name": "archive_cost_per_gb", "label": "Archive Storage Cost", "min": 1, "max": 200, "step": 1, "default": 12, "unit": "$/GB/year" },
+        { "name": "archive_share", "label": "Share Moved to Archive", "min": 0, "max": 100, "step": 5, "default": 50, "unit": "%" }
+      ],
+      "outputs": [
+        { "name": "data_gb_year5", "label": "Data Volume in Year 5", "formula": "active_data_gb * pow(1 + annual_growth_pct / 100, 5)", "precision": 0, "emphasis": true },
+        { "name": "annual_active_cost", "label": "Annual Cost If All Data Stays Active", "formula": "active_data_gb * active_cost_per_gb", "precision": 0 },
+        { "name": "annual_tiered_cost", "label": "Annual Cost with Archival", "formula": "active_data_gb * (1 - archive_share / 100) * active_cost_per_gb + active_data_gb * archive_share / 100 * archive_cost_per_gb", "precision": 0, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Keep everything active", "description": "Every record stays in production storage forever. Costs grow with volume, obsolete data increases breach exposure, and privacy retention limits are ignored.", "changes": [{ "name": "archive_share", "value": 0 }, { "name": "annual_growth_pct", "value": 50 }] },
+        { "label": "Tiered lifecycle", "description": "Data is created, used, then moved to cheaper archival storage for the required retention period before secure disposal.", "changes": [{ "name": "archive_share", "value": 60 }, { "name": "annual_growth_pct", "value": 35 }] },
+        { "label": "Aggressive disposal", "description": "Inactive data is archived or destroyed promptly, minimizing storage cost and privacy risk while preserving records required by law.", "changes": [{ "name": "archive_share", "value": 85 }, { "name": "annual_growth_pct", "value": 20 }] }
+      ],
+      "chart": { "sweep": "archive_share", "series": ["annual_active_cost", "annual_tiered_cost"], "xAxisLabel": "Share Moved to Archive (%)", "yAxisLabel": "Annual Storage Cost ($)", "samples": 20 }
+    }
+  },
+  {
+    "topicId": "cmv0a341i00ce13ikceuxioow",
+    "conceptIndex": 2,
+    "spec": {
+      "kind": "scenario",
+      "title": "Data Governance Roles - Owner, Steward, and Custodian",
+      "caption": "Rate clarity of business ownership, steward coverage for day-to-day quality, and custodian technical controls. Governance effectiveness is limited by the weakest role.",
+      "insight": "The data owner is the accountable executive who sets rules, the steward fixes day-to-day quality and definitions, and the custodian runs secure technical infrastructure; leaving any role unassigned stalls governance.",
+      "params": [
+        { "name": "owner_clarity", "label": "Owner Accountability Clarity", "min": 0, "max": 100, "step": 5, "default": 75, "unit": "%" },
+        { "name": "steward_coverage", "label": "Data Steward Coverage", "min": 0, "max": 100, "step": 5, "default": 60, "unit": "%" },
+        { "name": "custodian_controls", "label": "Custodian Technical Controls", "min": 0, "max": 100, "step": 5, "default": 70, "unit": "%" }
+      ],
+      "outputs": [
+        { "name": "governance_effectiveness", "label": "Governance Effectiveness (Weakest Role)", "formula": "min(owner_clarity, steward_coverage, custodian_controls)", "precision": 0, "emphasis": true },
+        { "name": "average_role_strength", "label": "Average Role Strength", "formula": "(owner_clarity + steward_coverage + custodian_controls) / 3", "precision": 0 }
+      ],
+      "scenarios": [
+        { "label": "No data owner", "description": "IT maintains the systems and business users complain about errors, but no executive is accountable for the customer data domain or approves access rules.", "changes": [{ "name": "owner_clarity", "value": 15 }, { "name": "steward_coverage", "value": 55 }, { "name": "custodian_controls", "value": 70 }] },
+        { "label": "Owner without stewards", "description": "A VP owns the data domain and sets policy, but no business users are assigned to fix errors or enforce definitions day to day.", "changes": [{ "name": "owner_clarity", "value": 85 }, { "name": "steward_coverage", "value": 25 }, { "name": "custodian_controls", "value": 75 }] },
+        { "label": "Full role clarity", "description": "The owner sets rules, stewards maintain quality and definitions, and custodians enforce security and backups, so accountability is complete.", "changes": [{ "name": "owner_clarity", "value": 90 }, { "name": "steward_coverage", "value": 85 }, { "name": "custodian_controls", "value": 85 }] }
+      ],
+      "chart": { "sweep": "steward_coverage", "series": ["governance_effectiveness", "average_role_strength"], "xAxisLabel": "Data Steward Coverage (%)", "yAxisLabel": "Effectiveness Score (0-100)", "samples": 20 }
+    }
+  }
+]

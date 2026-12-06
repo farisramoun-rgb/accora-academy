@@ -1,0 +1,116 @@
+[
+  {
+    "topicId": "cmv0a29lu004m13ik4sj8sjc5",
+    "conceptIndex": 0,
+    "spec": {
+      "kind": "scenario",
+      "title": "S&A Budget as a Strategic Choice",
+      "caption": "Unlike engineered manufacturing costs, much of the S&A budget is set by management policy — campaigns, hiring, and systems — so the budget reveals strategic priorities.",
+      "insight": "The S&A budget bridges high-level strategic goals and detailed resource allocation: discretionary spending is chosen, not mechanically driven by production, and should be justified by its expected return.",
+      "params": [
+        { "name": "sales_units", "label": "Budgeted Units Sold", "min": 1000, "max": 100000, "step": 1000, "default": 50000, "unit": "units" },
+        { "name": "variable_per_unit", "label": "Variable S&A per Unit Sold", "min": 0, "max": 20, "step": 0.5, "default": 2, "unit": "$" },
+        { "name": "committed_fixed", "label": "Committed Fixed S&A", "min": 0, "max": 500000, "step": 5000, "default": 180000, "unit": "$" },
+        { "name": "discretionary_fixed", "label": "Discretionary Fixed S&A", "min": 0, "max": 500000, "step": 5000, "default": 120000, "unit": "$" }
+      ],
+      "outputs": [
+        { "name": "variable_sa", "label": "Budgeted Variable S&A ($)", "formula": "sales_units * variable_per_unit", "precision": 0 },
+        { "name": "total_sa", "label": "Total Budgeted S&A ($)", "formula": "variable_sa + committed_fixed + discretionary_fixed", "precision": 0, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Growth investment", "description": "Management funds a new marketing campaign and added administrative staff: discretionary fixed spending rises deliberately to support the sales plan.", "changes": [{ "name": "discretionary_fixed", "value": 250000 }] },
+        { "label": "Austerity plan", "description": "Discretionary items such as advertising and training are cut back, while committed costs like headquarters rent and executive salaries remain.", "changes": [{ "name": "discretionary_fixed", "value": 40000 }] },
+        { "label": "Volume-driven only", "description": "Higher expected sales lift only the variable portion (commissions, shipping); the fixed budget does not move mechanically with volume.", "changes": [{ "name": "sales_units", "value": 70000 }] }
+      ],
+      "chart": { "sweep": "sales_units", "series": ["variable_sa", "total_sa"], "xAxisLabel": "Budgeted Units Sold", "yAxisLabel": "Budgeted S&A ($)" }
+    }
+  },
+  {
+    "topicId": "cmv0a29lu004m13ik4sj8sjc5",
+    "conceptIndex": 1,
+    "spec": {
+      "kind": "formula",
+      "title": "Variable vs. Fixed S&A Expenses",
+      "caption": "Variable S&A (commissions, freight-out, card fees) scales with sales volume; committed and discretionary fixed S&A stay constant in total within the relevant range.",
+      "insight": "Do not scale fixed S&A with volume — a VP of Sales salary does not rise just because units rise. Fixed costs change only when management explicitly steps them up, and discretionary fixed costs are the adjustable ones.",
+      "params": [
+        { "name": "sales_units", "label": "Units Sold (activity base)", "min": 1000, "max": 100000, "step": 1000, "default": 50000, "unit": "units" },
+        { "name": "variable_per_unit", "label": "Variable S&A per Unit", "min": 0, "max": 20, "step": 0.5, "default": 3, "unit": "$" },
+        { "name": "committed_fixed", "label": "Committed Fixed S&A", "min": 0, "max": 500000, "step": 5000, "default": 200000, "unit": "$" },
+        { "name": "discretionary_fixed", "label": "Discretionary Fixed S&A", "min": 0, "max": 500000, "step": 5000, "default": 100000, "unit": "$" }
+      ],
+      "outputs": [
+        { "name": "variable_sa", "label": "Variable S&A ($)", "formula": "sales_units * variable_per_unit", "precision": 0, "emphasis": true },
+        { "name": "fixed_sa", "label": "Fixed S&A - Committed + Discretionary ($)", "formula": "committed_fixed + discretionary_fixed", "precision": 0, "emphasis": true },
+        { "name": "total_sa", "label": "Total S&A ($)", "formula": "variable_sa + fixed_sa", "precision": 0, "emphasis": true }
+      ],
+      "chart": { "sweep": "sales_units", "series": ["variable_sa", "fixed_sa", "total_sa"], "xAxisLabel": "Units Sold", "yAxisLabel": "S&A ($)" }
+    }
+  },
+  {
+    "topicId": "cmv0a29lu004m13ik4sj8sjc5",
+    "conceptIndex": 2,
+    "spec": {
+      "kind": "formula",
+      "title": "Linking the S&A Budget to the Sales Budget",
+      "caption": "Variable S&A is driven by units sold from the completed sales budget — not by units produced. At 50,000 units, a $2 commission is a $100,000 budget line.",
+      "insight": "The S&A budget cannot be finished before the sales budget, because the sales forecast supplies the activity base: selling costs follow sales, while manufacturing costs follow production.",
+      "params": [
+        { "name": "budget_units_sold", "label": "Budgeted Units Sold", "min": 1000, "max": 200000, "step": 1000, "default": 50000, "unit": "units" },
+        { "name": "commission_per_unit", "label": "Sales Commission per Unit", "min": 0, "max": 20, "step": 0.25, "default": 2, "unit": "$" },
+        { "name": "shipping_per_unit", "label": "Shipping / Freight-Out per Unit", "min": 0, "max": 20, "step": 0.25, "default": 1.5, "unit": "$" },
+        { "name": "other_var_per_unit", "label": "Other Variable S&A per Unit", "min": 0, "max": 20, "step": 0.25, "default": 0.5, "unit": "$" }
+      ],
+      "outputs": [
+        { "name": "commission_budget", "label": "Budgeted Commission ($)", "formula": "budget_units_sold * commission_per_unit", "precision": 0, "emphasis": true },
+        { "name": "shipping_budget", "label": "Budgeted Shipping ($)", "formula": "budget_units_sold * shipping_per_unit", "precision": 0 },
+        { "name": "total_variable_sa", "label": "Total Budgeted Variable S&A ($)", "formula": "commission_budget + shipping_budget + budget_units_sold * other_var_per_unit", "precision": 0, "emphasis": true }
+      ],
+      "chart": { "sweep": "budget_units_sold", "series": ["commission_budget", "shipping_budget", "total_variable_sa"], "xAxisLabel": "Budgeted Units Sold", "yAxisLabel": "Budgeted Variable S&A ($)" }
+    }
+  },
+  {
+    "topicId": "cmv0a29lu004m13ik4sj8sjc5",
+    "conceptIndex": 3,
+    "spec": {
+      "kind": "formula",
+      "title": "Cash Disbursements for S&A Expenses",
+      "caption": "Translate the accrual S&A budget into cash for the cash budget: subtract non-cash depreciation and amortization, then adjust for working-capital timing.",
+      "insight": "Budgeted S&A expense is not cash paid. Depreciation requires no cash outflow, a larger accrued liability means incurred-but-unpaid expense (less cash now), and a larger prepaid asset means cash paid ahead (more cash now).",
+      "params": [
+        { "name": "total_sa_expense", "label": "Total Budgeted S&A Expense", "min": 10000, "max": 500000, "step": 5000, "default": 400000, "unit": "$" },
+        { "name": "noncash_expense", "label": "Non-Cash Expense (depreciation/amort.)", "min": 0, "max": 50000, "step": 1000, "default": 30000, "unit": "$" },
+        { "name": "increase_accrued", "label": "Increase in Accrued S&A Liabilities", "min": 0, "max": 20000, "step": 1000, "default": 10000, "unit": "$" },
+        { "name": "increase_prepaid", "label": "Increase in Prepaid S&A Assets", "min": 0, "max": 20000, "step": 1000, "default": 5000, "unit": "$" }
+      ],
+      "outputs": [
+        { "name": "cash_before_wc", "label": "Expense Less Non-Cash ($)", "formula": "total_sa_expense - noncash_expense", "precision": 0 },
+        { "name": "cash_disbursements", "label": "Cash Disbursements for S&A ($)", "formula": "cash_before_wc - increase_accrued + increase_prepaid", "precision": 0, "emphasis": true }
+      ],
+      "chart": { "sweep": "total_sa_expense", "series": ["cash_before_wc", "cash_disbursements"], "xAxisLabel": "Total Budgeted S&A Expense ($)", "yAxisLabel": "Cash ($)" }
+    }
+  },
+  {
+    "topicId": "cmv0a29lu004m13ik4sj8sjc5",
+    "conceptIndex": 4,
+    "spec": {
+      "kind": "formula",
+      "title": "Flexible S&A Budgeting and Spending Control",
+      "caption": "Rebuild variable S&A at the actual sales volume while keeping fixed S&A unchanged, then compare the flexible budget with what was actually spent.",
+      "insight": "A flexible budget gives an apples-to-apples spending variance: variable costs are reset to actual volume, fixed costs are not. Discretionary fixed S&A is also the prime candidate for zero-based budgeting, justified from scratch by expected ROI.",
+      "params": [
+        { "name": "budget_units", "label": "Static Budget Units Sold", "min": 1000, "max": 100000, "step": 1000, "default": 50000, "unit": "units" },
+        { "name": "actual_units", "label": "Actual Units Sold", "min": 1000, "max": 100000, "step": 1000, "default": 60000, "unit": "units" },
+        { "name": "variable_per_unit", "label": "Variable S&A per Unit", "min": 0, "max": 20, "step": 0.5, "default": 3, "unit": "$" },
+        { "name": "fixed_sa", "label": "Fixed S&A (committed + discretionary)", "min": 0, "max": 500000, "step": 5000, "default": 300000, "unit": "$" },
+        { "name": "actual_sa", "label": "Actual S&A Spent", "min": 10000, "max": 800000, "step": 5000, "default": 490000, "unit": "$" }
+      ],
+      "outputs": [
+        { "name": "static_budget", "label": "Static Budget S&A ($)", "formula": "budget_units * variable_per_unit + fixed_sa", "precision": 0 },
+        { "name": "flexible_budget", "label": "Flexible Budget S&A ($)", "formula": "actual_units * variable_per_unit + fixed_sa", "precision": 0, "emphasis": true },
+        { "name": "spending_variance", "label": "Flexible minus Actual ($, + is favorable)", "formula": "flexible_budget - actual_sa", "precision": 0, "emphasis": true }
+      ],
+      "chart": { "sweep": "actual_units", "series": ["static_budget", "flexible_budget"], "xAxisLabel": "Actual Units Sold", "yAxisLabel": "S&A ($)" }
+    }
+  }
+]

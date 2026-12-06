@@ -1,0 +1,150 @@
+[
+  {
+    "topicId": "cmv0a2mnm008013ikccbodc4i",
+    "conceptIndex": 4,
+    "spec": {
+      "kind": "scenario",
+      "title": "FIFO Reveals Cost Spikes That Weighted-Average Smooths",
+      "caption": "Weighted-average blends the beginning cost per EUP with the current cost per EUP. See how much of a current-period price spike it hides when beginning inventory is large.",
+      "insight": "FIFO isolates current-period cost and is superior for evaluating current performance and cost control, while weighted-average is simpler when beginning inventory is stable and smooths spikes away.",
+      "params": [
+        { "name": "beg_cpu", "label": "Beginning Cost per EUP", "min": 1, "max": 100, "step": 1, "default": 20, "unit": "$" },
+        { "name": "current_cpu", "label": "Current Period Cost per EUP", "min": 1, "max": 100, "step": 1, "default": 30, "unit": "$" },
+        { "name": "beg_share", "label": "Beginning Share of Equivalent Units", "min": 0, "max": 80, "step": 5, "default": 50, "unit": "%" }
+      ],
+      "outputs": [
+        { "name": "fifo_cpu", "label": "FIFO Cost per EUP (Current Only)", "formula": "current_cpu", "precision": 2, "emphasis": true },
+        { "name": "wa_cpu", "label": "Weighted-Average Cost per EUP (Blended)", "formula": "beg_share / 100 * beg_cpu + (1 - beg_share / 100) * current_cpu", "precision": 2 },
+        { "name": "spike_hidden", "label": "Spike Hidden by Blending (FIFO - WA)", "formula": "current_cpu - (beg_share / 100 * beg_cpu + (1 - beg_share / 100) * current_cpu)", "precision": 2 }
+      ],
+      "scenarios": [
+        { "label": "Stable costs", "description": "Beginning and current costs are similar, so blending changes little and weighted-average simplicity costs nothing.", "changes": [{ "name": "beg_cpu", "value": 20 }, { "name": "current_cpu", "value": 21 }, { "name": "beg_share", "value": 30 }] },
+        { "label": "Raw-material price spike, large beginning WIP", "description": "Current cost jumps from $20 to $30 but half the EUP is beginning work, so weighted-average reports only $25 and hides half the spike.", "changes": [{ "name": "beg_cpu", "value": 20 }, { "name": "current_cpu", "value": 30 }, { "name": "beg_share", "value": 50 }] },
+        { "label": "Spike, small beginning WIP", "description": "With little beginning inventory, weighted-average is close to FIFO ($29 vs $30) and the distortion is small.", "changes": [{ "name": "beg_cpu", "value": 20 }, { "name": "current_cpu", "value": 30 }, { "name": "beg_share", "value": 10 }] }
+      ],
+      "chart": { "sweep": "current_cpu", "series": ["fifo_cpu", "wa_cpu"], "xAxisLabel": "Current Cost per EUP ($)", "yAxisLabel": "Reported Cost per EUP ($)" }
+    }
+  },
+  {
+    "topicId": "cmv0a2mnm008013ikccbodc4i",
+    "conceptIndex": 5,
+    "spec": {
+      "kind": "scenario",
+      "title": "Why CMA Tests Process Costing: Overstated Income Trap",
+      "caption": "Under rapidly rising costs, weighted-average understates cost of goods sold relative to FIFO. Quantify the income overstatement for units sold.",
+      "insight": "Accurate inventory valuation matters for GAAP reporting and economic reality: using weighted-average in hyperinflation artificially lowers COGS and overstates net income.",
+      "params": [
+        { "name": "units_sold", "label": "Units Sold (Transferred Out)", "min": 100, "max": 50000, "step": 500, "default": 8000, "unit": "units" },
+        { "name": "beg_cpu", "label": "Beginning (Old) Cost per EUP", "min": 1, "max": 100, "step": 1, "default": 10, "unit": "$" },
+        { "name": "current_cpu", "label": "Current Cost per EUP", "min": 1, "max": 100, "step": 1, "default": 20, "unit": "$" },
+        { "name": "beg_share", "label": "Beginning Share of Equivalent Units", "min": 0, "max": 80, "step": 5, "default": 50, "unit": "%" }
+      ],
+      "outputs": [
+        { "name": "fifo_cogs", "label": "COGS at Current (FIFO) Cost", "formula": "units_sold * current_cpu", "precision": 0 },
+        { "name": "wa_cogs", "label": "COGS at Weighted-Average Cost", "formula": "units_sold * (beg_share / 100 * beg_cpu + (1 - beg_share / 100) * current_cpu)", "precision": 0 },
+        { "name": "income_overstated", "label": "Income Overstated by Blending (FIFO COGS - WA COGS)", "formula": "fifo_cogs - wa_cogs", "precision": 0, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Stable prices", "description": "Old and current costs nearly match, so the method choice barely moves COGS or income.", "changes": [{ "name": "beg_cpu", "value": 20 }, { "name": "current_cpu", "value": 21 }, { "name": "beg_share", "value": 30 }] },
+        { "label": "Hyperinflation, large beginning WIP", "description": "Costs double while half the units are old work. Weighted-average COGS is far below current cost, overstating income by $40,000 on 8,000 units at defaults.", "changes": [{ "name": "beg_cpu", "value": 10 }, { "name": "current_cpu", "value": 20 }, { "name": "beg_share", "value": 50 }] },
+        { "label": "Price spike, small beginning WIP", "description": "A spike with little old inventory distorts income only slightly under weighted-average.", "changes": [{ "name": "beg_cpu", "value": 10 }, { "name": "current_cpu", "value": 20 }, { "name": "beg_share", "value": 10 }] }
+      ],
+      "chart": { "sweep": "current_cpu", "series": ["fifo_cogs", "wa_cogs", "income_overstated"], "xAxisLabel": "Current Cost per EUP ($)", "yAxisLabel": "COGS ($)" }
+    }
+  },
+  {
+    "topicId": "cmv0a2mnm008013ikccbodc4i",
+    "conceptIndex": 6,
+    "spec": {
+      "kind": "scenario",
+      "title": "Process Costing Connections: Job Order, Variances, Valuation",
+      "caption": "Continuous production leans hardest on EUP. See how the valuation gap from using old costs grows with ending WIP and cost increases.",
+      "insight": "Process costing is the continuous-production counterpart to job order costing (7.4), feeds standard-cost variance analysis (5.4), and accurate EUP is required for GAAP inventory valuation (1.4).",
+      "params": [
+        { "name": "ending_wip_eup", "label": "Ending WIP Equivalent Units", "min": 0, "max": 20000, "step": 100, "default": 1600, "unit": "EUP" },
+        { "name": "current_cpu", "label": "Current Cost per EUP", "min": 1, "max": 200, "step": 1, "default": 43, "unit": "$" },
+        { "name": "cost_increase", "label": "Cost Increase vs Beginning Cost", "min": 0, "max": 100, "step": 5, "default": 20, "unit": "%" }
+      ],
+      "outputs": [
+        { "name": "wip_value_current", "label": "Ending WIP Value at Current Cost", "formula": "ending_wip_eup * current_cpu", "precision": 0, "emphasis": true },
+        { "name": "valuation_gap", "label": "Understatement If Valued at Old Cost", "formula": "ending_wip_eup * current_cpu - ending_wip_eup * current_cpu / (1 + cost_increase / 100)", "precision": 0 }
+      ],
+      "scenarios": [
+        { "label": "Continuous refinery, rising costs", "description": "Large ending WIP in process and rising costs make EUP accuracy and current valuation material for the balance sheet.", "changes": [{ "name": "ending_wip_eup", "value": 1600 }, { "name": "current_cpu", "value": 43 }, { "name": "cost_increase", "value": 20 }] },
+        { "label": "Stable costs", "description": "With no cost increase the valuation gap is $0 regardless of WIP size; method precision matters less.", "changes": [{ "name": "ending_wip_eup", "value": 1600 }, { "name": "current_cpu", "value": 43 }, { "name": "cost_increase", "value": 0 }] },
+        { "label": "Discrete job shop (job order instead)", "description": "Low ending WIP under job order costing (7.4) makes process-costing EUP largely irrelevant; costs attach to specific jobs.", "changes": [{ "name": "ending_wip_eup", "value": 100 }, { "name": "current_cpu", "value": 43 }, { "name": "cost_increase", "value": 20 }] }
+      ],
+      "chart": { "sweep": "cost_increase", "series": ["wip_value_current", "valuation_gap"], "xAxisLabel": "Cost Increase vs Beginning (%)", "yAxisLabel": "$" }
+    }
+  },
+  {
+    "topicId": "cmv0a2mnm008013ikccbodc4i",
+    "conceptIndex": 7,
+    "spec": {
+      "kind": "formula",
+      "title": "Process Costing at a Petroleum Refinery",
+      "caption": "Crude flows continuously with no job number. Compute equivalent barrels, cost per barrel, and the cost left in partially cracked oil.",
+      "insight": "The refinery tracks total monthly cost, measures fully refined barrels and partially processed barrels, then assigns cost per equivalent barrel to finished product and ending WIP.",
+      "params": [
+        { "name": "completed_barrels", "label": "Barrels Fully Refined", "min": 100, "max": 100000, "step": 500, "default": 10000, "unit": "barrels" },
+        { "name": "in_process", "label": "Barrels Still in Process (Physical)", "min": 0, "max": 20000, "step": 500, "default": 2000, "unit": "barrels" },
+        { "name": "completion", "label": "In-Process Percent Complete", "min": 0, "max": 100, "step": 5, "default": 80, "unit": "%" },
+        { "name": "total_cost", "label": "Total Monthly Cost (Crude, Labour, Overhead)", "min": 1000, "max": 5000000, "step": 10000, "default": 500000, "unit": "$" }
+      ],
+      "outputs": [
+        { "name": "eup_barrels", "label": "Equivalent Barrels", "formula": "completed_barrels + in_process * completion / 100", "precision": 0 },
+        { "name": "cost_per_barrel", "label": "Cost per Equivalent Barrel", "formula": "total_cost / eup_barrels", "precision": 2, "emphasis": true },
+        { "name": "ending_wip_cost", "label": "Cost in Ending In-Process Barrels", "formula": "in_process * completion / 100 * cost_per_barrel", "precision": 0 }
+      ],
+      "chart": { "sweep": "completion", "series": ["cost_per_barrel", "ending_wip_cost"], "xAxisLabel": "In-Process Percent Complete (%)", "yAxisLabel": "$" }
+    }
+  },
+  {
+    "topicId": "cmw9m3kvq00kkxj9n02yd1wvn",
+    "conceptIndex": 0,
+    "spec": {
+      "kind": "formula",
+      "title": "Limiting Factor: Rank by CM per Scarce Resource",
+      "caption": "The bottleneck - machine hours, labour hours, space, materials, or cash - governs the mix. Product B earns more per scarce hour despite a lower unit CM.",
+      "insight": "Golden rule: rank by contribution margin per unit of the limiting factor, not per unit. Produce the highest CM-per-scarce-resource product first up to its demand, then allocate remaining capacity downward.",
+      "params": [
+        { "name": "cm_a", "label": "Product A Contribution Margin", "min": 30, "max": 50, "step": 1, "default": 50, "unit": "$/unit" },
+        { "name": "lh_a", "label": "Product A Hours per Unit", "min": 10, "max": 12, "step": 1, "default": 10, "unit": "hours" },
+        { "name": "cm_b", "label": "Product B Contribution Margin", "min": 30, "max": 40, "step": 1, "default": 30, "unit": "$/unit" },
+        { "name": "lh_b", "label": "Product B Hours per Unit", "min": 2, "max": 3, "step": 1, "default": 2, "unit": "hours" },
+        { "name": "avail_hours", "label": "Available Limiting-Factor Hours", "min": 100, "max": 5000, "step": 50, "default": 1000, "unit": "hours" },
+        { "name": "demand_b", "label": "Maximum Demand for Product B", "min": 0, "max": 1000, "step": 10, "default": 300, "unit": "units" }
+      ],
+      "outputs": [
+        { "name": "cm_per_hour_a", "label": "Product A CM per Hour", "formula": "cm_a / lh_a", "precision": 2 },
+        { "name": "cm_per_hour_b", "label": "Product B CM per Hour", "formula": "cm_b / lh_b", "precision": 2, "emphasis": true },
+        { "name": "total_cm_optimal", "label": "Total CM (B First, Then A with Remaining Hours)", "formula": "min(demand_b, avail_hours / lh_b) * cm_b + max(0, avail_hours - min(demand_b, avail_hours / lh_b) * lh_b) / lh_a * cm_a", "precision": 0 }
+      ],
+      "chart": { "sweep": "avail_hours", "series": ["cm_per_hour_a", "cm_per_hour_b"], "xAxisLabel": "Available Hours", "yAxisLabel": "CM per Hour ($)" }
+    }
+  },
+  {
+    "topicId": "cmw9m3kvq00kkxj9n02yd1wvn",
+    "conceptIndex": 1,
+    "spec": {
+      "kind": "formula",
+      "title": "Single-Constraint Product Mix Optimization Algorithm",
+      "caption": "Follow the eight steps: compute CM per limiting factor for each product, rank, allocate hours to the top product up to demand, then give the remainder to the next product.",
+      "insight": "At the defaults, B earns $15 per hour versus A's $5, so B is made first (300 units using 600 hours) and the remaining 400 hours go to A - never rank by the $50 unit CM of A.",
+      "params": [
+        { "name": "cm_a", "label": "Product A Unit CM", "min": 20, "max": 50, "step": 1, "default": 50, "unit": "$" },
+        { "name": "lh_a", "label": "Product A Hours per Unit", "min": 8, "max": 10, "step": 1, "default": 10, "unit": "hours" },
+        { "name": "cm_b", "label": "Product B Unit CM", "min": 25, "max": 40, "step": 1, "default": 30, "unit": "$" },
+        { "name": "lh_b", "label": "Product B Hours per Unit", "min": 2, "max": 3, "step": 1, "default": 2, "unit": "hours" },
+        { "name": "avail_hours", "label": "Available Hours", "min": 100, "max": 5000, "step": 50, "default": 1000, "unit": "hours" },
+        { "name": "demand_b", "label": "Maximum Demand for Top Product B", "min": 0, "max": 2000, "step": 10, "default": 300, "unit": "units" }
+      ],
+      "outputs": [
+        { "name": "cm_per_hour_b", "label": "Product B CM per Hour (Rank 1 at Defaults)", "formula": "cm_b / lh_b", "precision": 2, "emphasis": true },
+        { "name": "units_b", "label": "Units of B Allocated (Up to Demand)", "formula": "min(demand_b, avail_hours / lh_b)", "precision": 0 },
+        { "name": "total_cm", "label": "Total CM from Optimal Mix (B Then A)", "formula": "units_b * cm_b + max(0, avail_hours - units_b * lh_b) / lh_a * cm_a", "precision": 0 }
+      ],
+      "chart": { "sweep": "avail_hours", "series": ["units_b", "total_cm"], "xAxisLabel": "Available Hours", "yAxisLabel": "Units / $" }
+    }
+  }
+]

@@ -1,0 +1,393 @@
+﻿2.3 Time Value of Money (TVM)
+━━━━━━━━━━━━━━━━━━━━━━
+🟢 Learning Objective
+By the end of this topic, you will be able to:
+Explain the fundamental principle that a dollar received today is worth more than a dollar received in the future, and identify the three economic forces (opportunity cost, inflation, risk) that drive this principle.
+Calculate the Future Value (FV) and Present Value (PV) of single lump-sum cash flows using various compounding frequencies (annual, semi-annual, quarterly, continuous).
+Compute the present and future values of ordinary annuities and annuities due, correctly adjusting for the timing of cash flows (beginning vs. end of period).
+Evaluate perpetuities and growing perpetuities, understanding their critical role in terminal value calculations and stock valuation models.
+Recognize high-frequency CMA exam traps involving the confusion of ordinary annuities with annuities due, the failure to convert nominal rates to effective annual rates, and the misapplication of the growing perpetuity formula when the growth rate exceeds the discount rate.
+Duration: 22 minutes | Difficulty: [Hard]
+━━━━━━━━━━━━━━━━━━━━━━
+🟡 Concept Explanation
+What is this topic and why does it matter?
+You already know from Topic 2.1 that the objective of financial management is to maximize shareholder wealth, and from Topic 2.2 that capital markets price securities based on expected future cash flows. But how do we compare a cash flow received today to one received five years from now?
+The Time Value of Money (TVM) is the single most important concept in all of finance. It is the mathematical engine behind every valuation, every capital budgeting decision, every bond price, and every stock price. Without TVM, you cannot calculate Net Present Value (NPV), you cannot price a bond, and you cannot determine what a company is worth.
+💡 Analogy: The Seed and the TreeThink of $1,000 today as a seed. If you plant it (invest it) in fertile soil (a 10% return investment), it grows into a tree worth $1,100 after one year.
+A dollar today is worth more than a dollar tomorrow because the dollar today has the potential to grow. If someone offers you $1,000 today or $1,000 one year from now, you take the $1,000 today because you can invest it and have $1,100 in a year. The "time value" is the growth the seed would have experienced.
+Deep Dive: Why Money Has Time Value
+Three economic forces make a dollar today worth more than a dollar tomorrow:
+Opportunity Cost: Money received today can be invested to earn a return. Waiting means forgoing that return.
+Inflation: Over time, the purchasing power of money erodes. $100 today buys more groceries than $100 will buy in ten years.
+Risk (Uncertainty): There is always a chance the future payment will never arrive. Cash in hand is certain; a future promise is not.
+Concept: Compounding and Discounting
+These are the two fundamental operations of TVM, and they are mathematical inverses of each other.
+Compounding (Finding Future Value): Moving money forward in time. You multiply by the growth factor.
+Formula: FV = PV × (1 + r)^n
+Discounting (Finding Present Value): Moving money backward in time. You divide by the growth factor.
+Formula: PV = FV / (1 + r)^n
+Where:
+PV = Present Value (the value today)
+FV = Future Value (the value at some future date)
+r = Interest rate per period (also called the discount rate, required return, or cost of capital)
+n = Number of periods
+Concept: Annuities An annuity is a series of equal cash flows occurring at regular intervals. There are two critical types:
+Ordinary Annuity (Annuity in Arrears): Payments occur at the END of each period. This is the default assumption in finance (e.g., most bond coupon payments, most loan payments).
+Annuity Due: Payments occur at the BEGINNING of each period. (e.g., lease payments, rent, insurance premiums).
+🎯 Exam Trap: The "Annuity Due" IllusionThe CMA exam will describe a lease where payments are made "at the beginning of each year" and ask for the present value. Your instinct will be to use the ordinary annuity formula. Wrong. Because payments happen at the beginning, each payment earns one extra period of interest. You must multiply the ordinary annuity result by (1 + r).
+Concept: Perpetuities A perpetuity
+is an annuity that pays forever (infinite periods). The formula simplifies dramatically because the infinite series converges.
+Constant Perpetuity: PV = PMT / r
+Growing Perpetuity: PV = PMT₁ / (r - g)
+Where PMT₁ is the cash flow received at the end of the first period, and g is the constant growth rate.
+✅ Insight: The Growing Perpetuity ConstraintThe growing perpetuity formula only works if r > g. If g ≥ r, the present value is infinite (or undefined), which makes no economic sense. This formula is the foundation of the Gordon Growth Model (Topic 2.5) and terminal value calculations in DCF analysis.
+Concept: Compounding Frequency and Effective Annual Rate (EAR)
+Interest is not always compounded annually. It might be compounded semi-annually, quarterly, monthly, daily, or even continuously.
+Nominal Rate (APR): The stated annual rate before adjusting for compounding frequency.
+Effective Annual Rate (EAR): The true annual rate after accounting for intra-year compounding.
+Formula: EAR = (1 + r/m)^m - 1
+Where m = number of compounding periods per year.
+From a Managerial Decision-Making Perspective:
+Capital Budgeting: Every NPV calculation (Topic 4.2) is built on discounting future cash flows back to today using TVM.
+Bond Pricing: A bond's price is the PV of its coupon annuity plus the PV of its face value lump sum (Topic 2.4).
+Stock Valuation: The Dividend Discount Model values a stock as the PV of a growing perpetuity of dividends (Topic 2.5).
+Loan Amortization: Understanding how much of each loan payment goes toward interest vs. principal reduction.
+Why the CMA Tests This Foundation:
+TVM is not just a formula to memorize; it is the language of corporate finance. A common real-world trap is a manager who compares a $1 million investment today to $1.5 million in revenue five years from now without discounting, concluding it's a "50% return" when the actual present value might show a loss.
+This topic directly connects to:
+Bond Valuation (2.4): Bond pricing is the PV of an annuity (coupons) + PV of a lump sum (par value).
+Stock Valuation (2.5): The Gordon Growth Model is a growing perpetuity.
+Cost of Capital (3.1): The discount rate used in TVM is the WACC.
+NPV & IRR (4.2, 4.3): Capital budgeting is entirely built on TVM.
+Lease vs. Buy (3.6): Lease payments are annuities due.
+━━━━━━━━━━━━━━━━━━━━━━
+🔵 Core Framework / Formula / Logic
+Complete TVM Formula Matrix
+Concept
+Formula
+When to Use
+Key Variable Notes
+Future Value (Single Sum)
+FV = PV × (1 + r)^n
+Growing a lump sum forward in time.
+r = rate per period; n = number of periods.
+Present Value (Single Sum)
+PV = FV / (1 + r)^n
+Discounting a future lump sum back to today.
+Higher r or higher n = Lower PV.
+FV of Ordinary Annuity
+FV = PMT × [((1+r)^n - 1) / r]
+Equal payments at the END of each period.
+Payments are at period-end.
+PV of Ordinary Annuity
+PV = PMT × [1 - (1+r)^(-n)) / r]
+Equal payments at the END of each period.
+This is used for bond coupons and standard loans.
+PV of Annuity Due
+PV = PMT × [1 - (1+r)^(-n)) / r] × (1 + r)
+Equal payments at the BEGINNING of each period.
+Multiply ordinary annuity by (1+r).
+PV of Perpetuity
+PV = PMT / r
+Equal payments that continue forever.
+No "n" variable.
+PV of Growing Perpetuity
+PV = PMT₁ / (r - g)
+Payments that grow at rate g forever.
+Requires r > g. PMT₁ is next period's payment.
+Effective Annual Rate (EAR)
+EAR = (1 + r/m)^m - 1
+Converting nominal rate to true annual rate.
+m = compounding periods per year.
+Annuity Timing Visualization
+Ordinary Annuity (payments at END of period):
+Time:     0          1         2         3
+|---------|---------|---------|
+Cash Flow:     $100      $100      $100
+Annuity Due (payments at BEGINNING of period):
+Time:     0         1         2         3
+|---------|---------|---------|
+Cash Flow: $100     $100      $100
+Critical Insight: In an annuity due, each payment is received one period earlier than in an ordinary annuity. Therefore, each payment has one extra period to earn interest. Annuity Due Value = Ordinary Annuity Value × (1 + r).
+Compounding Frequency Matrix
+Compounding Frequency
+Periods per Year (m)
+Rate per Period
+Example: 12% Nominal Rate
+Annual
+1
+12%
+12% per year
+Semi-Annual
+2
+6%
+6% every 6 months
+Quarterly
+4
+3%
+3% every 3 months
+Monthly
+12
+1%
+1% every month
+Continuous
+∞
+Use e^(r×n)
+e^(0.12) = 1.1275
+EAR Comparison (12% Nominal Rate):
+Frequency
+EAR Calculation
+EAR Result
+Annual
+(1 + 0.12/1)^1 - 1
+12.00%
+Semi-Annual
+(1 + 0.12/2)^2 - 1
+12.36%
+Quarterly
+(1 + 0.12/4)^4 - 1
+12.55%
+Monthly
+(1 + 0.12/12)^12 - 1
+12.68%
+Continuous
+e^0.12 - 1
+12.75%
+Key Insight: More frequent compounding always produces a higher EAR. The borrower pays more; the lender earns more.
+Diagnostic Reasoning Table: TVM Patterns
+Observation
+Interpretation
+Action
+PV is very small relative to FV
+High discount rate or long time horizon.
+Check if the discount rate reflects the true risk of the cash flow.
+Annuity Due PV > Ordinary Annuity PV
+Payments are received earlier, earning more interest.
+Always check if the problem says "beginning of period" or "immediately."
+Growing perpetuity gives negative PV
+Growth rate (g) exceeds discount rate (r).
+The model is invalid. Re-evaluate assumptions; r must exceed g.
+EAR > Nominal Rate
+Intra-year compounding is occurring.
+Use EAR for annual comparisons; use periodic rate for multi-period calculations.
+Memory Aid: "FV Multiply, PV Divide"
+Moving money forward in time? Multiply by (1+r)^n.
+Moving money backward in time? Divide by (1+r)^n.
+Annuity Due? Multiply the ordinary annuity answer by (1+r).
+Perpetuity? Drop the "n." Just PMT / r.
+Growing? Subtract g from r in the denominator. And r MUST be bigger than g.
+Exam Logic Shortcuts:
+If the question says "beginning of the year," "immediately," or "in advance," it is an Annuity Due.
+If the question says "forever," "in perpetuity," or "no maturity," use the Perpetuity formula.
+If the question gives a nominal rate and a compounding frequency, calculate the EAR before doing any annual comparison.
+Rule of 72: To estimate how many years it takes to double an investment: Years ≈ 72 / Interest Rate. (e.g., at 8%, money doubles in ~9 years).
+━━━━━━━━━━━━━━━━━━━━━━
+🟣 Worked Example (Very Important)
+Scenario: Apex Manufacturing is evaluating a financing arrangement with a bank. The bank offers a $500,000 loan with the following terms:
+Interest rate: 10% per year, compounded semi-annually.
+Repayment: Equal annual payments at the end of each year for 5 years.
+Additionally, Apex is considering investing $100,000 today in a project that will pay $25,000 per year forever, growing at 3% per year.
+Required:
+Calculate the Effective Annual Rate (EAR) of the loan.
+Calculate the annual payment amount for the 5-year loan.
+Calculate the Present Value of the growing perpetuity investment. Should Apex invest if the required return is 12%?
+Step-by-Step Solution
+Step 1: Calculate the EAR The nominal rate is 10%, compounded semi-annually (m = 2).
+EAR = (1 + 0.10/2)^2 - 1
+EAR = (1.05)^2 - 1
+EAR = 1.1025 - 1 = 10.25%
+Note: The EAR (10.25%) is higher than the nominal rate (10%) because of semi-annual compounding.
+Step 2: Calculate the Annual Loan Payment This is an ordinary annuity (payments at end of year). We need to find PMT given PV = $500,000, r = 10.25% (EAR), n = 5.
+PV of Ordinary Annuity = PMT × [1 - (1+r)^(-n)] / r
+$500,000 = PMT × [1 - (1.1025)^(-5)] / 0.1025
+First, calculate (1.1025)^(-5): (1.1025)^5 = 1.6289 (1.1025)^(-5) = 1 / 1.6289 = 0.6139
+PV Annuity Factor = [1 - 0.6139] / 0.1025 = 0.3861 / 0.1025 = 3.7668
+PMT = $500,000 / 3.7668 = $132,738 per year
+Note: We used the EAR (10.25%) because payments are annual. If payments were semi-annual, we would use the periodic rate (5%) and n = 10.
+Step 3: Calculate the Growing Perpetuity PV PMT₁ = $25,000 (first payment, received one year from now) g = 3% (growth rate) r = 12% (required return)
+PV = PMT₁ / (r - g) = $25,000 / (0.12 - 0.03) = $25,000 / 0.09 = $277,778
+Investment Decision: The project costs $100,000 today and has a PV of $277,778. Since PV ($277,778) > Cost ($100,000), the NPV is positive ($177,778). Apex should invest.
+🎯 Exam Trap: The "PMT₀ vs PMT₁" TrapIn the growing perpetuity formula, PMT₁ is the payment received at the end of the first period (one year from now). If the problem says "the company just paid a dividend of $25,000," that is PMT₀. You must calculate PMT₁ = PMT₀ × (1+g) = $25,000 × 1.03 = $25,750 before plugging into the formula. Always check whether the given cash flow is "today's" payment or "next year's" payment.
+✅ Key Takeaway: TVM requires you to match the compounding frequency to the payment frequency. Semi-annual compounding with annual payments means you must convert to EAR first. Never mix periodic rates with annual payment schedules.
+━━━━━━━━━━━━━━━━━━━━━━
+🔴 Common Mistakes
+❌ Mistake
+✅ Correction
+Why It Happens
+Using the nominal rate for annual calculations when compounding is more frequent.
+Convert to EAR first: EAR = (1 + r/m)^m - 1.
+Forgetting that "10% compounded semi-annually" is not the same as "10% compounded annually."
+Treating "beginning of period" payments as an ordinary annuity.
+If payments are at the beginning, multiply the ordinary annuity result by (1 + r).
+Defaulting to the ordinary annuity formula without checking the timing language.
+Using PMT₀ instead of PMT₁ in the growing perpetuity formula.
+If the problem gives today's payment, multiply by (1+g) to get next period's payment.
+Confusing "just paid" (PMT₀) with "will pay next year" (PMT₁).
+Applying the growing perpetuity formula when g > r.
+The formula is invalid if g ≥ r. The PV would be infinite, which is not economically meaningful.
+Not checking the constraint that r must exceed g.
+Discounting an annuity due as if it were an ordinary annuity.
+Annuity Due PV = Ordinary Annuity PV × (1 + r). Each payment is one period closer to today.
+Forgetting that "lease payments" and "rent" are typically paid in advance.
+Using annual "n" with a semi-annual rate.
+If rate is semi-annual, n must be in semi-annual periods (e.g., 5 years = 10 periods).
+Mismatching the rate period with the number of periods.
+━━━━━━━━━━━━━━━━━━━━━━
+🟠 Exam Strategy & Tips
+CMA questions on TVM will test your ability to select the correct formula, adjust for compounding frequency, and identify annuity timing. Many questions are word problems that require you to extract PV, FV, PMT, r, and n from a narrative.
+If you see this phrasing, think this:
+Exam Phrasing
+What It's Really Asking
+Your Answer
+"Payments at the end of each year"
+Ordinary Annuity
+Use standard annuity formula.
+"Payments at the beginning of each year" or "immediately"
+Annuity Due
+Use ordinary annuity × (1 + r).
+"Compounded semi-annually" with annual payments
+Convert to EAR first
+EAR = (1 + r/2)^2 - 1, then use EAR.
+"Continues forever" or "in perpetuity"
+Perpetuity
+PV = PMT / r. No "n" variable.
+"Grows at X% per year forever"
+Growing Perpetuity
+PV = PMT₁ / (r - g). Check that r > g.
+"Just paid a dividend of $X"
+PMT₀ given
+Calculate PMT₁ = PMT₀ × (1+g) before using growing perpetuity.
+"What is the most you should pay today?"
+Present Value
+Discount all future cash flows back to today.
+"How much will you have in X years?"
+Future Value
+Compound the cash flows forward.
+Computation Shortcuts:
+The (1+r) Shortcut: Annuity Due = Ordinary Annuity × (1+r). This is the only adjustment needed.
+The Rule of 72: Years to double ≈ 72 / rate. At 6%, money doubles in ~12 years. At 12%, ~6 years.
+The Perpetuity Check: If the answer to a perpetuity question seems "too large," check if you accidentally used the annuity formula with a very large "n."
+Elimination Strategy:
+If a question asks for the PV of a perpetuity and an answer choice includes an "n" variable in the formula, eliminate it.
+If a growing perpetuity question has g > r and an answer choice gives a positive finite number, eliminate it. The model is invalid.
+If a question specifies "beginning of period" payments and an answer choice uses the ordinary annuity formula without the (1+r) adjustment, eliminate it.
+Time Management: When reading a TVM problem, immediately write down: PV = ?, FV = ?, PMT = ?, r = ?, n = ?. Fill in what you know. The unknown is what you solve for. This prevents you from getting lost in the narrative.
+Most Students Fail Because They:
+Forget to convert nominal rates to EAR when compounding frequency differs from payment frequency.
+Default to ordinary annuity when the problem clearly states "beginning of period."
+Use PMT₀ instead of PMT₁ in growing perpetuity calculations.
+Mix up the rate period (e.g., using a monthly rate with annual "n").
+━━━━━━━━━━━━━━━━━━━━━━
+🧠 Memory Aids & Shortcuts
+The Direction Rule: "Forward = Multiply. Backward = Divide." (FV multiplies by (1+r)^n; PV divides by (1+r)^n).
+The Annuity Due Mantra: "Beginning of period? Add one more (1+r)."
+The Perpetuity Formula: "Payment over Rate. No 'n' in sight." (PV = PMT / r).
+The Growing Perpetuity Check: "r must beat g, or the formula is dead." (r > g required).
+The EAR Trigger: "If it says 'compounded' more than once a year, calculate EAR before anything else."
+Managerial Shortcut:
+Need to compare two investments with different compounding? Calculate EAR for both.
+Valuing a stock with constant dividend growth? Growing Perpetuity.
+Pricing a standard bond? PV of Annuity (coupons) + PV of Lump Sum (par).
+Lease payment at the start of the month? Annuity Due.
+━━━━━━━━━━━━━━━━━━━━━━
+🟢 Quick Check (Self-Test)
+Q1 (Conceptual): A company invests $10,000 today at an annual interest rate of 8%, compounded annually. What will the investment be worth in 5 years? A) $14,000 B) $14,693 C) $15,000 D) $13,605
+✅ Answer: B Explanation: FV = PV × (1 + r)^n = $10,000 × (1.08)^5 = $10,000 × 1.4693 = $14,693. This is a straightforward future value calculation for a single lump sum.
+Q2 (Scenario/Application): A lease requires payments of $12,000 at the beginning of each year for 4 years. If the discount rate is 10%, what is the present value of the lease payments? A) $38,038 B) $41,842 C) $34,580 D) $48,000
+✅ Answer: B Explanation: This is an annuity due (payments at the beginning). First, calculate the ordinary annuity PV: PV Ordinary = $12,000 × [1 - (1.10)^(-4)] / 0.10 = $12,000 × 3.1699 = $38,038. Then adjust for annuity due: PV Due = $38,038 × (1.10) = $41,842.
+Q3 (Managerial Interpretation): A project will generate $50,000 per year forever, starting one year from now. If the required return is 12%, what is the maximum amount a company should pay for this project today? A) $50,000 B) $416,667 C) $500,000 D) $600,000
+✅ Answer: B Explanation: This is a perpetuity. PV = PMT / r = $50,000 / 0.12 = $416,667. This is the maximum the company should pay today; paying more would result in a negative NPV.
+Q4 (Scenario/Application): A stock just paid a dividend of $3.00 (D₀). Dividends are expected to grow at 5% per year forever. If the required return is 12%, what is the stock's intrinsic value? A) $42.86 B) $45.00 C) $25.00 D) $47.25
+✅ Answer: B Explanation: This is a growing perpetuity. The formula uses PMT₁ (next year's dividend), not PMT₀ (today's dividend). D₁ = D₀ × (1 + g) = $3.00 × 1.05 = $3.15. PV = D₁ / (r - g) = $3.15 / (0.12 - 0.05) = $3.15 / 0.07 = $45.00. Note: If you mistakenly used D₀ = $3.00, you would get $42.86 (Answer A), which is the classic trap.
+Q5 (Mini-Essay/TBS Style): Apex Corp is offered two investment options. Option A pays $100,000 at the end of Year 5. Option B pays $20,000 at the end of each year for 5 years. The discount rate is 10% for both. Which option has a higher present value, and by how much?
+✅ Model Answer:
+Option A (Single Sum): PV = $100,000 / (1.10)^5 = $100,000 / 1.6105 = $62,092.
+Option B (Ordinary Annuity): PV = $20,000 × [1 - (1.10)^(-5)] / 0.10 = $20,000 × 3.7908 = $75,816.
+Comparison: Option B has a higher present value by $75,816 - $62,092 = $13,724. Even though both options pay a total of $100,000 in nominal terms, Option B pays the money earlier, allowing it to earn more interest over time. This demonstrates the core principle of TVM: earlier cash flows are more valuable.
+━━━━━━━━━━━━━━━━━━━━━━
+🟣 Scenario-Based Application
+Scenario: TechGrow Inc. is evaluating a new manufacturing facility. The project requires an immediate investment of $2,000,000. The facility will generate $400,000 in net cash flow at the end of each year for 8 years. At the end of Year 8, the facility can be sold for an estimated $500,000 (salvage value). TechGrow's cost of capital is 12%, compounded quarterly.
+The CFO wants to know:
+What is the Effective Annual Rate (EAR) of the cost of capital?
+What is the Net Present Value (NPV) of the project?
+If the cash flows were received at the beginning of each year instead of the end, how would the NPV change?
+Managerial Analysis & Decision Impact:
+Step 1: Calculate EAR Nominal rate = 12%, compounded quarterly (m = 4). EAR = (1 + 0.12/4)^4 - 1 = (1.03)^4 - 1 = 1.1255 - 1 = 12.55%.
+Impact: The true annual cost of capital is 12.55%, not 12%. Using 12% would overstate the project's NPV.
+Step 2: Calculate NPV Using EAR = 12.55%, n = 8.
+PV of the annuity (Years 1-8 cash flows): PV Annuity = $400,000 × [1 - (1.1255)^(-8)] / 0.1255 (1.1255)^8 = 2.5785 (1.1255)^(-8) = 0.3878 PV Factor = [1 - 0.3878] / 0.1255 = 0.6122 / 0.1255 = 4.8781 PV Annuity = $400,000 × 4.8781 = $1,951,240
+PV of the salvage value (Year 8 lump sum): PV Salvage = $500,000 / (1.1255)^8 = $500,000 / 2.5785 = $193,910
+Total PV of inflows: $1,951,240 + $193,910 = $2,145,150
+NPV: $2,145,150 - $2,000,000 = $145,150
+Decision: NPV is positive. The project creates value and should be accepted.
+Step 3: Beginning-of-Year Cash Flows (Annuity Due) If cash flows are received at the beginning of each year, the annuity becomes an annuity due. PV Annuity Due = $1,951,240 × (1.1255) = $2,196,121
+New Total PV = $2,196,121 + $193,910 = $2,390,031 New NPV = $2,390,031 - $2,000,000 = $390,031
+Impact: Receiving cash flows one period earlier increases NPV by $244,881 ($390,031 - $145,150). This demonstrates the significant value of earlier cash receipt.
+Diagnostic Table
+Scenario Variable
+End-of-Year (Ordinary)
+Beginning-of-Year (Annuity Due)
+Difference
+PV of Annual Cash Flows
+$1,951,240
+$2,196,121
++$244,881
+PV of Salvage Value
+$193,910
+$193,910
+$0 (unchanged)
+Total PV of Inflows
+$2,145,150
+$2,390,031
++$244,881
+NPV
+$145,150
+$390,031
++$244,881
+Recommended Actions:
+Accept the Project: The NPV is positive under both timing scenarios. The project creates shareholder value.
+Negotiate Payment Timing: If possible, structure customer contracts to receive payments at the beginning of the year (annuity due). This alone adds $244,881 in present value.
+Use the Correct Discount Rate: Always use the EAR (12.55%) when cash flows are annual. Using the nominal 12% would overstate NPV and potentially lead to accepting a value-destroying project.
+This integrated analysis ensures that TechGrow makes capital allocation decisions based on the true time value of money, not nominal approximations.
+━━━━━━━━━━━━━━━━━━━━━━
+🟢 Final Summary Table
+Concept
+Key Point
+Formula / Logic
+Exam Trap
+Future Value (FV)
+Growing money forward in time.
+FV = PV × (1 + r)^n
+Forgetting to compound for the correct number of periods.
+Present Value (PV)
+Discounting money back to today.
+PV = FV / (1 + r)^n
+Using the wrong discount rate (must match risk and timing).
+Ordinary Annuity
+Equal payments at the END of each period.
+PV = PMT × [1 - (1+r)^(-n)] / r
+Assuming all annuities are ordinary; check for "beginning" language.
+Annuity Due
+Equal payments at the BEGINNING of each period.
+PV Due = PV Ordinary × (1 + r)
+Forgetting the (1+r) adjustment.
+Perpetuity
+Equal payments forever.
+PV = PMT / r
+Trying to use "n" in the formula.
+Growing Perpetuity
+Payments grow at rate g forever.
+PV = PMT₁ / (r - g)
+Using PMT₀ instead of PMT₁; not checking that r > g.
+EAR
+True annual rate with intra-year compounding.
+EAR = (1 + r/m)^m - 1
+Using nominal rate when compounding is more frequent than annually.
+Rule of 72
+Quick estimate of doubling time.
+Years ≈ 72 / Interest Rate
+Only an approximation; not exact for very high or low rates.
+Compounding Frequency
+More frequent compounding = higher EAR.
+Semi-annual, quarterly, monthly, continuous.
+Mixing periodic rates with annual "n" values.

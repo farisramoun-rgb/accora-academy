@@ -1,0 +1,142 @@
+[
+  {
+    "topicId": "cmv0a202i002613ikba2cx75p",
+    "conceptIndex": 5,
+    "spec": {
+      "kind": "formula",
+      "title": "Managerial View: Lease Liabilities, Covenants and Leverage",
+      "caption": "Add a lease liability to existing debt and watch pro-forma leverage. Model covenant headroom before signing, and remember lease-vs-buy still turns on NPV, tax shields and flexibility.",
+      "insight": "Capitalizing leases increases reported debt and can breach leverage covenants, so model pro-forma ratios and negotiate carve-outs. Short-term and low-value exemptions preserve flexibility without balance-sheet impact.",
+      "params": [
+        { "name": "existing_debt", "label": "Existing Debt", "min": 0, "max": 1000000, "step": 25000, "default": 400000, "unit": "$" },
+        { "name": "equity", "label": "Shareholders' Equity", "min": 10000, "max": 1000000, "step": 25000, "default": 500000, "unit": "$" },
+        { "name": "total_assets", "label": "Total Assets", "min": 10000, "max": 2000000, "step": 25000, "default": 1000000, "unit": "$" },
+        { "name": "lease_liability", "label": "New Lease Liability (PV)", "min": 0, "max": 800000, "step": 10000, "default": 200000, "unit": "$" }
+      ],
+      "outputs": [
+        { "name": "debt_to_equity", "label": "Pro-Forma Debt / Equity", "formula": "(existing_debt + lease_liability) / equity", "precision": 2, "emphasis": true },
+        { "name": "debt_to_assets", "label": "Pro-Forma Debt / Assets", "formula": "(existing_debt + lease_liability) / total_assets", "precision": 2, "emphasis": true }
+      ],
+      "chart": { "sweep": "lease_liability", "series": ["debt_to_equity", "debt_to_assets"], "xAxisLabel": "New Lease Liability ($)", "yAxisLabel": "Leverage Ratio", "samples": 21 }
+    }
+  },
+  {
+    "topicId": "cmv0a202i002613ikba2cx75p",
+    "conceptIndex": 6,
+    "spec": {
+      "kind": "scenario",
+      "title": "Why the CMA Tests Lease Accounting: Substance Over Bright Lines",
+      "caption": "Structuring a lease just under a bright-line threshold may win a label but not change the economics. See the leverage that capitalization puts on the table.",
+      "insight": "Management accountants must translate lease accounting into covenant management and capital allocation. Engineering classification without assessing economic substance can lead to covenant breaches or restatements.",
+      "params": [
+        { "name": "fair_value", "label": "Fair Value of Asset", "min": 10000, "max": 1000000, "step": 10000, "default": 300000, "unit": "$" },
+        { "name": "pv_pct_fair", "label": "PV of Payments (% of Fair Value)", "min": 10, "max": 110, "step": 5, "default": 89, "unit": "%" },
+        { "name": "existing_debt", "label": "Existing Debt", "min": 0, "max": 1000000, "step": 25000, "default": 400000, "unit": "$" },
+        { "name": "equity", "label": "Shareholders' Equity", "min": 10000, "max": 1000000, "step": 25000, "default": 500000, "unit": "$" }
+      ],
+      "outputs": [
+        { "name": "lease_pv", "label": "PV of Lease Payments", "formula": "fair_value * pv_pct_fair / 100", "precision": 0, "emphasis": true },
+        { "name": "debt_to_equity", "label": "Pro-Forma Debt / Equity if Capitalized", "formula": "(existing_debt + lease_pv) / equity", "precision": 2, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Engineered to 89% of fair value", "description": "Payments are tuned just below the 90% substantially-all line to chase operating treatment. The obligation is still economically debt-like; assess substance, covenants and disclosure, not only the form.", "changes": [{ "name": "pv_pct_fair", "value": 89 }] },
+        { "label": "Transparent capitalization + carve-out", "description": "Capitalize at 95% of fair value, model the leverage effect pro-forma, and negotiate a lease-liability carve-out in the covenant before signing. Links to budgeting, performance management and internal controls.", "changes": [{ "name": "pv_pct_fair", "value": 95 }] },
+        { "label": "Short-term flexibility", "description": "Use a lease of 12 months or less and take the available exemption where appropriate: no ROU asset or liability and operating flexibility, modeled here as no capitalized PV.", "changes": [{ "name": "pv_pct_fair", "value": 10 }] }
+      ],
+      "chart": { "sweep": "pv_pct_fair", "series": ["debt_to_equity"], "xAxisLabel": "PV (% of Fair Value)", "yAxisLabel": "Pro-Forma Debt / Equity", "samples": 21 }
+    }
+  },
+  {
+    "topicId": "cmv0a1vw8001613ikablazc56",
+    "conceptIndex": 0,
+    "spec": {
+      "kind": "formula",
+      "title": "Deep Dive: Why Current vs. Long-Term Classification Matters",
+      "caption": "Current liabilities are due within one year or the operating cycle, whichever is longer. Move obligations into current liabilities and watch working capital and the current ratio.",
+      "insight": "The current/long-term split drives working capital, the current ratio and covenant tests, and signals refinancing risk to investors and creditors. Misclassification can trigger technical defaults.",
+      "params": [
+        { "name": "current_assets", "label": "Current Assets", "min": 10000, "max": 2000000, "step": 25000, "default": 600000, "unit": "$" },
+        { "name": "current_liab", "label": "Current Liabilities", "min": 10000, "max": 1500000, "step": 25000, "default": 300000, "unit": "$" },
+        { "name": "longterm_liab", "label": "Long-Term Liabilities", "min": 0, "max": 2000000, "step": 25000, "default": 500000, "unit": "$" }
+      ],
+      "outputs": [
+        { "name": "working_capital", "label": "Working Capital (CA - CL)", "formula": "current_assets - current_liab", "precision": 0, "emphasis": true },
+        { "name": "current_ratio", "label": "Current Ratio (CA / CL)", "formula": "current_assets / current_liab", "precision": 2, "emphasis": true }
+      ],
+      "chart": { "sweep": "current_liab", "series": ["current_ratio", "working_capital"], "xAxisLabel": "Current Liabilities ($)", "yAxisLabel": "Ratio / Working Capital", "samples": 21 }
+    }
+  },
+  {
+    "topicId": "cmv0a1vw8001613ikablazc56",
+    "conceptIndex": 1,
+    "spec": {
+      "kind": "scenario",
+      "title": "Current vs. Long-Term Liability Classification",
+      "caption": "A $500,000 note due in 18 months is long-term; the $100,000 due within 12 months is current. With intent and ability to refinance long-term, the whole note may stay long-term.",
+      "insight": "Classify by expected settlement within the operating cycle or one year, whichever is longer. The refinancing exception needs both intent and ability, evidenced before issuance of the statements.",
+      "params": [
+        { "name": "total_note", "label": "Total Note Payable", "min": 50000, "max": 2000000, "step": 25000, "default": 500000, "unit": "$" },
+        { "name": "classified_current", "label": "Portion Classified Current", "min": 0, "max": 1000000, "step": 10000, "default": 100000, "unit": "$" },
+        { "name": "current_assets", "label": "Current Assets", "min": 10000, "max": 2000000, "step": 25000, "default": 600000, "unit": "$" },
+        { "name": "other_current_liab", "label": "Other Current Liabilities", "min": 10000, "max": 1000000, "step": 25000, "default": 200000, "unit": "$" }
+      ],
+      "outputs": [
+        { "name": "longterm_portion", "label": "Long-Term Portion of Note", "formula": "total_note - classified_current", "precision": 0, "emphasis": true },
+        { "name": "current_ratio", "label": "Current Ratio", "formula": "current_assets / (other_current_liab + classified_current)", "precision": 2, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "All due in 18 months", "description": "Entire $500,000 is settled beyond one year, so the entire note is long-term and no portion is current.", "changes": [{ "name": "classified_current", "value": 0 }] },
+        { "label": "$100,000 due within 12 months", "description": "Reclassify the current portion: $100,000 current and $400,000 long-term. Current liabilities include payables, accruals, short-term debt, current maturities and unearned revenue to be earned within the period.", "changes": [{ "name": "classified_current", "value": 100000 }] },
+        { "label": "Refinanced long-term (intent + ability)", "description": "Management intends to refinance and demonstrates ability through a post-balance-sheet agreement or financing arranged before the balance sheet date, so the entire amount may remain long-term.", "changes": [{ "name": "classified_current", "value": 0 }] }
+      ],
+      "chart": { "sweep": "classified_current", "series": ["current_ratio", "longterm_portion"], "xAxisLabel": "Portion Classified Current ($)", "yAxisLabel": "Current Ratio / Long-Term Portion", "samples": 21 }
+    }
+  },
+  {
+    "topicId": "cmv0a1vw8001613ikablazc56",
+    "conceptIndex": 2,
+    "spec": {
+      "kind": "scenario",
+      "title": "Contingencies and Probability Thresholds (ASC 450)",
+      "caption": "A lawsuit with damages estimated at $1-3 million and a best estimate of $2 million. The accounting follows probability: probable and estimable means accrue; reasonably possible means disclose; remote means no action.",
+      "insight": "Under U.S. GAAP, recognize a contingent loss only when it is probable and reasonably estimable. Reasonably possible losses are disclosed, and remote losses require no action.",
+      "params": [
+        { "name": "probability_pct", "label": "Probability of Loss", "min": 1, "max": 99, "step": 1, "default": 70, "unit": "%" },
+        { "name": "best_estimate", "label": "Best Estimate of Loss", "min": 10000, "max": 10000000, "step": 50000, "default": 2000000, "unit": "$" },
+        { "name": "range_width", "label": "Range Width (High minus Low)", "min": 0, "max": 5000000, "step": 50000, "default": 2000000, "unit": "$" }
+      ],
+      "outputs": [
+        { "name": "expected_exposure", "label": "Probability-Weighted Exposure", "formula": "best_estimate * probability_pct / 100", "precision": 0, "emphasis": true },
+        { "name": "accrual_if_probable", "label": "Accrual if Probable & Estimable", "formula": "best_estimate", "precision": 0 }
+      ],
+      "scenarios": [
+        { "label": "70%: probable, accrue $2m", "description": "Loss is probable (likely to occur) and the best estimate in the $1-3 million range is $2 million. Accrue $2 million.", "changes": [{ "name": "probability_pct", "value": 70 }] },
+        { "label": "40%: reasonably possible, disclose", "description": "More than remote but less than probable. Do not accrue; disclose the nature of the contingency and the range of loss.", "changes": [{ "name": "probability_pct", "value": 40 }] },
+        { "label": "10%: remote, no action", "description": "Only a slight chance of loss. Remote contingencies require no accrual and no disclosure under ASC 450.", "changes": [{ "name": "probability_pct", "value": 10 }] }
+      ],
+      "chart": { "sweep": "probability_pct", "series": ["expected_exposure"], "xAxisLabel": "Probability of Loss (%)", "yAxisLabel": "Probability-Weighted Exposure ($)", "samples": 21 }
+    }
+  },
+  {
+    "topicId": "cmv0a1vw8001613ikablazc56",
+    "conceptIndex": 3,
+    "spec": {
+      "kind": "formula",
+      "title": "Warranty Liabilities: Accrue at Sale",
+      "caption": "Matching principle: recognize warranty expense in the period of sale. Example: 10,000 units at $100 with historical warranty cost of 3% of sales gives a $30,000 accrual.",
+      "insight": "Estimate warranty cost as a percentage of sales, by specific identification, or by probability-weighted expected value. Claims paid then reduce the liability, which is current if expected within a year.",
+      "params": [
+        { "name": "units_sold", "label": "Units Sold", "min": 100, "max": 100000, "step": 100, "default": 10000, "unit": "units" },
+        { "name": "price_per_unit", "label": "Price per Unit", "min": 10, "max": 1000, "step": 10, "default": 100, "unit": "$" },
+        { "name": "warranty_pct", "label": "Historical Warranty Cost", "min": 0, "max": 20, "step": 0.5, "default": 3, "unit": "% of sales" },
+        { "name": "claims_paid", "label": "Claims Paid This Period", "min": 0, "max": 200000, "step": 1000, "default": 12000, "unit": "$" }
+      ],
+      "outputs": [
+        { "name": "sales", "label": "Sales Revenue", "formula": "units_sold * price_per_unit", "precision": 0 },
+        { "name": "warranty_expense", "label": "Warranty Expense Accrued at Sale", "formula": "sales * warranty_pct / 100", "precision": 0, "emphasis": true },
+        { "name": "liability_remaining", "label": "Warranty Liability After Claims Paid", "formula": "warranty_expense - claims_paid", "precision": 0, "emphasis": true }
+      ],
+      "chart": { "sweep": "warranty_pct", "series": ["warranty_expense"], "xAxisLabel": "Warranty Cost (% of Sales)", "yAxisLabel": "Warranty Accrual ($)", "samples": 21 }
+    }
+  }
+]

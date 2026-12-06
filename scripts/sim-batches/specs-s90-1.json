@@ -1,0 +1,137 @@
+[
+  {
+    "topicId": "cmw9m3z1u00o8xj9nzp9ycwt3",
+    "conceptIndex": 0,
+    "spec": {
+      "kind": "formula",
+      "title": "Holding Period Return: Price Change PLUS Income",
+      "caption": "HPR has two sources — capital gain and cash income. Forgetting the income is the classic trap.",
+      "insight": "A stock bought at $100, sold at $100, that paid a $5 dividend returned 5%, not 0%. Dividends and coupons are returns too — the exam punishes price-only calculations.",
+      "params": [
+        { "name": "begin_price", "label": "Beginning Price", "min": 1, "max": 1000, "step": 0.5, "default": 100, "unit": "$" },
+        { "name": "end_price", "label": "Ending Price", "min": 0, "max": 1000, "step": 0.5, "default": 100, "unit": "$" },
+        { "name": "dividend", "label": "Income Received (Div/Coupon)", "min": 0, "max": 100, "step": 0.25, "default": 5, "unit": "$" }
+      ],
+      "outputs": [
+        { "name": "capital_gain_pct", "label": "Capital Gain %", "formula": "(end_price - begin_price) / max(1, begin_price) * 100", "precision": 2 },
+        { "name": "income_yield_pct", "label": "Income Yield %", "formula": "dividend / max(1, begin_price) * 100", "precision": 2 },
+        { "name": "hpr_pct", "label": "Holding Period Return", "formula": "(end_price - begin_price + dividend) / max(1, begin_price) * 100", "precision": 2, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "The price-only trap", "description": "Flat price, $5 dividend: HPR is 5%, not the distractor 0%.", "changes": [{ "name": "begin_price", "value": 100 }, { "name": "end_price", "value": 100 }, { "name": "dividend", "value": 5 }] },
+        { "label": "Gain plus income", "description": "$100 to $110 with a $3 dividend: 13% total return.", "changes": [{ "name": "end_price", "value": 110 }, { "name": "dividend", "value": 3 }] },
+        { "label": "Income cushions a loss", "description": "Price falls $10 but pays $12: net HPR is +2%.", "changes": [{ "name": "end_price", "value": 90 }, { "name": "dividend", "value": 12 }] }
+      ],
+      "chart": { "sweep": "dividend", "series": ["hpr_pct"], "xAxisLabel": "Income Received ($)", "yAxisLabel": "HPR (%)", "samples": 40 }
+    }
+  },
+  {
+    "topicId": "cmw9m3z1u00o8xj9nzp9ycwt3",
+    "conceptIndex": 1,
+    "spec": {
+      "kind": "formula",
+      "title": "Expected Return: The Probability-Weighted Center",
+      "caption": "Boom 20% x 30%, Normal 50% x 10%, Recession 30% x -5% — and probabilities that must sum to 100%.",
+      "insight": "Expected return is the long-run average if you replayed the investment thousands of times. If probabilities don't sum to 1.0, a scenario is missing or frequencies are being misread as probabilities.",
+      "params": [
+        { "name": "prob_boom", "label": "P(Boom)", "min": 0, "max": 100, "step": 5, "default": 20, "unit": "%" },
+        { "name": "ret_boom", "label": "Return in Boom", "min": -50, "max": 100, "step": 1, "default": 30, "unit": "%" },
+        { "name": "prob_normal", "label": "P(Normal)", "min": 0, "max": 100, "step": 5, "default": 50, "unit": "%" },
+        { "name": "ret_normal", "label": "Return in Normal", "min": -50, "max": 100, "step": 1, "default": 10, "unit": "%" },
+        { "name": "prob_recession", "label": "P(Recession)", "min": 0, "max": 100, "step": 5, "default": 30, "unit": "%" },
+        { "name": "ret_recession", "label": "Return in Recession", "min": -50, "max": 100, "step": 1, "default": -5, "unit": "%" }
+      ],
+      "outputs": [
+        { "name": "prob_sum", "label": "Probability Sum (Must = 100)", "formula": "prob_boom + prob_normal + prob_recession", "precision": 0 },
+        { "name": "expected_return", "label": "Expected Return", "formula": "(prob_boom * ret_boom + prob_normal * ret_normal + prob_recession * ret_recession) / 100", "precision": 2, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Textbook distribution", "description": "20/50/30 probabilities on +30/+10/-5: expected return 9.5%.", "changes": [{ "name": "prob_boom", "value": 20 }, { "name": "ret_boom", "value": 30 }, { "name": "prob_normal", "value": 50 }, { "name": "ret_normal", "value": 10 }, { "name": "prob_recession", "value": 30 }, { "name": "ret_recession", "value": -5 }] },
+        { "label": "Boom-heavy outlook", "description": "40% boom probability lifts expected return to ~11%.", "changes": [{ "name": "prob_boom", "value": 40 }, { "name": "prob_normal", "value": 40 }, { "name": "prob_recession", "value": 20 }] },
+        { "label": "Recession-heavy", "description": "60% recession probability drags expectation to ~3%.", "changes": [{ "name": "prob_boom", "value": 10 }, { "name": "prob_normal", "value": 30 }, { "name": "prob_recession", "value": 60 }] }
+      ],
+      "chart": { "sweep": "prob_boom", "series": ["expected_return"], "xAxisLabel": "P(Boom) (%)", "yAxisLabel": "Expected Return (%)", "samples": 21 }
+    }
+  },
+  {
+    "topicId": "cmw9m3z1u00o8xj9nzp9ycwt3",
+    "conceptIndex": 2,
+    "spec": {
+      "kind": "formula",
+      "title": "Standard Deviation: How Spread Out Is the Return?",
+      "caption": "An expected return alone is meaningless — 10% could mean exactly 10% or +50%/-40%.",
+      "insight": "Variance and standard deviation measure spread around the expected return: tight clustering (low SD) is safe, wild dispersion (high SD) is risky. Same scenarios, same probabilities — wildly different danger.",
+      "params": [
+        { "name": "prob_boom", "label": "P(Boom)", "min": 0, "max": 100, "step": 5, "default": 20, "unit": "%" },
+        { "name": "ret_boom", "label": "Return in Boom", "min": -80, "max": 150, "step": 1, "default": 30, "unit": "%" },
+        { "name": "prob_normal", "label": "P(Normal)", "min": 0, "max": 100, "step": 5, "default": 50, "unit": "%" },
+        { "name": "ret_normal", "label": "Return in Normal", "min": -80, "max": 150, "step": 1, "default": 10, "unit": "%" },
+        { "name": "prob_recession", "label": "P(Recession)", "min": 0, "max": 100, "step": 5, "default": 30, "unit": "%" },
+        { "name": "ret_recession", "label": "Return in Recession", "min": -80, "max": 150, "step": 1, "default": -5, "unit": "%" }
+      ],
+      "outputs": [
+        { "name": "expected_return", "label": "Expected Return", "formula": "(prob_boom * ret_boom + prob_normal * ret_normal + prob_recession * ret_recession) / 100", "precision": 2 },
+        { "name": "variance", "label": "Variance", "formula": "prob_boom / 100 * pow(ret_boom - expected_return, 2) + prob_normal / 100 * pow(ret_normal - expected_return, 2) + prob_recession / 100 * pow(ret_recession - expected_return, 2)", "precision": 1 },
+        { "name": "std_dev", "label": "Standard Deviation", "formula": "sqrt(max(0, prob_boom / 100 * pow(ret_boom - expected_return, 2) + prob_normal / 100 * pow(ret_normal - expected_return, 2) + prob_recession / 100 * pow(ret_recession - expected_return, 2)))", "precision": 2, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Textbook spread", "description": "+30/+10/-5 with 20/50/30 odds: SD ≈ 12.1%.", "changes": [{ "name": "ret_boom", "value": 30 }, { "name": "ret_normal", "value": 10 }, { "name": "ret_recession", "value": -5 }] },
+        { "label": "Tight outcomes", "description": "+12/+10/+8: SD collapses to ~1.4% — near-certain ~9.8%.", "changes": [{ "name": "ret_boom", "value": 12 }, { "name": "ret_normal", "value": 10 }, { "name": "ret_recession", "value": 8 }] },
+        { "label": "Wild ride", "description": "+50/+10/-40: similar ballpark expectation, SD ≈ 32%.", "changes": [{ "name": "ret_boom", "value": 50 }, { "name": "ret_recession", "value": -40 }] }
+      ],
+      "chart": { "sweep": "ret_boom", "series": ["std_dev"], "xAxisLabel": "Boom Return (%)", "yAxisLabel": "Std Deviation (%)", "samples": 40 }
+    }
+  },
+  {
+    "topicId": "cmw9m3z1u00o8xj9nzp9ycwt3",
+    "conceptIndex": 3,
+    "spec": {
+      "kind": "formula",
+      "title": "Arithmetic vs Geometric: What You Actually Kept",
+      "caption": "Volatility drags the compound (geometric) return below the simple average — wealth grew at the geometric rate.",
+      "insight": "Arithmetic mean estimates next year; geometric mean measures actual wealth growth and is always lower for volatile assets. And the price-only trap: $100 to $100 with a $5 dividend is a 5% return, not 0%.",
+      "params": [
+        { "name": "ret_y1", "label": "Year 1 Return", "min": -90, "max": 200, "step": 1, "default": 20, "unit": "%" },
+        { "name": "ret_y2", "label": "Year 2 Return", "min": -90, "max": 200, "step": 1, "default": -10, "unit": "%" },
+        { "name": "ret_y3", "label": "Year 3 Return", "min": -90, "max": 200, "step": 1, "default": 5, "unit": "%" }
+      ],
+      "outputs": [
+        { "name": "arithmetic_mean", "label": "Arithmetic Mean", "formula": "(ret_y1 + ret_y2 + ret_y3) / 3", "precision": 2 },
+        { "name": "geometric_mean", "label": "Geometric Mean (Wealth Growth)", "formula": "(pow((1 + ret_y1 / 100) * (1 + ret_y2 / 100) * (1 + ret_y3 / 100), 1 / 3) - 1) * 100", "precision": 2, "emphasis": true },
+        { "name": "volatility_drag", "label": "Volatility Drag (Arith - Geo)", "formula": "(ret_y1 + ret_y2 + ret_y3) / 3 - (pow((1 + ret_y1 / 100) * (1 + ret_y2 / 100) * (1 + ret_y3 / 100), 1 / 3) - 1) * 100", "precision": 2, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "The $5 dividend case", "description": "Flat price, 5% income: the '0% return' distractor is arithmetically wrong.", "changes": [{ "name": "ret_y1", "value": 5 }, { "name": "ret_y2", "value": 5 }, { "name": "ret_y3", "value": 5 }] },
+        { "label": "Steady performer", "description": "10/10/10: arithmetic and geometric coincide at 10%.", "changes": [{ "name": "ret_y1", "value": 10 }, { "name": "ret_y2", "value": 10 }, { "name": "ret_y3", "value": 10 }] },
+        { "label": "Crash and recovery", "description": "+50/-40/+50 averages 20% arithmetically but compounds at only ~10.5%.", "changes": [{ "name": "ret_y1", "value": 50 }, { "name": "ret_y2", "value": -40 }, { "name": "ret_y3", "value": 50 }] }
+      ],
+      "chart": { "sweep": "ret_y2", "series": ["arithmetic_mean", "geometric_mean"], "xAxisLabel": "Year 2 Return (%)", "yAxisLabel": "Average Return (%)", "samples": 40 }
+    }
+  },
+  {
+    "topicId": "cmw9m3z1u00o8xj9nzp9ycwt3",
+    "conceptIndex": 4,
+    "spec": {
+      "kind": "formula",
+      "title": "Hurdles, Risk, and Honest Averages",
+      "caption": "Expected return sets the hurdle; standard deviation sizes the risk; arithmetic-vs-geometric tells you if 'averages' flatter reality.",
+      "insight": "If a project's IRR (Topic 4.3) trails the investor's expected return, deploy capital elsewhere. Compare a new asset's SD against the existing portfolio before adding it. And when reported 'average returns' look heroic, check the geometric mean — volatility inflates the arithmetic story.",
+      "params": [
+        { "name": "project_irr_pct", "label": "Project IRR", "min": 0, "max": 50, "step": 0.5, "default": 12, "unit": "%" },
+        { "name": "hurdle_pct", "label": "Expected Return Hurdle", "min": 1, "max": 40, "step": 0.5, "default": 10, "unit": "%" },
+        { "name": "portfolio_sd", "label": "Existing Portfolio SD", "min": 1, "max": 50, "step": 0.5, "default": 8, "unit": "%" },
+        { "name": "new_asset_sd", "label": "New Asset SD", "min": 1, "max": 80, "step": 0.5, "default": 15, "unit": "%" }
+      ],
+      "outputs": [
+        { "name": "hurdle_margin", "label": "IRR - Hurdle Margin (pp)", "formula": "project_irr_pct - hurdle_pct", "precision": 1, "emphasis": true },
+        { "name": "risk_multiple", "label": "New Asset Risk Multiple", "formula": "new_asset_sd / max(1, portfolio_sd)", "precision": 2, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Clears the hurdle", "description": "12% IRR vs 10% expectation: +2pp margin, deploy the capital.", "changes": [{ "name": "project_irr_pct", "value": 12 }, { "name": "hurdle_pct", "value": 10 }] },
+        { "label": "Below hurdle", "description": "8% IRR trails the 10% expected return: capital earns more elsewhere.", "changes": [{ "name": "project_irr_pct", "value": 8 }] },
+        { "label": "Risk reality check", "description": "New asset is 3.75x as volatile as the portfolio — expect reported averages to flatter.", "changes": [{ "name": "portfolio_sd", "value": 8 }, { "name": "new_asset_sd", "value": 30 }] }
+      ],
+      "chart": { "sweep": "hurdle_pct", "series": ["hurdle_margin"], "xAxisLabel": "Expected Return Hurdle (%)", "yAxisLabel": "IRR - Hurdle (pp)", "samples": 40 }
+    }
+  }
+]

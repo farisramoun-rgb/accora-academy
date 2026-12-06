@@ -1,0 +1,340 @@
+﻿6.1 Risk Analysis Fundamentals
+━━━━━━━━━━━━━━━━━━━━━━
+🟢 Learning Objective
+By the end of this topic, you will be able to:
+Define risk in the context of corporate finance and distinguish it from uncertainty based on the measurability of probabilities.
+Differentiate between business risk (operating risk) and financial risk, identifying the primary drivers and financial statement impacts of each.
+Explain the relationship between operating leverage and business risk, and financial leverage and financial risk, using the Degree of Operating Leverage (DOL) and Degree of Financial Leverage (DFL).
+Evaluate how a company's total risk profile influences its optimal capital structure, applying the principle that high business risk should be offset by low financial risk.
+Recognize high-frequency CMA exam traps involving the confusion of business and financial risk, the misattribution of debt to business risk, and the failure to understand the multiplicative nature of total risk (DCL = DOL × DFL).
+Duration: 18 minutes | Difficulty: [Medium]
+━━━━━━━━━━━━━━━━━━━━━━
+🟡 Concept Explanation
+What is this topic and why does it matter?
+You already know from Topic 3.2 how leverage magnifies returns, and from Topic 4.5 how sensitivity analysis tests the robustness of a project's NPV. But before a company can calculate a risk-adjusted discount rate or design a capital structure, it must answer a fundamental question: "How risky is this business, and how much additional risk are we adding through our financing choices?"
+Risk Analysis Fundamentals provides the vocabulary and the mathematical framework to dissect a company's total risk profile into its two core components: Business Risk and Financial Risk. Understanding this distinction is critical because management can control financial risk, but it can only mitigate (not eliminate) business risk.
+💡 Analogy: Driving a Car on a Mountain RoadThink of a company as a car driving along a winding mountain road.
+Business Risk is the condition of the road, the weather, the steepness of the cliffs, and the inherent handling of the car. You cannot control the weather or the cliffs; they are inherent to the environment and the vehicle's design.
+Financial Risk is the speed at which you choose to drive and whether you are carrying fragile, uninsured cargo in the trunk. You have complete control over this.
+If the road is incredibly dangerous (High Business Risk), a smart driver will drive slowly and carefully (Low Financial Risk). If the road is a straight, paved highway (Low Business Risk), the driver can afford to drive faster and carry more cargo (High Financial Risk).
+Deep Dive: Risk vs. Uncertainty
+In strict economic theory (Frank Knight's framework), there is a distinction between risk and uncertainty:
+Risk: The future outcome is unknown, but the probability distribution of possible outcomes is known or can be estimated (e.g., rolling a die, actuarial life tables, historical sales volatility). Risk can be quantified, priced, and insured.
+Uncertainty: The future outcome is unknown, and the probabilities cannot be estimated because there is no historical data or precedent (e.g., launching a completely unprecedented technology, the economic impact of a novel global pandemic). Uncertainty cannot be easily quantified or insured.
+Note for the CMA Exam: While the theoretical distinction exists, the CMA exam frequently uses the terms "risk" and "uncertainty" interchangeably in the context of capital budgeting and decision analysis, focusing primarily on quantifiable risk (variance, standard deviation, probabilities).
+Concept: Business Risk (Operating Risk)
+Business risk is the risk inherent in the company's operations assuming it has zero debt. It is the uncertainty regarding the company's ability to generate operating income (EBIT).
+Business risk is driven by:
+Sales Volatility: How unpredictable is customer demand? (e.g., Luxury goods have high sales volatility; basic groceries have low sales volatility).
+Price Volatility: How much control does the company have over its selling prices? (e.g., Commodity producers are price takers; patented pharmaceuticals are price makers).
+Input Cost Volatility: How unpredictable are the costs of raw materials and labor?
+Operating Leverage: The proportion of fixed costs to variable costs. High fixed costs mean high operating leverage, which magnifies the impact of sales changes on EBIT.
+Measurement: Business risk is measured by the volatility of EBIT (Operating Income) and quantified by the Degree of Operating Leverage (DOL).
+Concept: Financial Risk
+Financial risk is the additional risk placed on common shareholders as a direct result of using debt (or preferred stock) to finance the company's assets. It is the uncertainty regarding the company's ability to meet its fixed financial obligations (interest and principal payments) and the resulting volatility of Earnings Per Share (EPS).
+Financial risk is driven by:
+Debt-to-Equity Ratio: The proportion of debt in the capital structure.
+Interest Coverage: The ability of EBIT to cover interest expenses.
+Financial Leverage: The use of fixed-cost financing, which magnifies the impact of EBIT changes on EPS.
+Measurement: Financial risk is measured by the volatility of EPS (or ROE) and quantified by the Degree of Financial Leverage (DFL).
+Concept: Total Risk
+Total risk is the combined effect of business risk and financial risk. It represents the total volatility of the returns flowing to the common shareholders.
+Formula: Degree of Combined Leverage (DCL) = DOL × DFL
+Because the relationship is multiplicative, a company with high business risk (high DOL) and high financial risk (high DFL) will have an explosively high total risk (massive DCL). This is why the golden rule of capital structure is: High business risk must be offset by low financial risk.
+🎯 Exam Trap: The "Debt Causes Business Risk" TrapThe CMA exam will describe a company taking on massive debt and ask what type of risk has increased. Students sometimes select "Business Risk." Wrong. Taking on debt increases Financial Risk. Business risk is determined by the asset side of the balance sheet (operations, industry, cost structure). Financial risk is determined by the liabilities and equity side of the balance sheet (capital structure).
+✅ Insight: The Offset Principle Nature abhors a vacuum, and corporate finance abhors uncompensated risk.
+Utilities and Grocery Stores: Low business risk (stable demand, predictable cash flows). Therefore, they can safely take on high financial risk (high debt loads) to lower their WACC and boost ROE.
+Tech Startups and Airlines: High business risk (volatile demand, rapid obsolescence, high fixed operating costs). Therefore, they must maintain low financial risk (low debt, high equity) to survive industry downturns without facing bankruptcy.
+From a Managerial Decision-Making Perspective:
+Capital Structure Design: The CFO must assess the company's business risk before issuing debt. Taking on debt during a cyclical downturn in a high-business-risk industry can trigger financial distress.
+Cost of Capital: Investors demand a higher return (cost of equity) for bearing high total risk. If management unnecessarily increases financial risk, the cost of equity will rise, potentially offsetting the tax shield benefits of the debt.
+Strategic M&A: When acquiring a company, the acquirer must evaluate the target's business risk. If the target is in a volatile industry, funding the acquisition with debt is highly dangerous.
+━━━━━━━━━━━━━━━━━━━━━━
+🔵 Core Framework / Formula / Logic
+Risk Component Matrix
+Feature
+Business Risk (Operating Risk)
+Financial Risk
+Definition
+Uncertainty regarding operating income (EBIT).
+Additional uncertainty regarding EPS due to debt.
+Source
+Asset side of the balance sheet (Operations).
+Liabilities/Equity side (Capital Structure).
+Primary Drivers
+Demand volatility, input costs, competition, operating leverage.
+Interest obligations, debt covenants, financial leverage.
+Financial Metric
+Volatility of EBIT
+Volatility of EPS (or Net Income)
+Leverage Measure
+Degree of Operating Leverage (DOL)
+Degree of Financial Leverage (DFL)
+Management Control
+Low (Inherent to the industry/business model).
+High (Management chooses the debt/equity mix).
+The Leverage Multiplier Framework (Quantifying Risk)
+Metric
+Formula
+What It Measures
+DOL
+% Δ EBIT / % Δ Salesor Contribution Margin / EBIT
+Business Risk. How a 1% change in sales magnifies into a change in EBIT.
+DFL
+% Δ EPS / % Δ EBITor EBIT / (EBIT - Interest)
+Financial Risk. How a 1% change in EBIT magnifies into a change in EPS.
+DCL
+% Δ EPS / % Δ Salesor DOL × DFL
+Total Risk. How a 1% change in sales magnifies into a change in EPS.
+The Risk-Capital Structure Matching Matrix
+Business Risk Profile
+Industry Examples
+Optimal Financial Risk (Capital Structure)
+Rationale
+Low Business Risk
+Utilities, Consumer Staples, Grocery Stores
+High Financial Risk (High Debt / Low Equity)
+Stable EBIT can easily cover fixed interest payments. Debt lowers WACC.
+Moderate Business Risk
+Manufacturing, Retail, Healthcare
+Moderate Financial Risk (Balanced Debt/Equity)
+Target the industry average debt-to-equity ratio.
+High Business Risk
+Tech Startups, Airlines, Biotech, Luxury Goods
+Low Financial Risk (Low Debt / High Equity)
+Volatile EBIT cannot reliably cover fixed interest. High debt risks bankruptcy.
+Diagnostic Reasoning Table: Risk Patterns
+Observation
+Interpretation
+Action
+DOL is 4.0; DFL is 1.0.
+High business risk, zero financial risk.
+Typical of an early-stage, equity-funded company with high fixed R&D costs.
+DOL is 1.2; DFL is 3.5.
+Low business risk, high financial risk.
+Typical of a mature utility or real estate investment trust (REIT).
+DOL is 3.0; DFL is 3.0.
+Extreme total risk (DCL = 9.0).
+Danger zone. A 10% drop in sales will cause a 90% drop in EPS. Restructure debt immediately.
+Company operates in a highly cyclical industry but has a 70% debt ratio.
+Severe mismatch between business and financial risk.
+High probability of financial distress during the next economic downturn.
+Memory Aid: "EBIT vs. EPS"
+Business Risk stops at EBIT (Operating Income). It's about the business.
+Financial Risk starts below EBIT and flows to EPS (Earnings Per Share). It's about the financing.
+Exam Logic Shortcuts:
+If a question asks what increases when a company issues bonds, the answer is Financial Risk (and DFL). It does not change Business Risk (DOL).
+If a question asks what increases when a company automates its factory (replacing variable labor with fixed depreciation), the answer is Business Risk (and DOL).
+Total risk (DCL) is multiplicative (DOL × DFL), not additive.
+If a company has high operating leverage, it must maintain low financial leverage to survive.
+━━━━━━━━━━━━━━━━━━━━━━
+🟣 Worked Example (Very Important)
+Scenario: Apex Manufacturing and Zenith Services are two companies with identical base sales of $1,000,000 and identical EBIT of $200,000. However, their cost structures and capital structures are vastly different.
+Apex Manufacturing (High Operating Leverage, Zero Debt):
+Sales: $1,000,000
+Variable Costs: $400,000
+Fixed Operating Costs: $400,000
+Interest Expense: $0
+Zenith Services (Low Operating Leverage, High Debt):
+Sales: $1,000,000
+Variable Costs: $700,000
+Fixed Operating Costs: $100,000
+Interest Expense: $150,000
+A sudden economic recession causes sales to drop by 20% for both companies.
+Required:
+Calculate the DOL, DFL, and DCL for both companies at the base level.
+Calculate the new EBIT and EBT (Earnings Before Tax) after the 20% sales drop.
+Analyze how business risk and financial risk impacted each company.
+Step-by-Step Solution
+Step 1: Calculate Leverage Metrics at Base Level
+Metric
+Apex Manufacturing
+Zenith Services
+Contribution Margin (Sales - VC)
+$1,000k - $400k = $600,000
+$1,000k - $700k = $300,000
+EBIT (CM - Fixed Op. Costs)
+$600k - $400k = $200,000
+$300k - $100k = $200,000
+DOL (CM / EBIT)
+$600k / $200k = 3.0
+$300k / $200k = 1.5
+EBT (EBIT - Interest)
+$200k - $0 = $200,000
+$200k - $150k = $50,000
+DFL (EBIT / EBT)
+$200k / $200k = 1.0
+$200k / $50k = 4.0
+DCL (DOL × DFL)
+3.0 × 1.0 = 3.0
+1.5 × 4.0 = 6.0
+Observation: Apex has high business risk (DOL 3.0) but zero financial risk. Zenith has low business risk (DOL 1.5) but high financial risk (DFL 4.0). Zenith's total risk (DCL 6.0) is double that of Apex.
+Step 2: Impact of a 20% Sales Drop New Sales = $1,000,000 × 0.80 = $800,000.
+Apex Manufacturing:
+New VC = $400,000 × 0.80 = $320,000
+New CM = $800,000 - $320,000 = $480,000
+New EBIT = $480,000 - $400,000 (Fixed) = $80,000
+New EBT = $80,000 - $0 (Interest) = $80,000
+Check: Sales dropped 20%. DOL is 3.0. EBIT should drop 60% (20% × 3.0). $200k - 60% = $80k. ✓
+Zenith Services:
+New VC = $700,000 × 0.80 = $560,000
+New CM = $800,000 - $560,000 = $240,000
+New EBIT = $240,000 - $100,000 (Fixed) = $140,000
+New EBT = $140,000 - $150,000 (Interest) = -$10,000 (LOSS)
+Check: Sales dropped 20%. DCL is 6.0. EBT/EPS should drop 120% (20% × 6.0). $50k - 120% = -$10k. ✓
+Step 3: Analysis
+Apex (High Business Risk): The high fixed operating costs caused EBIT to plummet by 60% (from $200k to $80k). However, because Apex has no debt, the bottom line (EBT) only dropped by 60%. The company remains profitable.
+Zenith (High Financial Risk): The low fixed operating costs protected EBIT, which only dropped by 30% (from $200k to $140k). However, the massive fixed interest expense ($150k) acted as a guillotine. The 30% drop in EBIT was magnified by the DFL of 4.0, pushing the company into a net loss of $10,000.
+🎯 Exam Trap: The "EBIT Protection" IllusionStudents might look at Zenith and think, "Their EBIT only dropped 30%, while Apex's dropped 60%. Zenith is safer!" Wrong. EBIT only measures business risk. Shareholders care about EPS (which flows from EBT). Zenith's financial risk wiped out their equity value, turning a moderate operating downturn into a net loss.
+✅ Key Takeaway: Business risk dictates the volatility of EBIT. Financial risk dictates the volatility of EPS. A 20% drop in sales destroyed Zenith's profitability not because of its operations, but because of its capital structure.
+━━━━━━━━━━━━━━━━━━━━━━
+🔴 Common Mistakes
+❌ Mistake
+✅ Correction
+Why It Happens
+Believing that issuing debt increases business risk.
+Issuing debt increases financial risk. Business risk is driven by operations and assets.
+Confusing the asset side of the balance sheet with the liability side.
+Believing that automating a factory (increasing fixed costs) increases financial risk.
+Increasing fixed operating costs increases business risk (Operating Leverage).
+Confusing fixed operating costs (rent, depreciation) with fixed financial costs (interest).
+Adding DOL and DFL to find total risk.
+Total risk (DCL) is multiplicative: DCL = DOL × DFL.
+Treating leverage metrics as additive percentages rather than multipliers.
+Assuming all risk is inherently bad and should be minimized.
+Risk is the source of return. The goal is to manage and price risk, not eliminate it.
+A natural human aversion to uncertainty.
+Recommending high debt for a high-business-risk company.
+High business risk must be offset by low financial risk (low debt).
+Ignoring the "Offset Principle" of capital structure design.
+━━━━━━━━━━━━━━━━━━━━━━
+🟠 Exam Strategy & Tips
+CMA questions on risk fundamentals will test your ability to classify risks as business or financial, calculate leverage multipliers, and apply the offset principle to capital structure decisions.
+If you see this phrasing, think this:
+Exam Phrasing
+What It's Really Asking
+Your Answer
+"Variability of operating income (EBIT)"
+Identify the risk type.
+Business Risk.
+"Variability of earnings per share (EPS)"
+Identify the risk type.
+Financial Risk (or Total Risk, if business risk is also present).
+"The company takes on a new $10M bank loan."
+Impact on risk profile.
+Increases Financial Risk (and DFL).
+"The company signs a 10-year non-cancelable lease for a new factory."
+Impact on risk profile.
+Increases Business Risk (and DOL) due to higher fixed operating costs.
+"The company operates in a highly cyclical, volatile industry."
+Capital structure recommendation.
+Maintain low debt (Low Financial Risk) to offset High Business Risk.
+Computation Shortcuts:
+DOL Shortcut: Contribution Margin / EBIT.
+DFL Shortcut: EBIT / (EBIT - Interest). (If preferred stock exists, use EBIT / [EBIT - Interest - (Pref Div / (1-T))]).
+DCL Shortcut: Contribution Margin / (EBIT - Interest) OR DOL × DFL.
+The Multiplier Rule: If Sales drop by X%, EBIT drops by (X% × DOL), and EPS drops by (X% × DCL).
+Elimination Strategy:
+If an answer choice claims that taking on debt increases the Degree of Operating Leverage (DOL), eliminate it immediately.
+If a scenario describes a company with highly volatile sales (high business risk) and an answer choice recommends funding it with 80% debt, eliminate it.
+If an answer choice calculates DCL by adding DOL and DFL, eliminate it.
+━━━━━━━━━━━━━━━━━━━━━━
+🧠 Memory Aids & Shortcuts
+The Balance Sheet Rule: "Assets drive Business Risk. Liabilities drive Financial Risk."
+The Income Statement Rule: "EBIT is the Business. EPS is the Financial."
+The Offset Principle: "Nature balances the scales. High operating risk demands low financial risk."
+The Leverage Chain: "Sales → (DOL) → EBIT → (DFL) → EPS. DCL is the whole chain."
+Managerial Shortcut:
+Need to measure the risk of the factory/operations? Calculate DOL.
+Need to measure the risk of the capital structure? Calculate DFL.
+Need to know how a recession will impact the bottom line? Calculate DCL.
+━━━━━━━━━━━━━━━━━━━━━━
+🟢 Quick Check (Self-Test)
+Q1 (Conceptual): Which of the following actions will directly increase a company's business risk without affecting its financial risk? A) Issuing $50 million in new corporate bonds to fund expansion. B) Signing a long-term, fixed-price contract for raw materials. C) Automating the manufacturing process, replacing hourly variable labor with salaried technicians and fixed depreciation. D) Paying off a large portion of existing bank debt using retained earnings.
+✅ Answer: C Explanation: Business risk is driven by operating leverage (the mix of fixed and variable operating costs). Automating the factory increases fixed operating costs (depreciation, salaries) and decreases variable costs (hourly labor). This increases the Degree of Operating Leverage (DOL), thereby increasing business risk. Option A increases financial risk. Option B actually decreases business risk by locking in input costs. Option D decreases financial risk.
+Q2 (Scenario/Application): Company X has a Degree of Operating Leverage (DOL) of 2.5 and a Degree of Financial Leverage (DFL) of 2.0. If the company experiences a 10% decline in sales volume, what will be the expected percentage change in its Earnings Per Share (EPS)? A) -20.0% B) -25.0% C) -45.0% D) -50.0%
+✅ Answer: D Explanation: The Degree of Combined Leverage (DCL) measures the total sensitivity of EPS to changes in sales. DCL = DOL × DFL = 2.5 × 2.0 = 5.0. A 10% decline in sales will result in a 50% decline in EPS (10% × 5.0 = 50%). Because it is a decline, the change is -50.0%.
+Q3 (Managerial Interpretation): A publicly traded utility company provides essential electricity to a major metropolitan area. Its demand is highly stable, regulated, and predictable regardless of economic conditions. Based on the principles of risk analysis, what capital structure is most appropriate for this company? A) 100% equity financing to eliminate all financial risk. B) A high proportion of debt financing, because its low business risk can safely support high fixed interest obligations. C) A 50/50 mix of debt and equity, regardless of the industry. D) Exclusively short-term commercial paper to maintain maximum liquidity.
+✅ Answer: B Explanation: Utility companies have very low business risk due to stable, predictable demand and regulated cash flows. According to the offset principle, a company with low business risk can safely take on high financial risk (a high debt-to-equity ratio). The stable EBIT can easily cover fixed interest payments, allowing the company to benefit from the debt tax shield and lower its WACC without risking financial distress.
+Q4 (Scenario/Application): During a period of rapid economic expansion, a tech startup with highly volatile sales and high fixed R&D costs decides to issue massive amounts of high-yield debt to fund a new product line. How does this decision affect the company's total risk profile? A) Total risk decreases because the new capital will generate more revenue. B) Business risk decreases, but financial risk increases. C) Business risk remains high, financial risk increases, resulting in extreme total risk. D) Both business risk and financial risk remain unchanged.
+✅ Answer: C Explanation: The tech startup already has high business risk due to volatile sales and high fixed operating costs (R&D). Issuing massive debt significantly increases its financial risk (DFL). Because total risk (DCL) is multiplicative (DOL × DFL), combining high business risk with high financial risk results in an explosively high total risk. A minor dip in sales could easily wipe out EPS and trigger bankruptcy.
+Q5 (Mini-Essay/TBS Style): Apex Corp operates in the highly competitive and cyclical luxury yacht industry. The company currently has zero debt. The CFO proposes issuing $100 million in bonds to buy back stock, arguing that the interest tax shield will boost EPS. As the CMA, evaluate this proposal using the concepts of business and financial risk.
+✅ Model Answer:
+Assess Business Risk: The luxury yacht industry is highly cyclical and discretionary. Demand is highly sensitive to macroeconomic conditions. Furthermore, yacht manufacturing likely involves high fixed operating costs (shipyards, specialized labor). Therefore, Apex Corp has inherently high business risk (high DOL).
+Evaluate the CFO's Proposal: The CFO is correct that debt provides a tax shield and will boost EPS in good years. However, adding high financial risk (high DFL) to a company that already has high business risk violates the offset principle.
+Total Risk Impact: Because DCL = DOL × DFL, adding debt will create extreme total risk. In an economic downturn, EBIT will plummet due to high operating leverage. The fixed interest obligations will then magnify this drop, potentially driving EPS into severe negative territory and triggering bankruptcy.
+Recommendation: I strongly advise against this leveraged recapitalization. Apex Corp must maintain a low-debt, equity-heavy capital structure to survive the inevitable downturns in the luxury market. The tax shield benefits are far outweighed by the costs of potential financial distress.
+━━━━━━━━━━━━━━━━━━━━━━
+🟣 Scenario-Based Application
+Scenario: Apex Airlines and Zenith Software are both considering a major capital restructuring to fund expansion.
+Apex Airlines: High fixed costs (aircraft leases, unionized labor, gate fees). Highly sensitive to fuel prices and economic recessions. Current Capital Structure: 20% Debt / 80% Equity.
+Zenith Software: Low fixed costs (cloud-based infrastructure, scalable code). High profit margins, recurring subscription revenue. Current Capital Structure: 80% Debt / 20% Equity.
+The Board of Directors for both companies is considering a "convergence strategy," where Apex increases its debt to 50% to fund new planes, and Zenith pays down its debt to 50% to reduce interest expense.
+Managerial Analysis & Decision Impact:
+Step 1: Analyze Current State vs. Business Risk
+Apex Airlines: High Business Risk. The current 20% debt level is appropriate. It provides a buffer against industry downturns.
+Zenith Software: Low Business Risk. The current 80% debt level is highly aggressive. While their recurring revenue currently supports the interest, any disruption in subscriber growth could trigger a debt covenant violation.
+Step 2: Evaluate the Proposed "Convergence"
+Apex moving to 50% Debt: This is dangerous. Increasing financial risk in a high-business-risk industry violates the offset principle. If a recession hits (sales drop), the high DOL will crush EBIT, and the new, higher interest burden (high DFL) will push the airline into insolvency.
+Zenith moving to 50% Debt: This is conservative and prudent. Paying down debt reduces financial risk. While it might slightly increase their WACC (losing some tax shield), it drastically reduces the probability of financial distress and frees up cash flow for R&D.
+Diagnostic Table
+Company
+Business Risk (DOL)
+Current Financial Risk (DFL)
+Current Total Risk (DCL)
+Proposed Action
+CMA Recommendation
+Apex Airlines
+High (Cyclical, High Fixed Costs)
+Low (20% Debt)
+Moderate
+Increase Debt to 50%
+REJECT. Do not add financial risk to high business risk.
+Zenith Software
+Low (Scalable, Recurring Revenue)
+High (80% Debt)
+High
+Decrease Debt to 50%
+ACCEPT. Reduces unnecessary financial risk.
+Recommended Actions:
+For Apex Airlines: Reject the debt issuance. Fund the new aircraft through equity issuance, operating leases (if off-balance sheet treatment is viable under strategic partnerships), or joint ventures to share the business risk. Maintain a low-debt profile to survive industry cycles.
+For Zenith Software: Approve the debt paydown. Use excess free cash flow to retire the high-interest debt. This aligns their financial risk with their low business risk, optimizing the balance sheet for long-term stability and strategic agility.
+Board Education: The CMA must educate the Board that "convergence" to a 50/50 industry-average capital structure is a fallacy. Capital structure must be tailored to the specific business risk profile of the individual company, not an arbitrary average.
+━━━━━━━━━━━━━━━━━━━━━━
+🟢 Final Summary Table
+Concept
+Key Point
+Formula / Logic
+Exam Trap
+Risk vs. Uncertainty
+Risk has known probabilities; uncertainty does not.
+Risk can be quantified and priced.
+Assuming all unknowns are measurable risks.
+Business Risk
+Uncertainty regarding EBIT (Operating Income).
+Driven by sales volatility, input costs, and Operating Leverage (DOL).
+Thinking debt or interest affects business risk.
+Financial Risk
+Additional uncertainty regarding EPS due to debt.
+Driven by interest obligations and Financial Leverage (DFL).
+Thinking operating fixed costs affect financial risk.
+Operating Leverage
+Magnifies the impact of sales changes on EBIT.
+DOL = CM / EBIT.
+Confusing fixed operating costs with fixed financial costs.
+Financial Leverage
+Magnifies the impact of EBIT changes on EPS.
+DFL = EBIT / (EBIT - Interest).
+Forgetting to subtract interest in the denominator.
+Total Risk
+The combined effect of business and financial risk.
+DCL = DOL × DFL.
+Adding DOL and DFL instead of multiplying.
+The Offset Principle
+High business risk requires low financial risk.
+Utilities = High Debt. Tech Startups = Low Debt.
+Applying a "one-size-fits-all" debt ratio to all industries.
+Asset vs. Liability
+Assets drive business risk; liabilities drive financial risk.
+Balance sheet mapping.
+Misclassifying the source of the risk.

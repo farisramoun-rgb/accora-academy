@@ -1,0 +1,94 @@
+import { Star, Clock, HelpCircle, TrendingUp, Calendar } from "lucide-react";
+import { cn } from "@/lib/utils";
+import type { WeightLevel } from "@/types/topic-content";
+
+interface TopicMetaCardsProps {
+  examWeight?: WeightLevel;
+  learningTimeMinutes?: number;
+  questionsRange?: string;
+  tbsChance?: WeightLevel;
+  lastUpdated: string;
+}
+
+// Uses the theme's own --primary token (not a fixed amber/orange) so the stars and TBS Chance
+// label recolor with the active theme — violet on Light/Dark/Midnight, blue on Ocean, green on
+// Forest, orange on Sunset — instead of a hardcoded color that clashes on some of them. Full
+// opacity on HIGH and MEDIUM (not a faded /70) so the color reads as confidently as the plain
+// dark text on the other meta cards, not washed out next to it.
+const WEIGHT_COLOR: Record<WeightLevel, string> = {
+  HIGH: "text-primary",
+  MEDIUM: "text-primary",
+  LOW: "text-muted-foreground",
+};
+
+function WeightStars({ level }: { level: WeightLevel }) {
+  const filled = level === "HIGH" ? 5 : level === "MEDIUM" ? 3 : 1;
+  return (
+    <div className="flex items-center gap-0.5">
+      <div className="flex">
+        {Array.from({ length: 5 }).map((_, i) => (
+          <Star
+            key={i}
+            className={cn(
+              "h-2.5 w-2.5",
+              i < filled ? cn(WEIGHT_COLOR[level], "fill-current") : "text-muted"
+            )}
+          />
+        ))}
+      </div>
+      <span className={cn("text-xs font-medium capitalize", WEIGHT_COLOR[level])}>
+        {level.charAt(0) + level.slice(1).toLowerCase()}
+      </span>
+    </div>
+  );
+}
+
+export function TopicMetaCards({
+  examWeight,
+  learningTimeMinutes,
+  questionsRange,
+  tbsChance,
+  lastUpdated,
+}: TopicMetaCardsProps) {
+  const cards = [
+    examWeight && {
+      icon: Star,
+      label: "Exam Weight",
+      value: <WeightStars level={examWeight} />,
+    },
+    learningTimeMinutes && {
+      icon: Clock,
+      label: "Learning Time",
+      value: <span className="font-medium">{learningTimeMinutes} min</span>,
+    },
+    questionsRange && {
+      icon: HelpCircle,
+      label: "Questions",
+      value: <span className="font-medium">{questionsRange} MCQs</span>,
+    },
+    tbsChance && {
+      icon: TrendingUp,
+      label: "TBS Chance",
+      value: <span className={cn("font-medium capitalize", WEIGHT_COLOR[tbsChance])}>{tbsChance.charAt(0) + tbsChance.slice(1).toLowerCase()}</span>,
+    },
+    {
+      icon: Calendar,
+      label: "Last Updated",
+      value: <span className="font-medium">{lastUpdated}</span>,
+    },
+  ].filter(Boolean) as { icon: typeof Star; label: string; value: React.ReactNode }[];
+
+  return (
+    <div className="grid max-w-4xl grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+      {cards.map((card) => (
+        <div key={card.label} className="flex items-center gap-2 rounded-lg border bg-card p-3">
+          <card.icon className="h-4 w-4 shrink-0 text-muted-foreground" />
+          <div className="min-w-0">
+            <p className="text-xs text-muted-foreground">{card.label}</p>
+            {card.value}
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}

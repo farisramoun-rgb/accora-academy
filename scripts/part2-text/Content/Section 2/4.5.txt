@@ -1,0 +1,561 @@
+﻿4.5 Sensitivity & Scenario Analysis
+━━━━━━━━━━━━━━━━━━━━━━ 🟢 Learning Objective
+By the end of this topic, you will be able to:
+Explain why a single “base-case” NPV creates false precision and how sensitivity and scenario analysis improve risk assessment in capital budgeting.
+Perform sensitivity analysis by changing one key input at a time and identifying the variables that have the greatest impact on project NPV.
+Build scenario analysis using base-case, worst-case, and best-case outcomes, then calculate probability-weighted expected NPV.
+Interpret risk measures such as NPV range, standard deviation, coefficient of variation, and probability of negative NPV.
+Recognize high-frequency CMA exam traps involving the confusion of sensitivity analysis with scenario analysis, the failure to use probabilities in scenario analysis, and the mistake of treating a positive base-case NPV as a guarantee of value creation.
+Duration: 20 minutes | Difficulty: [Hard]
+━━━━━━━━━━━━━━━━━━━━━━
+🟡 Concept Explanation
+What is this topic and why does it matter?
+You already know from Topics 4.1A through 4.3 how to build incremental cash flows, calculate NPV, and compute IRR. But those calculations usually assume that the future is known with certainty: sales will be exactly $5 million, costs will be exactly $3 million, the project will last exactly 10 years.
+That assumption is dangerous. Capital budgeting decisions are made today, but the cash flows occur in an uncertain future. Sensitivity and scenario analysis force management to ask: “What happens to NPV if our assumptions are wrong?”
+💡 Analogy: The Weather ForecastA single NPV estimate is like a weather report that says, “Tomorrow will be 75 degrees.” That sounds precise, but it is not very useful if the real question is whether to plan an outdoor event.
+A better forecast says:
+“Base case: 75 degrees.”
+“If a cold front moves in: 60 degrees.”
+“If high pressure strengthens: 85 degrees.”
+“There is a 30% chance of rain.”
+Sensitivity analysis asks, “Which single factor matters most: temperature, wind, or rain?” Scenario analysis asks, “What happens if several factors change together?” Together, they help management make decisions under uncertainty.
+Deep Dive: Why a Single NPV Is Not Enough A capital budgeting model includes many estimates:
+Sales volume
+Selling price
+Variable cost per unit
+Fixed costs
+Initial investment
+Working capital
+Salvage value
+Project life
+Tax rate
+Discount rate
+If any one of these estimates is wrong, the NPV changes. A project may look acceptable under the base case but become unacceptable under a reasonable downside case.
+Concept: Sensitivity Analysis
+Sensitivity analysis changes one variable at a time while holding all other variables constant. It answers the question: “How sensitive is NPV to a change in this one assumption?”
+For example:
+What happens to NPV if sales volume is 10% lower?
+What happens if variable cost per unit rises by 5%?
+What happens if the discount rate increases from 10% to 12%?
+What happens if salvage value is zero instead of $200,000?
+The variable that causes the largest change in NPV is the most sensitive or critical variable. Management should focus its forecasting, risk mitigation, and monitoring efforts on those variables.
+🎯 Exam Trap: The “One Variable” RuleIf the question says one input is changed while all others remain constant, it is sensitivity analysis. If multiple inputs are changed together as part of a consistent economic story, it is scenario analysis. The CMA exam tests whether you can distinguish these two methods.
+Concept: Scenario Analysis
+Scenario analysis changes multiple variables at the same time to reflect a possible future state of the world. It answers the question: “What happens to NPV if a complete scenario occurs?”
+Common scenarios include:
+Base case: Most likely assumptions.
+Best case: Strong demand, high prices, low costs.
+Worst case: Weak demand, low prices, high costs.
+Recession case: Lower sales and tighter credit.
+Inflation case: Higher costs and higher discount rate.
+Scenario analysis is more realistic than simple sensitivity analysis because variables often move together. For example, in a recession, sales volume, selling price, and collection speed may all deteriorate simultaneously.
+Concept: Expected NPV
+If probabilities are assigned to scenarios, the analyst can calculate the expected NPV:
+Expected NPV = Σ (Probability × Scenario NPV)
+Expected NPV is a probability-weighted average. It is more useful than a single base-case NPV because it incorporates both favorable and unfavorable outcomes.
+✅ Insight: Expected NPV Can Be Positive Even If Some Scenarios Are NegativeA project may have a negative NPV in the worst case but still be acceptable if the probability-weighted expected NPV is positive and the downside risk is manageable. However, expected NPV alone is not enough. Management must also consider the size of the downside, liquidity constraints, debt covenants, and strategic importance.
+Concept: Measuring Risk Around Expected NPV Once scenario NPVs and probabilities are known, risk can be measured using:
+NPV Range: Best-case NPV minus worst-case NPV.
+Standard Deviation: Measures the dispersion of NPV outcomes around expected NPV.
+Coefficient of Variation: Standard deviation divided by expected NPV. Useful for comparing risk per dollar of expected return.
+Probability of Negative NPV: The total probability of scenarios where NPV < 0.
+Concept: Sensitivity vs. Scenario vs. Simulation These three methods are related, but the CMA exam expects you to know the differences.
+Sensitivity analysis: One variable changes at a time.
+Scenario analysis: Several variables change together in discrete scenarios.
+Simulation analysis: Many variables change randomly according to probability distributions, producing thousands of possible outcomes. Simulation is covered more deeply in Topic 6.3.
+From a Managerial Decision-Making Perspective:
+Identify Critical Risk Drivers: Sensitivity analysis reveals which assumptions deserve the most attention.
+Improve Forecasting: If NPV is highly sensitive to raw material prices, management may seek supplier contracts, hedges, or long-term agreements.
+Design Risk Mitigation: If NPV is highly sensitive to demand, management may use phased investment, pilot launches, or real options.
+Support Better Approval Decisions: A positive base-case NPV is not sufficient if the downside scenario threatens financial distress.
+Enhance Post-Audits: After implementation, management can compare actual results to the scenarios and improve future forecasting.
+Why the CMA Tests This Foundation: The CMA exam tests whether you understand that capital budgeting is not just arithmetic. A candidate must be able to evaluate risk, interpret uncertainty, and recognize that a single NPV estimate is only a starting point. A common real-world trap is approving a project because the base case is positive, while ignoring that a very plausible downside scenario produces a large negative NPV.
+This topic directly connects to:
+NPV (4.2): Sensitivity and scenario analysis test the robustness of NPV.
+IRR (4.3): Scenario changes may also affect IRR, but NPV remains the primary decision measure.
+Payback (4.4): Sensitivity can show how quickly payback deteriorates under stress.
+Real Options (4.6): High sensitivity may justify options such as expansion, abandonment, or deferral.
+Probability & Expected Value (6.2): Scenario probabilities and expected NPV use expected-value logic.
+Simulation (6.3): Simulation extends scenario analysis into a full probability distribution.
+━━━━━━━━━━━━━━━━━━━━━━
+🔵 Core Framework / Formula / Logic
+Risk Analysis Method Matrix
+Method
+What Changes?
+Key Question
+Strength
+Weakness
+Sensitivity Analysis
+One variable at a time
+Which single input matters most?
+Simple and focused.
+Ignores correlations between variables.
+Scenario Analysis
+Multiple variables together
+What happens under a consistent future state?
+More realistic than one-variable changes.
+Probabilities and scenario definitions can be subjective.
+Simulation Analysis
+Many random variables using distributions
+What is the full probability distribution of NPV?
+Most comprehensive.
+Requires assumptions about distributions and correlations.
+Sensitivity Analysis Steps
+Step
+Action
+1
+Build the base-case cash flow model and calculate base NPV.
+2
+Identify key variables: sales, price, costs, CapEx, WACC, salvage, working capital.
+3
+Change one variable by a fixed percentage while holding others constant.
+4
+Recalculate NPV.
+5
+Compare the change in NPV across variables.
+6
+Rank variables by impact. The largest impact is the most sensitive variable.
+Sensitivity Measurement Formula
+Sensitivity can be expressed as:
+NPV Change = New NPV - Base NPV
+Or as a percentage:
+Sensitivity Ratio = % Change in NPV / % Change in Input
+A higher absolute sensitivity ratio means the project is more sensitive to that variable.
+Scenario Analysis Formulas
+Measure
+Formula
+Interpretation
+Expected NPV
+Σ (Probability_i × NPV_i)
+Probability-weighted average NPV.
+Variance
+Σ [Probability_i × (NPV_i - Expected NPV)^2]
+Dispersion of NPV outcomes.
+Standard Deviation
+√Variance
+Dollar risk around expected NPV.
+Coefficient of Variation
+Standard Deviation / Expected NPV
+Risk per dollar of expected NPV. Use only if expected NPV is positive.
+Probability of Negative NPV
+Sum of probabilities where NPV < 0
+Chance the project destroys value under the defined scenarios.
+Common Sensitivity Variables Matrix
+Variable
+If It Gets Worse
+Effect on NPV
+Sales volume
+Units sold decline.
+NPV decreases.
+Selling price
+Price pressure reduces revenue.
+NPV decreases.
+Variable cost
+Materials, labor, or logistics costs rise.
+NPV decreases.
+Fixed cost
+Overhead increases.
+NPV decreases.
+Initial investment
+CapEx overrun.
+NPV decreases.
+Working capital
+More cash tied up.
+NPV decreases.
+Salvage value
+Lower terminal value.
+NPV decreases.
+Discount rate / WACC
+Higher required return.
+NPV decreases.
+Tax rate
+Higher taxes.
+Usually decreases NPV, but may increase depreciation tax shield value depending on context.
+Diagnostic Reasoning Table: Risk Patterns
+Observation
+Interpretation
+Action
+NPV changes drastically when sales volume changes by 5%.
+Project is highly sensitive to demand.
+Improve market research; use phased investment.
+NPV is highly sensitive to raw material cost.
+Margin risk is significant.
+Consider hedging, long-term contracts, or pricing clauses.
+Base NPV is positive, but worst-case NPV is deeply negative.
+Downside risk may be unacceptable.
+Require risk mitigation or real options.
+Expected NPV is positive, but probability of negative NPV is high.
+Project may still be too risky.
+Evaluate risk tolerance, financing capacity, and strategic value.
+Two variables move together in reality but are tested separately.
+Sensitivity analysis may understate risk.
+Use scenario analysis or simulation.
+Scenario probabilities are arbitrary.
+Expected NPV may be misleading.
+Use historical data, market research, and management judgment carefully.
+Memory Aid: “One, Story, Many”
+One: Sensitivity changes one variable.
+Story: Scenario changes several variables into one coherent story.
+Many: Simulation creates many random stories.
+Exam Logic Shortcuts:
+If only one assumption changes, think sensitivity analysis.
+If a recession, boom, or base/worst/best case changes multiple assumptions, think scenario analysis.
+If probabilities are given, calculate expected NPV.
+If the question asks which variable matters most, look for the variable producing the largest NPV change.
+A positive expected NPV does not automatically mean accept; also evaluate downside risk.
+━━━━━━━━━━━━━━━━━━━━━━ 🟣 Worked Example 1: Sensitivity Analysis
+Scenario: Apex Manufacturing is evaluating a project with the following base-case assumptions:
+Initial investment: $1,000,000
+Project life: 5 years
+WACC: 12%
+Annual operating cash inflow: $300,000
+No salvage value or working capital effects
+PVIFA(12%, 5) = 3.6048
+Required:
+Calculate the base-case NPV.
+Calculate NPV if annual cash inflow is 10% higher and 10% lower.
+Calculate NPV if annual cash inflow is 20% higher and 20% lower.
+Interpret the sensitivity of the project to annual cash flow changes.
+Step-by-Step Solution
+Step 1: Base-Case NPV
+NPV = Annual CF × PVIFA(12%, 5) - Initial InvestmentNPV = $300,000 × 3.6048 - $1,000,000NPV = $1,081,440 - $1,000,000Base NPV = $81,440
+Step 2: Sensitivity to ±10% Cash Flow
+Case
+Annual CF
+PV of CFs
+NPV
+-10%
+$270,000
+$973,296
+-$26,704
+Base
+$300,000
+$1,081,440
+$81,440
++10%
+$330,000
+$1,189,584
+$189,584
+A 10% decrease in annual cash flow changes NPV from $81,440 to -$26,704, a decline of $108,144.A 10% increase changes NPV to $189,584, an increase of $108,144.
+Step 3: Sensitivity to ±20% Cash Flow
+Case
+Annual CF
+PV of CFs
+NPV
+-20%
+$240,000
+$865,152
+-$134,848
+Base
+$300,000
+$1,081,440
+$81,440
++20%
+$360,000
+$1,297,728
+$297,728
+The NPV range from -20% to +20% is:
+$297,728 - (-$134,848) = $432,576
+Step 4: Interpretation
+The project is highly sensitive to annual cash flow. A 10% reduction in annual cash flow turns a positive NPV into a negative NPV. Therefore, management should focus on protecting the assumptions that drive annual cash flow: sales volume, selling price, variable cost, and fixed cost.
+🎯 Exam Trap: The “Base Case Looks Fine” TrapThe base-case NPV is positive, but the sensitivity analysis shows that a modest 10% decline makes the project unacceptable. On the CMA exam, do not conclude that a project is safe merely because the base NPV is positive.
+✅ Key Takeaway: Sensitivity analysis identifies the variables that can make or break the project. If NPV is highly sensitive to a variable, management should improve the forecast or reduce exposure to that variable.
+━━━━━━━━━━━━━━━━━━━━━━ 🟣 Worked Example 2: Scenario Analysis and Expected NPV
+Scenario: Apex Manufacturing assigns probabilities to three possible economic scenarios for the same project:
+Scenario
+Probability
+Annual Cash Flow
+Weak economy
+30%
+$240,000
+Base economy
+50%
+$300,000
+Strong economy
+20%
+$360,000
+Initial investment: $1,000,000Project life: 5 yearsWACC: 12%PVIFA(12%, 5) = 3.6048
+Required:
+Calculate the NPV under each scenario.
+Calculate expected NPV.
+Estimate the probability of negative NPV.
+Discuss whether the project should be accepted based only on expected NPV.
+Step-by-Step Solution
+Step 1: Scenario NPVs
+Weak Economy: NPV = $240,000 × 3.6048 - $1,000,000NPV = $865,152 - $1,000,000NPV = -$134,848
+Base Economy: NPV = $300,000 × 3.6048 - $1,000,000NPV = $1,081,440 - $1,000,000NPV = $81,440
+Strong Economy: NPV = $360,000 × 3.6048 - $1,000,000NPV = $1,297,728 - $1,000,000NPV = $297,728
+Step 2: Expected NPV
+Expected NPV = Σ (Probability × NPV)
+Expected NPV = (0.30 × -$134,848) + (0.50 × $81,440) + (0.20 × $297,728)
+Expected NPV = -$40,454 + $40,720 + $59,546Expected NPV = $59,812
+Step 3: Probability of Negative NPV
+Only the weak economy scenario produces negative NPV. Its probability is 30%.
+Therefore, there is a 30% probability that the project destroys value under these defined scenarios.
+Step 4: Decision Discussion
+The expected NPV is positive, which supports acceptance. However, the downside scenario is significant: a 30% chance of losing $134,848 in NPV terms.
+Management should not decide based only on expected NPV. It should also consider:
+Can the company absorb the downside loss?
+Does the downside scenario threaten debt covenants or liquidity?
+Can the company reduce risk through hedging, contracts, or phased investment?
+Does the project have strategic value, such as entering a new market?
+Is there an option to abandon, delay, or expand later?
+🎯 Exam Trap: The “Expected NPV Is Enough” TrapA positive expected NPV does not automatically mean the project should be accepted. If the downside risk is severe, management may reject the project or require risk mitigation. The CMA exam may test whether you understand that expected value is only one part of risk assessment.
+✅ Key Takeaway: Scenario analysis combines probabilities with multiple possible futures. Expected NPV improves decision quality, but downside risk and strategic context still matter.
+━━━━━━━━━━━━━━━━━━━━━━ 🔴 Common Mistakes
+❌ Mistake
+✅ Correction
+Why It Happens
+Treating the base-case NPV as certain.
+The base case is only one possible estimate. Test sensitivity and scenarios.
+Base-case models create false precision.
+Changing several variables at once and calling it sensitivity analysis.
+Sensitivity analysis changes one variable at a time. Multiple variables together form scenario analysis.
+Confusing the two methods.
+Ignoring correlations between variables.
+Use scenario analysis or simulation when variables move together.
+Sensitivity analysis assumes other variables stay constant.
+Using scenario NPVs without probabilities.
+If probabilities are given, calculate expected NPV.
+Forgetting the probability-weighted average.
+Assigning arbitrary probabilities.
+Probabilities should be based on data, market research, and reasonable judgment.
+Scenario analysis becomes subjective if probabilities are unreliable.
+Accepting a project only because expected NPV is positive.
+Also evaluate downside risk, probability of negative NPV, liquidity, and strategic impact.
+Expected value hides extreme losses.
+Assuming simulation removes the need for judgment.
+Simulation still requires assumptions about distributions and correlations.
+Over-relying on models.
+Using the same discount rate for all risk levels without consideration.
+Higher-risk projects may require a higher risk-adjusted discount rate or separate scenario analysis.
+Applying one WACC blindly to all projects.
+Forgetting that sensitivity identifies importance, not probability.
+Sensitivity shows impact, but scenario probabilities show likelihood.
+Confusing impact with likelihood.
+━━━━━━━━━━━━━━━━━━━━━━ 🟠 Exam Strategy & Tips
+CMA questions on sensitivity and scenario analysis will test your ability to identify the method, calculate NPV changes, compute expected NPV, and interpret risk.
+If you see this phrasing, think this:
+Exam Phrasing
+What It's Really Asking
+Your Answer
+“Change one assumption while holding others constant”
+Identify the method.
+Sensitivity analysis.
+“Best case, base case, worst case”
+Identify the method.
+Scenario analysis.
+“Probability of each outcome is given”
+Calculate probability-weighted result.
+Expected NPV.
+“Which variable has the greatest effect on NPV?”
+Identify critical variable.
+The variable with the largest NPV change.
+“What is the chance the project destroys value?”
+Assess downside probability.
+Sum probabilities where NPV < 0.
+“Many random outcomes and probability distributions”
+Identify advanced method.
+Simulation / Monte Carlo analysis.
+“Base NPV is positive but downside NPV is deeply negative”
+Interpret risk.
+Do not rely only on base NPV; assess downside risk.
+Computation Shortcuts:
+For annuity cash flows: NPV = CF × PVIFA(r, n) - Initial Investment.
+Expected NPV = Σ (Probability × NPV).
+If a variable changes by 10% and NPV changes by a large amount, the project is highly sensitive to that variable.
+If the base-case NPV is zero, the project is extremely sensitive because small negative changes make it unacceptable.
+If expected NPV is positive but standard deviation is large, the project has high risk per dollar of expected return.
+Elimination Strategy:
+If an answer choice says sensitivity analysis changes multiple variables together, eliminate it.
+If an answer choice says scenario analysis changes only one variable while holding all others constant, eliminate it.
+If probabilities are provided and an answer choice selects the highest NPV scenario without weighting, eliminate it for expected-value questions.
+If an answer choice treats base-case NPV as guaranteed, eliminate it.
+Time Management: For calculation questions:
+Write the base NPV formula first.
+Adjust only the variable being tested.
+Recalculate NPV.
+Compare the change.
+For scenario questions:
+Create a small table: Scenario, Probability, NPV.
+Multiply probability by NPV.
+Sum the results to get expected NPV.
+Check which scenarios produce negative NPV.
+Most Students Fail Because They:
+Confuse sensitivity analysis with scenario analysis.
+Forget to multiply scenario NPVs by probabilities.
+Assume a positive base NPV means the project is safe.
+Ignore the possibility that variables are correlated.
+Treat expected NPV as the only decision criterion.
+━━━━━━━━━━━━━━━━━━━━━━ 🧠 Memory Aids & Shortcuts
+The Sensitivity Rule: “One variable at a time.”
+The Scenario Rule: “One story at a time.”
+The Simulation Rule: “Many random stories.”
+The Expected NPV Mantra: “Multiply each NPV by its probability, then add them up.”
+The Risk Check: “Positive expected NPV is good, but ask: How bad is the worst case?”
+The Critical Variable Test: “The biggest NPV swing gets the most management attention.”
+Managerial Shortcut:
+Need to know which assumption matters most? Sensitivity analysis.
+Need to test a recession, boom, or inflation case? Scenario analysis.
+Need a full probability distribution? Simulation.
+Need to decide under uncertainty? Expected NPV plus downside risk assessment.
+━━━━━━━━━━━━━━━━━━━━━━ 🟢 Quick Check (Self-Test)
+Q1 (Conceptual): A company changes only the selling price in its capital budgeting model while holding sales volume, costs, and discount rate constant. This is an example of: A) Scenario analysis. B) Sensitivity analysis. C) Monte Carlo simulation. D) Payback analysis.
+✅ Answer: B Explanation: Sensitivity analysis changes one variable at a time while holding all other variables constant. Changing only the selling price is a classic sensitivity analysis. Scenario analysis would change multiple variables together, such as lower price, lower volume, and higher costs during a recession.
+Q2 (Computational): A project requires an initial investment of $200,000 and generates $60,000 per year for 4 years. The WACC is 10%, and PVIFA(10%, 4) = 3.1699. What is the base-case NPV? A) -$9,806 B) $9,806 C) $40,000 D) $60,000
+✅ Answer: A Explanation: NPV = $60,000 × 3.1699 - $200,000NPV = $190,194 - $200,000NPV = -$9,806.The base-case NPV is negative, so the project would not be acceptable under these assumptions.
+Q3 (Scenario/Application): A project has the following scenario NPVs and probabilities:
+Scenario
+Probability
+NPV
+Recession
+25%
+-$100,000
+Normal
+50%
+$80,000
+Boom
+25%
+$200,000
+What is the expected NPV? A) $65,000 B) $80,000 C) $100,000 D) $200,000
+✅ Answer: A Explanation: Expected NPV = (0.25 × -$100,000) + (0.50 × $80,000) + (0.25 × $200,000)Expected NPV = -$25,000 + $40,000 + $50,000Expected NPV = $65,000.
+Q4 (Managerial Interpretation): A project has a positive expected NPV of $500,000. However, there is a 40% probability that the project will produce a negative NPV of $2 million, and the company has limited liquidity. Which statement is most accurate? A) The project should be accepted because expected NPV is positive. B) The project should be rejected or modified because the downside risk may be unacceptable despite the positive expected NPV. C) The project should be accepted because NPV is the only relevant decision criterion. D) The project should be rejected because all projects with any probability of negative NPV must be rejected.
+✅ Answer: B Explanation: Expected NPV is important, but it does not fully capture downside risk. If there is a significant chance of a large loss and the company cannot absorb that loss, management may reject the project or require risk mitigation. However, D is too extreme; a probability of negative NPV does not automatically require rejection.
+Q5 (Mini-Essay/TBS Style): Apex Corp is considering a new product launch. The base-case NPV is $2 million. Sensitivity analysis shows that NPV falls to -$1 million if sales volume is 10% below forecast. The CFO says, “The base case is positive, so we should not worry about the downside.” As the CMA, evaluate the CFO’s statement.
+✅ Model Answer:
+Identify the Flaw: The CFO is treating the base-case NPV as if it is certain. Sensitivity analysis shows that a modest 10% miss in sales volume turns a $2 million positive NPV into a $1 million negative NPV.
+Assess the Risk: The project is highly sensitive to sales volume. If sales forecasting is uncertain, the actual risk is much larger than the base-case NPV suggests.
+Recommend Further Analysis: Management should perform scenario analysis with probabilities for weak, base, and strong sales outcomes. It should also estimate the probability of negative NPV and assess whether the company can tolerate the downside.
+Recommend Risk Mitigation: Management could delay full-scale launch, use a pilot test, secure customer commitments, phase the investment, or build flexibility to abandon the project if early sales are weak.
+Conclusion: The CFO’s statement is incomplete. A positive base-case NPV is not sufficient. The project’s high sensitivity to sales volume requires deeper risk analysis and possibly risk mitigation before approval.
+━━━━━━━━━━━━━━━━━━━━━━ 🟣 Scenario-Based Application
+Scenario: Apex Automotive is considering a $10 million investment in a new component manufacturing line. The project has an expected life of 6 years and a WACC of 12%. The engineering and finance teams have developed three scenarios:
+Scenario
+Probability
+Annual Net Cash Flow
+Key Assumptions
+Recession
+30%
+$1,800,000
+Low demand, price pressure, higher inventory
+Base case
+50%
+$2,600,000
+Normal demand and stable costs
+Expansion
+20%
+$3,400,000
+Strong demand and premium pricing
+PVIFA(12%, 6) = 4.1114.
+The CEO says, “The base case NPV is positive, so let’s approve it immediately.”
+Managerial Analysis & Decision Impact:
+Step 1: Calculate Scenario NPVs
+Recession NPV: NPV = $1,800,000 × 4.1114 - $10,000,000NPV = $7,400,520 - $10,000,000NPV = -$2,599,480
+Base-Case NPV: NPV = $2,600,000 × 4.1114 - $10,000,000NPV = $10,689,640 - $10,000,000NPV = $689,640
+Expansion NPV: NPV = $3,400,000 × 4.1114 - $10,000,000NPV = $13,978,760 - $10,000,000NPV = $3,978,760
+Step 2: Calculate Expected NPV
+Expected NPV = (0.30 × -$2,599,480) + (0.50 × $689,640) + (0.20 × $3,978,760)
+Expected NPV = -$779,844 + $344,820 + $795,752Expected NPV = $360,728
+Step 3: Assess Risk
+Risk Measure
+Result
+Interpretation
+Expected NPV
+$360,728
+Positive, but not large relative to $10 million investment.
+Worst-case NPV
+-$2,599,480
+Significant downside risk.
+Best-case NPV
+$3,978,760
+Substantial upside if expansion occurs.
+Probability of negative NPV
+30%
+Meaningful chance of value destruction.
+Step 4: Evaluate the CEO’s Statement
+The CEO focuses only on the base-case NPV. This is risky because:
+The recession scenario produces a large negative NPV.
+There is a 30% probability of that recession scenario.
+The expected NPV is positive but modest compared with the downside risk.
+The project may still be acceptable, but immediate approval based only on the base case is not prudent.
+Diagnostic Table
+Issue
+CEO View
+CMA Risk View
+Base NPV positive
+“Approve immediately.”
+Positive base NPV is only one possible outcome.
+30% recession probability
+Ignored.
+Significant chance of negative NPV.
+Large downside NPV
+Underweighted.
+Could affect liquidity, covenants, or strategic flexibility.
+Expected NPV positive
+Not calculated.
+Supports possible acceptance, but risk must be assessed.
+Sensitivity to demand
+Not analyzed.
+Demand is likely the critical risk driver.
+Recommended Actions:
+Do Not Approve Based Only on Base Case: Require a full risk assessment before final approval.
+Perform Additional Sensitivity Analysis: Test NPV against sales volume, selling price, raw material cost, CapEx, and WACC.
+Identify Critical Risk Drivers: If demand is the most sensitive variable, improve market research or obtain customer commitments.
+Consider Risk Mitigation: Use phased investment, pilot production, flexible equipment, or a delayed launch until demand becomes clearer.
+Evaluate Real Options: The project may include an expansion option if demand is strong, or an abandonment option if demand is weak. These options can change the risk profile.
+Compare Risk Tolerance: Determine whether the company can absorb a $2.6 million downside NPV without violating debt covenants or threatening liquidity.
+Make a Risk-Adjusted Decision: If the strategic value and expected NPV justify the downside risk, approve with controls. If not, delay, redesign, or reject the project.
+This integrated analysis ensures that Apex Automotive does not confuse a positive base-case NPV with certainty. It uses sensitivity and scenario analysis to make a disciplined, risk-aware capital investment decision.
+━━━━━━━━━━━━━━━━━━━━━━ 🟢 Final Summary Table
+Concept
+Key Point
+Formula / Logic
+Exam Trap
+Sensitivity Analysis
+Changes one variable at a time.
+Change input → recalculate NPV.
+Confusing it with scenario analysis.
+Scenario Analysis
+Changes multiple variables together.
+Build base/worst/best scenarios.
+Treating scenarios as one-variable changes.
+Expected NPV
+Probability-weighted average NPV.
+Σ (Probability × NPV).
+Using only base-case NPV.
+NPV Range
+Difference between best and worst NPV.
+Best NPV - Worst NPV.
+Ignoring the size of downside risk.
+Standard Deviation
+Measures dispersion of NPV outcomes.
+√Σ [P × (NPV - Expected NPV)^2].
+Forgetting that high dispersion means high risk.
+Coefficient of Variation
+Risk per dollar of expected NPV.
+Standard Deviation / Expected NPV.
+Using it when expected NPV is zero or negative.
+Probability of Negative NPV
+Chance the project destroys value.
+Sum probabilities where NPV < 0.
+Assuming positive expected NPV eliminates downside risk.
+Critical Variable
+Variable causing the largest NPV change.
+Largest absolute NPV swing.
+Focusing only on the most likely variable, not the most impactful.
+Simulation
+Uses random variables and distributions.
+Many trials produce NPV distribution.
+Thinking simulation removes the need for judgment.
+Base-Case NPV
+Starting estimate, not a guarantee.
+One possible outcome.
+Treating base NPV as certain.
+Risk Mitigation
+Reduce exposure to critical variables.
+Hedging, contracts, phased investment, real options.
+Assuming risk analysis is only a calculation exercise.
+Decision Rule
+Expected NPV plus risk tolerance.
+Positive expected NPV supports acceptance; downside risk may modify decision.
+Accepting automatically because base NPV is positive.

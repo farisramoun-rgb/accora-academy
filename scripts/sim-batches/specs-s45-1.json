@@ -1,0 +1,118 @@
+[
+  {
+    "topicId": "cmv0a1wlu001c13ik98554d93",
+    "conceptIndex": 0,
+    "spec": {
+      "kind": "formula",
+      "title": "Common Stock Issuance & APIC Mechanics",
+      "caption": "Vary shares issued, issue price, and par value. Cash received is split between Common Stock at par (legal capital) and APIC for the excess market premium.",
+      "insight": "Par value is a nominal legal construct with no economic significance; APIC captures the true premium paid by investors, and equity issuance proceeds are never revenue.",
+      "params": [
+        { "name": "shares_issued", "label": "Shares Issued", "min": 1000, "max": 100000, "step": 1000, "default": 10000, "unit": "shares" },
+        { "name": "issue_price", "label": "Issue Price per Share", "min": 1, "max": 100, "step": 1, "default": 25, "unit": "$" },
+        { "name": "par_value", "label": "Par Value per Share", "min": 0, "max": 10, "step": 0.5, "default": 1, "unit": "$" }
+      ],
+      "outputs": [
+        { "name": "cash_received", "label": "Cash Received", "formula": "shares_issued * issue_price", "precision": 0 },
+        { "name": "common_stock", "label": "Common Stock (at Par)", "formula": "shares_issued * par_value", "precision": 0 },
+        { "name": "apic", "label": "Additional Paid-In Capital (APIC)", "formula": "shares_issued * (issue_price - par_value)", "precision": 0, "emphasis": true }
+      ],
+      "chart": { "sweep": "issue_price", "series": ["cash_received", "apic"], "xAxisLabel": "Issue Price per Share ($)", "yAxisLabel": "Amount ($)" }
+    }
+  },
+  {
+    "topicId": "cmv0a1wlu001c13ik98554d93",
+    "conceptIndex": 1,
+    "spec": {
+      "kind": "formula",
+      "title": "Treasury Stock & Share Repurchase Strategy",
+      "caption": "Under the cost method, repurchased shares are a contra-equity account at reacquisition cost. Try reissuing above and below cost: gains credit APIC-TS, while losses are shown as the amount charged first to APIC-TS, then Retained Earnings.",
+      "insight": "Treasury stock transactions never hit net income; reissuance above cost credits APIC-TS and below cost charges APIC-TS first, then Retained Earnings, while buybacks shrink shares outstanding and mechanically lift EPS and ROE.",
+      "params": [
+        { "name": "shares_repurchased", "label": "Shares Repurchased", "min": 500, "max": 50000, "step": 500, "default": 5000, "unit": "shares" },
+        { "name": "repurchase_price", "label": "Repurchase Price per Share", "min": 5, "max": 100, "step": 1, "default": 30, "unit": "$" },
+        { "name": "shares_reissued", "label": "Shares Reissued", "min": 0, "max": 50000, "step": 500, "default": 2000, "unit": "shares" },
+        { "name": "reissue_price", "label": "Reissue Price per Share", "min": 5, "max": 100, "step": 1, "default": 35, "unit": "$" }
+      ],
+      "outputs": [
+        { "name": "treasury_cost", "label": "Treasury Stock Cost at Repurchase", "formula": "shares_repurchased * repurchase_price", "precision": 0 },
+        { "name": "cash_received", "label": "Cash Received on Reissuance", "formula": "shares_reissued * reissue_price", "precision": 0 },
+        { "name": "apic_ts_gain", "label": "Gain Credited to APIC-TS (if any)", "formula": "max(0, shares_reissued * (reissue_price - repurchase_price))", "precision": 0, "emphasis": true }
+      ],
+      "chart": { "sweep": "reissue_price", "series": ["cash_received", "apic_ts_gain"], "xAxisLabel": "Reissue Price per Share ($)", "yAxisLabel": "Amount ($)" }
+    }
+  },
+  {
+    "topicId": "cmv0a1wlu001c13ik98554d93",
+    "conceptIndex": 2,
+    "spec": {
+      "kind": "formula",
+      "title": "Dividend Types & Accounting Timeline",
+      "caption": "A cash dividend declared reduces Retained Earnings and creates a liability; the record date has no entry. For stock dividends, small issues (under about 20-25% of shares) capitalize Retained Earnings at market value, while large issues (at or above 25%) use par value.",
+      "insight": "Declaration is the critical date (RE down, current liabilities up, current ratio down); stock dividends merely redistribute equity internally, with the 20-25% threshold deciding market versus par measurement.",
+      "params": [
+        { "name": "shares_outstanding", "label": "Shares Outstanding", "min": 1000, "max": 1000000, "step": 5000, "default": 100000, "unit": "shares" },
+        { "name": "dividend_per_share", "label": "Cash Dividend per Share", "min": 0, "max": 5, "step": 0.05, "default": 0.5, "unit": "$" },
+        { "name": "stock_dividend_pct", "label": "Stock Dividend (% of Shares)", "min": 0, "max": 40, "step": 1, "default": 10, "unit": "%" },
+        { "name": "market_price", "label": "Market Price per Share", "min": 5, "max": 100, "step": 1, "default": 40, "unit": "$" },
+        { "name": "par_value", "label": "Par Value per Share", "min": 0, "max": 10, "step": 0.5, "default": 1, "unit": "$" }
+      ],
+      "outputs": [
+        { "name": "cash_dividend", "label": "Cash Dividend Declared", "formula": "shares_outstanding * dividend_per_share", "precision": 0 },
+        { "name": "re_cut_small", "label": "RE Capitalized If Small (Market)", "formula": "shares_outstanding * stock_dividend_pct / 100 * market_price", "precision": 0, "emphasis": true },
+        { "name": "re_cut_large", "label": "RE Capitalized If Large (Par)", "formula": "shares_outstanding * stock_dividend_pct / 100 * par_value", "precision": 0, "emphasis": true }
+      ],
+      "chart": { "sweep": "stock_dividend_pct", "series": ["re_cut_small", "re_cut_large"], "xAxisLabel": "Stock Dividend (% of Shares)", "yAxisLabel": "Retained Earnings Capitalized ($)" }
+    }
+  },
+  {
+    "topicId": "cmv0a1wlu001c13ik98554d93",
+    "conceptIndex": 3,
+    "spec": {
+      "kind": "formula",
+      "title": "Retained Earnings Flow & Prior Period Adjustments",
+      "caption": "Roll Retained Earnings forward: prior period adjustments bypass the current income statement and adjust RE directly (net of tax), unlike OCI items which flow through AOCI, not RE.",
+      "insight": "Prior period adjustments correct fundamental errors or retrospective principle changes directly in RE, preserving current-period earnings quality and preventing income manipulation through error corrections.",
+      "params": [
+        { "name": "beginning_re", "label": "Beginning Retained Earnings", "min": 0, "max": 1000000, "step": 10000, "default": 500000, "unit": "$" },
+        { "name": "net_income", "label": "Net Income (Loss)", "min": -100000, "max": 300000, "step": 5000, "default": 120000, "unit": "$" },
+        { "name": "dividends_declared", "label": "Dividends Declared", "min": 0, "max": 200000, "step": 5000, "default": 40000, "unit": "$" },
+        { "name": "prior_period_adj", "label": "Prior Period Adjustment (net of tax)", "min": -100000, "max": 100000, "step": 5000, "default": -15000, "unit": "$" }
+      ],
+      "outputs": [
+        { "name": "re_before_adj", "label": "RE After Income and Dividends", "formula": "beginning_re + net_income - dividends_declared", "precision": 0 },
+        { "name": "ending_re", "label": "Ending Retained Earnings", "formula": "beginning_re + net_income - dividends_declared + prior_period_adj", "precision": 0, "emphasis": true }
+      ],
+      "chart": { "sweep": "net_income", "series": ["ending_re"], "xAxisLabel": "Net Income ($)", "yAxisLabel": "Ending Retained Earnings ($)" }
+    }
+  },
+  {
+    "topicId": "cmv0a1wlu001c13ik98554d93",
+    "conceptIndex": 4,
+    "spec": {
+      "kind": "scenario",
+      "title": "Equity Decisions: Dividends, Buybacks & Covenants",
+      "caption": "Compare returning cash as dividends versus buybacks, and see how restricted retained earnings limit what can legally be distributed under covenants and legal-capital rules.",
+      "insight": "High RE signals reinvestment capacity and buybacks shrink the share count, but covenant and legal restrictions can make much of RE undistributable — and EPS growth from buybacks is financial engineering, not operational improvement.",
+      "params": [
+        { "name": "retained_earnings", "label": "Total Retained Earnings", "min": 10000000, "max": 500000000, "step": 5000000, "default": 200000000, "unit": "$" },
+        { "name": "restricted_re", "label": "Restricted Retained Earnings", "min": 0, "max": 400000000, "step": 5000000, "default": 150000000, "unit": "$" },
+        { "name": "cash_return", "label": "Cash to Return to Shareholders", "min": 1000000, "max": 100000000, "step": 1000000, "default": 50000000, "unit": "$" },
+        { "name": "shares_outstanding", "label": "Shares Outstanding", "min": 1000000, "max": 50000000, "step": 500000, "default": 10000000, "unit": "shares" },
+        { "name": "share_price", "label": "Share Price", "min": 5, "max": 200, "step": 1, "default": 50, "unit": "$" }
+      ],
+      "outputs": [
+        { "name": "distributable_re", "label": "Distributable Retained Earnings", "formula": "max(0, retained_earnings - restricted_re)", "precision": 0, "emphasis": true },
+        { "name": "dividend_per_share", "label": "Dividend per Share If All Cash Paid", "formula": "cash_return / shares_outstanding", "precision": 2 },
+        { "name": "shares_repurchasable", "label": "Shares Repurchasable If All Cash Used for Buyback", "formula": "cash_return / share_price", "precision": 0 }
+      ],
+      "scenarios": [
+        { "label": "Cash dividend path", "description": "Pay $50M as a predictable cash dividend: a strong stability signal, but liquidity falls and a cut later signals distress.", "changes": [{ "name": "cash_return", "value": 50000000 }] },
+        { "label": "Buyback path", "description": "Use the same $50M to repurchase shares: EPS and ROE rise mechanically and the program can be paused in a downturn, offering flexibility dividends do not.", "changes": [{ "name": "cash_return", "value": 50000000 }, { "name": "share_price", "value": 50 }] },
+        { "label": "Restricted RE constraint", "description": "Debt covenants restrict $150M of the $200M RE, leaving only $50M distributable. Ignoring restrictions risks a technical default.", "changes": [{ "name": "retained_earnings", "value": 200000000 }, { "name": "restricted_re", "value": 150000000 }] },
+        { "label": "Unrestricted RE", "description": "With little restriction, distributable RE is ample and the choice between dividends and buybacks is purely a capital-allocation philosophy.", "changes": [{ "name": "restricted_re", "value": 10000000 }] }
+      ],
+      "chart": { "sweep": "cash_return", "series": ["dividend_per_share", "shares_repurchasable"], "xAxisLabel": "Cash Returned ($)", "yAxisLabel": "Per-Share / Shares Repurchased" }
+    }
+  }
+]

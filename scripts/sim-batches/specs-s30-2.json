@@ -1,0 +1,165 @@
+[
+  {
+    "topicId": "cmw9m3uc900n0xj9nv55ertwq",
+    "conceptIndex": 0,
+    "spec": {
+      "kind": "scenario",
+      "title": "Cyber Threat Landscape - Expected Loss by Attack Type",
+      "caption": "Compare ransomware, phishing, DDoS, and insider threats by annual attempt volume, control effectiveness, and impact per successful incident.",
+      "insight": "Each threat exploits a different weakness, and expected loss is attempt likelihood times impact; insider incidents can be the most damaging because the attacker already holds authorized access.",
+      "params": [
+        { "name": "attack_attempts", "label": "Attempts per Year", "min": 0, "max": 240, "step": 1, "default": 24, "unit": "attempts" },
+        { "name": "control_effectiveness", "label": "Control Effectiveness", "min": 0, "max": 95, "step": 5, "default": 60, "unit": "%" },
+        { "name": "impact_per_incident", "label": "Loss per Successful Incident", "min": 1000, "max": 5000000, "step": 5000, "default": 250000, "unit": "$" }
+      ],
+      "outputs": [
+        { "name": "successful_incidents", "label": "Successful Incidents per Year", "formula": "attack_attempts * (1 - control_effectiveness / 100)", "precision": 1 },
+        { "name": "expected_annual_loss", "label": "Expected Annual Loss", "formula": "attack_attempts * (1 - control_effectiveness / 100) * impact_per_incident", "precision": 0, "emphasis": true },
+        { "name": "loss_per_attempt", "label": "Expected Loss per Attempt", "formula": "(1 - control_effectiveness / 100) * impact_per_incident", "precision": 0 }
+      ],
+      "scenarios": [
+        { "label": "Ransomware", "description": "Malware encrypts critical data and operations halt until the ransom is paid or systems are rebuilt. Few attempts, but a very large impact per success.", "changes": [{ "name": "attack_attempts", "value": 12 }, { "name": "control_effectiveness", "value": 50 }, { "name": "impact_per_incident", "value": 1000000 }] },
+        { "label": "Phishing / social engineering", "description": "Employees are tricked into revealing credentials or wiring funds. High attempt volume and relatively low cost per event, but firewalls do not stop human error.", "changes": [{ "name": "attack_attempts", "value": 120 }, { "name": "control_effectiveness", "value": 70 }, { "name": "impact_per_incident", "value": 150000 }] },
+        { "label": "Distributed denial of service", "description": "Fake traffic overwhelms the website, blocking legitimate customers. Success is often temporary, but lost sales and customer churn accumulate.", "changes": [{ "name": "attack_attempts", "value": 60 }, { "name": "control_effectiveness", "value": 80 }, { "name": "impact_per_incident", "value": 80000 }] },
+        { "label": "Insider threat", "description": "A current or former employee steals data or deletes a production database. Attempts are rare, but authorized access makes detection and prevention hard.", "changes": [{ "name": "attack_attempts", "value": 6 }, { "name": "control_effectiveness", "value": 30 }, { "name": "impact_per_incident", "value": 750000 }] }
+      ],
+      "chart": { "sweep": "control_effectiveness", "series": ["expected_annual_loss"], "xAxisLabel": "Control Effectiveness (%)", "yAxisLabel": "Expected Annual Loss ($)", "samples": 20 }
+    }
+  },
+  {
+    "topicId": "cmw9m3uc900n0xj9nv55ertwq",
+    "conceptIndex": 1,
+    "spec": {
+      "kind": "scenario",
+      "title": "IT General Controls vs. Application Controls",
+      "caption": "Rate the coverage of environment-wide ITGCs and transaction-level application controls. Assurance depends on both layers, and either weakness leaves transaction processing exposed.",
+      "insight": "ITGCs are the foundation: if environment-wide controls such as access management and change control fail, automated application controls such as limit and sequence checks cannot be trusted.",
+      "params": [
+        { "name": "itgc_coverage", "label": "ITGC Coverage", "min": 0, "max": 100, "step": 5, "default": 70, "unit": "%", "description": "Passwords, physical security, firewalls, change management, access provisioning." },
+        { "name": "app_control_coverage", "label": "Application Control Coverage", "min": 0, "max": 100, "step": 5, "default": 80, "unit": "%", "description": "Input validation, limit checks, sequence checks, batch totals." },
+        { "name": "transactions_per_year", "label": "Transactions per Year", "min": 1000, "max": 1000000, "step": 1000, "default": 100000, "unit": "transactions" }
+      ],
+      "outputs": [
+        { "name": "overall_assurance", "label": "Overall Control Assurance", "formula": "min(itgc_coverage, app_control_coverage)", "precision": 0, "emphasis": true },
+        { "name": "dependent_assurance", "label": "Assurance When App Controls Rely on ITGCs", "formula": "app_control_coverage * itgc_coverage / 100", "precision": 0 },
+        { "name": "expected_control_failures", "label": "Expected Uncontrolled Transactions", "formula": "transactions_per_year * (1 - min(itgc_coverage, app_control_coverage) / 100)", "precision": 0 }
+      ],
+      "scenarios": [
+        { "label": "Weak ITGC, strong app controls", "description": "The ERP has excellent limit and sequence checks, but password sharing and unmanaged software changes are common. An auditor cannot rely on the application layer.", "changes": [{ "name": "itgc_coverage", "value": 30 }, { "name": "app_control_coverage", "value": 90 }] },
+        { "label": "Strong ITGC, weak app controls", "description": "The data center, access provisioning, and change management are strong, yet invoice limit checks are missing. Transactions can still be processed incorrectly.", "changes": [{ "name": "itgc_coverage", "value": 90 }, { "name": "app_control_coverage", "value": 35 }] },
+        { "label": "Both layers strong", "description": "Environment-wide controls protect the platform and automated controls validate each transaction, so the full control stack can be relied on.", "changes": [{ "name": "itgc_coverage", "value": 90 }, { "name": "app_control_coverage", "value": 90 }] }
+      ],
+      "chart": { "sweep": "itgc_coverage", "series": ["overall_assurance", "dependent_assurance"], "xAxisLabel": "ITGC Coverage (%)", "yAxisLabel": "Assurance Score (0-100)", "samples": 20 }
+    }
+  },
+  {
+    "topicId": "cmw9m3uc900n0xj9nv55ertwq",
+    "conceptIndex": 2,
+    "spec": {
+      "kind": "scenario",
+      "title": "Business Continuity vs. Disaster Recovery Scope",
+      "caption": "Set the number of IT and non-IT business functions plus the readiness of the DRP and BCP. See how a technical recovery plan covers only part of the business.",
+      "insight": "The DRP is a technical subset of the BCP: restoring servers does not cover employees, public relations, supply chain, or legal obligations, so continuity readiness must be assessed across all functions.",
+      "params": [
+        { "name": "it_functions", "label": "IT Functions to Restore", "min": 1, "max": 50, "step": 1, "default": 10, "unit": "functions" },
+        { "name": "business_functions", "label": "Non-IT Business Functions", "min": 1, "max": 50, "step": 1, "default": 20, "unit": "functions" },
+        { "name": "drp_readiness", "label": "DRP Readiness", "min": 0, "max": 100, "step": 5, "default": 70, "unit": "%" },
+        { "name": "bcp_readiness", "label": "BCP Readiness", "min": 0, "max": 100, "step": 5, "default": 45, "unit": "%" }
+      ],
+      "outputs": [
+        { "name": "it_recovery_coverage", "label": "IT Recovery Coverage", "formula": "drp_readiness", "precision": 0 },
+        { "name": "business_continuity_coverage", "label": "Non-IT Continuity Coverage", "formula": "bcp_readiness", "precision": 0 },
+        { "name": "overall_function_coverage", "label": "Weighted Coverage of All Functions", "formula": "(it_functions * drp_readiness + business_functions * bcp_readiness) / (it_functions + business_functions)", "precision": 0, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "IT-only DRP", "description": "The team can restore servers from backup, but there is no plan for remote work, supplier communication, or press inquiries. Technical recovery succeeds while the business stalls.", "changes": [{ "name": "drp_readiness", "value": 85 }, { "name": "bcp_readiness", "value": 20 }] },
+        { "label": "Integrated BCP and DRP", "description": "Recovery of infrastructure is coordinated with HR, supply chain, legal, and communications, so the whole business can keep operating during the disruption.", "changes": [{ "name": "drp_readiness", "value": 80 }, { "name": "bcp_readiness", "value": 85 }] },
+        { "label": "Plan on paper", "description": "Both plans exist, but they have never been tested and do not reflect current systems or roles. Readiness is low despite the documentation.", "changes": [{ "name": "drp_readiness", "value": 25 }, { "name": "bcp_readiness", "value": 30 }] }
+      ],
+      "chart": { "sweep": "bcp_readiness", "series": ["overall_function_coverage"], "xAxisLabel": "BCP Readiness (%)", "yAxisLabel": "Overall Function Coverage (%)", "samples": 20 }
+    }
+  },
+  {
+    "topicId": "cmw9m3uc900n0xj9nv55ertwq",
+    "conceptIndex": 3,
+    "spec": {
+      "kind": "scenario",
+      "title": "RTO vs. RPO - Downtime and Data Loss",
+      "caption": "Set the recovery time objective, recovery point objective, backup frequency, restore time, and data change rate. The chart shows worst-case data loss against the RPO target.",
+      "insight": "RTO caps how long the system may be down, while RPO caps how much data may be lost and therefore dictates backup frequency; tighter targets require costlier architecture.",
+      "params": [
+        { "name": "rto_hours", "label": "Recovery Time Objective", "min": 0.1, "max": 72, "step": 0.1, "default": 12, "unit": "hours" },
+        { "name": "rpo_hours", "label": "Recovery Point Objective", "min": 0.1, "max": 24, "step": 0.1, "default": 4, "unit": "hours" },
+        { "name": "backup_interval_hours", "label": "Backup Interval", "min": 0.1, "max": 24, "step": 0.1, "default": 6, "unit": "hours" },
+        { "name": "restore_time_hours", "label": "Restore Time", "min": 0.1, "max": 72, "step": 0.1, "default": 8, "unit": "hours" },
+        { "name": "data_change_gb_per_hour", "label": "Data Changed per Hour", "min": 0.1, "max": 100, "step": 0.1, "default": 5, "unit": "GB/hour" }
+      ],
+      "outputs": [
+        { "name": "worst_case_data_loss_hours", "label": "Worst-Case Data Loss", "formula": "backup_interval_hours", "precision": 1, "emphasis": true },
+        { "name": "rpo_target_hours", "label": "RPO Target", "formula": "rpo_hours", "precision": 1 },
+        { "name": "rto_slack_hours", "label": "RTO Slack (Negative = Missed)", "formula": "rto_hours - restore_time_hours", "precision": 1, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Nightly tape backup", "description": "Cheap overnight backups restore slowly and can lose a full day of transactions. Acceptable only when a day of downtime and data loss fits the risk appetite.", "changes": [{ "name": "rto_hours", "value": 48 }, { "name": "rpo_hours", "value": 24 }, { "name": "backup_interval_hours", "value": 24 }, { "name": "restore_time_hours", "value": 12 }, { "name": "data_change_gb_per_hour", "value": 2 }] },
+        { "label": "Balanced recovery", "description": "Backups run several times a day and restore procedures are practiced, meeting moderate downtime and data-loss targets at a moderate cost.", "changes": [{ "name": "rto_hours", "value": 12 }, { "name": "rpo_hours", "value": 4 }, { "name": "backup_interval_hours", "value": 4 }, { "name": "restore_time_hours", "value": 6 }, { "name": "data_change_gb_per_hour", "value": 5 }] },
+        { "label": "Mission-critical mirroring", "description": "Real-time replication to a standby site supports minutes of downtime and data loss, at the cost of mirrored infrastructure and continuous operations.", "changes": [{ "name": "rto_hours", "value": 0.5 }, { "name": "rpo_hours", "value": 0.1 }, { "name": "backup_interval_hours", "value": 0.1 }, { "name": "restore_time_hours", "value": 0.3 }, { "name": "data_change_gb_per_hour", "value": 50 }] }
+      ],
+      "chart": { "sweep": "backup_interval_hours", "series": ["worst_case_data_loss_hours", "rpo_target_hours"], "xAxisLabel": "Backup Interval (hours)", "yAxisLabel": "Data Loss (hours)", "samples": 20 }
+    }
+  },
+  {
+    "topicId": "cmw9m3uc900n0xj9nv55ertwq",
+    "conceptIndex": 4,
+    "spec": {
+      "kind": "scenario",
+      "title": "Cost-Benefit Trade-Off for RTO and RPO Targets",
+      "caption": "Compare annual downtime cost and data-loss cost against the annual DRP cost for different recovery targets.",
+      "insight": "Tighter RTO and RPO targets demand mirrored infrastructure and continuous replication, so management should buy recovery speed only up to the point where avoided losses justify the added cost.",
+      "params": [
+        { "name": "downtime_cost_per_hour", "label": "Downtime Cost per Hour", "min": 1000, "max": 1000000, "step": 1000, "default": 25000, "unit": "$" },
+        { "name": "rto_hours", "label": "Recovery Time Objective", "min": 0.1, "max": 72, "step": 0.1, "default": 8, "unit": "hours" },
+        { "name": "rpo_hours", "label": "Recovery Point Objective", "min": 0.1, "max": 24, "step": 0.1, "default": 4, "unit": "hours" },
+        { "name": "incidents_per_year", "label": "Major Incidents per Year", "min": 0, "max": 12, "step": 1, "default": 2, "unit": "incidents" },
+        { "name": "drp_annual_cost", "label": "Annual DRP Cost", "min": 10000, "max": 5000000, "step": 10000, "default": 200000, "unit": "$" },
+        { "name": "data_loss_cost_per_hour", "label": "Cost per Hour of Data Lost", "min": 0, "max": 100000, "step": 1000, "default": 10000, "unit": "$" }
+      ],
+      "outputs": [
+        { "name": "annual_downtime_loss", "label": "Expected Annual Downtime Loss", "formula": "downtime_cost_per_hour * rto_hours * incidents_per_year", "precision": 0 },
+        { "name": "annual_data_loss", "label": "Expected Annual Data-Loss Cost", "formula": "data_loss_cost_per_hour * rpo_hours * incidents_per_year", "precision": 0 },
+        { "name": "total_annual_cost", "label": "Total Annual Cost", "formula": "drp_annual_cost + downtime_cost_per_hour * rto_hours * incidents_per_year + data_loss_cost_per_hour * rpo_hours * incidents_per_year", "precision": 0, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Cheap nightly backups", "description": "A modest DRP budget buys overnight backups. Recovery is slow and a full day of data can be lost, but the company accepts the exposure.", "changes": [{ "name": "drp_annual_cost", "value": 50000 }, { "name": "rto_hours", "value": 48 }, { "name": "rpo_hours", "value": 24 }, { "name": "incidents_per_year", "value": 2 }] },
+        { "label": "Balanced tier", "description": "Replication and practiced restores meet same-day recovery targets, and the DRP cost is justified by avoided downtime and data loss.", "changes": [{ "name": "drp_annual_cost", "value": 250000 }, { "name": "rto_hours", "value": 8 }, { "name": "rpo_hours", "value": 4 }, { "name": "incidents_per_year", "value": 2 }] },
+        { "label": "Mirrored data centers", "description": "Continuous replication supports near-zero data loss and rapid failover. The infrastructure is expensive and only makes sense when downtime cost is extreme.", "changes": [{ "name": "drp_annual_cost", "value": 2000000 }, { "name": "rto_hours", "value": 0.5 }, { "name": "rpo_hours", "value": 0.1 }, { "name": "incidents_per_year", "value": 2 }, { "name": "downtime_cost_per_hour", "value": 500000 }] }
+      ],
+      "chart": { "sweep": "rto_hours", "series": ["annual_downtime_loss", "total_annual_cost"], "xAxisLabel": "Recovery Time Objective (hours)", "yAxisLabel": "Annual Cost ($)", "samples": 20 }
+    }
+  },
+  {
+    "topicId": "cmv0a34p300ck13ik0gmrxsgo",
+    "conceptIndex": 0,
+    "spec": {
+      "kind": "scenario",
+      "title": "The Four Stages of Analytics - Maturity and Value",
+      "caption": "Rate data quality, modeling depth, and decision automation. Maturity is limited by the weakest capability, reflecting how each analytics stage builds on the prior one.",
+      "insight": "Descriptive analytics reports what happened, diagnostic asks why, predictive forecasts what will happen, and prescriptive recommends what to do; a forecast alone stays predictive until it recommends an action.",
+      "params": [
+        { "name": "data_quality", "label": "Data Quality", "min": 0, "max": 100, "step": 5, "default": 70, "unit": "%" },
+        { "name": "modeling_depth", "label": "Modeling Depth", "min": 0, "max": 100, "step": 5, "default": 50, "unit": "%", "description": "Statistical and machine-learning sophistication available to analysts." },
+        { "name": "decision_automation", "label": "Decision Automation", "min": 0, "max": 100, "step": 5, "default": 30, "unit": "%", "description": "How far insights are converted into recommended or automated actions." }
+      ],
+      "outputs": [
+        { "name": "analytics_maturity", "label": "Analytics Maturity (Weakest Capability)", "formula": "min(data_quality, modeling_depth, decision_automation)", "precision": 0, "emphasis": true },
+        { "name": "average_capability", "label": "Average Capability", "formula": "(data_quality + modeling_depth + decision_automation) / 3", "precision": 0 }
+      ],
+      "scenarios": [
+        { "label": "Descriptive reporting", "description": "Standard reports and dashboards summarize historical performance and answer what happened. Data is adequate, but modeling and automation are minimal.", "changes": [{ "name": "data_quality", "value": 80 }, { "name": "modeling_depth", "value": 15 }, { "name": "decision_automation", "value": 5 }] },
+        { "label": "Diagnostic drill-down", "description": "Managers drill into variances and correlations to find root causes, answering why performance changed without yet forecasting the future.", "changes": [{ "name": "data_quality", "value": 75 }, { "name": "modeling_depth", "value": 40 }, { "name": "decision_automation", "value": 10 }] },
+        { "label": "Predictive forecasting", "description": "Regression and machine learning forecast demand or churn. The system says what will happen but does not yet recommend how much to order.", "changes": [{ "name": "data_quality", "value": 85 }, { "name": "modeling_depth", "value": 80 }, { "name": "decision_automation", "value": 20 }] },
+        { "label": "Prescriptive optimization", "description": "Optimization and simulation recommend inventory orders or pricing actions that maximize the objective, turning forecasts into decisions.", "changes": [{ "name": "data_quality", "value": 90 }, { "name": "modeling_depth", "value": 90 }, { "name": "decision_automation", "value": 85 }] }
+      ],
+      "chart": { "sweep": "modeling_depth", "series": ["analytics_maturity", "average_capability"], "xAxisLabel": "Modeling Depth (%)", "yAxisLabel": "Maturity Score (0-100)", "samples": 20 }
+    }
+  }
+]

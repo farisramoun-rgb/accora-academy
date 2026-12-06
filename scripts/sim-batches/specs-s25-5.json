@@ -1,0 +1,151 @@
+[
+  {
+    "topicId": "cmv0a2pva008q13ikt6rwqu0y",
+    "conceptIndex": 2,
+    "spec": {
+      "kind": "formula",
+      "title": "Target Profit and Margin of Safety",
+      "caption": "Add a profit target to fixed costs, then compare current volume with break-even to measure the safety cushion.",
+      "insight": "Target-profit units add the goal to fixed costs in the numerator. Margin of safety is the gap between current sales and break-even; a thin cushion leaves little room before losses begin.",
+      "params": [
+        { "name": "price", "label": "Selling Price", "min": 20, "max": 500, "step": 5, "default": 80, "unit": "$" },
+        { "name": "vcpu", "label": "Variable Cost per Unit", "min": 5, "max": 300, "step": 5, "default": 35, "unit": "$" },
+        { "name": "fixed", "label": "Total Fixed Cost", "min": 10000, "max": 1000000, "step": 10000, "default": 200000, "unit": "$" },
+        { "name": "target_profit", "label": "Target Operating Profit", "min": 0, "max": 500000, "step": 10000, "default": 100000, "unit": "$" },
+        { "name": "current_units", "label": "Current Sales Volume", "min": 100, "max": 50000, "step": 500, "default": 8000, "unit": "units" }
+      ],
+      "outputs": [
+        { "name": "target_units", "label": "Units Needed for Target Profit", "formula": "(fixed + target_profit) / max(price - vcpu, 1)", "precision": 0, "emphasis": true },
+        { "name": "be_units", "label": "Break-Even Units", "formula": "fixed / max(price - vcpu, 1)", "precision": 0 },
+        { "name": "margin_safety_units", "label": "Margin of Safety (Units)", "formula": "current_units - be_units", "precision": 0 }
+      ],
+      "chart": { "sweep": "current_units", "series": ["margin_safety_units"], "xAxisLabel": "Current Volume (units)", "yAxisLabel": "Margin of Safety (units)" }
+    }
+  },
+  {
+    "topicId": "cmv0a2pva008q13ikt6rwqu0y",
+    "conceptIndex": 3,
+    "spec": {
+      "kind": "formula",
+      "title": "Operating Leverage and Cost Structure",
+      "caption": "See how fixed costs amplify the sensitivity of operating income to volume.",
+      "insight": "Operating leverage equals contribution margin divided by operating income. High fixed costs magnify profit swings: a small sales change produces a much larger percentage change in operating income in both directions.",
+      "params": [
+        { "name": "price", "label": "Selling Price", "min": 40, "max": 200, "step": 5, "default": 80, "unit": "$" },
+        { "name": "vcpu", "label": "Variable Cost per Unit", "min": 5, "max": 25, "step": 1, "default": 20, "unit": "$" },
+        { "name": "fixed", "label": "Total Fixed Cost", "min": 50000, "max": 500000, "step": 10000, "default": 200000, "unit": "$" },
+        { "name": "units", "label": "Sales Volume", "min": 50000, "max": 200000, "step": 5000, "default": 80000, "unit": "units" }
+      ],
+      "outputs": [
+        { "name": "dol", "label": "Degree of Operating Leverage", "formula": "units * (price - vcpu) / max(units * (price - vcpu) - fixed, 1)", "precision": 2, "emphasis": true },
+        { "name": "operating_income", "label": "Operating Income", "formula": "units * (price - vcpu) - fixed", "precision": 0 },
+        { "name": "contribution", "label": "Total Contribution Margin", "formula": "units * (price - vcpu)", "precision": 0 }
+      ],
+      "chart": { "sweep": "units", "series": ["dol"], "xAxisLabel": "Volume (units)", "yAxisLabel": "Degree of Operating Leverage" }
+    }
+  },
+  {
+    "topicId": "cmv0a2pva008q13ikt6rwqu0y",
+    "conceptIndex": 4,
+    "spec": {
+      "kind": "scenario",
+      "title": "Labor-Intensive vs. Automated Cost Structure",
+      "caption": "Compare operating income, break-even, and leverage under different mixes of fixed and variable cost.",
+      "insight": "Automation trades higher fixed costs for lower variable costs. It lowers variable cost per unit but raises break-even and operating leverage, which helps in a growing market and hurts in a downturn.",
+      "params": [
+        { "name": "price", "label": "Selling Price", "min": 70, "max": 200, "step": 5, "default": 80, "unit": "$" },
+        { "name": "vcpu", "label": "Variable Cost per Unit", "min": 5, "max": 60, "step": 5, "default": 40, "unit": "$" },
+        { "name": "fixed", "label": "Total Fixed Cost", "min": 50000, "max": 400000, "step": 10000, "default": 200000, "unit": "$" },
+        { "name": "units", "label": "Sales Volume", "min": 50000, "max": 200000, "step": 5000, "default": 80000, "unit": "units" }
+      ],
+      "outputs": [
+        { "name": "operating_income", "label": "Operating Income", "formula": "units * (price - vcpu) - fixed", "precision": 0, "emphasis": true },
+        { "name": "break_even_units", "label": "Break-Even Units", "formula": "fixed / max(price - vcpu, 1)", "precision": 0 },
+        { "name": "dol", "label": "Degree of Operating Leverage", "formula": "units * (price - vcpu) / max(units * (price - vcpu) - fixed, 1)", "precision": 2 }
+      ],
+      "chart": { "sweep": "units", "series": ["operating_income"], "xAxisLabel": "Volume (units)", "yAxisLabel": "Operating Income ($)" },
+      "scenarios": [
+        { "label": "Labor-intensive", "description": "Low fixed cost and high variable cost; the break-even is lower but each unit contributes less.", "changes": [{ "name": "vcpu", "value": 55 }, { "name": "fixed", "value": 80000 }, { "name": "price", "value": 80 }, { "name": "units", "value": 80000 }] },
+        { "label": "Automated", "description": "High fixed cost and low variable cost; the break-even is higher but contribution per unit is much larger.", "changes": [{ "name": "vcpu", "value": 20 }, { "name": "fixed", "value": 350000 }, { "name": "price", "value": 80 }, { "name": "units", "value": 80000 }] },
+        { "label": "Automated in a downturn", "description": "The automated structure keeps its fixed costs while volume falls, so operating income drops sharply.", "changes": [{ "name": "vcpu", "value": 20 }, { "name": "fixed", "value": 350000 }, { "name": "units", "value": 60000 }] },
+        { "label": "Price cut to defend volume", "description": "A lower price protects some volume but reduces the contribution that must cover the automated fixed base.", "changes": [{ "name": "price", "value": 72 }, { "name": "vcpu", "value": 20 }, { "name": "fixed", "value": 350000 }, { "name": "units", "value": 70000 }] }
+      ]
+    }
+  },
+  {
+    "topicId": "cmv0a2pva008q13ikt6rwqu0y",
+    "conceptIndex": 5,
+    "spec": {
+      "kind": "formula",
+      "title": "Raising Fixed Costs Raises the Break-Even",
+      "caption": "Trade a fixed-cost increase for a variable-cost saving and see the net effect on break-even.",
+      "insight": "Automation adds fixed cost but can cut variable cost per unit. Break-even falls only if the percentage drop in unit contribution exceeds the percentage rise in fixed costs; otherwise the company takes on more risk without a lower break-even.",
+      "params": [
+        { "name": "price", "label": "Selling Price", "min": 40, "max": 200, "step": 5, "default": 80, "unit": "$" },
+        { "name": "vcpu", "label": "Current Variable Cost per Unit", "min": 5, "max": 50, "step": 1, "default": 35, "unit": "$" },
+        { "name": "fixed", "label": "Current Fixed Cost", "min": 50000, "max": 500000, "step": 10000, "default": 200000, "unit": "$" },
+        { "name": "added_fixed", "label": "Added Fixed Cost", "min": 0, "max": 400000, "step": 10000, "default": 150000, "unit": "$" },
+        { "name": "vcpu_cut", "label": "Variable Cost Saving per Unit", "min": 0, "max": 30, "step": 1, "default": 10, "unit": "$" }
+      ],
+      "outputs": [
+        { "name": "old_breakeven", "label": "Current Break-Even Units", "formula": "fixed / max(price - vcpu, 1)", "precision": 0 },
+        { "name": "new_breakeven", "label": "Break-Even After the Change", "formula": "(fixed + added_fixed) / max(price - max(vcpu - vcpu_cut, 1), 1)", "precision": 0, "emphasis": true },
+        { "name": "breakeven_change", "label": "Change in Break-Even Units", "formula": "new_breakeven - old_breakeven", "precision": 0 }
+      ],
+      "chart": { "sweep": "added_fixed", "series": ["old_breakeven", "new_breakeven"], "xAxisLabel": "Added Fixed Cost ($)", "yAxisLabel": "Break-Even Units" }
+    }
+  },
+  {
+    "topicId": "cmv0a2pva008q13ikt6rwqu0y",
+    "conceptIndex": 6,
+    "spec": {
+      "kind": "scenario",
+      "title": "Special Order Within Idle Capacity",
+      "caption": "Compare incremental contribution with added fixed cost and with the profit lost if regular sales are displaced.",
+      "insight": "A special order adds profit when its price exceeds variable cost and it does not displace regular sales. With idle capacity, any positive contribution helps; if capacity is scarce, the order must also beat the contribution lost on displaced business.",
+      "params": [
+        { "name": "regular_price", "label": "Regular Selling Price", "min": 40, "max": 200, "step": 5, "default": 80, "unit": "$" },
+        { "name": "vcpu", "label": "Variable Cost per Unit", "min": 5, "max": 60, "step": 1, "default": 35, "unit": "$" },
+        { "name": "special_price", "label": "Special Order Price", "min": 20, "max": 150, "step": 5, "default": 50, "unit": "$" },
+        { "name": "special_units", "label": "Special Order Units", "min": 1000, "max": 50000, "step": 1000, "default": 5000, "unit": "units" },
+        { "name": "incremental_fixed", "label": "Incremental Fixed Cost", "min": 0, "max": 200000, "step": 10000, "default": 0, "unit": "$" }
+      ],
+      "outputs": [
+        { "name": "incremental_contribution", "label": "Incremental Contribution", "formula": "special_units * (special_price - vcpu)", "precision": 0 },
+        { "name": "net_benefit", "label": "Net Benefit of the Order", "formula": "special_units * (special_price - vcpu) - incremental_fixed", "precision": 0, "emphasis": true },
+        { "name": "profit_if_displaced", "label": "Profit if Regular Sales Are Displaced", "formula": "special_units * (regular_price - vcpu) - incremental_fixed", "precision": 0 }
+      ],
+      "chart": { "sweep": "special_units", "series": ["net_benefit"], "xAxisLabel": "Special Order Units", "yAxisLabel": "Net Benefit ($)" },
+      "scenarios": [
+        { "label": "Idle capacity", "description": "No added fixed cost and no displaced regular sales, so the full contribution drops to profit.", "changes": [{ "name": "special_price", "value": 50 }, { "name": "special_units", "value": 5000 }, { "name": "incremental_fixed", "value": 0 }] },
+        { "label": "Overtime premium", "description": "The order requires overtime, adding fixed-like incremental cost that must be covered first.", "changes": [{ "name": "special_price", "value": 50 }, { "name": "special_units", "value": 5000 }, { "name": "incremental_fixed", "value": 50000 }] },
+        { "label": "Below variable cost", "description": "A price below variable cost produces negative contribution, so volume makes the loss larger.", "changes": [{ "name": "special_price", "value": 30 }, { "name": "special_units", "value": 5000 }, { "name": "incremental_fixed", "value": 0 }] },
+        { "label": "Large export order", "description": "A bigger order at a modest price adds substantial contribution when capacity is idle.", "changes": [{ "name": "special_price", "value": 55 }, { "name": "special_units", "value": 15000 }, { "name": "incremental_fixed", "value": 0 }] }
+      ]
+    }
+  },
+  {
+    "topicId": "cmw9m3nlm00l8xj9nuhew8uzk",
+    "conceptIndex": 0,
+    "spec": {
+      "kind": "formula",
+      "title": "Cost-to-Serve and True Customer Profit",
+      "caption": "Start from gross margin and deduct the customer-specific cost-to-serve activities to reach net customer profit.",
+      "insight": "Gross margin ignores the non-manufacturing costs a customer triggers. Net customer profit is gross margin minus order processing, logistics, support, and returns; a high-volume account can still be unprofitable after cost-to-serve.",
+      "params": [
+        { "name": "revenue", "label": "Customer Revenue", "min": 10000, "max": 1000000, "step": 10000, "default": 200000, "unit": "$" },
+        { "name": "cogs", "label": "Cost of Goods Sold", "min": 5000, "max": 800000, "step": 10000, "default": 140000, "unit": "$" },
+        { "name": "order_processing", "label": "Order Processing Cost", "min": 0, "max": 100000, "step": 1000, "default": 12000, "unit": "$" },
+        { "name": "logistics", "label": "Logistics and Freight", "min": 0, "max": 100000, "step": 1000, "default": 15000, "unit": "$" },
+        { "name": "sales_support", "label": "Sales and Support", "min": 0, "max": 150000, "step": 1000, "default": 18000, "unit": "$" },
+        { "name": "returns", "label": "Returns and Rework", "min": 0, "max": 100000, "step": 1000, "default": 8000, "unit": "$" }
+      ],
+      "outputs": [
+        { "name": "gross_margin", "label": "Gross Margin", "formula": "revenue - cogs", "precision": 0 },
+        { "name": "cts_total", "label": "Total Cost-to-Serve", "formula": "order_processing + logistics + sales_support + returns", "precision": 0 },
+        { "name": "net_customer_profit", "label": "Net Customer Profit", "formula": "revenue - cogs - cts_total", "precision": 0, "emphasis": true }
+      ],
+      "chart": { "sweep": "revenue", "series": ["net_customer_profit"], "xAxisLabel": "Customer Revenue ($)", "yAxisLabel": "Net Customer Profit ($)" }
+    }
+  }
+]

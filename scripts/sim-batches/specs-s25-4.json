@@ -1,0 +1,146 @@
+[
+  {
+    "topicId": "cmw9m390p00hmxj9n174yakcw",
+    "conceptIndex": 3,
+    "spec": {
+      "kind": "formula",
+      "title": "Marginal vs. Historical Cost of Debt",
+      "caption": "Compare WACC built on a legacy coupon with WACC built on today's market rate for new debt.",
+      "insight": "The relevant cost of debt for new projects is the marginal rate the market demands today, not the coupon on debt issued years ago. A legacy rate makes WACC too low and biases project selection toward value destruction.",
+      "params": [
+        { "name": "historical_rd", "label": "Historical Coupon Rate", "min": 1, "max": 15, "step": 0.5, "default": 6, "unit": "%" },
+        { "name": "current_rd", "label": "Current Market Cost of Debt", "min": 1, "max": 20, "step": 0.5, "default": 9, "unit": "%" },
+        { "name": "tax", "label": "Corporate Tax Rate", "min": 0, "max": 50, "step": 1, "default": 30, "unit": "%" },
+        { "name": "debt_weight", "label": "Debt Weight", "min": 0, "max": 0.8, "step": 0.05, "default": 0.4, "unit": "share" },
+        { "name": "re", "label": "Cost of Common Equity", "min": 1, "max": 25, "step": 0.5, "default": 12, "unit": "%" }
+      ],
+      "outputs": [
+        { "name": "wacc_historical", "label": "WACC Using Historical Debt", "formula": "debt_weight * historical_rd * (1 - tax / 100) + (1 - debt_weight) * re", "precision": 2 },
+        { "name": "wacc_marginal", "label": "WACC Using Current Debt", "formula": "debt_weight * current_rd * (1 - tax / 100) + (1 - debt_weight) * re", "precision": 2, "emphasis": true },
+        { "name": "wacc_gap", "label": "Understatement from Legacy Rate", "formula": "wacc_marginal - wacc_historical", "precision": 2 }
+      ],
+      "chart": { "sweep": "current_rd", "series": ["wacc_historical", "wacc_marginal"], "xAxisLabel": "Current Market Cost of Debt (%)", "yAxisLabel": "WACC (%)" }
+    }
+  },
+  {
+    "topicId": "cmw9m390p00hmxj9n174yakcw",
+    "conceptIndex": 4,
+    "spec": {
+      "kind": "scenario",
+      "title": "WACC in Capital Budgeting, Valuation, and EVA",
+      "caption": "Apply the same WACC as a discount rate and as the capital charge behind economic value added.",
+      "insight": "WACC links investing and performance measurement: it discounts project cash flows in NPV and is the capital charge subtracted in EVA. The same hurdle should govern both decisions.",
+      "params": [
+        { "name": "operating_profit", "label": "Division Operating Profit", "min": 100000, "max": 5000000, "step": 50000, "default": 1200000, "unit": "$" },
+        { "name": "capital_employed", "label": "Capital Employed", "min": 500000, "max": 20000000, "step": 500000, "default": 8000000, "unit": "$" },
+        { "name": "wacc", "label": "WACC", "min": 1, "max": 20, "step": 0.5, "default": 9, "unit": "%" },
+        { "name": "project_return", "label": "Project Return", "min": 1, "max": 30, "step": 0.5, "default": 11, "unit": "%" }
+      ],
+      "outputs": [
+        { "name": "capital_charge", "label": "Capital Charge", "formula": "capital_employed * wacc / 100", "precision": 0 },
+        { "name": "eva", "label": "Economic Value Added", "formula": "operating_profit - capital_charge", "precision": 0, "emphasis": true },
+        { "name": "return_spread", "label": "Project Return Minus WACC", "formula": "project_return - wacc", "precision": 1 }
+      ],
+      "chart": { "sweep": "wacc", "series": ["eva"], "xAxisLabel": "WACC (%)", "yAxisLabel": "EVA ($)" },
+      "scenarios": [
+        { "label": "Value-creating division", "description": "The division earns 14% against a 9% WACC, so EVA is positive.", "changes": [{ "name": "project_return", "value": 14 }, { "name": "wacc", "value": 9 }] },
+        { "label": "Value-destroying division", "description": "The division earns 6% against a 9% WACC, so it destroys value despite reporting profit.", "changes": [{ "name": "project_return", "value": 6 }, { "name": "wacc", "value": 9 }] },
+        { "label": "Capital-light business", "description": "The same operating profit is earned on a smaller capital base, so the capital charge is lower.", "changes": [{ "name": "capital_employed", "value": 3000000 }, { "name": "operating_profit", "value": 1200000 }] },
+        { "label": "High-hurdle environment", "description": "A 15% WACC raises the capital charge and turns a modest return into a zero or negative spread.", "changes": [{ "name": "wacc", "value": 15 }, { "name": "project_return", "value": 14 }] }
+      ]
+    }
+  },
+  {
+    "topicId": "cmw9m390p00hmxj9n174yakcw",
+    "conceptIndex": 5,
+    "spec": {
+      "kind": "scenario",
+      "title": "Legacy Debt Can Suppress the Hurdle Rate",
+      "caption": "Value a perpetual cash flow using a legacy WACC and today's WACC to see how a stale discount rate changes the decision.",
+      "insight": "A legacy coupon from a low-rate era understates today's marginal cost of capital. Projects that look positive at the stale rate can have negative NPV at the current rate, so the accept decision reverses.",
+      "params": [
+        { "name": "investment", "label": "Initial Investment", "min": 100000, "max": 10000000, "step": 100000, "default": 3500000, "unit": "$" },
+        { "name": "annual_cash", "label": "Annual Perpetual Cash Flow", "min": 10000, "max": 2000000, "step": 10000, "default": 300000, "unit": "$" },
+        { "name": "historical_wacc", "label": "Legacy WACC", "min": 1, "max": 15, "step": 0.5, "default": 4, "unit": "%" },
+        { "name": "current_wacc", "label": "Current WACC", "min": 1, "max": 20, "step": 0.5, "default": 9, "unit": "%" }
+      ],
+      "outputs": [
+        { "name": "npv_historical", "label": "NPV at Legacy WACC", "formula": "annual_cash / (historical_wacc / 100) - investment", "precision": 0 },
+        { "name": "npv_current", "label": "NPV at Current WACC", "formula": "annual_cash / (current_wacc / 100) - investment", "precision": 0, "emphasis": true },
+        { "name": "npv_gap", "label": "NPV Overstatement", "formula": "npv_historical - npv_current", "precision": 0 }
+      ],
+      "chart": { "sweep": "current_wacc", "series": ["npv_current"], "xAxisLabel": "Current WACC (%)", "yAxisLabel": "NPV ($)" },
+      "scenarios": [
+        { "label": "Legacy 4% debt, 9% market", "description": "The stale rate makes the project look strongly positive, while today's rate gives a slightly negative NPV.", "changes": [{ "name": "historical_wacc", "value": 4 }, { "name": "current_wacc", "value": 9 }] },
+        { "label": "Market rates normalize", "description": "A smaller gap between the legacy and current rates narrows the overstatement.", "changes": [{ "name": "historical_wacc", "value": 5 }, { "name": "current_wacc", "value": 8 }] },
+        { "label": "Rates rise further", "description": "A higher current rate makes the same cash flow clearly value-destroying.", "changes": [{ "name": "historical_wacc", "value": 4 }, { "name": "current_wacc", "value": 12 }] },
+        { "label": "Rates fall", "description": "When current rates are below the legacy rate, using history overstates the hurdle instead of understating it.", "changes": [{ "name": "historical_wacc", "value": 7 }, { "name": "current_wacc", "value": 5 }] }
+      ]
+    }
+  },
+  {
+    "topicId": "cmw9m390p00hmxj9n174yakcw",
+    "conceptIndex": 6,
+    "spec": {
+      "kind": "formula",
+      "title": "NPV and IRR Against the WACC Hurdle",
+      "caption": "Discount a project's annual cash flows at WACC and compare the IRR spread to see the value created.",
+      "insight": "NPV falls as the WACC rises, and a project creates value only when its IRR exceeds the WACC. The WACC is both the discount rate in NPV and the hurdle rate IRR must clear.",
+      "params": [
+        { "name": "investment", "label": "Initial Investment", "min": 100000, "max": 10000000, "step": 50000, "default": 1500000, "unit": "$" },
+        { "name": "annual_cash", "label": "Annual Cash Flow", "min": 10000, "max": 2000000, "step": 10000, "default": 350000, "unit": "$" },
+        { "name": "years", "label": "Project Life", "min": 1, "max": 20, "step": 1, "default": 8, "unit": "years" },
+        { "name": "wacc", "label": "WACC", "min": 1, "max": 20, "step": 0.5, "default": 9, "unit": "%" },
+        { "name": "irr", "label": "Project IRR", "min": 1, "max": 30, "step": 0.5, "default": 12, "unit": "%" }
+      ],
+      "outputs": [
+        { "name": "npv", "label": "Net Present Value", "formula": "annual_cash * (1 - pow(1 + wacc / 100, -years)) / (wacc / 100) - investment", "precision": 0, "emphasis": true },
+        { "name": "pv_cashflows", "label": "Present Value of Cash Flows", "formula": "annual_cash * (1 - pow(1 + wacc / 100, -years)) / (wacc / 100)", "precision": 0 },
+        { "name": "irr_spread", "label": "IRR Minus WACC", "formula": "irr - wacc", "precision": 1 }
+      ],
+      "chart": { "sweep": "wacc", "series": ["npv"], "xAxisLabel": "WACC (%)", "yAxisLabel": "NPV ($)" }
+    }
+  },
+  {
+    "topicId": "cmv0a2pva008q13ikt6rwqu0y",
+    "conceptIndex": 0,
+    "spec": {
+      "kind": "formula",
+      "title": "Contribution Margin",
+      "caption": "Change price, variable cost per unit, and volume to see contribution margin per unit, in total, and as a ratio.",
+      "insight": "Contribution margin is sales minus all variable costs. It is the money each sale leaves to cover fixed costs and then create profit; a negative unit margin cannot be rescued by volume.",
+      "params": [
+        { "name": "price", "label": "Selling Price", "min": 20, "max": 500, "step": 5, "default": 80, "unit": "$" },
+        { "name": "vcpu", "label": "Variable Cost per Unit", "min": 5, "max": 300, "step": 5, "default": 35, "unit": "$" },
+        { "name": "units", "label": "Sales Volume", "min": 100, "max": 50000, "step": 500, "default": 8000, "unit": "units" }
+      ],
+      "outputs": [
+        { "name": "cm_per_unit", "label": "Contribution Margin per Unit", "formula": "price - vcpu", "precision": 2, "emphasis": true },
+        { "name": "total_cm", "label": "Total Contribution Margin", "formula": "(price - vcpu) * units", "precision": 0 },
+        { "name": "cm_ratio", "label": "Contribution Margin Ratio", "formula": "(price - vcpu) / max(price, 1) * 100", "precision": 1 }
+      ],
+      "chart": { "sweep": "units", "series": ["total_cm"], "xAxisLabel": "Volume (units)", "yAxisLabel": "Total Contribution Margin ($)" }
+    }
+  },
+  {
+    "topicId": "cmv0a2pva008q13ikt6rwqu0y",
+    "conceptIndex": 1,
+    "spec": {
+      "kind": "formula",
+      "title": "Break-Even Analysis",
+      "caption": "Solve for the units and sales dollars needed for operating income to equal zero.",
+      "insight": "Break-even is fixed costs divided by contribution margin per unit. In dollars, it is fixed costs divided by the contribution margin ratio; both rise when fixed costs rise or unit margin falls.",
+      "params": [
+        { "name": "price", "label": "Selling Price", "min": 20, "max": 500, "step": 5, "default": 80, "unit": "$" },
+        { "name": "vcpu", "label": "Variable Cost per Unit", "min": 5, "max": 300, "step": 5, "default": 35, "unit": "$" },
+        { "name": "fixed", "label": "Total Fixed Cost", "min": 10000, "max": 1000000, "step": 10000, "default": 200000, "unit": "$" }
+      ],
+      "outputs": [
+        { "name": "be_units", "label": "Break-Even Units", "formula": "fixed / max(price - vcpu, 1)", "precision": 0, "emphasis": true },
+        { "name": "be_dollars", "label": "Break-Even Sales Dollars", "formula": "be_units * price", "precision": 0 },
+        { "name": "cm_ratio", "label": "Contribution Margin Ratio", "formula": "(price - vcpu) / max(price, 1) * 100", "precision": 2 }
+      ],
+      "chart": { "sweep": "fixed", "series": ["be_units"], "xAxisLabel": "Fixed Costs ($)", "yAxisLabel": "Break-Even Units" }
+    }
+  }
+]

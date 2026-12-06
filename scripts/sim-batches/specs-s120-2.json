@@ -1,0 +1,79 @@
+[
+  {
+    "topicId": "cmw9m3hd400joxj9nmwstsd3x",
+    "conceptIndex": 0,
+    "spec": {
+      "kind": "formula",
+      "title": "Expanded NPV = NPV + Net Option Value",
+      "caption": "Traditional NPV follows one path; option value prices management's right to adapt as uncertainty resolves.",
+      "insight": "Options give the right, not the obligation, to act — gross value is always >= 0 (worst case: don't exercise). But subtract the cost of creating the option (extra capacity, deferral rights). Asymmetry is the essence: uncertainty can increase value because upside is capturable while downside is floored.",
+      "params": [
+        { "name": "traditional_npv", "label": "Traditional NPV", "min": -100000000, "max": 100000000, "step": 100000, "default": -20000000, "unit": "$" },
+        { "name": "option_gross_value", "label": "Gross Option Value", "min": 0, "max": 200000000, "step": 100000, "default": 50000000, "unit": "$" },
+        { "name": "option_creation_cost", "label": "Cost of Creating the Option", "min": 0, "max": 100000000, "step": 100000, "default": 15000000, "unit": "$", "description": "Extra capacity, staged commitments, rights paid for." }
+      ],
+      "outputs": [
+        { "name": "net_option_value", "label": "Net Option Value", "formula": "option_gross_value - option_creation_cost", "precision": 0, "emphasis": true },
+        { "name": "expanded_npv", "label": "Expanded NPV", "formula": "traditional_npv + option_gross_value - option_creation_cost", "precision": 0, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Textbook decision", "description": "NPV -$20M + $50M gross - $15M creation = +$15M expanded: accept.", "changes": [{ "name": "traditional_npv", "value": -20000000 }, { "name": "option_gross_value", "value": 50000000 }, { "name": "option_creation_cost", "value": 15000000 }] },
+        { "label": "No embedded option", "description": "Plain project, no flexibility: expanded equals traditional -$20M — reject.", "changes": [{ "name": "option_gross_value", "value": 0 }, { "name": "option_creation_cost", "value": 0 }] },
+        { "label": "Pricey flexibility", "description": "Creation cost $45M eats the option: expanded NPV turns negative again.", "changes": [{ "name": "option_creation_cost", "value": 45000000 }] }
+      ],
+      "chart": { "sweep": "option_gross_value", "series": ["expanded_npv"], "xAxisLabel": "Gross Option Value ($)", "yAxisLabel": "Expanded NPV ($)", "samples": 40 }
+    }
+  },
+  {
+    "topicId": "cmw9m3hd400joxj9nmwstsd3x",
+    "conceptIndex": 1,
+    "spec": {
+      "kind": "formula",
+      "title": "Four Real Options: Expand, Abandon, Flex, Stage",
+      "caption": "Extra factory land, mine shutdown salvage, fuel switching, phased trials — each is a priced right to adapt.",
+      "insight": "Expansion (most common/most valuable): scale up if demand booms — spare land, foothold market entry. Abandonment: exit floor via salvage (mine shutdown, store closures/subleases). Flexibility: switching inputs/outputs, scaling, timing/deferral. Staging/learning: sequential investment (pharma phases, VC logic) where each stage informs the next.",
+      "params": [
+        { "name": "base_npv", "label": "Base NPV (No Options)", "min": -100000000, "max": 100000000, "step": 100000, "default": -10000000, "unit": "$" },
+        { "name": "expansion_npv_if_boom", "label": "Expansion NPV if Conditions Boom", "min": 0, "max": 500000000, "step": 1000000, "default": 80000000, "unit": "$" },
+        { "name": "boom_probability_pct", "label": "Boom Probability", "min": 0, "max": 100, "step": 5, "default": 40, "unit": "%" },
+        { "name": "abandonment_salvage", "label": "Abandonment Salvage Recovery", "min": 0, "max": 200000000, "step": 100000, "default": 30000000, "unit": "$", "description": "Recovered if the project is terminated early." }
+      ],
+      "outputs": [
+        { "name": "expansion_option_value", "label": "Expected Expansion Option Value", "formula": "boom_probability_pct / 100 * expansion_npv_if_boom", "precision": 0, "emphasis": true },
+        { "name": "expanded_npv_approx", "label": "Expanded NPV (Approx., w/ Expansion)", "formula": "base_npv + boom_probability_pct / 100 * expansion_npv_if_boom", "precision": 0, "emphasis": true },
+        { "name": "downside_recovery", "label": "Downside Recovery via Abandonment", "formula": "abandonment_salvage", "precision": 0 }
+      ],
+      "scenarios": [
+        { "label": "Factory with spare land", "description": "40% boom odds on an $80M expansion: +$32M expected option value lifts NPV to +$22M.", "changes": [{ "name": "expansion_npv_if_boom", "value": 80000000 }, { "name": "boom_probability_pct", "value": 40 }] },
+        { "label": "Mine with shutdown floor", "description": "Weak base NPV, but $30M salvage floors the downside if prices collapse.", "changes": [{ "name": "base_npv", "value": -60000000 }, { "name": "abandonment_salvage", "value": 30000000 }] },
+        { "label": "No boom in sight", "description": "5% boom odds: expansion option nearly worthless, base NPV decides.", "changes": [{ "name": "boom_probability_pct", "value": 5 }] }
+      ],
+      "chart": { "sweep": "boom_probability_pct", "series": ["expansion_option_value", "expanded_npv_approx"], "xAxisLabel": "Boom Probability (%)", "yAxisLabel": "Dollars ($)", "samples": 21 }
+    }
+  },
+  {
+    "topicId": "cmw9m3hd400joxj9nmwstsd3x",
+    "conceptIndex": 2,
+    "spec": {
+      "kind": "formula",
+      "title": "Strategic Investments: Negative NPV, Positive Expanded NPV",
+      "caption": "Footholds, platforms, pilots, and defenses can justify 'negative' projects — with disciplined option math.",
+      "insight": "Market-entry, platform, learning, and defensive investments often show negative traditional NPV. Expanding by net option value can justify them — but 'strategic value' abused as a blank check wastes capital. Always net out the cost of creating the option.",
+      "params": [
+        { "name": "traditional_npv", "label": "Traditional NPV", "min": -100000000, "max": 100000000, "step": 100000, "default": -5000000, "unit": "$" },
+        { "name": "option_value_gross", "label": "Gross Strategic Option Value", "min": 0, "max": 200000000, "step": 100000, "default": 15000000, "unit": "$" },
+        { "name": "option_creation_cost", "label": "Cost of Creating the Option", "min": 0, "max": 100000000, "step": 100000, "default": 3000000, "unit": "$" }
+      ],
+      "outputs": [
+        { "name": "net_option_value", "label": "Net Option Value", "formula": "option_value_gross - option_creation_cost", "precision": 0, "emphasis": true },
+        { "name": "expanded_npv", "label": "Strategic (Expanded) NPV", "formula": "traditional_npv + option_value_gross - option_creation_cost", "precision": 0, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Market-entry foothold", "description": "NPV -$5M plus $12M net option (regional expansion rights): +$7M — accept.", "changes": [{ "name": "traditional_npv", "value": -5000000 }, { "name": "option_value_gross", "value": 15000000 }, { "name": "option_creation_cost", "value": 3000000 }] },
+        { "label": "'Strategic' label only", "description": "Claimed $2M option against $3M creation cost: expanded NPV -$6M — reject the hype.", "changes": [{ "name": "option_value_gross", "value": 2000000 }] },
+        { "label": "Platform investment", "description": "Infrastructure enabling many future lines: $40M gross option overwhelms the entry loss.", "changes": [{ "name": "option_value_gross", "value": 40000000 }] }
+      ],
+      "chart": { "sweep": "option_value_gross", "series": ["expanded_npv"], "xAxisLabel": "Gross Strategic Option Value ($)", "yAxisLabel": "Expanded NPV ($)", "samples": 40 }
+    }
+  }
+]

@@ -1,0 +1,146 @@
+[
+  {
+    "topicId": "cmv0a1ujl000u13ikvkidc5gw",
+    "conceptIndex": 5,
+    "spec": {
+      "kind": "formula",
+      "title": "Lower of Cost or Market / NRV",
+      "caption": "U.S. GAAP LCM uses replacement cost as market, bounded below by NRV minus normal profit (floor) and above by NRV (ceiling). IFRS LCNRV simply takes the lower of cost and NRV. With cost $100, replacement $90, NRV $95 and profit $10, GAAP carrying is $90 and IFRS is $95.",
+      "insight": "Market is the middle of the three values under GAAP ceiling-and-floor logic; write-downs are irreversible under U.S. GAAP but IFRS permits reversals up to original cost if conditions improve.",
+      "params": [
+        { "name": "cost", "label": "Historical Cost per Unit", "min": 1, "max": 500, "step": 1, "default": 100, "unit": "$/unit" },
+        { "name": "replacement_cost", "label": "Replacement Cost (Market)", "min": 1, "max": 500, "step": 1, "default": 90, "unit": "$/unit" },
+        { "name": "nrv", "label": "Net Realizable Value", "min": 1, "max": 500, "step": 1, "default": 95, "unit": "$/unit" },
+        { "name": "normal_profit", "label": "Normal Profit Margin Amount", "min": 0, "max": 100, "step": 1, "default": 10, "unit": "$/unit" }
+      ],
+      "outputs": [
+        { "name": "gaap_market", "label": "GAAP Market (bounded replacement)", "formula": "min(max(replacement_cost, nrv - normal_profit), nrv)", "precision": 0, "emphasis": true },
+        { "name": "gaap_carrying", "label": "U.S. GAAP Carrying Value", "formula": "min(cost, gaap_market)", "precision": 0 },
+        { "name": "ifrs_carrying", "label": "IFRS Carrying Value (LCNRV)", "formula": "min(cost, nrv)", "precision": 0, "emphasis": true }
+      ],
+      "chart": { "sweep": "nrv", "series": ["gaap_carrying", "ifrs_carrying"], "xAxisLabel": "NRV ($/unit)", "yAxisLabel": "Carrying Value ($/unit)" }
+    }
+  },
+  {
+    "topicId": "cmv0a1ujl000u13ikvkidc5gw",
+    "conceptIndex": 6,
+    "spec": {
+      "kind": "scenario",
+      "title": "Inventory Method, Bonuses, Tax and Liquidation",
+      "caption": "A LIFO COGS increase lowers reported income (and any income-based bonus) but defers tax; a negative increase, as in a LIFO liquidation when old cheap layers are sold, does the reverse and can spike tax.",
+      "insight": "Method choice must be managed together with bonus plans, tax strategy and covenant headroom: LIFO defers tax in inflation, but liquidation of old layers suddenly inflates earnings and tax, and write-downs signal obsolescence for pricing and production decisions.",
+      "params": [
+        { "name": "income_before_method", "label": "Income Before Method Effect", "min": 0, "max": 1000000, "step": 10000, "default": 120000, "unit": "$" },
+        { "name": "cogs_increase_lifo", "label": "LIFO COGS Increase vs FIFO", "min": -100000, "max": 100000, "step": 5000, "default": 20000, "unit": "$", "description": "Negative means LIFO COGS is lower, as in liquidation." },
+        { "name": "tax_rate_pct", "label": "Tax Rate", "min": 0, "max": 40, "step": 1, "default": 25, "unit": "%" },
+        { "name": "bonus_rate_pct", "label": "Bonus as % of Reported Income", "min": 0, "max": 20, "step": 1, "default": 5, "unit": "%" }
+      ],
+      "outputs": [
+        { "name": "reported_income_lifo", "label": "Reported Income Under LIFO", "formula": "income_before_method - cogs_increase_lifo", "precision": 0, "emphasis": true },
+        { "name": "tax_deferred", "label": "Tax Deferred vs FIFO", "formula": "cogs_increase_lifo * tax_rate_pct / 100", "precision": 0 },
+        { "name": "bonus", "label": "Bonus on LIFO Income", "formula": "reported_income_lifo * bonus_rate_pct / 100", "precision": 0 }
+      ],
+      "scenarios": [
+        { "label": "Inflation, normal LIFO", "description": "Newer higher costs raise LIFO COGS: income and bonus fall, but tax is deferred.", "changes": [{ "name": "cogs_increase_lifo", "value": 20000 }] },
+        { "label": "LIFO liquidation", "description": "Old cheap layers are sold, so LIFO COGS drops below FIFO: income jumps and the deferred tax comes due.", "changes": [{ "name": "cogs_increase_lifo", "value": -40000 }] },
+        { "label": "FIFO-equivalent income", "description": "No method difference: reported income, bonus and tax are at the pre-method level.", "changes": [{ "name": "cogs_increase_lifo", "value": 0 }] }
+      ],
+      "chart": { "sweep": "cogs_increase_lifo", "series": ["reported_income_lifo"], "xAxisLabel": "LIFO COGS Increase vs FIFO ($)", "yAxisLabel": "Reported Income ($)" }
+    }
+  },
+  {
+    "topicId": "cmv0a1ujl000u13ikvkidc5gw",
+    "conceptIndex": 7,
+    "spec": {
+      "kind": "scenario",
+      "title": "Why CMA Tests This: Tax, Reporting and Fair KPIs",
+      "caption": "Choosing LIFO for corporate tax deferral lowers divisional income. If internal KPIs are not adjusted, the division looks worse for a corporate tax choice, distorting performance evaluation and incentives.",
+      "insight": "Management accountants must align financial reporting, tax efficiency and fair internal measurement; unadjusted KPIs after a LIFO election penalize managers and misalign incentives across budgeting, variance analysis and compensation.",
+      "params": [
+        { "name": "fifo_division_income", "label": "Division Income on FIFO Basis", "min": 0, "max": 1000000, "step": 10000, "default": 100000, "unit": "$" },
+        { "name": "lifo_reduction", "label": "LIFO Reduction in Income", "min": 0, "max": 200000, "step": 10000, "default": 20000, "unit": "$" },
+        { "name": "tax_rate_pct", "label": "Tax Rate", "min": 0, "max": 40, "step": 1, "default": 25, "unit": "%" },
+        { "name": "kpi_adjustment_pct", "label": "Share of LIFO Effect Added Back to KPI", "min": 0, "max": 100, "step": 10, "default": 0, "unit": "%" }
+      ],
+      "outputs": [
+        { "name": "lifo_income", "label": "Reported LIFO Income", "formula": "fifo_division_income - lifo_reduction", "precision": 0 },
+        { "name": "tax_deferred", "label": "Corporate Tax Deferred by LIFO", "formula": "lifo_reduction * tax_rate_pct / 100", "precision": 0, "emphasis": true },
+        { "name": "kpi_income", "label": "KPI Income After Adjustment", "formula": "lifo_income + lifo_reduction * kpi_adjustment_pct / 100", "precision": 0, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "LIFO for tax, KPI unadjusted", "description": "The corporate tax benefit is real, but the division KPI absorbs the full LIFO income reduction.", "changes": [{ "name": "lifo_reduction", "value": 20000 }, { "name": "kpi_adjustment_pct", "value": 0 }] },
+        { "label": "LIFO for tax, KPI adjusted", "description": "Internal measurement adds the LIFO effect back, so the division is judged on comparable FIFO-basis performance.", "changes": [{ "name": "lifo_reduction", "value": 20000 }, { "name": "kpi_adjustment_pct", "value": 100 }] },
+        { "label": "FIFO reporting", "description": "No LIFO reduction exists, so reported income and KPI income coincide.", "changes": [{ "name": "lifo_reduction", "value": 0 }, { "name": "kpi_adjustment_pct", "value": 0 }] }
+      ],
+      "chart": { "sweep": "kpi_adjustment_pct", "series": ["kpi_income"], "xAxisLabel": "KPI Adjustment (%)", "yAxisLabel": "KPI Income ($)" }
+    }
+  },
+  {
+    "topicId": "cmv0a2hag006m13ik6qo2ii8a",
+    "conceptIndex": 0,
+    "spec": {
+      "kind": "formula",
+      "title": "ROI to RI to EVA: Percentage to Economic Profit",
+      "caption": "ROI is a percentage return on capital, RI subtracts a hurdle charge on capital, and EVA subtracts the full weighted-average cost of capital from NOPAT. Raise capital employed to see RI and EVA diverge when the two rates differ.",
+      "insight": "Moving from ROI to RI to EVA adds complexity but improves alignment with shareholder value: EVA recognizes that equity capital is not free by charging WACC on all capital, not just debt.",
+      "params": [
+        { "name": "nopat", "label": "NOPAT / Operating Income", "min": 0, "max": 2000000, "step": 10000, "default": 120000, "unit": "$" },
+        { "name": "capital_employed", "label": "Capital Employed", "min": 10000, "max": 5000000, "step": 10000, "default": 1000000, "unit": "$" },
+        { "name": "hurdle_rate_pct", "label": "RI Hurdle Rate", "min": 0, "max": 30, "step": 0.5, "default": 10, "unit": "%" },
+        { "name": "wacc_pct", "label": "WACC for EVA", "min": 0, "max": 30, "step": 0.5, "default": 12, "unit": "%" }
+      ],
+      "outputs": [
+        { "name": "roi_pct", "label": "ROI", "formula": "nopat / capital_employed * 100", "precision": 1, "emphasis": true },
+        { "name": "residual_income", "label": "Residual Income", "formula": "nopat - capital_employed * hurdle_rate_pct / 100", "precision": 0 },
+        { "name": "eva", "label": "Economic Value Added", "formula": "nopat - capital_employed * wacc_pct / 100", "precision": 0, "emphasis": true }
+      ],
+      "chart": { "sweep": "capital_employed", "series": ["residual_income", "eva"], "xAxisLabel": "Capital Employed ($)", "yAxisLabel": "Excess Profit ($)" }
+    }
+  },
+  {
+    "topicId": "cmv0a2hag006m13ik6qo2ii8a",
+    "conceptIndex": 1,
+    "spec": {
+      "kind": "formula",
+      "title": "ROI and the Suboptimization Trap",
+      "caption": "ROI equals operating margin times asset turnover (income/sales x sales/assets). The defaults mirror the classic trap: a division earning 20% ROI sees an 18% project dilute its blended ROI, even though 18% beats a 15% hurdle.",
+      "insight": "Because ROI is a percentage, a manager above the hurdle may reject a value-creating project whose return is below the division's current ROI but above the company's required rate, which is suboptimization.",
+      "params": [
+        { "name": "division_income", "label": "Current Division Income", "min": 0, "max": 1000000, "step": 10000, "default": 200000, "unit": "$" },
+        { "name": "division_assets", "label": "Current Division Assets", "min": 10000, "max": 5000000, "step": 10000, "default": 1000000, "unit": "$" },
+        { "name": "project_income", "label": "New Project Income", "min": 0, "max": 1000000, "step": 1000, "default": 18000, "unit": "$" },
+        { "name": "project_assets", "label": "New Project Assets", "min": 1000, "max": 1000000, "step": 1000, "default": 100000, "unit": "$" },
+        { "name": "division_sales", "label": "Current Division Sales", "min": 10000, "max": 10000000, "step": 10000, "default": 2000000, "unit": "$" }
+      ],
+      "outputs": [
+        { "name": "current_roi_pct", "label": "Current ROI (also Margin x Turnover)", "formula": "division_income / division_assets * 100", "precision": 1, "emphasis": true },
+        { "name": "project_roi_pct", "label": "Project ROI", "formula": "project_income / project_assets * 100", "precision": 1 },
+        { "name": "blended_roi_pct", "label": "Blended ROI After Project", "formula": "(division_income + project_income) / (division_assets + project_assets) * 100", "precision": 1, "emphasis": true }
+      ],
+      "chart": { "sweep": "project_assets", "series": ["blended_roi_pct", "project_roi_pct"], "xAxisLabel": "Project Assets ($)", "yAxisLabel": "ROI (%)" }
+    }
+  },
+  {
+    "topicId": "cmv0a2hag006m13ik6qo2ii8a",
+    "conceptIndex": 2,
+    "spec": {
+      "kind": "formula",
+      "title": "Residual Income Fixes the ROI Trap",
+      "caption": "Residual income charges capital at the minimum required (hurdle) rate: RI equals income minus assets times the hurdle rate. An 18% project adds positive RI whenever the hurdle is 15%, so total RI rises and the manager accepts it.",
+      "insight": "RI solves suboptimisation by rewarding any project above the hurdle, giving goal congruence, but as an absolute dollar amount it makes large divisions look better than small efficient ones.",
+      "params": [
+        { "name": "division_income", "label": "Current Division Income", "min": 0, "max": 1000000, "step": 10000, "default": 200000, "unit": "$" },
+        { "name": "division_assets", "label": "Current Operating Assets", "min": 10000, "max": 5000000, "step": 10000, "default": 1000000, "unit": "$" },
+        { "name": "project_income", "label": "New Project Income", "min": 0, "max": 1000000, "step": 1000, "default": 18000, "unit": "$" },
+        { "name": "project_assets", "label": "New Project Assets", "min": 1000, "max": 1000000, "step": 1000, "default": 100000, "unit": "$" },
+        { "name": "hurdle_rate_pct", "label": "Minimum Required Return (Hurdle)", "min": 0, "max": 30, "step": 0.5, "default": 15, "unit": "%" }
+      ],
+      "outputs": [
+        { "name": "current_ri", "label": "Current Residual Income", "formula": "division_income - division_assets * hurdle_rate_pct / 100", "precision": 0, "emphasis": true },
+        { "name": "project_ri", "label": "Project Residual Income", "formula": "project_income - project_assets * hurdle_rate_pct / 100", "precision": 0 },
+        { "name": "total_ri", "label": "Total RI After Project", "formula": "current_ri + project_ri", "precision": 0, "emphasis": true }
+      ],
+      "chart": { "sweep": "hurdle_rate_pct", "series": ["current_ri", "project_ri"], "xAxisLabel": "Hurdle Rate (%)", "yAxisLabel": "Residual Income ($)" }
+    }
+  }
+]

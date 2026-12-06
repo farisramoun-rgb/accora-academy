@@ -1,0 +1,163 @@
+[
+  {
+    "topicId": "cmv0a3tft00iu13ikui3iktrc",
+    "conceptIndex": 0,
+    "spec": {
+      "kind": "formula",
+      "title": "Anatomy of Project Cash Flows: Three Phases",
+      "caption": "Every project has an initial investment, annual operating flows, and a terminal flow — build the cumulative picture.",
+      "insight": "Year 0 is the upfront outflow; years 1..N are operating cash flows; the terminal year adds after-tax salvage and working-capital recovery. NPV/IRR/payback are only as good as these three phase estimates.",
+      "params": [
+        { "name": "initial_investment", "label": "Initial Investment (Year 0)", "min": 10000, "max": 50000000, "step": 10000, "default": 1000000, "unit": "$" },
+        { "name": "annual_ocf", "label": "Annual Operating Cash Flow", "min": 0, "max": 10000000, "step": 10000, "default": 300000, "unit": "$/yr" },
+        { "name": "life_years", "label": "Project Life", "min": 1, "max": 30, "step": 1, "default": 5, "unit": "years" },
+        { "name": "terminal_cf", "label": "Terminal Cash Flow (Year N)", "min": 0, "max": 10000000, "step": 10000, "default": 250000, "unit": "$", "description": "After-tax salvage plus working-capital recovery." }
+      ],
+      "outputs": [
+        { "name": "total_operating", "label": "Total Operating Inflows", "formula": "annual_ocf * life_years", "precision": 0 },
+        { "name": "cumulative_net", "label": "Cumulative Net (Undiscounted)", "formula": "-initial_investment + annual_ocf * life_years + terminal_cf", "precision": 0, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Base project", "description": "$1M in, $300k/yr for 5 years, $250k terminal — cumulative +$750k before discounting.", "changes": [{ "name": "initial_investment", "value": 1000000 }, { "name": "annual_ocf", "value": 300000 }, { "name": "life_years", "value": 5 }, { "name": "terminal_cf", "value": 250000 }] },
+        { "label": "Longer life", "description": "Same flows over 10 years: operating inflows dominate the terminal piece.", "changes": [{ "name": "life_years", "value": 10 }] },
+        { "label": "Weak operations", "description": "Thin annual flows never recover the upfront cost.", "changes": [{ "name": "annual_ocf", "value": 120000 }] }
+      ],
+      "chart": { "sweep": "life_years", "series": ["cumulative_net"], "xAxisLabel": "Project Life (years)", "yAxisLabel": "Cumulative Net ($)", "samples": 30 }
+    }
+  },
+  {
+    "topicId": "cmv0a3tft00iu13ikui3iktrc",
+    "conceptIndex": 1,
+    "spec": {
+      "kind": "formula",
+      "title": "Sunk Costs Out, Allocated Overhead Under Scrutiny",
+      "caption": "Only costs that change because of the project are relevant — feasibility studies already paid and fixed corporate overhead are not.",
+      "insight": "If the cost occurs even when the project is rejected, it is sunk: exclude it. Allocated corporate overhead (CEO salary, HQ rent) exists regardless; include overhead only to the extent it genuinely increases because of the project.",
+      "params": [
+        { "name": "sunk_costs", "label": "Sunk Costs Already Spent", "min": 0, "max": 1000000, "step": 5000, "default": 75000, "unit": "$", "description": "Completed feasibility study, past R&D, paid consultants." },
+        { "name": "allocated_overhead", "label": "Allocated Corporate Overhead /yr", "min": 0, "max": 500000, "step": 5000, "default": 50000, "unit": "$/yr" },
+        { "name": "overhead_increase", "label": "Overhead That Actually Increases /yr", "min": 0, "max": 500000, "step": 5000, "default": 0, "unit": "$/yr" },
+        { "name": "incremental_direct", "label": "Incremental Direct Costs /yr", "min": 0, "max": 5000000, "step": 10000, "default": 200000, "unit": "$/yr", "description": "New labor, materials, and genuinely incremental overhead." }
+      ],
+      "outputs": [
+        { "name": "true_relevant_cost", "label": "True Relevant Annual Cost", "formula": "incremental_direct + overhead_increase", "precision": 0, "emphasis": true },
+        { "name": "phantom_overhead", "label": "Phantom Overhead to Exclude", "formula": "allocated_overhead - overhead_increase", "precision": 0 },
+        { "name": "sunk_excluded", "label": "Sunk Costs Excluded", "formula": "sunk_costs", "precision": 0, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "The overhead illusion", "description": "Allocated $50k but overhead doesn't actually rise: true cost stays at $200k.", "changes": [{ "name": "allocated_overhead", "value": 50000 }, { "name": "overhead_increase", "value": 0 }] },
+        { "label": "Genuine increase", "description": "The project really does add $50k of overhead — now it belongs in the analysis.", "changes": [{ "name": "overhead_increase", "value": 50000 }] },
+        { "label": "Heavy sunk spend", "description": "A $300k feasibility study is already paid either way: excluded, however painful.", "changes": [{ "name": "sunk_costs", "value": 300000 }] }
+      ],
+      "chart": { "sweep": "overhead_increase", "series": ["true_relevant_cost", "phantom_overhead"], "xAxisLabel": "Actual Overhead Increase ($/yr)", "yAxisLabel": "Annual Cost ($)", "samples": 40 }
+    }
+  },
+  {
+    "topicId": "cmv0a3tft00iu13ikui3iktrc",
+    "conceptIndex": 2,
+    "spec": {
+      "kind": "formula",
+      "title": "Opportunity Cost: Market Value, After Tax",
+      "caption": "Using owned assets has a price: forgone rent and forgone sale proceeds are real project costs.",
+      "insight": "A warehouse that could rent for $100k/yr costs the project $100k/yr (after tax). Inventory on hand is charged at today's $250k market value, not its $200k historical cost — book value is a history lesson, market value is the economics.",
+      "params": [
+        { "name": "market_rent", "label": "Forgone Rent per Year", "min": 0, "max": 1000000, "step": 5000, "default": 100000, "unit": "$/yr" },
+        { "name": "tax_rate_pct", "label": "Tax Rate", "min": 0, "max": 50, "step": 1, "default": 25, "unit": "%" },
+        { "name": "inventory_market_value", "label": "Inventory Market Value Today", "min": 0, "max": 5000000, "step": 10000, "default": 250000, "unit": "$" },
+        { "name": "inventory_book_cost", "label": "Inventory Historical Cost", "min": 0, "max": 5000000, "step": 10000, "default": 200000, "unit": "$", "description": "The trap input — never the right answer." }
+      ],
+      "outputs": [
+        { "name": "annual_opp_cost", "label": "Annual Opportunity Cost (After Tax)", "formula": "market_rent * (1 - tax_rate_pct / 100)", "precision": 0, "emphasis": true },
+        { "name": "inventory_opp_cost", "label": "One-Time Inventory Opportunity Cost", "formula": "inventory_market_value", "precision": 0, "emphasis": true },
+        { "name": "book_value_trap_gap", "label": "Trap Gap (Market - Book)", "formula": "inventory_market_value - inventory_book_cost", "precision": 0 }
+      ],
+      "scenarios": [
+        { "label": "Textbook numbers", "description": "$100k forgone rent ($75k after tax) and $250k of inventory at market value.", "changes": [{ "name": "market_rent", "value": 100000 }, { "name": "inventory_market_value", "value": 250000 }, { "name": "inventory_book_cost", "value": 200000 }] },
+        { "label": "Idle warehouse", "description": "No alternative use: forgone rent is zero and there is no opportunity cost.", "changes": [{ "name": "market_rent", "value": 0 }] },
+        { "label": "Book equals market", "description": "When market value hasn't moved, the trap gap disappears.", "changes": [{ "name": "inventory_book_cost", "value": 250000 }] }
+      ],
+      "chart": { "sweep": "inventory_market_value", "series": ["inventory_opp_cost"], "xAxisLabel": "Inventory Market Value ($)", "yAxisLabel": "Opportunity Cost ($)", "samples": 40 }
+    }
+  },
+  {
+    "topicId": "cmv0a3tft00iu13ikui3iktrc",
+    "conceptIndex": 3,
+    "spec": {
+      "kind": "formula",
+      "title": "OCF Three Ways: The Depreciation Tax Shield",
+      "caption": "Top-down, tax-shield, and bottom-up all give the same OCF — Method 2 separates the shield cleanly.",
+      "insight": "Depreciation is non-cash but saves real taxes: shield = depreciation x tax rate. OCF = (Revenue - Cash Expenses)(1-T) + Depreciation x T. Watch the MACRS half-year convention: a 3-year asset spreads over 4 calendar years.",
+      "params": [
+        { "name": "revenue", "label": "Annual Revenue", "min": 10000, "max": 10000000, "step": 10000, "default": 1000000, "unit": "$" },
+        { "name": "cash_expenses", "label": "Cash Expenses", "min": 0, "max": 10000000, "step": 10000, "default": 600000, "unit": "$" },
+        { "name": "depreciation", "label": "Annual Depreciation", "min": 0, "max": 2000000, "step": 5000, "default": 150000, "unit": "$" },
+        { "name": "tax_rate_pct", "label": "Tax Rate", "min": 0, "max": 50, "step": 1, "default": 25, "unit": "%" }
+      ],
+      "outputs": [
+        { "name": "ocf_tax_shield", "label": "OCF (Tax-Shield Method)", "formula": "(revenue - cash_expenses) * (1 - tax_rate_pct / 100) + depreciation * tax_rate_pct / 100", "precision": 0, "emphasis": true },
+        { "name": "ocf_bottom_up", "label": "OCF (Net Income + Depreciation)", "formula": "(revenue - cash_expenses - depreciation) * (1 - tax_rate_pct / 100) + depreciation", "precision": 0, "emphasis": true },
+        { "name": "depr_shield", "label": "Depreciation Tax Shield", "formula": "depreciation * tax_rate_pct / 100", "precision": 0 }
+      ],
+      "scenarios": [
+        { "label": "Base operations", "description": "$1M revenue, $600k cash costs, $150k depreciation at 25% tax.", "changes": [{ "name": "revenue", "value": 1000000 }, { "name": "cash_expenses", "value": 600000 }, { "name": "depreciation", "value": 150000 }, { "name": "tax_rate_pct", "value": 25 }] },
+        { "label": "Heavy MACRS year", "description": "$400k depreciation early in the schedule: shield jumps to $100k.", "changes": [{ "name": "depreciation", "value": 400000 }] },
+        { "label": "Low tax jurisdiction", "description": "At 10% tax the shield shrinks and OCF leans on operations.", "changes": [{ "name": "tax_rate_pct", "value": 10 }] }
+      ],
+      "chart": { "sweep": "depreciation", "series": ["ocf_tax_shield", "ocf_bottom_up"], "xAxisLabel": "Annual Depreciation ($)", "yAxisLabel": "Operating Cash Flow ($)", "samples": 40 }
+    }
+  },
+  {
+    "topicId": "cmv0a3tft00iu13ikui3iktrc",
+    "conceptIndex": 4,
+    "spec": {
+      "kind": "formula",
+      "title": "Working Capital: Out at Year 0, Back at the End",
+      "caption": "NWC is a temporary investment — include the outflow at launch and never forget the recovery.",
+      "insight": "New projects tie up cash in inventory and receivables at Year 0 (and more if NWC grows). At the terminal year it all comes back as inventory sells and receivables collect. Forgetting the recovery understates terminal cash flow and NPV — the classic trap.",
+      "params": [
+        { "name": "nwc_initial", "label": "Initial NWC Investment", "min": 0, "max": 5000000, "step": 10000, "default": 250000, "unit": "$" },
+        { "name": "nwc_growth_yr", "label": "Additional NWC per Year", "min": 0, "max": 500000, "step": 5000, "default": 0, "unit": "$/yr" },
+        { "name": "life_years", "label": "Project Life", "min": 1, "max": 20, "step": 1, "default": 5, "unit": "years" }
+      ],
+      "outputs": [
+        { "name": "year0_outflow", "label": "Year-0 Cash Outflow", "formula": "-nwc_initial", "precision": 0 },
+        { "name": "terminal_recovery", "label": "Terminal-Year Recovery", "formula": "nwc_initial + nwc_growth_yr * life_years", "precision": 0, "emphasis": true },
+        { "name": "forgotten_if_omitted", "label": "Amount Lost if Recovery Omitted", "formula": "nwc_initial + nwc_growth_yr * life_years", "precision": 0, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Static NWC", "description": "$250k in at Year 0, $250k back at Year 5.", "changes": [{ "name": "nwc_initial", "value": 250000 }, { "name": "nwc_growth_yr", "value": 0 }] },
+        { "label": "Growing project", "description": "NWC grows $20k/yr: $350k invested over the life, all recovered at the end.", "changes": [{ "name": "nwc_growth_yr", "value": 20000 }] },
+        { "label": "Small pilot", "description": "A $50k working-capital footprint — recovery still counts.", "changes": [{ "name": "nwc_initial", "value": 50000 }] }
+      ],
+      "chart": { "sweep": "life_years", "series": ["terminal_recovery"], "xAxisLabel": "Project Life (years)", "yAxisLabel": "Terminal Recovery ($)", "samples": 20 }
+    }
+  },
+  {
+    "topicId": "cmv0a3tft00iu13ikui3iktrc",
+    "conceptIndex": 5,
+    "spec": {
+      "kind": "formula",
+      "title": "Terminal Cash Flow: After-Tax Salvage + Recovery + Last OCF",
+      "caption": "Salvage is taxed on the gain over book value (or credited on a loss) — never take it gross.",
+      "insight": "After-tax salvage = Salvage - Tax x (Salvage - Book Value). Above book: taxable gain. Below book: a tax credit on the loss. At book: no tax effect. Add recovered working capital and the final year's OCF for the true terminal flow.",
+      "params": [
+        { "name": "salvage_price", "label": "Salvage Sale Price", "min": 0, "max": 2000000, "step": 5000, "default": 80000, "unit": "$" },
+        { "name": "book_value_end", "label": "Book Value at End of Project", "min": 0, "max": 2000000, "step": 5000, "default": 50000, "unit": "$" },
+        { "name": "tax_rate_pct", "label": "Tax Rate", "min": 0, "max": 50, "step": 1, "default": 25, "unit": "%" },
+        { "name": "nwc_recovery", "label": "Working Capital Recovered", "min": 0, "max": 2000000, "step": 10000, "default": 200000, "unit": "$" },
+        { "name": "final_ocf", "label": "Final-Year Operating Cash Flow", "min": 0, "max": 5000000, "step": 10000, "default": 300000, "unit": "$" }
+      ],
+      "outputs": [
+        { "name": "tax_on_salvage", "label": "Tax on Salvage Gain / (Credit)", "formula": "(salvage_price - book_value_end) * tax_rate_pct / 100", "precision": 0 },
+        { "name": "after_tax_salvage", "label": "After-Tax Salvage Value", "formula": "salvage_price - (salvage_price - book_value_end) * tax_rate_pct / 100", "precision": 0, "emphasis": true },
+        { "name": "terminal_total", "label": "Total Terminal-Year Cash Flow", "formula": "salvage_price - (salvage_price - book_value_end) * tax_rate_pct / 100 + nwc_recovery + final_ocf", "precision": 0, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Sale at a gain", "description": "$80k salvage vs $50k book: $7,500 tax on the $30k gain.", "changes": [{ "name": "salvage_price", "value": 80000 }, { "name": "book_value_end", "value": 50000 }] },
+        { "label": "Sale at a loss", "description": "$30k vs $50k book: the $20k loss earns a $5k tax credit.", "changes": [{ "name": "salvage_price", "value": 30000 }] },
+        { "label": "Sold at book value", "description": "Price equals book: zero tax effect, salvage taken gross.", "changes": [{ "name": "salvage_price", "value": 50000 }] }
+      ],
+      "chart": { "sweep": "salvage_price", "series": ["after_tax_salvage", "terminal_total"], "xAxisLabel": "Salvage Price ($)", "yAxisLabel": "Cash Flow ($)", "samples": 40 }
+    }
+  }
+]

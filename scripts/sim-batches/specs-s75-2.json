@@ -1,0 +1,132 @@
+[
+  {
+    "topicId": "cmv0a3tft00iu13ikui3iktrc",
+    "conceptIndex": 6,
+    "spec": {
+      "kind": "formula",
+      "title": "Cannibalization and Synergies: Indirect Effects Count",
+      "caption": "A new product that steals sales from an old one — or boosts it — changes the project's true cash flows.",
+      "insight": "Lost contribution = lost sales x existing contribution margin %, taken after tax. Synergies add their after-tax contribution instead. Ignoring either indirect effect misstates the project.",
+      "params": [
+        { "name": "lost_sales_revenue", "label": "Lost Sales Revenue (Existing Product)", "min": 0, "max": 5000000, "step": 10000, "default": 400000, "unit": "$/yr" },
+        { "name": "existing_cm_pct", "label": "Existing Product Contribution Margin", "min": 0, "max": 100, "step": 1, "default": 40, "unit": "%" },
+        { "name": "tax_rate_pct", "label": "Tax Rate", "min": 0, "max": 50, "step": 1, "default": 25, "unit": "%" },
+        { "name": "synergy_contribution", "label": "Synergy Contribution Gain", "min": 0, "max": 2000000, "step": 10000, "default": 0, "unit": "$/yr", "description": "Extra pre-tax contribution on existing products." }
+      ],
+      "outputs": [
+        { "name": "lost_contribution", "label": "After-Tax Lost Contribution", "formula": "lost_sales_revenue * existing_cm_pct / 100 * (1 - tax_rate_pct / 100)", "precision": 0, "emphasis": true },
+        { "name": "net_indirect", "label": "Net Indirect Effect (After Tax)", "formula": "synergy_contribution * (1 - tax_rate_pct / 100) - lost_sales_revenue * existing_cm_pct / 100 * (1 - tax_rate_pct / 100)", "precision": 0, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Pure cannibalization", "description": "$400k of lost sales at 40% margin costs $120k/yr after tax.", "changes": [{ "name": "lost_sales_revenue", "value": 400000 }, { "name": "existing_cm_pct", "value": 40 }, { "name": "synergy_contribution", "value": 0 }] },
+        { "label": "Synergy wins", "description": "$300k of synergy contribution ($225k after tax) more than offsets the cannibalization.", "changes": [{ "name": "synergy_contribution", "value": 300000 }] },
+        { "label": "No indirect effects", "description": "A genuinely independent project: nothing to add or subtract.", "changes": [{ "name": "lost_sales_revenue", "value": 0 }, { "name": "synergy_contribution", "value": 0 }] }
+      ],
+      "chart": { "sweep": "lost_sales_revenue", "series": ["lost_contribution"], "xAxisLabel": "Lost Sales Revenue ($/yr)", "yAxisLabel": "After-Tax Lost Contribution ($)", "samples": 40 }
+    }
+  },
+  {
+    "topicId": "cmv0a3tft00iu13ikui3iktrc",
+    "conceptIndex": 7,
+    "spec": {
+      "kind": "formula",
+      "title": "Fisher Equation: Match Nominal with Nominal",
+      "caption": "Nominal flows pair with the nominal rate; real flows with the real rate. Mixing them corrupts NPV.",
+      "insight": "(1 + Nominal) = (1 + Real) x (1 + Inflation). Given today's-dollar (real) cash flows and an inflation-loaded discount rate, either inflate the flows or deflate the rate — never discount real flows at a nominal rate.",
+      "params": [
+        { "name": "real_rate_pct", "label": "Real Discount Rate", "min": 0, "max": 30, "step": 0.5, "default": 5, "unit": "%" },
+        { "name": "inflation_pct", "label": "Inflation Rate", "min": 0, "max": 25, "step": 0.5, "default": 3, "unit": "%" },
+        { "name": "real_cash_flow", "label": "Cash Flow in Today's Dollars", "min": 1000, "max": 10000000, "step": 5000, "default": 100000, "unit": "$" },
+        { "name": "years", "label": "Years from Today", "min": 1, "max": 20, "step": 1, "default": 5, "unit": "years" }
+      ],
+      "outputs": [
+        { "name": "nominal_rate_pct", "label": "Nominal Discount Rate", "formula": "((1 + real_rate_pct / 100) * (1 + inflation_pct / 100) - 1) * 100", "precision": 2, "emphasis": true },
+        { "name": "nominal_cf", "label": "That Flow in Nominal Dollars", "formula": "real_cash_flow * pow(1 + inflation_pct / 100, years)", "precision": 0, "emphasis": true },
+        { "name": "inflation_premium", "label": "Nominal - Real Rate Gap", "formula": "((1 + real_rate_pct / 100) * (1 + inflation_pct / 100) - 1) * 100 - real_rate_pct", "precision": 2 }
+      ],
+      "scenarios": [
+        { "label": "Base case", "description": "5% real + 3% inflation = 8.15% nominal; $100k real becomes ~$115.9k nominal in year 5.", "changes": [{ "name": "real_rate_pct", "value": 5 }, { "name": "inflation_pct", "value": 3 }] },
+        { "label": "High inflation", "description": "8% inflation lifts the nominal rate to 13.4% and year-5 flows by ~47%.", "changes": [{ "name": "inflation_pct", "value": 8 }] },
+        { "label": "Zero inflation", "description": "Nominal equals real: the distinction collapses.", "changes": [{ "name": "inflation_pct", "value": 0 }] }
+      ],
+      "chart": { "sweep": "inflation_pct", "series": ["nominal_cf"], "xAxisLabel": "Inflation Rate (%)", "yAxisLabel": "Year-5 Cash Flow ($)", "samples": 25 }
+    }
+  },
+  {
+    "topicId": "cmv0a3tft00iu13ikui3iktrc",
+    "conceptIndex": 8,
+    "spec": {
+      "kind": "formula",
+      "title": "Sensitivity: Small Assumption Errors Flip NPV",
+      "caption": "Salvage, working capital, and OCF estimates decide approval — test how much error the decision can absorb.",
+      "insight": "Estimate accuracy determines whether value-creating projects get approved. Breakeven OCF shows the cushion: post-audit comparison of projected vs actual flows exposes systematic optimism (e.g., sales forecasts) that must be corrected in future projects.",
+      "params": [
+        { "name": "project_cost", "label": "Initial Project Cost", "min": 10000, "max": 20000000, "step": 10000, "default": 1000000, "unit": "$" },
+        { "name": "annual_ocf", "label": "Forecast Annual OCF", "min": 10000, "max": 5000000, "step": 10000, "default": 300000, "unit": "$/yr" },
+        { "name": "years", "label": "Project Life", "min": 1, "max": 20, "step": 1, "default": 5, "unit": "years" },
+        { "name": "discount_rate_pct", "label": "Discount Rate", "min": 1, "max": 30, "step": 0.5, "default": 10, "unit": "%" }
+      ],
+      "outputs": [
+        { "name": "annuity_factor", "label": "Annuity Factor", "formula": "(1 - pow(1 + discount_rate_pct / 100, -years)) / (discount_rate_pct / 100)", "precision": 3 },
+        { "name": "npv", "label": "Project NPV", "formula": "-project_cost + annual_ocf * ((1 - pow(1 + discount_rate_pct / 100, -years)) / (discount_rate_pct / 100))", "precision": 0, "emphasis": true },
+        { "name": "breakeven_ocf", "label": "Breakeven Annual OCF", "formula": "project_cost / ((1 - pow(1 + discount_rate_pct / 100, -years)) / (discount_rate_pct / 100))", "precision": 0, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Base forecast", "description": "$300k/yr for 5 years at 10%: NPV +$137k with a healthy cushion over breakeven.", "changes": [{ "name": "annual_ocf", "value": 300000 }, { "name": "discount_rate_pct", "value": 10 }] },
+        { "label": "Optimistic forecast", "description": "Actual OCF runs 20% light ($240k): the same project destroys ~$90k.", "changes": [{ "name": "annual_ocf", "value": 240000 }] },
+        { "label": "Rate shock", "description": "Hurdle rate rises to 14%: NPV thins toward zero.", "changes": [{ "name": "discount_rate_pct", "value": 14 }] }
+      ],
+      "chart": { "sweep": "discount_rate_pct", "series": ["npv"], "xAxisLabel": "Discount Rate (%)", "yAxisLabel": "NPV ($)", "samples": 29 }
+    }
+  },
+  {
+    "topicId": "cmv0a3tft00iu13ikui3iktrc",
+    "conceptIndex": 9,
+    "spec": {
+      "kind": "formula",
+      "title": "Why CMA Tests This: The Cost of Classic Errors",
+      "caption": "Sunk costs, phantom overhead, and forgotten NWC recovery can flip a good project to a rejection.",
+      "insight": "Incremental analysis is the most heavily tested calculation topic in Part 2 — every NPV/IRR/payback question depends on it. Including sunk costs or allocated overhead inflates project cost; omitting terminal NWC recovery understates value. Both errors reject profitable investments.",
+      "params": [
+        { "name": "true_npv", "label": "True Project NPV (Correct Analysis)", "min": -500000, "max": 2000000, "step": 5000, "default": 120000, "unit": "$" },
+        { "name": "sunk_included", "label": "Sunk Costs Wrongly Included", "min": 0, "max": 1000000, "step": 5000, "default": 75000, "unit": "$" },
+        { "name": "overhead_included", "label": "Phantom Overhead Included (PV)", "min": 0, "max": 2000000, "step": 10000, "default": 250000, "unit": "$", "description": "PV of allocated non-incremental overhead wrongly charged." },
+        { "name": "nwc_forgotten", "label": "NWC Recovery Forgotten (PV)", "min": 0, "max": 1000000, "step": 5000, "default": 0, "unit": "$" }
+      ],
+      "outputs": [
+        { "name": "perceived_npv", "label": "Perceived NPV (With Errors)", "formula": "true_npv - sunk_included - overhead_included - nwc_forgotten", "precision": 0, "emphasis": true },
+        { "name": "error_cost", "label": "Total Analysis Error", "formula": "sunk_included + overhead_included + nwc_forgotten", "precision": 0, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Traps stacked", "description": "Sunk study plus phantom overhead turn +$120k into -$205k: a good project dies.", "changes": [{ "name": "sunk_included", "value": 75000 }, { "name": "overhead_included", "value": 250000 }, { "name": "nwc_forgotten", "value": 0 }] },
+        { "label": "Only NWC forgotten", "description": "Omitting the $150k recovery alone flips the decision to reject.", "changes": [{ "name": "sunk_included", "value": 0 }, { "name": "overhead_included", "value": 0 }, { "name": "nwc_forgotten", "value": 150000 }] },
+        { "label": "Clean analysis", "description": "No errors: perceived NPV equals true NPV and the project is accepted.", "changes": [{ "name": "sunk_included", "value": 0 }, { "name": "overhead_included", "value": 0 }, { "name": "nwc_forgotten", "value": 0 }] }
+      ],
+      "chart": { "sweep": "true_npv", "series": ["perceived_npv"], "xAxisLabel": "True Project NPV ($)", "yAxisLabel": "Perceived NPV ($)", "samples": 40 }
+    }
+  },
+  {
+    "topicId": "cmv0a3tft00iu13ikui3iktrc",
+    "conceptIndex": 10,
+    "spec": {
+      "kind": "scenario",
+      "title": "One Skillset, Five Topics: Where Incremental Analysis Connects",
+      "caption": "Relevance discipline and cash-flow accuracy jointly bound how far NPV, IRR, and sensitivity results can be trusted.",
+      "insight": "The same relevance principles power the capital budgeting framework (4.1), NPV (4.2) and IRR (4.3) discounting, short-term relevant costing (5.1), depreciation tax planning, and sensitivity analysis (4.5). Weakness in either discipline caps the reliability of everything downstream.",
+      "params": [
+        { "name": "relevance_discipline", "label": "Relevance Discipline (Sunk/Opp. Costs)", "min": 0, "max": 100, "step": 5, "default": 80, "description": "Correctly sorting sunk, relevant, and opportunity costs (illustrative)." },
+        { "name": "cash_flow_accuracy", "label": "Cash Flow Estimation Accuracy", "min": 0, "max": 100, "step": 5, "default": 75, "description": "Quality of OCF, salvage, and NWC estimates (illustrative)." }
+      ],
+      "outputs": [
+        { "name": "reliability_index", "label": "Decision Reliability (Illustrative)", "formula": "relevance_discipline * cash_flow_accuracy / 100", "precision": 1, "emphasis": true },
+        { "name": "weakest_link", "label": "Weakest Discipline", "formula": "min(relevance_discipline, cash_flow_accuracy)", "precision": 0, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Disciplined analyst", "description": "Both skills high: NPV and sensitivity outputs can be trusted.", "changes": [{ "name": "relevance_discipline", "value": 90 }, { "name": "cash_flow_accuracy", "value": 90 }] },
+        { "label": "Precise but irrelevant", "description": "Accurate forecasts of the wrong cash flows: sunk costs pollute every metric.", "changes": [{ "name": "relevance_discipline", "value": 30 }, { "name": "cash_flow_accuracy", "value": 85 }] },
+        { "label": "Relevant but sloppy", "description": "Right costs, guessed numbers: sensitivity ranges (±) become the honest answer.", "changes": [{ "name": "relevance_discipline", "value": 90 }, { "name": "cash_flow_accuracy", "value": 40 }] }
+      ],
+      "chart": { "sweep": "cash_flow_accuracy", "series": ["reliability_index", "weakest_link"], "xAxisLabel": "Cash Flow Accuracy", "yAxisLabel": "Reliability (Illustrative)", "samples": 20 }
+    }
+  }
+]

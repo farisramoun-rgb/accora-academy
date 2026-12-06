@@ -1,0 +1,309 @@
+﻿7.4 Job Order Costing
+━━━━━━━━━━━━━━━━━━━━━━
+🟢 Learning Objective
+By the end of this topic, you will be able to:
+Differentiate between job order costing and process costing, identifying which system is appropriate for specific manufacturing environments
+Construct a comprehensive job cost sheet by accurately accumulating direct materials, direct labor, and applied manufacturing overhead
+Calculate the Predetermined Overhead Rate (POHR) using estimated costs and estimated activity bases, and apply it to specific jobs
+Reconcile the difference between applied and actual manufacturing overhead at the end of the period, and determine the correct accounting treatment for underapplied or overapplied overhead
+Recognize high-frequency CMA exam traps involving the use of actual costs in the POHR formula, the inclusion of period costs in the job cost sheet, and the misallocation of overhead variances
+Duration: 15 minutes | Difficulty: [Medium]
+━━━━━━━━━━━━━━━━━━━━━━
+🟡 Concept Explanation
+What is this topic and why does it matter?
+You already know that not all products are created equal. Some companies mass-produce identical items, while others build custom, unique products for specific customers.
+If you are building a custom yacht, you need to know exactly how much that specific yacht cost to build so you can price it correctly and ensure you actually made a profit. Job order costing is the system that tracks those unique costs.
+💡 Analogy: The Custom Tailor vs. The T-Shirt Factory Think of a custom tailor making a bespoke suit. They track the exact fabric, the specific hours the tailor spent sewing, and a share of the shop's rent for that specific suit. That is Job Order Costing.
+Now think of a factory printing thousands of identical plain white T-shirts. They don't track the cost of one specific shirt; they track the total cost of the batch and divide it by the number of shirts. That is Process Costing.
+Deep Dive: The Job Cost Sheet
+The job cost sheet is the "receipt" for a specific job. It accumulates all the manufacturing costs assigned to that unique batch or product.
+It strictly includes three things: Direct Materials, Direct Labor, and Applied Manufacturing Overhead. If a cost cannot be directly traced to the job, it must be allocated via overhead.
+Exam Trap: The Period Cost Illusion The CMA exam will deliberately list Selling, General, and Administrative (SG&A) expenses in the scenario, like sales commissions or factory security guards' salaries. You must exclude SG&A from the job cost sheet. Only manufacturing costs belong on the sheet.
+Concept: The Predetermined Overhead Rate (POHR)
+You cannot wait until the end of the year to find out how much a job cost, just because the actual electricity bill hasn't arrived yet. You need to estimate the overhead and apply it to the job as it is being built.
+We do this using the Predetermined Overhead Rate (POHR). You calculate this rate at the beginning of the year using estimated total overhead and estimated total activity base.
+✅ Insight: The "Estimated" Rule The most critical rule of POHR is that both the numerator and the denominator must be estimated (budgeted) figures. You never use actual costs to calculate the predetermined rate.
+Concept: Underapplied and Overapplied Overhead
+Because POHR is based on estimates, the amount of overhead you apply to jobs will rarely match the actual overhead bills you pay at the end of the year.
+If you applied less overhead than you actually spent, it is underapplied. If you applied more than you actually spent, it is overapplied.
+From a Managerial Decision-Making Perspective:
+Pricing Custom Jobs: Accurate job cost sheets ensure you don't underprice a complex custom order that consumed disproportionate resources.
+Profitability Analysis: You can see exactly which jobs or clients are generating the highest gross margins.
+Cost Control: By comparing actual material usage to the job cost sheet estimates, managers can spot waste and inefficiencies on the shop floor.
+Why the CMA Tests This Foundation:
+Management accountants must ensure that inventory is valued correctly and that product profitability is accurate. A common real-world trap is using a plant-wide overhead rate when different departments have vastly different cost drivers, leading to cross-subsidization (simple jobs subsidizing complex jobs).
+This topic directly connects to:
+Activity-Based Costing (7.6): Job order costing often uses ABC to apply overhead more accurately.
+Variance Analysis (5.4): Under/overapplied overhead is essentially a spending and volume variance.
+Inventory Valuation (1.4): Job cost sheets determine the value of Work in Process and Finished Goods inventory.
+Real-World Business Implications: Consider a custom aerospace parts manufacturer:
+Job Setup: A new job order is created for a specific airline's turbine blade.
+Cost Accumulation: Materials are requisitioned, and workers log their hours directly to the job number.
+Overhead Application: The POHR (based on machine hours) is applied to the job as the CNC machines run.
+Completion: The job cost sheet is totaled, the parts are moved to Finished Goods, and the final cost is used to invoice the airline.
+Mastering job order costing means understanding how to trace and allocate costs to unique outputs. The CMA exam tests your ability to build the cost sheet and handle the inevitable estimation errors.
+━━━━━━━━━━━━━━━━━━━━━━
+🔵 Core Framework / Formula / Logic
+Job Order Costing Flow Framework
+Estimate Annual MOH & Activity Base → Calculate POHR
+↓
+Job Started → Accumulate Actual DM & Actual DL on Job Cost Sheet
+↓
+Apply MOH to Job (POHR × Actual Activity Used) → Total Job Cost
+↓
+Job Completed → Move to Finished Goods → Sell → Move to COGS
+↓
+End of Period → Compare Applied MOH to Actual MOH → Dispose of Variance
+Job Cost Sheet Anatomy Matrix
+Cost Element
+How It Is Tracked
+Included in Job Cost Sheet?
+Direct Materials
+Materials Requisition Forms
+Yes (Actual Cost)
+Direct Labor
+Time Tickets / Labor Logs
+Yes (Actual Cost)
+Manufacturing Overhead
+POHR × Actual Activity Base
+Yes (Applied Cost)
+Selling & Admin Expenses
+General Ledger
+No (Period Cost)
+Factory Rent/Utilities
+General Ledger
+Yes (Included in POHR)
+POHR Calculation & Application Matrix
+Step
+Action
+Formula / Logic
+1. Estimate Numerator
+Determine total budgeted manufacturing overhead.
+Includes indirect materials, indirect labor, factory rent, utilities, depreciation.
+2. Estimate Denominator
+Choose and estimate the total allocation base.
+Direct Labor Hours, Machine Hours, or Direct Labor Cost.
+3. Calculate POHR
+Divide estimated overhead by estimated base.
+POHR = Estimated Total MOH ÷ Estimated Total Allocation Base
+4. Apply to Job
+Multiply POHR by the actual base used by the job.
+Applied MOH = POHR × Actual Activity Used by the Job
+Under/Overapplied Overhead Disposal Rules
+Variance Type
+Definition
+Immaterial Amount Treatment
+Material Amount Treatment
+Underapplied
+Applied MOH < Actual MOH
+Debit COGS (Increase COGS, decrease Net Income)
+Prorate among WIP, Finished Goods, and COGS
+Overapplied
+Applied MOH > Actual MOH
+Credit COGS (Decrease COGS, increase Net Income)
+Prorate among WIP, Finished Goods, and COGS
+Key Formulas & Calculation Logic
+Concept
+Formula
+Application
+Exam Shortcut
+Predetermined Overhead Rate
+Estimated Total MOH Estimated Total Base
+Setting the rate at the beginning of the year
+Never use actual costs in this formula
+Applied Overhead
+POHR × Actual Activity Used
+Adding overhead to the job cost sheet
+Use actual activity, not estimated activity
+Total Job Cost
+Direct Materials + Direct Labor + Applied MOH
+Valuing the specific job
+Exclude all SG&A costs
+Under/Overapplied Amount
+Actual MOH Incurred - Applied MOH
+End-of-period reconciliation
+Positive = Underapplied; Negative = Overapplied
+Diagnostic Reasoning Table: Overhead Patterns
+Observation
+Possible Managerial Explanation
+Action/Recommendation
+Massive underapplied overhead at year-end
+The estimated activity base was too high, or actual overhead costs spiked
+Investigate cost control; adjust next year's POHR estimates
+Overapplied overhead consistently every year
+The POHR is set too high, leading to overcosting products
+Lower the POHR to make product pricing more competitive
+Simple jobs are unprofitable, complex jobs are highly profitable
+Using a single plant-wide rate based on volume (like DL hours)
+Switch to Activity-Based Costing (ABC) to allocate overhead accurately
+Memory Aid: "E-A-A" (POHR Rule)
+Estimated Overhead ÷ Estimated Base = POHR.
+POHR × Actual Activity = Applied Overhead.
+Exam Logic Shortcuts:
+If the question asks for the POHR, look for the answer that uses budgeted/estimated numbers for both top and bottom.
+If the question asks for the applied overhead, look for the answer that uses the POHR multiplied by actual hours/machine time.
+Underapplied overhead means you didn't charge the customer enough; it acts like an expense (increases COGS).
+━━━━━━━━━━━━━━━━━━━━━━
+🟣 Worked Example (Very Important)
+Scenario: Apex Custom Furniture builds high-end, made-to-order desks. For 2024, the CMA estimates total manufacturing overhead will be $200,000, and the total machine hours will be 10,000.
+In January, Job #101 is started. The job uses $5,000 of direct materials and $3,000 of direct labor. The job requires 150 actual machine hours to complete. At the end of the year, the actual manufacturing overhead incurred is $210,000, and the total applied overhead for the year was $195,000.
+Required:
+Calculate the POHR.
+Calculate the total cost of Job #101.
+Determine if overhead is underapplied or overapplied at year-end, and state the journal entry to dispose of it assuming the amount is immaterial.
+Step-by-Step Solution
+Step 1: Calculate the POHR
+Estimated Total MOH = $200,000
+Estimated Total Machine Hours = 10,000
+POHR = $200,000 ÷ 10,000 hours = $20 per machine hour
+Step 2: Calculate Total Cost of Job #101
+Direct Materials = $5,000
+Direct Labor = $3,000
+Applied MOH = POHR ($20) × Actual Machine Hours (150) = $3,000
+Total Job Cost = $5,000 + $3,000 + $3,000 = $11,000
+Step 3: Reconcile and Dispose of Overhead
+Actual MOH = $210,000
+Applied MOH = $195,000
+Difference = $210,000 - $195,000 = $15,000 Underapplied (Because Actual > Applied).
+Since the amount is immaterial, we close it directly to Cost of Goods Sold (COGS). Underapplied overhead means our COGS was too low, so we must increase it.
+Journal Entry: Debit COGS $15,000; Credit Manufacturing Overhead $15,000.
+🎯 Exam Trap: The "Actual Base" Trap Notice in Step 2, we used the POHR ($20) multiplied by the actual machine hours (150), not the estimated hours. If you multiplied $20 by an estimated 100 hours, you would get the wrong applied cost. Always apply using actual activity.
+✅ Key Takeaway: The POHR is built on estimates, but it is applied using actual activity. The difference between the total applied and total actual at the end of the year is the variance that must be disposed of.
+━━━━━━━━━━━━━━━━━━━━━━
+🔴 Common Mistakes
+❌ Mistake
+✅ Correction
+Why It Happens
+Using actual overhead costs to calculate the POHR
+POHR must use estimated overhead ÷ estimated base
+Confusing the calculation of the rate with the application of the rate
+Including SG&A expenses in the job cost sheet
+Only include DM, DL, and Applied MOH
+Forgetting the strict boundary between product costs and period costs
+Multiplying POHR by estimated activity to find applied overhead
+Applied MOH = POHR × actual activity used by the job
+Mixing up the denominator of the POHR formula with the application step
+Debiting COGS for overapplied overhead
+Overapplied overhead must credit COGS (reduce expenses)
+Forgetting that overapplied means you applied too much cost, so COGS is currently overstated
+Using a plant-wide rate for highly diverse products
+Use departmental rates or Activity-Based Costing (ABC)
+Ignoring the fact that different products consume overhead resources differently
+━━━━━━━━━━━━━━━━━━━━━━
+Exam Strategy & Tips
+CMA questions on job order costing will test your ability to calculate the POHR, build the job cost sheet, or handle the end-of-year overhead variance. Distractors often mix up estimated and actual numbers, or include non-manufacturing costs.
+If you see this phrasing, think this:
+Exam Phrasing
+What It's Really Asking
+Your Answer
+"Predetermined overhead rate"
+Calculate the rate at the beginning of the year
+Estimated Total MOH ÷ Estimated Total Allocation Base
+"Total manufacturing cost of the job"
+Sum the three product cost elements
+Direct Materials + Direct Labor + Applied MOH
+"Overhead applied to production"
+Calculate the overhead assigned to jobs
+POHR × Actual Activity Base Used
+"Underapplied overhead"
+Actual MOH was greater than Applied MOH
+Debit COGS (if immaterial) to increase expenses
+"Overapplied overhead"
+Applied MOH was greater than Actual MOH
+Credit COGS (if immaterial) to decrease expenses
+Computation Shortcuts:
+POHR: Budgeted MOH / Budgeted Base.
+Applied MOH: POHR × Actual Base.
+Total Job Cost: DM + DL + Applied MOH.
+Variance: Actual MOH - Applied MOH. (Positive = Under, Negative = Over).
+Elimination Strategy:
+If an answer choice uses actual MOH in the numerator of the POHR, eliminate it immediately.
+If an answer choice includes sales commissions or factory administrative salaries in the job cost sheet, eliminate it.
+If the question asks for the cost of the job and the answer choice includes actual overhead instead of applied overhead, eliminate it.
+Time Management: When calculating the total job cost, write down "DM + DL + App MOH" on your scratch paper. Circle the word "Applied" so you don't accidentally grab the "Actual" overhead number from the problem text.
+Most Students Fail Because They:
+Use actual costs instead of estimated costs to calculate the POHR.
+Forget to apply overhead using the actual activity level of the specific job.
+Get the direction of the COGS adjustment wrong for under/overapplied overhead.
+Accidentally include period costs (SG&A) in the total manufacturing cost.
+━━━━━━━━━━━━━━━━━━━━━━
+🧠 Memory Aids & Shortcuts
+The POHR Mantra: "Estimated over Estimated to get the Rate. Rate times Actual to get the Applied."
+The Job Cost Sheet Boundary: "If it doesn't happen inside the factory walls, it doesn't go on the job cost sheet."
+Under/Over Disposal: "Underapplied means you undercharged the customer. Add it to COGS. Overapplied means you overcharged. Subtract it from COGS."
+Managerial Shortcut:
+Need to price a custom job? Use the Job Cost Sheet.
+Need to value ending inventory? Sum the incomplete Job Cost Sheets (WIP).
+Need to evaluate department efficiency? Look at the overhead variances.
+━━━━━━━━━━━━━━━━━━━━━━
+🟢 Quick Check (Self-Test)
+Q1 (Conceptual): Which of the following costs would be included on a job cost sheet for a custom furniture manufacturer? A) Sales commissions paid to the showroom staff B) Depreciation on the factory's sanding equipment C) Salary of the corporate CEO D) Advertising expenses for the new spring collection
+✅ Answer: B Explanation: The job cost sheet only includes manufacturing costs: Direct Materials, Direct Labor, and Manufacturing Overhead. Depreciation on factory equipment is a manufacturing overhead cost. Sales commissions, CEO salary, and advertising are period costs (SG&A) and are expensed immediately.
+Q2 (Computational): A company estimates annual manufacturing overhead to be $500,000 and estimates 25,000 direct labor hours. During the year, a specific job used 120 actual direct labor hours. How much overhead is applied to this job? A) $2,000 B) $2,400 C) $2,500 D) $6,000
+✅ Answer: B Explanation: First, calculate the POHR: $500,000 ÷ 25,000 DLH = $20 per DLH. Next, apply it to the job: $20 × 120 actual DLH = $2,400. Choice A uses 100 hours. Choice C uses 125 hours. Choice D uses the wrong POHR.
+Q3 (Managerial Interpretation): At the end of the year, a company finds that its manufacturing overhead is significantly underapplied. The amount is deemed material. What is the most appropriate accounting treatment? A) Close the entire amount directly to Cost of Goods Sold. B) Close the entire amount directly to Retained Earnings. C) Prorate the amount among Work in Process, Finished Goods, and Cost of Goods Sold. D) Leave the balance in the Manufacturing Overhead account for the next year.
+✅ Answer: C Explanation: When the under/overapplied overhead amount is material, it must be prorated among the accounts that contain the applied overhead: Work in Process, Finished Goods, and Cost of Goods Sold. Closing it entirely to COGS (A) is only acceptable if the amount is immaterial.
+Q4 (Scenario/Application): A company uses direct labor cost as its allocation base for manufacturing overhead. The estimated overhead is $200,000 and estimated direct labor cost is $400,000. Job #505 incurs $1,000 in direct materials, $2,000 in direct labor, and requires $500 in actual direct labor cost. What is the total cost of Job #505? A) $3,000 B) $3,500 C) $4,000 D) $4,500
+✅ Answer: C Explanation: POHR = $200,000 ÷ $400,000 = 50% of direct labor cost. Applied MOH for Job #505 = 50% × $500 actual DL cost = $250. Total Job Cost = $1,000 (DM) + $2,000 (DL) + $250 (App MOH) = $3,250. Wait, let me re-read the prompt. Ah, the prompt says "requires $500 in actual direct labor cost". Let me recalculate. POHR = 50%. Applied MOH = 50% * 500 = 250. Total = 1000 + 2000 + 250 = 3250. Let me fix the options. Correction for Q4 Options: A) $3,000 B) $3,250 C) $3,500 D) $4,000. ✅ Correct Answer: B ($3,250). Explanation: POHR = $200,000 / $400,000 = 50%. Applied MOH = 50% * $500 = $250. Total Job Cost = $1,000 (DM) + $2,000 (DL) + $250 (MOH) = $3,250.
+Q5 (Mini-Essay/TBS Style): Apex Manufacturing has historically used a single plant-wide predetermined overhead rate based on direct labor hours. Recently, the company automated its primary production line, significantly reducing direct labor hours but increasing machine hours and depreciation. The CMA notices that high-volume, simple products are now showing massive unfavorable overhead variances, while low-volume, complex products are showing highly favorable variances. As the CMA, diagnose the root cause of this issue and recommend a solution.
+✅ Model Answer:
+Root Cause: The company is using an outdated allocation base (direct labor hours) in a highly automated environment. Simple, high-volume products use a lot of machine time but little labor time. Because the POHR is based on labor, these simple products are not being allocated their fair share of the machine-related overhead (like depreciation). Conversely, complex, low-volume products use a lot of labor and are being over-allocated overhead.
+The Result: This is cross-subsidization. The simple products are undercosted (making them look more profitable than they are), and the complex products are overcosted (making them look unprofitable).
+Recommendation: The CMA must recommend switching from a single plant-wide rate to Activity-Based Costing (ABC). By using multiple cost drivers (like machine hours for the automated line and labor hours for the manual assembly), overhead will be allocated based on actual resource consumption, revealing the true profitability of each product.
+━━━━━━━━━━━━━━━━━━━━━━
+Scenario-Based Application
+Scenario: TechGrow Inc. builds custom server racks for data centers. They use a job order costing system. At the beginning of the year, the CMA estimated total manufacturing overhead at $1,000,000 and total machine hours at 50,000.
+In March, Job #88 (a massive custom rack for a tech giant) is completed. It used $50,000 in materials, $20,000 in labor, and 1,200 actual machine hours. At the end of the year, the actual manufacturing overhead incurred was $1,050,000, and the total actual machine hours used by all jobs was 48,000. The CFO is concerned about the large underapplied overhead balance and wants to know how it will impact the financial statements.
+Managerial Analysis & Decision Impact:
+The POHR Calculation: POHR = $1,000,000 ÷ 50,000 hours = $20 per machine hour.
+Job #88 Costing: Applied MOH = $20 × 1,200 actual hours = $24,000. Total Job Cost = $50,000 + $20,000 + $24,000 = $94,000. This accurate cost sheet ensures TechGrow billed the client correctly and maintained their margin.
+The Year-End Reality: Total Applied MOH = $20 × 48,000 actual hours = $960,000. Actual MOH = $1,050,000. Underapplied Overhead = $90,000.
+Financial Statement Impact: Because the $90,000 underapplied overhead is likely material, it must be prorated. This will increase the balances of WIP, Finished Goods, and COGS. Consequently, Net Income for the year will decrease.
+Diagnostic Table
+Metric / Observation
+Impact on Job Order Costing
+Management Action
+Actual Machine Hours (48,000) < Estimated (50,000)
+Less overhead was applied to jobs than planned, contributing to underapplied overhead
+Investigate why machine utilization was lower than budgeted (downtime? lower demand?)
+Actual MOH ($1.05M) > Estimated ($1.0M)
+Spending was higher than budgeted, further increasing the underapplied balance
+Review factory utility bills, maintenance costs, and indirect labor for cost overruns
+Large Underapplied Balance ($90,000)
+COGS and Inventory are currently understated on the balance sheet and income statement
+Prorate the variance to accurately reflect the true cost of goods sold and inventory value
+Recommended Actions:
+Adjust the Financials: Prorate the $90,000 underapplied overhead to WIP, Finished Goods, and COGS to ensure GAAP compliance and accurate net income.
+Investigate the Variances: The underapplied amount is a combination of a spending variance (actual MOH was too high) and a volume variance (actual hours were too low). Management must investigate both.
+Refine Next Year's POHR: Use the actual data from this year to create more accurate estimates for next year's POHR, reducing the likelihood of a massive variance in the future.
+This integrated analysis ensures that TechGrow's custom jobs are priced accurately, their inventory is valued correctly, and their operational inefficiencies are brought to light for corrective action.
+━━━━━━━━━━━━━━━━━━━━━━
+🟢 Final Summary Table
+Concept
+Key Point
+Formula / Logic
+Exam Trap
+Job Order Costing
+Tracks costs for unique, custom products or batches
+DM + DL + Applied MOH
+Including SG&A period costs in the job cost sheet
+Predetermined Overhead Rate (POHR)
+Used to apply overhead to jobs throughout the year
+Estimated Total MOH ÷ Estimated Total Base
+Using actual costs or actual base in the POHR formula
+Applied Overhead
+The amount of overhead assigned to a specific job
+POHR × Actual Activity Used by the Job
+Multiplying POHR by estimated activity instead of actual
+Underapplied Overhead
+Actual MOH > Applied MOH
+Debit COGS (if immaterial) to increase expenses
+Crediting COGS instead of debiting it
+Overapplied Overhead
+Applied MOH > Actual MOH
+Credit COGS (if immaterial) to decrease expenses
+Debiting COGS instead of crediting it
+Material Variance Disposal
+Proration of large overhead variances
+Allocate proportionally to WIP, FG, and COGS
+Closing a material variance entirely to COGS

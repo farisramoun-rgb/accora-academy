@@ -1,0 +1,148 @@
+[
+  {
+    "topicId": "cmw9m3p0e00lmxj9nmuubm25k",
+    "conceptIndex": 0,
+    "spec": {
+      "kind": "scenario",
+      "title": "Certainty, Risk, and Uncertainty in Decisions",
+      "caption": "Pick an environment and see how complete information and known probabilities change which decision tool fits.",
+      "insight": "Under certainty use simple comparison, under risk use expected value and decision trees, and under uncertainty use maximin, maximax, or minimax regret because probabilities are unknown.",
+      "params": [
+        { "name": "info_complete", "label": "Information Completeness (0-100)", "min": 0, "max": 100, "step": 5, "default": 70 },
+        { "name": "prob_known", "label": "Probability Data Reliability (0-100)", "min": 0, "max": 100, "step": 5, "default": 75 },
+        { "name": "outcomes", "label": "Possible Outcomes", "min": 1, "max": 8, "step": 1, "default": 3, "unit": "outcomes" }
+      ],
+      "outputs": [
+        { "name": "emv_applicability", "label": "EMV / Decision Tree Applicability (index)", "formula": "prob_known * min(outcomes, 2) / 2 - (100 - info_complete) * 0.1", "precision": 0, "emphasis": true },
+        { "name": "uncertainty_gap", "label": "Uncertainty Gap (100 - Probability Reliability)", "formula": "100 - prob_known", "precision": 0 }
+      ],
+      "scenarios": [
+        { "label": "Certainty", "description": "Only one outcome is possible with complete information. A simple comparison of alternatives is enough; no probability weighting is needed.", "changes": [{ "name": "info_complete", "value": 100 }, { "name": "prob_known", "value": 0 }, { "name": "outcomes", "value": 1 }] },
+        { "label": "Risk", "description": "Multiple outcomes are possible and probabilities are known or estimable. Expected value and decision trees are the decision tools.", "changes": [{ "name": "info_complete", "value": 70 }, { "name": "prob_known", "value": 80 }, { "name": "outcomes", "value": 4 }] },
+        { "label": "Uncertainty", "description": "Multiple outcomes are possible but no reliable probabilities exist. Use maximin, maximax, or minimax regret instead of EMV.", "changes": [{ "name": "info_complete", "value": 30 }, { "name": "prob_known", "value": 10 }, { "name": "outcomes", "value": 5 }] }
+      ],
+      "chart": { "sweep": "prob_known", "series": ["emv_applicability", "uncertainty_gap"], "xAxisLabel": "Probability Reliability", "yAxisLabel": "Index" }
+    }
+  },
+  {
+    "topicId": "cmw9m3p0e00lmxj9nmuubm25k",
+    "conceptIndex": 1,
+    "spec": {
+      "kind": "formula",
+      "title": "Expected Monetary Value (EMV)",
+      "caption": "Weight each payoff by its probability. Try the CMA trap: a 60% chance of +$100,000 and 40% chance of -$200,000.",
+      "insight": "EMV is the probability-weighted average, a long-run average rather than a guaranteed single outcome. The most likely outcome can be positive while EMV is negative.",
+      "params": [
+        { "name": "prob_good", "label": "Probability of Good Outcome", "min": 0, "max": 100, "step": 5, "default": 60, "unit": "%" },
+        { "name": "payoff_good", "label": "Payoff if Good", "min": 0, "max": 500000, "step": 10000, "default": 100000, "unit": "$" },
+        { "name": "payoff_bad", "label": "Payoff if Bad", "min": -500000, "max": 10000, "step": 10000, "default": -200000, "unit": "$" }
+      ],
+      "outputs": [
+        { "name": "emv", "label": "Expected Monetary Value", "formula": "prob_good / 100 * payoff_good + (1 - prob_good / 100) * payoff_bad", "precision": 0, "emphasis": true },
+        { "name": "good_contrib", "label": "Good Outcome Contribution", "formula": "prob_good / 100 * payoff_good", "precision": 0 },
+        { "name": "bad_contrib", "label": "Bad Outcome Contribution", "formula": "(1 - prob_good / 100) * payoff_bad", "precision": 0 }
+      ],
+      "chart": { "sweep": "prob_good", "series": ["emv"], "xAxisLabel": "Probability of Good Outcome (%)", "yAxisLabel": "EMV ($)" }
+    }
+  },
+  {
+    "topicId": "cmw9m3p0e00lmxj9nmuubm25k",
+    "conceptIndex": 2,
+    "spec": {
+      "kind": "formula",
+      "title": "Decision Trees and Roll-Back",
+      "caption": "Roll back a chance node to its EMV, then at the decision node choose the highest EMV branch (or a safe alternative).",
+      "insight": "Working backwards, chance nodes are valued at probability-weighted EMV and decision nodes take the best branch; pruned branches do not affect the optimum.",
+      "params": [
+        { "name": "prob_success", "label": "Probability of Success", "min": 0, "max": 100, "step": 5, "default": 60, "unit": "%" },
+        { "name": "payoff_success", "label": "Payoff if Successful", "min": 0, "max": 1000000, "step": 25000, "default": 300000, "unit": "$" },
+        { "name": "payoff_failure", "label": "Payoff if Unsuccessful", "min": -500000, "max": 25000, "step": 25000, "default": -100000, "unit": "$" },
+        { "name": "safe_payoff", "label": "Safe Alternative Payoff", "min": -100000, "max": 500000, "step": 10000, "default": 50000, "unit": "$" }
+      ],
+      "outputs": [
+        { "name": "emv_launch", "label": "EMV of Launch (Chance Node)", "formula": "prob_success / 100 * payoff_success + (1 - prob_success / 100) * payoff_failure", "precision": 0 },
+        { "name": "optimal_emv", "label": "Optimal EMV at Decision Node", "formula": "max(emv_launch, safe_payoff)", "precision": 0, "emphasis": true },
+        { "name": "flexibility_value", "label": "Value of Choosing at Decision Node", "formula": "max(emv_launch, safe_payoff) - emv_launch", "precision": 0 }
+      ],
+      "chart": { "sweep": "prob_success", "series": ["emv_launch", "optimal_emv"], "xAxisLabel": "Probability of Success (%)", "yAxisLabel": "$" }
+    }
+  },
+  {
+    "topicId": "cmw9m3p0e00lmxj9nmuubm25k",
+    "conceptIndex": 3,
+    "spec": {
+      "kind": "formula",
+      "title": "Expected Value of Perfect Information (EVPI)",
+      "caption": "Compare the best you can do without knowing the state of nature with always picking the best alternative for that state. Then compare EVPI with the research cost.",
+      "insight": "EVPI is never negative and is the maximum worth paying for perfect information. Buy research only if its cost is less than EVPI; if EVPI is $0 the same decision wins in every state.",
+      "params": [
+        { "name": "prob_good", "label": "Probability of Good State", "min": 0, "max": 100, "step": 5, "default": 60, "unit": "%" },
+        { "name": "payoff_good", "label": "Project Payoff in Good State", "min": 0, "max": 500000, "step": 10000, "default": 100000, "unit": "$" },
+        { "name": "payoff_bad", "label": "Project Payoff in Bad State", "min": -500000, "max": 200000, "step": 10000, "default": -200000, "unit": "$" },
+        { "name": "safe_payoff", "label": "Safe Alternative Payoff (Every State)", "min": -200000, "max": 300000, "step": 10000, "default": 0, "unit": "$" },
+        { "name": "research_cost", "label": "Cost of Perfect Research", "min": 0, "max": 200000, "step": 5000, "default": 50000, "unit": "$" }
+      ],
+      "outputs": [
+        { "name": "emv_without_pi", "label": "EMV Without Perfect Information", "formula": "max(prob_good / 100 * payoff_good + (1 - prob_good / 100) * payoff_bad, safe_payoff)", "precision": 0 },
+        { "name": "evpi", "label": "EVPI", "formula": "prob_good / 100 * max(payoff_good, safe_payoff) + (1 - prob_good / 100) * max(payoff_bad, safe_payoff) - emv_without_pi", "precision": 0, "emphasis": true },
+        { "name": "net_benefit", "label": "Net Benefit of Buying Research (EVPI - Cost)", "formula": "evpi - research_cost", "precision": 0 }
+      ],
+      "chart": { "sweep": "prob_good", "series": ["evpi", "net_benefit"], "xAxisLabel": "Probability of Good State (%)", "yAxisLabel": "$" }
+    }
+  },
+  {
+    "topicId": "cmw9m3p0e00lmxj9nmuubm25k",
+    "conceptIndex": 4,
+    "spec": {
+      "kind": "scenario",
+      "title": "Risk Attitude, Utility, and Certainty Equivalent",
+      "caption": "EMV assumes risk-neutrality. Move the risk-attitude slider: risk-averse decision makers subtract a penalty for spread, risk-seeking ones add a bonus for upside.",
+      "insight": "Risk-neutral managers maximize EMV, risk-averse managers may take a lower-EMV safe option, and risk-seeking managers may chase variance. The CMA assumes risk-neutrality unless stated otherwise.",
+      "params": [
+        { "name": "risk_score", "label": "Risk Attitude (0 = Seeking, 50 = Neutral, 100 = Averse)", "min": 0, "max": 100, "step": 5, "default": 80 },
+        { "name": "prob_good", "label": "Probability of Good Outcome", "min": 0, "max": 100, "step": 5, "default": 50, "unit": "%" },
+        { "name": "payoff_good", "label": "Gamble Payoff if Good", "min": 0, "max": 1000000, "step": 25000, "default": 200000, "unit": "$" },
+        { "name": "payoff_bad", "label": "Gamble Payoff if Bad", "min": -500000, "max": 200000, "step": 25000, "default": -50000, "unit": "$" },
+        { "name": "safe_payoff", "label": "Safe Certain Payoff", "min": -100000, "max": 500000, "step": 10000, "default": 50000, "unit": "$" }
+      ],
+      "outputs": [
+        { "name": "emv_gamble", "label": "Gamble EMV", "formula": "prob_good / 100 * payoff_good + (1 - prob_good / 100) * payoff_bad", "precision": 0 },
+        { "name": "certainty_equiv", "label": "Risk-Adjusted Value of Gamble", "formula": "prob_good / 100 * payoff_good + (1 - prob_good / 100) * payoff_bad - (risk_score - 50) / 100 * (payoff_good - payoff_bad) * 0.5", "precision": 0, "emphasis": true },
+        { "name": "advantage_vs_safe", "label": "Risk-Adjusted Advantage vs Safe Payoff", "formula": "prob_good / 100 * payoff_good + (1 - prob_good / 100) * payoff_bad - (risk_score - 50) / 100 * (payoff_good - payoff_bad) * 0.5 - safe_payoff", "precision": 0 }
+      ],
+      "scenarios": [
+        { "label": "Risk-neutral", "description": "Cares only about expected value. Compares the gamble EMV directly with the safe payoff.", "changes": [{ "name": "risk_score", "value": 50 }] },
+        { "label": "Risk-averse", "description": "Prefers certainty and is willing to pay to avoid risk, so the gamble is penalised for its spread and may lose to the safe option.", "changes": [{ "name": "risk_score", "value": 90 }] },
+        { "label": "Risk-seeking", "description": "Prefers the gamble for its upside and gives it a bonus over EMV, accepting a lower EMV for the chance of a large payoff.", "changes": [{ "name": "risk_score", "value": 10 }] }
+      ],
+      "chart": { "sweep": "risk_score", "series": ["emv_gamble", "certainty_equiv"], "xAxisLabel": "Risk Attitude Score", "yAxisLabel": "$" }
+    }
+  },
+  {
+    "topicId": "cmw9m3p0e00lmxj9nmuubm25k",
+    "conceptIndex": 5,
+    "spec": {
+      "kind": "scenario",
+      "title": "EMV in Managerial Decisions: Litigation, Launch, Insurance, R&D",
+      "caption": "The same EMV logic recurs across applications. Switch cases to see the favourable/unfavourable payoffs and the certain alternative re-skinned for each setting.",
+      "insight": "Capital budgeting, litigation settle-vs-trial, insurance coverage, multi-stage R&D, and the research budget justified by EVPI all reduce to probability-weighted payoffs versus a certain alternative.",
+      "params": [
+        { "name": "prob_favourable", "label": "Probability of Favourable Outcome", "min": 0, "max": 100, "step": 5, "default": 60, "unit": "%" },
+        { "name": "payoff_favourable", "label": "Payoff if Favourable", "min": -500000, "max": 1000000, "step": 25000, "default": -50000, "unit": "$" },
+        { "name": "payoff_unfavourable", "label": "Payoff if Unfavourable", "min": -1000000, "max": 200000, "step": 25000, "default": -500000, "unit": "$" },
+        { "name": "alternative_payoff", "label": "Certain Alternative (Settle / Premium / Do Nothing)", "min": -500000, "max": 500000, "step": 10000, "default": -200000, "unit": "$" }
+      ],
+      "outputs": [
+        { "name": "emv_main", "label": "EMV of Uncertain Choice", "formula": "prob_favourable / 100 * payoff_favourable + (1 - prob_favourable / 100) * payoff_unfavourable", "precision": 0, "emphasis": true },
+        { "name": "advantage_vs_alt", "label": "Advantage vs Certain Alternative", "formula": "prob_favourable / 100 * payoff_favourable + (1 - prob_favourable / 100) * payoff_unfavourable - alternative_payoff", "precision": 0 }
+      ],
+      "scenarios": [
+        { "label": "Litigation: go to trial", "description": "60% win at -$50,000 legal cost, 40% lose -$500,000 damages. Compare that EMV with settling for a certain -$200,000.", "changes": [{ "name": "prob_favourable", "value": 60 }, { "name": "payoff_favourable", "value": -50000 }, { "name": "payoff_unfavourable", "value": -500000 }, { "name": "alternative_payoff", "value": -200000 }] },
+        { "label": "Product launch demand", "description": "Capital budgeting under high/medium/low demand: the uncertain launch is compared with not launching (alternative $0).", "changes": [{ "name": "prob_favourable", "value": 50 }, { "name": "payoff_favourable", "value": 300000 }, { "name": "payoff_unfavourable", "value": -100000 }, { "name": "alternative_payoff", "value": 0 }] },
+        { "label": "Insurance vs self-insure", "description": "Favourable means no loss ($0); unfavourable is a $100,000 loss. The certain alternative is paying a $20,000 premium.", "changes": [{ "name": "prob_favourable", "value": 80 }, { "name": "payoff_favourable", "value": 0 }, { "name": "payoff_unfavourable", "value": -100000 }, { "name": "alternative_payoff", "value": -20000 }] },
+        { "label": "R&D stage gate", "description": "A multi-stage tree models research to development to commercialisation; here the final stage is compared with abandoning the project ($0).", "changes": [{ "name": "prob_favourable", "value": 40 }, { "name": "payoff_favourable", "value": 800000 }, { "name": "payoff_unfavourable", "value": -150000 }, { "name": "alternative_payoff", "value": 0 }] }
+      ],
+      "chart": { "sweep": "prob_favourable", "series": ["emv_main", "advantage_vs_alt"], "xAxisLabel": "Probability Favourable (%)", "yAxisLabel": "$" }
+    }
+  }
+]

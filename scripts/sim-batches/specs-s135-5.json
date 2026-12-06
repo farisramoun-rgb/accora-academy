@@ -1,0 +1,128 @@
+[
+  {
+    "topicId": "cmw9m3goc00jixj9n53anjg6j",
+    "conceptIndex": 0,
+    "spec": {
+      "kind": "scenario",
+      "title": "Why a Single NPV Is Not Enough",
+      "caption": "A capital model chains many estimates — volume, price, costs, investment, salvage, life, tax, and discount rate. Stress the annual cash flow and see a base-case pass become a downside fail.",
+      "insight": "If any one estimate is wrong, NPV changes: a project acceptable under the base case can become unacceptable under a reasonable downside case, so a single NPV is only a starting point.",
+      "params": [
+        { "name": "annual_cf", "label": "Annual Net Cash Flow", "min": 0, "max": 1000000, "step": 10000, "default": 300000, "unit": "$" },
+        { "name": "initial_inv", "label": "Initial Investment", "min": 100000, "max": 3000000, "step": 50000, "default": 1000000, "unit": "$" },
+        { "name": "discount_pct", "label": "Discount Rate", "min": 1, "max": 30, "step": 1, "default": 10, "unit": "%" },
+        { "name": "life_years", "label": "Project Life", "min": 1, "max": 10, "step": 1, "default": 5, "unit": "years" }
+      ],
+      "outputs": [
+        { "name": "npv", "label": "NPV ($)", "formula": "-initial_inv + annual_cf * (1 - pow(1 + discount_pct / 100, 0 - life_years)) / (discount_pct / 100)", "precision": 0, "emphasis": true },
+        { "name": "present_value", "label": "PV of Annual Cash Flows ($)", "formula": "annual_cf * (1 - pow(1 + discount_pct / 100, 0 - life_years)) / (discount_pct / 100)", "precision": 0 }
+      ],
+      "scenarios": [
+        { "label": "Base case", "description": "Most-likely estimates: $300,000 a year for 5 years on a $1,000,000 investment at 10% gives a positive NPV.", "changes": [{ "name": "annual_cf", "value": 300000 }] },
+        { "label": "Reasonable downside", "description": "Lower volume and higher costs cut annual cash flow to $200,000; the same project now has a clearly negative NPV.", "changes": [{ "name": "annual_cf", "value": 200000 }] },
+        { "label": "Upside case", "description": "Stronger demand lifts annual cash flow to $380,000 and NPV rises substantially.", "changes": [{ "name": "annual_cf", "value": 380000 }] }
+      ],
+      "chart": { "sweep": "discount_pct", "series": ["npv"], "xAxisLabel": "Discount Rate (%)", "yAxisLabel": "NPV ($)" }
+    }
+  },
+  {
+    "topicId": "cmw9m3goc00jixj9n53anjg6j",
+    "conceptIndex": 1,
+    "spec": {
+      "kind": "formula",
+      "title": "Sensitivity Analysis of NPV",
+      "caption": "Change one input at a time — volume down 10%, or salvage value to zero — while holding everything else constant, and compare the NPV damage.",
+      "insight": "The variable causing the largest NPV change is the critical driver and deserves the most forecasting and monitoring effort. One changed input means sensitivity; several changed together as an economic story means scenario analysis.",
+      "params": [
+        { "name": "annual_cf", "label": "Annual Net Cash Flow", "min": 0, "max": 1000000, "step": 10000, "default": 300000, "unit": "$" },
+        { "name": "initial_inv", "label": "Initial Investment", "min": 100000, "max": 3000000, "step": 50000, "default": 1000000, "unit": "$" },
+        { "name": "discount_pct", "label": "Discount Rate", "min": 1, "max": 30, "step": 1, "default": 10, "unit": "%" },
+        { "name": "life_years", "label": "Project Life", "min": 1, "max": 10, "step": 1, "default": 5, "unit": "years" },
+        { "name": "salvage", "label": "Salvage Value", "min": 0, "max": 500000, "step": 10000, "default": 200000, "unit": "$" }
+      ],
+      "outputs": [
+        { "name": "base_npv", "label": "Base NPV ($)", "formula": "-initial_inv + annual_cf * (1 - pow(1 + discount_pct / 100, 0 - life_years)) / (discount_pct / 100) + salvage * pow(1 + discount_pct / 100, 0 - life_years)", "precision": 0, "emphasis": true },
+        { "name": "npv_volume_down", "label": "NPV if Cash Flow -10% ($)", "formula": "-initial_inv + annual_cf * 0.9 * (1 - pow(1 + discount_pct / 100, 0 - life_years)) / (discount_pct / 100) + salvage * pow(1 + discount_pct / 100, 0 - life_years)", "precision": 0 },
+        { "name": "npv_salvage_zero", "label": "NPV if Salvage = 0 ($)", "formula": "-initial_inv + annual_cf * (1 - pow(1 + discount_pct / 100, 0 - life_years)) / (discount_pct / 100)", "precision": 0 }
+      ],
+      "chart": { "sweep": "discount_pct", "series": ["base_npv", "npv_volume_down", "npv_salvage_zero"], "xAxisLabel": "Discount Rate (%)", "yAxisLabel": "NPV ($)" }
+    }
+  },
+  {
+    "topicId": "cmw9m3goc00jixj9n53anjg6j",
+    "conceptIndex": 2,
+    "spec": {
+      "kind": "scenario",
+      "title": "Scenario Analysis of NPV",
+      "caption": "Move several variables together as a coherent future — boom, recession, or inflation — and recompute NPV for the whole story at once.",
+      "insight": "Scenario analysis is more realistic than one-variable sensitivity because variables often move together: in a recession, sales volume, price, and collection speed can all deteriorate simultaneously, and tighter credit can raise the discount rate.",
+      "params": [
+        { "name": "annual_cf", "label": "Annual Net Cash Flow", "min": 0, "max": 1000000, "step": 10000, "default": 300000, "unit": "$" },
+        { "name": "initial_inv", "label": "Initial Investment", "min": 100000, "max": 3000000, "step": 50000, "default": 1000000, "unit": "$" },
+        { "name": "discount_pct", "label": "Discount Rate", "min": 1, "max": 30, "step": 1, "default": 10, "unit": "%" },
+        { "name": "life_years", "label": "Project Life", "min": 1, "max": 10, "step": 1, "default": 5, "unit": "years" },
+        { "name": "salvage", "label": "Salvage Value", "min": 0, "max": 500000, "step": 10000, "default": 200000, "unit": "$" }
+      ],
+      "outputs": [
+        { "name": "npv", "label": "Scenario NPV ($)", "formula": "-initial_inv + annual_cf * (1 - pow(1 + discount_pct / 100, 0 - life_years)) / (discount_pct / 100) + salvage * pow(1 + discount_pct / 100, 0 - life_years)", "precision": 0, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Base case", "description": "Most likely assumptions: $300,000 annual cash flow, 10% discount rate, $200,000 salvage.", "changes": [{ "name": "annual_cf", "value": 300000 }, { "name": "discount_pct", "value": 10 }, { "name": "salvage", "value": 200000 }] },
+        { "label": "Best case: boom", "description": "Strong demand and high prices lift annual cash flow to $380,000, financing is cheaper at 9%, and salvage holds at $250,000.", "changes": [{ "name": "annual_cf", "value": 380000 }, { "name": "discount_pct", "value": 9 }, { "name": "salvage", "value": 250000 }] },
+        { "label": "Worst case: recession", "description": "Weak demand, low prices, and tighter credit arrive together: cash flow falls to $180,000, the discount rate rises to 12%, and salvage drops to zero.", "changes": [{ "name": "annual_cf", "value": 180000 }, { "name": "discount_pct", "value": 12 }, { "name": "salvage", "value": 0 }] },
+        { "label": "Inflation case", "description": "Higher costs trim cash flow to $260,000 while the discount rate rises to 13%, partially offset by a $220,000 salvage value.", "changes": [{ "name": "annual_cf", "value": 260000 }, { "name": "discount_pct", "value": 13 }, { "name": "salvage", "value": 220000 }] }
+      ],
+      "chart": { "sweep": "discount_pct", "series": ["npv"], "xAxisLabel": "Discount Rate (%)", "yAxisLabel": "Scenario NPV ($)" }
+    }
+  },
+  {
+    "topicId": "cmw9m3goc00jixj9n53anjg6j",
+    "conceptIndex": 3,
+    "spec": {
+      "kind": "formula",
+      "title": "Expected NPV from Scenario Probabilities",
+      "caption": "Weight each scenario NPV by its assigned probability. The base-case probability is the remainder after best and worst probabilities are set.",
+      "insight": "Expected NPV can be positive even when the worst case is negative, and that project may still be acceptable if downside risk is manageable — but expected NPV alone ignores downside size, liquidity, covenants, and strategic importance.",
+      "params": [
+        { "name": "npv_best", "label": "Best-Case NPV", "min": -500000, "max": 2000000, "step": 50000, "default": 800000, "unit": "$" },
+        { "name": "npv_base", "label": "Base-Case NPV", "min": -500000, "max": 1500000, "step": 50000, "default": 300000, "unit": "$" },
+        { "name": "npv_worst", "label": "Worst-Case NPV", "min": -1000000, "max": 500000, "step": 50000, "default": -400000, "unit": "$" },
+        { "name": "prob_best", "label": "Probability Best Case (%)", "min": 0, "max": 80, "step": 5, "default": 20, "unit": "%" },
+        { "name": "prob_worst", "label": "Probability Worst Case (%)", "min": 0, "max": 80, "step": 5, "default": 20, "unit": "%" }
+      ],
+      "outputs": [
+        { "name": "prob_base", "label": "Implied Base Probability (%)", "formula": "100 - prob_best - prob_worst", "precision": 0 },
+        { "name": "expected_npv", "label": "Expected NPV ($)", "formula": "(prob_best * npv_best + prob_worst * npv_worst + (100 - prob_best - prob_worst) * npv_base) / 100", "precision": 0, "emphasis": true }
+      ],
+      "chart": { "sweep": "prob_worst", "series": ["expected_npv"], "xAxisLabel": "Probability Worst Case (%)", "yAxisLabel": "Expected NPV ($)" }
+    }
+  },
+  {
+    "topicId": "cmw9m3goc00jixj9n53anjg6j",
+    "conceptIndex": 4,
+    "spec": {
+      "kind": "scenario",
+      "title": "Measuring Risk Around Expected NPV",
+      "caption": "Once scenario NPVs and probabilities are known, compare projects by NPV range, standard deviation, coefficient of variation, and probability of a negative NPV.",
+      "insight": "Range shows best-minus-worst spread, standard deviation shows dispersion around expected NPV, and coefficient of variation (standard deviation over expected NPV) compares risk per dollar of expected return — always alongside the probability of a negative outcome.",
+      "params": [
+        { "name": "best_npv", "label": "Best-Case NPV", "min": 0, "max": 2000000, "step": 50000, "default": 800000, "unit": "$" },
+        { "name": "worst_npv", "label": "Worst-Case NPV", "min": -1000000, "max": 500000, "step": 50000, "default": -400000, "unit": "$" },
+        { "name": "expected_npv", "label": "Expected NPV", "min": 10000, "max": 2000000, "step": 10000, "default": 260000, "unit": "$" },
+        { "name": "std_dev", "label": "Standard Deviation of NPV", "min": 0, "max": 1000000, "step": 10000, "default": 350000, "unit": "$" },
+        { "name": "prob_negative", "label": "Probability NPV < 0 (%)", "min": 0, "max": 100, "step": 1, "default": 20, "unit": "%" }
+      ],
+      "outputs": [
+        { "name": "npv_range", "label": "NPV Range: Best minus Worst ($)", "formula": "best_npv - worst_npv", "precision": 0, "emphasis": true },
+        { "name": "cv", "label": "Coefficient of Variation (SD / Expected)", "formula": "std_dev / expected_npv", "precision": 2, "emphasis": true },
+        { "name": "prob_neg_out", "label": "Probability NPV < 0 (%)", "formula": "prob_negative", "precision": 0 }
+      ],
+      "scenarios": [
+        { "label": "Low-risk project", "description": "Worst case is still zero, dispersion is modest relative to expected NPV, and there is no probability of a negative outcome.", "changes": [{ "name": "best_npv", "value": 600000 }, { "name": "worst_npv", "value": 0 }, { "name": "expected_npv", "value": 300000 }, { "name": "std_dev", "value": 100000 }, { "name": "prob_negative", "value": 0 }] },
+        { "label": "High-dispersion project", "description": "A wide range and standard deviation above expected NPV create a 20% chance of losing value despite a positive expected NPV.", "changes": [{ "name": "best_npv", "value": 800000 }, { "name": "worst_npv", "value": -400000 }, { "name": "expected_npv", "value": 260000 }, { "name": "std_dev", "value": 350000 }, { "name": "prob_negative", "value": 20 }] },
+        { "label": "Negative-prone project", "description": "Expected NPV is thin relative to dispersion, the coefficient of variation is very high, and negative outcomes are likely.", "changes": [{ "name": "best_npv", "value": 300000 }, { "name": "worst_npv", "value": -600000 }, { "name": "expected_npv", "value": 50000 }, { "name": "std_dev", "value": 400000 }, { "name": "prob_negative", "value": 45 }] }
+      ],
+      "chart": { "sweep": "worst_npv", "series": ["npv_range"], "xAxisLabel": "Worst-Case NPV ($)", "yAxisLabel": "NPV Range ($)" }
+    }
+  }
+]

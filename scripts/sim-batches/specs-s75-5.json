@@ -1,0 +1,105 @@
+[
+  {
+    "topicId": "cmv0a21ge002i13ik11nwoeet",
+    "conceptIndex": 1,
+    "spec": {
+      "kind": "scenario",
+      "title": "Six Capitals: Classify Before You Count",
+      "caption": "Financial, manufactured, intellectual, human, social/relationship, natural — misclassification is the exam trap.",
+      "insight": "Traps: a brand name is Intellectual Capital but the customer loyalty it generates is Social and Relationship Capital. Training programs build Human Capital; the manuals are Intellectual Capital. Individuals don't belong to the org — competencies are leveraged. Natural resources are Natural, never Manufactured, capital.",
+      "params": [
+        { "name": "financial", "label": "Financial Capital", "min": 0, "max": 100, "step": 5, "default": 70 },
+        { "name": "manufactured", "label": "Manufactured Capital", "min": 0, "max": 100, "step": 5, "default": 65 },
+        { "name": "intellectual", "label": "Intellectual Capital", "min": 0, "max": 100, "step": 5, "default": 60 },
+        { "name": "human", "label": "Human Capital", "min": 0, "max": 100, "step": 5, "default": 70 },
+        { "name": "social", "label": "Social & Relationship Capital", "min": 0, "max": 100, "step": 5, "default": 55 },
+        { "name": "natural", "label": "Natural Capital", "min": 0, "max": 100, "step": 5, "default": 45 }
+      ],
+      "outputs": [
+        { "name": "value_index", "label": "Value Creation Index (Illustrative)", "formula": "(financial + manufactured + intellectual + human + social + natural) / 6", "precision": 1, "emphasis": true },
+        { "name": "weakest_capital", "label": "Weakest Capital", "formula": "min(financial, manufactured, intellectual, human, social, natural)", "precision": 0, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Strong brand, weak loyalty", "description": "Famous trademark (Intellectual 90) but churned customers (Social 30) — value leaks.", "changes": [{ "name": "intellectual", "value": 90 }, { "name": "social", "value": 30 }] },
+        { "label": "Manuals without skills", "description": "Superb training manuals (Intellectual) but untrained staff (Human 30).", "changes": [{ "name": "intellectual", "value": 90 }, { "name": "human", "value": 30 }] },
+        { "label": "Balanced portfolio", "description": "All six capitals developed together — no single point of fragility.", "changes": [{ "name": "financial", "value": 75 }, { "name": "manufactured", "value": 75 }, { "name": "intellectual", "value": 75 }, { "name": "human", "value": 75 }, { "name": "social", "value": 75 }, { "name": "natural", "value": 75 }] }
+      ],
+      "chart": { "sweep": "human", "series": ["value_index", "weakest_capital"], "xAxisLabel": "Human Capital", "yAxisLabel": "Score (Illustrative)", "samples": 20 }
+    }
+  },
+  {
+    "topicId": "cmv0a21ge002i13ik11nwoeet",
+    "conceptIndex": 2,
+    "spec": {
+      "kind": "scenario",
+      "title": "Guiding Principles: Connectivity Is the Hallmark",
+      "caption": "Strategic focus, connectivity, materiality, conciseness — a report that can't connect regulation to R&D to profits fails.",
+      "insight": "Connectivity of information is the defining hallmark of integrated reporting: e.g., a new regulation (Natural capital risk) hitting R&D spend (Intellectual) and profitability (Financial). Material matters are those affecting value creation short/medium/long term; concise yet sufficient.",
+      "params": [
+        { "name": "strategic_focus", "label": "Strategic Focus & Future Orientation", "min": 0, "max": 100, "step": 5, "default": 70 },
+        { "name": "connectivity", "label": "Connectivity of Information", "min": 0, "max": 100, "step": 5, "default": 60 },
+        { "name": "materiality", "label": "Materiality Coverage", "min": 0, "max": 100, "step": 5, "default": 65 },
+        { "name": "conciseness", "label": "Conciseness", "min": 0, "max": 100, "step": 5, "default": 55 }
+      ],
+      "outputs": [
+        { "name": "quality_index", "label": "Report Quality Index (Illustrative)", "formula": "(strategic_focus + connectivity + materiality + conciseness) / 4", "precision": 1, "emphasis": true },
+        { "name": "connectivity_score", "label": "Connectivity Score", "formula": "connectivity", "precision": 0, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Siloed annual report", "description": "Financials polished, everything else disconnected: connectivity near zero.", "changes": [{ "name": "strategic_focus", "value": 40 }, { "name": "connectivity", "value": 15 }, { "name": "materiality", "value": 45 }, { "name": "conciseness", "value": 60 }] },
+        { "label": "Connected IR", "description": "Regulation-to-R&D-to-profit story told holistically.", "changes": [{ "name": "strategic_focus", "value": 85 }, { "name": "connectivity", "value": 90 }, { "name": "materiality", "value": 85 }, { "name": "conciseness", "value": 80 }] },
+        { "label": "Bloated disclosure", "description": "Everything covered, nothing concise: 400 pages nobody reads.", "changes": [{ "name": "strategic_focus", "value": 85 }, { "name": "connectivity", "value": 85 }, { "name": "materiality", "value": 85 }, { "name": "conciseness", "value": 20 }] }
+      ],
+      "chart": { "sweep": "connectivity", "series": ["quality_index", "connectivity_score"], "xAxisLabel": "Connectivity of Information", "yAxisLabel": "Score (Illustrative)", "samples": 20 }
+    }
+  },
+  {
+    "topicId": "cmv0a21ge002i13ik11nwoeet",
+    "conceptIndex": 3,
+    "spec": {
+      "kind": "formula",
+      "title": "Content Elements: Governance and Business Model Are Explicit",
+      "caption": "Eight mutually reinforcing elements — financial statements are only part of 'Performance'.",
+      "insight": "The elements: organizational overview & environment, governance, business model, risks & opportunities, strategy & resource allocation, performance, outlook, basis of preparation. Order need not be memorized, but Governance and Business Model are explicit elements, while traditional financial statements sit inside just one part of Performance.",
+      "params": [
+        { "name": "elements_present", "label": "Content Elements Covered (of 8)", "min": 0, "max": 8, "step": 1, "default": 8, "unit": "elements" },
+        { "name": "performance_linkage_pct", "label": "Performance Linked to Strategy", "min": 0, "max": 100, "step": 5, "default": 85, "unit": "%", "description": "Outcomes explicitly tied to strategic objectives (illustrative)." }
+      ],
+      "outputs": [
+        { "name": "coverage_pct", "label": "Element Coverage", "formula": "elements_present / 8 * 100", "precision": 1, "emphasis": true },
+        { "name": "ir_maturity_index", "label": "IR Maturity Index (Illustrative)", "formula": "elements_present / 8 * performance_linkage_pct", "precision": 1, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Full integrated report", "description": "All eight elements, performance tied to strategy.", "changes": [{ "name": "elements_present", "value": 8 }, { "name": "performance_linkage_pct", "value": 85 }] },
+        { "label": "Financials only", "description": "Performance + basis only (2 of 8): this is an annual report, not IR.", "changes": [{ "name": "elements_present", "value": 2 }, { "name": "performance_linkage_pct", "value": 40 }] },
+        { "label": "Checklist without linkage", "description": "All boxes ticked, nothing connected: maturity stays low.", "changes": [{ "name": "elements_present", "value": 8 }, { "name": "performance_linkage_pct", "value": 30 }] }
+      ],
+      "chart": { "sweep": "elements_present", "series": ["coverage_pct", "ir_maturity_index"], "xAxisLabel": "Content Elements Covered (of 8)", "yAxisLabel": "% / Index", "samples": 9 }
+    }
+  },
+  {
+    "topicId": "cmv0a21ge002i13ik11nwoeet",
+    "conceptIndex": 4,
+    "spec": {
+      "kind": "formula",
+      "title": "IR Economics: Trust Lowers the Cost of Capital",
+      "caption": "Better disclosure shrinks information asymmetry and spreads — if the balance sheet is big enough to notice.",
+      "insight": "Integrated reporting breaks silos (finance, HR, operations, sustainability must collaborate), counters short-term earnings management by valuing human/natural investments, and builds investor trust that can lower funding costs. It is a strategic tool, not a compliance exercise.",
+      "params": [
+        { "name": "debt_amount", "label": "Debt Outstanding", "min": 1000000, "max": 2000000000, "step": 1000000, "default": 50000000, "unit": "$" },
+        { "name": "spread_saving_bps", "label": "Spread Saving from Trust", "min": 0, "max": 100, "step": 5, "default": 15, "unit": "bps", "description": "Illustrative funding-cost reduction (100 bps = 1%)." },
+        { "name": "annual_ir_cost", "label": "Annual IR Preparation Cost", "min": 10000, "max": 1000000, "step": 10000, "default": 150000, "unit": "$" }
+      ],
+      "outputs": [
+        { "name": "interest_saving", "label": "Annual Interest Saving", "formula": "debt_amount * spread_saving_bps / 10000", "precision": 0, "emphasis": true },
+        { "name": "net_benefit", "label": "Net Benefit of IR", "formula": "debt_amount * spread_saving_bps / 10000 - annual_ir_cost", "precision": 0, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Mid-size issuer", "description": "$50M debt at 15 bps saving = $75k — does not yet cover $150k of preparation cost.", "changes": [{ "name": "debt_amount", "value": 50000000 }, { "name": "spread_saving_bps", "value": 15 }] },
+        { "label": "Large-cap issuer", "description": "$1B of debt: the same 15 bps is worth $1.5M a year.", "changes": [{ "name": "debt_amount", "value": 1000000000 }] },
+        { "label": "Lean IR process", "description": "At $40k annual run cost, even the mid-size issuer comes out ahead.", "changes": [{ "name": "annual_ir_cost", "value": 40000 }] }
+      ],
+      "chart": { "sweep": "spread_saving_bps", "series": ["interest_saving"], "xAxisLabel": "Spread Saving (bps)", "yAxisLabel": "Annual Interest Saving ($)", "samples": 20 }
+    }
+  }
+]

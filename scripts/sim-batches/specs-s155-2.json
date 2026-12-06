@@ -1,0 +1,137 @@
+[
+  {
+    "topicId": "cmv0a2t95009m13iknde7u5s8",
+    "conceptIndex": 4,
+    "spec": {
+      "kind": "formula",
+      "title": "Target Costing Meets Life-Cycle Design",
+      "caption": "Start from the market price and target margin to get the allowable life-cycle cost, compare it with the current life-cycle cost, and test whether prevention spending pays back through avoided warranty cost.",
+      "insight": "Target costing designs the product to meet a specific life-cycle cost structure, and investing in prevention during design reduces external failure costs such as warranty — the long-term relevant costs, not just production cost.",
+      "params": [
+        { "name": "market_price_per_unit", "label": "Market Price per Unit", "min": 10, "max": 500, "step": 5, "default": 150, "unit": "$" },
+        { "name": "target_margin_pct", "label": "Target Margin", "min": 0, "max": 60, "step": 1, "default": 20, "unit": "%" },
+        { "name": "current_lifecycle_cost", "label": "Current Life-Cycle Cost per Unit", "min": 1, "max": 500, "step": 5, "default": 140, "unit": "$" },
+        { "name": "prevention_investment", "label": "Prevention Investment per Unit", "min": 0, "max": 50, "step": 1, "default": 5, "unit": "$" },
+        { "name": "warranty_saving_multiple", "label": "Warranty Saved per $1 Prevention", "min": 0, "max": 20, "step": 0.5, "default": 5, "unit": "x", "description": "Illustrative slider: external failure (warranty) cost avoided for each $1 of prevention/design investment." }
+      ],
+      "outputs": [
+        { "name": "allowable_lifecycle_cost", "label": "Allowable Life-Cycle Cost", "formula": "market_price_per_unit * (1 - target_margin_pct / 100)", "precision": 1, "emphasis": true },
+        { "name": "lifecycle_cost_gap", "label": "Current Cost Minus Allowable", "formula": "current_lifecycle_cost - allowable_lifecycle_cost", "precision": 1, "emphasis": true },
+        { "name": "net_prevention_benefit", "label": "Warranty Saving Minus Prevention Cost", "formula": "prevention_investment * warranty_saving_multiple - prevention_investment", "precision": 1 }
+      ],
+      "chart": { "sweep": "market_price_per_unit", "series": ["allowable_lifecycle_cost", "lifecycle_cost_gap"], "xAxisLabel": "Market Price per Unit ($)", "yAxisLabel": "$ per Unit" }
+    }
+  },
+  {
+    "topicId": "cmw9m3adc00hyxj9nb2w9h69f",
+    "conceptIndex": 0,
+    "spec": {
+      "kind": "formula",
+      "title": "Net Working Capital: The Liquidity-Profitability Trade-Off",
+      "caption": "Net working capital is current assets minus current liabilities — the short-term liquidity cushion. Gross working capital is total current assets alone.",
+      "insight": "Too much working capital ties up capital that could earn higher returns and depresses profitability and ROE; too little risks stockouts, lost sales, damaged supplier relationships, and financial distress — the goal is the optimal middle.",
+      "params": [
+        { "name": "current_assets", "label": "Current Assets", "min": 0, "max": 2000, "step": 50, "default": 900, "unit": "$k" },
+        { "name": "current_liabilities", "label": "Current Liabilities", "min": 0, "max": 2000, "step": 50, "default": 600, "unit": "$k" }
+      ],
+      "outputs": [
+        { "name": "net_working_capital", "label": "Net Working Capital", "formula": "current_assets - current_liabilities", "precision": 0, "emphasis": true },
+        { "name": "current_ratio", "label": "Current Ratio (CA / CL)", "formula": "current_assets / max(current_liabilities, 1)", "precision": 2 },
+        { "name": "gross_working_capital", "label": "Gross Working Capital (= Current Assets)", "formula": "current_assets", "precision": 0 }
+      ],
+      "chart": { "sweep": "current_liabilities", "series": ["net_working_capital", "gross_working_capital"], "xAxisLabel": "Current Liabilities ($k)", "yAxisLabel": "$k" }
+    }
+  },
+  {
+    "topicId": "cmw9m3adc00hyxj9nb2w9h69f",
+    "conceptIndex": 1,
+    "spec": {
+      "kind": "formula",
+      "title": "Cash Conversion Cycle: DIO + DSO - DPO",
+      "caption": "The operating cycle is DIO plus DSO; subtract DPO to get the cash conversion cycle — the days cash is trapped in operations between paying for inventory and collecting from customers.",
+      "insight": "A shorter CCC recovers the cash investment faster, and a negative CCC means the firm collects from customers before paying suppliers — suppliers effectively provide free financing, as with Amazon or Walmart.",
+      "params": [
+        { "name": "dio_days", "label": "Days Inventory Outstanding (DIO)", "min": 0, "max": 180, "step": 5, "default": 60, "unit": "days" },
+        { "name": "dso_days", "label": "Days Sales Outstanding (DSO)", "min": 0, "max": 120, "step": 5, "default": 45, "unit": "days" },
+        { "name": "dpo_days", "label": "Days Payables Outstanding (DPO)", "min": 0, "max": 120, "step": 5, "default": 30, "unit": "days" }
+      ],
+      "outputs": [
+        { "name": "operating_cycle_days", "label": "Operating Cycle (DIO + DSO)", "formula": "dio_days + dso_days", "precision": 0, "emphasis": true },
+        { "name": "cash_conversion_cycle_days", "label": "Cash Conversion Cycle", "formula": "dio_days + dso_days - dpo_days", "precision": 0, "emphasis": true },
+        { "name": "supplier_financed_days", "label": "Supplier-Financed Days (DPO - Operating Cycle)", "formula": "dpo_days - dio_days - dso_days", "precision": 0 }
+      ],
+      "chart": { "sweep": "dio_days", "series": ["operating_cycle_days", "cash_conversion_cycle_days"], "xAxisLabel": "DIO (days)", "yAxisLabel": "Days" }
+    }
+  },
+  {
+    "topicId": "cmw9m3adc00hyxj9nb2w9h69f",
+    "conceptIndex": 2,
+    "spec": {
+      "kind": "formula",
+      "title": "Baumol Cash Model: Optimal Cash Order Quantity",
+      "caption": "Baumol treats cash like inventory: each refill (selling marketable securities) costs a fixed transaction fee, while holding cash forgoes interest. C* = sqrt(2TF/r) balances the two costs. Miller-Orr instead sets upper, lower, and return-point bounds for uncertain flows.",
+      "insight": "Refilling cash too often wastes transaction costs and holding too much wastes forgone interest; the Baumol optimum minimizes their sum, which is why the two cost components are equal at C*.",
+      "params": [
+        { "name": "annual_cash_needed", "label": "Total Cash Needed (T)", "min": 10000, "max": 5000000, "step": 10000, "default": 1000000, "unit": "$" },
+        { "name": "cost_per_transaction", "label": "Fixed Cost per Refill (F)", "min": 5, "max": 500, "step": 5, "default": 50, "unit": "$" },
+        { "name": "opportunity_rate_pct", "label": "Opportunity Cost Rate (r)", "min": 0.5, "max": 20, "step": 0.5, "default": 5, "unit": "%" }
+      ],
+      "outputs": [
+        { "name": "optimal_cash_withdrawal", "label": "Optimal Cash per Refill (C*)", "formula": "sqrt(2 * annual_cash_needed * cost_per_transaction / (opportunity_rate_pct / 100))", "precision": 0, "emphasis": true },
+        { "name": "transactions_per_year", "label": "Refills per Year (T / C*)", "formula": "annual_cash_needed / optimal_cash_withdrawal", "precision": 1 },
+        { "name": "annual_total_cost", "label": "Transaction + Opportunity Cost", "formula": "transactions_per_year * cost_per_transaction + (optimal_cash_withdrawal / 2) * (opportunity_rate_pct / 100)", "precision": 0 }
+      ],
+      "chart": { "sweep": "annual_cash_needed", "series": ["optimal_cash_withdrawal"], "xAxisLabel": "Annual Cash Needed, T ($)", "yAxisLabel": "Optimal Refill C* ($)" }
+    }
+  },
+  {
+    "topicId": "cmw9m3adc00hyxj9nb2w9h69f",
+    "conceptIndex": 3,
+    "spec": {
+      "kind": "scenario",
+      "title": "Cash Float and Collection Techniques: Lockbox, ZBA, Sweep",
+      "caption": "Float is mail plus processing plus clearing time. Lockbox banking attacks mail and processing float, a zero-balance account eliminates idle disbursement cash, and sweep accounts invest excess overnight.",
+      "insight": "Techniques map to float components: lockbox and ACH accelerate collections by cutting mail and processing float, while ZBAs and sweeps stop whatever cash remains from sitting idle.",
+      "params": [
+        { "name": "mail_float_days", "label": "Mail Float", "min": 0, "max": 10, "step": 0.5, "default": 2, "unit": "days" },
+        { "name": "processing_float_days", "label": "Processing Float", "min": 0, "max": 10, "step": 0.5, "default": 1.5, "unit": "days" },
+        { "name": "clearing_float_days", "label": "Clearing Float", "min": 0, "max": 10, "step": 0.5, "default": 1, "unit": "days" },
+        { "name": "idle_disbursement_cash", "label": "Idle Disbursement Cash", "min": 0, "max": 500, "step": 10, "default": 200, "unit": "$k" }
+      ],
+      "outputs": [
+        { "name": "total_float_days", "label": "Total Float", "formula": "mail_float_days + processing_float_days + clearing_float_days", "precision": 1, "emphasis": true },
+        { "name": "float_after_lockbox_days", "label": "Float Left After Lockbox (Clearing)", "formula": "clearing_float_days", "precision": 1 },
+        { "name": "idle_cash_after_zba", "label": "Idle Disbursement Cash", "formula": "idle_disbursement_cash", "precision": 0 }
+      ],
+      "scenarios": [
+        { "label": "Mailed checks, idle balances", "description": "Customers mail checks that sit in mail and processing float, and disbursement accounts hold idle cash between funding cycles.", "changes": [{ "name": "mail_float_days", "value": 3 }, { "name": "processing_float_days", "value": 2 }, { "name": "clearing_float_days", "value": 2 }, { "name": "idle_disbursement_cash", "value": 300 }] },
+        { "label": "Lockbox acceleration", "description": "Customers mail payments to a bank-run P.O. box that processes checks immediately, reducing mail float and processing float; concentration banking then sweeps regional collections to a master account.", "changes": [{ "name": "mail_float_days", "value": 0.5 }, { "name": "processing_float_days", "value": 0.5 }, { "name": "clearing_float_days", "value": 2 }, { "name": "idle_disbursement_cash", "value": 300 }] },
+        { "label": "Lockbox + ZBA + sweep", "description": "A zero-balance account funds disbursement accounts only as checks clear (keeping subsidiary balances at zero), controlled disbursement predicts the day's clearing, and excess cash is swept overnight into a money market fund.", "changes": [{ "name": "mail_float_days", "value": 0.5 }, { "name": "processing_float_days", "value": 0.5 }, { "name": "clearing_float_days", "value": 1 }, { "name": "idle_disbursement_cash", "value": 0 }] },
+        { "label": "Remote disbursement", "description": "Checks drawn on a remote bank increase collection float for the payee, effectively extending the company's own payment float and slowing outgoing payments.", "changes": [{ "name": "mail_float_days", "value": 2 }, { "name": "processing_float_days", "value": 1.5 }, { "name": "clearing_float_days", "value": 4 }, { "name": "idle_disbursement_cash", "value": 100 }] }
+      ],
+      "chart": { "sweep": "mail_float_days", "series": ["total_float_days", "float_after_lockbox_days"], "xAxisLabel": "Mail Float (days)", "yAxisLabel": "Days" }
+    }
+  },
+  {
+    "topicId": "cmw9m3adc00hyxj9nb2w9h69f",
+    "conceptIndex": 4,
+    "spec": {
+      "kind": "formula",
+      "title": "Cost of Forgoing a Trade Discount: 2/10, Net 30 Annualized",
+      "caption": "Credit policy combines standards, terms, and collection procedures, judged with the 5 Cs of credit. When terms offer a discount, forgoing it means borrowing from the supplier for the extra days — annualize that cost.",
+      "insight": "Forgoing 2/10, net 30 is not a 2% cost: it is borrowing for 20 extra days, which annualizes to about 37.24%, so take the discount unless the cost of capital exceeds that rate. Always annualize trade credit.",
+      "params": [
+        { "name": "discount_pct", "label": "Discount % (e.g., 2 in 2/10)", "min": 0, "max": 10, "step": 0.5, "default": 2, "unit": "%" },
+        { "name": "discount_period_days", "label": "Discount Period", "min": 1, "max": 30, "step": 1, "default": 10, "unit": "days" },
+        { "name": "full_payment_period_days", "label": "Full Payment Period", "min": 10, "max": 90, "step": 1, "default": 30, "unit": "days" },
+        { "name": "cost_of_capital_pct", "label": "Company Cost of Capital", "min": 2, "max": 60, "step": 1, "default": 10, "unit": "%" }
+      ],
+      "outputs": [
+        { "name": "cost_of_forgoing_discount_pct", "label": "Annualized Cost of Forgoing Discount", "formula": "(discount_pct / max(100 - discount_pct, 1)) * (365 / max(full_payment_period_days - discount_period_days, 1)) * 100", "precision": 2, "emphasis": true },
+        { "name": "days_borrowed_by_forgoing", "label": "Extra Days Borrowed", "formula": "full_payment_period_days - discount_period_days", "precision": 0 },
+        { "name": "excess_over_cost_of_capital_pct", "label": "Forgoing Cost Minus Cost of Capital", "formula": "cost_of_forgoing_discount_pct - cost_of_capital_pct", "precision": 2 }
+      ],
+      "chart": { "sweep": "discount_pct", "series": ["cost_of_forgoing_discount_pct"], "xAxisLabel": "Discount (%)", "yAxisLabel": "Annualized Cost (%)" }
+    }
+  }
+]

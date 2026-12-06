@@ -1,0 +1,103 @@
+[
+  {
+    "topicId": "cmv0a2vyv00ac13ikp9bigv8w",
+    "conceptIndex": 0,
+    "spec": {
+      "kind": "scenario",
+      "title": "The Agency Problem: Ownership vs. Control",
+      "caption": "See how ownership dispersion, monitoring, and incentives change the gap between managers and owners.",
+      "insight": "Governance exists to align agents with principals. Dispersed ownership raises agency risk unless monitoring and equity-linked incentives compensate.",
+      "params": [
+        { "name": "ownership_dispersion", "label": "Ownership Dispersion", "min": 0, "max": 100, "step": 5, "default": 70, "unit": "score" },
+        { "name": "monitoring_intensity", "label": "Board Monitoring Intensity", "min": 0, "max": 100, "step": 5, "default": 50, "unit": "score" },
+        { "name": "equity_incentive", "label": "Management Equity Incentive", "min": 0, "max": 100, "step": 5, "default": 40, "unit": "score" }
+      ],
+      "outputs": [
+        { "name": "agency_gap", "label": "Agency Gap", "formula": "ownership_dispersion * 0.4 + (100 - monitoring_intensity) * 0.3 + (100 - equity_incentive) * 0.3", "precision": 1, "emphasis": true },
+        { "name": "alignment_score", "label": "Principal-Agent Alignment", "formula": "100 - (ownership_dispersion * 0.4 + (100 - monitoring_intensity) * 0.3 + (100 - equity_incentive) * 0.3)", "precision": 1, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Dispersed owners, strong board", "description": "Ownership is widely dispersed, but intense board monitoring and meaningful equity incentives keep managers aligned with shareholders.", "changes": [{ "name": "ownership_dispersion", "value": 80 }, { "name": "monitoring_intensity", "value": 85 }, { "name": "equity_incentive", "value": 50 }] },
+        { "label": "Founder with a large stake", "description": "A founder-manager owns a large block. The ownership stake itself narrows the agency gap, even with lighter formal monitoring.", "changes": [{ "name": "ownership_dispersion", "value": 30 }, { "name": "monitoring_intensity", "value": 40 }, { "name": "equity_incentive", "value": 90 }] },
+        { "label": "Weak oversight", "description": "Owners are dispersed, the board monitors loosely, and managers hold little equity. The classic separation-of-ownership agency problem is at its worst.", "changes": [{ "name": "ownership_dispersion", "value": 90 }, { "name": "monitoring_intensity", "value": 20 }, { "name": "equity_incentive", "value": 10 }] }
+      ],
+      "chart": { "sweep": "monitoring_intensity", "series": ["agency_gap"], "xAxisLabel": "Board Monitoring Intensity", "yAxisLabel": "Agency Gap" }
+    }
+  },
+  {
+    "topicId": "cmv0a2vyv00ac13ikp9bigv8w",
+    "conceptIndex": 1,
+    "spec": {
+      "kind": "scenario",
+      "title": "Oversight, Not Micromanagement",
+      "caption": "Duty of care and duty of loyalty are tested by attendance, challenge, conflict disclosure, and how far the board descends into operations.",
+      "insight": "Directors must be informed and loyal, but approving individual vendor contracts or setting staff schedules is management, not governance. The board oversees the process and reviews output.",
+      "params": [
+        { "name": "meeting_attendance", "label": "Board Meeting Attendance", "min": 0, "max": 100, "step": 5, "default": 85, "unit": "%" },
+        { "name": "reports_challenged", "label": "Reports Challenged", "min": 0, "max": 100, "step": 5, "default": 60, "unit": "score" },
+        { "name": "conflicts_disclosed", "label": "Conflicts Disclosed (0/1)", "min": 0, "max": 1, "step": 1, "default": 1 },
+        { "name": "operational_decisions_per_month", "label": "Operational Decisions per Month", "min": 0, "max": 100, "step": 1, "default": 5, "unit": "decisions" }
+      ],
+      "outputs": [
+        { "name": "board_effectiveness", "label": "Board Effectiveness", "formula": "meeting_attendance * 0.25 + reports_challenged * 0.25 + conflicts_disclosed * 25 + max(0, 25 - operational_decisions_per_month * 0.5)", "precision": 1, "emphasis": true },
+        { "name": "micromanagement_index", "label": "Micromanagement Index", "formula": "min(100, operational_decisions_per_month * 2)", "precision": 0 }
+      ],
+      "scenarios": [
+        { "label": "Informed oversight", "description": "Directors attend, read reports, ask tough questions, disclose conflicts, and leave vendor and staffing choices to management.", "changes": [{ "name": "meeting_attendance", "value": 95 }, { "name": "reports_challenged", "value": 80 }, { "name": "conflicts_disclosed", "value": 1 }, { "name": "operational_decisions_per_month", "value": 3 }] },
+        { "label": "Rubber-stamp board", "description": "Attendance is decent and conflicts are disclosed, but directors rarely challenge management and add little scrutiny of performance.", "changes": [{ "name": "meeting_attendance", "value": 60 }, { "name": "reports_challenged", "value": 10 }, { "name": "conflicts_disclosed", "value": 1 }, { "name": "operational_decisions_per_month", "value": 1 }] },
+        { "label": "Micromanaging board", "description": "Directors are engaged and loyal, but they approve individual vendor contracts and staff schedules. That is operational management and a governance failure.", "changes": [{ "name": "meeting_attendance", "value": 90 }, { "name": "reports_challenged", "value": 70 }, { "name": "conflicts_disclosed", "value": 1 }, { "name": "operational_decisions_per_month", "value": 40 }] }
+      ],
+      "chart": { "sweep": "operational_decisions_per_month", "series": ["board_effectiveness"], "xAxisLabel": "Operational Decisions per Month", "yAxisLabel": "Board Effectiveness" }
+    }
+  },
+  {
+    "topicId": "cmv0a2vyv00ac13ikp9bigv8w",
+    "conceptIndex": 2,
+    "spec": {
+      "kind": "scenario",
+      "title": "Committee Independence and Mandate",
+      "caption": "Audit, compensation, and nominating committees each need independent members and a clear mandate.",
+      "insight": "Independence across all three committees keeps reporting, executive pay, and board succession from being captured by management. One weak committee can undermine the others.",
+      "params": [
+        { "name": "audit_independence", "label": "Audit Committee Independence", "min": 0, "max": 100, "step": 5, "default": 80, "unit": "score" },
+        { "name": "compensation_independence", "label": "Compensation Committee Independence", "min": 0, "max": 100, "step": 5, "default": 70, "unit": "score" },
+        { "name": "nominating_independence", "label": "Nominating Committee Independence", "min": 0, "max": 100, "step": 5, "default": 60, "unit": "score" }
+      ],
+      "outputs": [
+        { "name": "committee_strength", "label": "Combined Committee Strength", "formula": "audit_independence * 0.4 + compensation_independence * 0.3 + nominating_independence * 0.3", "precision": 1, "emphasis": true },
+        { "name": "weakest_committee", "label": "Weakest Committee Score", "formula": "min(audit_independence, compensation_independence, nominating_independence)", "precision": 0, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "All independent", "description": "Each committee is composed of independent directors. Financial reporting, pay, and board succession are all overseen at arm's length.", "changes": [{ "name": "audit_independence", "value": 100 }, { "name": "compensation_independence", "value": 100 }, { "name": "nominating_independence", "value": 100 }] },
+        { "label": "Compensation captured", "description": "The audit and nominating committees are sound, but executives dominate the compensation committee and set their own pay.", "changes": [{ "name": "audit_independence", "value": 80 }, { "name": "compensation_independence", "value": 20 }, { "name": "nominating_independence", "value": 70 }] },
+        { "label": "Audit committee weakened", "description": "Pay and nomination are independently run, but the audit committee includes insiders, weakening oversight of reporting and the external auditor.", "changes": [{ "name": "audit_independence", "value": 30 }, { "name": "compensation_independence", "value": 80 }, { "name": "nominating_independence", "value": 80 }] }
+      ],
+      "chart": { "sweep": "audit_independence", "series": ["committee_strength"], "xAxisLabel": "Audit Committee Independence", "yAxisLabel": "Combined Committee Strength" }
+    }
+  },
+  {
+    "topicId": "cmv0a2vyv00ac13ikp9bigv8w",
+    "conceptIndex": 3,
+    "spec": {
+      "kind": "scenario",
+      "title": "Unitary vs. Two-Tier Boards",
+      "caption": "Compare a single board with inside and outside directors to a separate management and supervisory board.",
+      "insight": "A two-tier structure hard-wires separation between management and oversight, but a unitary board can achieve similar protection with a strong independent majority and separated CEO/chair roles.",
+      "params": [
+        { "name": "structure_type", "label": "Structure (0 = Unitary, 1 = Two-Tier)", "min": 0, "max": 1, "step": 1, "default": 0 },
+        { "name": "independent_share", "label": "Independent Directors / Supervisors", "min": 0, "max": 100, "step": 5, "default": 60, "unit": "%" },
+        { "name": "separation_of_roles", "label": "CEO/Chair Roles Separated (0/1)", "min": 0, "max": 1, "step": 1, "default": 1 }
+      ],
+      "outputs": [
+        { "name": "oversight_strength", "label": "Oversight Separation Strength", "formula": "independent_share * 0.6 + (1 - structure_type) * separation_of_roles * 40 + structure_type * 40", "precision": 1, "emphasis": true },
+        { "name": "capture_risk", "label": "Management Capture Risk", "formula": "100 - (independent_share * 0.6 + (1 - structure_type) * separation_of_roles * 40 + structure_type * 40)", "precision": 1 }
+      ],
+      "scenarios": [
+        { "label": "US unitary, independent majority", "description": "A single board with 90% independent directors and separate CEO and chair roles delivers strong oversight without a second board.", "changes": [{ "name": "structure_type", "value": 0 }, { "name": "independent_share", "value": 90 }, { "name": "separation_of_roles", "value": 1 }] },
+        { "label": "US unitary, combined CEO/chair", "description": "A unitary board with a 60% independent majority but a combined CEO/chair leaves the chief executive leading his own oversight.", "changes": [{ "name": "structure_type", "value": 0 }, { "name": "independent_share", "value": 60 }, { "name": "separation_of_roles", "value": 0 }] },
+        { "label": "German two-tier", "description": "A management board runs the company while a separate supervisory board oversees it. The structure supplies separation even when the independent share is only 50%.", "changes": [{ "name": "structure_type", "value": 1 }, { "name": "independent_share", "value": 50 }, { "name": "separation_of_roles", "value": 0 }] }
+      ],
+      "chart": { "sweep": "independent_share", "series": ["oversight_strength"], "xAxisLabel": "Independent Directors / Supervisors (%)", "yAxisLabel": "Oversight Strength" }
+    }
+  }
+]

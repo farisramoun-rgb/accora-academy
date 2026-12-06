@@ -1,0 +1,317 @@
+﻿1.14 Income Taxes
+━━━━━━━━━━━━━━━━━━━━━━
+🟢 Learning Objective
+By the end of this topic, you will be able to:
+Distinguish between permanent and temporary differences, and accurately classify common book-to-tax reconciling items (e.g., municipal bond interest, accelerated depreciation, warranty accruals, net operating losses)
+Calculate current tax payable, deferred tax assets (DTAs), and deferred tax liabilities (DTLs) using the balance sheet approach and the enacted tax rate expected to apply when temporary differences reverse
+Evaluate the necessity of a valuation allowance for DTAs based on the "more likely than not" (>50%) threshold, and assess the earnings quality implications of management's judgment in this area
+Analyze the impact of income tax accounting on key managerial metrics, including the Effective Tax Rate (ETR), after-tax Return on Investment (ROI), and operating cash flow projections
+Recognize high-frequency CMA exam traps involving tax rate changes, permanent difference misclassification, and the mechanical separation of current vs. deferred tax expense
+Duration: 22 minutes | Difficulty: [Hard]
+━━━━━━━━━━━━━━━━━━━━━━
+🟡 Concept Explanation
+What is this topic and why does it matter?
+Income tax accounting represents the complex intersection of financial reporting standards (U.S. GAAP/IFRS) and government tax codes (e.g., the Internal Revenue Code). These two systems have fundamentally different objectives: financial reporting aims to provide decision-useful information to investors through accrual-based matching, while tax law aims to collect government revenue and stimulate specific economic behaviors (e.g., encouraging capital investment through accelerated depreciation). This divergence creates a permanent gap between "Book Income" (Pre-tax financial income) and "Taxable Income."
+For CMAs, mastering this topic is not about becoming a tax lawyer; it is about understanding how tax deferral strategies act as a source of interest-free financing, how tax provisions impact reported earnings quality, and how to accurately forecast after-tax cash flows for capital budgeting and valuation.
+Deep Dive: The Balance Sheet Approach to Deferred Taxes Under both U.S. GAAP (ASC 740) and IFRS (IAS 12), deferred taxes are calculated using the balance sheet approach. This method focuses on the temporary differences between the financial reporting carrying amount of an asset/liability and its tax basis. The goal is to recognize the future tax consequences of events that have already been recognized in the financial statements or tax returns.
+Carrying Amount: The value of the asset/liability on the balance sheet under GAAP/IFRS.
+Tax Basis: The value assigned to the asset/liability for tax purposes (usually the amount that will be deductible or taxable in the future).
+Concept: Permanent Differences Explanation:
+Permanent differences are items that are included in pre-tax book income but are never included in taxable income (or vice versa). Because they never reverse, they do not create deferred tax assets or liabilities. However, they cause the company's Effective Tax Rate (ETR) to differ from the statutory tax rate.
+Examples:
+Tax-Exempt Income: Interest on municipal bonds (included in book income, excluded from taxable income).
+Non-Deductible Expenses: Fines and penalties, life insurance premiums on key executives, and a portion of meals and entertainment (deducted for book, never deductible for tax).
+Dividends Received Deduction (DRD): A portion of dividends received from domestic corporations is excluded from taxable income.
+Managerial Insight: Permanent differences are strategic. Investing in municipal bonds lowers the ETR. However, CMAs must ensure these items are correctly excluded from deferred tax calculations.
+CMA Exam Insight: If an item is permanent, it affects the current tax provision and the ETR, but it has zero impact on DTAs or DTLs. Applying a tax rate to a permanent difference is a classic exam trap.
+Concept: Temporary Differences & Deferred Tax Liabilities (DTLs) Explanation:
+A taxable temporary difference occurs when the tax basis of an asset is less than its financial reporting carrying amount, or the tax basis of a liability is greater than its carrying amount. This results in a Deferred Tax Liability (DTL), representing taxes that are deferred to future periods.
+Classic Example: Accelerated tax depreciation (e.g., MACRS) vs. straight-line book depreciation. In the early years of an asset's life, tax depreciation exceeds book depreciation. This lowers current taxable income (and current taxes paid) relative to book income. The company effectively receives an interest-free loan from the government, but must "pay it back" in later years when book depreciation exceeds tax depreciation.
+Managerial Insight: DTLs are often viewed favorably by management because they represent tax deferral, which improves near-term operating cash flow. In capital budgeting, this tax shield increases the Net Present Value (NPV) of an investment.
+CMA Exam Insight: DTLs are created by items that cause Taxable Income < Book Income today, but will cause Taxable Income > Book Income in the future.
+Concept: Temporary Differences & Deferred Tax Assets (DTAs) Explanation:
+A deductible temporary difference occurs when the tax basis of an asset is greater than its carrying amount, or the tax basis of a liability is less than its carrying amount. This results in a Deferred Tax Asset (DTA), representing future tax savings.
+Classic Examples:
+Warranty Accruals: Expensed for book purposes when the sale occurs (matching principle), but deductible for tax purposes only when the cash is actually paid to fix the product.
+Bad Debt Allowance: Book expense is estimated; tax deduction occurs only upon specific write-off.
+Net Operating Loss (NOL) Carryforwards: Tax losses that can be used to offset future taxable income.
+Managerial Insight: DTAs represent future cash inflows (tax savings). However, they are only valuable if the company generates sufficient future taxable income to utilize them.
+CMA Exam Insight: DTAs are created by items that cause Taxable Income > Book Income today, but will cause Taxable Income < Book Income in the future.
+Concept: The Valuation Allowance Explanation:
+Because DTAs represent future tax benefits, accounting standards require conservatism. If it is "more likely than not" (>50% probability) that some or all of a DTA will not be realized (e.g., the company expects future losses), a Valuation Allowance (a contra-asset account) must be established to reduce the DTA to its realizable value.
+Journal Entry: Debit Income Tax Expense; Credit Valuation Allowance.
+Managerial Insight: The valuation allowance is a highly subjective management estimate. Establishing a large valuation allowance increases current tax expense and reduces net income, which management may resist. Conversely, releasing a valuation allowance creates a "cookie-jar" boost to net income. Auditors and investors scrutinize this account heavily as an indicator of earnings quality and management's confidence in future profitability.
+CMA Exam Insight: The threshold is strictly ">50% likelihood of non-realization." If a company has a history of losses, a valuation allowance is almost always required.
+Concept: Enacted Tax Rates Explanation:
+Deferred taxes must be measured using the enacted tax rate expected to apply in the years the temporary differences reverse. If a new tax law is enacted during the year changing the future rate, the existing DTA/DTL balances must be immediately adjusted. The impact of this rate change flows directly through Income Tax Expense in the period of enactment, not as a prior period adjustment.
+Managerial Insight: Anticipated tax rate cuts make existing DTAs less valuable and DTLs less burdensome, potentially triggering a one-time earnings boost (from DTL reduction) or hit (from DTA reduction).
+CMA Exam Insight: Never use a proposed tax rate. Only use a rate that has been enacted into law by the balance sheet date.
+From a Managerial Decision-Making Perspective:
+Income tax accounting directly impacts:
+Cash Flow Forecasting: CMAs must reconcile Tax Expense (an accrual concept) to Cash Taxes Paid (a cash concept). DTAs and DTLs explain the difference.
+Mergers & Acquisitions (M&A): Acquiring a company with NOLs can be a massive strategic advantage, but the CMA must model the "utilization limit" (e.g., IRS Section 382 limits) and assess whether a valuation allowance should be released post-acquisition.
+Performance Evaluation: ROI, RI, and EVA must be calculated on an after-tax basis. Understanding how deferred taxes impact the ETR ensures fair evaluation of divisional managers.
+Earnings Quality: Sudden releases of valuation allowances or aggressive DTA recognition without sufficient future earnings projections are major red flags for financial analysts.
+Diagnostic Reasoning Table: Tax Strategy & Earnings Quality
+Observation
+Possible Managerial Explanation
+Action/Recommendation
+ETR consistently lower than statutory rate
+Favorable permanent differences (e.g., high municipal bond holdings, foreign tax incentives)
+Validate sustainability of tax strategy; disclose in MD&A to manage investor expectations
+Large, growing DTL balance
+Aggressive use of accelerated depreciation or tax-deferred revenue recognition
+Positive for near-term cash flow; model future cash tax obligations to avoid liquidity shocks
+DTA established alongside a full valuation allowance
+Company has cumulative NOLs but a history of operating losses
+Scrutinize turnaround plans; the DTA provides no near-term cash flow benefit; assess going concern
+Sudden release of valuation allowance
+Management projects a return to sustained profitability
+Boosts net income; verify that the projection is supported by signed contracts, not just optimism
+Red Flag Table: Income Tax Warning Signs
+Observation
+Potential Business Concern
+Management Action
+Frequent, large adjustments to deferred taxes due to "changes in estimates"
+Potential earnings management or poor initial tax provisioning
+Strengthen tax department controls; require independent review of temporary difference schedules
+DTA growth outpacing revenue growth without clear business justification
+Aggressive recognition of future tax benefits (e.g., optimistic NOL utilization)
+Enforce strict valuation allowance criteria; enhance audit committee oversight of tax judgments
+Significant difference between Cash Taxes Paid and Total Tax Expense over multiple years
+Unsustainable tax deferral strategies or aggressive transfer pricing
+Model long-term cash tax run-rates; assess regulatory audit risk
+━━━━━━━━━━━━━━━━━━━━━━
+🔵 Core Framework / Formula / Logic
+Income Tax Reconciliation Framework
+Pre-Tax Book Income
+± Permanent Differences
+± Temporary Differences (Reversals)
+= Taxable Income
+× Current Tax Rate
+= Current Tax Payable (Current Tax Expense)
++/- Change in Deferred Taxes (DTL/DTA)
+= Total Income Tax Expense
+Difference Type
+Book vs. Tax Timing
+Deferred Tax Impact
+Common Examples
+Permanent
+Book yes, Tax no (or vice versa). Never reverses.
+None
+Municipal bond interest, fines, executive life insurance, DRD
+Taxable Temporary
+Book income > Taxable income now. Reverses later.
+Deferred Tax Liability (DTL)
+Accelerated tax depreciation, installment sales revenue
+Deductible Temporary
+Taxable income > Book income now. Reverses later.
+Deferred Tax Asset (DTA)
+Warranty accruals, bad debt allowance, NOL carryforwards, accrued vacation
+Key Formulas & Calculation Logic
+Concept
+Formula
+Application
+Managerial Interpretation
+Exam Shortcut
+DTA / DTL Balance
+Cumulative Temporary Difference × Enacted Future Tax Rate
+Balance sheet valuation at year-end
+Higher future tax rates increase DTA value and DTL burden
+Always use the rate enacted for the year of reversal, not the current year
+Deferred Tax Expense/Benefit
+Ending DTL/DTA Balance – Beginning DTL/DTA Balance
+Income statement impact of deferrals
+Increase in DTL = Deferred Tax Expense; Increase in DTA = Deferred Tax Benefit
+DTL ↑ → Expense ↑; DTA ↑ → Benefit (Expense ↓)
+Total Tax Expense
+Current Tax Payable + Deferred Tax Expense (– Benefit)
+Bottom-line income statement tax provision
+Shows the true economic tax cost of the period's book income
+Reconciles Book Income × Statutory Rate (adjusted for permanents)
+Effective Tax Rate (ETR)
+Total Tax Expense ÷ Pre-Tax Book Income
+Performance metric and forecasting tool
+ETR < Statutory Rate indicates favorable permanent differences or tax planning
+Permanent differences drive the wedge between ETR and statutory rate
+Valuation Allowance
+DTA Balance × Probability of Non-Realization
+Reduces DTA to realizable value if >50% likely not to be used
+Signals management doubt about future profitability; reduces net income
+"More likely than not" = >50% threshold for establishing allowance
+Memory Aid: "P-T-D-V"
+Permanent = No deferred tax impact; affects ETR only
+Temporary = Creates DTA or DTL; reverses in future
+DTL = Pay less tax now, more later (e.g., Accelerated Depreciation)
+Valuation Allowance = Reduce DTA if >50% likely not realized
+Exam Logic Shortcuts:
+• Permanent differences are ignored when calculating DTAs/DTLs.
+DTA = Future tax savings (Deductible temporary differences).
+DTL = Future tax payment (Taxable temporary differences).
+Rate changes are applied to existing cumulative temporary differences, with the hit/benefit hitting current tax expense.
+NOL carryforwards create a DTA, but almost always require a valuation allowance unless future profitability is highly certain.
+━━━━━━━━━━━━━━━━━━━━━━
+🟣 Worked Example (Very Important) Scenario:
+Apex Manufacturing reports the following data for its first year of operations, 2024 (in $000s). The statutory tax rate is 25%, and this rate is enacted for all future years.
+Financial Data:
+Pre-tax Book Income: $500
+Tax-Exempt Municipal Bond Interest (included in book income): $20
+Fines and Penalties (deducted in book income): $10
+Book Depreciation (Straight-Line): $60
+Tax Depreciation (MACRS Accelerated): $100
+Book Warranty Expense (Accrued): $30
+Tax Warranty Deduction (Cash Paid): $10
+Required:
+Calculate Taxable Income and Current Tax Payable.
+Calculate the ending balances of DTA and DTL.
+Determine Total Income Tax Expense and prepare the journal entry.
+Calculate the Effective Tax Rate (ETR) and explain why it differs from the statutory rate.
+Step-by-Step Solution
+Step 1: Calculate Taxable Income & Current Tax Payable
+Start with Pre-Tax Book Income and reconcile to Taxable Income:
+Pre-Tax Book Income: $500
+Less: Tax-Exempt Interest (Permanent): ($20)
+Add: Fines and Penalties (Permanent): $10
+Less: Excess Tax Depreciation ($100 - $60) (Temporary): ($40)
+Add: Excess Book Warranty Expense ($30 - $10) (Temporary): $20
+Taxable Income: $500 - $20 + $10 - $40 + $20 = $470
+Current Tax Payable: $470 × 25% = $117.5
+Step 2: Calculate Ending DTA and DTL Balances
+Identify cumulative temporary differences at year-end (since it's Year 1, ending balance = current year difference):
+DTL (from Depreciation): $40 temporary difference × 25% = $10.0
+DTA (from Warranty): $20 temporary difference × 25% = $5.0 (Note: No valuation allowance is needed in Year 1 as the company is profitable and expected to remain so).
+Step 3: Determine Total Tax Expense & Journal Entry
+Current Tax Expense: $117.5
+Deferred Tax Expense (DTL increase): $10.0
+Deferred Tax Benefit (DTA increase): ($5.0)
+Total Income Tax Expense: $117.5 + $10.0 - $5.0 = $122.5
+Journal Entry:
+Debit: Income Tax Expense $122.5
+Debit: Deferred Tax Asset $5.0
+Credit: Deferred Tax Liability $10.0
+Credit: Income Tax Payable $117.5
+Step 4: Effective Tax Rate (ETR) Analysis
+ETR = Total Tax Expense ÷ Pre-Tax Book Income = $122.5 ÷ $500 = 24.5%
+Why it differs from 25%: The ETR is lower than the statutory rate due to the permanent difference of tax-exempt municipal bond interest. The fines and penalties increased the ETR, but the net effect of permanent differences was a reduction. Temporary differences do not affect the ETR in the long run, as they reverse.
+Shortcut Check: (Book Income $500 - Perm Income $20 + Perm Expense $10) × 25% = $490 × 25% = $122.5. Matches perfectly.
+Key Takeaway: Permanent differences drive the wedge between the statutory rate and the ETR. Temporary differences create DTAs and DTLs but do not change the total tax expense relative to book income (excluding rate changes). The journal entry perfectly balances current cash obligations with future deferred consequences.
+━━━━━━━━━━━━━━━━━━━━━━
+🔴 Common Mistakes
+❌ Mistake
+✅ Correction
+Why It Happens
+Applying the tax rate to permanent differences
+Permanent differences are excluded from DTA/DTL calculations
+Confusing ETR reconciliation with deferred tax calculation
+Using the current year's tax rate for future reversals if a new rate is enacted
+Must use the enacted future tax rate expected to apply when the difference reverses
+Assuming the current rate always applies; overlooking the impact of tax law changes
+Forgetting to establish a valuation allowance for a DTA when future losses are likely
+If >50% likely the DTA won't be used, a valuation allowance must reduce it
+Over-optimism in management projections; ignoring the conservatism principle
+Treating an increase in a DTA as a tax expense
+An increase in a DTA is a deferred tax benefit (reduces total tax expense)
+Confusing the direction of the journal entry (Debit DTA, Credit Tax Expense)
+Confusing NOL carrybacks with carryforwards
+Carrybacks generate a current tax refund receivable; carryforwards generate a DTA
+Mixing up the timing of the tax benefit realization
+━━━━━━━━━━━━━━━━━━━━━━
+🟠 Exam Strategy & Tips
+CMA income tax questions are highly computational but rely on strict mechanical rules. Distractors frequently mix permanent and temporary differences, apply the wrong tax rate, or misstate the impact of a valuation allowance.
+If you see this phrasing, think this:
+Exam Phrasing
+What It's Really Asking
+Your Answer
+"Municipal bond interest included in book income"
+Permanent difference
+Exclude from taxable income; NO DTA/DTL impact; lowers ETR
+"Tax depreciation exceeds book depreciation"
+Taxable temporary difference
+Creates a DTL (pay less tax now, more later)
+"Enacted tax rate will decrease from 25% to 21% next year"
+Impact on existing deferred taxes
+DTL decreases (credit tax expense, boosting NI); DTA decreases (debit tax expense, reducing NI)
+"Company has cumulative NOLs and a history of losses"
+Valuation allowance requirement
+>50% likelihood of non-realization → establish valuation allowance against the DTA
+"Warranty expense accrued for book, deducted for tax when paid"
+Deductible temporary difference
+Creates a DTA (pay more tax now, less later)
+Computation Shortcuts:
+Taxable Income: Book Income – Permanent (Income) + Permanent (Expense) – Taxable Temp + Deductible Temp
+DTA/DTL: Cumulative Temporary Difference × Enacted Future Rate
+Total Tax Expense: Current Tax Payable + ΔDTL – ΔDTA
+Elimination Strategy:
+If an answer calculates a DTL for municipal bond interest, eliminate.
+If it uses a proposed (but not enacted) future tax rate, eliminate.
+If it ignores the valuation allowance for a company with a 3-year loss history, eliminate. These are consistent distractor patterns on the CMA exam.
+Time Management:
+Set up a 3-column reconciliation table: Book Income, Adjustments, Taxable Income.
+Clearly label each adjustment as "Permanent" or "Temporary" before applying any tax rates.
+Verify that Total Tax Expense = Pre-Tax Book Income × Statutory Rate ± Permanent Difference Tax Effects.
+Most Students Fail Because They:
+Attempt to calculate deferred taxes on permanent differences.
+Use the current tax rate instead of the enacted future rate for deferred balances.
+Misinterpret the valuation allowance as a direct reduction of taxable income (it only reduces the DTA on the balance sheet).
+Fail to recognize that a decrease in the DTL balance results in a deferred tax benefit (increasing net income).
+━━━━━━━━━━━━━━━━━━━━━━
+🧠 Memory Aids & Shortcuts
+Permanent Difference Mnemonic: "M-F-D" → Municipal interest, Fines/penalties, Dividends received deduction (and life insurance premiums). No deferred tax impact.
+DTL Logic: "Tax Depreciation > Book Depreciation = DTL" (Taxable income is lower now, so you owe the government later).
+DTA Logic: "Book Expense > Tax Deduction now = DTA" (You paid more tax now, so you get a deduction later).
+Valuation Allowance Threshold: "More likely than not = >50%"
+Rate Change Impact: "New Rate × Old Cumulative Difference = Adjustment to Current Tax Expense"
+━━━━━━━━━━━━━━━━━━━━━━
+🟢 Quick Check (Self-Test)
+Q1 (Conceptual): Which of the following items creates a deferred tax liability?
+A) Tax-exempt municipal bond interestB) Life insurance premiums on key executivesC) Accelerated depreciation for tax purposes exceeding straight-line book depreciationD) Warranty expenses accrued for financial reporting but deducted for tax when paid✅ Answer: CExplanation: Accelerated tax depreciation creates a taxable temporary difference (lower taxable income now, higher later), resulting in a DTL. A and B are permanent differences (no deferred tax). D creates a deferred tax asset.
+Q2 (Computational): A company has a cumulative deductible temporary difference of $80,000 at year-end. The current tax rate is 25%, but a new law has been enacted reducing the rate to 20% starting next year, which is when the difference is expected to reverse. What is the ending DTA balance?
+A) $16,000B) $20,000C) $40,000D) $0✅ Answer: AExplanation: Deferred taxes must be measured using the enacted tax rate expected to apply when the temporary difference reverses. $80,000 × 20% = $16,000.
+Q3 (Managerial Interpretation): A company with a history of operating losses establishes a $50,000 valuation allowance against its deferred tax asset. What is the most likely impact on the current year's financial statements?
+A) It decreases current tax payableB) It increases total income tax expense and decreases net incomeC) It increases operating cash flowD) It has no impact on the income statement✅ Answer: BExplanation: Establishing a valuation allowance requires a debit to Income Tax Expense and a credit to the Valuation Allowance (contra-asset). This increases total tax expense and reduces net income, signaling management's doubt about future profitability. It does not affect cash taxes payable.
+Q4 (Scenario/Application): Pre-tax book income is $200,000. This includes $10,000 of tax-exempt interest. Tax depreciation exceeds book depreciation by $20,000. The tax rate is 30%. What is the total income tax expense?
+A) $54,000B) $57,000C) $60,000D) $63,000✅ Answer: BExplanation: Total tax expense is based on pre-tax book income adjusted only for permanent differences. Temporary differences do not change total tax expense. Taxable income = $200,000 - $10,000 (permanent) - $20,000 (temp) = $170,000. Current tax = $170,000 × 30% = $51,000. DTL increase = $20,000 × 30% = $6,000. Total tax expense = $51,000 + $6,000 = $57,000. (Shortcut: ($200,000 Book Income - $10,000 Permanent) × 30% = $57,000).
+Q5 (Mini-Essay/TBS Style): TechGrow Inc. has accumulated $2 million in Net Operating Loss (NOL) carryforwards, creating a potential DTA of $500,000 (assuming a 25% tax rate). The company has been unprofitable for three consecutive years, but the new CEO projects a return to profitability next year based on a new product launch. The CFO wants to recognize the full $500,000 DTA to boost the balance sheet. As the CMA, what is your assessment and recommendation regarding the valuation allowance?
+✅ Model Answer:Under U.S. GAAP/IFRS, a valuation allowance must be established if it is "more likely than not" (>50% probability) that the DTA will not be realized.
+Assessment: A three-year history of losses is strong negative evidence that outweighs the CEO's optimistic projections. Recognizing the full DTA without a valuation allowance would overstate assets and net income, compromising earnings quality.
+Recommendation: Establish a full (or significant partial) valuation allowance against the $500,000 DTA.
+Disclosure: Disclose the NOL amount, the valuation allowance, and the specific, verifiable evidence management is relying on for future profitability (e.g., signed customer contracts, not just "projections").
+Future Action: If the new product launch succeeds and profitability is sustained, the valuation allowance can be released in future periods, which will then boost net income.
+━━━━━━━━━━━━━━━━━━━━━━
+🟣 Scenario-Based Application Scenario:
+Apex Manufacturing is evaluating the acquisition of a smaller competitor, TargetCo. TargetCo has $10 million in NOL carryforwards (creating a $2.5 million DTA at the 25% tax rate). However, TargetCo has a history of losses, and its current DTA is fully offset by a $2.5 million valuation allowance. Apex is highly profitable and expects to easily utilize this NOLs post-acquisition, subject to IRS Section 382 limitations.
+Managerial Analysis & Decision Impact:
+Valuation Allowance Reversal: Post-acquisition, if Apex determines it is "more likely than not" that the NOLs will be utilized, it can release the $2.5 million valuation allowance. This release flows through the income statement as a deferred tax benefit, creating a one-time, non-cash boost to net income.
+Due Diligence: The CMA must verify the IRS Section 382 limitations, which cap the amount of pre-acquisition NOLs that can be used annually post-acquisition. The $2.5 million DTA may not be fully realizable immediately.
+Purchase Price Allocation: The DTA is recognized at fair value in the acquisition accounting. The valuation allowance assessment is a critical negotiation point; Apex can argue for a higher valuation (and thus lower goodwill) based on its own strong earnings history.
+Strategic Takeaway: Acquiring a company with NOLs can be a powerful tax planning strategy, but the accounting benefit (valuation allowance release) is only recognized when the "more likely than not" threshold is definitively crossed post-transaction.
+━━━━━━━━━━━━━━━━━━━━━━
+🟢 Final Summary Table
+Concept
+Key Point
+Formula / Logic
+Exam Trap
+Permanent Differences
+Never reverse; no DTA/DTL impact
+Affects ETR, but ignored in deferred tax calc
+Applying tax rate to municipal interest or fines
+Taxable Temporary Diff.
+Book income > Tax income now
+Creates DTL (e.g., accelerated tax depreciation)
+Confusing DTL with current tax payable
+Deductible Temporary Diff.
+Tax income > Book income now
+Creates DTA (e.g., warranty accruals, NOLs)
+Forgetting that DTA increase = tax benefit (expense ↓)
+Valuation Allowance
+Required if >50% likely DTA won't be realized
+Contra-asset to DTA; increases tax expense
+Assuming it reduces taxable income or cash taxes
+Enacted Tax Rate
+Must use rate in effect when difference reverses
+Cumulative Temp Diff × Future Enacted Rate
+Using current year rate or proposed (unenacted) rates
+Total Tax Expense
+Current Tax Payable + ΔDTL – ΔDTA
+Reconciles to (Book Income ± Permanents) × Rate
+Forgetting that temporary differences don't change total expense

@@ -1,0 +1,308 @@
+﻿8.7 Fixed-Income Securities
+━━━━━━━━━━━━━━━━━━━━━━
+🟢 Learning Objective
+By the end of this topic, you will be able to:
+Define the core components of a bond (par value, coupon rate, maturity date) and calculate its intrinsic value using the present value of its future cash flows.
+Analyze the strict inverse relationship between market interest rates (Yield to Maturity) and bond prices, determining whether a bond will trade at a premium, discount, or par.
+Evaluate the impact of embedded options (callable, putable, convertible) on bond pricing and yield from both the issuer's and investor's perspectives.
+Understand the concept of Duration as a measure of a bond's price sensitivity to interest rate changes, recognizing that zero-coupon bonds carry the highest interest rate risk for a given maturity.
+Recognize high-frequency CMA exam traps involving the confusion of coupon rate with current yield and YTM, the mispricing of zero-coupon bonds, and the misunderstanding of who benefits from call and put provisions.
+Duration: 18 minutes | Difficulty: [Medium]
+━━━━━━━━━━━━━━━━━━━━━━
+🟡 Concept Explanation
+What is this topic and why does it matter?
+In Topic 8.6, we valued equity by looking at uncertain future dividends and growth rates. Fixed-income securities (bonds) flip the script: the cash flows are contractually fixed and known in advance. A bond is essentially an IOU. The issuer promises to pay a fixed stream of interest (coupons) and return the principal (par value) at a specific future date.
+For the CMA, understanding fixed-income securities is critical for two reasons. First, as an investor, you must know how to value debt instruments and manage interest rate risk within a portfolio. Second, as a corporate manager (issuer), you must understand how the bond market will price your company's debt, how embedded options affect your cost of capital, and when it is advantageous to refinance existing debt.
+💡 Analogy: The Interest Rate SeesawImagine a seesaw in a playground. On one side sits the Market Interest Rate (Yield). On the other side sits the Bond Price.
+If the Federal Reserve raises interest rates (the Yield side goes UP), newly issued bonds pay higher coupons. Your older, lower-paying bond becomes less attractive, so its price must drop (the Price side goes DOWN) to offer a competitive yield to a new buyer.
+If interest rates fall (Yield goes DOWN), your older, higher-paying bond becomes a prized asset, and its price shoots UP.
+The Golden Rule of Fixed Income: Bond prices and market interest rates always move in opposite directions.
+Deep Dive: Bond Pricing and the Premium/Discount Matrix
+A bond's intrinsic value is simply the present value of its future cash flows: the annuity of coupon payments plus the lump-sum repayment of par value at maturity. The discount rate used is the market's required rate of return, known as the Yield to Maturity (YTM).
+The relationship between the bond's fixed Coupon Rate and the market's fluctuating YTM dictates how the bond trades:
+Relationship
+Market Terminology
+Why it happens
+Coupon Rate > YTM
+Trades at a Premium (Price > Par)
+The bond pays more than the current market demands. Investors bid the price up above par to compensate.
+Coupon Rate < YTM
+Trades at a Discount (Price < Par)
+The bond pays less than the current market demands. The price must drop below par to boost the effective yield.
+Coupon Rate = YTM
+Trades at Par (Price = Par)
+The bond pays exactly what the market demands.
+Deep Dive: Embedded Options (Who holds the power?)
+Many corporate bonds contain "embedded options" that alter the cash flow profile. You must always ask: Who holds the option?
+Callable Bonds (Issuer's Option): The issuer has the right to buy the bond back early at a set call price.
+When is it used? When interest rates fall. The issuer calls the high-coupon bond and refinances at the new, lower rate.
+Investor Impact: Bad for the investor. It caps the upside price appreciation and creates reinvestment risk (the investor gets their cash back exactly when rates are low). Therefore, investors demand a higher yield to buy a callable bond compared to an identical non-callable bond.
+Putable Bonds (Investor's Option): The investor has the right to force the issuer to buy the bond back early at a set put price.
+When is it used? When interest rates rise or the issuer's credit quality deteriorates.
+Investor Impact: Good for the investor. It floors the downside risk. Therefore, investors accept a lower yield to buy a putable bond.
+Convertible Bonds (Investor's Option): The investor can convert the bond into a predetermined number of common shares.
+Investor Impact: Good for the investor. It offers bond-like downside protection with equity-like upside potential. Investors accept a lower coupon rate for this privilege.
+Deep Dive: Duration and Interest Rate Risk
+Duration measures the sensitivity of a bond's price to a change in interest rates. Specifically, it estimates the percentage change in price for a 1% change in yield.
+Rule 1: The longer the maturity, the higher the duration (more sensitive to rate changes).
+Rule 2: The lower the coupon rate, the higher the duration.
+Rule 3 (The Zero-Coupon Rule): A zero-coupon bond pays no interim interest; all cash flow is received at maturity. Therefore, its duration is exactly equal to its maturity. Zero-coupon bonds carry the highest interest rate risk of any bond with the same maturity.
+🎯 Exam Trap: The "Current Yield" TrapThe exam will ask for the "Current Yield." Students often calculate YTM or use the coupon rate. Wrong.
+Current Yield is a simple, flawed metric: Annual Coupon Payment/Current Market Price.
+It completely ignores the capital gain or loss the investor will realize when the bond matures at par. It is not the YTM.
+━━━━━━━━━━━━━━━━━━━━━━
+🔵 Core Framework / Formula / Logic
+Bond Valuation & Yield Matrix
+Metric
+Formula / Logic
+What it tells you
+Bond Price (P0)
+PVCoupons+PVPar Value
+The intrinsic value today based on the market YTM.
+Coupon Rate
+Annual Coupon/Par Value
+The fixed percentage printed on the bond certificate.
+Current Yield
+Annual Coupon/Current Market Price
+The income return based on today's price (ignores capital gains/losses).
+Yield to Maturity (YTM)
+The internal rate of return (IRR) of the bond's cash flows.
+The true, total expected return if held to maturity.
+Yield to Call (YTC)
+The IRR assuming the bond is called at the earliest date.
+The expected return if the bond is callable and rates have fallen.
+Embedded Options Impact Matrix
+Feature
+Option Holder
+Trigger Event
+Impact on Investor
+Impact on Yield/Coupon
+Callable
+Issuer
+Interest rates fall.
+Negative (Reinvestment risk, capped upside).
+Investor demands Higher Yield.
+Putable
+Investor
+Interest rates rise / Credit drops.
+Positive (Downside protection).
+Investor accepts Lower Yield.
+Convertible
+Investor
+Stock price rises.
+Positive (Equity upside potential).
+Investor accepts Lower Coupon.
+Duration & Interest Rate Risk Rules
+Factor
+Effect on Duration
+Effect on Interest Rate Risk
+Longer Maturity
+Increases
+Increases (More sensitive to rate shifts).
+Lower Coupon
+Increases
+Increases (Cash flows are pushed further into the future).
+Zero-Coupon
+Maximum (Duration = Maturity)
+Maximum risk for a given maturity.
+Higher YTM
+Decreases
+Decreases (Higher discount rate reduces the weight of distant cash flows).
+Diagnostic Reasoning Table: Fixed-Income Patterns
+Observation
+Interpretation
+Action
+A 5% coupon bond is trading when the market YTM is 7%.
+The bond is trading at a Discount.
+The investor will realize a capital gain if held to maturity.
+The CFO wants to issue debt but fears interest rates will rise.
+Issue a Putable bond or use a Floating Rate note.
+Protects the company from being locked into low rates? No, putable protects the investor. The CFO should issue Fixed Rate debt to lock in current low rates, or use an interest rate swap.
+A portfolio manager expects interest rates to drop significantly.
+Buy Long-term, Zero-Coupon bonds.
+These have the highest duration and will experience the largest price appreciation when rates fall.
+Memory Aid: "The Seesaw and the Call"
+The Seesaw: Rates UP = Prices DOWN. Rates DOWN = Prices UP.
+The Call: "The Issuer Calls when rates Fall." (Because they want to refinance).
+━━━━━━━━━━━━━━━━━━━━━━
+🟣 Worked Example (Very Important)
+Scenario: Apex Corp issued a 10-year bond three years ago.
+Par Value: $1,000
+Coupon Rate: 6% (paid annually)
+Remaining Maturity: 7 years
+Current Market YTM: 8%
+Required:
+Calculate the current market price of the bond. Is it trading at a premium or discount?
+Calculate the bond's Current Yield.
+If the bond had been issued as a Callable bond, how would its original coupon rate have compared to an identical non-callable bond?
+Step-by-Step Solution
+Step 1: Calculate Current Market Price
+Annual Coupon Payment = 1,000 \times 6% = $60$.
+We need the Present Value of a 7-year annuity of $60 plus the PV of the $1,000 lump sum, discounted at 8%.
+Part A: Present Value of the Coupon Annuity
+PVCoupons=$60×1-1.08-70.08
+PVCoupons=$60×5.2064=$312.38
+Part B: Present Value of the Par (Lump Sum
+PVPar=$1,0001.087
+PVPar=$1,000×0.5835=$583.50
+Part C: Total Current Market Price
+Bond Price=$312.38+$583.50=$895.88
+Conclusion: Because the price ($895.88) is less than par ($1,000), it is trading at a Discount. (This makes sense: Coupon 6% < YTM 8%).
+Step 2: Calculate Current Yield
+Current Yield=Annual Coupon/Current Price
+Current Yield = $60 / $895.88 = 6.70%$
+Note: The Current Yield (6.70%) is higher than the Coupon Rate (6%) because the bond was bought at a discount, but it is still lower than the true YTM (8%) because it ignores the $104.12 capital gain realized at maturity.
+Step 3: Callable Bond Analysis
+If the bond were callable, the investors would face reinvestment risk if rates fell. To compensate them for taking on this call risk, Apex Corp would have had to offer a higher coupon rate (e.g., 6.25% instead of 6%) at issuance compared to an identical non-callable bond.
+🎯 Exam Trap: The "Discount/Premium Amortization" TrapIf you buy a bond at a discount ($895.88), your total return (YTM) is 8%. Your cash income (Current Yield) is only 6.70%. The difference is the capital gain you earn as the bond's price slowly "pulls to par" ($1,000) as it approaches maturity.
+━━━━━━━━━━━━━━━━━━━━━━
+🔴 Common Mistakes
+❌ Mistake
+✅ Correction
+Why It Happens
+Thinking a Callable bond benefits the investor.
+Callable bonds benefit the Issuer. Investors demand a higher yield to compensate for call risk.
+Confusing who holds the "option" in the contract.
+Confusing Coupon Rate with YTM.
+Coupon Rate is fixed based on Par. YTM fluctuates based on Market Price.
+Using the terms interchangeably in casual conversation.
+Believing Current Yield equals total return.
+Current Yield ignores the capital gain/loss at maturity. YTM is the total return.
+Forgetting that discount/premium bonds converge to par at maturity.
+Thinking a Zero-Coupon bond has zero risk.
+Zero-coupon bonds have the highest interest rate risk (duration = maturity).
+Confusing "credit/default risk" (no interim cash flows to miss) with "interest rate risk" (price volatility).
+Assuming a bond's price stays constant if held.
+Discount bonds rise toward par; Premium bonds fall toward par.
+Ignoring the "pull to par" effect over time.
+━━━━━━━━━━━━━━━━━━━━━━
+🟠 Exam Strategy & Tips
+CMA questions on fixed-income will test your ability to calculate bond prices, interpret yield metrics, and understand the strategic use of embedded options.
+If you see this phrasing, think this:
+Exam Phrasing
+What It's Really Asking
+Your Answer
+"Market interest rates have increased."
+Impact on existing bond prices.
+Existing bond prices will decrease (trade at a deeper discount).
+"The bond is trading at a premium."
+Relationship between Coupon and YTM.
+Coupon Rate > YTM.
+"Protect the investor against rising interest rates."
+Identify the embedded option.
+Putable Bond (Investor can put it back to the issuer).
+"Highest price volatility for a 1% rate change."
+Identify the highest duration.
+Long-term, Zero-Coupon Bond.
+"The issuer wants to refinance debt."
+Identify the trigger for calling.
+Interest rates have fallen below the bond's coupon rate.
+Computation Shortcuts:
+The Price Check: If Coupon > YTM, Price > 100 (Premium). If Coupon < YTM, Price < 100 (Discount). Use this to instantly eliminate wrong multiple-choice answers before doing complex PV math.
+Current Yield Shortcut: For a discount bond: Coupon Rate < Current Yield < YTM. For a premium bond: YTM < Current Yield < Coupon Rate.
+Elimination Strategy:
+If a question asks what happens to a bond's price when market rates rise, eliminate any answer that says the price increases or stays the same.
+If an answer choice claims a callable bond offers a lower yield to the investor than an identical non-callable bond, eliminate it. Investors demand a premium for call risk.
+If a question asks for the duration of a 10-year zero-coupon bond, eliminate any answer other than exactly 10 years.
+━━━━━━━━━━━━━━━━━━━━━━
+🧠 Memory Aids & Shortcuts
+The Seesaw Rule: "Rates up, Prices down. Rates down, Prices up."
+The Option Rule: "Issuers Call when rates Fall. Investors Put when rates Rise."
+The Yield Hierarchy (Discount Bond): "Coupon < Current Yield < YTM."
+The Duration Rule: "Zero coupons have the longest duration. Long maturities have the highest risk."
+Managerial Shortcut:
+Expecting rates to rise? Issue floating-rate debt or short-term bonds.
+Expecting rates to fall? Issue long-term fixed-rate debt and include a call provision.
+Want to lower your coupon payments? Add a convertible or putable feature for the investor.
+━━━━━━━━━━━━━━━━━━━━━━
+🟢 Quick Check (Self-Test)
+Q1 (Conceptual): If the Yield to Maturity (YTM) of a bond is greater than its Coupon Rate, the bond will trade at: A) Par value. B) A premium to par value. C) A discount to par value. D) A price equal to its face value plus accrued interest.
+✅ Answer: C Explanation: When the market demands a higher return (YTM) than the bond's fixed coupon provides, the bond's price must drop below its par value (trade at a discount) to boost the effective yield to the buyer.
+Q2 (Scenario/Application): Apex Corp is considering issuing a 10-year bond. The CFO wants to include a call provision. From the perspective of the bond investors, what is the primary disadvantage of a callable bond, and how will it affect the bond's pricing? A) It exposes investors to default risk; they will demand a lower yield. B) It exposes investors to reinvestment risk; they will demand a higher yield. C) It exposes investors to interest rate risk; they will accept a lower coupon. D) It limits the downside risk; they will accept a lower yield.
+✅ Answer: B Explanation: A call provision allows the issuer to retire the debt early, which typically happens when interest rates fall. This forces investors to reinvest their returned principal at the new, lower market rates (reinvestment risk). To compensate for this risk and the capped upside potential, investors will demand a higher yield (or higher coupon) compared to an identical non-callable bond.
+Q3 (Managerial Interpretation): Which of the following bonds will experience the largest percentage price change in response to a 1% change in market interest rates? A) A 5-year bond with a 6% coupon. B) A 10-year bond with a 6% coupon. C) A 10-year bond with a 3% coupon. D) A 10-year zero-coupon bond.
+✅ Answer: D Explanation: Duration measures interest rate sensitivity. Duration increases with longer maturities and lower coupons. A zero-coupon bond has no interim cash flows, meaning its duration is exactly equal to its maturity. Therefore, the 10-year zero-coupon bond has the highest duration and will experience the largest price volatility.
+Q4 (Scenario/Application): An investor purchases a $1,000 par value bond for $950. The bond pays a 5% annual coupon. What is the bond's Current Yield? A) 5.00% B) 5.26% C) 4.75% D) 5.50%
+✅ Answer: B Explanation: Current Yield = Annual Coupon Payment / Current Market Price. Annual Coupon = 1,000 \times 5\% = \$50$. Current Yield =50 / \$950 = 0.0526$, or **5.26%**. (Note: The YTM would be even higher than 5.26% because it also factors in the0 capital gain realized when the bond matures at $1,000).
+Q5 (Mini-Essay/TBS Style): Apex Manufacturing has $50 million in outstanding 8% fixed-rate bonds maturing in 15 years. Current market interest rates for similar debt have dropped to 5%. The bonds are callable at 102 (102% of par). The CFO recommends calling the bonds immediately and issuing new 15-year bonds at the current 5% rate. Evaluate the CFO's recommendation, considering both the financial benefit and the potential friction costs.
+✅ Model Answer:
+Evaluate the Financial Benefit: The CFO's recommendation is fundamentally sound. Apex is currently paying 8% on $50M ($4M annually). By calling the bonds and refinancing at 5%, the annual interest expense drops to $2.5M, saving the company $1.5M per year. The present value of these savings over 15 years is substantial.
+Identify the Friction Costs: Calling the bonds is not free. Apex must pay the call premium (102% of par = $51M, resulting in a $1M immediate cash penalty). Furthermore, there are investment banking fees, legal fees, and administrative costs associated with issuing the new $50M bond offering.
+Net Present Value (NPV) Analysis: The CMA must calculate the NPV of the refinancing. If the PV of the $1.5M annual interest savings exceeds the $1M call premium plus the issuance costs of the new debt, the refinancing creates shareholder value.
+Recommendation: Assuming the NPV is positive, the CFO should proceed with the call. However, the CMA should advise the CFO to ensure the new 5% bonds also include a call provision, protecting Apex from being locked into 5% rates if market rates drop even further in the future.
+━━━━━━━━━━━━━━━━━━━━━━
+🟣 Scenario-Based Application
+Scenario: Apex Global is managing its corporate treasury portfolio, which currently holds $10 million in long-term U.S. Treasury bonds (10-year maturity, 4% coupon). The Federal Reserve has just signaled an aggressive cycle of interest rate hikes to combat inflation. The Treasurer is worried about the portfolio's value.
+Managerial Analysis & Decision Impact:
+Step 1: Assess the Interest Rate Risk
+The portfolio holds long-term, fixed-rate bonds.
+Because interest rates are expected to rise, the market prices of these existing 4% bonds will fall significantly (The Seesaw Effect).
+Because they are 10-year bonds, their duration is relatively high, meaning the price drop will be magnified.
+Step 2: Evaluate Mitigation Strategies
+Strategy A (Do Nothing): Hold the bonds to maturity. The market value will drop, causing unrealized losses on the balance sheet (if marked-to-market), but Apex will still receive the 4% coupon and the $10M par value at maturity. Risk: Opportunity cost and liquidity risk if cash is needed early.
+Strategy B (Sell and Reinvest): Sell the long-term bonds now (taking a capital loss) and buy short-term T-bills or floating-rate notes. Benefit: Reduces duration and protects against further rate hikes. Allows reinvestment at higher rates as they rise.
+Strategy C (Hedge with Derivatives): Enter into an interest rate swap (pay fixed, receive floating) or sell Treasury bond futures. Benefit: Offsets the decline in the bond portfolio's value without having to liquidate the physical bonds.
+Step 3: Strategic Recommendation Since the Treasurer is actively managing the portfolio and expects a prolonged rate-hike cycle, holding long-duration assets is detrimental.
+Diagnostic Table
+Metric
+Current State
+Impact of Rising Rates
+Corrective Action
+Asset Type
+10-Year Fixed Treasury
+Price drops significantly.
+Reduce duration.
+Coupon
+4%
+Becomes uncompetitive vs new 6%+ bonds.
+Shift to floating-rate or short-term.
+Duration
+High (~8 years)
+High sensitivity to rate hikes.
+Target a duration of < 2 years.
+Recommended Actions:
+Shorten Portfolio Duration: Sell a portion of the 10-year Treasuries and reinvest the proceeds in 3-month or 6-month T-bills. This drastically reduces interest rate risk and allows the treasury to constantly reinvest at higher rates as the Fed hikes.
+Consider Floating Rate Notes (FRNs): Allocate capital to corporate FRNs, where the coupon resets periodically based on SOFR, protecting the portfolio's income stream from rate hikes.
+Avoid "Reaching for Yield": Do not attempt to maintain the 4% yield by buying lower-credit-quality corporate junk bonds. In a rising rate, tightening monetary environment, default risk (credit spread) also increases. Stick to high-quality, short-duration instruments.
+━━━━━━━━━━━━━━━━━━━━━━
+🟢 Final Summary Table
+Concept
+Key Point
+Formula / Logic
+Exam Trap
+Bond Pricing
+PV of Coupons + PV of Par.
+Discounted at the market YTM.
+Using the coupon rate as the discount rate.
+The Seesaw Effect
+Prices and Yields move inversely.
+Rates UP = Prices DOWN.
+Thinking a rate hike increases the value of existing fixed-rate bonds.
+Premium / Discount
+Dictated by Coupon vs. YTM.
+Coupon > YTM = Premium. Coupon < YTM = Discount.
+Forgetting that a discount bond provides a capital gain at maturity.
+Current Yield
+Income return only.
+Annual Coupon / Current Price.
+Confusing it with YTM (which includes capital gains/losses).
+Callable Bonds
+Issuer's option to retire early.
+Used when rates fall. Creates reinvestment risk for investor.
+Thinking callable bonds benefit the investor.
+Putable Bonds
+Investor's option to sell back early.
+Used when rates rise. Protects investor downside.
+Confusing who holds the put option (it's the investor).
+Convertible Bonds
+Investor's option to buy stock.
+Lowers the coupon rate the issuer must pay.
+Thinking the issuer forces conversion.
+Duration
+Sensitivity to interest rate changes.
+% change in price for a 1% change in yield.
+Thinking higher duration means lower risk.
+Zero-Coupon Bonds
+No interim cash flows.
+Duration = Maturity. Highest interest rate risk.
+Assuming zero-coupon means zero risk.

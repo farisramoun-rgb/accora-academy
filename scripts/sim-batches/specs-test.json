@@ -1,0 +1,87 @@
+[
+  {
+    "topicId": "cmw9m442u00pkxj9ncyq1l4x9",
+    "conceptIndex": 0,
+    "spec": {
+      "kind": "formula",
+      "title": "The J-Curve: Private Equity Cash Flows Over Fund Life",
+      "caption": "Set the commitment, annual capital call rate, and exit assumptions to see why early PE returns look negative before exits land.",
+      "insight": "Early years are cash-negative: capital is called and fees accrue before any exits. Once exit proceeds arrive, the cumulative line turns up sharply — the J shape.",
+      "params": [
+        { "name": "committed", "label": "Fund Commitment", "min": 10, "max": 1000, "step": 10, "default": 100, "unit": "$M", "description": "Total capital investors pledged to the fund." },
+        { "name": "years", "label": "Fund Life", "min": 1, "max": 10, "step": 1, "default": 5, "unit": "years", "description": "Elapsed years since the fund launched." },
+        { "name": "call_pct", "label": "Annual Capital Call Rate", "min": 5, "max": 40, "step": 5, "default": 25, "unit": "%", "description": "Share of the commitment called each year." },
+        { "name": "fee_pct", "label": "Annual Management Fee", "min": 0.5, "max": 3, "step": 0.25, "default": 2, "unit": "%", "description": "Fee charged on committed capital each year." },
+        { "name": "exit_year", "label": "First Exit Year", "min": 2, "max": 8, "step": 1, "default": 4, "unit": "years", "description": "Year the first portfolio company is sold." },
+        { "name": "exit_multiple", "label": "Exit Multiple on Invested Capital", "min": 1, "max": 5, "step": 0.25, "default": 2.5, "unit": "x", "description": "Gross proceeds per dollar of called capital." }
+      ],
+      "outputs": [
+        {
+          "name": "distributions",
+          "label": "Cumulative Distributions",
+          "formula": "committed * (call_pct / 100) * exit_multiple * max(0, years - exit_year + 1)",
+          "precision": 1
+        },
+        {
+          "name": "fees_paid",
+          "label": "Cumulative Management Fees",
+          "formula": "committed * (fee_pct / 100) * years",
+          "precision": 1
+        },
+        {
+          "name": "net_cash_flow",
+          "label": "Net Cash Flow to Investors",
+          "formula": "distributions - committed * min(1, years * call_pct / 100) - fees_paid",
+          "precision": 1,
+          "emphasis": true
+        }
+      ],
+      "scenarios": [
+        { "label": "Typical J-curve", "description": "Steady calls, fees, and exits from year 4 at 2.5x.", "changes": [{ "name": "committed", "value": 100 }, { "name": "call_pct", "value": 25 }, { "name": "fee_pct", "value": 2 }, { "name": "exit_year", "value": 4 }, { "name": "exit_multiple", "value": 2.5 }] },
+        { "label": "Slow exits", "description": "Exits delayed to year 7 — the trough deepens and recovery comes later.", "changes": [{ "name": "exit_year", "value": 7 }, { "name": "exit_multiple", "value": 2 }] },
+        { "label": "Fast, strong exits", "description": "Early exits at a high multiple flatten the J.", "changes": [{ "name": "exit_year", "value": 2 }, { "name": "exit_multiple", "value": 4 }] }
+      ],
+      "chart": {
+        "sweep": "years",
+        "series": ["net_cash_flow", "distributions"],
+        "xAxisLabel": "Fund Life (years)",
+        "yAxisLabel": "Cumulative Cash Flow ($M)",
+        "samples": 10
+      }
+    }
+  },
+  {
+    "topicId": "cmv0a1tuc000o13ikl8layc0a",
+    "conceptIndex": 0,
+    "spec": {
+      "kind": "formula",
+      "title": "Lower of Cost or Net Realizable Value",
+      "caption": "Move unit costs and selling prices to see when inventory must be written down to NRV.",
+      "insight": "Inventory is carried at the lower of cost and NRV. When selling price falls below cost plus completion and selling costs, the write-down is immediate — the loss is recognized before the sale.",
+      "params": [
+        { "name": "units", "label": "Units on Hand", "min": 100, "max": 10000, "step": 100, "default": 1000, "unit": "units" },
+        { "name": "unit_cost", "label": "Unit Cost", "min": 5, "max": 200, "step": 1, "default": 40, "unit": "$" },
+        { "name": "selling_price", "label": "Selling Price per Unit", "min": 10, "max": 300, "step": 1, "default": 60, "unit": "$" },
+        { "name": "completion_cost", "label": "Completion Cost per Unit", "min": 0, "max": 50, "step": 1, "default": 5, "unit": "$" },
+        { "name": "selling_cost", "label": "Selling Cost per Unit", "min": 0, "max": 50, "step": 1, "default": 3, "unit": "$" }
+      ],
+      "outputs": [
+        { "name": "inventory_cost", "label": "Inventory at Cost", "formula": "units * unit_cost", "precision": 0 },
+        { "name": "nrv", "label": "Net Realizable Value", "formula": "units * (selling_price - completion_cost - selling_cost)", "precision": 0 },
+        { "name": "writedown", "label": "Required Write-Down", "formula": "max(0, inventory_cost - nrv)", "precision": 0, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Healthy margin", "description": "Selling price well above cost — no write-down.", "changes": [{ "name": "selling_price", "value": 60 }, { "name": "unit_cost", "value": 40 }] },
+        { "label": "Price collapse", "description": "Market price drops below cost, forcing a write-down.", "changes": [{ "name": "selling_price", "value": 35 }] },
+        { "label": "High completion cost", "description": "Costs to finish and sell erode NRV even at a decent price.", "changes": [{ "name": "completion_cost", "value": 20 }, { "name": "selling_cost", "value": 8 }] }
+      ],
+      "chart": {
+        "sweep": "selling_price",
+        "series": ["inventory_cost", "nrv", "writedown"],
+        "xAxisLabel": "Selling Price per Unit ($)",
+        "yAxisLabel": "Total Value ($)",
+        "samples": 40
+      }
+    }
+  }
+]

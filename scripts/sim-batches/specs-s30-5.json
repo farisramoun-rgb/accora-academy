@@ -1,0 +1,83 @@
+[
+  {
+    "topicId": "cmv0a35cv00cq13ikrq07ys5t",
+    "conceptIndex": 3,
+    "spec": {
+      "kind": "scenario",
+      "title": "Dashboards and Management by Exception",
+      "caption": "Compare manual reporting effort and reporting lag against a dashboard refresh cycle. See the hours and cost freed for exception-based management.",
+      "insight": "Dashboards automate compilation and shorten reporting lag, letting managers focus only on off-track metrics and act in real time rather than weeks after the fact.",
+      "params": [
+        { "name": "manual_compile_hours", "label": "Manual Compilation Hours per Month", "min": 1, "max": 200, "step": 1, "default": 40, "unit": "hours" },
+        { "name": "dashboard_build_hours", "label": "Dashboard Maintenance Hours per Month", "min": 1, "max": 100, "step": 1, "default": 8, "unit": "hours" },
+        { "name": "refresh_lag_hours", "label": "Dashboard Data Lag", "min": 1, "max": 720, "step": 1, "default": 24, "unit": "hours" },
+        { "name": "managers", "label": "Managers Using the Reports", "min": 1, "max": 200, "step": 1, "default": 20, "unit": "managers" },
+        { "name": "hourly_cost", "label": "Loaded Hourly Cost", "min": 20, "max": 500, "step": 5, "default": 75, "unit": "$" }
+      ],
+      "outputs": [
+        { "name": "hours_saved_per_month", "label": "Analyst Hours Saved per Month", "formula": "max(0, manual_compile_hours - dashboard_build_hours)", "precision": 0, "emphasis": true },
+        { "name": "annual_cost_saved", "label": "Annual Cost Saved", "formula": "max(0, manual_compile_hours - dashboard_build_hours) * 12 * hourly_cost", "precision": 0, "emphasis": true },
+        { "name": "decision_lag_days", "label": "Reporting Lag", "formula": "refresh_lag_hours / 24", "precision": 1 }
+      ],
+      "scenarios": [
+        { "label": "Monthly static reporting pack", "description": "Analysts spend days compiling spreadsheets that reach managers weeks after month end, so problems are discovered long after they occur.", "changes": [{ "name": "manual_compile_hours", "value": 120 }, { "name": "dashboard_build_hours", "value": 1 }, { "name": "refresh_lag_hours", "value": 720 }, { "name": "managers", "value": 20 }] },
+        { "label": "Daily refreshed dashboard", "description": "A maintained dashboard refreshes each morning with traffic-light indicators, so managers spend their time on exceptions instead of report assembly.", "changes": [{ "name": "manual_compile_hours", "value": 40 }, { "name": "dashboard_build_hours", "value": 8 }, { "name": "refresh_lag_hours", "value": 24 }, { "name": "managers", "value": 25 }] },
+        { "label": "Near-real-time exception dashboard", "description": "Operational data refreshes hourly, and conditional formatting highlights only the metrics outside tolerance, enabling rapid response.", "changes": [{ "name": "manual_compile_hours", "value": 60 }, { "name": "dashboard_build_hours", "value": 14 }, { "name": "refresh_lag_hours", "value": 1 }, { "name": "managers", "value": 30 }] }
+      ],
+      "chart": { "sweep": "refresh_lag_hours", "series": ["decision_lag_days"], "xAxisLabel": "Dashboard Data Lag (hours)", "yAxisLabel": "Reporting Lag (days)", "samples": 20 }
+    }
+  },
+  {
+    "topicId": "cmv0a35cv00cq13ikrq07ys5t",
+    "conceptIndex": 4,
+    "spec": {
+      "kind": "scenario",
+      "title": "Why a Perfect Model Gets Ignored",
+      "caption": "Combine model accuracy with presentation clarity to see how much decision value is realized. A technically perfect model presented poorly captures little value.",
+      "insight": "Clarity gates analytical influence: if executives cannot quickly understand the output, even an accurate model is ignored, so presentation quality is part of the analyst's job.",
+      "params": [
+        { "name": "model_accuracy", "label": "Model Accuracy", "min": 0, "max": 100, "step": 5, "default": 92, "unit": "%" },
+        { "name": "presentation_clarity", "label": "Presentation Clarity", "min": 0, "max": 100, "step": 5, "default": 35, "unit": "%" },
+        { "name": "decision_value", "label": "Decision Value at Stake", "min": 100000, "max": 50000000, "step": 100000, "default": 5000000, "unit": "$" },
+        { "name": "audience_size", "label": "Executive Audience", "min": 1, "max": 50, "step": 1, "default": 8, "unit": "people" }
+      ],
+      "outputs": [
+        { "name": "effective_influence", "label": "Effective Analytical Influence", "formula": "model_accuracy * presentation_clarity / 100", "precision": 0, "emphasis": true },
+        { "name": "value_realized", "label": "Decision Value Realized", "formula": "decision_value * model_accuracy * presentation_clarity / 10000", "precision": 0, "emphasis": true },
+        { "name": "value_lost", "label": "Decision Value Lost", "formula": "decision_value - decision_value * model_accuracy * presentation_clarity / 10000", "precision": 0 }
+      ],
+      "scenarios": [
+        { "label": "Accurate but cluttered", "description": "The model is mathematically excellent, but the output is a dense, confusing pack. Executives cannot find the takeaway and defer the decision.", "changes": [{ "name": "model_accuracy", "value": 95 }, { "name": "presentation_clarity", "value": 25 }, { "name": "decision_value", "value": 5000000 }] },
+        { "label": "Clear but inaccurate", "description": "The story is easy to follow, but the underlying forecast is unreliable, so a confident presentation still leads to poor decisions.", "changes": [{ "name": "model_accuracy", "value": 50 }, { "name": "presentation_clarity", "value": 90 }, { "name": "decision_value", "value": 5000000 }] },
+        { "label": "Accurate and clear", "description": "A sound model is presented with a simple chart and a clear recommendation, so accuracy actually reaches the decision.", "changes": [{ "name": "model_accuracy", "value": 92 }, { "name": "presentation_clarity", "value": 90 }, { "name": "decision_value", "value": 5000000 }] },
+        { "label": "Weak model, weak presentation", "description": "Neither the analysis nor the delivery is strong, so the work has little chance of influencing the executive team.", "changes": [{ "name": "model_accuracy", "value": 60 }, { "name": "presentation_clarity", "value": 30 }, { "name": "decision_value", "value": 3000000 }] }
+      ],
+      "chart": { "sweep": "presentation_clarity", "series": ["value_realized", "value_lost"], "xAxisLabel": "Presentation Clarity (%)", "yAxisLabel": "Decision Value ($)", "samples": 20 }
+    }
+  },
+  {
+    "topicId": "cmv0a35cv00cq13ikrq07ys5t",
+    "conceptIndex": 5,
+    "spec": {
+      "kind": "scenario",
+      "title": "The Last Mile - Visualization, BI, and Reporting Reliability",
+      "caption": "Rate visualization quality, BI integration, and financial reporting reliability. Clear reporting depends on all three, so the weakest link caps communication effectiveness.",
+      "insight": "Visualization is the output mechanism that connects analytics and BI systems to reliable financial reporting; weak integration or unreliable data undermines even a beautifully designed chart.",
+      "params": [
+        { "name": "visualization_quality", "label": "Visualization Quality", "min": 0, "max": 100, "step": 5, "default": 75, "unit": "%" },
+        { "name": "bi_integration", "label": "BI Integration", "min": 0, "max": 100, "step": 5, "default": 65, "unit": "%" },
+        { "name": "reporting_reliability", "label": "Reporting Reliability", "min": 0, "max": 100, "step": 5, "default": 80, "unit": "%" }
+      ],
+      "outputs": [
+        { "name": "communication_effectiveness", "label": "Communication Effectiveness (Weakest Link)", "formula": "min(visualization_quality, bi_integration, reporting_reliability)", "precision": 0, "emphasis": true },
+        { "name": "average_link_strength", "label": "Average Link Strength", "formula": "(visualization_quality + bi_integration + reporting_reliability) / 3", "precision": 0 }
+      ],
+      "scenarios": [
+        { "label": "Pretty but disconnected", "description": "The charts look polished, but they are built from exported spreadsheets that no longer tie to the BI warehouse, so the numbers cannot be traced.", "changes": [{ "name": "visualization_quality", "value": 90 }, { "name": "bi_integration", "value": 25 }, { "name": "reporting_reliability", "value": 70 }] },
+        { "label": "Reliable but unreadable", "description": "The data is governed and the reports tie out, but dense tables and inconsistent formats make the message hard for managers to act on.", "changes": [{ "name": "visualization_quality", "value": 30 }, { "name": "bi_integration", "value": 85 }, { "name": "reporting_reliability", "value": 90 }] },
+        { "label": "Integrated reporting", "description": "Governed BI data feeds clear visualizations that tie to reliable financial reporting, so every audience works from the same version of the truth.", "changes": [{ "name": "visualization_quality", "value": 85 }, { "name": "bi_integration", "value": 85 }, { "name": "reporting_reliability", "value": 90 }] }
+      ],
+      "chart": { "sweep": "visualization_quality", "series": ["communication_effectiveness", "average_link_strength"], "xAxisLabel": "Visualization Quality (%)", "yAxisLabel": "Effectiveness Score (0-100)", "samples": 20 }
+    }
+  }
+]

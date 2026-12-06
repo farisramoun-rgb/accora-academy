@@ -1,0 +1,153 @@
+[
+  {
+    "topicId": "cmv0a2xx800au13ikdep2udi4",
+    "conceptIndex": 0,
+    "spec": {
+      "kind": "scenario",
+      "title": "COSO ERM 2017: Integrating Risk with Strategy and Performance",
+      "caption": "Score how woven risk management is into strategy-setting, performance measurement and management ownership, versus siloed in a back office.",
+      "insight": "The 2017 title, ERM Integrating with Strategy and Performance, is the clue: ERM is not a standalone compliance exercise, and if risk management is siloed in a back office it has failed.",
+      "params": [
+        { "name": "strategy_integration", "label": "Integration into Strategy (0-100)", "min": 0, "max": 100, "step": 5, "default": 60 },
+        { "name": "performance_integration", "label": "Integration into Performance (0-100)", "min": 0, "max": 100, "step": 5, "default": 55 },
+        { "name": "management_ownership", "label": "Ownership by Management (0-100)", "min": 0, "max": 100, "step": 5, "default": 60 }
+      ],
+      "outputs": [
+        { "name": "integration_strength", "label": "Illustrative ERM Integration Index", "formula": "strategy_integration * 0.4 + performance_integration * 0.3 + management_ownership * 0.3", "precision": 1, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Integrated ERM", "description": "Risk appetite shapes strategy choices and performance measures, and management owns it day to day.", "changes": [{ "name": "strategy_integration", "value": 90 }, { "name": "performance_integration", "value": 85 }, { "name": "management_ownership", "value": 90 }] },
+        { "label": "Siloed back-office ERM", "description": "Risk work sits apart from how strategy is set and performance is judged, so it cannot influence decisions.", "changes": [{ "name": "strategy_integration", "value": 15 }, { "name": "performance_integration", "value": 20 }, { "name": "management_ownership", "value": 10 }] },
+        { "label": "Strategy without performance link", "description": "Risk is mentioned when setting strategy but never reaches targets, incentives or performance review.", "changes": [{ "name": "strategy_integration", "value": 70 }, { "name": "performance_integration", "value": 25 }, { "name": "management_ownership", "value": 55 }] }
+      ],
+      "chart": { "sweep": "strategy_integration", "series": ["integration_strength"], "xAxisLabel": "Integration into Strategy", "yAxisLabel": "ERM Integration Index" }
+    }
+  },
+  {
+    "topicId": "cmv0a2xx800au13ikdep2udi4",
+    "conceptIndex": 1,
+    "spec": {
+      "kind": "scenario",
+      "title": "The Five Components of COSO ERM (20 Principles)",
+      "caption": "Score each interrelated ERM component; the weakest component caps how integrated ERM really is.",
+      "insight": "Governance and culture, strategy and objective-setting, performance, review and revision, and information, communication and reporting must be owned by management and integrated into daily decisions, not run as an annual audit-only checklist.",
+      "params": [
+        { "name": "governance_culture", "label": "Governance and Culture (0-100)", "min": 0, "max": 100, "step": 5, "default": 70 },
+        { "name": "strategy_objectives", "label": "Strategy and Objective-Setting (0-100)", "min": 0, "max": 100, "step": 5, "default": 65 },
+        { "name": "performance_response", "label": "Performance: Identify, Assess, Respond (0-100)", "min": 0, "max": 100, "step": 5, "default": 65 },
+        { "name": "review_revision", "label": "Review and Revision (0-100)", "min": 0, "max": 100, "step": 5, "default": 60 },
+        { "name": "information_reporting", "label": "Information, Communication, Reporting (0-100)", "min": 0, "max": 100, "step": 5, "default": 60 }
+      ],
+      "outputs": [
+        { "name": "component_average", "label": "Average Component Score", "formula": "(governance_culture + strategy_objectives + performance_response + review_revision + information_reporting) / 5", "precision": 1, "emphasis": true },
+        { "name": "weakest_component", "label": "Weakest Component Score", "formula": "min(governance_culture, strategy_objectives, performance_response, review_revision, information_reporting)", "precision": 0, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Management-owned ERM", "description": "Board oversight, aligned objectives, risk responses, review and reporting all operate in daily decision-making.", "changes": [{ "name": "governance_culture", "value": 85 }, { "name": "strategy_objectives", "value": 90 }, { "name": "performance_response", "value": 85 }, { "name": "review_revision", "value": 80 }, { "name": "information_reporting", "value": 85 }] },
+        { "label": "Annual audit-only checklist", "description": "ERM treated as a yearly box-ticking exercise by internal audit alone: a fundamental failure of ERM.", "changes": [{ "name": "governance_culture", "value": 30 }, { "name": "strategy_objectives", "value": 20 }, { "name": "performance_response", "value": 35 }, { "name": "review_revision", "value": 25 }, { "name": "information_reporting", "value": 30 }] },
+        { "label": "Strong top, weak reporting", "description": "Governance and strategy look strong but risk information never reaches decision-makers reliably.", "changes": [{ "name": "governance_culture", "value": 90 }, { "name": "strategy_objectives", "value": 85 }, { "name": "performance_response", "value": 80 }, { "name": "review_revision", "value": 70 }, { "name": "information_reporting", "value": 25 }] }
+      ],
+      "chart": { "sweep": "governance_culture", "series": ["component_average", "weakest_component"], "xAxisLabel": "Governance and Culture", "yAxisLabel": "Component Score" }
+    }
+  },
+  {
+    "topicId": "cmv0a2xx800au13ikdep2udi4",
+    "conceptIndex": 2,
+    "spec": {
+      "kind": "scenario",
+      "title": "Risk Appetite Is the Umbrella, Tolerance Is the Ruler",
+      "caption": "Set a measurable tolerance for one objective and move actual deviation against it, under a broader strategic appetite posture.",
+      "insight": "Appetite is the umbrella covering the whole organisation's strategic posture, while tolerance is the ruler measuring specific, localised boundaries, such as tolerating no more than a 2% deviation from a quarterly production budget.",
+      "params": [
+        { "name": "actual_deviation", "label": "Actual Deviation from Objective", "min": 0, "max": 10, "step": 0.25, "default": 1.5, "unit": "%" },
+        { "name": "tolerance_limit", "label": "Tolerance Limit (the Ruler)", "min": 0.5, "max": 10, "step": 0.25, "default": 2, "unit": "%" },
+        { "name": "appetite_score", "label": "Broad Risk Appetite Posture (0-100)", "min": 0, "max": 100, "step": 5, "default": 60 }
+      ],
+      "outputs": [
+        { "name": "tolerance_headroom", "label": "Tolerance Headroom", "formula": "tolerance_limit - actual_deviation", "precision": 2, "emphasis": true },
+        { "name": "excess_deviation", "label": "Deviation Beyond Tolerance", "formula": "max(actual_deviation - tolerance_limit, 0)", "precision": 2 }
+      ],
+      "scenarios": [
+        { "label": "Inside 2% production tolerance", "description": "Deviation is 1.2% against a ruler set at a maximum 2% deviation from the quarterly production budget.", "changes": [{ "name": "actual_deviation", "value": 1.25 }, { "name": "tolerance_limit", "value": 2 }, { "name": "appetite_score", "value": 60 }] },
+        { "label": "Ruler breached", "description": "Deviation reaches 3.5%, beyond the 2% tolerance, even though the broad appetite posture is unchanged.", "changes": [{ "name": "actual_deviation", "value": 3.5 }, { "name": "tolerance_limit", "value": 2 }, { "name": "appetite_score", "value": 60 }] },
+        { "label": "Aggressive innovator", "description": "The umbrella is wide (high appetite for R&D risk) and this objective's ruler is correspondingly set looser at 8%.", "changes": [{ "name": "actual_deviation", "value": 6 }, { "name": "tolerance_limit", "value": 8 }, { "name": "appetite_score", "value": 90 }] }
+      ],
+      "chart": { "sweep": "actual_deviation", "series": ["tolerance_headroom", "excess_deviation"], "xAxisLabel": "Actual Deviation (%)", "yAxisLabel": "% Points" }
+    }
+  },
+  {
+    "topicId": "cmv0a2xx800au13ikdep2udi4",
+    "conceptIndex": 3,
+    "spec": {
+      "kind": "scenario",
+      "title": "ERM Decisions: Mission Alignment and Prioritising Risk Spend",
+      "caption": "Direct mitigation capital to the largest threats and check it against both exposure and expected profit.",
+      "insight": "ERM stops the firm taking risks that contradict its mission, evaluates managers on profit and risk management within appetite, and directs capital and talent to mitigate the threats that endanger strategic objectives most.",
+      "params": [
+        { "name": "strategic_alignment", "label": "Alignment with Mission (0-100)", "min": 0, "max": 100, "step": 5, "default": 60 },
+        { "name": "largest_exposure", "label": "Largest Risk Exposure", "min": 10000, "max": 2000000, "step": 10000, "default": 500000, "unit": "$" },
+        { "name": "mitigation_capital", "label": "Mitigation Capital Allocated", "min": 0, "max": 1000000, "step": 10000, "default": 100000, "unit": "$" },
+        { "name": "expected_profit", "label": "Expected Profit", "min": 50000, "max": 2000000, "step": 10000, "default": 400000, "unit": "$" }
+      ],
+      "outputs": [
+        { "name": "risk_coverage", "label": "Mitigation Coverage of Largest Exposure", "formula": "mitigation_capital / largest_exposure * 100", "precision": 1, "emphasis": true },
+        { "name": "mitigation_share_profit", "label": "Mitigation Spend as Share of Profit", "formula": "mitigation_capital / expected_profit * 100", "precision": 1 }
+      ],
+      "scenarios": [
+        { "label": "Bank straying into volatile crypto", "description": "A conservative bank invests heavily in volatile crypto assets: the risk contradicts its core mission, so alignment is low.", "changes": [{ "name": "strategic_alignment", "value": 20 }, { "name": "largest_exposure", "value": 500000 }, { "name": "mitigation_capital", "value": 50000 }, { "name": "expected_profit", "value": 400000 }] },
+        { "label": "Prioritised mitigation", "description": "Capital concentrates on the greatest threat to strategic objectives while staying aligned with the mission.", "changes": [{ "name": "strategic_alignment", "value": 90 }, { "name": "largest_exposure", "value": 500000 }, { "name": "mitigation_capital", "value": 200000 }, { "name": "expected_profit", "value": 400000 }] },
+        { "label": "Chasing profit, ignoring risk", "description": "Expected profit is pursued with a huge exposure and almost no mitigation capital allocated to it.", "changes": [{ "name": "strategic_alignment", "value": 30 }, { "name": "largest_exposure", "value": 800000 }, { "name": "mitigation_capital", "value": 20000 }, { "name": "expected_profit", "value": 600000 }] }
+      ],
+      "chart": { "sweep": "mitigation_capital", "series": ["risk_coverage"], "xAxisLabel": "Mitigation Capital ($)", "yAxisLabel": "Coverage of Largest Exposure (%)" }
+    }
+  },
+  {
+    "topicId": "cmv0a2xx800au13ikdep2udi4",
+    "conceptIndex": 4,
+    "spec": {
+      "kind": "scenario",
+      "title": "Why the CMA Tests ERM: Strategy Pursued Without Risk Assessment",
+      "caption": "An illustrative unassessed-exposure index rises when a bold strategy is paired with weak regulatory and currency risk assessment.",
+      "insight": "Management accountants translate risk into financial impact; aggressively pursuing a new market (strategy) without assessing regulatory and currency risks (performance) is the classic trap that leads to catastrophic losses.",
+      "params": [
+        { "name": "strategy_aggressiveness", "label": "Strategy Pursuit Aggressiveness (0-100)", "min": 0, "max": 100, "step": 5, "default": 60 },
+        { "name": "risk_assessment", "label": "Risk Assessment Completeness (0-100)", "min": 0, "max": 100, "step": 5, "default": 60 }
+      ],
+      "outputs": [
+        { "name": "unassessed_exposure", "label": "Illustrative Unassessed Exposure Index", "formula": "strategy_aggressiveness * (100 - risk_assessment) / 100", "precision": 1, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Strategy with full risk assessment", "description": "Regulatory and currency risks are assessed and priced in before entering the new market.", "changes": [{ "name": "strategy_aggressiveness", "value": 80 }, { "name": "risk_assessment", "value": 90 }] },
+        { "label": "Aggressive entry, risks unassessed", "description": "The firm charges into a new market without assessing regulatory and currency risk: the exposure index spikes.", "changes": [{ "name": "strategy_aggressiveness", "value": 90 }, { "name": "risk_assessment", "value": 15 }] },
+        { "label": "Cautious posture", "description": "Little strategic pursuit and middling assessment leaves only a small unassessed exposure.", "changes": [{ "name": "strategy_aggressiveness", "value": 20 }, { "name": "risk_assessment", "value": 60 }] }
+      ],
+      "chart": { "sweep": "risk_assessment", "series": ["unassessed_exposure"], "xAxisLabel": "Risk Assessment Completeness", "yAxisLabel": "Unassessed Exposure Index" }
+    }
+  },
+  {
+    "topicId": "cmv0a2xx800au13ikdep2udi4",
+    "conceptIndex": 5,
+    "spec": {
+      "kind": "scenario",
+      "title": "ERM Connections: Internal Control, Hurdle Rates, and Governance",
+      "caption": "Link ERM maturity to three neighbours: COSO internal control, capital-budgeting hurdle rates, and board-approved appetite.",
+      "insight": "ERM is broader and more strategic than internal control (a subset focused on reliability and compliance), risk assessment feeds the discount/hurdle rate in capital budgeting, and the board is ultimately responsible for approving risk appetite.",
+      "params": [
+        { "name": "internal_control", "label": "COSO Internal Control Maturity (0-100)", "min": 0, "max": 100, "step": 5, "default": 60 },
+        { "name": "board_oversight", "label": "Board Governance Maturity (0-100)", "min": 0, "max": 100, "step": 5, "default": 60 },
+        { "name": "base_rate", "label": "Base Discount Rate", "min": 0, "max": 25, "step": 0.5, "default": 8, "unit": "%" },
+        { "name": "risk_premium", "label": "Risk Premium from ERM Assessment", "min": 0, "max": 25, "step": 0.5, "default": 3, "unit": "%" }
+      ],
+      "outputs": [
+        { "name": "connection_strength", "label": "Illustrative ERM Connection Index", "formula": "internal_control * 0.5 + board_oversight * 0.5", "precision": 1, "emphasis": true },
+        { "name": "hurdle_rate", "label": "Risk-Adjusted Hurdle Rate", "formula": "base_rate + risk_premium", "precision": 1, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Isolated ERM silo", "description": "Weak internal control and board oversight, and no risk premium is fed into capital budgeting.", "changes": [{ "name": "internal_control", "value": 30 }, { "name": "board_oversight", "value": 25 }, { "name": "base_rate", "value": 8 }, { "name": "risk_premium", "value": 0 }] },
+        { "label": "Fully connected ERM", "description": "ERM sits above the internal-control subset, the board approves appetite, and assessed risk lifts the hurdle rate.", "changes": [{ "name": "internal_control", "value": 85 }, { "name": "board_oversight", "value": 90 }, { "name": "base_rate", "value": 8 }, { "name": "risk_premium", "value": 5 }] },
+        { "label": "Controls strong, board weak", "description": "Reliability controls are mature but nobody at board level owns the strategic appetite, so the connection is halved.", "changes": [{ "name": "internal_control", "value": 80 }, { "name": "board_oversight", "value": 20 }, { "name": "base_rate", "value": 8 }, { "name": "risk_premium", "value": 2 }] }
+      ],
+      "chart": { "sweep": "board_oversight", "series": ["connection_strength"], "xAxisLabel": "Board Governance Maturity", "yAxisLabel": "ERM Connection Index" }
+    }
+  }
+]

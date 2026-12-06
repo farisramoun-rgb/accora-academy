@@ -1,0 +1,116 @@
+[
+  {
+    "topicId": "cmv0a2j9q007413ikpgs9wo83",
+    "conceptIndex": 0,
+    "spec": {
+      "kind": "formula",
+      "title": "Learning Curve Plateau Effect",
+      "caption": "Cumulative average time falls with experience following Y = a x X^b, but stops at a floor (plateau) where the process is fully optimized.",
+      "insight": "Experience, dexterity and better organization cut time at first, but learning is not infinite: once the plateau is reached, further gains require fundamental technological change, not mere repetition.",
+      "params": [
+        { "name": "first_hours", "label": "Time for First Unit", "min": 10, "max": 500, "step": 10, "default": 100, "unit": "hours" },
+        { "name": "cum_units", "label": "Cumulative Units Produced", "min": 1, "max": 128, "step": 1, "default": 16, "unit": "units" },
+        { "name": "exponent_mag", "label": "Learning Exponent Magnitude (|b|)", "min": 0.05, "max": 0.6, "step": 0.01, "default": 0.3219 },
+        { "name": "plateau_hours", "label": "Plateau Minimum Time", "min": 10, "max": 90, "step": 5, "default": 40, "unit": "hours" }
+      ],
+      "outputs": [
+        { "name": "curve_time", "label": "Time From Curve (No Plateau)", "formula": "first_hours * pow(cum_units, 0 - exponent_mag)", "precision": 1 },
+        { "name": "actual_avg_time", "label": "Cumulative Avg Time (With Plateau)", "formula": "max(plateau_hours, curve_time)", "precision": 1, "emphasis": true }
+      ],
+      "chart": { "sweep": "cum_units", "series": ["curve_time", "actual_avg_time"], "xAxisLabel": "Cumulative Units", "yAxisLabel": "Avg Time per Unit (hours)", "samples": 24 }
+    }
+  },
+  {
+    "topicId": "cmv0a2j9q007413ikpgs9wo83",
+    "conceptIndex": 1,
+    "spec": {
+      "kind": "formula",
+      "title": "Cumulative Average-Time Learning Model",
+      "caption": "An 80% curve with a 100-hour first unit: each doubling cuts cumulative average time to 80%. Total time = average x units, so a batch (e.g. units 5-8) is total at 8 minus total at 4.",
+      "insight": "Under the cumulative average-time model the learning rate applies to the average over all units so far, which is the model the CMA tests most heavily.",
+      "params": [
+        { "name": "first_hours", "label": "Time for First Unit", "min": 10, "max": 500, "step": 10, "default": 100, "unit": "hours" },
+        { "name": "learning_rate_pct", "label": "Learning Rate", "min": 70, "max": 95, "step": 5, "default": 80, "unit": "%" },
+        { "name": "doublings", "label": "Number of Doublings", "min": 0, "max": 6, "step": 1, "default": 3, "unit": "doublings" }
+      ],
+      "outputs": [
+        { "name": "cum_avg_time", "label": "Cumulative Average Time per Unit", "formula": "first_hours * pow(learning_rate_pct / 100, doublings)", "precision": 1, "emphasis": true },
+        { "name": "cum_units", "label": "Cumulative Units", "formula": "pow(2, doublings)", "precision": 0 },
+        { "name": "total_time", "label": "Total Time for All Units", "formula": "cum_avg_time * cum_units", "precision": 1, "emphasis": true }
+      ],
+      "chart": { "sweep": "doublings", "series": ["cum_avg_time"], "xAxisLabel": "Doublings", "yAxisLabel": "Avg Time per Unit (hours)", "samples": 13 }
+    }
+  },
+  {
+    "topicId": "cmv0a2j9q007413ikpgs9wo83",
+    "conceptIndex": 2,
+    "spec": {
+      "kind": "scenario",
+      "title": "Cumulative Average vs. Incremental Unit-Time Model",
+      "caption": "The same percent can describe two different things. Read the wording: does the rate cut the cumulative average, or the time for the very last unit?",
+      "insight": "If the prompt says cumulative average time per unit decreases by 20%, use the cumulative average model; if it says the time for the last unit decreases, use the incremental unit-time model. The wording changes the calculation.",
+      "params": [
+        { "name": "first_hours", "label": "Time for First Unit", "min": 10, "max": 500, "step": 10, "default": 100, "unit": "hours" },
+        { "name": "cum_units", "label": "Cumulative Units Produced", "min": 1, "max": 64, "step": 1, "default": 8, "unit": "units" },
+        { "name": "exponent_mag", "label": "Learning Exponent Magnitude (|b|)", "min": 0.05, "max": 0.6, "step": 0.01, "default": 0.3219 }
+      ],
+      "outputs": [
+        { "name": "cum_avg_time", "label": "Cumulative Average Time per Unit", "formula": "first_hours * pow(cum_units, 0 - exponent_mag)", "precision": 1, "emphasis": true },
+        { "name": "last_unit_time", "label": "Time for the Last Unit", "formula": "first_hours * pow(cum_units, 0 - exponent_mag)", "precision": 1, "emphasis": true },
+        { "name": "total_if_cumavg", "label": "Total If Cum. Average Model (avg x units)", "formula": "cum_avg_time * cum_units", "precision": 1 }
+      ],
+      "scenarios": [
+        { "label": "Wording: cumulative average", "description": "Prompt says cumulative average time per unit falls by the learning rate when volume doubles. Use cumulative average model; total time = average x cumulative units.", "changes": [{ "name": "cum_units", "value": 8 }] },
+        { "label": "Wording: last unit", "description": "Prompt says the time for the last unit produced falls by the learning rate when volume doubles. Use incremental unit-time model; do not multiply last-unit time by all units to get total time.", "changes": [{ "name": "cum_units", "value": 8 }] },
+        { "label": "Early production", "description": "At only 2 cumulative units the two interpretations are easy to confuse. Check which quantity the 80% is applied to before computing any total.", "changes": [{ "name": "cum_units", "value": 2 }] }
+      ],
+      "chart": { "sweep": "cum_units", "series": ["cum_avg_time", "last_unit_time"], "xAxisLabel": "Cumulative Units", "yAxisLabel": "Hours per Unit", "samples": 24 }
+    }
+  },
+  {
+    "topicId": "cmv0a2j9q007413ikpgs9wo83",
+    "conceptIndex": 3,
+    "spec": {
+      "kind": "formula",
+      "title": "Which Costs Are Subject to Learning Curves",
+      "caption": "Learning cuts direct labor (and labor-driven overhead) only. Direct material per unit stays constant no matter how skilled the worker becomes.",
+      "insight": "The classic trap is applying the learning percentage to total unit cost or direct materials. Materials, fixed overhead and purchased components do not learn; only labor hours do.",
+      "params": [
+        { "name": "first_labor_hours", "label": "Labor Hours, First Unit", "min": 1, "max": 200, "step": 1, "default": 100, "unit": "hours" },
+        { "name": "wage_rate", "label": "Direct Labor Wage Rate", "min": 5, "max": 100, "step": 1, "default": 25, "unit": "$/hr" },
+        { "name": "exponent_mag", "label": "Learning Exponent Magnitude (|b|)", "min": 0.05, "max": 0.6, "step": 0.01, "default": 0.3219 },
+        { "name": "cum_units", "label": "Cumulative Units Produced", "min": 1, "max": 64, "step": 1, "default": 8, "unit": "units" },
+        { "name": "material_cost", "label": "Direct Material per Unit", "min": 0, "max": 5000, "step": 50, "default": 800, "unit": "$" }
+      ],
+      "outputs": [
+        { "name": "labor_cost_avg", "label": "Cumulative Avg Labor Cost per Unit", "formula": "first_labor_hours * pow(cum_units, 0 - exponent_mag) * wage_rate", "precision": 0, "emphasis": true },
+        { "name": "material_per_unit", "label": "Direct Material per Unit (Unchanged)", "formula": "material_cost", "precision": 0 },
+        { "name": "total_var_cost", "label": "Labor + Material Cost per Unit", "formula": "labor_cost_avg + material_per_unit", "precision": 0, "emphasis": true }
+      ],
+      "chart": { "sweep": "cum_units", "series": ["labor_cost_avg", "total_var_cost"], "xAxisLabel": "Cumulative Units", "yAxisLabel": "Cost per Unit ($)", "samples": 24 }
+    }
+  },
+  {
+    "topicId": "cmv0a2j9q007413ikpgs9wo83",
+    "conceptIndex": 4,
+    "spec": {
+      "kind": "formula",
+      "title": "Strategic Pricing With a Learning Curve",
+      "caption": "As cumulative volume rises, average labor cost falls. A custom manufacturer can price follow-on orders lower and still hold its target margin, while a static budget would overstate later labor cost.",
+      "insight": "Early lower margins are an investment in the learning curve. Knowing the curve lets sales lower follow-on prices to win share, lets budgets forecast accurately, and warns capacity planners not to over-hire.",
+      "params": [
+        { "name": "first_labor_cost", "label": "Labor Cost, First Unit", "min": 100, "max": 20000, "step": 100, "default": 2500, "unit": "$" },
+        { "name": "material_cost", "label": "Other Unit Cost (Non-Learning)", "min": 0, "max": 10000, "step": 100, "default": 1500, "unit": "$" },
+        { "name": "exponent_mag", "label": "Learning Exponent Magnitude (|b|)", "min": 0.05, "max": 0.6, "step": 0.01, "default": 0.3219 },
+        { "name": "cum_units", "label": "Cumulative Units Produced", "min": 1, "max": 64, "step": 1, "default": 16, "unit": "units" },
+        { "name": "margin_pct", "label": "Target Margin on Price", "min": 0, "max": 50, "step": 5, "default": 20, "unit": "%" }
+      ],
+      "outputs": [
+        { "name": "labor_cost_avg", "label": "Cumulative Avg Labor Cost per Unit", "formula": "first_labor_cost * pow(cum_units, 0 - exponent_mag)", "precision": 0, "emphasis": true },
+        { "name": "unit_cost", "label": "Follow-On Unit Cost", "formula": "labor_cost_avg + material_cost", "precision": 0, "emphasis": true },
+        { "name": "price_at_margin", "label": "Price at Target Margin", "formula": "unit_cost / (1 - margin_pct / 100)", "precision": 0 }
+      ],
+      "chart": { "sweep": "cum_units", "series": ["unit_cost", "price_at_margin"], "xAxisLabel": "Cumulative Units", "yAxisLabel": "Dollars per Unit ($)", "samples": 24 }
+    }
+  }
+]

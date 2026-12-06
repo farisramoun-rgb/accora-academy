@@ -1,0 +1,67 @@
+[
+  {
+    "topicId": "cmw9m427100p2xj9noaoxvrw0",
+    "conceptIndex": 0,
+    "spec": {
+      "kind": "formula",
+      "title": "Gordon Growth Dividend Discount Model and the D0 Trap",
+      "caption": "The exam usually gives the dividend just paid (D0); grow it to next year's dividend (D1) before dividing by required return minus constant growth.",
+      "insight": "Common stock has no maturity, so value it as the present value of future dividends: intrinsic value = D1 / (r - g), and plugging D0 straight in is wrong; when dividends are unstable, a P/E multiple (30x signals expected high growth, 8x a mature or possibly undervalued firm) is used instead.",
+      "params": [
+        { "name": "dividend_just_paid", "label": "Dividend Just Paid (D0)", "min": 0, "max": 20, "step": 0.1, "default": 2, "unit": "$" },
+        { "name": "required_return", "label": "Required Rate of Return (r)", "min": 6, "max": 30, "step": 0.25, "default": 10, "unit": "%" },
+        { "name": "growth_rate", "label": "Constant Dividend Growth (g)", "min": 0, "max": 5, "step": 0.25, "default": 3, "unit": "%" },
+        { "name": "price_per_share", "label": "Market Price per Share", "min": 1, "max": 500, "step": 1, "default": 60, "unit": "$" },
+        { "name": "eps", "label": "Earnings per Share", "min": 0.5, "max": 20, "step": 0.1, "default": 2.5, "unit": "$" }
+      ],
+      "outputs": [
+        { "name": "next_dividend", "label": "Expected Dividend Next Year (D1)", "formula": "dividend_just_paid * (1 + growth_rate / 100)", "precision": 2, "emphasis": true },
+        { "name": "intrinsic_value", "label": "Intrinsic Value per Share", "formula": "next_dividend / ((required_return - growth_rate) / 100)", "precision": 2, "emphasis": true },
+        { "name": "pe_ratio", "label": "Price-to-Earnings Ratio", "formula": "price_per_share / eps", "precision": 1 }
+      ],
+      "chart": { "sweep": "growth_rate", "series": ["intrinsic_value"], "xAxisLabel": "Constant Growth Rate g (%)", "yAxisLabel": "Intrinsic Value ($)" }
+    }
+  },
+  {
+    "topicId": "cmw9m427100p2xj9noaoxvrw0",
+    "conceptIndex": 1,
+    "spec": {
+      "kind": "formula",
+      "title": "Stock Splits vs. Stock Dividends: More Slices, Same Pizza",
+      "caption": "Apply a split factor and watch share count and implied price move inversely while total position value stays put, as with a small stock dividend.",
+      "insight": "A 2-for-1 split cuts par value proportionally and a small stock dividend moves value from retained earnings to common stock and APIC; in both cases total equity is unchanged, like cutting a 4-slice pizza into 8 slices.",
+      "params": [
+        { "name": "shares_owned", "label": "Shares Owned Before", "min": 10, "max": 10000, "step": 10, "default": 100, "unit": "shares" },
+        { "name": "price_before", "label": "Price per Share Before", "min": 1, "max": 1000, "step": 1, "default": 80, "unit": "$" },
+        { "name": "split_factor", "label": "New Shares per Old Share (Split)", "min": 1, "max": 10, "step": 0.5, "default": 2, "unit": "x" }
+      ],
+      "outputs": [
+        { "name": "shares_after_split", "label": "Shares After Split", "formula": "shares_owned * split_factor", "precision": 0 },
+        { "name": "price_after_split", "label": "Implied Price per Share After Split", "formula": "price_before / split_factor", "precision": 2 },
+        { "name": "position_value", "label": "Total Position Value After Split", "formula": "shares_after_split * price_after_split", "precision": 0, "emphasis": true }
+      ],
+      "chart": { "sweep": "split_factor", "series": ["position_value"], "xAxisLabel": "New Shares per Old Share", "yAxisLabel": "Total Position Value ($)" }
+    }
+  },
+  {
+    "topicId": "cmw9m427100p2xj9noaoxvrw0",
+    "conceptIndex": 2,
+    "spec": {
+      "kind": "formula",
+      "title": "Cost of Equity from Rearranging the Gordon Growth Model",
+      "caption": "Back out the required return as next year's dividend yield plus constant growth: k = D1 / P0 + g, for use in WACC.",
+      "insight": "Rearranging the Gordon model gives the CFO the cost of equity for WACC; raising the dividend signals confidence in future cash flows and cutting it signals distress, while a split alone creates no wealth - only higher underlying cash flows do.",
+      "params": [
+        { "name": "dividend_just_paid", "label": "Dividend Just Paid (D0)", "min": 0, "max": 20, "step": 0.1, "default": 3, "unit": "$" },
+        { "name": "growth_rate", "label": "Constant Dividend Growth (g)", "min": 0, "max": 10, "step": 0.25, "default": 3, "unit": "%" },
+        { "name": "price_per_share", "label": "Current Price per Share (P0)", "min": 5, "max": 500, "step": 1, "default": 60, "unit": "$" }
+      ],
+      "outputs": [
+        { "name": "next_dividend", "label": "Expected Dividend Next Year (D1)", "formula": "dividend_just_paid * (1 + growth_rate / 100)", "precision": 2 },
+        { "name": "dividend_yield", "label": "Dividend Yield (D1 / P0)", "formula": "next_dividend / price_per_share * 100", "precision": 2, "emphasis": true },
+        { "name": "cost_of_equity", "label": "Cost of Equity (D1/P0 + g)", "formula": "dividend_yield + growth_rate", "precision": 2, "emphasis": true }
+      ],
+      "chart": { "sweep": "growth_rate", "series": ["cost_of_equity", "dividend_yield"], "xAxisLabel": "Constant Growth Rate g (%)", "yAxisLabel": "Rate (%)" }
+    }
+  }
+]

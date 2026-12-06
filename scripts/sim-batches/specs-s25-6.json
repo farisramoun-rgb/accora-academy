@@ -1,0 +1,53 @@
+[
+  {
+    "topicId": "cmw9m3nlm00l8xj9nuhew8uzk",
+    "conceptIndex": 1,
+    "spec": {
+      "kind": "formula",
+      "title": "The Whale Curve of Cumulative Profitability",
+      "caption": "Set profits for the top tier, middle tier, and loss-making tail to see how cumulative profit and shares shift.",
+      "insight": "Customer profitability is often highly concentrated: a small top tier can generate most of the profit while a loss-making tail erases a large share. That is why customer-level cost analysis matters more than average margin.",
+      "params": [
+        { "name": "top_profit", "label": "Top-Tier Profit", "min": 500, "max": 1500, "step": 50, "default": 900, "unit": "$000" },
+        { "name": "middle_profit", "label": "Middle-Tier Profit", "min": 0, "max": 300, "step": 10, "default": 50, "unit": "$000" },
+        { "name": "bottom_loss", "label": "Bottom-Tier Loss", "min": 0, "max": 400, "step": 10, "default": 300, "unit": "$000" }
+      ],
+      "outputs": [
+        { "name": "total_profit", "label": "Total Profit After the Tail", "formula": "top_profit + middle_profit - bottom_loss", "precision": 0, "emphasis": true },
+        { "name": "top_share", "label": "Top Tier as Share of Total Profit", "formula": "top_profit / max(total_profit, 1) * 100", "precision": 1 },
+        { "name": "bottom_share", "label": "Tail Loss as Share of Total Profit", "formula": "bottom_loss / max(total_profit, 1) * 100", "precision": 1 }
+      ],
+      "chart": { "sweep": "top_profit", "series": ["total_profit"], "xAxisLabel": "Top-Tier Profit ($000)", "yAxisLabel": "Total Profit ($000)" }
+    }
+  },
+  {
+    "topicId": "cmw9m3nlm00l8xj9nuhew8uzk",
+    "conceptIndex": 2,
+    "spec": {
+      "kind": "scenario",
+      "title": "Managing an Unprofitable Customer",
+      "caption": "Test whether a price surcharge, a cost-to-serve reduction, or both can turn a customer profitable.",
+      "insight": "Before firing a customer, quantify the cost-to-serve. A targeted surcharge or a change in ordering behavior can restore profit, while divestment is the last resort when the account cannot cover its traceable costs.",
+      "params": [
+        { "name": "revenue", "label": "Customer Revenue", "min": 10000, "max": 1000000, "step": 10000, "default": 200000, "unit": "$" },
+        { "name": "cogs", "label": "Cost of Goods Sold", "min": 5000, "max": 800000, "step": 10000, "default": 140000, "unit": "$" },
+        { "name": "cts", "label": "Cost-to-Serve", "min": 0, "max": 300000, "step": 1000, "default": 53000, "unit": "$" },
+        { "name": "price_uplift_pct", "label": "Price Uplift", "min": 0, "max": 30, "step": 1, "default": 0, "unit": "%" },
+        { "name": "cts_reduction_pct", "label": "Cost-to-Serve Reduction", "min": 0, "max": 50, "step": 1, "default": 0, "unit": "%" }
+      ],
+      "outputs": [
+        { "name": "current_net", "label": "Current Net Customer Profit", "formula": "revenue - cogs - cts", "precision": 0 },
+        { "name": "net_profit", "label": "Net Profit After the Change", "formula": "revenue * (1 + price_uplift_pct / 100) - cogs - cts * (1 - cts_reduction_pct / 100)", "precision": 0, "emphasis": true },
+        { "name": "profit_improvement", "label": "Profit Improvement", "formula": "net_profit - current_net", "precision": 0 }
+      ],
+      "chart": { "sweep": "price_uplift_pct", "series": ["net_profit"], "xAxisLabel": "Price Uplift (%)", "yAxisLabel": "Net Customer Profit ($)" },
+      "scenarios": [
+        { "label": "Status quo", "description": "No pricing or service change; the customer's current net profit stands.", "changes": [{ "name": "price_uplift_pct", "value": 0 }, { "name": "cts_reduction_pct", "value": 0 }] },
+        { "label": "Surcharge for small orders", "description": "A 10% price uplift charges the customer for expensive ordering behavior.", "changes": [{ "name": "price_uplift_pct", "value": 10 }, { "name": "cts_reduction_pct", "value": 0 }] },
+        { "label": "Switch to weekly bulk orders", "description": "Changing order behavior cuts cost-to-serve by 20% without raising price.", "changes": [{ "name": "price_uplift_pct", "value": 0 }, { "name": "cts_reduction_pct", "value": 20 }] },
+        { "label": "Both levers", "description": "A modest surcharge plus a process change lifts the account well above break-even.", "changes": [{ "name": "price_uplift_pct", "value": 10 }, { "name": "cts_reduction_pct", "value": 20 }] },
+        { "label": "Exit or reprice sharply", "description": "If the customer will not change behavior, a large uplift and cost cut may be the only way to keep the account.", "changes": [{ "name": "price_uplift_pct", "value": 30 }, { "name": "cts_reduction_pct", "value": 50 }] }
+      ]
+    }
+  }
+]

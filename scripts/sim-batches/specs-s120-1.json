@@ -1,0 +1,139 @@
+[
+  {
+    "topicId": "cmv0a2v7z00a413ik5iw1s23l",
+    "conceptIndex": 0,
+    "spec": {
+      "kind": "formula",
+      "title": "Cost of Quality: Prevention Pays 100-to-1",
+      "caption": "The 1-10-100 rule: $1 of prevention avoids $10 of appraisal and $100 of external failure per defect.",
+      "insight": "Four buckets: prevention (training, supplier evaluation, design reviews), appraisal (inspection/testing — always appraisal, never prevention: inspection finds defects, it doesn't stop them), internal failure (scrap, rework, downtime), external failure (warranty, recalls, returns, lost sales, legal).",
+      "params": [
+        { "name": "defects_prevented", "label": "Defects Prevented", "min": 10, "max": 100000, "step": 10, "default": 100, "unit": "defects" },
+        { "name": "prevention_cost_each", "label": "Prevention Cost per Defect Avoided", "min": 0.25, "max": 100, "step": 0.25, "default": 1, "unit": "$" },
+        { "name": "appraisal_cost_each", "label": "Appraisal Cost per Defect Caught Late", "min": 1, "max": 1000, "step": 0.5, "default": 10, "unit": "$" },
+        { "name": "external_cost_each", "label": "External Failure Cost per Defect Shipped", "min": 10, "max": 10000, "step": 5, "default": 100, "unit": "$" }
+      ],
+      "outputs": [
+        { "name": "prevention_spend", "label": "Prevention Spend", "formula": "defects_prevented * prevention_cost_each", "precision": 0 },
+        { "name": "appraisal_avoided", "label": "Appraisal Cost Avoided", "formula": "defects_prevented * appraisal_cost_each", "precision": 0 },
+        { "name": "external_avoided", "label": "External Failure Cost Avoided", "formula": "defects_prevented * external_cost_each", "precision": 0, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Textbook 1-10-100", "description": "100 defects prevented for $100 avoids $1,000 appraisal and $10,000 external failure.", "changes": [{ "name": "defects_prevented", "value": 100 }] },
+        { "label": "Scale it up", "description": "1,000 defects prevented: $1k of prevention shields $100k of external failure.", "changes": [{ "name": "defects_prevented", "value": 1000 }] },
+        { "label": "Costly escapes", "description": "At $500 per shipped defect (recalls/liability), prevention leverage explodes.", "changes": [{ "name": "external_cost_each", "value": 500 }] }
+      ],
+      "chart": { "sweep": "defects_prevented", "series": ["external_avoided"], "xAxisLabel": "Defects Prevented", "yAxisLabel": "External Failure Cost Avoided ($)", "samples": 40 }
+    }
+  },
+  {
+    "topicId": "cmv0a2v7z00a413ik5iw1s23l",
+    "conceptIndex": 1,
+    "spec": {
+      "kind": "formula",
+      "title": "Optimal Quality Spend: Minimize the Total, Not a Bucket",
+      "caption": "Conformance (prevention + appraisal) vs nonconformance (failure): the optimum balances them.",
+      "insight": "Convince management that prevention spending slashes larger external failure costs. The goal is total COQ minimization, not eliminating prevention/appraisal. External failure is the iceberg tip — visible warranty cost hides lost future sales and brand damage.",
+      "params": [
+        { "name": "prevention", "label": "Prevention Costs", "min": 0, "max": 2000000, "step": 5000, "default": 50000, "unit": "$" },
+        { "name": "appraisal", "label": "Appraisal Costs", "min": 0, "max": 2000000, "step": 5000, "default": 80000, "unit": "$" },
+        { "name": "internal_failure", "label": "Internal Failure Costs", "min": 0, "max": 2000000, "step": 5000, "default": 60000, "unit": "$" },
+        { "name": "external_failure", "label": "External Failure Costs", "min": 0, "max": 5000000, "step": 5000, "default": 300000, "unit": "$" }
+      ],
+      "outputs": [
+        { "name": "total_coq", "label": "Total Cost of Quality", "formula": "prevention + appraisal + internal_failure + external_failure", "precision": 0, "emphasis": true },
+        { "name": "conformance_cost", "label": "Conformance (Prevention + Appraisal)", "formula": "prevention + appraisal", "precision": 0 },
+        { "name": "nonconformance_cost", "label": "Nonconformance (Failure)", "formula": "internal_failure + external_failure", "precision": 0, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Current state", "description": "Cheap prevention, expensive failures: $490k total, $360k of it failure.", "changes": [{ "name": "prevention", "value": 50000 }, { "name": "external_failure", "value": 300000 }] },
+        { "label": "Invest in prevention", "description": "Triple prevention to $150k: external collapses to $80k, total falls to $370k.", "changes": [{ "name": "prevention", "value": 150000 }, { "name": "appraisal", "value": 80000 }, { "name": "internal_failure", "value": 60000 }, { "name": "external_failure", "value": 80000 }] },
+        { "label": "False economy", "description": "Slash prevention to $10k: external failure balloons to $600k, total $810k.", "changes": [{ "name": "prevention", "value": 10000 }, { "name": "external_failure", "value": 600000 }] }
+      ],
+      "chart": { "sweep": "external_failure", "series": ["total_coq"], "xAxisLabel": "External Failure Costs ($)", "yAxisLabel": "Total COQ ($)", "samples": 40 }
+    }
+  },
+  {
+    "topicId": "cmv0a2v7z00a413ik5iw1s23l",
+    "conceptIndex": 2,
+    "spec": {
+      "kind": "scenario",
+      "title": "The False Economy of Cutting Quality Spend",
+      "caption": "Skipping incoming inspection saves $20k — and buys expected shutdowns and recalls many times larger.",
+      "insight": "The trap: stop inspecting incoming materials to 'save money,' then face line shutdowns and customer recalls. Price the expected failure costs before cutting any conformance budget — savings that ignore risk are illusions.",
+      "params": [
+        { "name": "inspection_saved", "label": "Annual Inspection Saving (Cut)", "min": 1000, "max": 1000000, "step": 1000, "default": 20000, "unit": "$" },
+        { "name": "shutdown_cost", "label": "Cost per Line Shutdown", "min": 10000, "max": 5000000, "step": 10000, "default": 500000, "unit": "$" },
+        { "name": "shutdown_prob_pct", "label": "Annual Shutdown Probability", "min": 0, "max": 100, "step": 1, "default": 25, "unit": "%" },
+        { "name": "recall_cost", "label": "Cost per Recall Event", "min": 10000, "max": 20000000, "step": 10000, "default": 2000000, "unit": "$" },
+        { "name": "recall_prob_pct", "label": "Annual Recall Probability", "min": 0, "max": 100, "step": 1, "default": 5, "unit": "%" }
+      ],
+      "outputs": [
+        { "name": "expected_shutdown_cost", "label": "Expected Shutdown Cost", "formula": "shutdown_prob_pct / 100 * shutdown_cost", "precision": 0 },
+        { "name": "expected_recall_cost", "label": "Expected Recall Cost", "formula": "recall_prob_pct / 100 * recall_cost", "precision": 0 },
+        { "name": "net_of_cutting", "label": "Net Effect of Cutting (+ = Favorable)", "formula": "inspection_saved - shutdown_prob_pct / 100 * shutdown_cost - recall_prob_pct / 100 * recall_cost", "precision": 0, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Textbook false economy", "description": "Save $20k, expect $125k shutdown + $100k recall: net -$205k.", "changes": [{ "name": "inspection_saved", "value": 20000 }, { "name": "shutdown_prob_pct", "value": 25 }, { "name": "recall_prob_pct", "value": 5 }] },
+        { "label": "Genuinely low risk", "description": "Near-zero probabilities at a $100k saving: the cut actually pays.", "changes": [{ "name": "inspection_saved", "value": 100000 }, { "name": "shutdown_prob_pct", "value": 2 }, { "name": "recall_prob_pct", "value": 1 }] },
+        { "label": "Reckless cut", "description": "50% shutdown odds: expected costs dwarf the saving ninefold.", "changes": [{ "name": "shutdown_prob_pct", "value": 50 }] }
+      ],
+      "chart": { "sweep": "shutdown_prob_pct", "series": ["expected_shutdown_cost"], "xAxisLabel": "Annual Shutdown Probability (%)", "yAxisLabel": "Expected Shutdown Cost ($)", "samples": 21 }
+    }
+  },
+  {
+    "topicId": "cmv0a2v7z00a413ik5iw1s23l",
+    "conceptIndex": 3,
+    "spec": {
+      "kind": "scenario",
+      "title": "COQ Connections: Lean, Standard Costing, Relevant Costing",
+      "caption": "Build quality in (9.3); normal spoilage belongs in standard cost, abnormal is failure (5.1); rework is a relevant-cost call (8.3).",
+      "insight": "Lean builds quality in through prevention rather than inspecting it in through appraisal. Standard costing expects normal spoilage inside the standard; abnormal spoilage is an internal failure variance. Rework-vs-sell-as-is is a pure relevant-cost decision: incremental fix cost versus price discount taken.",
+      "params": [
+        { "name": "abnormal_spoilage_cost", "label": "Abnormal Spoilage Cost", "min": 0, "max": 1000000, "step": 1000, "default": 20000, "unit": "$", "description": "Internal failure variance (normal spoilage sits in standard cost)." },
+        { "name": "defective_units", "label": "Defective Units Decision", "min": 10, "max": 100000, "step": 10, "default": 1000, "unit": "units" },
+        { "name": "rework_cost_each", "label": "Rework Cost per Unit", "min": 1, "max": 10000, "step": 1, "default": 80, "unit": "$" },
+        { "name": "discount_if_as_is", "label": "Price Discount if Sold As-Is", "min": 0, "max": 10000, "step": 1, "default": 30, "unit": "$/unit" }
+      ],
+      "outputs": [
+        { "name": "abnormal_variance", "label": "Abnormal Spoilage (Internal Failure)", "formula": "abnormal_spoilage_cost", "precision": 0, "emphasis": true },
+        { "name": "cost_to_rework_all", "label": "Cost to Rework All Defectives", "formula": "defective_units * rework_cost_each", "precision": 0 },
+        { "name": "loss_selling_as_is", "label": "Loss from Selling As-Is (Discount)", "formula": "defective_units * discount_if_as_is", "precision": 0, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Sell as-is wins", "description": "Rework $80/unit vs $30 discount: selling as-is loses $50k less — relevant costing decides.", "changes": [{ "name": "rework_cost_each", "value": 80 }, { "name": "discount_if_as_is", "value": 30 }] },
+        { "label": "Cheap rework", "description": "At $20/unit rework beats a $30 discount: fix them.", "changes": [{ "name": "rework_cost_each", "value": 20 }, { "name": "discount_if_as_is", "value": 30 }] },
+        { "label": "Abnormal spoilage spike", "description": "$150k abnormal spoilage: a variance to investigate, not standard cost.", "changes": [{ "name": "abnormal_spoilage_cost", "value": 150000 }] }
+      ],
+      "chart": { "sweep": "defective_units", "series": ["cost_to_rework_all", "loss_selling_as_is"], "xAxisLabel": "Defective Units", "yAxisLabel": "Dollars ($)", "samples": 40 }
+    }
+  },
+  {
+    "topicId": "cmw9m2uzm00e0xj9nk7o8kyz7",
+    "conceptIndex": 1,
+    "spec": {
+      "kind": "formula",
+      "title": "Same Ratios, Three Different Readers",
+      "caption": "Banks read liquidity/solvency, shareholders profitability, managers efficiency — set the dials each way.",
+      "insight": "Credit decisions: banks price loans off current ratio and leverage. Investment decisions: shareholders judge management via ROE and efficiency for valuation. Operational control: managers watch turns and cycle ratios to find bottlenecks and supply-chain waste. One statement set, three different question sets.",
+      "params": [
+        { "name": "current_assets", "label": "Current Assets", "min": 10000, "max": 100000000, "step": 10000, "default": 500000, "unit": "$" },
+        { "name": "current_liabilities", "label": "Current Liabilities", "min": 10000, "max": 100000000, "step": 10000, "default": 250000, "unit": "$" },
+        { "name": "total_debt", "label": "Total Debt", "min": 0, "max": 500000000, "step": 10000, "default": 1000000, "unit": "$" },
+        { "name": "equity", "label": "Shareholders' Equity", "min": 10000, "max": 500000000, "step": 10000, "default": 1200000, "unit": "$" },
+        { "name": "net_income", "label": "Net Income", "min": 1000, "max": 100000000, "step": 5000, "default": 240000, "unit": "$" }
+      ],
+      "outputs": [
+        { "name": "current_ratio", "label": "Current Ratio (Banker's Lens)", "formula": "current_assets / max(1, current_liabilities)", "precision": 2, "emphasis": true },
+        { "name": "debt_to_equity", "label": "Debt / Equity (Solvency)", "formula": "total_debt / max(1, equity)", "precision": 2, "emphasis": true },
+        { "name": "roe_pct", "label": "ROE (Shareholder's Lens)", "formula": "net_income / max(1, equity) * 100", "precision": 1, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Bankable borrower", "description": "Current ratio 2.0 and modest leverage: loan terms look easy.", "changes": [{ "name": "current_assets", "value": 500000 }, { "name": "current_liabilities", "value": 250000 }, { "name": "total_debt", "value": 1000000 }] },
+        { "label": "Leveraged firm", "description": "Debt at $3M vs $1.2M equity: D/E 2.5 — pricing and covenants tighten.", "changes": [{ "name": "total_debt", "value": 3000000 }] },
+        { "label": "Weak shareholder return", "description": "Net income $60k: ROE falls to 5% — management's valuation case collapses.", "changes": [{ "name": "net_income", "value": 60000 }] }
+      ],
+      "chart": { "sweep": "current_liabilities", "series": ["current_ratio"], "xAxisLabel": "Current Liabilities ($)", "yAxisLabel": "Current Ratio", "samples": 40 }
+    }
+  }
+]

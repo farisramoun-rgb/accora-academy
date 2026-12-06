@@ -1,0 +1,124 @@
+[
+  {
+    "topicId": "cmv0a1xzu001o13ikol897qd1",
+    "conceptIndex": 3,
+    "spec": {
+      "kind": "scenario",
+      "title": "Non-Cash Investing & Financing Transactions",
+      "caption": "When no cash changes hands, the transaction is disclosed in footnotes or a separate schedule — never forced into the statement of cash flows body.",
+      "insight": "Acquiring a building with a note changes future cash flows but not current-period cash, so it is a non-cash disclosure only.",
+      "params": [
+        { "name": "asset_value", "label": "Asset Acquired", "min": 100, "max": 1000, "step": 25, "default": 500, "unit": "$K" },
+        { "name": "cash_paid", "label": "Cash Paid at Acquisition", "min": 0, "max": 500, "step": 25, "default": 0, "unit": "$K" },
+        { "name": "note_issued", "label": "Note Payable Issued", "min": 0, "max": 1000, "step": 25, "default": 500, "unit": "$K" }
+      ],
+      "outputs": [
+        { "name": "noncash_disclosure", "label": "Non-Cash Amount Disclosed", "formula": "asset_value - cash_paid", "precision": 0, "emphasis": true },
+        { "name": "cash_investing_outflow", "label": "Cash Investing Outflow in SCF", "formula": "cash_paid", "precision": 0 }
+      ],
+      "scenarios": [
+        { "label": "Building for a note", "description": "A $500K building is acquired by issuing a $500K long-term note. No cash changes hands, so this is disclosed as non-cash investing/financing only.", "changes": [{ "name": "asset_value", "value": 500 }, { "name": "cash_paid", "value": 0 }, { "name": "note_issued", "value": 500 }] },
+        { "label": "Part cash, part note", "description": "Only the $200K cash portion enters CFI; the remaining $300K financed by the note is a non-cash disclosure.", "changes": [{ "name": "asset_value", "value": 500 }, { "name": "cash_paid", "value": 200 }, { "name": "note_issued", "value": 300 }] },
+        { "label": "All-cash purchase", "description": "Paying $500K cash is a normal investing outflow in the SCF body, with nothing to disclose as non-cash.", "changes": [{ "name": "asset_value", "value": 500 }, { "name": "cash_paid", "value": 500 }, { "name": "note_issued", "value": 0 }] }
+      ],
+      "chart": { "sweep": "cash_paid", "series": ["noncash_disclosure", "cash_investing_outflow"], "xAxisLabel": "Cash Paid ($K)", "yAxisLabel": "Amount ($K)" }
+    }
+  },
+  {
+    "topicId": "cmv0a1xzu001o13ikol897qd1",
+    "conceptIndex": 4,
+    "spec": {
+      "kind": "scenario",
+      "title": "IFRS vs. U.S. GAAP Cash Flow Classification",
+      "caption": "U.S. GAAP is strict: interest paid is operating. IFRS lets interest paid be operating or financing (applied consistently) — slide the IFRS financing share to see CFO change.",
+      "insight": "Always identify the framework: U.S. GAAP has one correct classification, while IFRS permits policy choices that affect comparability and ratios.",
+      "params": [
+        { "name": "interest_paid_amt", "label": "Interest Paid", "min": 0, "max": 20, "step": 0.5, "default": 2, "unit": "$M" },
+        { "name": "div_received_amt", "label": "Dividends Received", "min": 0, "max": 20, "step": 0.5, "default": 1, "unit": "$M" },
+        { "name": "div_paid_amt", "label": "Dividends Paid", "min": 0, "max": 20, "step": 0.5, "default": 1, "unit": "$M" },
+        { "name": "ifrs_fin_share_pct", "label": "IFRS Interest in Financing Share", "min": 0, "max": 100, "step": 10, "default": 0, "unit": "%" }
+      ],
+      "outputs": [
+        { "name": "gaap_cfo_effect", "label": "U.S. GAAP CFO Effect", "formula": "div_received_amt - interest_paid_amt", "precision": 1, "emphasis": true },
+        { "name": "ifrs_cfo_effect", "label": "IFRS CFO Effect (at Chosen Policy)", "formula": "div_received_amt - interest_paid_amt * (1 - ifrs_fin_share_pct / 100)", "precision": 1 },
+        { "name": "gaap_cff_effect", "label": "U.S. GAAP CFF Effect (Dividends Paid)", "formula": "0 - div_paid_amt", "precision": 1 }
+      ],
+      "scenarios": [
+        { "label": "U.S. GAAP strict", "description": "Interest paid of $2M is a CFO outflow and dividends paid are financing. There is only one correct answer under GAAP.", "changes": [{ "name": "interest_paid_amt", "value": 2 }, { "name": "div_received_amt", "value": 1 }, { "name": "div_paid_amt", "value": 1 }, { "name": "ifrs_fin_share_pct", "value": 0 }] },
+        { "label": "IFRS interest as financing", "description": "Under IFRS the company classifies interest paid in financing, so the CFO effect no longer includes the $2M outflow; the policy must be consistent.", "changes": [{ "name": "interest_paid_amt", "value": 2 }, { "name": "div_received_amt", "value": 1 }, { "name": "div_paid_amt", "value": 1 }, { "name": "ifrs_fin_share_pct", "value": 100 }] },
+        { "label": "IFRS interest as operating", "description": "Choosing operating classification for interest paid makes IFRS CFO match the GAAP CFO effect for this item.", "changes": [{ "name": "interest_paid_amt", "value": 2 }, { "name": "div_received_amt", "value": 1 }, { "name": "div_paid_amt", "value": 1 }, { "name": "ifrs_fin_share_pct", "value": 0 }] }
+      ],
+      "chart": { "sweep": "ifrs_fin_share_pct", "series": ["gaap_cfo_effect", "ifrs_cfo_effect"], "xAxisLabel": "IFRS Interest in Financing (%)", "yAxisLabel": "CFO Effect ($M)" }
+    }
+  },
+  {
+    "topicId": "cmv0a1xzu001o13ikol897qd1",
+    "conceptIndex": 5,
+    "spec": {
+      "kind": "formula",
+      "title": "Earnings Quality: Net Income vs. Cash",
+      "caption": "Compare accrual earnings with operating cash flow and free cash flow to judge liquidity, dividend capacity, and covenant headroom.",
+      "insight": "Persistent net income above CFO signals aggressive accounting or working-capital strain; CFO above net income suggests strong collections — and FCF sets real dividend capacity.",
+      "params": [
+        { "name": "ni_amount", "label": "Net Income", "min": 0, "max": 300, "step": 10, "default": 120, "unit": "$M" },
+        { "name": "cfo_amt2", "label": "Cash Flow from Operations", "min": 0, "max": 300, "step": 10, "default": 90, "unit": "$M" },
+        { "name": "capex_amt2", "label": "Capital Expenditures", "min": 0, "max": 200, "step": 10, "default": 50, "unit": "$M" },
+        { "name": "div_planned", "label": "Dividends Planned", "min": 0, "max": 100, "step": 10, "default": 30, "unit": "$M" },
+        { "name": "debt_due_amt", "label": "Debt Coming Due", "min": 0, "max": 100, "step": 10, "default": 40, "unit": "$M" }
+      ],
+      "outputs": [
+        { "name": "earnings_cash_gap", "label": "Earnings-Cash Gap (NI - CFO)", "formula": "ni_amount - cfo_amt2", "precision": 0, "emphasis": true },
+        { "name": "fcf_amt", "label": "Free Cash Flow", "formula": "cfo_amt2 - capex_amt2", "precision": 0 },
+        { "name": "after_div_and_debt", "label": "After Dividends & Debt Due", "formula": "fcf_amt - div_planned - debt_due_amt", "precision": 0, "emphasis": true }
+      ],
+      "chart": { "sweep": "ni_amount", "series": ["earnings_cash_gap"], "xAxisLabel": "Net Income ($M)", "yAxisLabel": "NI - CFO Gap ($M)" }
+    }
+  },
+  {
+    "topicId": "cmv0a1xzu001o13ikol897qd1",
+    "conceptIndex": 6,
+    "spec": {
+      "kind": "scenario",
+      "title": "Why the CMA Tests Cash Flow Translation",
+      "caption": "Record net income can coexist with a cash crisis when receivables and inventory absorb cash. Translate accrual earnings into cash reality before advising leadership.",
+      "insight": "Management accountants must convert earnings to cash to judge liquidity, investment, and financing — celebrating profit while the cash conversion cycle deteriorates invites a liquidity crisis.",
+      "params": [
+        { "name": "ni_amt3", "label": "Net Income", "min": 0, "max": 300, "step": 10, "default": 150, "unit": "$M" },
+        { "name": "cfo_amt3", "label": "Cash Flow from Operations", "min": 0, "max": 300, "step": 10, "default": 40, "unit": "$M" },
+        { "name": "capex_amt3", "label": "Capital Expenditures", "min": 0, "max": 200, "step": 10, "default": 70, "unit": "$M" },
+        { "name": "debt_due3", "label": "Short-Term Debt Due", "min": 0, "max": 200, "step": 10, "default": 60, "unit": "$M" }
+      ],
+      "outputs": [
+        { "name": "fcf3", "label": "Free Cash Flow", "formula": "cfo_amt3 - capex_amt3", "precision": 0, "emphasis": true },
+        { "name": "cash_after_debt3", "label": "Cash After CapEx & Debt Due", "formula": "cfo_amt3 - capex_amt3 - debt_due3", "precision": 0 }
+      ],
+      "scenarios": [
+        { "label": "Record earnings, cash strain", "description": "Net income is $150M but operating cash flow is only $40M as working capital absorbs cash; after CapEx and maturing debt the company is short.", "changes": [{ "name": "ni_amt3", "value": 150 }, { "name": "cfo_amt3", "value": 40 }, { "name": "capex_amt3", "value": 70 }, { "name": "debt_due3", "value": 60 }] },
+        { "label": "Healthy cash conversion", "description": "Operating cash flow exceeds net income through disciplined collections, leaving positive cash after CapEx and debt due.", "changes": [{ "name": "ni_amt3", "value": 120 }, { "name": "cfo_amt3", "value": 170 }, { "name": "capex_amt3", "value": 70 }, { "name": "debt_due3", "value": 60 }] },
+        { "label": "Expansion funded externally", "description": "Negative free cash flow during expansion is normal but forces explicit financing choices rather than dividend promises.", "changes": [{ "name": "ni_amt3", "value": 100 }, { "name": "cfo_amt3", "value": 80 }, { "name": "capex_amt3", "value": 170 }, { "name": "debt_due3", "value": 20 }] }
+      ],
+      "chart": { "sweep": "cfo_amt3", "series": ["cash_after_debt3"], "xAxisLabel": "Operating Cash Flow ($M)", "yAxisLabel": "Cash After CapEx & Debt ($M)" }
+    }
+  },
+  {
+    "topicId": "cmw9m385500hexj9nr8samk85",
+    "conceptIndex": 0,
+    "spec": {
+      "kind": "formula",
+      "title": "Dividend Discount Model: Zero vs. Constant Growth",
+      "caption": "Value a share as the present value of future dividends. The Gordon model needs next year's dividend D1, not the dividend just paid D0.",
+      "insight": "Zero-growth value is D/r; constant-growth value is D1/(r-g) with D1 = D0 x (1+g). The constraint r must exceed g is essential — otherwise the value is meaningless.",
+      "params": [
+        { "name": "d0_dividend", "label": "Dividend Just Paid (D0)", "min": 0.5, "max": 10, "step": 0.1, "default": 2, "unit": "$" },
+        { "name": "growth_pct_c0", "label": "Constant Dividend Growth (g)", "min": 0, "max": 6, "step": 0.5, "default": 5, "unit": "%" },
+        { "name": "required_return_pct", "label": "Required Return (r)", "min": 7, "max": 20, "step": 0.5, "default": 10, "unit": "%" }
+      ],
+      "outputs": [
+        { "name": "d1_dividend", "label": "Next Year's Dividend (D1)", "formula": "d0_dividend * (1 + growth_pct_c0 / 100)", "precision": 2, "emphasis": true },
+        { "name": "gordon_value", "label": "Constant-Growth Value P0", "formula": "d1_dividend / ((required_return_pct - growth_pct_c0) / 100)", "precision": 2, "emphasis": true },
+        { "name": "zero_growth_value", "label": "Zero-Growth Value P0", "formula": "d0_dividend / (required_return_pct / 100)", "precision": 2 }
+      ],
+      "chart": { "sweep": "growth_pct_c0", "series": ["gordon_value", "zero_growth_value"], "xAxisLabel": "Dividend Growth g (%)", "yAxisLabel": "Value per Share ($)" }
+    }
+  }
+]

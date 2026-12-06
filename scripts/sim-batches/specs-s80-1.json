@@ -1,0 +1,120 @@
+[
+  {
+    "topicId": "cmw9m3vmj00ncxj9nv9tq9z15",
+    "conceptIndex": 0,
+    "spec": {
+      "kind": "formula",
+      "title": "Two Faces of Interest Rate Risk: Cash Flow vs. Fair Value",
+      "caption": "Raise the floating rate and watch interest expense rise; raise market yields and watch the fair value of a fixed-rate asset fall — locked cash flows do not mean locked value.",
+      "insight": "Floating-rate debt exposes cash flow and net income when rates reset higher, while fixed-rate instruments keep cash flows locked but their fair value moves inversely with market rates.",
+      "params": [
+        { "name": "floating_debt", "label": "Floating-Rate Debt", "min": 100000, "max": 10000000, "step": 100000, "default": 2000000, "unit": "$", "description": "Floating-rate debt tied to a reference rate such as SOFR or Prime." },
+        { "name": "rate_rise_pp", "label": "Rate Increase", "min": 0, "max": 5, "step": 0.25, "default": 2, "unit": "pp", "description": "Percentage-point rise in the floating reference rate." },
+        { "name": "fixed_asset", "label": "Fixed-Rate Asset Value", "min": 100000, "max": 10000000, "step": 100000, "default": 3000000, "unit": "$", "description": "Fair value of a fixed-rate asset such as a Treasury bond holding." },
+        { "name": "duration", "label": "Duration", "min": 0.5, "max": 20, "step": 0.5, "default": 5, "unit": "years", "description": "Sensitivity metric: longer duration means a larger price move for a given yield change." },
+        { "name": "yield_rise_pp", "label": "Market Yield Rise", "min": 0, "max": 5, "step": 0.25, "default": 1.5, "unit": "pp", "description": "Percentage-point rise in market yields." }
+      ],
+      "outputs": [
+        { "name": "floating_interest_rise", "label": "Extra Annual Interest Expense", "formula": "floating_debt * rate_rise_pp / 100", "precision": 0, "emphasis": true },
+        { "name": "price_change_pct", "label": "Fixed Asset Price Change (%)", "formula": "-duration * yield_rise_pp", "precision": 2, "emphasis": true },
+        { "name": "fixed_asset_new_value", "label": "Fixed-Rate Asset New Fair Value", "formula": "fixed_asset * (1 - duration * yield_rise_pp / 100)", "precision": 0 }
+      ],
+      "chart": { "sweep": "yield_rise_pp", "series": ["fixed_asset_new_value"], "xAxisLabel": "Market Yield Rise (pp)", "yAxisLabel": "Fair Value ($)" }
+    }
+  },
+  {
+    "topicId": "cmw9m3vmj00ncxj9nv9tq9z15",
+    "conceptIndex": 1,
+    "spec": {
+      "kind": "formula",
+      "title": "Yield Curve & Asset-Liability Mismatch: Borrowing Short, Lending Long",
+      "caption": "A bank funding long fixed mortgages with short floating deposits earns a healthy margin on a normal curve — until short rates spike above long rates and the margin inverts.",
+      "insight": "The danger is mismatch: deposit costs reset quickly while mortgage income is locked, so an inverted curve or rapid hikes can drive net interest margin negative.",
+      "params": [
+        { "name": "balance", "label": "Deposits / Loans Funded", "min": 1000000, "max": 500000000, "step": 1000000, "default": 100000000, "unit": "$" },
+        { "name": "short_rate", "label": "Short-Term Deposit Rate", "min": 0, "max": 12, "step": 0.25, "default": 3, "unit": "%" },
+        { "name": "long_rate", "label": "Long-Term Mortgage Rate", "min": 0, "max": 12, "step": 0.25, "default": 6.5, "unit": "%" }
+      ],
+      "outputs": [
+        { "name": "mortgage_income", "label": "Mortgage Interest Income", "formula": "balance * long_rate / 100", "precision": 0 },
+        { "name": "net_interest_income", "label": "Net Interest Income (Margin × Balance)", "formula": "mortgage_income - balance * short_rate / 100", "precision": 0, "emphasis": true },
+        { "name": "nim_pp", "label": "Net Interest Margin (pp)", "formula": "long_rate - short_rate", "precision": 2, "emphasis": true }
+      ],
+      "chart": { "sweep": "short_rate", "series": ["net_interest_income"], "xAxisLabel": "Short-Term Rate (%)", "yAxisLabel": "Net Interest Income ($)" }
+    }
+  },
+  {
+    "topicId": "cmw9m3vmj00ncxj9nv9tq9z15",
+    "conceptIndex": 2,
+    "spec": {
+      "kind": "formula",
+      "title": "Hedging Instruments: Swaps, Caps, Floors, Collars & Duration",
+      "caption": "A pay-fixed swap or an interest-rate cap offsets rising floating payments while still letting the borrower benefit if rates fall; duration shows how far fixed-rate values move when yields change.",
+      "insight": "Swaps and caps change the risk profile without refinancing — a floor protects floating-rate asset holders if rates drop, and a collar (buy cap, sell floor) narrows the band. Fixed-rate debt removes cash-flow risk but not fair-value risk, and longer duration means greater price sensitivity (% change ≈ -duration × % change in yield).",
+      "params": [
+        { "name": "debt", "label": "Floating-Rate Debt", "min": 100000, "max": 10000000, "step": 100000, "default": 2000000, "unit": "$" },
+        { "name": "ref_rate", "label": "Floating Reference Rate", "min": 0, "max": 15, "step": 0.25, "default": 7, "unit": "%" },
+        { "name": "cap_strike", "label": "Cap Strike Rate", "min": 0, "max": 15, "step": 0.25, "default": 6, "unit": "%", "description": "Cap pays above this strike; the cap premium is not modelled here." },
+        { "name": "duration", "label": "Duration", "min": 0.5, "max": 20, "step": 0.5, "default": 8, "unit": "years" },
+        { "name": "yield_change_pp", "label": "Yield Change", "min": -3, "max": 3, "step": 0.25, "default": 1, "unit": "pp", "description": "Change in market yield; positive means yields rise." }
+      ],
+      "outputs": [
+        { "name": "unhedged_interest", "label": "Unhedged Interest Cost", "formula": "debt * ref_rate / 100", "precision": 0 },
+        { "name": "net_interest_with_cap", "label": "Net Cost With Cap (pre-premium)", "formula": "debt * min(ref_rate, cap_strike) / 100", "precision": 0, "emphasis": true },
+        { "name": "duration_price_change_pct", "label": "Price Change from Yield Move (%)", "formula": "-duration * yield_change_pp", "precision": 2, "emphasis": true }
+      ],
+      "chart": { "sweep": "ref_rate", "series": ["unhedged_interest", "net_interest_with_cap"], "xAxisLabel": "Reference Rate (%)", "yAxisLabel": "Annual Interest ($)" }
+    }
+  },
+  {
+    "topicId": "cmv0a30jq00bi13ik0otnbvlx",
+    "conceptIndex": 0,
+    "spec": {
+      "kind": "scenario",
+      "title": "Financial vs. Operational Audits: The Three Es",
+      "caption": "Financial audits ask whether statements and ICFR are correct; operational audits ask whether resources were obtained economically, used efficiently, and achieved their objective.",
+      "insight": "Internal auditors look beyond the numbers: economy, efficiency, and effectiveness (the Three Es) reveal waste and missed goals that a purely financial audit can miss.",
+      "params": [
+        { "name": "control_accuracy", "label": "Financial Reporting / ICFR Accuracy (0-100)", "min": 0, "max": 100, "step": 5, "default": 85 },
+        { "name": "economy", "label": "Economy Score (0-100)", "min": 0, "max": 100, "step": 5, "default": 70 },
+        { "name": "efficiency", "label": "Efficiency Score (0-100)", "min": 0, "max": 100, "step": 5, "default": 70 },
+        { "name": "effectiveness", "label": "Effectiveness Score (0-100)", "min": 0, "max": 100, "step": 5, "default": 70 }
+      ],
+      "outputs": [
+        { "name": "three_e_average", "label": "Three Es Average", "formula": "(economy + efficiency + effectiveness) / 3", "precision": 1, "emphasis": true },
+        { "name": "financial_focus_gap", "label": "Accuracy Minus Three Es", "formula": "control_accuracy - three_e_average", "precision": 1 }
+      ],
+      "scenarios": [
+        { "label": "Financial audit focus", "description": "Tests internal controls over financial reporting and statement accuracy; clean financials can coexist with waste, slow processes, and goals being missed.", "changes": [{ "name": "control_accuracy", "value": 90 }, { "name": "economy", "value": 45 }, { "name": "efficiency", "value": 50 }, { "name": "effectiveness", "value": 55 }] },
+        { "label": "Operational audit (Three Es)", "description": "Asks: did we buy materials at the best price (economy), use minimum labor hours (efficiency), and actually achieve the goal such as higher sales (effectiveness)?", "changes": [{ "name": "control_accuracy", "value": 70 }, { "name": "economy", "value": 90 }, { "name": "efficiency", "value": 85 }, { "name": "effectiveness", "value": 90 }] },
+        { "label": "Balanced audit plan", "description": "Combines ICFR testing with operational review, so both statement accuracy and the Three Es are evidenced.", "changes": [{ "name": "control_accuracy", "value": 85 }, { "name": "economy", "value": 80 }, { "name": "efficiency", "value": 80 }, { "name": "effectiveness", "value": 85 }] }
+      ],
+      "chart": { "sweep": "economy", "series": ["three_e_average"], "xAxisLabel": "Economy Score", "yAxisLabel": "Three Es Average" }
+    }
+  },
+  {
+    "topicId": "cmv0a30jq00bi13ik0otnbvlx",
+    "conceptIndex": 1,
+    "spec": {
+      "kind": "scenario",
+      "title": "Independence of Internal Audit: The Reporting Line",
+      "caption": "Move functional reporting toward the Audit Committee and independence rises sharply; reporting functionally to the CFO being audited lets findings be suppressed.",
+      "insight": "The CAE must report functionally to the Audit Committee (administrative reporting to the CEO/CFO is fine); functional reporting to the CFO is an independence violation because the CFO can suppress unflattering findings.",
+      "params": [
+        { "name": "functional_to_board", "label": "Functional Reporting to Board (0-100)", "min": 0, "max": 100, "step": 5, "default": 90, "description": "100 = functionally to the Audit Committee; 0 = functionally to the CFO." },
+        { "name": "scope_restriction", "label": "Scope Restriction / Intimidation (0-100)", "min": 0, "max": 100, "step": 5, "default": 10 },
+        { "name": "admin_support", "label": "Administrative Support (0-100)", "min": 0, "max": 100, "step": 5, "default": 70, "description": "Administrative reporting to CEO/CFO for day-to-day support." }
+      ],
+      "outputs": [
+        { "name": "independence_score", "label": "Independence Score", "formula": "functional_to_board * 0.7 + (100 - scope_restriction) * 0.3", "precision": 0, "emphasis": true },
+        { "name": "effectiveness_index", "label": "Audit Effectiveness Index", "formula": "independence_score * 0.8 + admin_support * 0.2", "precision": 0 }
+      ],
+      "scenarios": [
+        { "label": "Proper dual reporting", "description": "CAE reports functionally to the Audit Committee of the Board and administratively to the CEO or CFO; managers being audited cannot intimidate the function.", "changes": [{ "name": "functional_to_board", "value": 95 }, { "name": "scope_restriction", "value": 5 }, { "name": "admin_support", "value": 75 }] },
+        { "label": "Independence violation", "description": "CAE reports to the CFO for both functional and administrative purposes, so the CFO can suppress audit findings that make them look bad.", "changes": [{ "name": "functional_to_board", "value": 10 }, { "name": "scope_restriction", "value": 85 }, { "name": "admin_support", "value": 60 }] },
+        { "label": "Partial independence", "description": "Functional reporting is mixed and scope is sometimes restricted, leaving findings vulnerable to managerial pressure.", "changes": [{ "name": "functional_to_board", "value": 55 }, { "name": "scope_restriction", "value": 50 }, { "name": "admin_support", "value": 70 }] }
+      ],
+      "chart": { "sweep": "functional_to_board", "series": ["independence_score"], "xAxisLabel": "Functional Reporting to Board", "yAxisLabel": "Independence Score" }
+    }
+  }
+]

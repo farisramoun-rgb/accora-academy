@@ -1,0 +1,92 @@
+{
+  "requested": 778,
+  "generated": 0,
+  "failed": 17,
+  "failures": [
+    {
+      "topic": "Inventory & Asset Analysis",
+      "concept": "From a Managerial Decision-Making Perspective",
+      "error": "Model request failed (429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit"
+    },
+    {
+      "topic": "Inventory & Asset Analysis",
+      "concept": "This topic directly connects to",
+      "error": "Model request failed (429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit"
+    },
+    {
+      "topic": "Inventory & Asset Analysis",
+      "concept": "Asset Impairment Analysis",
+      "error": "Model request failed (429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit"
+    },
+    {
+      "topic": "Off-Balance Sheet Financing",
+      "concept": "From a Managerial Decision-Making Perspective",
+      "error": "Model request failed (429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit"
+    },
+    {
+      "topic": "Integrated Performance Analysis",
+      "concept": "From a Managerial Decision-Making Perspective",
+      "error": "Model request failed (429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit"
+    },
+    {
+      "topic": "Off-Balance Sheet Financing",
+      "concept": "Deep Dive",
+      "error": "Model request failed (429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit"
+    },
+    {
+      "topic": "IFRS vs. U.S. GAAP Analytical Differences",
+      "concept": "Deep Dive",
+      "error": "Model request failed (429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit"
+    },
+    {
+      "topic": "Financial Statement Analysis Ethics",
+      "concept": "Deep Dive",
+      "error": "Model request failed (429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit"
+    },
+    {
+      "topic": "Strategic Planning Framework",
+      "concept": "Deep Dive",
+      "error": "Model request failed (429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit"
+    },
+    {
+      "topic": "Strategic Planning Framework",
+      "concept": "From a Managerial Decision-Making Perspective",
+      "error": "Model request failed (429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit"
+    },
+    {
+      "topic": "Strategic Planning Framework",
+      "concept": "Why the CMA Tests This Foundation",
+      "error": "Model request failed (429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit"
+    },
+    {
+      "topic": "Strategic Planning Framework",
+      "concept": "Real-World Business Implications",
+      "error": "Model request failed (429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit"
+    },
+    {
+      "topic": "Budgeting Concepts & Behavioral Issues",
+      "concept": "Deep Dive",
+      "error": "Model request failed (429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit"
+    },
+    {
+      "topic": "Budgeting Concepts & Behavioral Issues",
+      "concept": "The Core Purposes of Budgeting",
+      "error": "Model request failed (429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit"
+    },
+    {
+      "topic": "Budgeting Concepts & Behavioral Issues",
+      "concept": "Participative (Bottom-Up) vs. Top-Down (Imposed) Budgeting",
+      "error": "Model request failed (429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit"
+    },
+    {
+      "topic": "Budgeting Concepts & Behavioral Issues",
+      "concept": "Budget Slack (Padding)",
+      "error": "Model request failed (429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit"
+    },
+    {
+      "topic": "Budgeting Concepts & Behavioral Issues",
+      "concept": "Behavioral Implications & Goal Congruence",
+      "error": "Model request failed (429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit"
+    }
+  ]
+}

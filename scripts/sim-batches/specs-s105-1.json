@@ -1,0 +1,137 @@
+[
+  {
+    "topicId": "cmw9m3jgm00k8xj9n91oycv3o",
+    "conceptIndex": 0,
+    "spec": {
+      "kind": "formula",
+      "title": "Contribution Margin: Unit, Total, and Ratio",
+      "caption": "Selling price minus variable cost per unit is the contribution margin (CM). It first covers fixed costs, then becomes profit. Marginal analysis uses variable costing, so fixed manufacturing overhead is a period expense.",
+      "insight": "Unit CM = Price - Variable Cost, Total CM = Unit CM x Units, and CM Ratio = Unit CM / Price. If a question gives inventory under absorption costing, adjust it to variable costing before CVP analysis.",
+      "params": [
+        { "name": "price", "label": "Selling Price per Unit", "min": 5, "max": 200, "step": 1, "default": 50, "unit": "$", "description": "Price charged per unit sold." },
+        { "name": "var_cost", "label": "Variable Cost per Unit", "min": 0, "max": 150, "step": 1, "default": 30, "unit": "$", "description": "All variable costs per unit." },
+        { "name": "units_sold", "label": "Units Sold", "min": 0, "max": 10000, "step": 100, "default": 1000, "unit": "units", "description": "Volume sold in the period." }
+      ],
+      "outputs": [
+        { "name": "unit_cm", "label": "Unit Contribution Margin", "formula": "price - var_cost", "precision": 2, "emphasis": true },
+        { "name": "total_cm", "label": "Total Contribution Margin", "formula": "unit_cm * units_sold", "precision": 0, "emphasis": true },
+        { "name": "cm_ratio_pct", "label": "CM Ratio (%)", "formula": "unit_cm / price * 100", "precision": 1 }
+      ],
+      "chart": { "sweep": "units_sold", "series": ["total_cm"], "xAxisLabel": "Units Sold", "yAxisLabel": "Total CM ($)", "samples": 24 }
+    }
+  },
+  {
+    "topicId": "cmw9m3jgm00k8xj9n91oycv3o",
+    "conceptIndex": 1,
+    "spec": {
+      "kind": "formula",
+      "title": "Cost-Volume-Profit (CVP) and Breakeven",
+      "caption": "Breakeven units are fixed costs divided by unit CM. Breakeven sales dollars use the same volume times price (equivalently, fixed costs / CM ratio), and target-profit units add the target to fixed costs first.",
+      "insight": "Breakeven (Units) = Fixed Costs / Unit CM and Target Units = (Fixed Costs + Target Profit) / Unit CM. A higher unit CM or lower fixed costs reduces the volume needed just to survive.",
+      "params": [
+        { "name": "fixed_costs", "label": "Total Fixed Costs", "min": 0, "max": 500000, "step": 1000, "default": 100000, "unit": "$" },
+        { "name": "unit_cm", "label": "Unit Contribution Margin", "min": 1, "max": 100, "step": 1, "default": 20, "unit": "$" },
+        { "name": "price", "label": "Selling Price per Unit", "min": 5, "max": 500, "step": 1, "default": 80, "unit": "$", "description": "Used to convert breakeven units into breakeven sales dollars." },
+        { "name": "target_profit", "label": "Target Operating Profit", "min": 0, "max": 500000, "step": 1000, "default": 40000, "unit": "$" }
+      ],
+      "outputs": [
+        { "name": "breakeven_units", "label": "Breakeven Point (Units)", "formula": "fixed_costs / unit_cm", "precision": 0, "emphasis": true },
+        { "name": "breakeven_sales", "label": "Breakeven Point (Sales $)", "formula": "breakeven_units * price", "precision": 0 },
+        { "name": "target_units", "label": "Units for Target Profit", "formula": "(fixed_costs + target_profit) / unit_cm", "precision": 0, "emphasis": true }
+      ],
+      "chart": { "sweep": "fixed_costs", "series": ["breakeven_units", "target_units"], "xAxisLabel": "Fixed Costs ($)", "yAxisLabel": "Units Required", "samples": 24 }
+    }
+  },
+  {
+    "topicId": "cmw9m3jgm00k8xj9n91oycv3o",
+    "conceptIndex": 2,
+    "spec": {
+      "kind": "formula",
+      "title": "Multi-Product Breakeven and the Sales Mix",
+      "caption": "Do not add unit CMs of different products. Weight each product's CM by its sales-mix percentage, divide fixed costs by that weighted-average CM, then split total units back by the mix.",
+      "insight": "Shifting the mix toward the lower-CM product lowers the weighted-average CM, so total breakeven units rise: the same fixed costs need more units of weaker average thrust.",
+      "params": [
+        { "name": "fixed_costs", "label": "Total Fixed Costs", "min": 0, "max": 500000, "step": 1000, "default": 120000, "unit": "$" },
+        { "name": "cm_a", "label": "Product A Unit CM", "min": 1, "max": 100, "step": 1, "default": 30, "unit": "$" },
+        { "name": "cm_b", "label": "Product B Unit CM", "min": 1, "max": 100, "step": 1, "default": 10, "unit": "$" },
+        { "name": "mix_a_pct", "label": "Product A Share of Mix (%)", "min": 0, "max": 100, "step": 5, "default": 60, "unit": "%", "description": "Product B is the remaining percentage." }
+      ],
+      "outputs": [
+        { "name": "weighted_cm", "label": "Weighted-Average Unit CM", "formula": "cm_a * mix_a_pct / 100 + cm_b * (100 - mix_a_pct) / 100", "precision": 2, "emphasis": true },
+        { "name": "breakeven_total_units", "label": "Breakeven (Total Units)", "formula": "fixed_costs / weighted_cm", "precision": 0, "emphasis": true },
+        { "name": "breakeven_a_units", "label": "Breakeven Units - Product A", "formula": "breakeven_total_units * mix_a_pct / 100", "precision": 0 }
+      ],
+      "chart": { "sweep": "mix_a_pct", "series": ["breakeven_total_units", "weighted_cm"], "xAxisLabel": "Product A Mix Share (%)", "yAxisLabel": "Units / Weighted CM ($)", "samples": 24 }
+    }
+  },
+  {
+    "topicId": "cmw9m3jgm00k8xj9n91oycv3o",
+    "conceptIndex": 3,
+    "spec": {
+      "kind": "formula",
+      "title": "Degree of Operating Leverage (DOL)",
+      "caption": "DOL = Contribution Margin / Operating Income, and CM equals operating income plus fixed costs. Try moving operating income: near breakeven DOL explodes, far from breakeven it falls toward 1.0.",
+      "insight": "If DOL is 4, a 1% rise in sales volume lifts operating income about 4% - and a 1% drop cuts it about 4%. High fixed costs mean high leverage: a double-edged sword that magnifies both gains and losses.",
+      "params": [
+        { "name": "fixed_costs", "label": "Total Fixed Costs", "min": 0, "max": 500000, "step": 1000, "default": 60000, "unit": "$" },
+        { "name": "operating_income", "label": "Operating Income", "min": 1000, "max": 500000, "step": 1000, "default": 20000, "unit": "$", "description": "Current operating income after fixed costs." },
+        { "name": "sales_change_pct", "label": "Sales Volume Change (%)", "min": -40, "max": 40, "step": 1, "default": 10, "unit": "%" }
+      ],
+      "outputs": [
+        { "name": "dol", "label": "Degree of Operating Leverage", "formula": "(fixed_costs + operating_income) / operating_income", "precision": 2, "emphasis": true },
+        { "name": "income_change_pct", "label": "Operating Income Change (%)", "formula": "dol * sales_change_pct", "precision": 1 },
+        { "name": "new_operating_income", "label": "New Operating Income", "formula": "operating_income * (1 + income_change_pct / 100)", "precision": 0, "emphasis": true }
+      ],
+      "chart": { "sweep": "operating_income", "series": ["dol"], "xAxisLabel": "Operating Income ($)", "yAxisLabel": "DOL", "samples": 24 }
+    }
+  },
+  {
+    "topicId": "cmw9m3jgm00k8xj9n91oycv3o",
+    "conceptIndex": 4,
+    "spec": {
+      "kind": "formula",
+      "title": "Managerial Uses of Contribution Margin",
+      "caption": "Discounting works only while the discounted unit CM stays healthy. Raise the discount and watch unit CM and profit after fixed costs shrink; the maximum discount before CM hits zero is Unit CM / Price x 100.",
+      "insight": "Use the CM ratio to judge how much discounting a product can survive, focus volume and cost control when fixed-cost leverage is high, and shift mix toward the highest CM-ratio products when demand allows.",
+      "params": [
+        { "name": "price", "label": "Selling Price per Unit", "min": 10, "max": 500, "step": 1, "default": 100, "unit": "$" },
+        { "name": "var_cost", "label": "Variable Cost per Unit", "min": 0, "max": 200, "step": 1, "default": 30, "unit": "$" },
+        { "name": "discount_pct", "label": "Price Discount (%)", "min": 0, "max": 80, "step": 1, "default": 15, "unit": "%" },
+        { "name": "units_sold", "label": "Units Sold", "min": 0, "max": 10000, "step": 100, "default": 1000, "unit": "units" },
+        { "name": "fixed_costs", "label": "Total Fixed Costs", "min": 0, "max": 200000, "step": 1000, "default": 20000, "unit": "$" }
+      ],
+      "outputs": [
+        { "name": "unit_cm", "label": "Unit CM (Before Discount)", "formula": "price - var_cost", "precision": 2, "emphasis": true },
+        { "name": "discounted_unit_cm", "label": "Unit CM After Discount", "formula": "price * (1 - discount_pct / 100) - var_cost", "precision": 2 },
+        { "name": "profit_after_discount", "label": "Profit After Discount and Fixed Costs", "formula": "discounted_unit_cm * units_sold - fixed_costs", "precision": 0, "emphasis": true }
+      ],
+      "chart": { "sweep": "discount_pct", "series": ["discounted_unit_cm", "profit_after_discount"], "xAxisLabel": "Discount (%)", "yAxisLabel": "Unit CM / Profit ($)", "samples": 24 }
+    }
+  },
+  {
+    "topicId": "cmw9m41k000owxj9ni95krtiu",
+    "conceptIndex": 0,
+    "spec": {
+      "kind": "scenario",
+      "title": "Three Forms of Market Efficiency",
+      "caption": "Each slider shows how fully prices reflect one kind of information; the remaining edge shows how much room that trading strategy has left. Pick a form of efficiency to see which analyses it renders useless.",
+      "insight": "Weak form kills technical analysis, semi-strong also kills fundamental analysis (and implies weak), and strong form would kill insider trading profits - but real markets are not strong-form efficient, since insiders do earn abnormal returns.",
+      "params": [
+        { "name": "reflects_past", "label": "Prices Reflect Past Data (0-100)", "min": 0, "max": 100, "step": 5, "default": 95 },
+        { "name": "reflects_public", "label": "Prices Reflect Public Info (0-100)", "min": 0, "max": 100, "step": 5, "default": 85 },
+        { "name": "reflects_private", "label": "Prices Reflect Private Info (0-100)", "min": 0, "max": 100, "step": 5, "default": 30 }
+      ],
+      "outputs": [
+        { "name": "technical_edge", "label": "Edge from Technical Analysis", "formula": "100 - reflects_past", "precision": 0, "emphasis": true },
+        { "name": "fundamental_edge", "label": "Edge from Fundamental Analysis", "formula": "100 - reflects_public", "precision": 0 },
+        { "name": "insider_edge", "label": "Edge from Private Information", "formula": "100 - reflects_private", "precision": 0 }
+      ],
+      "scenarios": [
+        { "label": "Weak-form market", "description": "Prices fully reflect past prices, volume and short interest only. Charting past patterns cannot beat the market, but public news may still be exploitable.", "changes": [{ "name": "reflects_past", "value": 100 }, { "name": "reflects_public", "value": 20 }, { "name": "reflects_private", "value": 10 }] },
+        { "label": "Semi-strong market", "description": "Prices also fully reflect earnings, dividends, macro data and news the instant they are public. Fundamental analysis of public statements loses its edge too.", "changes": [{ "name": "reflects_past", "value": 100 }, { "name": "reflects_public", "value": 100 }, { "name": "reflects_private", "value": 10 }] },
+        { "label": "Strong-form (theory)", "description": "Prices reflect private insider information as well, so even a CEO trading ahead of an unannounced merger earns no abnormal profit. This form does not describe real markets.", "changes": [{ "name": "reflects_past", "value": 100 }, { "name": "reflects_public", "value": 100 }, { "name": "reflects_private", "value": 100 }] }
+      ],
+      "chart": { "sweep": "reflects_past", "series": ["technical_edge"], "xAxisLabel": "Past Data Reflected", "yAxisLabel": "Technical Edge", "samples": 20 }
+    }
+  }
+]

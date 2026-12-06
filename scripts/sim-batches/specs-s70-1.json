@@ -1,0 +1,161 @@
+[
+  {
+    "topicId": "cmw9m32u600g0xj9nkpisu3j8",
+    "conceptIndex": 0,
+    "spec": {
+      "kind": "formula",
+      "title": "Analyst Adjustment: Restating GAAP to IFRS",
+      "caption": "Bridge a U.S. GAAP balance sheet to an IFRS basis by adding the big-four divergences before benchmarking.",
+      "insight": "Convergence is an illusion: IFRS bans LIFO and allows write-down reversals, capitalizes qualifying development costs, permits PPE revaluation to OCI, and uses a one-step reversible impairment test. Sophisticated analysts restate to an apples-to-apples basis before comparing — see 'IFRS' and immediately activate the IFRS rule set.",
+      "params": [
+        { "name": "gaap_equity", "label": "Reported U.S. GAAP Equity", "min": 10, "max": 10000, "step": 5, "default": 500, "unit": "$M" },
+        { "name": "lifo_to_fifo", "label": "LIFO to FIFO Uplift", "min": 0, "max": 500, "step": 5, "default": 20, "unit": "$M", "description": "Inventory (and equity) increase when LIFO is replaced by FIFO." },
+        { "name": "dev_capitalized", "label": "Development Costs Capitalized", "min": 0, "max": 500, "step": 5, "default": 30, "unit": "$M" },
+        { "name": "ppe_revaluation", "label": "PPE Revaluation to Fair Value", "min": 0, "max": 1000, "step": 5, "default": 50, "unit": "$M", "description": "Upward revaluation credited to OCI/revaluation surplus." }
+      ],
+      "outputs": [
+        { "name": "total_adjustment", "label": "Total IFRS Adjustment", "formula": "lifo_to_fifo + dev_capitalized + ppe_revaluation", "precision": 0 },
+        { "name": "ifrs_equity", "label": "Restated IFRS Equity", "formula": "gaap_equity + lifo_to_fifo + dev_capitalized + ppe_revaluation", "precision": 0, "emphasis": true },
+        { "name": "adjustment_pct", "label": "Adjustment as % of GAAP Equity", "formula": "(lifo_to_fifo + dev_capitalized + ppe_revaluation) / max(1, gaap_equity) * 100", "precision": 1, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Full restatement", "description": "All three uplifts applied: equity rises $100M (20%).", "changes": [{ "name": "lifo_to_fifo", "value": 20 }, { "name": "dev_capitalized", "value": 30 }, { "name": "ppe_revaluation", "value": 50 }] },
+        { "label": "LIFO only", "description": "A manufacturer with no development or revaluation differences.", "changes": [{ "name": "lifo_to_fifo", "value": 20 }, { "name": "dev_capitalized", "value": 0 }, { "name": "ppe_revaluation", "value": 0 }] },
+        { "label": "No differences", "description": "Already comparable: the adjustment is zero and ratios tie out.", "changes": [{ "name": "lifo_to_fifo", "value": 0 }, { "name": "dev_capitalized", "value": 0 }, { "name": "ppe_revaluation", "value": 0 }] }
+      ],
+      "chart": { "sweep": "ppe_revaluation", "series": ["ifrs_equity"], "xAxisLabel": "PPE Revaluation ($M)", "yAxisLabel": "Restated Equity ($M)", "samples": 40 }
+    }
+  },
+  {
+    "topicId": "cmv0a1yo8001u13ik3c2hir2o",
+    "conceptIndex": 0,
+    "spec": {
+      "kind": "formula",
+      "title": "Normalization Effort in Cross-Border Analysis",
+      "caption": "Count the live framework differences and price the analyst hours needed to normalize a foreign target.",
+      "insight": "U.S. GAAP emphasizes reliability and detailed rules; IFRS emphasizes relevance, substance, and judgment. After two decades of convergence, differences persist exactly where benchmarking, M&A diligence, and covenant-setting need comparability most.",
+      "params": [
+        { "name": "num_differences", "label": "Live Framework Differences", "min": 1, "max": 10, "step": 1, "default": 4, "unit": "items", "description": "Rules needing adjustment (inventory, R&D, PPE, impairment...)." },
+        { "name": "hours_per_difference", "label": "Review Hours per Difference", "min": 5, "max": 200, "step": 5, "default": 40, "unit": "hours", "description": "Illustrative diligence effort per difference." },
+        { "name": "hourly_rate", "label": "Blended Analyst Rate", "min": 50, "max": 1000, "step": 25, "default": 300, "unit": "$/hr", "description": "Illustrative fully-loaded hourly cost." }
+      ],
+      "outputs": [
+        { "name": "total_hours", "label": "Total Review Hours", "formula": "num_differences * hours_per_difference", "precision": 0 },
+        { "name": "diligence_cost", "label": "Normalization Cost (Illustrative)", "formula": "num_differences * hours_per_difference * hourly_rate", "precision": 0, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Big-four differences", "description": "Inventory, R&D, PPE, and impairment all differ — the classic cross-border set.", "changes": [{ "name": "num_differences", "value": 4 }, { "name": "hours_per_difference", "value": 40 }] },
+        { "label": "Narrow gap", "description": "Revenue and leases already converged; only a couple of differences remain.", "changes": [{ "name": "num_differences", "value": 2 }] },
+        { "label": "Deep diligence", "description": "Heavy restatement work on a large target doubles the hours per difference.", "changes": [{ "name": "hours_per_difference", "value": 80 }] }
+      ],
+      "chart": { "sweep": "num_differences", "series": ["diligence_cost"], "xAxisLabel": "Live Framework Differences", "yAxisLabel": "Cost ($, Illustrative)", "samples": 10 }
+    }
+  },
+  {
+    "topicId": "cmv0a1yo8001u13ik3c2hir2o",
+    "conceptIndex": 1,
+    "spec": {
+      "kind": "formula",
+      "title": "Inventory: LIFO Ban and Reversal Rights",
+      "caption": "The same warehouse carries a different value under LIFO vs FIFO — and only IFRS lets a write-down come back.",
+      "insight": "IFRS prohibits LIFO (FIFO or weighted average only) and permits reversing inventory write-downs up to original cost when NRV recovers; U.S. GAAP allows LIFO for tax deferral but bans reversals. Switching frameworks is retrospective with disclosure.",
+      "params": [
+        { "name": "lifo_inventory", "label": "Inventory under LIFO (GAAP)", "min": 1, "max": 1000, "step": 1, "default": 80, "unit": "$M" },
+        { "name": "fifo_inventory", "label": "Inventory under FIFO (IFRS)", "min": 1, "max": 1000, "step": 1, "default": 100, "unit": "$M" },
+        { "name": "writedown", "label": "Prior NRV Write-Down", "min": 0, "max": 100, "step": 1, "default": 5, "unit": "$M" },
+        { "name": "recovery", "label": "NRV Recovery This Period", "min": 0, "max": 100, "step": 1, "default": 5, "unit": "$M" }
+      ],
+      "outputs": [
+        { "name": "gaap_inventory", "label": "GAAP Carrying Amount", "formula": "lifo_inventory", "precision": 0, "emphasis": true },
+        { "name": "ifrs_inventory", "label": "IFRS Carrying Amount", "formula": "fifo_inventory", "precision": 0, "emphasis": true },
+        { "name": "ifrs_reversal", "label": "IFRS Write-Down Reversal", "formula": "min(writedown, recovery)", "precision": 0 }
+      ],
+      "scenarios": [
+        { "label": "Textbook case", "description": "LIFO $80M vs FIFO $100M; a $5M write-down fully reverses under IFRS.", "changes": [{ "name": "lifo_inventory", "value": 80 }, { "name": "fifo_inventory", "value": 100 }, { "name": "writedown", "value": 5 }, { "name": "recovery", "value": 5 }] },
+        { "label": "Inflation widens the gap", "description": "Rising prices push FIFO far above LIFO's old costs.", "changes": [{ "name": "fifo_inventory", "value": 130 }] },
+        { "label": "Partial recovery", "description": "NRV recovers only $2M of the $5M write-down — IFRS reverses $2M, GAAP reverses $0.", "changes": [{ "name": "recovery", "value": 2 }] }
+      ],
+      "chart": { "sweep": "fifo_inventory", "series": ["gaap_inventory", "ifrs_inventory"], "xAxisLabel": "FIFO Inventory ($M)", "yAxisLabel": "Carrying Amount ($M)", "samples": 40 }
+    }
+  },
+  {
+    "topicId": "cmv0a1yo8001u13ik3c2hir2o",
+    "conceptIndex": 2,
+    "spec": {
+      "kind": "formula",
+      "title": "R&D: Expense It All (GAAP) vs Capitalize Development (IFRS)",
+      "caption": "Split the R&D spend into research and development to see the earnings and asset gap between frameworks.",
+      "insight": "U.S. GAAP expenses almost all R&D as incurred (narrow software exceptions aside). IFRS expenses research but capitalizes development once six criteria are met — feasibility, intent, ability to use/sell, future benefits, resources, reliable measurement — deferring expense into future amortization.",
+      "params": [
+        { "name": "total_rd", "label": "Total R&D Spend", "min": 1, "max": 1000, "step": 1, "default": 50, "unit": "$M" },
+        { "name": "dev_share_pct", "label": "Development Share", "min": 0, "max": 100, "step": 5, "default": 60, "unit": "%", "description": "Portion meeting IFRS development criteria (post-Phase II in the example)." },
+        { "name": "amort_years", "label": "Amortization Life", "min": 1, "max": 20, "step": 1, "default": 5, "unit": "years" }
+      ],
+      "outputs": [
+        { "name": "gaap_expense", "label": "Year-1 Expense under U.S. GAAP", "formula": "total_rd", "precision": 0, "emphasis": true },
+        { "name": "ifrs_capitalized", "label": "Capitalized under IFRS", "formula": "total_rd * dev_share_pct / 100", "precision": 0 },
+        { "name": "ifrs_year1_expense", "label": "Year-1 Expense under IFRS", "formula": "total_rd * (1 - dev_share_pct / 100) + total_rd * dev_share_pct / 100 / amort_years", "precision": 0, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Biotech example", "description": "$50M spend, 60% qualifying development: IFRS expenses $26M in year 1 vs GAAP's $50M.", "changes": [{ "name": "total_rd", "value": 50 }, { "name": "dev_share_pct", "value": 60 }, { "name": "amort_years", "value": 5 }] },
+        { "label": "All research", "description": "No qualifying development: IFRS and GAAP expense identically.", "changes": [{ "name": "dev_share_pct", "value": 0 }] },
+        { "label": "Mostly development", "description": "90% qualifying spend: IFRS year-1 expense collapses, amortization drag follows.", "changes": [{ "name": "dev_share_pct", "value": 90 }] }
+      ],
+      "chart": { "sweep": "amort_years", "series": ["ifrs_year1_expense"], "xAxisLabel": "Amortization Life (years)", "yAxisLabel": "Year-1 Expense ($M)", "samples": 20 }
+    }
+  },
+  {
+    "topicId": "cmv0a1yo8001u13ik3c2hir2o",
+    "conceptIndex": 3,
+    "spec": {
+      "kind": "formula",
+      "title": "Revaluation Model: Gains to OCI, Losses to Surplus First",
+      "caption": "U.S. GAAP holds PPE at cost forever; IFRS can carry it at fair value through equity — until the surplus runs out.",
+      "insight": "Under IFRS revaluation, increases are credited to OCI/revaluation surplus in equity, never net income. Decreases first reduce that surplus, then hit profit or loss. The model is optional but must be applied consistently to whole asset classes; U.S. GAAP prohibits it for PPE and intangibles.",
+      "params": [
+        { "name": "purchase_cost", "label": "Historical Cost", "min": 1, "max": 1000, "step": 1, "default": 10, "unit": "$M", "description": "e.g. land bought for $10M (no depreciation)." },
+        { "name": "fair_value", "label": "Current Fair Value", "min": 0, "max": 1000, "step": 1, "default": 15, "unit": "$M" },
+        { "name": "later_fair_value", "label": "Later Fair Value", "min": 0, "max": 1000, "step": 1, "default": 12, "unit": "$M" }
+      ],
+      "outputs": [
+        { "name": "gaap_carrying", "label": "Carrying under U.S. GAAP", "formula": "purchase_cost", "precision": 0, "emphasis": true },
+        { "name": "ifrs_carrying", "label": "Carrying under IFRS Revaluation", "formula": "fair_value", "precision": 0, "emphasis": true },
+        { "name": "pl_hit_on_decline", "label": "P&L Hit if Value Falls Later", "formula": "max(0, (fair_value - later_fair_value) - max(0, fair_value - purchase_cost))", "precision": 0 }
+      ],
+      "scenarios": [
+        { "label": "Land example", "description": "$10M cost rises to $15M: +$5M to OCI under IFRS; GAAP stays at $10M.", "changes": [{ "name": "purchase_cost", "value": 10 }, { "name": "fair_value", "value": 15 }, { "name": "later_fair_value", "value": 12 }] },
+        { "label": "Fall within surplus", "description": "Falls to $12M: the $3M decrease is absorbed by the $5M surplus, P&L untouched.", "changes": [{ "name": "later_fair_value", "value": 12 }] },
+        { "label": "Fall through cost", "description": "Falls to $8M: $7M decline exhausts the $5M surplus and $2M hits profit or loss.", "changes": [{ "name": "later_fair_value", "value": 8 }] }
+      ],
+      "chart": { "sweep": "fair_value", "series": ["gaap_carrying", "ifrs_carrying"], "xAxisLabel": "Fair Value ($M)", "yAxisLabel": "Carrying Amount ($M)", "samples": 40 }
+    }
+  },
+  {
+    "topicId": "cmv0a1yo8001u13ik3c2hir2o",
+    "conceptIndex": 4,
+    "spec": {
+      "kind": "formula",
+      "title": "Impairment: Two-Step GAAP Gate vs One-Step IFRS",
+      "caption": "U.S. GAAP first asks whether undiscounted cash flows recover the carrying amount; IFRS goes straight to recoverable amount.",
+      "insight": "GAAP's step-1 trigger uses undiscounted cash flows and its losses are irreversible. IFRS compares carrying amount to the higher of fair value and value in use in one step — and permits reversals (except goodwill) when recoverable amount rises again.",
+      "params": [
+        { "name": "carrying", "label": "Carrying Amount", "min": 1, "max": 1000, "step": 1, "default": 100, "unit": "$M" },
+        { "name": "undiscounted_cf", "label": "Undiscounted Future Cash Flows", "min": 0, "max": 1000, "step": 1, "default": 90, "unit": "$M", "description": "GAAP recoverability test (step 1)." },
+        { "name": "fair_value", "label": "Fair Value", "min": 0, "max": 1000, "step": 1, "default": 80, "unit": "$M" },
+        { "name": "value_in_use", "label": "Value in Use (Discounted)", "min": 0, "max": 1000, "step": 1, "default": 85, "unit": "$M", "description": "IFRS recoverable amount uses the higher of FV and VIU." },
+        { "name": "recovered_amount", "label": "Later Recoverable Amount", "min": 0, "max": 1000, "step": 1, "default": 95, "unit": "$M" }
+      ],
+      "outputs": [
+        { "name": "gaap_loss", "label": "U.S. GAAP Impairment Loss", "formula": "min(1, max(0, (carrying - undiscounted_cf) / max(1, abs(carrying - undiscounted_cf)))) * max(0, carrying - fair_value)", "precision": 0, "emphasis": true },
+        { "name": "ifrs_loss", "label": "IFRS Impairment Loss", "formula": "max(0, carrying - max(fair_value, value_in_use))", "precision": 0, "emphasis": true },
+        { "name": "ifrs_reversal_capacity", "label": "IFRS Reversal Available Later", "formula": "min(max(0, carrying - max(fair_value, value_in_use)), max(0, recovered_amount - max(fair_value, value_in_use)))", "precision": 0 }
+      ],
+      "scenarios": [
+        { "label": "Textbook example", "description": "Carrying $100M, undiscounted CF $90M, FV $80M, VIU $85M: GAAP loses $20M, IFRS $15M.", "changes": [{ "name": "carrying", "value": 100 }, { "name": "undiscounted_cf", "value": 90 }, { "name": "fair_value", "value": 80 }, { "name": "value_in_use", "value": 85 }] },
+        { "label": "GAAP gate passes", "description": "Undiscounted CF of $110M: GAAP records nothing, IFRS still impairs to $85M recoverable.", "changes": [{ "name": "undiscounted_cf", "value": 110 }] },
+        { "label": "Conditions improve", "description": "Recoverable amount rises to $95M: IFRS can reverse up to $10M; GAAP reverses $0.", "changes": [{ "name": "recovered_amount", "value": 95 }] }
+      ],
+      "chart": { "sweep": "fair_value", "series": ["gaap_loss", "ifrs_loss"], "xAxisLabel": "Fair Value ($M)", "yAxisLabel": "Impairment Loss ($M)", "samples": 40 }
+    }
+  }
+]

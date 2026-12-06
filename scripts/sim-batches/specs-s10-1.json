@@ -1,0 +1,128 @@
+[
+ {
+  "topicId": "cmw9m40x600oqxj9nioh3akv0",
+  "conceptIndex": 0,
+  "spec": {
+   "kind": "formula",
+   "title": "CAPM: Required Return from Beta",
+   "caption": "Build the required return from the risk-free rate plus beta times the market risk premium. Swing beta to see how systematic risk is priced.",
+   "insight": "CAPM prices only systematic risk: the required return starts at the risk-free rate and adds beta times the market risk premium, so a beta of 1 earns exactly the market return.",
+   "params": [
+    { "name": "rf", "label": "Risk-Free Rate", "min": 1, "max": 7, "step": 0.25, "default": 4, "unit": "%" },
+    { "name": "beta", "label": "Beta", "min": 0.2, "max": 2.5, "step": 0.05, "default": 1.2 },
+    { "name": "market_return", "label": "Expected Market Return", "min": 7, "max": 16, "step": 0.25, "default": 10, "unit": "%" }
+   ],
+   "outputs": [
+    { "name": "mrp", "label": "Market Risk Premium", "formula": "market_return - rf", "precision": 2 },
+    { "name": "required_return", "label": "Required Return (CAPM)", "formula": "rf + beta * (market_return - rf)", "precision": 2, "emphasis": true },
+    { "name": "beta_premium", "label": "Beta's Risk Compensation", "formula": "beta * (market_return - rf)", "precision": 2 }
+   ],
+   "chart": { "sweep": "beta", "series": ["required_return"], "xAxisLabel": "Beta", "yAxisLabel": "Required Return (%)" }
+  }
+ },
+ {
+  "topicId": "cmw9m40x600oqxj9nioh3akv0",
+  "conceptIndex": 1,
+  "spec": {
+   "kind": "formula",
+   "title": "The Security Market Line",
+   "caption": "The SML plots required return against beta: the intercept is the risk-free rate and the slope is the market risk premium. Compare a stock's expected return to the line.",
+   "insight": "The SML's y-intercept is the risk-free rate and its slope is the market risk premium; steeper slopes mean more risk-averse investors, and a correctly priced asset sits exactly on the line.",
+   "params": [
+    { "name": "rf", "label": "Risk-Free Rate", "min": 1, "max": 7, "step": 0.25, "default": 4, "unit": "%" },
+    { "name": "beta", "label": "Beta", "min": 0.2, "max": 2.5, "step": 0.05, "default": 1.2 },
+    { "name": "market_return", "label": "Expected Market Return", "min": 7, "max": 16, "step": 0.25, "default": 10, "unit": "%" },
+    { "name": "expected_return", "label": "Asset's Expected Return", "min": 0, "max": 25, "step": 0.25, "default": 11, "unit": "%" }
+   ],
+   "outputs": [
+    { "name": "required_return", "label": "SML Required Return", "formula": "rf + beta * (market_return - rf)", "precision": 2, "emphasis": true },
+    { "name": "realized_line", "label": "Expected Return (flat line)", "formula": "expected_return", "precision": 2 },
+    { "name": "alpha", "label": "Alpha (Expected - Required)", "formula": "expected_return - (rf + beta * (market_return - rf))", "precision": 2 }
+   ],
+   "chart": { "sweep": "beta", "series": ["required_return", "realized_line"], "xAxisLabel": "Beta (Systematic Risk)", "yAxisLabel": "Return (%)" }
+  }
+ },
+ {
+  "topicId": "cmw9m40x600oqxj9nioh3akv0",
+  "conceptIndex": 2,
+  "spec": {
+   "kind": "scenario",
+   "title": "SML vs. CML: Which Pricing Line Applies?",
+   "caption": "Compare the return implied by beta on the SML with the return implied by total volatility on the CML. The two lines only agree for a fully diversified portfolio.",
+   "insight": "The CML prices total risk with standard deviation and applies only to efficient, fully diversified portfolios; every individual asset is priced on the SML with beta.",
+   "params": [
+    { "name": "rf", "label": "Risk-Free Rate", "min": 1, "max": 7, "step": 0.25, "default": 4, "unit": "%" },
+    { "name": "market_return", "label": "Expected Market Return", "min": 7, "max": 16, "step": 0.25, "default": 10, "unit": "%" },
+    { "name": "market_std", "label": "Market Standard Deviation", "min": 10, "max": 30, "step": 1, "default": 18, "unit": "%" },
+    { "name": "std_dev", "label": "Asset Standard Deviation", "min": 10, "max": 45, "step": 1, "default": 30, "unit": "%" },
+    { "name": "beta", "label": "Asset Beta", "min": 0.4, "max": 2.2, "step": 0.05, "default": 1.2 }
+   ],
+   "outputs": [
+    { "name": "sml_required", "label": "SML Return (Beta-Based)", "formula": "rf + beta * (market_return - rf)", "precision": 2, "emphasis": true },
+    { "name": "cml_return", "label": "CML Return (Std-Dev Based)", "formula": "rf + (market_return - rf) * (std_dev / market_std)", "precision": 2 },
+    { "name": "line_gap", "label": "SML minus CML", "formula": "beta * (market_return - rf) - (market_return - rf) * (std_dev / market_std)", "precision": 2 }
+   ],
+   "scenarios": [
+    { "label": "Efficient market portfolio", "description": "A fully diversified index fund: beta is 1 and total volatility equals the market's, so the CML and SML give the same required return.", "changes": [{ "name": "beta", "value": 1 }, { "name": "std_dev", "value": 18 }, { "name": "market_std", "value": 18 }] },
+    { "label": "Individual aggressive stock", "description": "A single high-beta stock with extra diversifiable volatility. Pricing it on the CML would penalize risk that diversification removes; the SML uses beta only.", "changes": [{ "name": "beta", "value": 1.8 }, { "name": "std_dev", "value": 40 }] },
+    { "label": "Individual defensive stock", "description": "A low-beta staple stock. Its total volatility overstates its systematic risk, so the CML would demand too much return.", "changes": [{ "name": "beta", "value": 0.6 }, { "name": "std_dev", "value": 28 }] },
+    { "label": "The CML-for-stocks trap", "description": "A candidate evaluates one stock using a chart with standard deviation on the x-axis. Individual stocks are not efficient portfolios, so this line is the wrong tool.", "changes": [{ "name": "beta", "value": 1.1 }, { "name": "std_dev", "value": 45 }, { "name": "market_std", "value": 15 }] }
+   ],
+   "chart": { "sweep": "std_dev", "series": ["sml_required", "cml_return"], "xAxisLabel": "Asset Standard Deviation (%)", "yAxisLabel": "Required Return (%)" }
+  }
+ },
+ {
+  "topicId": "cmw9m40x600oqxj9nioh3akv0",
+  "conceptIndex": 3,
+  "spec": {
+   "kind": "formula",
+   "title": "Valuation Against the SML: Alpha",
+   "caption": "A stock's expected return can sit above, on, or below the SML. The vertical distance from the line is alpha, the mispricing signal.",
+   "insight": "Plotting above the SML means the asset offers more return than its beta justifies and is undervalued; below the line it is overvalued; on the line it is fairly priced.",
+   "params": [
+    { "name": "rf", "label": "Risk-Free Rate", "min": 1, "max": 7, "step": 0.25, "default": 4, "unit": "%" },
+    { "name": "beta", "label": "Beta", "min": 0.2, "max": 2.5, "step": 0.05, "default": 1.2 },
+    { "name": "market_return", "label": "Expected Market Return", "min": 7, "max": 16, "step": 0.25, "default": 10, "unit": "%" },
+    { "name": "expected_return", "label": "Asset's Expected Return", "min": 0, "max": 25, "step": 0.25, "default": 13, "unit": "%" }
+   ],
+   "outputs": [
+    { "name": "required_return", "label": "Fair Required Return", "formula": "rf + beta * (market_return - rf)", "precision": 2 },
+    { "name": "alpha", "label": "Alpha (Mispricing)", "formula": "expected_return - (rf + beta * (market_return - rf))", "precision": 2, "emphasis": true }
+   ],
+   "scenarios": [
+    { "label": "Undervalued (above the SML)", "description": "The stock's expected return exceeds the CAPM requirement, so it offers a bargain return for its systematic risk.", "changes": [{ "name": "expected_return", "value": 16 }, { "name": "beta", "value": 1.2 }] },
+    { "label": "Fairly priced (on the SML)", "description": "Expected return exactly equals the required return, so alpha is zero and the asset is correctly priced.", "changes": [{ "name": "expected_return", "value": 11.2 }, { "name": "beta", "value": 1.2 }, { "name": "market_return", "value": 10 }] },
+    { "label": "Overvalued (below the SML)", "description": "The stock's expected return falls short of what its beta demands, so it is too expensive for the risk taken.", "changes": [{ "name": "expected_return", "value": 7 }, { "name": "beta", "value": 1.6 }] }
+   ],
+   "chart": { "sweep": "beta", "series": ["required_return"], "xAxisLabel": "Beta", "yAxisLabel": "Return (%)" }
+  }
+ },
+ {
+  "topicId": "cmv0a2x9i00ao13ik48x61xvm",
+  "conceptIndex": 0,
+  "spec": {
+   "kind": "scenario",
+   "title": "COSO's Five Components: The Weakest Link",
+   "caption": "Score each of the five COSO components and watch the overall control system get capped by its weakest one.",
+   "insight": "COSO is a chain, not a checklist: if any one of the five components is missing or broken, overall internal control fails regardless of how strong the others look.",
+   "params": [
+    { "name": "control_environment", "label": "Control Environment", "min": 0, "max": 100, "step": 5, "default": 75 },
+    { "name": "risk_assessment", "label": "Risk Assessment", "min": 0, "max": 100, "step": 5, "default": 70 },
+    { "name": "control_activities", "label": "Control Activities", "min": 0, "max": 100, "step": 5, "default": 80 },
+    { "name": "info_comm", "label": "Information & Communication", "min": 0, "max": 100, "step": 5, "default": 70 },
+    { "name": "monitoring", "label": "Monitoring Activities", "min": 0, "max": 100, "step": 5, "default": 65 }
+   ],
+   "outputs": [
+    { "name": "weakest_link", "label": "Weakest Component Score", "formula": "min(control_environment, risk_assessment, control_activities, info_comm, monitoring)", "precision": 0, "emphasis": true },
+    { "name": "average_score", "label": "Average Component Score", "formula": "(control_environment + risk_assessment + control_activities + info_comm + monitoring) / 5", "precision": 0 }
+   ],
+   "scenarios": [
+    { "label": "Balanced and strong (CRIME complete)", "description": "All five components are present and functioning, so the control system holds together end to end.", "changes": [{ "name": "control_environment", "value": 85 }, { "name": "risk_assessment", "value": 85 }, { "name": "control_activities", "value": 85 }, { "name": "info_comm", "value": 85 }, { "name": "monitoring", "value": 85 }] },
+    { "label": "Strong controls on a toxic culture", "description": "Control activities look robust, but the control environment is broken. The average stays high while the weakest link exposes the real problem.", "changes": [{ "name": "control_environment", "value": 15 }, { "name": "risk_assessment", "value": 80 }, { "name": "control_activities", "value": 90 }, { "name": "info_comm", "value": 80 }, { "name": "monitoring", "value": 75 }] },
+    { "label": "No monitoring", "description": "Controls are designed and communicated, but nobody checks whether they still work. Monitoring is the missing component.", "changes": [{ "name": "control_environment", "value": 80 }, { "name": "risk_assessment", "value": 75 }, { "name": "control_activities", "value": 80 }, { "name": "info_comm", "value": 75 }, { "name": "monitoring", "value": 10 }] },
+    { "label": "No risk assessment", "description": "Management operates controls without identifying what could go wrong, so effort is aimed at the wrong risks.", "changes": [{ "name": "control_environment", "value": 80 }, { "name": "risk_assessment", "value": 10 }, { "name": "control_activities", "value": 85 }, { "name": "info_comm", "value": 80 }, { "name": "monitoring", "value": 80 }] }
+   ],
+   "chart": { "sweep": "control_environment", "series": ["weakest_link", "average_score"], "xAxisLabel": "Control Environment Score", "yAxisLabel": "Score (0-100)" }
+  }
+ }
+]

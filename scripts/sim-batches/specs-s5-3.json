@@ -1,0 +1,98 @@
+[
+ {
+  "topicId": "cmw9m3xnw00nuxj9n7ew5g5v8",
+  "conceptIndex": 0,
+  "spec": {
+   "kind": "formula",
+   "title": "Business Impact Analysis: Cost of Downtime",
+   "caption": "Estimate how much a critical function's outage costs per hour and how that loss compares with the investment needed to recover it.",
+   "insight": "The Business Impact Analysis ranks functions by the financial and operational damage of disruption. That damage accrues with every hour down, which is why the BIA drives where recovery spending goes first.",
+   "params": [
+    { "name": "hourly_impact", "label": "Financial Impact per Hour Down", "min": 1000, "max": 500000, "step": 1000, "default": 50000, "unit": "$" },
+    { "name": "downtime_hours", "label": "Hours of Disruption", "min": 1, "max": 72, "step": 1, "default": 12, "unit": "hours" },
+    { "name": "recovery_investment", "label": "Recovery Capability Investment", "min": 0, "max": 2000000, "step": 10000, "default": 100000, "unit": "$" }
+   ],
+   "outputs": [
+    { "name": "disruption_cost", "label": "Cost of the Disruption", "formula": "hourly_impact * downtime_hours", "precision": 0, "emphasis": true },
+    { "name": "total_cost", "label": "Disruption plus Recovery Spend", "formula": "disruption_cost + recovery_investment", "precision": 0 },
+    { "name": "investment_share", "label": "Recovery Spend as % of Total", "formula": "recovery_investment / total_cost * 100", "precision": 1 }
+   ],
+   "chart": { "sweep": "downtime_hours", "series": ["disruption_cost"], "xAxisLabel": "Hours of Disruption", "yAxisLabel": "Cost of Disruption ($)" }
+  }
+ },
+ {
+  "topicId": "cmw9m3xnw00nuxj9n7ew5g5v8",
+  "conceptIndex": 1,
+  "spec": {
+   "kind": "formula",
+   "title": "MTD, RTO, RPO: RTO Must Beat MTD",
+   "caption": "Push the recovery time objective past the maximum tolerable downtime and watch the buffer turn negative. RPO separately measures acceptable data loss.",
+   "insight": "MTD is how long the business survives a function outage; RTO is the operational target for restoring it. RTO must always be shorter than MTD, or irreversible damage arrives before recovery finishes. RPO caps data loss and is a separate backup decision.",
+   "params": [
+    { "name": "mtd", "label": "Maximum Tolerable Downtime", "min": 1, "max": 72, "step": 1, "default": 24, "unit": "hours" },
+    { "name": "rto", "label": "Recovery Time Objective", "min": 1, "max": 72, "step": 1, "default": 12, "unit": "hours" },
+    { "name": "rpo", "label": "Recovery Point Objective", "min": 0, "max": 24, "step": 1, "default": 4, "unit": "hours" }
+   ],
+   "outputs": [
+    { "name": "recovery_buffer", "label": "Buffer Before Irreversible Damage", "formula": "mtd - rto", "precision": 0, "emphasis": true },
+    { "name": "buffer_pct", "label": "Buffer as % of MTD", "formula": "recovery_buffer / mtd * 100", "precision": 0 },
+    { "name": "data_loss_share", "label": "RPO Data Loss as % of MTD", "formula": "rpo / mtd * 100", "precision": 0 }
+   ],
+   "chart": { "sweep": "rto", "series": ["recovery_buffer"], "xAxisLabel": "RTO (hours)", "yAxisLabel": "Buffer vs. MTD (hours)" }
+  }
+ },
+ {
+  "topicId": "cmw9m3xnw00nuxj9n7ew5g5v8",
+  "conceptIndex": 2,
+  "spec": {
+   "kind": "scenario",
+   "title": "Alternate Sites: Buying Recovery Speed",
+   "caption": "Compare hot, warm, cold, reciprocal, and mobile sites on monthly readiness cost, recovery time, and whether recovery fits inside the tolerable downtime.",
+   "insight": "Recovery speed costs money: a hot site is ready in hours, a cold site takes weeks. Reciprocal agreements are the cheapest and least reliable because a regional disaster hits the partner too, and they will protect themselves first.",
+   "params": [
+    { "name": "monthly_cost", "label": "Monthly Readiness Cost", "min": 0, "max": 50000, "step": 500, "default": 8000, "unit": "$" },
+    { "name": "recovery_hours", "label": "Time to Resume Operations", "min": 0.5, "max": 720, "step": 0.5, "default": 24, "unit": "hours" },
+    { "name": "mtd_hours", "label": "Maximum Tolerable Downtime", "min": 1, "max": 72, "step": 1, "default": 24, "unit": "hours" }
+   ],
+   "outputs": [
+    { "name": "annual_cost", "label": "Annual Readiness Cost", "formula": "monthly_cost * 12", "precision": 0, "emphasis": true },
+    { "name": "downtime_gap", "label": "Hours Beyond Tolerance", "formula": "max(0, recovery_hours - mtd_hours)", "precision": 1 }
+   ],
+   "scenarios": [
+    { "label": "Hot site", "description": "Fully equipped with live data mirroring; ready within about an hour, at the highest monthly cost.", "changes": [{ "name": "monthly_cost", "value": 25000 }, { "name": "recovery_hours", "value": 1 }] },
+    { "label": "Warm site", "description": "Hardware and connectivity are in place but data must be restored, so recovery takes about a day.", "changes": [{ "name": "monthly_cost", "value": 8000 }, { "name": "recovery_hours", "value": 24 }] },
+    { "label": "Cold site", "description": "An empty powered space with no equipment; recovery stretches into weeks and exceeds a 24-hour tolerance.", "changes": [{ "name": "monthly_cost", "value": 1500 }, { "name": "recovery_hours", "value": 240 }] },
+    { "label": "Reciprocal agreement", "description": "A partner promises space at very low cost, but a regional disaster hits both firms and the partner prioritizes itself.", "changes": [{ "name": "monthly_cost", "value": 500 }, { "name": "recovery_hours", "value": 72 }] },
+    { "label": "Mobile site", "description": "A trailer with equipment arrives on site, restoring field or retail operations in a few days.", "changes": [{ "name": "monthly_cost", "value": 6000 }, { "name": "recovery_hours", "value": 48 }] }
+   ],
+   "chart": { "sweep": "monthly_cost", "series": ["annual_cost"], "xAxisLabel": "Monthly Readiness Cost ($)", "yAxisLabel": "Annual Cost ($)" }
+  }
+ },
+ {
+  "topicId": "cmw9m3xnw00nuxj9n7ew5g5v8",
+  "conceptIndex": 3,
+  "spec": {
+   "kind": "scenario",
+   "title": "BCP Testing: Fidelity Costs Labor",
+   "caption": "Compare checklist reviews, tabletop exercises, parallel tests, and full interruptions by staff hours, scope, and labor cost.",
+   "insight": "Testing moves from low-disruption plan reviews to high-disruption full interruptions. A plan that is never tested is only a hypothesis, but the most realistic tests are also the riskiest and are rarely run during business hours.",
+   "params": [
+    { "name": "staff_hours", "label": "Staff Hours per Test", "min": 4, "max": 400, "step": 4, "default": 60, "unit": "hours" },
+    { "name": "hourly_rate", "label": "Loaded Labor Rate", "min": 40, "max": 250, "step": 5, "default": 90, "unit": "$/hour" },
+    { "name": "systems_in_scope", "label": "Systems in Scope", "min": 1, "max": 20, "step": 1, "default": 3, "unit": "systems" }
+   ],
+   "outputs": [
+    { "name": "labor_cost", "label": "Testing Labor Cost", "formula": "staff_hours * hourly_rate", "precision": 0, "emphasis": true },
+    { "name": "cost_per_system", "label": "Labor Cost per System", "formula": "labor_cost / systems_in_scope", "precision": 0 },
+    { "name": "person_days", "label": "Staff Days Consumed", "formula": "staff_hours / 8", "precision": 1 }
+   ],
+   "scenarios": [
+    { "label": "Checklist review", "description": "Managers read the plan and verify contacts. Cheap and minimally disruptive, but it proves nothing about recovery.", "changes": [{ "name": "staff_hours", "value": 8 }, { "name": "systems_in_scope", "value": 1 }] },
+    { "label": "Tabletop exercise", "description": "Key personnel walk through a simulated disaster verbally, testing decisions and handoffs without touching systems.", "changes": [{ "name": "staff_hours", "value": 40 }, { "name": "systems_in_scope", "value": 2 }] },
+    { "label": "Parallel test", "description": "Backup systems run alongside production, proving they work without shutting anything down.", "changes": [{ "name": "staff_hours", "value": 120 }, { "name": "systems_in_scope", "value": 4 }] },
+    { "label": "Full interruption", "description": "Primary systems are shut down and the business runs on backups. Highest fidelity, highest risk, highest labor cost.", "changes": [{ "name": "staff_hours", "value": 200 }, { "name": "systems_in_scope", "value": 6 }] }
+   ],
+   "chart": { "sweep": "staff_hours", "series": ["labor_cost"], "xAxisLabel": "Staff Hours per Test", "yAxisLabel": "Labor Cost ($)" }
+  }
+ }
+]

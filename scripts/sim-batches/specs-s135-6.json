@@ -1,0 +1,105 @@
+[
+  {
+    "topicId": "cmw9m3goc00jixj9n53anjg6j",
+    "conceptIndex": 5,
+    "spec": {
+      "kind": "scenario",
+      "title": "Sensitivity vs. Scenario vs. Simulation",
+      "caption": "One-year illustration of the three methods: a single changed input, a coherent multi-variable story, and a distribution summary from thousands of randomly drawn outcomes.",
+      "insight": "Sensitivity changes one variable at a time, scenario analysis changes several together in discrete stories, and simulation changes many randomly per probability distributions to produce thousands of outcomes.",
+      "params": [
+        { "name": "annual_cf", "label": "Annual Net Cash Flow (year 1)", "min": 0, "max": 1000000, "step": 10000, "default": 300000, "unit": "$" },
+        { "name": "initial_inv", "label": "Initial Investment", "min": 100000, "max": 3000000, "step": 50000, "default": 1000000, "unit": "$" },
+        { "name": "discount_pct", "label": "Discount Rate", "min": 1, "max": 30, "step": 1, "default": 10, "unit": "%" },
+        { "name": "salvage", "label": "Salvage Value (year 1)", "min": 0, "max": 500000, "step": 10000, "default": 200000, "unit": "$" }
+      ],
+      "outputs": [
+        { "name": "npv_1yr", "label": "One-Year NPV ($)", "formula": "-initial_inv + (annual_cf + salvage) / (1 + discount_pct / 100)", "precision": 0, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Sensitivity: one variable", "description": "Only sales volume falls 10%, so annual cash flow drops to $270,000 while discount rate and salvage stay at base values.", "changes": [{ "name": "annual_cf", "value": 270000 }, { "name": "discount_pct", "value": 10 }, { "name": "salvage", "value": 200000 }] },
+        { "label": "Scenario: recession story", "description": "Several variables move together: cash flow falls to $220,000, the discount rate rises to 12% on tighter credit, and salvage drops to $100,000.", "changes": [{ "name": "annual_cf", "value": 220000 }, { "name": "discount_pct", "value": 12 }, { "name": "salvage", "value": 100000 }] },
+        { "label": "Simulation: median outcome", "description": "Thousands of random draws from input distributions produce a full outcome distribution; this case shows a median-like draw, not the whole distribution.", "changes": [{ "name": "annual_cf", "value": 310000 }, { "name": "discount_pct", "value": 10 }, { "name": "salvage", "value": 180000 }] }
+      ],
+      "chart": { "sweep": "annual_cf", "series": ["npv_1yr"], "xAxisLabel": "Annual Net Cash Flow ($)", "yAxisLabel": "One-Year NPV ($)" }
+    }
+  },
+  {
+    "topicId": "cmw9m3goc00jixj9n53anjg6j",
+    "conceptIndex": 6,
+    "spec": {
+      "kind": "scenario",
+      "title": "Using Sensitivity Results to Manage Risk",
+      "caption": "A positive base NPV is not sufficient if a plausible downside threatens distress. Price the mitigation — contracts, hedges, or phased investment — against the downside it prevents.",
+      "insight": "Sensitivity identifies critical drivers: hedge or contract volatile inputs, use phased or pilot investment when demand is the sensitive driver, and post-audit actuals against scenarios to improve future forecasts.",
+      "params": [
+        { "name": "base_npv", "label": "Base-Case NPV", "min": 0, "max": 2000000, "step": 50000, "default": 250000, "unit": "$" },
+        { "name": "downside_npv", "label": "Downside-Scenario NPV", "min": -1000000, "max": 1000000, "step": 50000, "default": -300000, "unit": "$" },
+        { "name": "mitigation_cost", "label": "Mitigation Cost (contract/hedge/phasing)", "min": 0, "max": 500000, "step": 10000, "default": 40000, "unit": "$" },
+        { "name": "downside_after_mitigation", "label": "Downside NPV After Mitigation", "min": -1000000, "max": 1000000, "step": 50000, "default": -50000, "unit": "$" }
+      ],
+      "outputs": [
+        { "name": "base_to_downside_gap", "label": "Base minus Downside NPV ($)", "formula": "base_npv - downside_npv", "precision": 0 },
+        { "name": "mitigation_net_benefit", "label": "Mitigation Net Benefit in Downside ($)", "formula": "(downside_after_mitigation - mitigation_cost) - downside_npv", "precision": 0, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Approve on base case only", "description": "The trap: base NPV is positive so the project is approved with no mitigation, ignoring a plausible downside of -$300,000.", "changes": [{ "name": "mitigation_cost", "value": 0 }, { "name": "downside_after_mitigation", "value": -300000 }] },
+        { "label": "Contract or hedge the driver", "description": "A supplier contract or hedge costing $40,000 improves the downside NPV to -$50,000, a large net benefit when the downside occurs.", "changes": [{ "name": "mitigation_cost", "value": 40000 }, { "name": "downside_after_mitigation", "value": -50000 }] },
+        { "label": "Phased investment gate", "description": "Piloting and phasing the launch costs $20,000 but limits downside exposure, turning the mitigated downside NPV positive.", "changes": [{ "name": "mitigation_cost", "value": 20000 }, { "name": "downside_after_mitigation", "value": 50000 }] }
+      ],
+      "chart": { "sweep": "mitigation_cost", "series": ["mitigation_net_benefit"], "xAxisLabel": "Mitigation Cost ($)", "yAxisLabel": "Net Benefit in Downside ($)" }
+    }
+  },
+  {
+    "topicId": "cmw9m3goc00jixj9n53anjg6j",
+    "conceptIndex": 7,
+    "spec": {
+      "kind": "scenario",
+      "title": "Why the CMA Tests NPV Uncertainty",
+      "caption": "Capital budgeting is not just arithmetic. Hold the base NPV fixed and vary how plausible and how damaging the downside is.",
+      "insight": "A common trap is approving a project because the base case is positive while ignoring a very plausible downside with a large negative NPV. Candidates must evaluate risk and interpret uncertainty, not just compute a point estimate.",
+      "params": [
+        { "name": "base_npv", "label": "Base-Case NPV", "min": 0, "max": 2000000, "step": 50000, "default": 300000, "unit": "$" },
+        { "name": "downside_npv", "label": "Plausible Downside NPV", "min": -1500000, "max": 500000, "step": 50000, "default": -400000, "unit": "$" },
+        { "name": "downside_prob_pct", "label": "Downside Probability (%)", "min": 0, "max": 100, "step": 5, "default": 30, "unit": "%" }
+      ],
+      "outputs": [
+        { "name": "downside_gap", "label": "Base minus Downside NPV ($)", "formula": "base_npv - downside_npv", "precision": 0, "emphasis": true },
+        { "name": "weighted_downside", "label": "Probability-Weighted Downside ($)", "formula": "downside_npv * downside_prob_pct / 100", "precision": 0, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Plausible downside ignored", "description": "Base NPV is +$300,000, but a -$400,000 downside is 30% likely — approving on the base case alone ignores a material weighted drag.", "changes": [{ "name": "downside_prob_pct", "value": 30 }] },
+        { "label": "Remote downside", "description": "The same downside is only 5% likely, so the weighted drag is small and the positive base case carries more weight.", "changes": [{ "name": "downside_prob_pct", "value": 5 }] },
+        { "label": "Downside more likely than not", "description": "At 60% probability the downside dominates the weighted outcome despite the positive base-case NPV.", "changes": [{ "name": "downside_prob_pct", "value": 60 }] }
+      ],
+      "chart": { "sweep": "downside_prob_pct", "series": ["weighted_downside"], "xAxisLabel": "Downside Probability (%)", "yAxisLabel": "Probability-Weighted Downside ($)" }
+    }
+  },
+  {
+    "topicId": "cmw9m3goc00jixj9n53anjg6j",
+    "conceptIndex": 8,
+    "spec": {
+      "kind": "scenario",
+      "title": "Connecting NPV Stress Tests to Related Topics",
+      "caption": "One set of stressed cash flows, read through several lenses: NPV robustness, payback deterioration, and the case for real options such as deferral or abandonment.",
+      "insight": "Scenario changes can also move IRR, but NPV remains the primary decision measure; stress can show payback deteriorating quickly, and high sensitivity may justify real options like expansion, abandonment, or deferral.",
+      "params": [
+        { "name": "annual_cf", "label": "Annual Net Cash Flow", "min": 10000, "max": 1000000, "step": 10000, "default": 300000, "unit": "$" },
+        { "name": "initial_inv", "label": "Initial Investment", "min": 100000, "max": 3000000, "step": 50000, "default": 1000000, "unit": "$" },
+        { "name": "discount_pct", "label": "Discount Rate", "min": 1, "max": 30, "step": 1, "default": 10, "unit": "%" },
+        { "name": "life_years", "label": "Project Life", "min": 1, "max": 10, "step": 1, "default": 5, "unit": "years" }
+      ],
+      "outputs": [
+        { "name": "npv", "label": "NPV ($)", "formula": "-initial_inv + annual_cf * (1 - pow(1 + discount_pct / 100, 0 - life_years)) / (discount_pct / 100)", "precision": 0, "emphasis": true },
+        { "name": "payback", "label": "Simple Payback (years)", "formula": "initial_inv / annual_cf", "precision": 2, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Base NPV test", "description": "Most-likely cash flows: NPV is positive and payback is about 3.3 years on a 5-year life.", "changes": [{ "name": "annual_cf", "value": 300000 }, { "name": "discount_pct", "value": 10 }, { "name": "initial_inv", "value": 1000000 }] },
+        { "label": "Payback deteriorates under stress", "description": "Weaker cash flow of $200,000 pushes simple payback to 5 years — the full project life — while NPV turns negative.", "changes": [{ "name": "annual_cf", "value": 200000 }] },
+        { "label": "Deferral option case", "description": "Thin stressed cash flows argue for deferring or staging the investment: the option to wait or abandon has value that a single NPV misses.", "changes": [{ "name": "annual_cf", "value": 150000 }, { "name": "initial_inv", "value": 800000 }] },
+        { "label": "Inflation case", "description": "Higher cash flows of $350,000 meet a 14% discount rate; NPV stays positive but the margin over the hurdle narrows.", "changes": [{ "name": "annual_cf", "value": 350000 }, { "name": "discount_pct", "value": 14 }, { "name": "initial_inv", "value": 1000000 }] }
+      ],
+      "chart": { "sweep": "annual_cf", "series": ["npv"], "xAxisLabel": "Annual Net Cash Flow ($)", "yAxisLabel": "NPV ($)" }
+    }
+  }
+]

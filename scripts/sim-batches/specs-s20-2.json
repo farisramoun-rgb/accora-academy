@@ -1,0 +1,147 @@
+[
+  {
+    "topicId": "cmv0a2qiu008w13ikai7nde8u",
+    "conceptIndex": 0,
+    "spec": {
+      "kind": "formula",
+      "title": "Contribution Approach vs. Traditional Income Statement",
+      "caption": "Both formats reach the same net income, but the contribution layout separates variable from fixed costs and highlights contribution margin.",
+      "insight": "The traditional statement groups costs by function for external readers; the contribution approach groups them by behavior so managers can see contribution margin, the CM ratio, and operating leverage.",
+      "params": [
+        { "name": "sales", "label": "Sales Revenue", "min": 10000, "max": 1000000, "step": 5000, "default": 200000, "unit": "$" },
+        { "name": "variable_cogs", "label": "Variable Cost of Goods Sold", "min": 0, "max": 600000, "step": 5000, "default": 80000, "unit": "$" },
+        { "name": "variable_selling", "label": "Variable Selling & Admin", "min": 0, "max": 200000, "step": 1000, "default": 20000, "unit": "$" },
+        { "name": "fixed_mfg", "label": "Fixed Manufacturing Costs", "min": 0, "max": 300000, "step": 5000, "default": 50000, "unit": "$" },
+        { "name": "fixed_selling", "label": "Fixed Selling & Admin", "min": 0, "max": 200000, "step": 5000, "default": 30000, "unit": "$" }
+      ],
+      "outputs": [
+        { "name": "contribution_margin", "label": "Contribution Margin", "formula": "sales - variable_cogs - variable_selling", "precision": 0, "emphasis": true },
+        { "name": "cm_ratio", "label": "Contribution Margin Ratio", "formula": "(sales - variable_cogs - variable_selling) / sales * 100", "precision": 1 },
+        { "name": "net_income", "label": "Net Income (Either Format)", "formula": "sales - variable_cogs - variable_selling - fixed_mfg - fixed_selling", "precision": 0 }
+      ],
+      "chart": { "sweep": "sales", "series": ["contribution_margin", "net_income"], "xAxisLabel": "Sales Revenue ($)", "yAxisLabel": "Dollars ($)" }
+    }
+  },
+  {
+    "topicId": "cmv0a2qiu008w13ikai7nde8u",
+    "conceptIndex": 1,
+    "spec": {
+      "kind": "formula",
+      "title": "Segment Margin vs. Allocated Net Income",
+      "caption": "Traceable fixed costs belong to the segment; allocated common costs continue even if the segment disappears.",
+      "insight": "Only traceable fixed costs belong in a keep-or-drop analysis. Allocated common costs can turn a positive segment margin into a reported loss and fool managers into dropping a contributor.",
+      "params": [
+        { "name": "segment_sales", "label": "Segment Sales", "min": 10000, "max": 1000000, "step": 5000, "default": 300000, "unit": "$" },
+        { "name": "variable_costs", "label": "Segment Variable Costs", "min": 0, "max": 800000, "step": 5000, "default": 180000, "unit": "$" },
+        { "name": "traceable_fixed", "label": "Traceable Fixed Costs", "min": 0, "max": 300000, "step": 5000, "default": 60000, "unit": "$" },
+        { "name": "allocated_common", "label": "Allocated Common Fixed Costs", "min": 0, "max": 500000, "step": 5000, "default": 100000, "unit": "$" }
+      ],
+      "outputs": [
+        { "name": "segment_margin", "label": "Segment Margin", "formula": "segment_sales - variable_costs - traceable_fixed", "precision": 0, "emphasis": true },
+        { "name": "reported_segment_income", "label": "Reported Income After Allocation", "formula": "segment_sales - variable_costs - traceable_fixed - allocated_common", "precision": 0 },
+        { "name": "profit_change_if_dropped", "label": "Company Profit Change If Dropped", "formula": "-(segment_sales - variable_costs - traceable_fixed)", "precision": 0 }
+      ],
+      "chart": { "sweep": "allocated_common", "series": ["segment_margin", "reported_segment_income"], "xAxisLabel": "Allocated Common Fixed Costs ($)", "yAxisLabel": "Segment Dollars ($)" }
+    }
+  },
+  {
+    "topicId": "cmv0a2qiu008w13ikai7nde8u",
+    "conceptIndex": 2,
+    "spec": {
+      "kind": "formula",
+      "title": "Sales Mix and the Weighted-Average CM Ratio",
+      "caption": "Shift sales between a high-margin and a low-margin product and watch the weighted-average CM ratio and break-even sales move.",
+      "insight": "A richer mix raises the weighted-average contribution margin ratio and lowers break-even sales without any increase in total units sold. Mix shifts change profitability even when revenue is flat.",
+      "params": [
+        { "name": "total_sales", "label": "Total Sales Revenue", "min": 10000, "max": 2000000, "step": 10000, "default": 500000, "unit": "$" },
+        { "name": "mix_a_percent", "label": "Product A Share of Sales", "min": 0, "max": 100, "step": 5, "default": 40, "unit": "%" },
+        { "name": "cm_ratio_a", "label": "Product A CM Ratio", "min": 1, "max": 90, "step": 1, "default": 40, "unit": "%" },
+        { "name": "cm_ratio_b", "label": "Product B CM Ratio", "min": 1, "max": 90, "step": 1, "default": 20, "unit": "%" },
+        { "name": "fixed_costs", "label": "Fixed Costs", "min": 0, "max": 500000, "step": 5000, "default": 120000, "unit": "$" }
+      ],
+      "outputs": [
+        { "name": "weighted_cm_ratio", "label": "Weighted-Average CM Ratio", "formula": "mix_a_percent / 100 * cm_ratio_a + (1 - mix_a_percent / 100) * cm_ratio_b", "precision": 1, "emphasis": true },
+        { "name": "contribution_margin", "label": "Total Contribution Margin", "formula": "total_sales * (mix_a_percent / 100 * cm_ratio_a + (1 - mix_a_percent / 100) * cm_ratio_b) / 100", "precision": 0 },
+        { "name": "break_even_sales", "label": "Break-Even Sales", "formula": "fixed_costs / ((mix_a_percent / 100 * cm_ratio_a + (1 - mix_a_percent / 100) * cm_ratio_b) / 100)", "precision": 0, "emphasis": true }
+      ],
+      "chart": { "sweep": "mix_a_percent", "series": ["break_even_sales"], "xAxisLabel": "Product A Share of Sales (%)", "yAxisLabel": "Break-Even Sales ($)" }
+    }
+  },
+  {
+    "topicId": "cmv0a2qiu008w13ikai7nde8u",
+    "conceptIndex": 3,
+    "spec": {
+      "kind": "scenario",
+      "title": "Keep-or-Drop: Segment Margin in Action",
+      "caption": "Three segment decisions viewed through traceable versus allocated fixed costs.",
+      "insight": "A segment with positive segment margin should be kept even when its fully allocated income is negative; dropping it removes its contribution to common costs.",
+      "params": [
+        { "name": "segment_sales", "label": "Segment Sales", "min": 10000, "max": 1000000, "step": 5000, "default": 300000, "unit": "$" },
+        { "name": "variable_costs", "label": "Segment Variable Costs", "min": 0, "max": 800000, "step": 5000, "default": 180000, "unit": "$" },
+        { "name": "traceable_fixed", "label": "Traceable Fixed Costs", "min": 0, "max": 300000, "step": 5000, "default": 60000, "unit": "$" },
+        { "name": "allocated_common", "label": "Allocated Common Fixed Costs", "min": 0, "max": 500000, "step": 5000, "default": 120000, "unit": "$" }
+      ],
+      "outputs": [
+        { "name": "segment_margin", "label": "Segment Margin", "formula": "segment_sales - variable_costs - traceable_fixed", "precision": 0, "emphasis": true },
+        { "name": "reported_segment_income", "label": "Reported Income After Allocation", "formula": "segment_sales - variable_costs - traceable_fixed - allocated_common", "precision": 0 },
+        { "name": "company_effect_of_drop", "label": "Company Profit Effect of Dropping", "formula": "-(segment_sales - variable_costs - traceable_fixed)", "precision": 0, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Keep the profitable segment", "description": "Segment margin is $60,000 but allocated common costs make reported income negative. Dropping it would reduce company profit by $60,000 because the common costs remain.", "changes": [{ "name": "segment_sales", "value": 300000 }, { "name": "variable_costs", "value": 180000 }, { "name": "traceable_fixed", "value": 60000 }, { "name": "allocated_common", "value": 120000 }] },
+        { "label": "Segment truly loses money", "description": "Traceable costs exceed the segment's contribution, so segment margin is negative. Dropping it would improve company profit by $30,000.", "changes": [{ "name": "segment_sales", "value": 250000 }, { "name": "variable_costs", "value": 200000 }, { "name": "traceable_fixed", "value": 80000 }, { "name": "allocated_common", "value": 50000 }] },
+        { "label": "Heavy common-cost allocation", "description": "A strong $110,000 segment margin is buried under $200,000 of allocated common cost, producing a reported loss while the segment still contributes cash.", "changes": [{ "name": "segment_sales", "value": 400000 }, { "name": "variable_costs", "value": 250000 }, { "name": "traceable_fixed", "value": 40000 }, { "name": "allocated_common", "value": 200000 }] }
+      ],
+      "chart": { "sweep": "allocated_common", "series": ["segment_margin", "reported_segment_income"], "xAxisLabel": "Allocated Common Fixed Costs ($)", "yAxisLabel": "Segment Dollars ($)" }
+    }
+  },
+  {
+    "topicId": "cmv0a2qiu008w13ikai7nde8u",
+    "conceptIndex": 4,
+    "spec": {
+      "kind": "formula",
+      "title": "The Cost of Dropping a Positive Segment",
+      "caption": "Separate a division's own contribution from the corporate overhead it is asked to absorb.",
+      "insight": "Dropping a segment with positive segment margin reduces total company profit by that margin because allocated common costs do not disappear. This is the death-by-allocation trap.",
+      "params": [
+        { "name": "segment_margin", "label": "Segment Margin", "min": -200000, "max": 500000, "step": 10000, "default": 300000, "unit": "$" },
+        { "name": "allocated_common", "label": "Allocated Common Costs", "min": 0, "max": 1000000, "step": 10000, "default": 500000, "unit": "$" },
+        { "name": "other_segments_margin", "label": "Other Segments' Margin", "min": 0, "max": 2000000, "step": 10000, "default": 800000, "unit": "$" }
+      ],
+      "outputs": [
+        { "name": "reported_segment_income", "label": "Reported Segment Income", "formula": "segment_margin - allocated_common", "precision": 0 },
+        { "name": "company_profit_with_segment", "label": "Company Profit with Segment", "formula": "other_segments_margin + segment_margin", "precision": 0, "emphasis": true },
+        { "name": "company_profit_after_drop", "label": "Company Profit After Dropping Segment", "formula": "other_segments_margin", "precision": 0 }
+      ],
+      "chart": { "sweep": "allocated_common", "series": ["reported_segment_income", "company_profit_with_segment"], "xAxisLabel": "Allocated Common Costs ($)", "yAxisLabel": "Profit ($)" }
+    }
+  },
+  {
+    "topicId": "cmv0a2qiu008w13ikai7nde8u",
+    "conceptIndex": 5,
+    "spec": {
+      "kind": "scenario",
+      "title": "How Mix, Constraints, and Cost Tracing Interact",
+      "caption": "One product line seen through three lenses: CVP break-even, bottleneck priority, and activity-based cost tracing.",
+      "insight": "CVP shows how mix moves break-even, constraint analysis decides which product earns scarce hours, and ABC makes traceable fixed costs more defensible. Each lens answers a different question.",
+      "params": [
+        { "name": "mix_a_percent", "label": "Product A Share of Sales", "min": 0, "max": 100, "step": 5, "default": 50, "unit": "%" },
+        { "name": "cm_ratio_a", "label": "Product A CM Ratio", "min": 1, "max": 90, "step": 1, "default": 40, "unit": "%" },
+        { "name": "cm_ratio_b", "label": "Product B CM Ratio", "min": 1, "max": 90, "step": 1, "default": 20, "unit": "%" },
+        { "name": "fixed_costs", "label": "Fixed Costs", "min": 0, "max": 500000, "step": 5000, "default": 100000, "unit": "$" },
+        { "name": "cm_per_hour_a", "label": "Product A CM per Bottleneck Hour", "min": 1, "max": 500, "step": 5, "default": 10, "unit": "$/hr" },
+        { "name": "cm_per_hour_b", "label": "Product B CM per Bottleneck Hour", "min": 1, "max": 500, "step": 5, "default": 30, "unit": "$/hr" }
+      ],
+      "outputs": [
+        { "name": "weighted_cm_ratio", "label": "Weighted-Average CM Ratio", "formula": "mix_a_percent / 100 * cm_ratio_a + (1 - mix_a_percent / 100) * cm_ratio_b", "precision": 1 },
+        { "name": "break_even_sales", "label": "Break-Even Sales", "formula": "fixed_costs / ((mix_a_percent / 100 * cm_ratio_a + (1 - mix_a_percent / 100) * cm_ratio_b) / 100)", "precision": 0, "emphasis": true },
+        { "name": "best_cm_per_hour", "label": "Best CM per Bottleneck Hour", "formula": "max(cm_per_hour_a, cm_per_hour_b)", "precision": 2, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "CVP view: richer mix", "description": "Shifting 80% of sales to the 40% CM product lowers break-even sales, all else equal. This is the pure CVP mix effect.", "changes": [{ "name": "mix_a_percent", "value": 80 }, { "name": "cm_ratio_a", "value": 40 }, { "name": "cm_ratio_b", "value": 20 }, { "name": "fixed_costs", "value": 100000 }, { "name": "cm_per_hour_a", "value": 10 }, { "name": "cm_per_hour_b", "value": 30 }] },
+        { "label": "Constraint view: B earns more per hour", "description": "Product B has a lower unit CM but earns $30 per bottleneck hour versus $10 for A, so scarce hours should go to B regardless of the sales mix.", "changes": [{ "name": "mix_a_percent", "value": 50 }, { "name": "cm_ratio_a", "value": 40 }, { "name": "cm_ratio_b", "value": 20 }, { "name": "fixed_costs", "value": 100000 }, { "name": "cm_per_hour_a", "value": 10 }, { "name": "cm_per_hour_b", "value": 30 }] },
+        { "label": "ABC view: trace costs first", "description": "Before judging either product, activity-based costing traces fixed costs to the activities each product consumes, replacing arbitrary allocations with cause-and-effect drivers.", "changes": [{ "name": "mix_a_percent", "value": 60 }, { "name": "cm_ratio_a", "value": 35 }, { "name": "cm_ratio_b", "value": 25 }, { "name": "fixed_costs", "value": 150000 }, { "name": "cm_per_hour_a", "value": 20 }, { "name": "cm_per_hour_b", "value": 25 }] }
+      ],
+      "chart": { "sweep": "mix_a_percent", "series": ["break_even_sales"], "xAxisLabel": "Product A Share of Sales (%)", "yAxisLabel": "Break-Even Sales ($)" }
+    }
+  }
+]

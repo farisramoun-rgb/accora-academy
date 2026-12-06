@@ -1,0 +1,138 @@
+[
+  {
+    "topicId": "cmw9m3bq000iaxj9njinupggq",
+    "conceptIndex": 0,
+    "spec": {
+      "kind": "formula",
+      "title": "Unsecured Credit: Lines, Revolvers, and Commercial Paper",
+      "caption": "Unused revolver capacity still costs 0.5% — and CP's discount annualizes well above the sticker rate.",
+      "insight": "Informal lines: non-binding, revocable anytime, no commitment fee. Revolving agreements: legally binding 2–3 year commitments — the bank reserves capital and charges on the UNUSED portion. Commercial paper: unsecured discount notes ≤270 days (avoids SEC registration), cheapest funding, blue-chip access only.",
+      "params": [
+        { "name": "credit_line_limit", "label": "Revolver Limit", "min": 100000, "max": 100000000, "step": 10000, "default": 500000, "unit": "$" },
+        { "name": "amount_drawn", "label": "Amount Drawn", "min": 0, "max": 100000000, "step": 10000, "default": 200000, "unit": "$" },
+        { "name": "commitment_fee_pct", "label": "Commitment Fee on Unused", "min": 0, "max": 3, "step": 0.1, "default": 0.5, "unit": "%" },
+        { "name": "cp_face", "label": "Commercial Paper Face Value", "min": 100000, "max": 1000000000, "step": 100000, "default": 5000000, "unit": "$" },
+        { "name": "cp_discount_pct", "label": "CP Discount (270 days)", "min": 0.5, "max": 20, "step": 0.25, "default": 4, "unit": "%" }
+      ],
+      "outputs": [
+        { "name": "commitment_fee_cost", "label": "Annual Commitment Fee", "formula": "max(0, credit_line_limit - amount_drawn) * commitment_fee_pct / 100", "precision": 0, "emphasis": true },
+        { "name": "cp_proceeds", "label": "CP Proceeds Received", "formula": "cp_face * (1 - cp_discount_pct / 100)", "precision": 0 },
+        { "name": "cp_effective_annual_pct", "label": "CP Effective Annual Cost", "formula": "cp_discount_pct / max(1, 100 - cp_discount_pct) * (365 / 270) * 100", "precision": 2, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Revolver partly drawn", "description": "$300k unused at 0.5% = $1,500/yr for the standby guarantee.", "changes": [{ "name": "credit_line_limit", "value": 500000 }, { "name": "amount_drawn", "value": 200000 }, { "name": "commitment_fee_pct", "value": 0.5 }] },
+        { "label": "Informal line instead", "description": "Fee 0% — but the bank can revoke any time your condition slips.", "changes": [{ "name": "commitment_fee_pct", "value": 0 }] },
+        { "label": "Blue-chip CP issue", "description": "3% discount on $5M: $4.85M proceeds, ~4.2% effective annual cost.", "changes": [{ "name": "cp_discount_pct", "value": 3 }] }
+      ],
+      "chart": { "sweep": "amount_drawn", "series": ["commitment_fee_cost"], "xAxisLabel": "Amount Drawn ($)", "yAxisLabel": "Commitment Fee ($)", "samples": 40 }
+    }
+  },
+  {
+    "topicId": "cmw9m3bq000iaxj9njinupggq",
+    "conceptIndex": 1,
+    "spec": {
+      "kind": "formula",
+      "title": "Secured Borrowing, Factoring, and the Effective-Rate Illusion",
+      "caption": "10% stated with a 20% compensating balance costs 12.5% on usable funds — stated is never the cost.",
+      "insight": "Pledging AR: you keep ownership, collect cash, and bear bad debts. Factoring sells AR outright (factor handles credit/collections): WITH recourse you retain default risk (secured borrowing accounting); WITHOUT recourse the factor bears it for a higher commission (true sale). Compensating balances and discount-basis interest shrink usable funds, inflating effective rates.",
+      "params": [
+        { "name": "stated_rate_pct", "label": "Stated Loan Rate", "min": 1, "max": 30, "step": 0.25, "default": 10, "unit": "%" },
+        { "name": "compensating_pct", "label": "Compensating Balance Requirement", "min": 0, "max": 90, "step": 5, "default": 20, "unit": "%", "description": "% of loan held back as idle balance." },
+        { "name": "ar_factored", "label": "Receivables Factored", "min": 10000, "max": 10000000, "step": 10000, "default": 500000, "unit": "$" },
+        { "name": "commission_pct", "label": "Factor Commission", "min": 0, "max": 30, "step": 0.25, "default": 3, "unit": "%" },
+        { "name": "recourse_flag", "label": "With Recourse? (1 = Yes, 0 = No)", "min": 0, "max": 1, "step": 1, "default": 1, "unit": "0/1" }
+      ],
+      "outputs": [
+        { "name": "effective_rate_pct", "label": "Effective Rate on Usable Funds", "formula": "stated_rate_pct / max(0.05, 1 - compensating_pct / 100)", "precision": 2, "emphasis": true },
+        { "name": "factoring_proceeds", "label": "Factoring Proceeds (Net)", "formula": "ar_factored * (1 - commission_pct / 100)", "precision": 0 },
+        { "name": "bad_debt_risk_retained", "label": "Bad-Debt Risk Retained (Recourse)", "formula": "ar_factored * recourse_flag", "precision": 0, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Textbook illusion", "description": "10% stated, 20% compensating balance: true cost 12.5% on usable funds.", "changes": [{ "name": "stated_rate_pct", "value": 10 }, { "name": "compensating_pct", "value": 20 }] },
+        { "label": "No compensating balance", "description": "Clean loan: effective rate equals the stated 10%.", "changes": [{ "name": "compensating_pct", "value": 0 }] },
+        { "label": "Without-recourse sale", "description": "5% commission for true sale: proceeds $475k, zero risk retained.", "changes": [{ "name": "recourse_flag", "value": 0 }, { "name": "commission_pct", "value": 5 }] }
+      ],
+      "chart": { "sweep": "compensating_pct", "series": ["effective_rate_pct"], "xAxisLabel": "Compensating Balance (%)", "yAxisLabel": "Effective Rate (%)", "samples": 19 }
+    }
+  },
+  {
+    "topicId": "cmw9m3bq000iaxj9njinupggq",
+    "conceptIndex": 2,
+    "spec": {
+      "kind": "scenario",
+      "title": "Cheapest Isn't Available: Cost vs Accessibility",
+      "caption": "CP at ~4% is elite-only; factoring at ~18% is open to strugglers — balance-sheet optics included.",
+      "insight": "Commercial paper is cheapest but hardest to access; factoring is most accessible and most expensive. Without-recourse factoring removes AR from the balance sheet, flattering turnover and liquidity ratios before reporting. Revolvers buy guaranteed agility despite fees.",
+      "params": [
+        { "name": "amount_needed", "label": "Funding Needed", "min": 10000, "max": 100000000, "step": 10000, "default": 1000000, "unit": "$" },
+        { "name": "cp_effective_rate_pct", "label": "CP Effective Rate (If Accessible)", "min": 1, "max": 25, "step": 0.25, "default": 4.2, "unit": "%" },
+        { "name": "bank_rate_pct", "label": "Bank Loan Rate", "min": 1, "max": 30, "step": 0.25, "default": 8, "unit": "%" },
+        { "name": "factoring_rate_pct", "label": "Factoring Annualized Cost", "min": 1, "max": 60, "step": 0.5, "default": 18, "unit": "%" }
+      ],
+      "outputs": [
+        { "name": "cp_cost", "label": "CP Cost (Blue-Chip Only)", "formula": "amount_needed * cp_effective_rate_pct / 100", "precision": 0, "emphasis": true },
+        { "name": "bank_cost", "label": "Bank Loan Cost", "formula": "amount_needed * bank_rate_pct / 100", "precision": 0 },
+        { "name": "factoring_cost", "label": "Factoring Cost (Accessible)", "formula": "amount_needed * factoring_rate_pct / 100", "precision": 0, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Blue-chip issuer", "description": "$1M needed: CP $42k vs bank $80k vs factoring $180k — if you can access CP.", "changes": [{ "name": "cp_effective_rate_pct", "value": 4.2 }, { "name": "bank_rate_pct", "value": 8 }, { "name": "factoring_rate_pct", "value": 18 }] },
+        { "label": "Mid-size firm (no CP market)", "description": "CP unavailable: best realistic option is the $80k bank loan; factoring last.", "changes": [{ "name": "cp_effective_rate_pct", "value": 8 }] },
+        { "label": "Struggling firm factors", "description": "$500k at 25% annualized factoring: $125k — expensive, but cash today.", "changes": [{ "name": "amount_needed", "value": 500000 }, { "name": "factoring_rate_pct", "value": 25 }] }
+      ],
+      "chart": { "sweep": "amount_needed", "series": ["cp_cost", "bank_cost", "factoring_cost"], "xAxisLabel": "Funding Needed ($)", "yAxisLabel": "Annual Cost ($)", "samples": 40 }
+    }
+  },
+  {
+    "topicId": "cmw9m3pnz00lsxj9nsr4n7qzs",
+    "conceptIndex": 0,
+    "spec": {
+      "kind": "formula",
+      "title": "Deterministic $5M vs Probabilistic Range -$3M to +$12M",
+      "caption": "Single-point models assume certainty; distributions show the range, likelihoods, and extremes.",
+      "insight": "Deterministic: one input set, one NPV answer, zero risk insight. Probabilistic: inputs as distributions (Sales ~ Normal $10M ± $2M), output a distribution (NPV -$3M to +$12M) with a full risk profile. Traditional NPV is the deterministic example; Monte Carlo is the probabilistic one.",
+      "params": [
+        { "name": "deterministic_npv", "label": "Deterministic NPV (Single Point)", "min": -10000000, "max": 100000000, "step": 50000, "default": 5000000, "unit": "$" },
+        { "name": "sim_mean_npv", "label": "Simulation Mean NPV", "min": -10000000, "max": 100000000, "step": 50000, "default": 4200000, "unit": "$" },
+        { "name": "sim_sd_npv", "label": "Simulation SD of NPV", "min": 0, "max": 50000000, "step": 50000, "default": 3750000, "unit": "$" },
+        { "name": "prob_negative_pct", "label": "P(NPV < 0) from Simulation", "min": 0, "max": 100, "step": 1, "default": 18, "unit": "%" }
+      ],
+      "outputs": [
+        { "name": "deterministic_gap", "label": "Deterministic Optimism Gap", "formula": "deterministic_npv - sim_mean_npv", "precision": 0, "emphasis": true },
+        { "name": "downside_2sd", "label": "Downside Bound (Mean − 2SD, Approx.)", "formula": "sim_mean_npv - 2 * sim_sd_npv", "precision": 0, "emphasis": true },
+        { "name": "upside_2sd", "label": "Upside Bound (Mean + 2SD, Approx.)", "formula": "sim_mean_npv + 2 * sim_sd_npv", "precision": 0 }
+      ],
+      "scenarios": [
+        { "label": "Textbook distributions", "description": "Det $5M vs mean $4.2M; ±2SD spans roughly -$3M to +$12M with 18% loss odds.", "changes": [{ "name": "deterministic_npv", "value": 5000000 }, { "name": "sim_mean_npv", "value": 4200000 }, { "name": "sim_sd_npv", "value": 3750000 }] },
+        { "label": "Near-certain project", "description": "SD near zero: the distribution collapses onto the single-point answer.", "changes": [{ "name": "sim_sd_npv", "value": 100000 }] },
+        { "label": "Wild dispersion", "description": "SD $6M: downside bound -$7.8M — the point estimate hid real danger.", "changes": [{ "name": "sim_sd_npv", "value": 6000000 }] }
+      ],
+      "chart": { "sweep": "sim_sd_npv", "series": ["downside_2sd", "upside_2sd"], "xAxisLabel": "Simulation SD ($)", "yAxisLabel": "NPV Bound ($)", "samples": 40 }
+    }
+  },
+  {
+    "topicId": "cmw9m3pnz00lsxj9nsr4n7qzs",
+    "conceptIndex": 1,
+    "spec": {
+      "kind": "scenario",
+      "title": "Monte Carlo in Five Steps: Model, Distribute, Draw, Compute, Repeat",
+      "caption": "Define NPV = f(Sales, Price, Cost, Rate), draw Sales $11.3M-style values, repeat 10,000 times.",
+      "insight": "Step 1 define the model; 2 assign distributions per input (Sales ~ Normal $10M ± $2M); 3 draw random values (Sales $11.3M, Price $48, Cost $22); 4 compute (NPV $6.2M this trial); 5 repeat thousands of times and aggregate into a histogram.",
+      "params": [
+        { "name": "trials", "label": "Simulation Trials", "min": 1, "max": 100000, "step": 1, "default": 10000, "unit": "trials" },
+        { "name": "inputs_stochastic", "label": "Stochastic Inputs", "min": 0, "max": 12, "step": 1, "default": 4, "unit": "inputs" },
+        { "name": "inputs_fixed", "label": "Fixed Inputs", "min": 0, "max": 12, "step": 1, "default": 1, "unit": "inputs" }
+      ],
+      "outputs": [
+        { "name": "stochastic_share_pct", "label": "Stochastic Input Share", "formula": "inputs_stochastic / max(1, inputs_stochastic + inputs_fixed) * 100", "precision": 1, "emphasis": true },
+        { "name": "distinct_outcomes", "label": "Distinct Trial Outcomes", "formula": "trials", "precision": 0 },
+        { "name": "model_inputs_total", "label": "Total Model Inputs", "formula": "inputs_stochastic + inputs_fixed", "precision": 0 }
+      ],
+      "scenarios": [
+        { "label": "Full Monte Carlo", "description": "4 of 5 inputs drawn randomly over 10,000 trials: one histogram per output.", "changes": [{ "name": "inputs_stochastic", "value": 4 }, { "name": "inputs_fixed", "value": 1 }, { "name": "trials", "value": 10000 }] },
+        { "label": "Deterministic model", "description": "Everything fixed: one trial, one answer — no risk profile at all.", "changes": [{ "name": "inputs_stochastic", "value": 0 }, { "name": "inputs_fixed", "value": 5 }, { "name": "trials", "value": 1 }] },
+        { "label": "Sensitivity-style draw", "description": "1 stochastic input, 5 trials: closer to sensitivity than simulation.", "changes": [{ "name": "inputs_stochastic", "value": 1 }, { "name": "inputs_fixed", "value": 1 }, { "name": "trials", "value": 5 }] }
+      ],
+      "chart": { "sweep": "inputs_stochastic", "series": ["stochastic_share_pct"], "xAxisLabel": "Stochastic Inputs", "yAxisLabel": "Stochastic Share (%)", "samples": 13 }
+    }
+  }
+]

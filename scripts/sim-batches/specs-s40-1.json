@@ -1,0 +1,145 @@
+[
+  {
+    "topicId": "cmw9m2xny00eoxj9nr1o8nlvc",
+    "conceptIndex": 1,
+    "spec": {
+      "kind": "formula",
+      "title": "Efficiency Ratios: DSI, DSO, and Asset Turnover Decisions",
+      "caption": "Vary inventory, receivables, sales and assets to see days sales in inventory, days sales outstanding and total asset turnover move together.",
+      "insight": "A rising DSI signals obsolete stock or poor demand forecasting, a rising DSO points to lenient credit or weak collections, and falling asset turnover forces a choice between boosting sales or divesting idle assets.",
+      "params": [
+        { "name": "inventory", "label": "Inventory", "min": 0, "max": 500000, "step": 10000, "default": 80000, "unit": "$" },
+        { "name": "cogs", "label": "Cost of Goods Sold", "min": 100000, "max": 2000000, "step": 10000, "default": 400000, "unit": "$" },
+        { "name": "receivables", "label": "Accounts Receivable", "min": 0, "max": 500000, "step": 10000, "default": 90000, "unit": "$" },
+        { "name": "revenue", "label": "Revenue", "min": 100000, "max": 3000000, "step": 10000, "default": 600000, "unit": "$" },
+        { "name": "assets", "label": "Total Assets", "min": 100000, "max": 3000000, "step": 10000, "default": 500000, "unit": "$" }
+      ],
+      "outputs": [
+        { "name": "dsi", "label": "Days Sales in Inventory", "formula": "inventory / cogs * 365", "precision": 1, "emphasis": true },
+        { "name": "dso", "label": "Days Sales Outstanding", "formula": "receivables / revenue * 365", "precision": 1, "emphasis": true },
+        { "name": "asset_turnover", "label": "Total Asset Turnover", "formula": "revenue / assets", "precision": 2, "emphasis": true }
+      ],
+      "chart": { "sweep": "inventory", "series": ["dsi"], "xAxisLabel": "Inventory ($)", "yAxisLabel": "DSI (days)" }
+    }
+  },
+  {
+    "topicId": "cmv0a37by00d813iks2o4blzg",
+    "conceptIndex": 0,
+    "spec": {
+      "kind": "scenario",
+      "title": "AI vs. Machine Learning: Learning from Historical Data",
+      "caption": "Compare illustrative cases: ML gains advantage when there is plentiful historical data and patterns to learn, not when rigid rules stay stable.",
+      "insight": "AI is the broad idea of machines doing tasks that typically require human intelligence; ML is a subset that learns and improves from historical data instead of being explicitly programmed with rigid rules.",
+      "params": [
+        { "name": "data_volume", "label": "Historical Data Volume (0-100)", "min": 0, "max": 100, "step": 5, "default": 70 },
+        { "name": "need_learning", "label": "Need to Learn New Patterns (0-100)", "min": 0, "max": 100, "step": 5, "default": 60 },
+        { "name": "rule_stability", "label": "Stability of Rigid Rules (0-100)", "min": 0, "max": 100, "step": 5, "default": 40 }
+      ],
+      "outputs": [
+        { "name": "ml_advantage", "label": "Illustrative ML Advantage Index", "formula": "data_volume * 0.5 + need_learning * 0.5 - rule_stability * 0.3", "precision": 1, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Flag anomalous expenses", "description": "An ML model analyses thousands of past expense reports to flag anomalous, potentially fraudulent submissions.", "changes": [{ "name": "data_volume", "value": 90 }, { "name": "need_learning", "value": 85 }, { "name": "rule_stability", "value": 30 }] },
+        { "label": "Fixed approval routing", "description": "A stable, explicitly programmed rule sends each request to the same approver; there is little pattern to learn.", "changes": [{ "name": "data_volume", "value": 20 }, { "name": "need_learning", "value": 10 }, { "name": "rule_stability", "value": 95 }] },
+        { "label": "Broad AI reasoning goal", "description": "Reasoning or problem-solving in general is the broad AI ambition; ML is only the data-learning subset of it.", "changes": [{ "name": "data_volume", "value": 60 }, { "name": "need_learning", "value": 70 }, { "name": "rule_stability", "value": 50 }] }
+      ],
+      "chart": { "sweep": "data_volume", "series": ["ml_advantage"], "xAxisLabel": "Historical Data Volume", "yAxisLabel": "ML Advantage Index" }
+    }
+  },
+  {
+    "topicId": "cmv0a37by00d813iks2o4blzg",
+    "conceptIndex": 1,
+    "spec": {
+      "kind": "formula",
+      "title": "Robotic Process Automation: High-Volume Rules-Based Savings",
+      "caption": "Estimate monthly hours a bot saves on repetitive tasks, then subtract annual break-and-fix time when interfaces change.",
+      "insight": "RPA bots mimic human actions with a strict set of programmed instructions and do not think or learn, so they suit high-volume, low-complexity work such as data entry, invoice processing and bank reconciliations.",
+      "params": [
+        { "name": "transactions", "label": "Transactions per Month", "min": 100, "max": 10000, "step": 100, "default": 2000, "unit": "Txns" },
+        { "name": "minutes_saved", "label": "Manual Minutes per Transaction", "min": 1, "max": 30, "step": 1, "default": 5, "unit": "min" },
+        { "name": "breaks_per_year", "label": "Bot Breaks per Year", "min": 0, "max": 24, "step": 1, "default": 4, "unit": "breaks" },
+        { "name": "fix_hours", "label": "Fix Hours per Break", "min": 1, "max": 20, "step": 1, "default": 8, "unit": "hrs" },
+        { "name": "hourly_cost", "label": "Loaded Hourly Cost", "min": 20, "max": 150, "step": 5, "default": 50, "unit": "$" }
+      ],
+      "outputs": [
+        { "name": "hours_per_month", "label": "Gross Hours Saved per Month", "formula": "transactions * minutes_saved / 60", "precision": 1, "emphasis": true },
+        { "name": "net_annual_hours", "label": "Net Annual Hours Saved", "formula": "transactions * minutes_saved / 60 * 12 - breaks_per_year * fix_hours", "precision": 0, "emphasis": true },
+        { "name": "annual_value", "label": "Net Annual Labour Value", "formula": "net_annual_hours * hourly_cost", "precision": 0 }
+      ],
+      "chart": { "sweep": "transactions", "series": ["net_annual_hours"], "xAxisLabel": "Transactions per Month", "yAxisLabel": "Net Annual Hours Saved" }
+    }
+  },
+  {
+    "topicId": "cmv0a37by00d813iks2o4blzg",
+    "conceptIndex": 2,
+    "spec": {
+      "kind": "scenario",
+      "title": "Blockchain: Decentralised, Immutable Ledger and Smart Contracts",
+      "caption": "Compare a single central database with a distributed ledger and a self-executing smart-contract payment using illustrative strength scores.",
+      "insight": "Copies across many nodes, blocks cryptographically linked to the previous block and consensus verification make recorded data hard to alter or delete, creating a tamper-proof audit trail.",
+      "params": [
+        { "name": "decentralisation", "label": "Decentralisation Across Nodes (0-100)", "min": 0, "max": 100, "step": 5, "default": 70 },
+        { "name": "immutability", "label": "Immutability of Recorded Data (0-100)", "min": 0, "max": 100, "step": 5, "default": 90 },
+        { "name": "automation", "label": "Smart-Contract Automation (0-100)", "min": 0, "max": 100, "step": 5, "default": 40 }
+      ],
+      "outputs": [
+        { "name": "ledger_strength", "label": "Illustrative Ledger Strength Index", "formula": "decentralisation * 0.4 + immutability * 0.6", "precision": 1, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Centralised database", "description": "One central database, like a traditional bank record, holds the ledger; there are no distributed node copies.", "changes": [{ "name": "decentralisation", "value": 0 }, { "name": "immutability", "value": 20 }, { "name": "automation", "value": 10 }] },
+        { "label": "Distributed blockchain ledger", "description": "Transactions are grouped into blocks linked to the previous block and verified by consensus across the network.", "changes": [{ "name": "decentralisation", "value": 95 }, { "name": "immutability", "value": 95 }, { "name": "automation", "value": 30 }] },
+        { "label": "Smart-contract supplier payment", "description": "Code releases payment to a supplier the second a GPS-tracked shipment crosses the warehouse geofence.", "changes": [{ "name": "decentralisation", "value": 80 }, { "name": "immutability", "value": 95 }, { "name": "automation", "value": 95 }] }
+      ],
+      "chart": { "sweep": "decentralisation", "series": ["ledger_strength"], "xAxisLabel": "Decentralisation Across Nodes", "yAxisLabel": "Ledger Strength Index" }
+    }
+  },
+  {
+    "topicId": "cmv0a37by00d813iks2o4blzg",
+    "conceptIndex": 3,
+    "spec": {
+      "kind": "formula",
+      "title": "Cloud Computing: Pay-as-You-Go vs. Owning Servers",
+      "caption": "Compare total cost over time for buying and maintaining on-premise servers versus renting equivalent capacity monthly.",
+      "insight": "Cloud computing delivers servers, storage, databases and software over the internet on demand with pay-as-you-go pricing, so you rent computing power instead of buying, housing and maintaining physical servers.",
+      "params": [
+        { "name": "servers", "label": "Servers Needed", "min": 1, "max": 50, "step": 1, "default": 10, "unit": "servers" },
+        { "name": "server_cost", "label": "Purchase Cost per Server", "min": 5000, "max": 50000, "step": 1000, "default": 20000, "unit": "$" },
+        { "name": "monthly_cloud", "label": "Cloud Cost per Server per Month", "min": 100, "max": 2000, "step": 50, "default": 400, "unit": "$" },
+        { "name": "maintenance_monthly", "label": "On-Premise Maintenance per Server per Month", "min": 0, "max": 500, "step": 25, "default": 100, "unit": "$" },
+        { "name": "years", "label": "Time Horizon", "min": 1, "max": 10, "step": 1, "default": 3, "unit": "years" }
+      ],
+      "outputs": [
+        { "name": "onprem_total", "label": "On-Premise Total Cost", "formula": "servers * server_cost + servers * maintenance_monthly * 12 * years", "precision": 0, "emphasis": true },
+        { "name": "cloud_total", "label": "Cloud Total Cost", "formula": "servers * monthly_cloud * 12 * years", "precision": 0, "emphasis": true },
+        { "name": "cloud_saving", "label": "Cloud Saving vs. On-Premise", "formula": "onprem_total - cloud_total", "precision": 0 }
+      ],
+      "chart": { "sweep": "years", "series": ["onprem_total", "cloud_total"], "xAxisLabel": "Time Horizon (years)", "yAxisLabel": "Total Cost ($)" }
+    }
+  },
+  {
+    "topicId": "cmv0a37by00d813iks2o4blzg",
+    "conceptIndex": 4,
+    "spec": {
+      "kind": "scenario",
+      "title": "Emerging Tech Decisions: CapEx to OpEx, Scale, and Controls",
+      "caption": "See how replacing a large upfront purchase with monthly cloud cost changes first-year cash outflow and scales with a demand spike.",
+      "insight": "Cloud shifts IT spend from CapEx to OpEx and lets firms scale up or down instantly without massive upfront investment, but adoption requires new IT general controls, including verifying the provider's security meets compliance needs.",
+      "params": [
+        { "name": "upfront_capex", "label": "Avoided Upfront CapEx", "min": 0, "max": 500000, "step": 10000, "default": 200000, "unit": "$" },
+        { "name": "monthly_cloud", "label": "Monthly Cloud OpEx", "min": 500, "max": 20000, "step": 250, "default": 5000, "unit": "$" },
+        { "name": "demand_spike", "label": "Demand Spike Above Base", "min": 0, "max": 200, "step": 10, "default": 50, "unit": "%" }
+      ],
+      "outputs": [
+        { "name": "annual_opex", "label": "Base Annual Cloud OpEx", "formula": "monthly_cloud * 12", "precision": 0, "emphasis": true },
+        { "name": "spiked_annual_cost", "label": "Illustrative Annual Cost at Spike", "formula": "monthly_cloud * 12 * (1 + demand_spike / 100)", "precision": 0 },
+        { "name": "capex_to_annual_opex", "label": "Upfront CapEx per Year of OpEx", "formula": "upfront_capex / monthly_cloud / 12", "precision": 1 }
+      ],
+      "scenarios": [
+        { "label": "Stable demand", "description": "Base cloud usage only; no large upfront purchase is needed and spending stays as monthly OpEx.", "changes": [{ "name": "upfront_capex", "value": 200000 }, { "name": "monthly_cloud", "value": 5000 }, { "name": "demand_spike", "value": 0 }] },
+        { "label": "Sudden demand surge", "description": "Capacity scales up on demand; the illustrative spiked cost rises proportionally instead of requiring a new upfront build.", "changes": [{ "name": "upfront_capex", "value": 200000 }, { "name": "monthly_cloud", "value": 5000 }, { "name": "demand_spike", "value": 100 }] },
+        { "label": "Scale down in a downturn", "description": "Usage falls back to base level; pay-as-you-go OpEx can be reduced rather than carrying idle owned capacity.", "changes": [{ "name": "upfront_capex", "value": 300000 }, { "name": "monthly_cloud", "value": 3000 }, { "name": "demand_spike", "value": 0 }] }
+      ],
+      "chart": { "sweep": "demand_spike", "series": ["spiked_annual_cost"], "xAxisLabel": "Demand Spike (%)", "yAxisLabel": "Annual Cost ($)" }
+    }
+  }
+]

@@ -1,0 +1,128 @@
+[
+  {
+    "topicId": "cmv0a31z200bu13ik4syny7rq",
+    "conceptIndex": 1,
+    "spec": {
+      "kind": "scenario",
+      "title": "Effective Ethics Programs vs. Check-the-Box Compliance",
+      "caption": "Weight the living parts of a program — engaging training, a confidential hotline, rigorous investigations, and consistent discipline regardless of rank — against the Code document alone. Consistent discipline carries the most weight.",
+      "insight": "An effective program is a living system, not a static document: a beautiful 50-page Code in a company that ignores complaints is check-the-box compliance, where rules feel like a hurdle to clear rather than non-negotiable.",
+      "params": [
+        { "name": "code_strength", "label": "Code of Conduct Clarity (0-100)", "min": 0, "max": 100, "step": 5, "default": 70 },
+        { "name": "training_quality", "label": "Training Engagement (0-100)", "min": 0, "max": 100, "step": 5, "default": 60 },
+        { "name": "hotline_strength", "label": "Confidential Hotline (0-100)", "min": 0, "max": 100, "step": 5, "default": 60 },
+        { "name": "investigation_rigor", "label": "Investigation Rigor (0-100)", "min": 0, "max": 100, "step": 5, "default": 60 },
+        { "name": "consistent_discipline", "label": "Consistent Discipline, Any Rank (0-100)", "min": 0, "max": 100, "step": 5, "default": 60 }
+      ],
+      "outputs": [
+        { "name": "program_effectiveness", "label": "Program Effectiveness (illustrative)", "formula": "code_strength * 0.15 + training_quality * 0.2 + hotline_strength * 0.2 + investigation_rigor * 0.2 + consistent_discipline * 0.25", "precision": 0, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Living system", "description": "Clear Code, engaging training, confidential hotline, rigorous investigations, and consistent discipline for every rank.", "changes": [{ "name": "code_strength", "value": 90 }, { "name": "training_quality", "value": 90 }, { "name": "hotline_strength", "value": 90 }, { "name": "investigation_rigor", "value": 90 }, { "name": "consistent_discipline", "value": 95 }] },
+        { "label": "Check-the-box fallacy", "description": "A polished 50-page Code, but employee complaints are ignored and discipline is inconsistent — paper compliance only.", "changes": [{ "name": "code_strength", "value": 95 }, { "name": "training_quality", "value": 30 }, { "name": "hotline_strength", "value": 40 }, { "name": "investigation_rigor", "value": 10 }, { "name": "consistent_discipline", "value": 5 }] },
+        { "label": "Training only", "description": "Regular training without a trusted hotline, real investigations, or even-handed discipline does not change behavior.", "changes": [{ "name": "code_strength", "value": 60 }, { "name": "training_quality", "value": 90 }, { "name": "hotline_strength", "value": 25 }, { "name": "investigation_rigor", "value": 25 }, { "name": "consistent_discipline", "value": 30 }] }
+      ],
+      "chart": { "sweep": "consistent_discipline", "series": ["program_effectiveness"], "xAxisLabel": "Consistent Discipline (0-100)", "yAxisLabel": "Program Effectiveness" }
+    }
+  },
+  {
+    "topicId": "cmv0a31z200bu13ik4syny7rq",
+    "conceptIndex": 2,
+    "spec": {
+      "kind": "scenario",
+      "title": "The Management Accountant as First Line of Defense",
+      "caption": "You see the numbers, entries, and variances first. Escalate through the chain until resolved — resigning and notifying external authorities if necessary — and never overlook a high performer's violation to protect revenue.",
+      "insight": "Enforce policy consistently even when the violator is a top producer: tolerating unethical behavior from high performers destroys the entire culture, and the IMA standards require escalation until the issue is resolved.",
+      "params": [
+        { "name": "levels_escalated", "label": "Escalation Levels Climbed (0-5)", "min": 0, "max": 5, "step": 1, "default": 1, "description": "Supervisor to Department Head to CFO to CEO to Audit Committee to Board" },
+        { "name": "documented", "label": "Escalation Documented (0-100)", "min": 0, "max": 100, "step": 5, "default": 70 },
+        { "name": "revenue_pressure", "label": "Pressure to Overlook for Revenue (0-100)", "min": 0, "max": 100, "step": 5, "default": 40 }
+      ],
+      "outputs": [
+        { "name": "escalation_coverage", "label": "Escalation Coverage (% of chain)", "formula": "levels_escalated * 20", "precision": 0 },
+        { "name": "integrity_under_pressure", "label": "Integrity Under Pressure (illustrative)", "formula": "documented * 0.5 + (100 - revenue_pressure) * 0.5", "precision": 0, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Top seller violates policy", "description": "A massive-revenue executive breaks ethics rules; the trap answer is to overlook it this time. The correct action is consistent enforcement.", "changes": [{ "name": "levels_escalated", "value": 3 }, { "name": "documented", "value": 85 }, { "name": "revenue_pressure", "value": 90 }] },
+        { "label": "Escalate to the top", "description": "The issue stays unresolved through the chain, so escalation continues to the Audit Committee and Board before resigning or notifying external authorities.", "changes": [{ "name": "levels_escalated", "value": 5 }, { "name": "documented", "value": 95 }, { "name": "revenue_pressure", "value": 60 }] },
+        { "label": "Stops at first 'no'", "description": "The supervisor dismisses the concern and escalation stops, leaving the violation — and the accountant — exposed.", "changes": [{ "name": "levels_escalated", "value": 0 }, { "name": "documented", "value": 20 }, { "name": "revenue_pressure", "value": 50 }] }
+      ],
+      "chart": { "sweep": "levels_escalated", "series": ["escalation_coverage"], "xAxisLabel": "Escalation Levels Climbed (0-5)", "yAxisLabel": "Escalation Coverage (%)" }
+    }
+  },
+  {
+    "topicId": "cmv0a31z200bu13ik4syny7rq",
+    "conceptIndex": 3,
+    "spec": {
+      "kind": "scenario",
+      "title": "Why Ethics Culture Pays: Risk, Reputation & Talent",
+      "caption": "Strong culture attacks the rationalization leg of the fraud triangle directly. See rationalization risk fall as culture strengthens, and weigh brand exposure and talent mobility in the retention picture.",
+      "insight": "A strong ethical culture is the most effective fraud-prevention tool, protects decades of brand value from a single scandal, and retains top talent who prefer to work for companies with integrity.",
+      "params": [
+        { "name": "culture_strength", "label": "Ethical Culture Strength (0-100)", "min": 0, "max": 100, "step": 5, "default": 60 },
+        { "name": "rationalization_pressure", "label": "Pressure to Rationalize Wrongdoing (0-100)", "min": 0, "max": 100, "step": 5, "default": 60 },
+        { "name": "talent_mobility", "label": "Talent Mobility / Outside Options (0-100)", "min": 0, "max": 100, "step": 5, "default": 50 }
+      ],
+      "outputs": [
+        { "name": "rationalization_risk", "label": "Fraud Rationalization Risk (illustrative)", "formula": "rationalization_pressure * (100 - culture_strength) / 100", "precision": 0, "emphasis": true },
+        { "name": "retention_score", "label": "Talent Retention Score (illustrative)", "formula": "culture_strength * 0.6 + (100 - talent_mobility) * 0.4", "precision": 0 }
+      ],
+      "scenarios": [
+        { "label": "Strong culture", "description": "Rationalization is starved even under pressure, morale holds, and top talent stays because the company has integrity.", "changes": [{ "name": "culture_strength", "value": 95 }, { "name": "rationalization_pressure", "value": 70 }, { "name": "talent_mobility", "value": 30 }] },
+        { "label": "Weak culture, high rationalization", "description": "Employees can talk themselves into fraud, turnover climbs, and a single digital-age scandal can destroy decades of brand value and trigger heavy fines.", "changes": [{ "name": "culture_strength", "value": 15 }, { "name": "rationalization_pressure", "value": 90 }, { "name": "talent_mobility", "value": 85 }] },
+        { "label": "Culture under stress", "description": "Moderate culture with intense pressure to rationalize still leaves meaningful fraud risk — culture must be strong, not average.", "changes": [{ "name": "culture_strength", "value": 45 }, { "name": "rationalization_pressure", "value": 95 }, { "name": "talent_mobility", "value": 60 }] }
+      ],
+      "chart": { "sweep": "culture_strength", "series": ["rationalization_risk", "retention_score"], "xAxisLabel": "Ethical Culture Strength (0-100)", "yAxisLabel": "Score (0-100)" }
+    }
+  },
+  {
+    "topicId": "cmv0a31z200bu13ik4syny7rq",
+    "conceptIndex": 4,
+    "spec": {
+      "kind": "scenario",
+      "title": "Why the CMA Tests This: The CFO Pressure Trap",
+      "caption": "A CFO presses the team to 'find a way' to make the numbers work. Stack CFO pressure and job-security fear against speak-up safety and documentation to estimate the risk junior staff comply with fraud.",
+      "insight": "Management accountants must be the organization's moral compass: when the CFO creates pressure and staff fear for their jobs, even honest juniors can be forced toward fraud unless safety and documentation buffer them.",
+      "params": [
+        { "name": "cfo_pressure", "label": "CFO Pressure to Make Numbers (0-100)", "min": 0, "max": 100, "step": 5, "default": 50 },
+        { "name": "job_fear", "label": "Fear of Losing Job (0-100)", "min": 0, "max": 100, "step": 5, "default": 50 },
+        { "name": "speakup_safety", "label": "Speak-Up Safety (0-100)", "min": 0, "max": 100, "step": 5, "default": 50 },
+        { "name": "documentation", "label": "Documentation of Pressure (0-100)", "min": 0, "max": 100, "step": 5, "default": 40 }
+      ],
+      "outputs": [
+        { "name": "fraud_compliance_risk", "label": "Risk Staff Comply With Fraud (illustrative)", "formula": "cfo_pressure * 0.35 + job_fear * 0.25 + (100 - speakup_safety) * 0.2 + (100 - documentation) * 0.2", "precision": 0, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "CFO pressure + job fear", "description": "The CFO demands the numbers be made to work and junior staff fear for their jobs — the classic environment that forces compliance with fraud.", "changes": [{ "name": "cfo_pressure", "value": 95 }, { "name": "job_fear", "value": 90 }, { "name": "speakup_safety", "value": 15 }, { "name": "documentation", "value": 15 }] },
+        { "label": "Moral compass with buffers", "description": "Pressure exists but safety to speak up and written documentation let the accountant resist and escalate instead of complying.", "changes": [{ "name": "cfo_pressure", "value": 80 }, { "name": "job_fear", "value": 40 }, { "name": "speakup_safety", "value": 90 }, { "name": "documentation", "value": 95 }] },
+        { "label": "Low pressure baseline", "description": "Without pressure from the top, even imperfect safety and documentation keep fraud-compliance risk low.", "changes": [{ "name": "cfo_pressure", "value": 10 }, { "name": "job_fear", "value": 20 }, { "name": "speakup_safety", "value": 50 }, { "name": "documentation", "value": 50 }] }
+      ],
+      "chart": { "sweep": "cfo_pressure", "series": ["fraud_compliance_risk"], "xAxisLabel": "CFO Pressure (0-100)", "yAxisLabel": "Fraud Compliance Risk" }
+    }
+  },
+  {
+    "topicId": "cmv0a31z200bu13ik4syny7rq",
+    "conceptIndex": 5,
+    "spec": {
+      "kind": "scenario",
+      "title": "Ethics Culture Connections: Governance, Fraud & Controls",
+      "caption": "Trace the links: the Board sets and monitors tone at the top (10.1), ethical culture reduces fraud rationalization (10.7), and the control environment is the foundation every other control rests on (10.2).",
+      "insight": "Ethics culture is not standalone: board-level tone underpins the control environment foundation, and a strong foundation directly suppresses the rationalization that fraud prevention depends on breaking.",
+      "params": [
+        { "name": "board_tone", "label": "Board Tone at the Top (0-100)", "min": 0, "max": 100, "step": 5, "default": 70 },
+        { "name": "control_environment", "label": "Control Environment Strength (0-100)", "min": 0, "max": 100, "step": 5, "default": 65 },
+        { "name": "rationalization_drive", "label": "Drive to Rationalize Fraud (0-100)", "min": 0, "max": 100, "step": 5, "default": 60 }
+      ],
+      "outputs": [
+        { "name": "control_foundation", "label": "Control Foundation Strength (illustrative)", "formula": "board_tone * 0.4 + control_environment * 0.6", "precision": 0, "emphasis": true },
+        { "name": "rationalization_risk", "label": "Fraud Rationalization Risk", "formula": "rationalization_drive * (100 - (board_tone * 0.4 + control_environment * 0.6)) / 100", "precision": 0 }
+      ],
+      "scenarios": [
+        { "label": "Strong board tone", "description": "The Board set and monitors tone at the top, the control environment is the solid COSO foundation, and rationalization risk is low.", "changes": [{ "name": "board_tone", "value": 95 }, { "name": "control_environment", "value": 90 }, { "name": "rationalization_drive", "value": 60 }] },
+        { "label": "Weak board tone undermines controls", "description": "Documents and procedures exist, but a weak tone at the top makes the control environment — the foundation — hollow, so rationalization flourishes.", "changes": [{ "name": "board_tone", "value": 15 }, { "name": "control_environment", "value": 40 }, { "name": "rationalization_drive", "value": 75 }] },
+        { "label": "Controls on paper only", "description": "Control activities are designed, yet without governance tone and environment they rest on sand and fraud rationalization stays high.", "changes": [{ "name": "board_tone", "value": 30 }, { "name": "control_environment", "value": 25 }, { "name": "rationalization_drive", "value": 85 }] }
+      ],
+      "chart": { "sweep": "board_tone", "series": ["control_foundation", "rationalization_risk"], "xAxisLabel": "Board Tone at the Top (0-100)", "yAxisLabel": "Score (0-100)" }
+    }
+  }
+]

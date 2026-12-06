@@ -1,0 +1,109 @@
+[
+  {
+    "topicId": "cmv0a1yo8001u13ik3c2hir2o",
+    "conceptIndex": 5,
+    "spec": {
+      "kind": "formula",
+      "title": "Framework Choice Moves Leverage Without Operations",
+      "caption": "Revaluation and other IFRS uplifts grow equity and can pull a debt-to-equity covenant back into compliance.",
+      "insight": "IFRS judgment — capitalizing development, revaluing PPE, reversing impairments — widens earnings discretion and can improve leverage ratios with no operational change, affecting covenants and borrowing capacity. The price: losing LIFO's inflation tax deferral and explaining non-income equity surpluses to investors.",
+      "params": [
+        { "name": "debt", "label": "Total Debt", "min": 10, "max": 5000, "step": 10, "default": 450, "unit": "$M" },
+        { "name": "gaap_equity", "label": "Equity under U.S. GAAP", "min": 10, "max": 5000, "step": 10, "default": 500, "unit": "$M" },
+        { "name": "revaluation", "label": "IFRS Revaluation Uplift", "min": 0, "max": 1000, "step": 10, "default": 50, "unit": "$M" },
+        { "name": "lifo_uplift", "label": "LIFO to FIFO Uplift", "min": 0, "max": 500, "step": 10, "default": 20, "unit": "$M" }
+      ],
+      "outputs": [
+        { "name": "gaap_dte", "label": "Debt/Equity (GAAP)", "formula": "debt / max(1, gaap_equity)", "precision": 2, "emphasis": true },
+        { "name": "ifrs_equity", "label": "Equity under IFRS", "formula": "gaap_equity + revaluation + lifo_uplift", "precision": 0 },
+        { "name": "ifrs_dte", "label": "Debt/Equity (IFRS)", "formula": "debt / max(1, gaap_equity + revaluation + lifo_uplift)", "precision": 2, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Covenant pressure", "description": "GAAP leverage sits at 0.90x; IFRS uplifts pull it to ~0.79x without borrowing a dollar less.", "changes": [{ "name": "debt", "value": 450 }, { "name": "gaap_equity", "value": 500 }, { "name": "revaluation", "value": 50 }, { "name": "lifo_uplift", "value": 20 }] },
+        { "label": "No uplifts", "description": "Cost-model IFRS peer: leverage identical under both frameworks.", "changes": [{ "name": "revaluation", "value": 0 }, { "name": "lifo_uplift", "value": 0 }] },
+        { "label": "Big revaluation", "description": "A $200M property revaluation transforms the equity base — and covenant headroom.", "changes": [{ "name": "revaluation", "value": 200 }] }
+      ],
+      "chart": { "sweep": "revaluation", "series": ["gaap_dte", "ifrs_dte"], "xAxisLabel": "IFRS Revaluation Uplift ($M)", "yAxisLabel": "Debt / Equity", "samples": 40 }
+    }
+  },
+  {
+    "topicId": "cmv0a1yo8001u13ik3c2hir2o",
+    "conceptIndex": 6,
+    "spec": {
+      "kind": "formula",
+      "title": "First-Time Adoption: Reconciling Equity and Income",
+      "caption": "IFRS 1 (no U.S. equivalent) requires retrospective restatement and a reconciliation of both equity and net income.",
+      "insight": "Switching frameworks demands full transparency: reconcile equity and net income from old to new basis, disclose each line-item impact, explain revaluation surplus movements, and highlight judgment and estimation uncertainty. Policy changes under either framework require nature, justification, and quantitative impact.",
+      "params": [
+        { "name": "gaap_equity", "label": "Equity under U.S. GAAP", "min": 10, "max": 5000, "step": 10, "default": 500, "unit": "$M" },
+        { "name": "gaap_ni", "label": "Net Income under U.S. GAAP", "min": 1, "max": 1000, "step": 1, "default": 50, "unit": "$M" },
+        { "name": "equity_adj", "label": "IFRS Equity Adjustment", "min": -500, "max": 1000, "step": 10, "default": 70, "unit": "$M" },
+        { "name": "ni_adj", "label": "IFRS Net Income Adjustment", "min": -100, "max": 500, "step": 1, "default": 24, "unit": "$M" }
+      ],
+      "outputs": [
+        { "name": "ifrs_equity", "label": "Restated IFRS Equity", "formula": "gaap_equity + equity_adj", "precision": 0, "emphasis": true },
+        { "name": "ifrs_ni", "label": "Restated IFRS Net Income", "formula": "gaap_ni + ni_adj", "precision": 0, "emphasis": true },
+        { "name": "equity_change_pct", "label": "Equity Change (%)", "formula": "equity_adj / max(1, gaap_equity) * 100", "precision": 1 }
+      ],
+      "scenarios": [
+        { "label": "Base transition", "description": "Equity +$70M and income +$24M on adoption — both reconciliations tell the story.", "changes": [{ "name": "equity_adj", "value": 70 }, { "name": "ni_adj", "value": 24 }] },
+        { "label": "Big restatement", "description": "Large revaluation and capitalization adjustments move equity 30%.", "changes": [{ "name": "equity_adj", "value": 150 }] },
+        { "label": "Earnings-only change", "description": "Balance sheet ties out but income timing shifts — the NI reconciliation still matters.", "changes": [{ "name": "equity_adj", "value": 0 }, { "name": "ni_adj", "value": 24 }] }
+      ],
+      "chart": { "sweep": "equity_adj", "series": ["ifrs_equity"], "xAxisLabel": "IFRS Equity Adjustment ($M)", "yAxisLabel": "Restated Equity ($M)", "samples": 40 }
+    }
+  },
+  {
+    "topicId": "cmv0a1yo8001u13ik3c2hir2o",
+    "conceptIndex": 7,
+    "spec": {
+      "kind": "formula",
+      "title": "The Comparability Trap: Normalize Before You Conclude",
+      "caption": "Strip IFRS-only boosts out of a peer's profit before benchmarking — otherwise the comparison is fiction.",
+      "insight": "The classic trap is comparing IFRS and GAAP results without normalization, corrupting performance evaluation and valuation. Management accountants guard reporting quality (1.12), controls (Section 5), and ethics by insisting on an apples-to-apples basis.",
+      "params": [
+        { "name": "peer_profit", "label": "Peer Profit (as Reported, IFRS)", "min": 10, "max": 1000, "step": 5, "default": 120, "unit": "$M" },
+        { "name": "lifo_adj", "label": "Remove: LIFO/FIFO Effect", "min": 0, "max": 500, "step": 1, "default": 20, "unit": "$M" },
+        { "name": "dev_adj", "label": "Remove: Development Capitalization", "min": 0, "max": 500, "step": 1, "default": 24, "unit": "$M", "description": "Expense deferred under IFRS that GAAP would have taken now." }
+      ],
+      "outputs": [
+        { "name": "comparable_profit", "label": "GAAP-Comparable Profit", "formula": "peer_profit - lifo_adj - dev_adj", "precision": 0, "emphasis": true },
+        { "name": "distortion", "label": "Total Distortion Removed", "formula": "lifo_adj + dev_adj", "precision": 0 },
+        { "name": "distortion_pct", "label": "Distortion (% of Reported)", "formula": "(lifo_adj + dev_adj) / max(1, peer_profit) * 100", "precision": 1, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Normalized peer", "description": "Removing $44M of IFRS boosts: $120M reported becomes $76M comparable.", "changes": [{ "name": "lifo_adj", "value": 20 }, { "name": "dev_adj", "value": 24 }] },
+        { "label": "Naive comparison", "description": "No adjustments: the peer looks 58% more profitable than it is on a GAAP basis.", "changes": [{ "name": "lifo_adj", "value": 0 }, { "name": "dev_adj", "value": 0 }] },
+        { "label": "Heavy normalization", "description": "Bigger gaps: nearly half the reported profit is framework, not performance.", "changes": [{ "name": "lifo_adj", "value": 35 }, { "name": "dev_adj", "value": 40 }] }
+      ],
+      "chart": { "sweep": "lifo_adj", "series": ["comparable_profit"], "xAxisLabel": "LIFO/FIFO Adjustment ($M)", "yAxisLabel": "Comparable Profit ($M)", "samples": 40 }
+    }
+  },
+  {
+    "topicId": "cmv0a1yo8001u13ik3c2hir2o",
+    "conceptIndex": 8,
+    "spec": {
+      "kind": "formula",
+      "title": "Framework Selection as a Strategic Lever",
+      "caption": "A multinational choosing IFRS trades LIFO tax deferral for capitalized development, revalued equity, and reversible impairments.",
+      "insight": "Accounting rules shape strategy, not just reporting: IFRS adoption here costs $10M/yr of LIFO tax deferral and adds amortization drag, but buys a $24M year-1 earnings boost and $50M of equity headroom. Mastering the differences means seeing them as levers over cash flow, leverage, and stakeholder trust.",
+      "params": [
+        { "name": "lifo_tax_deferral", "label": "Annual LIFO Tax Deferral Lost", "min": 0, "max": 100, "step": 1, "default": 10, "unit": "$M/yr", "description": "Extra cash tax from FIFO under IFRS during inflation." },
+        { "name": "dev_capitalized", "label": "Development Costs Capitalized", "min": 0, "max": 500, "step": 5, "default": 30, "unit": "$M" },
+        { "name": "amort_years", "label": "Amortization Life", "min": 1, "max": 20, "step": 1, "default": 5, "unit": "years" },
+        { "name": "ppe_revaluation", "label": "PPE Revaluation (Equity Uplift)", "min": 0, "max": 1000, "step": 5, "default": 50, "unit": "$M" }
+      ],
+      "outputs": [
+        { "name": "cash_tax_cost", "label": "Extra Cash Tax under IFRS", "formula": "lifo_tax_deferral", "precision": 0, "emphasis": true },
+        { "name": "earnings_boost_y1", "label": "Year-1 Earnings Boost (IFRS)", "formula": "dev_capitalized - dev_capitalized / amort_years", "precision": 0, "emphasis": true },
+        { "name": "equity_uplift", "label": "Equity Uplift from Revaluation", "formula": "ppe_revaluation", "precision": 0 }
+      ],
+      "scenarios": [
+        { "label": "Content case", "description": "$10M tax deferral lost, $30M capitalized, $50M revaluation — the full trade.", "changes": [{ "name": "lifo_tax_deferral", "value": 10 }, { "name": "dev_capitalized", "value": 30 }, { "name": "ppe_revaluation", "value": 50 }] },
+        { "label": "No R&D program", "description": "Without development spend, IFRS offers no earnings boost — only the tax cost.", "changes": [{ "name": "dev_capitalized", "value": 0 }] },
+        { "label": "Asset-heavy adopter", "description": "A $200M revaluation transforms covenants while the tax bill stays the same.", "changes": [{ "name": "ppe_revaluation", "value": 200 }] }
+      ],
+      "chart": { "sweep": "dev_capitalized", "series": ["earnings_boost_y1"], "xAxisLabel": "Development Capitalized ($M)", "yAxisLabel": "Year-1 Earnings Boost ($M)", "samples": 40 }
+    }
+  }
+]

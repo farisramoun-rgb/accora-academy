@@ -1,0 +1,135 @@
+[
+  {
+    "topicId": "cmw9m3goc00jixj9n53anjg6j",
+    "conceptIndex": 4,
+    "spec": {
+      "kind": "formula",
+      "title": "Risk Around Expected NPV: Range, SD, P(Negative)",
+      "caption": "Textbook odds disperse NPV by ~$382k around +$170k, with a 30% chance of loss.",
+      "insight": "Measure: range (best − worst), standard deviation (dispersion around expected NPV), coefficient of variation (SD/expected NPV — risk per dollar of return), and probability of negative NPV (sum of losing-scenario probabilities). The last two drive approval gates.",
+      "params": [
+        { "name": "prob_best", "label": "P(Best Case)", "min": 0, "max": 100, "step": 5, "default": 20, "unit": "%" },
+        { "name": "npv_best", "label": "Best Case NPV", "min": -5000000, "max": 100000000, "step": 5000, "default": 800000, "unit": "$" },
+        { "name": "prob_base", "label": "P(Base Case)", "min": 0, "max": 100, "step": 5, "default": 50, "unit": "%" },
+        { "name": "npv_base_case", "label": "Base Case NPV", "min": -5000000, "max": 50000000, "step": 5000, "default": 200000, "unit": "$" },
+        { "name": "prob_worst", "label": "P(Worst Case)", "min": 0, "max": 100, "step": 5, "default": 30, "unit": "%" },
+        { "name": "npv_worst", "label": "Worst Case NPV", "min": -10000000, "max": 50000000, "step": 5000, "default": -300000, "unit": "$" }
+      ],
+      "outputs": [
+        { "name": "expected_npv", "label": "Expected NPV", "formula": "(prob_best * npv_best + prob_base * npv_base_case + prob_worst * npv_worst) / 100", "precision": 0 },
+        { "name": "std_dev_npv", "label": "Std Deviation of NPV", "formula": "sqrt(max(0, prob_best / 100 * pow(npv_best - expected_npv, 2) + prob_base / 100 * pow(npv_base_case - expected_npv, 2) + prob_worst / 100 * pow(npv_worst - expected_npv, 2)))", "precision": 0, "emphasis": true },
+        { "name": "prob_negative_pct", "label": "Probability of Negative NPV (Approx.)", "formula": "prob_worst * min(1, max(0, (0 - npv_worst) / 100000))", "precision": 1, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Textbook distribution", "description": "E +$170k, SD ~$382k, 30% loss odds — positive but genuinely risky.", "changes": [{ "name": "prob_best", "value": 20 }, { "name": "prob_base", "value": 50 }, { "name": "prob_worst", "value": 30 }] },
+        { "label": "Tight outcomes", "description": "Best/base/worst +300/+200/+100 ($k): SD collapses, loss odds vanish.", "changes": [{ "name": "npv_best", "value": 300000 }, { "name": "npv_worst", "value": 100000 }] },
+        { "label": "Coin-flip project", "description": "±$500k at 40/40, base 0: expected zero, SD ~$447k, 40% loss odds.", "changes": [{ "name": "prob_best", "value": 40 }, { "name": "prob_base", "value": 20 }, { "name": "prob_worst", "value": 40 }, { "name": "npv_best", "value": 500000 }, { "name": "npv_base_case", "value": 0 }, { "name": "npv_worst", "value": -500000 }] }
+      ],
+      "chart": { "sweep": "npv_worst", "series": ["std_dev_npv"], "xAxisLabel": "Worst-Case NPV ($)", "yAxisLabel": "Std Deviation ($)", "samples": 40 }
+    }
+  },
+  {
+    "topicId": "cmw9m3goc00jixj9n53anjg6j",
+    "conceptIndex": 5,
+    "spec": {
+      "kind": "scenario",
+      "title": "Sensitivity vs Scenario vs Simulation: Name That Method",
+      "caption": "One dial at a time = sensitivity. Joint story = scenario. Random distributions x10,000 = simulation.",
+      "insight": "Sensitivity: one variable changes, rest frozen. Scenario: several variables move together in discrete futures. Simulation: many variables drawn randomly from distributions over thousands of trials (Topic 6.3). The exam expects instant recognition from the question's wording.",
+      "params": [
+        { "name": "variables_changed", "label": "Variables Changed Simultaneously", "min": 1, "max": 12, "step": 1, "default": 1, "unit": "variables" },
+        { "name": "random_draws_pct", "label": "Variation From Random Distributions", "min": 0, "max": 100, "step": 5, "default": 0, "unit": "%" },
+        { "name": "trials", "label": "Trials Run", "min": 1, "max": 100000, "step": 1, "default": 1, "unit": "trials" }
+      ],
+      "outputs": [
+        { "name": "sensitivity_score", "label": "Sensitivity-Likeness (Illustrative)", "formula": "max(0, 100 - (variables_changed - 1) * 25 - random_draws_pct)", "precision": 0, "emphasis": true },
+        { "name": "simulation_score", "label": "Simulation-Likeness (Illustrative)", "formula": "random_draws_pct * min(1, trials / 1000 + variables_changed / 12)", "precision": 1, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "One-dial tweak", "description": "1 variable, no randomness: textbook sensitivity analysis.", "changes": [{ "name": "variables_changed", "value": 1 }, { "name": "random_draws_pct", "value": 0 }, { "name": "trials", "value": 1 }] },
+        { "label": "Recession story", "description": "5 variables move together, deterministic: scenario analysis.", "changes": [{ "name": "variables_changed", "value": 5 }, { "name": "random_draws_pct", "value": 0 }, { "name": "trials", "value": 3 }] },
+        { "label": "Monte Carlo run", "description": "8 variables drawn randomly, 10,000 trials: simulation, full stop.", "changes": [{ "name": "variables_changed", "value": 8 }, { "name": "random_draws_pct", "value": 100 }, { "name": "trials", "value": 10000 }] }
+      ],
+      "chart": { "sweep": "variables_changed", "series": ["sensitivity_score", "simulation_score"], "xAxisLabel": "Variables Changed Together", "yAxisLabel": "Score (Illustrative)", "samples": 12 }
+    }
+  },
+  {
+    "topicId": "cmw9m3goc00jixj9n53anjg6j",
+    "conceptIndex": 6,
+    "spec": {
+      "kind": "formula",
+      "title": "Spend Mitigation Where the Swing Is Biggest",
+      "caption": "Materials exposure $600k at +10% — a $100k hedge nets $200k. Demand exposure is bigger still.",
+      "insight": "Sensitivity ranks the critical drivers. Materials swing: seek contracts/hedges. Demand swing: phase investment, pilot, or real options. A positive base NPV fails if the downside threatens distress. Post-audits compare actuals to scenarios and sharpen future forecasts.",
+      "params": [
+        { "name": "materials_sens_per_pct", "label": "NPV Swing per 1% Materials Move", "min": 0, "max": 500000, "step": 1000, "default": 60000, "unit": "$/%" },
+        { "name": "materials_shock_pct", "label": "Materials Price Shock", "min": 0, "max": 60, "step": 1, "default": 10, "unit": "%" },
+        { "name": "hedge_cost", "label": "Supplier Contract / Hedge Cost", "min": 0, "max": 2000000, "step": 5000, "default": 100000, "unit": "$" },
+        { "name": "demand_sens_per_pct", "label": "NPV Swing per 1% Demand Move", "min": 0, "max": 500000, "step": 1000, "default": 45000, "unit": "$/%" },
+        { "name": "demand_shock_pct", "label": "Demand Shock", "min": 0, "max": 60, "step": 1, "default": 15, "unit": "%" }
+      ],
+      "outputs": [
+        { "name": "materials_exposure", "label": "Materials Exposure at Shock", "formula": "materials_shock_pct * materials_sens_per_pct", "precision": 0, "emphasis": true },
+        { "name": "hedge_net_benefit", "label": "Hedge Net Benefit (Illustrative 50% Cut)", "formula": "0.5 * materials_shock_pct * materials_sens_per_pct - hedge_cost", "precision": 0, "emphasis": true },
+        { "name": "demand_exposure", "label": "Demand Exposure at Shock", "formula": "demand_shock_pct * demand_sens_per_pct", "precision": 0 }
+      ],
+      "scenarios": [
+        { "label": "Base shocks", "description": "Materials +10% exposes $600k; halving it via hedge nets +$200k after $100k cost.", "changes": [{ "name": "materials_shock_pct", "value": 10 }, { "name": "hedge_cost", "value": 100000 }] },
+        { "label": "Materials spike", "description": "+20% materials: exposure $1.2M — hedge benefit jumps to $500k.", "changes": [{ "name": "materials_shock_pct", "value": 20 }] },
+        { "label": "Demand dominates", "description": "Demand -25% swings $1.1M: pilot/phasing beats financial hedges here.", "changes": [{ "name": "demand_shock_pct", "value": 25 }] }
+      ],
+      "chart": { "sweep": "materials_shock_pct", "series": ["materials_exposure", "demand_exposure"], "xAxisLabel": "Materials Price Shock (%)", "yAxisLabel": "NPV Exposure ($)", "samples": 31 }
+    }
+  },
+  {
+    "topicId": "cmw9m3goc00jixj9n53anjg6j",
+    "conceptIndex": 7,
+    "spec": {
+      "kind": "scenario",
+      "title": "The Base-Case Trap: Positive Base, Negative Expectation",
+      "caption": "Base NPV +$150k, plausible downside 30% at -$400k: expected NPV is -$15k. Approval here wastes capital.",
+      "insight": "The exam's classic trap: approving on a positive base case while ignoring a plausible large-negative downside. A single NPV is only a starting point — candidates must evaluate risk, interpret uncertainty, and probability-weight before recommending.",
+      "params": [
+        { "name": "base_npv", "label": "Base-Case NPV", "min": -5000000, "max": 50000000, "step": 5000, "default": 150000, "unit": "$" },
+        { "name": "downside_npv", "label": "Plausible Downside NPV", "min": -10000000, "max": 50000000, "step": 5000, "default": -400000, "unit": "$" },
+        { "name": "downside_prob_pct", "label": "Downside Probability", "min": 0, "max": 100, "step": 1, "default": 30, "unit": "%" }
+      ],
+      "outputs": [
+        { "name": "expected_npv_binary", "label": "Expected NPV (Base vs Downside)", "formula": "base_npv * (1 - downside_prob_pct / 100) + downside_npv * downside_prob_pct / 100", "precision": 0, "emphasis": true },
+        { "name": "approval_trap_gap", "label": "Base-Case Illusion (Base − Expected)", "formula": "base_npv - (base_npv * (1 - downside_prob_pct / 100) + downside_npv * downside_prob_pct / 100)", "precision": 0, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Textbook trap", "description": "Base +$150k at 70%, downside -$400k at 30%: expected -$15k — reject despite the sunny base.", "changes": [{ "name": "downside_prob_pct", "value": 30 }] },
+        { "label": "Remote downside", "description": "At 5% odds the expected NPV is +$122.5k: approval survives weighting.", "changes": [{ "name": "downside_prob_pct", "value": 5 }] },
+        { "label": "Likely downside", "description": "60% downside odds: expected -$150k — the base case is fantasy.", "changes": [{ "name": "downside_prob_pct", "value": 60 }] }
+      ],
+      "chart": { "sweep": "downside_prob_pct", "series": ["expected_npv_binary"], "xAxisLabel": "Downside Probability (%)", "yAxisLabel": "Expected NPV ($)", "samples": 21 }
+    }
+  },
+  {
+    "topicId": "cmw9m3goc00jixj9n53anjg6j",
+    "conceptIndex": 8,
+    "spec": {
+      "kind": "scenario",
+      "title": "Robustness Across NPV, IRR, Payback, and Options",
+      "caption": "Stress moves every metric: NPV range $250k and payback stretching 4 -> 7 years under stress.",
+      "insight": "Sensitivity/scenario work stress-tests NPV (4.2, the primary measure), IRR (4.3 moves too), and payback (4.4 deteriorates under stress). High sensitivity itself justifies real options — expansion, abandonment, deferral (4.6) — while scenario probabilities use expected-value logic (6.2) extended by simulation (6.3).",
+      "params": [
+        { "name": "base_npv", "label": "Base-Case NPV", "min": -5000000, "max": 50000000, "step": 5000, "default": 200000, "unit": "$" },
+        { "name": "stressed_npv", "label": "Stressed-Case NPV", "min": -10000000, "max": 50000000, "step": 5000, "default": -50000, "unit": "$" },
+        { "name": "payback_base_years", "label": "Payback (Base)", "min": 0.5, "max": 20, "step": 0.25, "default": 4, "unit": "years" },
+        { "name": "payback_stressed_years", "label": "Payback (Stressed)", "min": 0.5, "max": 30, "step": 0.25, "default": 7, "unit": "years" }
+      ],
+      "outputs": [
+        { "name": "npv_range", "label": "NPV Range (Base − Stressed)", "formula": "base_npv - stressed_npv", "precision": 0, "emphasis": true },
+        { "name": "payback_deterioration", "label": "Payback Deterioration (years)", "formula": "payback_stressed_years - payback_base_years", "precision": 2, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Fragile project", "description": "NPV swings $250k and payback stretches 3 years under stress — optionality worth buying.", "changes": [{ "name": "stressed_npv", "value": -50000 }, { "name": "payback_stressed_years", "value": 7 }] },
+        { "label": "Robust project", "description": "Stress still leaves +$120k NPV and payback at 4.5 years: approval survives.", "changes": [{ "name": "stressed_npv", "value": 120000 }, { "name": "payback_stressed_years", "value": 4.5 }] },
+        { "label": "Base-case blindness", "description": "Stressed equals base: zero range — comfort purchased by not looking.", "changes": [{ "name": "stressed_npv", "value": 200000 }, { "name": "payback_stressed_years", "value": 4 }] }
+      ],
+      "chart": { "sweep": "stressed_npv", "series": ["npv_range"], "xAxisLabel": "Stressed-Case NPV ($)", "yAxisLabel": "NPV Range ($)", "samples": 40 }
+    }
+  }
+]

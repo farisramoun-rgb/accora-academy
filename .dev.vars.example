@@ -1,0 +1,22 @@
+# Local Cloudflare preview secrets (wrangler dev / opennextjs-cloudflare preview).
+# Copy to `.dev.vars` and fill from your .env.local — names only below, no real values.
+# Production values are uploaded with: node scripts/deploy-secrets.mjs
+DATABASE_URL=
+DIRECT_URL=
+NEXTAUTH_SECRET=
+# Local preview runs on http://localhost:8787 — production uses https://accoraacademy.com
+NEXTAUTH_URL=http://localhost:8787
+GOOGLE_CLIENT_ID=
+GOOGLE_CLIENT_SECRET=
+ANTHROPIC_API_KEY=
+STRIPE_SECRET_KEY=
+STRIPE_PUBLISHABLE_KEY=
+STRIPE_WEBHOOK_SECRET=
+STRIPE_PRO_PRICE_ID=
+STRIPE_ENTERPRISE_PRICE_ID=
+ARCJET_KEY=
+RESEND_API_KEY=
+UPLOADTHING_SECRET=
+UPLOADTHING_APP_ID=
+OPENROUTER_API_KEY=
+SIMULATOR_MODEL=

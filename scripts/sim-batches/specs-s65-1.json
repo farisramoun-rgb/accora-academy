@@ -1,0 +1,94 @@
+[
+  {
+    "topicId": "cmw9m3uzd00n6xj9ngknuyy33",
+    "conceptIndex": 0,
+    "spec": {
+      "kind": "formula",
+      "title": "Transaction Exposure: Foreign Receivable vs. Forward Lock-In",
+      "caption": "A foreign-currency receivable (the context uses GBP 1 million payable in 60 days) is worth foreign_amount x settlement spot if unhedged, or foreign_amount x forward rate if hedged with a forward. Sweep the settlement spot to see the locked-in value stay flat.",
+      "insight": "Transaction exposure is cash-flow risk: a weakening foreign currency shrinks the domestic dollars received. A forward contract is an obligation that locks the rate and eliminates that uncertainty, unlike an option which preserves favorable upside for an upfront premium.",
+      "params": [
+        { "name": "foreign_amount", "label": "Foreign-Currency Receivable", "min": 10000, "max": 5000000, "step": 10000, "default": 1000000, "unit": "FC" },
+        { "name": "spot_at_settlement", "label": "Spot Rate at Settlement (Domestic per FC)", "min": 0.5, "max": 2, "step": 0.01, "default": 1.1, "unit": "$" },
+        { "name": "forward_rate", "label": "Forward Rate Locked In", "min": 0.5, "max": 2, "step": 0.01, "default": 1.25, "unit": "$" }
+      ],
+      "outputs": [
+        { "name": "unhedged_usd", "label": "Unhedged Domestic Receipt", "formula": "foreign_amount * spot_at_settlement", "precision": 0, "emphasis": true },
+        { "name": "hedged_usd", "label": "Forward-Hedged Receipt", "formula": "foreign_amount * forward_rate", "precision": 0, "emphasis": true },
+        { "name": "unhedged_minus_forward", "label": "Unhedged Minus Forward", "formula": "foreign_amount * (spot_at_settlement - forward_rate)", "precision": 0 }
+      ],
+      "chart": { "sweep": "spot_at_settlement", "series": ["unhedged_usd", "hedged_usd"], "xAxisLabel": "Spot at Settlement ($ per FC)", "yAxisLabel": "Domestic Receipt ($)" }
+    }
+  },
+  {
+    "topicId": "cmw9m3uzd00n6xj9ngknuyy33",
+    "conceptIndex": 1,
+    "spec": {
+      "kind": "formula",
+      "title": "Translation Exposure and the Balance-Sheet Hedge",
+      "caption": "A foreign subsidiary's assets and liabilities are translated at the current rate for consolidation. Match foreign-currency liabilities to foreign-currency assets and watch the net translated exposure collapse toward zero as the rate moves.",
+      "insight": "Translation exposure is a non-cash accounting risk, so the hedge is on the balance sheet: borrow in the foreign currency to fund foreign assets. If that currency weakens, asset and liability values fall together and the consolidated impact is neutralized.",
+      "params": [
+        { "name": "foreign_assets", "label": "Foreign-Currency Assets", "min": 0, "max": 10000000, "step": 100000, "default": 5000000, "unit": "FC" },
+        { "name": "foreign_liabilities", "label": "Foreign-Currency Liabilities", "min": 0, "max": 10000000, "step": 100000, "default": 2000000, "unit": "FC" },
+        { "name": "translation_rate", "label": "Translation Rate (Domestic per FC)", "min": 0.5, "max": 2, "step": 0.01, "default": 1.1, "unit": "$" }
+      ],
+      "outputs": [
+        { "name": "net_exposure_usd", "label": "Net Translated Exposure", "formula": "(foreign_assets - foreign_liabilities) * translation_rate", "precision": 0, "emphasis": true },
+        { "name": "assets_usd", "label": "Translated Assets", "formula": "foreign_assets * translation_rate", "precision": 0 },
+        { "name": "liabilities_usd", "label": "Translated Liabilities", "formula": "foreign_liabilities * translation_rate", "precision": 0 }
+      ],
+      "chart": { "sweep": "translation_rate", "series": ["net_exposure_usd", "assets_usd", "liabilities_usd"], "xAxisLabel": "Translation Rate ($ per FC)", "yAxisLabel": "Translated Value ($)" }
+    }
+  },
+  {
+    "topicId": "cmw9m3uzd00n6xj9ngknuyy33",
+    "conceptIndex": 2,
+    "spec": {
+      "kind": "scenario",
+      "title": "Where FX Gains and Losses Land: Net Income vs OCI",
+      "caption": "Pick a case: transaction gains/losses always hit Net Income; translation under the current rate method goes to OCI/CTA when the functional currency is local, but remeasurement gains/losses hit Net Income when the functional currency is the parent's.",
+      "insight": "The functional currency dictates the method: local functional currency means current-rate translation to OCI, while parent functional currency means temporal remeasurement to Net Income. Transaction gains and losses go directly to Net Income either way.",
+      "params": [
+        { "name": "fx_amount", "label": "FX Gain/(Loss) Amount", "min": -1000000, "max": 1000000, "step": 10000, "default": 80000, "unit": "$" },
+        { "name": "is_local_functional", "label": "Functional Currency Is Local (1=Yes, 0=No)", "min": 0, "max": 1, "step": 1, "default": 1 },
+        { "name": "is_transaction", "label": "Is Transaction Exposure (1=Yes, 0=No)", "min": 0, "max": 1, "step": 1, "default": 0 }
+      ],
+      "outputs": [
+        { "name": "to_net_income", "label": "Amount to Net Income", "formula": "fx_amount * (is_transaction + (1 - is_transaction) * (1 - is_local_functional))", "precision": 0, "emphasis": true },
+        { "name": "to_oci_cta", "label": "Amount to OCI / CTA (Equity)", "formula": "fx_amount * (1 - is_transaction) * is_local_functional", "precision": 0, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Transaction loss", "description": "A settled or unsettled foreign-currency contract loses value. Transaction gains/losses go directly to Net Income.", "changes": [{ "name": "fx_amount", "value": -50000 }, { "name": "is_transaction", "value": 1 }, { "name": "is_local_functional", "value": 0 }] },
+        { "label": "Translation - local functional", "description": "Most common case: functional currency is the local foreign currency, so the current rate method puts the adjustment in OCI/CTA in equity.", "changes": [{ "name": "fx_amount", "value": 80000 }, { "name": "is_transaction", "value": 0 }, { "name": "is_local_functional", "value": 1 }] },
+        { "label": "Translation - parent functional", "description": "Functional currency is the parent's currency, so the temporal (remeasurement) method puts remeasurement gains/losses directly in Net Income.", "changes": [{ "name": "fx_amount", "value": 80000 }, { "name": "is_transaction", "value": 0 }, { "name": "is_local_functional", "value": 0 }] }
+      ],
+      "chart": { "sweep": "fx_amount", "series": ["to_net_income", "to_oci_cta"], "xAxisLabel": "FX Gain/(Loss) ($)", "yAxisLabel": "Amount Booked ($)" }
+    }
+  },
+  {
+    "topicId": "cmw9m480000qmxj9n2jq3ga55",
+    "conceptIndex": 0,
+    "spec": {
+      "kind": "scenario",
+      "title": "Organizational Fraud Triangle: Pressure, Override, Rationalization",
+      "caption": "Score each leg of the organizational fraud triangle. The risk index uses the weakest leg (minimum), because all three must be present: manufactured pressure from targets/covenants/pay, opportunity via management override, and rationalization.",
+      "insight": "At the organizational level, unrealistically high targets and pay tied to short-term stock prices manufacture pressure, and executives can override even perfect segregation of duties and IT controls. Rationalizations like 'borrowing from next quarter' complete the triangle.",
+      "params": [
+        { "name": "pressure", "label": "Organizational Pressure (0-100)", "min": 0, "max": 100, "step": 5, "default": 70 },
+        { "name": "override_opportunity", "label": "Management Override Opportunity (0-100)", "min": 0, "max": 100, "step": 5, "default": 60 },
+        { "name": "rationalization", "label": "Rationalization Present (0-100)", "min": 0, "max": 100, "step": 5, "default": 65 }
+      ],
+      "outputs": [
+        { "name": "fraud_risk_index", "label": "Fraud Risk Index (Weakest Leg)", "formula": "min(pressure, override_opportunity, rationalization)", "precision": 0, "emphasis": true },
+        { "name": "average_leg_score", "label": "Average Leg Score", "formula": "(pressure + override_opportunity + rationalization) / 3", "precision": 0 }
+      ],
+      "scenarios": [
+        { "label": "Toxic targets + override", "description": "Board sets unrealistic earnings targets, pay hinges on short-term stock price, and the CEO/CFO can force entries and override controls.", "changes": [{ "name": "pressure", "value": 90 }, { "name": "override_opportunity", "value": 85 }, { "name": "rationalization", "value": 85 }] },
+        { "label": "High pressure, no override path", "description": "Pressure and rationalization are present, but genuine oversight blocks override, so the weakest leg caps the risk.", "changes": [{ "name": "pressure", "value": 90 }, { "name": "override_opportunity", "value": 20 }, { "name": "rationalization", "value": 80 }] },
+        { "label": "Moderate on all legs", "description": "Every leg is middling - no single leg is extreme, yet the combination still produces a moderate fraud risk.", "changes": [{ "name": "pressure", "value": 50 }, { "name": "override_opportunity", "value": 50 }, { "name": "rationalization", "value": 50 }] }
+      ],
+      "chart": { "sweep": "pressure", "series": ["fraud_risk_index", "average_leg_score"], "xAxisLabel": "Organizational Pressure", "yAxisLabel": "Risk Index" }
+    }
+  }
+]

@@ -1,0 +1,100 @@
+[
+  {
+    "topicId": "cmv0a24xo003e13ikvmn3redz",
+    "conceptIndex": 5,
+    "spec": {
+      "kind": "formula",
+      "title": "Multi-Stage Expected Value: The Decision-Tree Rollback",
+      "caption": "Roll back the drug-launch tree ($M): first value the approved branch, then weight it by the probability of FDA approval against the no-approval loss.",
+      "insight": "Work backward from the final stage: if approved, EV is 0.60 x $10M + 0.40 x $2M = $6.8M; weighting by 70% approval against the 30% x -$3M loss gives $3.86M, so launching is rational.",
+      "params": [
+        { "name": "p_approve", "label": "P(FDA Approval)", "min": 5, "max": 95, "step": 5, "default": 70, "unit": "%" },
+        { "name": "p_high_sales", "label": "P(High Sales | Approved)", "min": 5, "max": 95, "step": 5, "default": 60, "unit": "%" },
+        { "name": "high_profit_m", "label": "High Sales Profit", "min": 1, "max": 30, "step": 1, "default": 10, "unit": "$M" },
+        { "name": "low_profit_m", "label": "Low Sales Profit", "min": 0, "max": 10, "step": 1, "default": 2, "unit": "$M" },
+        { "name": "loss_if_no_m", "label": "Loss If No Approval (R&D)", "min": 0, "max": 10, "step": 1, "default": 3, "unit": "$M" }
+      ],
+      "outputs": [
+        { "name": "ev_if_approved_m", "label": "EV If Approved", "formula": "high_profit_m * p_high_sales / 100 + low_profit_m * (100 - p_high_sales) / 100", "precision": 2, "emphasis": true },
+        { "name": "ev_launch_m", "label": "EV of Launching", "formula": "ev_if_approved_m * p_approve / 100 - loss_if_no_m * (100 - p_approve) / 100", "precision": 2, "emphasis": true },
+        { "name": "no_approval_drag_m", "label": "Drag From No-Approval Branch", "formula": "loss_if_no_m * (100 - p_approve) / 100", "precision": 2 }
+      ],
+      "chart": { "sweep": "p_approve", "series": ["ev_launch_m", "ev_if_approved_m"], "xAxisLabel": "P(Approval) (%)", "yAxisLabel": "Profit ($M)" }
+    }
+  },
+  {
+    "topicId": "cmv0a24xo003e13ikvmn3redz",
+    "conceptIndex": 6,
+    "spec": {
+      "kind": "scenario",
+      "title": "Where Expected Value Drives Decisions",
+      "caption": "Expected values feed budgets, pricing, inventory, capital budgeting and variance analysis. Pick each use and see the probability-weighted numbers behind it ($000, illustrative round amounts).",
+      "insight": "Replacing a best guess with a probability-weighted baseline makes budgets, prices and NPVs defensible; when actuals deviate, variance analysis must ask whether the probability, the environment, or noise explains the gap.",
+      "params": [
+        { "name": "ev_revenue_k", "label": "Expected Revenue", "min": 100, "max": 10000, "step": 100, "default": 4200, "unit": "$000" },
+        { "name": "ev_cost_k", "label": "Expected Cost", "min": 50, "max": 8000, "step": 100, "default": 2400, "unit": "$000" },
+        { "name": "reserve_pct", "label": "Contingency Reserve on Revenue", "min": 0, "max": 30, "step": 1, "default": 5, "unit": "%" },
+        { "name": "stockout_cost_k", "label": "Cost of a Stockout", "min": 0, "max": 1000, "step": 25, "default": 200, "unit": "$000" }
+      ],
+      "outputs": [
+        { "name": "expected_profit_k", "label": "Expected Profit (Rev - Cost)", "formula": "ev_revenue_k - ev_cost_k", "precision": 0, "emphasis": true },
+        { "name": "reserve_k", "label": "Contingency Reserve", "formula": "ev_revenue_k * reserve_pct / 100", "precision": 0 },
+        { "name": "profit_after_reserve_k", "label": "Expected Profit After Reserve", "formula": "expected_profit_k - reserve_k", "precision": 0 }
+      ],
+      "scenarios": [
+        { "label": "Budget preparation", "description": "Use EV revenue and EV cost as the probability-weighted baseline for sales, production and cash budgets instead of a best guess.", "changes": [{ "name": "ev_revenue_k", "value": 4200 }, { "name": "ev_cost_k", "value": 2400 }, { "name": "reserve_pct", "value": 5 }] },
+        { "label": "Pricing on expected cost", "description": "Set price to cover the probability-weighted cost, not the optimistic cost scenario, so margin survives the high-cost tail.", "changes": [{ "name": "ev_revenue_k", "value": 3000 }, { "name": "ev_cost_k", "value": 2100 }, { "name": "reserve_pct", "value": 0 }] },
+        { "label": "Inventory: stockout vs excess", "description": "Expected demand balances the cost of stocking out against holding excess inventory; raise the stockout cost to justify a higher stock level.", "changes": [{ "name": "ev_revenue_k", "value": 4200 }, { "name": "ev_cost_k", "value": 2400 }, { "name": "reserve_pct", "value": 5 }, { "name": "stockout_cost_k", "value": 500 }] },
+        { "label": "Capital budgeting gate", "description": "Judge the project on probability-weighted (expected) returns against the hurdle, funding a reserve rather than trusting the best case.", "changes": [{ "name": "ev_revenue_k", "value": 4200 }, { "name": "ev_cost_k", "value": 2400 }, { "name": "reserve_pct", "value": 15 }] }
+      ],
+      "chart": { "sweep": "reserve_pct", "series": ["profit_after_reserve_k"], "xAxisLabel": "Reserve (% of Revenue)", "yAxisLabel": "$000" }
+    }
+  },
+  {
+    "topicId": "cmv0a24xo003e13ikvmn3redz",
+    "conceptIndex": 7,
+    "spec": {
+      "kind": "scenario",
+      "title": "Why the CMA Tests Expected Value",
+      "caption": "Score how a budgeting approach uses the full probability distribution (0 = most-likely-only, 100 = fully probability-weighted with risk assessment).",
+      "insight": "CMA candidates must not budget from a single most-likely estimate while ignoring the distribution: that trap causes systematic variances and poor allocation, and links forecasting, sensitivity analysis and master budgeting.",
+      "params": [
+        { "name": "distribution_use", "label": "Use of Full Distribution (0-100)", "min": 0, "max": 100, "step": 5, "default": 20 },
+        { "name": "risk_pairing", "label": "EV Paired With Risk Measure (0-100)", "min": 0, "max": 100, "step": 5, "default": 10 },
+        { "name": "evidence_quality", "label": "Historical / Research Evidence (0-100)", "min": 0, "max": 100, "step": 5, "default": 30 }
+      ],
+      "outputs": [
+        { "name": "budget_risk_index", "label": "Systematic Budget Variance Risk", "formula": "100 - (distribution_use * 0.5 + risk_pairing * 0.3 + evidence_quality * 0.2)", "precision": 0, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Most-likely-only budgeting", "description": "A single most likely estimate is budgeted; the distribution and its risk are ignored, inviting systematic variances.", "changes": [{ "name": "distribution_use", "value": 0 }, { "name": "risk_pairing", "value": 0 }, { "name": "evidence_quality", "value": 20 }] },
+        { "label": "Probability-weighted forecast", "description": "Historical data, market research or expert judgment assigns probabilities and EV becomes the budget baseline.", "changes": [{ "name": "distribution_use", "value": 80 }, { "name": "risk_pairing", "value": 40 }, { "name": "evidence_quality", "value": 75 }] },
+        { "label": "EV plus risk and sensitivity", "description": "EV is paired with dispersion and sensitivity analysis, feeding the master budget with a defensible, risk-aware baseline.", "changes": [{ "name": "distribution_use", "value": 100 }, { "name": "risk_pairing", "value": 95 }, { "name": "evidence_quality", "value": 90 }] }
+      ],
+      "chart": { "sweep": "distribution_use", "series": ["budget_risk_index"], "xAxisLabel": "Use of Full Distribution", "yAxisLabel": "Budget Variance Risk" }
+    }
+  },
+  {
+    "topicId": "cmv0a24xo003e13ikvmn3redz",
+    "conceptIndex": 8,
+    "spec": {
+      "kind": "formula",
+      "title": "Product Launch: EV Revenue, EV Cost and the Go/No-Go Call",
+      "caption": "Work the launch case in $000: EV revenue $4,200k against the sales team's optimistic $6,000k, a $200k-$6,000k revenue range, and EV cost $2,400k.",
+      "insight": "Expected profit of $1,800k (EV revenue $4.2M minus EV cost $2.4M) clears the hurdle and supports launch, but the wide revenue range demands sensitivity analysis and contingency plans.",
+      "params": [
+        { "name": "ev_revenue_k", "label": "Expected Revenue (EV)", "min": 500, "max": 8000, "step": 100, "default": 4200, "unit": "$000" },
+        { "name": "ev_cost_k", "label": "Expected Cost (EV)", "min": 100, "max": 6000, "step": 100, "default": 2400, "unit": "$000" },
+        { "name": "optimistic_k", "label": "Sales Team Optimistic Projection", "min": 500, "max": 10000, "step": 100, "default": 6000, "unit": "$000" },
+        { "name": "worst_revenue_k", "label": "Worst-Case Revenue", "min": 0, "max": 3000, "step": 100, "default": 200, "unit": "$000" },
+        { "name": "best_revenue_k", "label": "Best-Case Revenue", "min": 1000, "max": 10000, "step": 100, "default": 6000, "unit": "$000" }
+      ],
+      "outputs": [
+        { "name": "expected_profit_k", "label": "Expected Profit", "formula": "ev_revenue_k - ev_cost_k", "precision": 0, "emphasis": true },
+        { "name": "optimism_gap_k", "label": "Optimism Gap vs Sales Team", "formula": "optimistic_k - ev_revenue_k", "precision": 0 },
+        { "name": "revenue_range_k", "label": "Revenue Range (Risk Signal)", "formula": "best_revenue_k - worst_revenue_k", "precision": 0 }
+      ],
+      "chart": { "sweep": "ev_revenue_k", "series": ["expected_profit_k", "optimism_gap_k"], "xAxisLabel": "EV Revenue ($000)", "yAxisLabel": "$000" }
+    }
+  }
+]

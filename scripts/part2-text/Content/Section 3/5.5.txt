@@ -1,0 +1,730 @@
+﻿5.5 Make-or-Buy Decisions
+━━━━━━━━━━━━━━━━━━━━━━
+🟢 Learning Objective
+By the end of this topic, you will be able to:
+Apply the relevant cost framework to make-or-buy (outsourcing vs. insourcing) decisions, correctly identifying which costs are avoidable, unavoidable, or irrelevant.
+Calculate the total relevant cost to make a component in-house versus the total relevant cost to purchase it from an external supplier, incorporating opportunity costs of freed capacity.
+Evaluate the impact of idle versus full production capacity on the make-or-buy decision, including the treatment of opportunity costs when capacity is constrained.
+Assess qualitative and strategic factors—quality control, supplier reliability, proprietary technology, employee relations, and long-term competitiveness—that must be considered alongside the quantitative analysis.
+Recognize high-frequency CMA exam traps involving the inclusion of sunk costs, the misclassification of allocated fixed overhead as relevant, the omission of opportunity costs, and the premature rejection of in-house production based on total accounting costs.
+Duration: 18 minutes | Difficulty: [Medium]
+━━━━━━━━━━━━━━━━━━━━━━
+🟡 Concept Explanation
+What is this topic and why does it matter?
+You already know from Topic 5.1 how to apply the two-part relevance test—future cost AND differential cost—to any decision. Make-or-buy decisions are the most common and most heavily tested application of that framework. Every manufacturing company, at some point, must ask: "Should we produce this component ourselves, or buy it from an external supplier?"
+This question is not simply "which option has the lower total cost?" The correct question is: "Which option has the lower relevant cost?" The difference between those two questions is where most students—and most real-world managers—go wrong.
+💡 Analogy: Cooking Dinner vs. Ordering DeliveryYou're deciding whether to cook dinner at home or order delivery.
+The $30 you spent on groceries last week is gone (sunk cost). It doesn't matter.
+The ingredients you need to buy tonight are future costs (relevant).
+The rent you pay on your kitchen is the same whether you cook or order delivery (committed cost—irrelevant).
+If you cook, you can't use your kitchen to host a paid cooking class that evening. That foregone $100 is an opportunity cost (relevant).
+The delivery fee and the meal price are the future costs of buying (relevant).
+The correct decision compares only the costs that change based on your choice. The "total cost" of your kitchen (rent, utilities, depreciation of appliances) is misleading.
+Deep Dive: The Make-or-Buy Framework
+A make-or-buy decision arises when a company must choose between:
+Making (Insourcing): Producing a component, part, or service internally using its own resources.
+Buying (Outsourcing): Purchasing the component from an external supplier.
+The decision is governed by one rule:
+Choose the alternative with the lower total relevant cost.
+Relevant Costs to Make: Only costs that will be avoided if production stops are relevant:
+Direct materials
+Direct labor (if workers will be laid off or reassigned to productive work)
+Variable manufacturing overhead
+Avoidable fixed manufacturing overhead (e.g., equipment lease, supervisor salary that will be eliminated)
+Irrelevant Costs to Make:
+Sunk costs (e.g., original equipment purchase price, book value)
+Unavoidable fixed overhead (e.g., allocated corporate overhead, building depreciation)
+Direct labor if workers will be retained and reassigned with no productivity gain
+Relevant Costs to Buy:
+Purchase price per unit from the supplier
+Shipping, receiving, and inspection costs
+Any additional costs triggered by outsourcing
+Opportunity Cost of Making: If making the component uses capacity that could otherwise generate income (e.g., renting out factory space, producing a different product), that foregone income is an opportunity cost of making.
+🎯 Exam Trap: The "Total Cost" IllusionThe CMA exam will present a cost sheet showing the "total cost to make" as $52 per unit, and the supplier's price as $48 per unit. Students instinctively conclude that buying is cheaper. Wrong. The $52 total cost includes allocated fixed overhead, depreciation, and possibly sunk costs. When only relevant costs are isolated, the true cost to make might be only $35 per unit. The exam deliberately inflates the "total cost" with irrelevant items to test your filtering skills.
+🎯 Exam Trap: The "Opportunity Cost" TrapStudents frequently calculate the relevant cost to make correctly but forget to add the opportunity cost of using factory space. If the freed space could be rented for $50,000 per year, that $50,000 must be added to the cost of making. Omitting it understates the true cost of insourcing.
+✅ Insight: The Capacity DimensionThe make-or-buy decision changes dramatically depending on whether the company has idle capacity or is operating at full capacity.
+Idle Capacity: The opportunity cost of making is zero (or minimal). The freed space has no alternative use. The decision is straightforward: compare avoidable manufacturing costs to the purchase price.
+Full Capacity: Making the component uses capacity that could produce other revenue-generating products. The opportunity cost is the contribution margin lost from displaced products. This can flip the decision from "make" to "buy."
+Concept: Qualitative and Strategic Factors
+After the quantitative analysis, management must evaluate non-financial factors that can override the numbers:
+Qualitative Factor
+Favors Making (Insourcing)
+Favors Buying (Outsourcing)
+Quality Control
+Direct oversight of production standards.
+Supplier may have superior specialized expertise.
+Proprietary Technology
+Protects trade secrets and IP.
+Risk of IP leakage to supplier.
+Supplier Reliability
+No dependency on external parties.
+Risk of supply chain disruption.
+Employee Relations
+Preserves jobs and morale.
+May cause layoffs or union conflicts.
+Strategic Independence
+Maintains core competency in-house.
+Allows focus on core business activities.
+Long-Term Flexibility
+Easier to adapt designs quickly.
+Locked into supplier contracts.
+Cost Predictability
+Internal costs may be volatile.
+Fixed-price contracts provide certainty.
+From a Managerial Decision-Making Perspective:
+Core Competency Protection: Companies should rarely outsource components that are central to their competitive advantage, even if the quantitative analysis favors buying.
+Supply Chain Risk: Outsourcing creates dependency. Management must assess the risk of supplier bankruptcy, price increases, or quality deterioration.
+Capacity Planning: If making in-house uses idle capacity, the true cost is low. If it uses capacity that could produce higher-margin products, outsourcing may be superior.
+Long-Term Cost Trajectory: A supplier may offer a low introductory price that increases over time. Management should negotiate long-term contracts or evaluate the total cost of ownership over the product's life.
+Why the CMA Tests This Foundation: Make-or-buy is the single most common application of relevant cost analysis on the CMA exam. It tests whether a candidate can:
+Filter out irrelevant costs (sunk, allocated, unavoidable).
+Identify opportunity costs correctly.
+Distinguish between idle and full capacity scenarios.
+Integrate qualitative factors into the final recommendation.
+A candidate who includes allocated fixed overhead or book value in the make-or-buy analysis will consistently make wrong decisions.
+This topic directly connects to:
+Relevant Cost Analysis (5.1): The two-part relevance test is the foundation.
+Marginal Analysis (5.2): Contribution margin logic applies to opportunity costs.
+Special Order Decisions (5.6): Both involve incremental cost analysis and capacity constraints.
+Product Mix Decisions (5.4): Opportunity costs arise when capacity is constrained.
+Sell-or-Process-Further (5.7): Joint cost irrelevance parallels sunk cost logic.
+Customer Profitability (5.8): Outsourcing decisions affect customer-level cost structures.
+━━━━━━━━━━━━━━━━━━━━━━
+🔵 Core Framework / Formula / Logic
+Make-or-Buy Relevant Cost Matrix
+Cost Item
+Make In-House
+Buy Externally
+Relevant?
+Reason
+Direct Materials
+Incurred
+Avoided
+Yes
+Saved if production stops.
+Direct Labor (laid off)
+Incurred
+Avoided
+Yes
+Saved if workers are terminated.
+Direct Labor (reassigned)
+Incurred
+Incurred
+No
+Cost continues regardless.
+Variable Mfg Overhead
+Incurred
+Avoided
+Yes
+Saved if production stops.
+Avoidable Fixed Overhead
+Incurred
+Avoided
+Yes
+Eliminated if production stops (e.g., supervisor salary, equipment lease).
+Unavoidable Fixed Overhead
+Incurred
+Incurred
+No
+Continues regardless (e.g., allocated corporate overhead).
+Depreciation on Existing Equipment
+Incurred
+Incurred
+No
+Sunk cost allocation.
+Book Value of Existing Equipment
+Sunk
+Sunk
+No
+Already incurred; cannot be recovered.
+Purchase Price from Supplier
+Not incurred
+Incurred
+Yes
+The cost of buying.
+Shipping / Receiving / Inspection
+Not incurred
+Incurred
+Yes
+Additional costs triggered by outsourcing.
+Opportunity Cost (Foregone Rent)
+Forgone
+Gained
+Yes
+Income lost by using capacity for making.
+Opportunity Cost (Foregone CM from Other Products)
+Forgone
+Gained
+Yes
+CM lost if capacity is at full utilization.
+Decision Rule
+Scenario
+Decision Rule
+Relevant Cost to Make < Relevant Cost to Buy
+Make in-house.
+Relevant Cost to Make > Relevant Cost to Buy
+Buy from supplier.
+Relevant Cost to Make = Relevant Cost to Buy
+Indifferent on cost alone; decide based on qualitative factors.
+Capacity Impact Matrix
+Capacity Status
+Opportunity Cost
+Decision Complexity
+Idle Capacity
+$0 (or minimal)
+Simple: Compare avoidable costs to purchase price.
+Full Capacity
+Foregone CM from displaced products
+Complex: Must add lost CM to cost of making.
+Partial Capacity
+Foregone CM proportional to capacity used
+Moderate: Allocate opportunity cost based on capacity consumed.
+Opportunity Cost Calculation Logic
+Scenario
+Opportunity Cost Formula
+Freed space can be rented out.
+Foregone rental income (after-tax).
+Freed space can produce another product.
+Contribution margin of the displaced product.
+Freed labor can generate revenue elsewhere.
+Contribution margin generated by reassigned labor.
+No alternative use for freed capacity.
+$0.
+Diagnostic Reasoning Table: Make-or-Buy Patterns
+Observation
+Interpretation
+Action
+Total accounting cost to make > purchase price.
+Does NOT automatically mean buy.
+Isolate relevant costs. Total cost includes irrelevant items.
+Relevant cost to make < purchase price.
+Making is cheaper.
+Make in-house, unless qualitative factors override.
+Opportunity cost of making is very high.
+Capacity is better used elsewhere.
+Buy externally to free capacity for higher-value use.
+Supplier offers a very low price.
+Possible risk: quality, reliability, future price hikes.
+Evaluate qualitative factors and total cost of ownership.
+Direct labor is "saved" but workers are reassigned.
+Labor cost is NOT actually saved.
+Exclude labor from relevant costs if workers continue to be paid.
+Allocated corporate overhead is included in make cost.
+Overhead does not actually disappear.
+Exclude allocated overhead from relevant costs.
+Memory Aid: "A-S-O" (The Relevance Filter)
+Avoidable: Will this cost actually disappear if we stop making? If yes → Relevant.
+Sunk: Has this cost already been incurred? If yes → Irrelevant.
+Opportunity: What are we giving up by making in-house? → Always Relevant.
+Exam Logic Shortcuts:
+Never compare total accounting costs. Always isolate relevant costs.
+Book value is always irrelevant. Use disposal/salvage value instead.
+Allocated fixed overhead is usually irrelevant. Unless it actually changes.
+Direct labor is relevant ONLY if workers are laid off. If reassigned, it is irrelevant.
+Opportunity cost is always relevant. Even if it's not in the accounting records.
+If capacity is idle, opportunity cost is zero. If capacity is full, opportunity cost equals foregone CM.
+━━━━━━━━━━━━━━━━━━━━━━
+🟣 Worked Example (Very Important)
+Scenario: Apex Manufacturing produces 25,000 units per year of Component M-40, used in its flagship product. The accounting department provides the following cost data:
+Cost Item
+Per Unit
+Total (25,000 units)
+Direct Materials
+$8
+$200,000
+Direct Labor
+$6
+$150,000
+Variable Manufacturing Overhead
+$4
+$100,000
+Fixed Manufacturing Overhead (total)
+$10
+$250,000
+Total Cost to Make
+$28
+$700,000
+A supplier, Omega Parts, offers to sell Component M-40 at $24 per unit, delivered.
+Additional Information:
+Of the $10 fixed overhead per unit: $6 is avoidable (equipment lease and quality inspector salary will be eliminated). The remaining $4 is unavoidable (allocated building depreciation and corporate overhead).
+Direct labor workers are covered by a union contract and cannot be laid off for 2 more years. They will be reassigned to other production.
+If Apex stops making Component M-40, the freed factory space could be rented out for $50,000 per year.
+The equipment currently used to make M-40 has a book value of $80,000 and a current disposal value of $30,000.
+Required:
+Classify each cost as relevant or irrelevant.
+Calculate the total relevant cost to make Component M-40.
+Calculate the total relevant cost to buy from Omega Parts.
+Determine whether Apex should make or buy Component M-40.
+Discuss qualitative factors that should be considered.
+Step-by-Step Solution
+Step 1: Classify Each Cost
+Cost Item
+Per Unit
+Relevant?
+Reason
+Direct Materials ($8)
+$8
+Yes
+Avoidable; saved if production stops.
+Direct Labor ($6)
+$6
+No
+Workers reassigned, not laid off. Cost continues.
+Variable Mfg Overhead ($4)
+$4
+Yes
+Avoidable; saved if production stops.
+Fixed Overhead - Avoidable ($6)
+$6
+Yes
+Equipment lease and inspector salary eliminated.
+Fixed Overhead - Unavoidable ($4)
+$4
+No
+Building depreciation and corporate overhead continue.
+Book Value of Equipment ($80,000)
+$3.20
+No
+Sunk cost. Already incurred.
+Disposal Value of Equipment ($30,000)
+$1.20
+Yes
+Opportunity cost of making; cash received if equipment is sold.
+Opportunity Cost - Foregone Rent ($50,000)
+$2.00
+Yes
+Income lost by using space for making.
+Step 2: Total Relevant Cost to Make
+Relevant Cost to Make
+Per Unit
+Total
+Direct Materials
+$8
+$200,000
+Variable Mfg Overhead
+$4
+$100,000
+Avoidable Fixed Overhead
+$6
+$150,000
+Opportunity Cost: Foregone Rent
+$2
+$50,000
+Opportunity Cost: Foregone Disposal Value
+$1.20
+$30,000
+Total Relevant Cost to Make
+$21.20
+$530,000
+Note: Direct labor ($6/unit) is excluded because workers are reassigned. Unavoidable fixed overhead ($4/unit) is excluded because it continues regardless. Book value ($80,000) is excluded because it is a sunk cost.
+Step 3: Total Relevant Cost to Buy
+Relevant Cost to Buy
+Per Unit
+Total
+Purchase Price from Omega
+$24
+$600,000
+Total Relevant Cost to Buy
+$24
+$600,000
+Step 4: Decision
+Alternative
+Total Relevant Cost
+Make In-House
+$530,000
+Buy from Omega
+$600,000
+Savings from Making
+$70,000
+Quantitative Decision: Make Component M-40 in-house. Apex saves $70,000 per year by continuing to manufacture the component internally.
+🎯 Exam Trap: The "Total Cost" Comparison TrapThe total accounting cost to make is $700,000 ($28/unit), which is higher than the purchase price of $600,000 ($24/unit). A student comparing total costs would conclude that buying is cheaper by $100,000. This is wrong. The $700,000 includes $100,000 of irrelevant unavoidable overhead, $150,000 of irrelevant direct labor (reassigned workers), and $80,000 of sunk book value. When only relevant costs are compared, making saves $70,000.
+🎯 Exam Trap: The "Opportunity Cost" TrapIf you omit the $50,000 foregone rent and the $30,000 foregone disposal value, the relevant cost to make drops to $450,000, and the savings from making increase to $150,000. While the decision (make) is the same, the dollar amount is wrong. The CMA exam tests whether you include ALL opportunity costs.
+Step 5: Qualitative Factors
+Before finalizing the decision, Apex should consider:
+Quality Control: Does Omega meet Apex's quality standards? A defect in M-40 could cause product recalls.
+Supplier Reliability: What if Omega raises prices, experiences disruptions, or goes bankrupt?
+Proprietary Technology: Does M-40 contain proprietary designs that could be leaked to Omega?
+Long-Term Labor: The union contract expires in 2 years. After that, direct labor may become avoidable, changing the analysis.
+Strategic Independence: Is M-40 a core component that gives Apex a competitive advantage?
+Recommended Actions:
+Make Component M-40 in-house based on the quantitative analysis ($70,000 annual savings).
+Re-evaluate in 2 years when the union contract expires and direct labor may become avoidable.
+Monitor Omega Parts as a potential backup supplier in case of production disruptions.
+Negotiate a long-term supply agreement with Omega at a guaranteed price, as a contingency plan.
+Investigate the freed capacity to confirm the $50,000 rental estimate and assess whether the space could be used even more profitably.
+✅ Key Takeaway: Make-or-buy decisions require rigorous filtering of relevant costs. The "obvious" answer based on total accounting costs is almost always wrong. Always isolate avoidable costs, add opportunity costs, and exclude sunk and allocated costs.
+━━━━━━━━━━━━━━━━━━━━━━
+🟣 Worked Example 2: Full Capacity Scenario
+Scenario: Apex Manufacturing is now operating at full capacity. The freed space from Component M-40 cannot be rented out. Instead, it would be used to produce Component M-50, which has a contribution margin of $80,000 per year.
+All other data remains the same as Worked Example 1, except:
+No foregone rent (capacity is used for M-50 instead).
+Opportunity cost = Foregone CM from M-50 = $80,000.
+Disposal value of equipment is still $30,000.
+Required:
+Recalculate the relevant cost to make.
+Determine whether Apex should make or buy.
+Step-by-Step Solution
+Step 1: Recalculate Relevant Cost to Make
+Relevant Cost to Make
+Per Unit
+Total
+Direct Materials
+$8
+$200,000
+Variable Mfg Overhead
+$4
+$100,000
+Avoidable Fixed Overhead
+$6
+$150,000
+Opportunity Cost: Foregone CM from M-50
+$3.20
+$80,000
+Opportunity Cost: Foregone Disposal Value
+$1.20
+$30,000
+Total Relevant Cost to Make
+$22.40
+$560,000
+Step 2: Compare to Buy
+Alternative
+Total Relevant Cost
+Make In-House
+$560,000
+Buy from Omega
+$600,000
+Savings from Making
+$40,000
+Decision: Still Make. Even with the higher opportunity cost, making saves $40,000 compared to buying. However, the margin has narrowed from $70,000 (idle capacity) to $40,000 (full capacity).
+🎯 Key Insight: The capacity scenario dramatically affects the decision. If the foregone CM from M-50 had been $120,000 instead of $80,000, the relevant cost to make would be $600,000, making Apex indifferent. If it had been $150,000, buying would be cheaper.
+✅ Key Takeaway: Always check the capacity status. Idle capacity means zero or low opportunity cost. Full capacity means the opportunity cost equals the foregone contribution margin of the displaced product.
+━━━━━━━━━━━━━━━━━━━━━━
+🔴 Common Mistakes
+❌ Mistake
+✅ Correction
+Why It Happens
+Comparing total accounting cost to make vs. purchase price.
+Compare only relevant costs. Exclude sunk, allocated, and unavoidable costs.
+The "total cost" approach feels more complete but includes irrelevant items.
+Including book value of existing equipment.
+Book value is a sunk cost. Use disposal/salvage value instead.
+Confusing accounting records with economic reality.
+Including allocated corporate overhead.
+Only include avoidable overhead. Exclude unavoidable allocated overhead.
+Seeing a cost number and assuming it's relevant.
+Including direct labor when workers are reassigned.
+If labor cost continues regardless, it is irrelevant.
+Assuming all variable costs are automatically relevant.
+Forgetting opportunity costs.
+Include foregone rent, foregone CM, or foregone disposal value.
+Opportunity costs are not in accounting records.
+Assuming idle capacity always means "make."
+Even with idle capacity, if relevant make cost > buy cost, buy.
+Overgeneralizing the idle capacity rule.
+Ignoring qualitative factors.
+Quality, supplier reliability, IP protection, and strategy matter.
+Focusing exclusively on the numbers.
+Treating depreciation as a cash cost.
+Depreciation is a non-cash allocation of a sunk cost. Exclude it.
+Confusing accounting entries with cash flows.
+━━━━━━━━━━━━━━━━━━━━━━
+🟠 Exam Strategy & Tips
+CMA questions on make-or-buy will present a cost sheet with a mix of relevant and irrelevant costs. Your task is to filter out the irrelevant costs and make a decision based only on the relevant ones.
+If you see this phrasing, think this:
+Exam Phrasing
+What It's Really Asking
+Your Answer
+"The machine was purchased 5 years ago for $X."
+Identify the sunk cost.
+Exclude. Original cost is sunk.
+"The book value of the equipment is $X."
+Identify the sunk cost allocation.
+Exclude. Use disposal value instead.
+"The equipment can be sold today for $X."
+Identify the opportunity cost.
+Include as opportunity cost of making.
+"Allocated corporate overhead of $X per unit."
+Determine if overhead is avoidable.
+Exclude if unavoidable. Include only avoidable portion.
+"Workers will be reassigned, not laid off."
+Determine if labor cost is avoidable.
+Exclude. Labor cost continues regardless.
+"The freed space could be rented for $X."
+Identify the opportunity cost.
+Include as opportunity cost of making.
+"The company is at full capacity."
+Identify the opportunity cost.
+Include foregone CM from displaced products.
+"Depreciation of $X per year."
+Identify the non-cash sunk cost.
+Exclude from cash flow analysis.
+Computation Shortcuts:
+Relevant Cost to Make: Direct Materials + Variable Overhead + Avoidable Fixed Overhead + Opportunity Costs. Exclude direct labor if reassigned. Exclude unavoidable overhead.
+Relevant Cost to Buy: Purchase Price + Shipping + Receiving + Inspection.
+Opportunity Cost (Idle Capacity): Foregone rent or $0.
+Opportunity Cost (Full Capacity): Foregone CM from displaced products.
+Decision Rule: Lower relevant cost wins.
+Elimination Strategy:
+If an answer choice includes book value or original cost of existing equipment, eliminate it.
+If an answer choice excludes an opportunity cost (foregone rent or CM), eliminate it.
+If an answer choice includes allocated corporate overhead that doesn't change, eliminate it.
+If an answer choice includes direct labor when workers are reassigned, eliminate it.
+If an answer choice compares total accounting costs, eliminate it.
+Time Management: For make-or-buy questions:
+List all costs mentioned in the problem.
+Apply the relevance test to each: Future? Differential? Avoidable?
+Build a table with only the relevant costs.
+Add opportunity costs.
+Compare totals and make the decision.
+Most Students Fail Because They:
+Include sunk costs (book value, original cost).
+Forget opportunity costs (foregone rent, lost CM).
+Include allocated overhead that doesn't actually change.
+Include direct labor when workers are reassigned.
+Compare total costs instead of relevant costs.
+━━━━━━━━━━━━━━━━━━━━━━
+🧠 Memory Aids & Shortcuts
+The Relevance Mantra: "Future AND Different AND Avoidable. If it's not all three, it's irrelevant."
+The Sunk Cost Rule: "Spent is spent. Forget it."
+The Opportunity Cost Rule: "What you give up is what it costs."
+The Book Value Rule: "Book value is a ghost. Use disposal value."
+The Labor Rule: "Reassigned = Irrelevant. Laid off = Relevant."
+The Capacity Rule: "Idle = No opportunity cost. Full = Foregone CM is the opportunity cost."
+The Overhead Rule: "Does it actually go away? If not, it's irrelevant."
+Managerial Shortcut:
+Making a cost decision? List only costs that disappear if you stop making.
+Evaluating an existing asset? Ignore book value. Use disposal value.
+Using owned space? Ask: What else could it earn?
+At full capacity? Add foregone CM to the cost of making.
+Seeing allocated overhead? Ask: Does it actually disappear?
+━━━━━━━━━━━━━━━━━━━━━━
+🟢 Quick Check (Self-Test)
+Q1 (Conceptual): Which of the following costs is ALWAYS irrelevant in a make-or-buy decision? A) Direct materials cost. B) The book value of existing equipment used to make the component. C) The purchase price from the external supplier. D) The foregone rent from using factory space to make the component.
+✅ Answer: B Explanation: The book value of existing equipment is a sunk cost allocation (original cost minus accumulated depreciation). It represents money already spent and cannot be recovered. It is always irrelevant. Direct materials (A) are avoidable and relevant. Purchase price (C) is the cost of buying and relevant. Foregone rent (D) is an opportunity cost and always relevant.
+Q2 (Scenario/Application): Apex Corp is deciding whether to make a component in-house or buy it. The in-house cost per unit is: Direct Materials $10, Direct Labor $8, Variable Overhead $5, Allocated Fixed Overhead $12. The supplier's price is $30 per unit. Of the $12 fixed overhead, $7 is avoidable. Direct labor workers will be reassigned. What is the relevant cost per unit to make? A) $35 B) $22 C) $23 D) $30
+✅ Answer: B Explanation: Relevant costs: Direct Materials ($10) + Variable Overhead ($5) + Avoidable Fixed Overhead ($7) = $22. Direct Labor ($8) is excluded (reassigned). Unavoidable Fixed Overhead ($5 of the $12) is excluded. The relevant cost to buy is $30. Since $22 < $30, making is cheaper.
+Q3 (Managerial Interpretation): A company owns a factory that is currently used to produce Component A. The factory could be rented out for $100,000 per year. The company is deciding whether to continue making Component A or buy it from a supplier. How should the $100,000 rental income be treated? A) Excluded, because the factory is already owned. B) Included as a relevant revenue of making Component A. C) Included as an opportunity cost of making Component A. D) Excluded, because no cash transaction occurs.
+✅ Answer: C Explanation: The $100,000 foregone rent is an opportunity cost of using the factory to make Component A. Even though no cash transaction occurs, the company gives up $100,000 in rental income. This must be added to the cost of making. Option A is wrong because ownership doesn't eliminate opportunity cost. Option D is wrong because opportunity costs are relevant even without a cash transaction.
+Q4 (Scenario/Application): Apex Manufacturing is at full capacity. It is deciding whether to make Part X in-house or buy it. If Apex stops making Part X, the freed capacity would be used to produce Part Y, which has a contribution margin of $60,000 per year. How should this $60,000 be treated? A) Excluded, because Part Y is a separate product. B) Included as an opportunity cost of making Part X. C) Included as a revenue of making Part X. D) Excluded, because Part Y's costs are irrelevant.
+✅ Answer: B Explanation: The $60,000 contribution margin from Part Y is the opportunity cost of using the capacity to make Part X. If Apex makes Part X, it forgoes the $60,000 CM from Part Y. This must be added to the cost of making Part X.
+Q5 (Mini-Essay/TBS Style): Apex Corp spent $3 million developing a specialized component. The component is now 70% complete, but a supplier offers to sell the finished component at a lower price than the remaining in-house production cost. The CFO argues: "We've already spent $3 million. We can't waste that investment. We must finish making it in-house." As the CMA, evaluate the CFO's argument.
+✅ Model Answer:
+Identify the Sunk Cost: The $3 million already spent is a sunk cost. It cannot be recovered regardless of whether the component is finished in-house or purchased from the supplier. It is irrelevant.
+Identify the Relevant Costs: The only relevant costs are: (a) the additional future costs to complete the component in-house, and (b) the supplier's purchase price. The $3 million already spent is irrelevant.
+Evaluate the CFO's Argument: The CFO is committing the sunk cost fallacy. The statement "We can't waste that investment" is emotionally compelling but economically incorrect. The $3 million is already spent. The only question is: "Will the remaining in-house completion cost be less than the supplier's price?" If the supplier is cheaper, buy from the supplier. The $3 million is wasted either way.
+Recommendation: Perform a relevant cost analysis comparing the remaining in-house completion cost to the supplier's price. If the supplier is cheaper, purchase from the supplier. Do not let the $3 million sunk cost influence the decision. Also consider qualitative factors: quality, IP protection, and supplier reliability.
+━━━━━━━━━━━━━━━━━━━━━━
+🟣 Scenario-Based Application
+Scenario: Apex Automotive manufactures a critical engine component, Part E-700, used in its premium vehicle line. The company produces 30,000 units per year. The current in-house cost is:
+Cost Item
+Per Unit
+Total (30,000 units)
+Direct Materials
+$15
+$450,000
+Direct Labor
+$12
+$360,000
+Variable Manufacturing Overhead
+$7
+$210,000
+Fixed Manufacturing Overhead (total)
+$14
+$420,000
+Total Cost to Make
+$48
+$1,440,000
+A supplier, Titan Components, offers to sell Part E-700 at $44 per unit, delivered.
+Additional Information:
+Of the $14 fixed overhead per unit: $8 is avoidable (equipment lease, supervisor salary, and maintenance contract). The remaining $6 is unavoidable (allocated plant depreciation and corporate overhead).
+Direct labor workers are covered by a union contract and cannot be laid off for 18 months. They will be reassigned.
+If Apex stops making Part E-700, the freed space could be used to produce Part E-800, which would generate a contribution margin of $120,000 per year.
+The equipment used to make E-700 has a book value of $200,000 and a current disposal value of $90,000.
+Apex is currently operating at 85% capacity.
+Required:
+Classify each cost as relevant or irrelevant.
+Calculate the total relevant cost to make Part E-700.
+Calculate the total relevant cost to buy from Titan.
+Determine whether Apex should make or buy Part E-700.
+Discuss qualitative factors and capacity implications.
+Step-by-Step Solution
+Step 1: Classify Each Cost
+Cost Item
+Per Unit
+Relevant?
+Reason
+Direct Materials ($15)
+$15
+Yes
+Avoidable; saved if production stops.
+Direct Labor ($12)
+$12
+No
+Union contract; workers reassigned. Cost continues.
+Variable Mfg Overhead ($7)
+$7
+Yes
+Avoidable; saved if production stops.
+Fixed Overhead - Avoidable ($8)
+$8
+Yes
+Equipment lease, supervisor, maintenance eliminated.
+Fixed Overhead - Unavoidable ($6)
+$6
+No
+Plant depreciation and corporate overhead continue.
+Book Value of Equipment ($200,000)
+$6.67
+No
+Sunk cost. Already incurred.
+Disposal Value of Equipment ($90,000)
+$3.00
+Yes
+Opportunity cost of making; cash received if sold.
+Opportunity Cost: Foregone CM from E-800 ($120,000)
+$4.00
+Yes
+CM lost by using capacity for E-700 instead of E-800.
+Step 2: Total Relevant Cost to Make
+Relevant Cost to Make
+Per Unit
+Total
+Direct Materials
+$15
+$450,000
+Variable Mfg Overhead
+$7
+$210,000
+Avoidable Fixed Overhead
+$8
+$240,000
+Opportunity Cost: Foregone CM from E-800
+$4
+$120,000
+Opportunity Cost: Foregone Disposal Value
+$3
+$90,000
+Total Relevant Cost to Make
+$37
+$1,110,000
+Step 3: Total Relevant Cost to Buy
+Relevant Cost to Buy
+Per Unit
+Total
+Purchase Price from Titan
+$44
+$1,320,000
+Total Relevant Cost to Buy
+$44
+$1,320,000
+Step 4: Decision
+Alternative
+Total Relevant Cost
+Make In-House
+$1,110,000
+Buy from Titan
+$1,320,000
+Savings from Making
+$210,000
+Quantitative Decision: Make Part E-700 in-house. Apex saves $210,000 per year by continuing to manufacture the component internally.
+🎯 Critical Observation: The total accounting cost to make is $1,440,000 ($48/unit), which is higher than the purchase price of $1,320,000 ($44/unit). A student comparing total costs would conclude buying is cheaper by $120,000. This is wrong. The $1,440,000 includes $360,000 of irrelevant direct labor, $180,000 of irrelevant unavoidable overhead, and $200,000 of sunk book value. When only relevant costs are compared, making saves $210,000.
+Step 5: Qualitative Factors and Capacity Implications
+Capacity: Apex is at 85% capacity. Using the freed space for Part E-800 generates $120,000 in CM, which is a significant opportunity cost. However, the total savings from making E-700 ($210,000) still exceed this opportunity cost.
+Quality Control: Part E-700 is a critical engine component. A defect could cause vehicle recalls. In-house production provides direct quality oversight.
+Supplier Risk: Titan Components is a single-source supplier. If Titan raises prices, experiences disruptions, or goes bankrupt, Apex's production line would halt.
+Proprietary Technology: Part E-700 may contain proprietary designs. Outsourcing risks IP leakage.
+Long-Term Labor: The union contract expires in 18 months. After that, direct labor may become avoidable, changing the analysis.
+Strategic Independence: Part E-700 is a core component of Apex's premium vehicle line. Maintaining in-house production preserves strategic independence.
+Diagnostic Table
+Metric
+Make In-House
+Buy from Titan
+Total Accounting Cost
+$1,440,000
+$1,320,000
+Total Relevant Cost
+$1,110,000
+$1,320,000
+Irrelevant Costs in Accounting Cost
+$330,000
+$0
+Opportunity Costs Included
+$210,000
+$0
+Relevant Cost Savings
+$210,000
+—
+Recommended Actions:
+Make Part E-700 in-house based on the quantitative analysis ($210,000 annual savings).
+Re-evaluate in 18 months when the union contract expires and direct labor may become avoidable.
+Develop a backup supplier relationship with Titan or another supplier as a contingency plan.
+Monitor Part E-800 profitability to confirm the $120,000 CM estimate and assess whether the freed space could be used even more profitably.
+Protect proprietary technology by ensuring that Part E-700 designs are not shared with external suppliers.
+Document the decision rationale for the post-audit review, including the qualitative factors considered.
+This integrated analysis ensures that Apex Automotive makes a decision based on economically relevant costs rather than misleading accounting allocations, while also considering the strategic and operational factors that numbers alone cannot capture.
+━━━━━━━━━━━━━━━━━━━━━━
+🟢 Final Summary Table
+Concept
+Key Point
+Formula / Logic
+Exam Trap
+Make-or-Buy Decision
+Compare relevant costs only.
+Lower relevant cost wins.
+Comparing total accounting costs.
+Relevant Cost to Make
+Avoidable costs + Opportunity costs.
+DM + VOH + Avoidable FOH + Opp. Cost.
+Including sunk costs or allocated overhead.
+Relevant Cost to Buy
+Purchase price + Additional costs.
+Purchase Price + Shipping + Inspection.
+Forgetting additional costs triggered by outsourcing.
+Sunk Cost
+Already incurred; cannot be recovered.
+Always irrelevant. Exclude.
+Including book value or original cost.
+Opportunity Cost
+Benefit forgone by choosing to make.
+Always relevant. Include.
+Forgetting because it's not in accounting records.
+Avoidable Fixed Overhead
+Eliminated if production stops.
+Relevant. Include.
+Confusing with unavoidable allocated overhead.
+Unavoidable Fixed Overhead
+Continues regardless of decision.
+Irrelevant. Exclude.
+Treating all fixed costs as relevant.
+Direct Labor (Reassigned)
+Workers continue to be paid.
+Irrelevant if cost continues.
+Assuming all labor is avoidable.
+Direct Labor (Laid Off)
+Workers are terminated.
+Relevant because cost is eliminated.
+Forgetting to include labor savings.
+Book Value
+Original cost minus accumulated depreciation.
+Sunk cost allocation. Always irrelevant.
+Using book value instead of disposal value.
+Disposal Value
+Current market value of existing equipment.
+Opportunity cost of making. Include.
+Forgetting to include as opportunity cost.
+Idle Capacity
+No alternative use for freed space.
+Opportunity cost = $0 (or foregone rent).
+Assuming idle capacity always means "make."
+Full Capacity
+Freed space used for other products.
+Opportunity cost = Foregone CM.
+Forgetting to add foregone CM to cost of making.
+Qualitative Factors
+Non-quantifiable considerations.
+Quality, supplier risk, IP, strategy.
+Ignoring qualitative factors entirely.
+Sunk Cost Fallacy
+Continuing because of past investment.
+Only future incremental costs matter.
+"We've already spent so much" reasoning.

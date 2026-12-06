@@ -1,0 +1,388 @@
+﻿4.4 Payback & Profitability Index Methods
+━━━━━━━━━━━━━━━━━━━━━━
+🟢 Learning Objective
+By the end of this topic, you will be able to:
+Calculate the traditional Payback Period and the Discounted Payback Period, and explain how each measures a project's liquidity and risk profile.
+Identify the critical theoretical flaws of the Payback methods, specifically their failure to account for the time value of money (in traditional payback) and their blindness to cash flows occurring after the cutoff period.
+Calculate the Profitability Index (PI) and apply it as a capital rationing tool to rank independent projects and maximize total NPV under a constrained budget.
+Contrast the absolute wealth measurement of NPV with the relative efficiency measurement of the Profitability Index, recognizing when PI can lead to suboptimal decisions for mutually exclusive projects.
+Recognize high-frequency CMA exam traps involving the acceptance of negative-NPV projects simply because they have a short payback, and the misapplication of the Profitability Index when choosing between mutually exclusive projects of vastly different scales.
+Duration: 18 minutes | Difficulty: [Medium]
+━━━━━━━━━━━━━━━━━━━━━━
+🟡 Concept Explanation
+What is this topic and why does it matter?
+You already know from Topics 4.2 and 4.3 that Net Present Value (NPV) and Internal Rate of Return (IRR) are the heavyweights of capital budgeting. They measure total wealth creation and percentage returns, respectively. But in the real world, CFOs and boards of directors rarely rely on NPV and IRR alone. They also want to know: "How quickly will we get our money back?" and "If we only have $10 million to spend, which combination of projects gives us the most bang for our buck?"
+Payback and Profitability Index are the secondary, supplementary tools of capital budgeting. They do not replace NPV, but they provide vital context regarding liquidity, risk, and capital efficiency.
+💡 Analogy: The Impatient Lender & The Grocery ShopperThink of the Payback Period like lending money to a notoriously unreliable friend. You don't care about the "interest" they promise to pay you in Year 10. You just want your principal back as fast as possible before they go bankrupt. Payback measures liquidity and risk exposure.
+Think of the Profitability Index like shopping for cereal on a tight budget. You have $10. Box A costs $5 and gives you 20 ounces. Box B costs $8 and gives you 24 ounces. Box B gives you more total ounces (higher NPV), but Box A gives you more "ounces per dollar spent" (higher Profitability Index). If you have a strict budget and want to maximize your total haul, you need to know the "bang for your buck" (PI) of every item in the store.
+Deep Dive: The Payback Methods
+1. Traditional Payback Period The exact number of years it takes for a project to generate enough cumulative cash inflows to recover its initial investment.
+The Appeal: It is incredibly simple to calculate and easy to explain to non-financial managers. It acts as a rough proxy for risk: the faster you get your money back, the less time the project is exposed to uncertainty, technological obsolescence, or economic shifts.
+The Fatal Flaws:
+It completely ignores the Time Value of Money (TVM). A dollar received in Year 3 is treated as equal to a dollar received in Year 1.
+It completely ignores all cash flows that occur after the payback period. A project that pays back in 3 years and then dies is ranked higher than a project that pays back in 4 years but generates massive cash flows for the next 20 years.
+2. Discounted Payback Period This method fixes the first flaw by discounting all cash flows at the WACC before calculating the payback period. It measures the time it takes to recover the initial investment in present value terms.
+The Improvement: It accounts for the time value of money. The discounted payback will always be longer than the traditional payback.
+The Remaining Flaw: It still ignores all cash flows that occur after the discounted payback cutoff. Therefore, it can still lead to the rejection of highly profitable, long-lived projects.
+Concept: The Profitability Index (PI)
+Also known as the Benefit-Cost Ratio, the PI measures the relative efficiency of an investment. It tells you how much present value is created per dollar of initial investment.
+Formula: PI = Present Value of Future Cash Inflows / Initial Cash Outflow
+(Note: Some textbooks define PI as NPV / Initial Investment. The CMA and standard corporate finance practice use the PV of Inflows / Initial Outflow definition. Under this standard definition, a PI > 1.0 is exactly equivalent to an NPV > 0).
+The Primary Use Case: Capital Rationing When a company has a limited capital budget (e.g., $50 million) and more positive-NPV projects than it can afford, it cannot simply accept all projects with NPV > 0. It must select the combination that maximizes total NPV. Ranking projects by the Profitability Index ensures the company selects the projects that generate the most value per dollar of scarce capital.
+🎯 Exam Trap: The "Short Payback = Good Project" IllusionThe CMA exam will present a project with a very short payback period (e.g., 1.5 years) but a negative NPV, and ask if it should be accepted. Your instinct might be to say yes, because it recovers cash quickly. Wrong. Payback is a screening tool, not a decision rule. If NPV is negative, the project destroys wealth and must be rejected, regardless of how fast it pays back.
+✅ Insight: The Scale Problem with PIWhile PI is perfect for ranking independent projects under capital rationing, it can be dangerous for mutually exclusive projects of vastly different scales.
+Project A: Invest $10, PI = 2.0 (Creates $10 in NPV).
+Project B: Invest $1,000,000, PI = 1.1 (Creates $100,000 in NPV). If you choose based on PI, you pick Project A. But Project B creates vastly more total wealth. For mutually exclusive projects, NPV is still king.
+From a Managerial Decision-Making Perspective:
+Risk Screening: In highly volatile industries (e.g., tech, fashion), management may impose a strict payback cutoff (e.g., "Reject any project that doesn't pay back in 2 years") to mitigate the risk of rapid obsolescence.
+Capital Allocation: During economic downturns when capital is scarce, the CFO will use the Profitability Index to ensure every limited dollar is deployed to its highest-yielding use.
+Performance Evaluation: Division managers are often evaluated on payback because it aligns with their short-term tenure, but the CMA must ensure this doesn't lead to the systematic rejection of long-term, high-NPV strategic investments.
+━━━━━━━━━━━━━━━━━━━━━━
+🔵 Core Framework / Formula / Logic
+Payback & PI Formula Matrix
+Metric
+Formula
+Decision Rule
+Traditional Payback
+Years before full recovery + (Unrecovered cost / Cash flow in recovery year)
+Accept if Payback < Management's cutoff period.
+Discounted Payback
+Years before full recovery + (Unrecovered discounted cost / Discounted CF in recovery year)
+Accept if Discounted Payback < Management's cutoff period.
+Profitability Index (PI)
+PV of Future Cash Inflows / Initial Cash Outflow
+Accept if PI > 1.0. Rank by PI under capital rationing.
+Alternative PI Definition Note: If defined as NPV / Initial Outflow, the rule is Accept if PI > 0. Always check the formula provided in the exam question. The PV Inflows / Outflow is the standard CMA approach.
+Method Comparison Matrix
+Method
+Accounts for TVM?
+Considers All Cash Flows?
+Measures Absolute Wealth?
+Best Use Case
+NPV
+Yes
+Yes
+Yes (Dollars)
+Primary decision tool. Mutually exclusive projects.
+IRR
+Yes
+Yes
+No (Percentage)
+Communication, independent project screening.
+Traditional Payback
+No
+No (Ignores post-cutoff)
+No (Time)
+Quick liquidity/risk screening.
+Discounted Payback
+Yes
+No (Ignores post-cutoff)
+No (Time)
+Risk screening with TVM adjustment.
+Profitability Index
+Yes
+Yes
+No (Ratio)
+Capital rationing. Ranking independent projects.
+Diagnostic Reasoning Table: Method Patterns
+Observation
+Interpretation
+Action
+Project A has a 2-year payback, Project B has a 5-year payback.
+Project A is less exposed to long-term risk and more liquid.
+Use Payback as a secondary risk screen, but check NPV before deciding.
+Discounted Payback is significantly longer than Traditional Payback.
+The project's cash flows are heavily weighted toward the later years.
+The project is highly sensitive to the discount rate and long-term risk.
+PI is 1.5, but NPV is only $5,000.
+The project is highly efficient but very small in scale.
+Accept if independent. Do not choose over a mutually exclusive project with a lower PI but massive NPV.
+Capital budget is limited; multiple positive NPV projects exist.
+Capital rationing scenario.
+Rank by PI, not NPV. Select the combination that maximizes total NPV within the budget.
+Memory Aid: "P-P-I"
+Payback: "When do I get my money back?" (Ignores TVM, ignores the future).
+Payback (Discounted): "When do I get my money back in today's dollars?" (Fixes TVM, still ignores the future).
+Index (Profitability): "Bang for the buck." (Use for capital rationing).
+Exam Logic Shortcuts:
+If a question asks for the method that ignores cash flows after the payback period, the answer is Payback (both traditional and discounted).
+If a question asks for the best method to select a portfolio of projects under a strict budget limit, the answer is Profitability Index.
+If PI > 1.0, then NPV must be positive. If PI < 1.0, NPV must be negative.
+Discounted payback will always be longer than traditional payback (assuming a positive discount rate).
+━━━━━━━━━━━━━━━━━━━━━━
+🟣 Worked Example (Very Important)
+Scenario: Apex Manufacturing is evaluating two independent projects. The company's WACC is 10%, and management has set a strict maximum payback cutoff of 3 years.
+Project X:
+Initial investment: $100,000
+Year 1 CF: $50,000
+Year 2 CF: $40,000
+Year 3 CF: $30,000
+Year 4 CF: $10,000
+Project Y:
+Initial investment: $100,000
+Year 1 CF: $20,000
+Year 2 CF: $30,000
+Year 3 CF: $50,000
+Year 4 CF: $60,000
+Required:
+Calculate the Traditional Payback and Discounted Payback for both projects.
+Calculate the Profitability Index (PI) for both projects.
+Determine which project(s) should be accepted based on the payback cutoff and the PI.
+Step-by-Step Solution
+Step 1: Calculate Payback Periods
+Project X (Traditional):
+Year 1: $50,000 (Unrecovered: $50,000)
+Year 2: $40,000 (Unrecovered: $10,000)
+Year 3: $30,000 (Recovers the remaining $10,000)
+Traditional Payback = 2 + ($10,000 / $30,000) = 2.33 years
+Project Y (Traditional):
+Year 1: $20,000 (Unrecovered: $80,000)
+Year 2: $30,000 (Unrecovered: $50,000)
+Year 3: $50,000 (Recovers the remaining $50,000)
+Traditional Payback = 2 + ($50,000 / $50,000) = 3.00 years
+Project X (Discounted at 10%):
+PV Year 1: $50,000 / 1.10 = $45,455 (Unrecovered: $54,545)
+PV Year 2: $40,000 / 1.21 = $33,058 (Unrecovered: $21,487)
+PV Year 3: $30,000 / 1.331 = $22,539 (Recovers the remaining $21,487)
+Discounted Payback = 2 + ($21,487 / $22,539) = 2.95 years
+Project Y (Discounted at 10%):
+PV Year 1: $20,000 / 1.10 = $18,182 (Unrecovered: $81,818)
+PV Year 2: $30,000 / 1.21 = $24,793 (Unrecovered: $57,025)
+PV Year 3: $50,000 / 1.331 = $37,566 (Unrecovered: $19,459)
+PV Year 4: $60,000 / 1.4641 = $40,981 (Recovers the remaining $19,459)
+Discounted Payback = 3 + ($19,459 / $40,981) = 3.47 years
+Step 2: Calculate Profitability Index (PI) First, sum the PV of all inflows.
+PV Inflows X = $45,455 + $33,058 + $22,539 + ($10,000 / 1.4641) = $101,052 + $6,830 = $107,882
+PV Inflows Y = $18,182 + $24,793 + $37,566 + $40,981 = $121,522
+PI_X = $107,882 / $100,000 = 1.079
+PI_Y = $121,522 / $100,000 = 1.215
+Step 3: Decision Analysis
+Metric
+Project X
+Project Y
+Management Cutoff
+Traditional Payback
+2.33 years
+3.00 years
+Max 3.0 years
+Discounted Payback
+2.95 years
+3.47 years
+N/A
+Profitability Index
+1.079
+1.215
+> 1.0
+NPV (PV Inflows - Cost)
+$7,882
+$21,522
+> 0
+Based on Traditional Payback: Both pass (2.33 ≤ 3.0 and 3.00 ≤ 3.0).
+Based on Discounted Payback: Project X passes (2.95 < 3.0). Project Y fails (3.47 > 3.0).
+Based on PI / NPV: Both create value (PI > 1.0, NPV > 0). Project Y creates significantly more value.
+Conclusion: If management strictly enforces a discounted payback cutoff of 3 years to mitigate risk, they will reject Project Y, even though it creates nearly three times as much wealth ($21,522 vs $7,882) as Project X. This highlights the danger of relying too heavily on payback metrics. If capital is not rationed and the 3-year rule is flexible, both should be accepted, with Y being the superior project.
+🎯 Exam Trap: The "Post-Cutoff Blindness" TrapNotice that Project Y generates a massive $60,000 in Year 4. The traditional and discounted payback methods completely ignore this cash flow when calculating the payback period. If Project Y's Year 4 cash flow was $0 or $1,000,000, its payback period would remain exactly the same. This is why payback is a flawed primary decision tool.
+✅ Key Takeaway: Payback measures liquidity and risk exposure, but it is blind to long-term profitability. The Profitability Index measures capital efficiency and is the ultimate tool for capital rationing.
+━━━━━━━━━━━━━━━━━━━━━━
+🔴 Common Mistakes
+❌ Mistake
+✅ Correction
+Why It Happens
+Accepting a project solely because it has a short payback period.
+Payback is a screening tool. The project must also have a positive NPV (or PI > 1.0).
+Confusing a risk/liquidity metric with a wealth-creation metric.
+Assuming Discounted Payback considers all project cash flows.
+It accounts for TVM, but it still ignores all cash flows occurring after the payback cutoff.
+Confusing Discounted Payback with NPV.
+Using NPV to rank projects under strict capital rationing.
+Use the Profitability Index to rank projects when the budget is constrained.
+Forgetting that NPV is an absolute dollar measure, which favors large, inefficient projects over small, highly efficient ones when capital is scarce.
+Calculating PI as Initial Outflow / PV Inflows.
+PI = PV Inflows / Initial Outflow. The numerator must be the benefits, the denominator the costs.
+Flipping the fraction. (If flipped, the rule becomes Accept if < 1.0, which is confusing).
+Using PI to choose between mutually exclusive projects of different scales.
+For mutually exclusive projects, always choose the highest NPV.
+PI is a relative measure. A PI of 2.0 on a $10 investment is worse than a PI of 1.1 on a $1M investment.
+━━━━━━━━━━━━━━━━━━━━━━
+🟠 Exam Strategy & Tips
+CMA questions on this topic will test your ability to calculate payback periods, identify the theoretical flaws of the payback method, and apply the Profitability Index to capital rationing scenarios.
+If you see this phrasing, think this:
+Exam Phrasing
+What It's Really Asking
+Your Answer
+"Ignores the time value of money"
+Identify the flawed method.
+Traditional Payback Period.
+"Ignores cash flows beyond the cutoff period"
+Identify the flawed method.
+Both Traditional and Discounted Payback.
+"Limited capital budget" or "Capital rationing"
+Identify the ranking tool.
+Profitability Index (PI).
+"Bang for the buck" or "Value per dollar invested"
+Identify the metric.
+Profitability Index (PI).
+"PI is greater than 1.0"
+What does this mean?
+The project has a positive NPV and should be accepted.
+Computation Shortcuts:
+Payback Interpolation: Years fully recovered + (Remaining $ needed / Next year's CF).
+The PI / NPV Link: If PI > 1.0, NPV is positive. If PI = 1.0, NPV is zero (IRR = WACC). If PI < 1.0, NPV is negative.
+Discounted Payback Rule: It will always be longer than traditional payback. If the traditional payback fails the cutoff, the discounted payback will definitely fail.
+Elimination Strategy:
+If an answer choice claims the Payback method considers all cash flows over the life of the project, eliminate it immediately.
+If a capital rationing question asks how to rank projects and an answer choice suggests ranking by highest NPV, eliminate it. (You must rank by PI).
+If an answer choice states that a project with a PI of 0.95 should be accepted, eliminate it. (PI must be > 1.0).
+Time Management: Payback calculations are essentially simple addition and division. Do them quickly on scratch paper. For capital rationing questions, calculate the PI for all options, rank them from highest to lowest, and then "shop" down the list until your budget runs out.
+━━━━━━━━━━━━━━━━━━━━━━
+🧠 Memory Aids & Shortcuts
+The Payback Flaw Mantra: "Payback is blind to the future and deaf to the time value of money." (Traditional ignores TVM; both ignore post-cutoff CFs).
+The PI Rule: "PI is the Benefit-Cost Ratio. Benefits on top, Costs on bottom. Greater than 1 means we won."
+The Capital Rationing Rule: "When the budget is tight, rank by PI to get the most bang for your buck."
+The Scale Warning: "PI is for independent projects. For mutually exclusive, NPV is the ultimate referee."
+Managerial Shortcut:
+Need to screen out risky, slow-moving projects? Use Payback.
+Need to account for TVM but still screen for risk? Use Discounted Payback.
+Have $10M to spend and 15 good projects? Rank by Profitability Index.
+━━━━━━━━━━━━━━━━━━━━━━
+🟢 Quick Check (Self-Test)
+Q1 (Conceptual): Which of the following is considered the primary theoretical disadvantage of both the traditional and discounted payback period methods? A) They fail to account for the time value of money. B) They ignore all cash flows that occur after the payback period. C) They are too complex to calculate and explain to non-financial managers. D) They always conflict with the NPV decision rule for independent projects.
+✅ Answer: B Explanation: Both payback methods suffer from the "post-cutoff blindness" flaw. They completely ignore any cash flows that occur after the initial investment has been recovered. Option A is only true for the traditional payback method; the discounted payback does account for TVM. Option C is false (they are simple). Option D is false (they often agree with NPV for simple, independent projects).
+Q2 (Computational): A project requires an initial investment of $120,000. It generates cash inflows of $40,000 in Year 1, $50,000 in Year 2, $60,000 in Year 3, and $40,000 in Year 4. What is the traditional payback period? A) 2.0 years B) 2.5 years C) 3.0 years D) 3.5 years
+✅ Answer: B Explanation:
+End of Year 1: $40,000 recovered. Unrecovered = $80,000.
+End of Year 2: $50,000 recovered. Unrecovered = $30,000.
+Year 3: The project generates $60,000, but we only need $30,000 to break even.
+Fraction of Year 3 needed = $30,000 / $60,000 = 0.5.
+Payback = 2 + 0.5 = 2.5 years.
+Q3 (Managerial Interpretation): A company is facing severe capital rationing and has a strict budget of $5 million. It has identified five independent projects, all with positive NPVs, requiring a total of $8 million in funding. Which metric should the CFO use to rank the projects to ensure the maximum creation of shareholder wealth within the budget constraint? A) Net Present Value (NPV) B) Internal Rate of Return (IRR) C) Profitability Index (PI) D) Discounted Payback Period
+✅ Answer: C Explanation: Under capital rationing, the goal is to maximize total NPV per dollar of scarce capital. The Profitability Index (PV of Inflows / Initial Outflow) measures the "bang for the buck" or value created per dollar invested. Ranking projects by PI and selecting them in descending order until the budget is exhausted is the correct approach. Ranking by absolute NPV might lead to selecting one massive, marginally efficient project that consumes the entire budget, leaving higher-efficiency projects unfunded.
+Q4 (Scenario/Application): Project A requires a $10,000 investment and has a Profitability Index of 1.8. Project B requires a $1,000,000 investment and has a Profitability Index of 1.1. The projects are mutually exclusive. Which project should the company select? A) Project A, because it has a much higher Profitability Index. B) Project B, because it generates a significantly higher absolute Net Present Value. C) Both projects, because both have a PI greater than 1.0. D) Neither, because the PIs are too far apart to compare.
+✅ Answer: B Explanation: For mutually exclusive projects, the goal is to maximize total absolute wealth (NPV), not relative efficiency.
+Project A NPV = ($10,000 × 1.8) - $10,000 = $8,000.
+Project B NPV = ($1,000,000 × 1.1) - $1,000,000 = $100,000. Project B creates $100,000 in wealth, while Project A creates only $8,000. Despite Project A's higher PI, Project B is the correct choice because it adds vastly more value to the firm. (Note: If they were independent and capital was rationed, PI would be used to rank them).
+Q5 (Mini-Essay/TBS Style): TechGrow Inc. mandates that all new software projects must have a traditional payback period of less than 18 months. The R&D director argues that this policy is killing the company's long-term innovation, as breakthrough platforms take 3 years to develop but generate massive cash flows for a decade. As the CMA, evaluate the payback policy and recommend a better capital budgeting framework.
+✅ Model Answer:
+Evaluate the Flaw: The 18-month traditional payback policy is deeply flawed for an R&D-heavy tech company. It suffers from two fatal errors: it ignores the time value of money, and more importantly, it is completely blind to the massive cash flows that occur in Years 3 through 10. It systematically rejects long-term, high-NPV strategic investments in favor of short-term, low-value incremental updates.
+Propose a Better Framework: The company should transition to NPV as the primary decision criterion, as it captures the total wealth created over the entire life of the project.
+Address the Risk Concern: If management's 18-month rule is driven by a fear of technological obsolescence (a valid concern in tech), the CMA should introduce Scenario Analysis and Real Options (Topic 4.5 & 4.6) rather than a blunt payback cutoff. Alternatively, if liquidity is the true concern, use the Discounted Payback as a secondary screening tool, but pair it with a requirement that the project must also have a positive NPV.
+━━━━━━━━━━━━━━━━━━━━━━
+🟣 Scenario-Based Application
+Scenario: Apex Automotive has a strict capital budget of $600,000 for the upcoming year. The engineering team has proposed four independent automation projects. The CFO has calculated the NPV and Initial Investment for each, and the WACC is 10%.
+Project
+Initial Investment
+PV of Future Inflows
+NPV
+Project 1
+$300,000
+$360,000
+$60,000
+Project 2
+$200,000
+$280,000
+$80,000
+Project 3
+$400,000
+$440,000
+$40,000
+Project 4
+$150,000
+$195,000
+$45,000
+The VP of Engineering argues: "We should fund Project 2 and Project 3. They have the highest absolute NPVs ($80k and $40k), giving us a total NPV of $120,000."
+Managerial Analysis & Decision Impact:
+Step 1: Calculate the Profitability Index (PI)
+Project 1: $360,000 / $300,000 = 1.20
+Project 2: $280,000 / $200,000 = 1.40
+Project 3: $440,000 / $400,000 = 1.10
+Project 4: $195,000 / $150,000 = 1.30
+Step 2: Rank by PI and Allocate the $600,000 Budget
+Project 2 (PI = 1.40, Cost = $200k). Remaining Budget: $400k.
+Project 4 (PI = 1.30, Cost = $150k). Remaining Budget: $250k.
+Project 1 (PI = 1.20, Cost = $300k). Cannot afford (only $250k left).
+Project 3 (PI = 1.10, Cost = $400k). Cannot afford.
+Wait, we have $250,000 left and no single remaining project fits. Let's look at combinations that fit the $600,000 budget:
+Combination A (VP's Choice): Projects 2 + 3 = $200k + $400k = $600k. Total NPV = $80k + $40k = $120,000.
+Combination B (PI Ranking): Projects 2 + 4 + 1 (Wait, 2+4 = $350k. We have $250k left. We can't fit 1 or 3. Is there a fractional project? No. Let's re-evaluate combinations).
+Let's check all valid combinations ≤ $600k:
+1 + 2 = $500k. NPV = $60k + $80k = $140,000.
+1 + 4 = $450k. NPV = $60k + $45k = $105,000.
+2 + 3 = $600k. NPV = $80k + $40k = $120,000.
+2 + 4 = $350k. NPV = $80k + $45k = $125,000.
+3 + 4 = $550k. NPV = $40k + $45k = $85,000.
+1 + 2 + 4 = $650k (Over budget).
+Step 3: The Optimal Portfolio The combination that maximizes total NPV within the $600,000 constraint is Projects 1 and 2 (Total Cost = $500,000, Total NPV = $140,000).
+Note: The VP's suggestion (Projects 2 and 3) yields only $120,000 in NPV. While Project 3 has a higher absolute NPV ($40k) than Project 4 ($45k - wait, 4 is higher) or Project 1 ($60k), its PI is the lowest (1.10). It is highly capital-inefficient. By selecting the highly efficient Projects 1 and 2, we generate $140,000 in value and still have $100,000 in unspent budget (which could be returned to shareholders or held in marketable securities).
+Diagnostic Table
+Project
+Cost
+NPV
+PI (Rank)
+VP's Choice?
+Optimal Choice?
+1
+$300k
+$60k
+1.20 (3rd)
+No
+Yes
+2
+$200k
+$80k
+1.40 (1st)
+Yes
+Yes
+3
+$400k
+$40k
+1.10 (4th)
+Yes
+No
+4
+$150k
+$45k
+1.30 (2nd)
+No
+No (if 1+2 is chosen)
+Recommended Actions:
+Reject the VP's Proposal: The VP is selecting based on absolute NPV without considering the capital efficiency (PI) or the budget constraint. Project 3 consumes too much capital for too little return.
+Approve Projects 1 and 2: This combination maximizes the total wealth created ($140,000) while staying well within the $600,000 capital rationing limit.
+Address the Idle Capital: The $100,000 remaining budget should be explicitly addressed. It can be used to fund smaller, unlisted maintenance projects, or returned to the corporate treasury to reduce debt or buy back shares.
+━━━━━━━━━━━━━━━━━━━━━━
+🟢 Final Summary Table
+Concept
+Key Point
+Formula / Logic
+Exam Trap
+Traditional Payback
+Time to recover initial investment in nominal dollars.
+Years before recovery + (Unrecovered / Next CF).
+Assuming it accounts for the Time Value of Money.
+Discounted Payback
+Time to recover initial investment in present value terms.
+Uses discounted cash flows. Always longer than traditional.
+Assuming it considers cash flows after the payback period.
+Post-Cutoff Blindness
+The fatal flaw of both payback methods.
+Ignores all CFs after the initial cost is recovered.
+Accepting a short-payback project that has massive negative CFs in later years.
+Profitability Index (PI)
+Measures value created per dollar invested (efficiency).
+PV of Future Inflows / Initial Outflow.
+Calculating it as Initial Outflow / PV Inflows.
+PI Decision Rule
+Accept if PI > 1.0.
+Equivalent to NPV > 0.
+Accepting a project with a PI of 0.95.
+Capital Rationing
+Selecting the best portfolio under a strict budget limit.
+Rank independent projects by PI, not NPV.
+Ranking by highest absolute NPV, which may consume the budget inefficiently.
+Mutually Exclusive Scale
+PI can mislead when comparing projects of vastly different sizes.
+A PI of 2.0 on $10 is worse than a PI of 1.1 on $1M.
+Using PI to choose between mutually exclusive projects instead of NPV.
+Payback as a Screen
+Payback measures liquidity and risk, not wealth creation.
+Use as a secondary hurdle, not the primary decision rule.
+Rejecting a massive positive-NPV project solely because it misses an arbitrary payback cutoff.

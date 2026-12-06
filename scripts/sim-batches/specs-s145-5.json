@@ -1,0 +1,101 @@
+[
+  {
+    "topicId": "cmw9m3rnu00maxj9nt8t7l4d5",
+    "conceptIndex": 0,
+    "spec": {
+      "kind": "scenario",
+      "title": "Strategic Alignment Over Relevant Profit",
+      "caption": "A profitable special order can still be the wrong decision if it dilutes the brand or sits outside core competencies. Compare short-term profit with strategic fit.",
+      "insight": "Strategically aligned decisions leverage core competencies and protect brand identity; accepting the luxury watchmaker's cheap plastic order would sacrifice prestige for short-term profit.",
+      "params": [
+        { "name": "order_profit_k", "label": "Short-Term Relevant Profit", "min": 0, "max": 1000, "step": 25, "default": 800, "unit": "$K" },
+        { "name": "strategic_fit_score", "label": "Strategic Fit (0-100)", "min": 0, "max": 100, "step": 5, "default": 10 },
+        { "name": "brand_risk_score", "label": "Brand Dilution Risk (0-100)", "min": 0, "max": 100, "step": 5, "default": 90 }
+      ],
+      "outputs": [
+        { "name": "alignment_index", "label": "Alignment Index (Fit - Brand Risk)", "formula": "strategic_fit_score - brand_risk_score", "precision": 0, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Cheap plastic watches for fast food", "description": "Relevant-cost analysis shows a large short-term profit, but producing cheap promotional watches threatens the luxury brand and alienates high-end retailers — reject it.", "changes": [{ "name": "order_profit_k", "value": 800 }, { "name": "strategic_fit_score", "value": 10 }, { "name": "brand_risk_score", "value": 90 }] },
+        { "label": "Core-competency expansion", "description": "A smaller profit from a premium product line leverages craftsmanship and strengthens the brand, so the alignment index is strongly positive.", "changes": [{ "name": "order_profit_k", "value": 300 }, { "name": "strategic_fit_score", "value": 85 }, { "name": "brand_risk_score", "value": 20 }] },
+        { "label": "Neutral contract manufacturing", "description": "Fit and brand risk offset each other; the quantitative relevant-cost result can decide a genuinely neutral order.", "changes": [{ "name": "order_profit_k", "value": 400 }, { "name": "strategic_fit_score", "value": 50 }, { "name": "brand_risk_score", "value": 50 }] }
+      ],
+      "chart": { "sweep": "brand_risk_score", "series": ["alignment_index"], "xAxisLabel": "Brand Dilution Risk", "yAxisLabel": "Alignment Index" }
+    }
+  },
+  {
+    "topicId": "cmw9m3rnu00maxj9nt8t7l4d5",
+    "conceptIndex": 1,
+    "spec": {
+      "kind": "scenario",
+      "title": "Cognitive Biases in Decision-Making",
+      "caption": "Managers are not perfectly rational: overconfidence, confirmation bias, anchoring, and framing systematically distort forecasts, negotiations, and budgets.",
+      "insight": "Overconfidence fuels hubris in M&A, confirmation bias filters evidence, anchoring lets the first number dominate, and framing flips risk behavior between gains and losses.",
+      "params": [
+        { "name": "overconfidence_score", "label": "Overconfidence (0-100)", "min": 0, "max": 100, "step": 5, "default": 90 },
+        { "name": "challenge_score", "label": "Seeking Disconfirming Evidence (0-100)", "min": 0, "max": 100, "step": 5, "default": 20 },
+        { "name": "anchoring_score", "label": "Anchoring Strength (0-100)", "min": 0, "max": 100, "step": 5, "default": 80 }
+      ],
+      "outputs": [
+        { "name": "bias_risk_index", "label": "Bias Risk Index (Illustrative)", "formula": "(overconfidence_score + (100 - challenge_score) + anchoring_score) / 3", "precision": 0, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Overconfident champion", "description": "A CEO overrates forecast accuracy and control, cherry-picks positive focus-group comments, and overpays for an acquisition — the hubris hypothesis.", "changes": [{ "name": "overconfidence_score", "value": 90 }, { "name": "challenge_score", "value": 20 }, { "name": "anchoring_score", "value": 80 }] },
+        { "label": "Anchored budget", "description": "Last year's budget anchors this year's request, preventing zero-based thinking even when conditions have changed.", "changes": [{ "name": "overconfidence_score", "value": 60 }, { "name": "challenge_score", "value": 50 }, { "name": "anchoring_score", "value": 90 }] },
+        { "label": "Disciplined skepticism", "description": "Deliberately seeking disconfirming evidence and discounting the first number offered lowers the bias risk index.", "changes": [{ "name": "overconfidence_score", "value": 50 }, { "name": "challenge_score", "value": 85 }, { "name": "anchoring_score", "value": 30 }] }
+      ],
+      "chart": { "sweep": "overconfidence_score", "series": ["bias_risk_index"], "xAxisLabel": "Overconfidence", "yAxisLabel": "Bias Risk Index" }
+    }
+  },
+  {
+    "topicId": "cmw9m3rnu00maxj9nt8t7l4d5",
+    "conceptIndex": 2,
+    "spec": {
+      "kind": "scenario",
+      "title": "Escalation of Commitment vs. Sunk Cost",
+      "caption": "Judge continuation only on future cash flows. Sunk costs are excluded — throwing good money after bad to justify past decisions is escalation, not analysis.",
+      "insight": "Self-justification, illusion of control, and hidden information drive escalation; a pre-mortem and independent review free the team to surface failure risks early.",
+      "params": [
+        { "name": "sunk_cost_amt", "label": "Sunk Cost Already Spent", "min": 0, "max": 1000, "step": 25, "default": 300, "unit": "$K" },
+        { "name": "future_inflows", "label": "Expected Future Cash Inflows", "min": 0, "max": 1000, "step": 25, "default": 150, "unit": "$K" },
+        { "name": "additional_invest", "label": "Additional Investment to Continue", "min": 0, "max": 500, "step": 25, "default": 200, "unit": "$K" },
+        { "name": "salvage_if_stop", "label": "Salvage Value if Stopped Now", "min": 0, "max": 200, "step": 10, "default": 20, "unit": "$K" }
+      ],
+      "outputs": [
+        { "name": "continue_net_future", "label": "Continue Net (Future Inflows - Add'l Investment)", "formula": "future_inflows - additional_invest", "precision": 0, "emphasis": true },
+        { "name": "continue_vs_stop", "label": "Continue vs. Stop (Less Salvage Foregone)", "formula": "continue_net_future - salvage_if_stop", "precision": 0 }
+      ],
+      "scenarios": [
+        { "label": "Escalating a failing project", "description": "The champion who launched the project pushes $200K more in hoping for a turnaround, although future inflows of $150K do not cover it — stop, despite the $300K sunk.", "changes": [{ "name": "sunk_cost_amt", "value": 300 }, { "name": "future_inflows", "value": 150 }, { "name": "additional_invest", "value": 200 }, { "name": "salvage_if_stop", "value": 20 }] },
+        { "label": "Credible turnaround", "description": "Expected future inflows of $350K against $200K more investment beat the $20K salvage, so continuing is justified on future cash flows alone.", "changes": [{ "name": "sunk_cost_amt", "value": 300 }, { "name": "future_inflows", "value": 350 }, { "name": "additional_invest", "value": 200 }, { "name": "salvage_if_stop", "value": 20 }] },
+        { "label": "Pre-mortem independent gate", "description": "An independent reviewer, freed by a pre-mortem from loyalty to the champion, finds a smaller, genuinely positive continuation case.", "changes": [{ "name": "sunk_cost_amt", "value": 300 }, { "name": "future_inflows", "value": 180 }, { "name": "additional_invest", "value": 100 }, { "name": "salvage_if_stop", "value": 50 }] }
+      ],
+      "chart": { "sweep": "future_inflows", "series": ["continue_net_future", "continue_vs_stop"], "xAxisLabel": "Future Cash Inflows ($K)", "yAxisLabel": "Net Future Cash ($K)" }
+    }
+  },
+  {
+    "topicId": "cmw9m3rnu00maxj9nt8t7l4d5",
+    "conceptIndex": 3,
+    "spec": {
+      "kind": "scenario",
+      "title": "Governance: Stage-Gates, Hurdles & Psychological Safety",
+      "caption": "Counter hubris and escalation with independent stage-gate reviews, pre-set hurdle rates, due diligence, and a culture that surfaces bad news early.",
+      "insight": "The Phase 1 champion should not judge Phase 2 funding; strict hurdles and psychological safety prevent hidden failures and value-destroying M&A overconfidence.",
+      "params": [
+        { "name": "gate_independence", "label": "Stage-Gate Independence (0-100)", "min": 0, "max": 100, "step": 5, "default": 85 },
+        { "name": "hurdle_discipline", "label": "Hurdle-Rate Discipline (0-100)", "min": 0, "max": 100, "step": 5, "default": 80 },
+        { "name": "psych_safety", "label": "Psychological Safety (0-100)", "min": 0, "max": 100, "step": 5, "default": 75 },
+        { "name": "champion_control", "label": "Champion Self-Review Control (0-100)", "min": 0, "max": 100, "step": 5, "default": 20 }
+      ],
+      "outputs": [
+        { "name": "governance_strength", "label": "Governance Strength (Illustrative)", "formula": "(gate_independence + hurdle_discipline + psych_safety + (100 - champion_control)) / 4", "precision": 0, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Independent stage gates", "description": "A reviewer who did not champion Phase 1 judges Phase 2, pre-set hurdle rates apply, and employees can deliver bad news early.", "changes": [{ "name": "gate_independence", "value": 90 }, { "name": "hurdle_discipline", "value": 85 }, { "name": "psych_safety", "value": 80 }, { "name": "champion_control", "value": 10 }] },
+        { "label": "Champion self-review", "description": "The project champion both requests and approves more funding, hides failure extent from the board, and escalates commitment.", "changes": [{ "name": "gate_independence", "value": 20 }, { "name": "hurdle_discipline", "value": 40 }, { "name": "psych_safety", "value": 30 }, { "name": "champion_control", "value": 90 }] },
+        { "label": "Overconfident M&A", "description": "CEO hubris overrides independent due diligence and hurdle rates, destroying shareholder value by overpaying for synergies.", "changes": [{ "name": "gate_independence", "value": 30 }, { "name": "hurdle_discipline", "value": 50 }, { "name": "psych_safety", "value": 40 }, { "name": "champion_control", "value": 85 }] }
+      ],
+      "chart": { "sweep": "gate_independence", "series": ["governance_strength"], "xAxisLabel": "Stage-Gate Independence", "yAxisLabel": "Governance Strength" }
+    }
+  }
+]

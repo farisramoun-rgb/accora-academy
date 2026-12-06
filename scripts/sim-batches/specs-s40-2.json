@@ -1,0 +1,157 @@
+[
+  {
+    "topicId": "cmv0a37by00d813iks2o4blzg",
+    "conceptIndex": 5,
+    "spec": {
+      "kind": "formula",
+      "title": "Why the CMA Tests RPA: Savings vs. Hidden Maintenance",
+      "caption": "Raise interface changes per year to see maintenance cost eat into the gross value of bot labour savings.",
+      "insight": "Management accountants must judge the strategic and financial viability of tech investments; an RPA bot that breaks whenever the underlying software interface changes creates hidden maintenance costs that can erase the headline saving.",
+      "params": [
+        { "name": "transactions", "label": "Transactions per Month", "min": 100, "max": 10000, "step": 100, "default": 2000, "unit": "Txns" },
+        { "name": "minutes_saved", "label": "Manual Minutes Saved per Transaction", "min": 1, "max": 30, "step": 1, "default": 5, "unit": "min" },
+        { "name": "interface_changes", "label": "Interface Changes per Year", "min": 0, "max": 24, "step": 1, "default": 6, "unit": "changes" },
+        { "name": "fix_hours", "label": "Fix Hours per Break", "min": 1, "max": 40, "step": 1, "default": 10, "unit": "hrs" },
+        { "name": "hourly_cost", "label": "Loaded Hourly Cost", "min": 20, "max": 150, "step": 5, "default": 60, "unit": "$" }
+      ],
+      "outputs": [
+        { "name": "gross_value", "label": "Gross Annual Labour Value Saved", "formula": "transactions * minutes_saved / 60 * 12 * hourly_cost", "precision": 0, "emphasis": true },
+        { "name": "maintenance_cost", "label": "Annual Bot Maintenance Cost", "formula": "interface_changes * fix_hours * hourly_cost", "precision": 0 },
+        { "name": "net_value", "label": "Net Annual Value", "formula": "gross_value - maintenance_cost", "precision": 0, "emphasis": true }
+      ],
+      "chart": { "sweep": "interface_changes", "series": ["gross_value", "maintenance_cost", "net_value"], "xAxisLabel": "Interface Changes per Year", "yAxisLabel": "Annual Value ($)" }
+    }
+  },
+  {
+    "topicId": "cmv0a37by00d813iks2o4blzg",
+    "conceptIndex": 6,
+    "spec": {
+      "kind": "scenario",
+      "title": "Emerging Tech Connections: IT Controls, Analytics, and Audit",
+      "caption": "Assess three linked capabilities that must move together when cloud, AI and blockchain are adopted.",
+      "insight": "Cloud and AI add cybersecurity and access-control risks under IT general controls, AI/ML power predictive and prescriptive analytics, and auditors must learn to audit algorithms and blockchain ledgers, not just traditional databases.",
+      "params": [
+        { "name": "it_controls", "label": "IT General Controls Maturity (0-100)", "min": 0, "max": 100, "step": 5, "default": 60 },
+        { "name": "analytics_use", "label": "AI/ML Analytics Use (0-100)", "min": 0, "max": 100, "step": 5, "default": 55 },
+        { "name": "audit_readiness", "label": "Algorithm/Ledger Audit Readiness (0-100)", "min": 0, "max": 100, "step": 5, "default": 45 }
+      ],
+      "outputs": [
+        { "name": "connection_strength", "label": "Illustrative Connected Readiness Index", "formula": "it_controls * 0.4 + analytics_use * 0.3 + audit_readiness * 0.3", "precision": 1, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Isolated tech adoption", "description": "Tools are bought without matching IT general controls or audit skills for the new systems.", "changes": [{ "name": "it_controls", "value": 20 }, { "name": "analytics_use", "value": 50 }, { "name": "audit_readiness", "value": 20 }] },
+        { "label": "Integrated adoption", "description": "Cloud/AI use is matched with IT general controls, predictive analytics capability and auditors who can audit algorithms.", "changes": [{ "name": "it_controls", "value": 85 }, { "name": "analytics_use", "value": 85 }, { "name": "audit_readiness", "value": 80 }] },
+        { "label": "Blockchain audited well", "description": "Internal audit understands blockchain ledgers, while analytics use is still developing.", "changes": [{ "name": "it_controls", "value": 80 }, { "name": "analytics_use", "value": 55 }, { "name": "audit_readiness", "value": 90 }] }
+      ],
+      "chart": { "sweep": "analytics_use", "series": ["connection_strength"], "xAxisLabel": "AI/ML Analytics Use", "yAxisLabel": "Connected Readiness Index" }
+    }
+  },
+  {
+    "topicId": "cmw9m3sev00mixj9nklzr8w8b",
+    "conceptIndex": 0,
+    "spec": {
+      "kind": "scenario",
+      "title": "The Four Categories of Risk: Strategic, Operational, Financial, Hazard",
+      "caption": "Score exposure in each of the four domains and compare classic examples to see which category dominates.",
+      "insight": "Strategic, operational and financial risks can have upside and downside, while hazard risk is a pure downside of loss or no loss; categorising a risk first tells you how to manage it.",
+      "params": [
+        { "name": "strategic", "label": "Strategic Exposure (0-100)", "min": 0, "max": 100, "step": 5, "default": 40 },
+        { "name": "operational", "label": "Operational Exposure (0-100)", "min": 0, "max": 100, "step": 5, "default": 40 },
+        { "name": "financial", "label": "Financial Exposure (0-100)", "min": 0, "max": 100, "step": 5, "default": 40 },
+        { "name": "hazard", "label": "Hazard Exposure (0-100)", "min": 0, "max": 100, "step": 5, "default": 40 }
+      ],
+      "outputs": [
+        { "name": "total_exposure", "label": "Total Exposure Score", "formula": "strategic + operational + financial + hazard", "precision": 0, "emphasis": true },
+        { "name": "highest_exposure", "label": "Highest Single Exposure", "formula": "max(strategic, operational, financial, hazard)", "precision": 0 }
+      ],
+      "scenarios": [
+        { "label": "Superior competitor technology", "description": "A competitor invents a superior technology, or consumer preferences or regulation shift against the business model: strategic risk.", "changes": [{ "name": "strategic", "value": 90 }, { "name": "operational", "value": 20 }, { "name": "financial", "value": 30 }, { "name": "hazard", "value": 10 }] },
+        { "label": "Supply chain or IT breakdown", "description": "Failed internal processes, people or systems such as a supply-chain breakdown, employee fraud, IT crash or manufacturing defect: operational risk.", "changes": [{ "name": "strategic", "value": 30 }, { "name": "operational", "value": 95 }, { "name": "financial", "value": 40 }, { "name": "hazard", "value": 20 }] },
+        { "label": "FX, rates or credit shock", "description": "Foreign-exchange fluctuation, an interest-rate spike, customer credit default or a liquidity shortage: financial risk.", "changes": [{ "name": "strategic", "value": 40 }, { "name": "operational", "value": 20 }, { "name": "financial", "value": 95 }, { "name": "hazard", "value": 10 }] },
+        { "label": "Fire or workplace injury", "description": "Fire, natural disaster, workplace injury or theft threatening physical assets or people: hazard (insurable) risk with only downside.", "changes": [{ "name": "strategic", "value": 20 }, { "name": "operational", "value": 30 }, { "name": "financial", "value": 30 }, { "name": "hazard", "value": 95 }] }
+      ],
+      "chart": { "sweep": "strategic", "series": ["total_exposure", "highest_exposure"], "xAxisLabel": "Strategic Exposure", "yAxisLabel": "Exposure Score" }
+    }
+  },
+  {
+    "topicId": "cmw9m3sev00mixj9nklzr8w8b",
+    "conceptIndex": 1,
+    "spec": {
+      "kind": "scenario",
+      "title": "Risk Appetite vs. Risk Tolerance: Broad Posture vs. Measurable Limit",
+      "caption": "Move actual performance variance against a specific tolerance limit; positive headroom means inside tolerance, negative means a breach triggers action.",
+      "insight": "Risk appetite is the broad, qualitative, strategic amount of risk accepted in pursuit of goals, while risk tolerance is the specific measurable limit or acceptable variance around one objective that puts appetite into practice.",
+      "params": [
+        { "name": "actual_variance", "label": "Actual Variance / FX Move", "min": 0, "max": 20, "step": 0.5, "default": 3, "unit": "%" },
+        { "name": "tolerance_limit", "label": "Tolerance Limit for This Objective", "min": 0, "max": 20, "step": 0.5, "default": 5, "unit": "%" },
+        { "name": "appetite_score", "label": "Broad Risk Appetite Posture (0-100)", "min": 0, "max": 100, "step": 5, "default": 70 }
+      ],
+      "outputs": [
+        { "name": "headroom", "label": "Tolerance Headroom", "formula": "tolerance_limit - actual_variance", "precision": 1, "emphasis": true },
+        { "name": "excess_variance", "label": "Excess Variance Beyond Tolerance", "formula": "max(actual_variance - tolerance_limit, 0)", "precision": 1 }
+      ],
+      "scenarios": [
+        { "label": "Within FX tolerance", "description": "EUR/USD has moved 3% against a maximum 5% tolerance, so no hedging contract is required yet.", "changes": [{ "name": "actual_variance", "value": 3 }, { "name": "tolerance_limit", "value": 5 }, { "name": "appetite_score", "value": 60 }] },
+        { "label": "Tolerance breached: hedge", "description": "The move is 9%, beyond the 5% tolerance, so the firm must execute a hedging contract.", "changes": [{ "name": "actual_variance", "value": 9 }, { "name": "tolerance_limit", "value": 5 }, { "name": "appetite_score", "value": 60 }] },
+        { "label": "High R&D appetite, zero safety tolerance", "description": "Broad appetite is high for innovation yet tolerance for workplace-safety violations is zero; appetite and tolerance answer different questions.", "changes": [{ "name": "actual_variance", "value": 0 }, { "name": "tolerance_limit", "value": 0 }, { "name": "appetite_score", "value": 90 }] }
+      ],
+      "chart": { "sweep": "actual_variance", "series": ["headroom", "excess_variance"], "xAxisLabel": "Actual Variance (%)", "yAxisLabel": "% Points" }
+    }
+  },
+  {
+    "topicId": "cmw9m3sev00mixj9nklzr8w8b",
+    "conceptIndex": 2,
+    "spec": {
+      "kind": "scenario",
+      "title": "Four Risk Responses: Avoid, Reduce, Share, or Accept",
+      "caption": "Expected loss is likelihood times impact; compare how avoiding, reducing, sharing with insurance, or accepting changes the retained cost.",
+      "insight": "Buying insurance shares the financial burden without reducing the likelihood or physical damage of a fire (sprinklers reduce it), and accepting is right when mitigation costs more than the potential loss or the risk sits within appetite.",
+      "params": [
+        { "name": "likelihood", "label": "Likelihood of Loss Event", "min": 0, "max": 100, "step": 1, "default": 20, "unit": "%" },
+        { "name": "impact", "label": "Financial Impact if It Occurs", "min": 1000, "max": 1000000, "step": 5000, "default": 200000, "unit": "$" },
+        { "name": "mitigation_effectiveness", "label": "Mitigation Effectiveness", "min": 0, "max": 100, "step": 5, "default": 50, "unit": "%" },
+        { "name": "insurance_premium", "label": "Insurance Premium", "min": 0, "max": 100000, "step": 1000, "default": 15000, "unit": "$" }
+      ],
+      "outputs": [
+        { "name": "expected_loss", "label": "Expected Loss Before Response", "formula": "likelihood / 100 * impact", "precision": 0, "emphasis": true },
+        { "name": "residual_after_reduce", "label": "Residual Expected Loss After Reduce", "formula": "expected_loss * (1 - mitigation_effectiveness / 100)", "precision": 0, "emphasis": true },
+        { "name": "premium_minus_expected", "label": "Premium Minus Expected Loss", "formula": "insurance_premium - expected_loss", "precision": 0 }
+      ],
+      "scenarios": [
+        { "label": "Avoid: do not expand", "description": "Exit the activity, such as not expanding into a politically unstable country, so the exposure is eliminated.", "changes": [{ "name": "likelihood", "value": 0 }, { "name": "impact", "value": 200000 }, { "name": "mitigation_effectiveness", "value": 0 }, { "name": "insurance_premium", "value": 0 }] },
+        { "label": "Reduce: dual authorisation", "description": "Dual authorisation for wire transfers (or sprinklers for fire) cuts the likelihood or impact of the loss.", "changes": [{ "name": "likelihood", "value": 20 }, { "name": "impact", "value": 200000 }, { "name": "mitigation_effectiveness", "value": 70 }, { "name": "insurance_premium", "value": 0 }] },
+        { "label": "Share: fire insurance", "description": "Buying warehouse fire insurance transfers the financial burden; it does not reduce the chance of fire or the physical damage.", "changes": [{ "name": "likelihood", "value": 10 }, { "name": "impact", "value": 500000 }, { "name": "mitigation_effectiveness", "value": 0 }, { "name": "insurance_premium", "value": 15000 }] },
+        { "label": "Accept: minor shoplifting", "description": "Accept minor shoplifting in a large store because mitigating it would cost more than the potential loss.", "changes": [{ "name": "likelihood", "value": 30 }, { "name": "impact", "value": 10000 }, { "name": "mitigation_effectiveness", "value": 20 }, { "name": "insurance_premium", "value": 0 }] }
+      ],
+      "chart": { "sweep": "likelihood", "series": ["expected_loss", "residual_after_reduce"], "xAxisLabel": "Likelihood (%)", "yAxisLabel": "Expected Loss ($)" }
+    }
+  },
+  {
+    "topicId": "cmw9m3sev00mixj9nklzr8w8b",
+    "conceptIndex": 3,
+    "spec": {
+      "kind": "scenario",
+      "title": "ERM for Decisions: RAROC, Hurdle Rates, and Board Oversight",
+      "caption": "Compare projects on risk-adjusted return versus a risk-loaded hurdle rate, not on raw accounting profit alone.",
+      "insight": "ERM guides capital allocation so high-risk projects must clear higher hurdle rates, performance should use risk-adjusted metrics such as RAROC, and the board ultimately oversees that day-to-day risk-taking stays within appetite.",
+      "params": [
+        { "name": "expected_return", "label": "Expected Return", "min": 0, "max": 1000000, "step": 10000, "default": 120000, "unit": "$" },
+        { "name": "expected_loss", "label": "Expected Loss", "min": 0, "max": 1000000, "step": 10000, "default": 10000, "unit": "$" },
+        { "name": "capital", "label": "Capital Allocated", "min": 50000, "max": 5000000, "step": 10000, "default": 500000, "unit": "$" },
+        { "name": "base_cost", "label": "Base Cost of Capital", "min": 0, "max": 30, "step": 0.5, "default": 8, "unit": "%" },
+        { "name": "risk_premium", "label": "Project Risk Premium", "min": 0, "max": 30, "step": 0.5, "default": 2, "unit": "%" }
+      ],
+      "outputs": [
+        { "name": "raroc", "label": "RAROC", "formula": "(expected_return - expected_loss) / capital * 100", "precision": 1, "emphasis": true },
+        { "name": "hurdle_rate", "label": "Required Hurdle Rate", "formula": "base_cost + risk_premium", "precision": 1, "emphasis": true },
+        { "name": "margin_over_hurdle", "label": "RAROC Minus Hurdle", "formula": "raroc - hurdle_rate", "precision": 1 }
+      ],
+      "scenarios": [
+        { "label": "Lower-risk project", "description": "Modest expected loss and a small risk premium; RAROC clears the hurdle comfortably.", "changes": [{ "name": "expected_return", "value": 120000 }, { "name": "expected_loss", "value": 10000 }, { "name": "capital", "value": 500000 }, { "name": "base_cost", "value": 8 }, { "name": "risk_premium", "value": 2 }] },
+        { "label": "Higher-risk project", "description": "Higher expected return is offset by a large expected loss and demands a much higher hurdle rate.", "changes": [{ "name": "expected_return", "value": 150000 }, { "name": "expected_loss", "value": 80000 }, { "name": "capital", "value": 500000 }, { "name": "base_cost", "value": 8 }, { "name": "risk_premium", "value": 10 }] },
+        { "label": "Raw profit hides risk", "description": "Raw return looks larger than the lower-risk case, but after expected loss and the higher hurdle the margin turns negative.", "changes": [{ "name": "expected_return", "value": 180000 }, { "name": "expected_loss", "value": 120000 }, { "name": "capital", "value": 500000 }, { "name": "base_cost", "value": 8 }, { "name": "risk_premium", "value": 12 }] }
+      ],
+      "chart": { "sweep": "risk_premium", "series": ["hurdle_rate", "raroc"], "xAxisLabel": "Project Risk Premium (%)", "yAxisLabel": "Rate (%)" }
+    }
+  }
+]

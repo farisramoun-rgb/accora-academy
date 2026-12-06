@@ -1,0 +1,106 @@
+[
+  {
+    "topicId": "cmw9m36u400h2xj9nupszaq7z",
+    "conceptIndex": 0,
+    "spec": {
+      "kind": "formula",
+      "title": "Why $100 Today Beats $100 in Ten Years",
+      "caption": "Opportunity (7%): $196.70. Inflation (3%): today's $100 keeps only $74.40 of buying power in year 10.",
+      "insight": "Three forces: opportunity cost (today's dollar invests), inflation (purchasing power erodes), risk (future promises may never arrive). Cash in hand is certain; deferral must be compensated.",
+      "params": [
+        { "name": "amount", "label": "Amount Today", "min": 1, "max": 1000000, "step": 1, "default": 100, "unit": "$" },
+        { "name": "years", "label": "Years", "min": 1, "max": 40, "step": 1, "default": 10, "unit": "years" },
+        { "name": "opp_return_pct", "label": "Opportunity Return", "min": 0, "max": 30, "step": 0.25, "default": 7, "unit": "%" },
+        { "name": "inflation_pct", "label": "Inflation Rate", "min": 0, "max": 25, "step": 0.25, "default": 3, "unit": "%" }
+      ],
+      "outputs": [
+        { "name": "future_value_if_invested", "label": "Value if Invested (Opportunity)", "formula": "amount * pow(1 + opp_return_pct / 100, years)", "precision": 2, "emphasis": true },
+        { "name": "purchasing_power_remaining", "label": "Buying Power Left (Inflation)", "formula": "amount / pow(1 + inflation_pct / 100, years)", "precision": 2 },
+        { "name": "purchasing_power_eroded", "label": "Purchasing Power Eroded", "formula": "amount - amount / pow(1 + inflation_pct / 100, years)", "precision": 2, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Textbook decade", "description": "$100 at 7% becomes $196.70; at 3% inflation it buys only $74.40 worth in year 10.", "changes": [{ "name": "amount", "value": 100 }, { "name": "years", "value": 10 }] },
+        { "label": "30-year horizon", "description": "Compounding dominates: $761 invested vs $41.20 of buying power left uninvested.", "changes": [{ "name": "years", "value": 30 }] },
+        { "label": "Zero inflation", "description": "No erosion at 0% inflation — opportunity cost still argues for today.", "changes": [{ "name": "inflation_pct", "value": 0 }] }
+      ],
+      "chart": { "sweep": "years", "series": ["future_value_if_invested"], "xAxisLabel": "Years", "yAxisLabel": "Future Value ($)", "samples": 40 }
+    }
+  },
+  {
+    "topicId": "cmw9m36u400h2xj9nupszaq7z",
+    "conceptIndex": 1,
+    "spec": {
+      "kind": "formula",
+      "title": "Compounding and Discounting: Exact Inverses",
+      "caption": "FV = PV(1+r)^n forward; PV = FV/(1+r)^n back — $10,000 at 8% for 5 years is $14,693 either way.",
+      "insight": "Compounding multiplies by the growth factor; discounting divides by it. r travels under many names — discount rate, required return, cost of capital — but the math is identical. Every NPV is discounting; every loan balance is compounding.",
+      "params": [
+        { "name": "pv_amount", "label": "Present Value", "min": 100, "max": 100000000, "step": 100, "default": 10000, "unit": "$" },
+        { "name": "rate_pct", "label": "Rate per Period", "min": 0.5, "max": 50, "step": 0.25, "default": 8, "unit": "%" },
+        { "name": "years", "label": "Periods", "min": 1, "max": 40, "step": 1, "default": 5, "unit": "years" }
+      ],
+      "outputs": [
+        { "name": "future_value", "label": "Future Value (Compounded)", "formula": "pv_amount * pow(1 + rate_pct / 100, years)", "precision": 0, "emphasis": true },
+        { "name": "growth_amount", "label": "Growth (FV − PV)", "formula": "future_value - pv_amount", "precision": 0, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Textbook case", "description": "$10,000 at 8% for 5 years compounds to $14,693 — discounting returns exactly $10,000.", "changes": [{ "name": "pv_amount", "value": 10000 }, { "name": "rate_pct", "value": 8 }, { "name": "years", "value": 5 }] },
+        { "label": "Long horizon", "description": "20 years at 8%: $46,610 — time dominates rate subtleties.", "changes": [{ "name": "years", "value": 20 }] },
+        { "label": "Rate shock", "description": "At 12% for 5 years: $17,623 — discount-rate assumptions move answers fast.", "changes": [{ "name": "rate_pct", "value": 12 }] }
+      ],
+      "chart": { "sweep": "years", "series": ["future_value"], "xAxisLabel": "Periods (years)", "yAxisLabel": "Future Value ($)", "samples": 40 }
+    }
+  },
+  {
+    "topicId": "cmw9m36u400h2xj9nupszaq7z",
+    "conceptIndex": 2,
+    "spec": {
+      "kind": "scenario",
+      "title": "Annuity Due Illusion: Begin-of-Period Costs (1 + r) More",
+      "caption": "Lease payments at period start: PV $43,122 vs $39,927 ordinary — one extra period of interest each.",
+      "insight": "Ordinary annuity (arrears): end-of-period payments — the finance default (bonds, loans). Annuity due: beginning-of-period (leases, rent, insurance) — multiply the ordinary result by (1 + r). The exam describes beginning-of-year leases precisely to bait the unadjusted formula.",
+      "params": [
+        { "name": "pmt", "label": "Periodic Payment", "min": 100, "max": 10000000, "step": 100, "default": 10000, "unit": "$" },
+        { "name": "rate_pct", "label": "Rate per Period", "min": 0.5, "max": 30, "step": 0.25, "default": 8, "unit": "%" },
+        { "name": "years", "label": "Number of Payments", "min": 1, "max": 40, "step": 1, "default": 5, "unit": "periods" }
+      ],
+      "outputs": [
+        { "name": "pv_ordinary", "label": "PV Ordinary Annuity (End)", "formula": "pmt * ((1 - pow(1 + rate_pct / 100, -years)) / (rate_pct / 100))", "precision": 0 },
+        { "name": "pv_annuity_due", "label": "PV Annuity Due (Beginning)", "formula": "pmt * ((1 - pow(1 + rate_pct / 100, -years)) / (rate_pct / 100)) * (1 + rate_pct / 100)", "precision": 0, "emphasis": true },
+        { "name": "due_premium", "label": "Due Premium (One Extra Period)", "formula": "pv_annuity_due - pv_ordinary", "precision": 0, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Lease trap", "description": "$10k x 5 at 8%: ordinary $39,927 vs due $43,122 — the (1+r) difference is $3,195.", "changes": [{ "name": "pmt", "value": 10000 }, { "name": "rate_pct", "value": 8 }, { "name": "years", "value": 5 }] },
+        { "label": "Longer lease", "description": "10 payments: ordinary $67,101 vs due $72,469.", "changes": [{ "name": "years", "value": 10 }] },
+        { "label": "Lower rate", "description": "At 5%: ordinary $77,217 — timing premium shrinks with the rate.", "changes": [{ "name": "rate_pct", "value": 5 }] }
+      ],
+      "chart": { "sweep": "years", "series": ["pv_ordinary", "pv_annuity_due"], "xAxisLabel": "Number of Payments", "yAxisLabel": "Present Value ($)", "samples": 40 }
+    }
+  },
+  {
+    "topicId": "cmw9m36u400h2xj9nupszaq7z",
+    "conceptIndex": 3,
+    "spec": {
+      "kind": "formula",
+      "title": "Perpetuities: PMT/r and the Gordon Growth Engine",
+      "caption": "Constant: $125k. Growing at 3%: $200k. Growth approaching r: value explodes — constraint r > g.",
+      "insight": "Constant perpetuity PV = PMT/r. Growing perpetuity PV = PMT1/(r − g) is the Gordon growth model (Topic 2.5) and the DCF terminal-value engine. It requires r > g strictly; at g >= r the value is infinite/undefined — economically meaningless, and the exam checks the constraint.",
+      "params": [
+        { "name": "pmt_next", "label": "Next Period's Cash Flow (PMT1)", "min": 100, "max": 10000000, "step": 100, "default": 10000, "unit": "$" },
+        { "name": "rate_pct", "label": "Discount Rate r", "min": 1, "max": 30, "step": 0.25, "default": 8, "unit": "%" },
+        { "name": "growth_pct", "label": "Constant Growth g", "min": 0, "max": 15, "step": 0.25, "default": 3, "unit": "%" }
+      ],
+      "outputs": [
+        { "name": "pv_constant", "label": "Constant Perpetuity PV (PMT/r)", "formula": "pmt_next / max(0.5, rate_pct) * 100", "precision": 0 },
+        { "name": "pv_growing", "label": "Growing Perpetuity PV (PMT1/(r−g))", "formula": "pmt_next / max(0.5, rate_pct - growth_pct) * 100", "precision": 0, "emphasis": true },
+        { "name": "growth_premium", "label": "Growth Premium (Growing − Constant)", "formula": "pv_growing - pv_constant", "precision": 0, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Textbook spread", "description": "$10k at 8%: constant $125k; growing 3% lifts it to $200k.", "changes": [{ "name": "pmt_next", "value": 10000 }, { "name": "rate_pct", "value": 8 }, { "name": "growth_pct", "value": 3 }] },
+        { "label": "Constraint violated", "description": "g = 7.5% vs r = 8%: denominator collapses — value tends to infinity. Nonsense inputs.", "changes": [{ "name": "growth_pct", "value": 7.5 }] },
+        { "label": "Zero growth", "description": "g = 0: growing formula collapses onto the constant $125k.", "changes": [{ "name": "growth_pct", "value": 0 }] }
+      ],
+      "chart": { "sweep": "growth_pct", "series": ["pv_growing"], "xAxisLabel": "Growth Rate g (%)", "yAxisLabel": "PV ($)", "samples": 31 }
+    }
+  }
+]

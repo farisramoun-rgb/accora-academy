@@ -1,0 +1,150 @@
+[
+  {
+    "topicId": "cmw9m3r0200m4xj9nnjltsrt3",
+    "conceptIndex": 6,
+    "spec": {
+      "kind": "scenario",
+      "title": "Where Learning Curves Connect to Other CMA Topics",
+      "caption": "The same learning-adjusted unit cost feeds cost estimation, pricing, capital budgeting, power-function regression and simulation inputs. Compare it with the static (no-learning) cost.",
+      "insight": "Learning curves refine variable cost estimates for new products, act as a power-function regression, feed simulation models, and change the cash flows in capital budgeting and pricing decisions for launches.",
+      "params": [
+        { "name": "first_labor_cost", "label": "Labor Cost, First Unit", "min": 100, "max": 20000, "step": 100, "default": 2500, "unit": "$" },
+        { "name": "material_cost", "label": "Non-Learning Unit Cost", "min": 0, "max": 10000, "step": 100, "default": 1500, "unit": "$" },
+        { "name": "cum_units", "label": "Cumulative Units Produced", "min": 1, "max": 64, "step": 1, "default": 8, "unit": "units" },
+        { "name": "exponent_mag", "label": "Learning Exponent Magnitude (|b|)", "min": 0.05, "max": 0.6, "step": 0.01, "default": 0.3219 }
+      ],
+      "outputs": [
+        { "name": "adjusted_unit_cost", "label": "Learning-Adjusted Unit Cost", "formula": "first_labor_cost * pow(cum_units, 0 - exponent_mag) + material_cost", "precision": 0, "emphasis": true },
+        { "name": "static_unit_cost", "label": "Static Unit Cost (Ignores Learning)", "formula": "first_labor_cost + material_cost", "precision": 0 },
+        { "name": "learning_saving", "label": "Saving vs. Static Cost per Unit", "formula": "static_unit_cost - adjusted_unit_cost", "precision": 0, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Cost estimation (5.2)", "description": "Refine the variable cost estimate for a new product: labor falls with cumulative volume while material stays fixed.", "changes": [{ "name": "cum_units", "value": 8 }] },
+        { "label": "Pricing decisions (5.3)", "description": "Price follow-on orders off the learning-adjusted cost so price can fall over time while margin is defended.", "changes": [{ "name": "cum_units", "value": 16 }] },
+        { "label": "Capital budgeting (4.1)", "description": "A new product launch cash-flow forecast should use learning-adjusted labor cost in later years, not first-unit cost.", "changes": [{ "name": "cum_units", "value": 4 }] },
+        { "label": "Regression analysis (6.4)", "description": "The curve is a power function Y = a x X^b, a specific form estimated in regression of unit time on cumulative output.", "changes": [{ "name": "cum_units", "value": 32 }] },
+        { "label": "Simulation & forecasting (6.3)", "description": "Use the learning curve as an input relationship inside a simulation model of future unit costs.", "changes": [{ "name": "cum_units", "value": 2 }] }
+      ],
+      "chart": { "sweep": "cum_units", "series": ["adjusted_unit_cost", "static_unit_cost"], "xAxisLabel": "Cumulative Units", "yAxisLabel": "Cost per Unit ($)", "samples": 24 }
+    }
+  },
+  {
+    "topicId": "cmv0a202i002613ikba2cx75p",
+    "conceptIndex": 0,
+    "spec": {
+      "kind": "formula",
+      "title": "Lease Deep Dive: ROU Asset and Lease Liability at Inception",
+      "caption": "At commencement the lessee books a liability at the present value of future lease payments (implicit rate, or incremental borrowing rate if not determinable), adjusted for initial direct costs, prepayments and incentives.",
+      "insight": "Recognizing the ROU asset and lease liability brings long-term obligations that were off-balance-sheet onto the balance sheet, increasing transparency for management accountants.",
+      "params": [
+        { "name": "annual_payment", "label": "Annual Lease Payment", "min": 1000, "max": 500000, "step": 5000, "default": 50000, "unit": "$" },
+        { "name": "lease_term", "label": "Lease Term", "min": 1, "max": 20, "step": 1, "default": 5, "unit": "years" },
+        { "name": "discount_rate_pct", "label": "Discount / Borrowing Rate", "min": 1, "max": 15, "step": 0.5, "default": 6, "unit": "%" },
+        { "name": "initial_direct", "label": "Initial Direct Costs", "min": 0, "max": 50000, "step": 1000, "default": 5000, "unit": "$" },
+        { "name": "prepaid", "label": "Prepaid Lease Payments", "min": 0, "max": 50000, "step": 1000, "default": 0, "unit": "$" },
+        { "name": "incentives", "label": "Lease Incentives Received", "min": 0, "max": 50000, "step": 1000, "default": 2000, "unit": "$" }
+      ],
+      "outputs": [
+        { "name": "lease_liability_pv", "label": "Lease Liability (PV of Payments)", "formula": "annual_payment * (1 - pow(1 + discount_rate_pct / 100, 0 - lease_term)) / (discount_rate_pct / 100)", "precision": 0, "emphasis": true },
+        { "name": "rou_asset_initial", "label": "ROU Asset at Commencement", "formula": "lease_liability_pv + initial_direct + prepaid - incentives", "precision": 0, "emphasis": true }
+      ],
+      "chart": { "sweep": "lease_term", "series": ["lease_liability_pv"], "xAxisLabel": "Lease Term (years)", "yAxisLabel": "PV of Lease Payments ($)", "samples": 20 }
+    }
+  },
+  {
+    "topicId": "cmv0a202i002613ikba2cx75p",
+    "conceptIndex": 1,
+    "spec": {
+      "kind": "scenario",
+      "title": "Lease Classification Criteria (ASC 842 Dual Model)",
+      "caption": "Under U.S. GAAP, meeting ANY ONE of five criteria makes a finance lease; meeting none makes it operating. Test the 75% term and 90% PV bright lines, ownership transfer, reasonably certain purchase option, and specialized asset.",
+      "insight": "Finance leases are economically like debt-financed purchases and operating leases like rentals. The classification drives expense pattern and cash flow treatment, so check every criterion at inception.",
+      "params": [
+        { "name": "fair_value", "label": "Fair Value of Asset", "min": 10000, "max": 1000000, "step": 10000, "default": 300000, "unit": "$" },
+        { "name": "pv_pct_fair", "label": "PV of Payments (% of Fair Value)", "min": 10, "max": 110, "step": 5, "default": 60, "unit": "%" },
+        { "name": "term_pct_life", "label": "Lease Term (% of Economic Life)", "min": 10, "max": 110, "step": 5, "default": 50, "unit": "%" },
+        { "name": "econ_life", "label": "Asset Economic Life", "min": 2, "max": 30, "step": 1, "default": 10, "unit": "years" }
+      ],
+      "outputs": [
+        { "name": "pv_payments", "label": "PV of Lease Payments", "formula": "fair_value * pv_pct_fair / 100", "precision": 0, "emphasis": true },
+        { "name": "lease_term_years", "label": "Implied Lease Term", "formula": "econ_life * term_pct_life / 100", "precision": 1 }
+      ],
+      "scenarios": [
+        { "label": "Ownership transfers", "description": "Ownership passes to the lessee by term end. Finance lease on this criterion alone, even if PV is only 60% of fair value.", "changes": [{ "name": "pv_pct_fair", "value": 60 }, { "name": "term_pct_life", "value": 50 }] },
+        { "label": "PV is substantially all (90%+)", "description": "PV of payments reaches at least 90% of fair value. Finance lease on this criterion alone.", "changes": [{ "name": "pv_pct_fair", "value": 95 }, { "name": "term_pct_life", "value": 50 }] },
+        { "label": "Term is a major part (75%+)", "description": "Lease term covers at least 75% of remaining economic life. Finance lease on this criterion alone.", "changes": [{ "name": "pv_pct_fair", "value": 60 }, { "name": "term_pct_life", "value": 80 }] },
+        { "label": "No criterion met", "description": "No transfer, no reasonably certain purchase option (typically 90%+ probability), term below the major-part line, PV below substantially all, and the asset has an alternative use. Operating lease.", "changes": [{ "name": "pv_pct_fair", "value": 55 }, { "name": "term_pct_life", "value": 40 }] },
+        { "label": "Specialized asset, no alt. use", "description": "The asset is so specialized the lessor has no alternative use at term end. Finance lease on this criterion alone.", "changes": [{ "name": "pv_pct_fair", "value": 50 }, { "name": "term_pct_life", "value": 40 }] }
+      ],
+      "chart": { "sweep": "pv_pct_fair", "series": ["pv_payments"], "xAxisLabel": "PV (% of Fair Value)", "yAxisLabel": "PV of Payments ($)", "samples": 21 }
+    }
+  },
+  {
+    "topicId": "cmv0a202i002613ikba2cx75p",
+    "conceptIndex": 2,
+    "spec": {
+      "kind": "scenario",
+      "title": "IFRS 16 Single Lessee Model",
+      "caption": "IFRS 16 removes the lessee operating/finance split: capitalize leases over 12 months that are not low-value. Short-term and low-value leases may be expensed as incurred.",
+      "insight": "IFRS 16 treats all substantial leases like financing arrangements for comparability and transparency, while U.S. GAAP keeps a dual finance/operating model. Identify the framework first.",
+      "params": [
+        { "name": "annual_payment", "label": "Annual Lease Payment", "min": 1000, "max": 500000, "step": 5000, "default": 50000, "unit": "$" },
+        { "name": "lease_term_months", "label": "Lease Term", "min": 3, "max": 120, "step": 1, "default": 36, "unit": "months" },
+        { "name": "discount_rate_pct", "label": "Discount Rate", "min": 1, "max": 15, "step": 0.5, "default": 6, "unit": "%" }
+      ],
+      "outputs": [
+        { "name": "lease_liability_pv", "label": "Lease Liability (PV, Approx. in Years)", "formula": "annual_payment * (1 - pow(1 + discount_rate_pct / 100, 0 - lease_term_months / 12)) / (discount_rate_pct / 100)", "precision": 0, "emphasis": true },
+        { "name": "term_months", "label": "Lease Term (months)", "formula": "lease_term_months", "precision": 0 }
+      ],
+      "scenarios": [
+        { "label": "3-year lease: capitalize", "description": "Term exceeds 12 months and asset is not low-value. Recognize ROU asset and liability; single-model accounting as under a finance lease.", "changes": [{ "name": "lease_term_months", "value": 36 }] },
+        { "label": "6-month lease: expense", "description": "Short-term lease of 12 months or less. IFRS 16 exemption available: expense payments as incurred, no ROU asset/liability.", "changes": [{ "name": "lease_term_months", "value": 6 }] },
+        { "label": "Low-value laptop: expense", "description": "Low-value asset such as a laptop or office furniture. IFRS 16 exemption: expense as incurred even though it is not a short-term lease.", "changes": [{ "name": "lease_term_months", "value": 24 }] },
+        { "label": "5-year lease: capitalize", "description": "Longer substantial lease. Capitalize the PV; this removes the off-balance-sheet structuring opportunity present when leases could be kept operating.", "changes": [{ "name": "lease_term_months", "value": 60 }] }
+      ],
+      "chart": { "sweep": "lease_term_months", "series": ["lease_liability_pv"], "xAxisLabel": "Lease Term (months)", "yAxisLabel": "PV of Payments ($)", "samples": 20 }
+    }
+  },
+  {
+    "topicId": "cmv0a202i002613ikba2cx75p",
+    "conceptIndex": 3,
+    "spec": {
+      "kind": "formula",
+      "title": "Subsequent Measurement: Front-Loaded vs. Straight-Line Expense",
+      "caption": "Illustrative level-payment lease where the initial ROU asset equals the liability: a finance lease (U.S. GAAP) reports interest plus straight-line amortization, while an operating lease reports one level expense.",
+      "insight": "Finance lease expense is front-loaded because interest on the liability shrinks over time while amortization stays level. Operating lease expense is straight-line, and IFRS 16 uses a single straight-line lease expense pattern.",
+      "params": [
+        { "name": "liability_pv", "label": "Initial Lease Liability / ROU Asset", "min": 10000, "max": 1000000, "step": 10000, "default": 210000, "unit": "$" },
+        { "name": "discount_rate_pct", "label": "Discount Rate", "min": 1, "max": 15, "step": 0.5, "default": 6, "unit": "%" },
+        { "name": "lease_term", "label": "Lease Term", "min": 2, "max": 15, "step": 1, "default": 5, "unit": "years" },
+        { "name": "annual_payment", "label": "Annual Lease Payment", "min": 5000, "max": 200000, "step": 5000, "default": 50000, "unit": "$" }
+      ],
+      "outputs": [
+        { "name": "finance_year1", "label": "Finance Lease Expense, Year 1", "formula": "liability_pv * discount_rate_pct / 100 + liability_pv / lease_term", "precision": 0, "emphasis": true },
+        { "name": "operating_expense", "label": "Operating Lease Expense (Each Year)", "formula": "annual_payment", "precision": 0, "emphasis": true },
+        { "name": "finance_final_year", "label": "Finance Lease Expense, Final Year (Approx.)", "formula": "annual_payment * (discount_rate_pct / 100) / (1 + discount_rate_pct / 100) + liability_pv / lease_term", "precision": 0 }
+      ],
+      "chart": { "sweep": "discount_rate_pct", "series": ["finance_year1", "operating_expense"], "xAxisLabel": "Discount Rate (%)", "yAxisLabel": "Annual Expense ($)", "samples": 15 }
+    }
+  },
+  {
+    "topicId": "cmv0a202i002613ikba2cx75p",
+    "conceptIndex": 4,
+    "spec": {
+      "kind": "formula",
+      "title": "Cash Flow Classification and Ratio Impacts of Leases",
+      "caption": "Split one annual lease payment into interest and principal. Under U.S. GAAP a finance lease puts principal in financing and interest in operating; an operating lease puts the whole payment in operating.",
+      "insight": "U.S. GAAP operating lease payments are 100% operating cash flow, while finance lease principal is financing. Both types raise leverage from the liability, finance leases cut interest coverage, and finance EBITDA is generally higher because depreciation and interest are added back.",
+      "params": [
+        { "name": "lease_payment", "label": "Annual Lease Payment", "min": 10000, "max": 500000, "step": 5000, "default": 120000, "unit": "$" },
+        { "name": "lease_interest", "label": "Interest Portion (Year 1)", "min": 0, "max": 100000, "step": 5000, "default": 30000, "unit": "$" }
+      ],
+      "outputs": [
+        { "name": "operating_cfo", "label": "Operating Lease: Cash Flow from Operations", "formula": "lease_payment", "precision": 0, "emphasis": true },
+        { "name": "finance_cfo", "label": "Finance Lease: CFO (Interest Only)", "formula": "lease_interest", "precision": 0, "emphasis": true },
+        { "name": "finance_cff", "label": "Finance Lease: CFF (Principal)", "formula": "lease_payment - lease_interest", "precision": 0 }
+      ],
+      "chart": { "sweep": "lease_interest", "series": ["finance_cfo", "finance_cff"], "xAxisLabel": "Interest Portion ($)", "yAxisLabel": "Cash Flow ($)", "samples": 21 }
+    }
+  }
+]

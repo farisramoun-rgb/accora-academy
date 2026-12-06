@@ -1,0 +1,143 @@
+[
+ {
+  "topicId": "cmw9m3d7800ioxj9n6syqlmo8",
+  "conceptIndex": 6,
+  "spec": {
+   "kind": "formula",
+   "title": "Post-Audit: Forecast Error and Realized Value",
+   "caption": "Compare actual project cash flow with the original projection. The post-audit turns the gap into accountability, learning, and a trigger for corrective action.",
+   "insight": "A post-audit compares actuals with projections to hold managers accountable, expose systematic forecasting bias, and intervene early when a project underperforms.",
+   "params": [
+    { "name": "projected_cf", "label": "Projected Annual Cash Flow", "min": 100000, "max": 2000000, "step": 50000, "default": 500000, "unit": "$" },
+    { "name": "actual_cf", "label": "Actual Annual Cash Flow", "min": 50000, "max": 2000000, "step": 50000, "default": 400000, "unit": "$" },
+    { "name": "years", "label": "Remaining Life", "min": 3, "max": 15, "step": 1, "default": 6, "unit": "years" },
+    { "name": "discount_rate", "label": "Discount Rate", "min": 5, "max": 15, "step": 0.5, "default": 10, "unit": "%" }
+   ],
+   "outputs": [
+    { "name": "forecast_error", "label": "Forecast Error", "formula": "(actual_cf - projected_cf) / projected_cf * 100", "precision": 1, "emphasis": true },
+    { "name": "realized_pv", "label": "Realized PV of Cash Flows", "formula": "actual_cf * (1 - pow(1 + discount_rate / 100, years)) / (discount_rate / 100)", "precision": 0 },
+    { "name": "projected_pv", "label": "Originally Projected PV", "formula": "projected_cf * (1 - pow(1 + discount_rate / 100, years)) / (discount_rate / 100)", "precision": 0 }
+   ],
+   "scenarios": [
+    { "label": "Overoptimistic forecast", "description": "Actual cash flow lands 20% below plan, a signal to examine whether the same bias recurs across the project pipeline.", "changes": [{ "name": "actual_cf", "value": 400000 }, { "name": "projected_cf", "value": 500000 }] },
+    { "label": "Delivered as promised", "description": "Actuals match the projection, so the post-audit confirms the forecasting process and the manager's assumptions.", "changes": [{ "name": "actual_cf", "value": 500000 }, { "name": "projected_cf", "value": 500000 }] },
+    { "label": "Underperforming, intervene", "description": "A large shortfall justifies corrective action, including abandoning or restructuring the project before more capital is sunk.", "changes": [{ "name": "actual_cf", "value": 180000 }, { "name": "projected_cf", "value": 600000 }] },
+    { "label": "Forecast was too conservative", "description": "Actuals exceed plan, which also matters: persistent conservatism distorts capital allocation just as optimism does.", "changes": [{ "name": "actual_cf", "value": 900000 }, { "name": "projected_cf", "value": 500000 }] }
+   ],
+   "chart": { "sweep": "actual_cf", "series": ["realized_pv", "projected_pv"], "xAxisLabel": "Actual Annual Cash Flow ($)", "yAxisLabel": "Present Value ($)" }
+  }
+ },
+ {
+  "topicId": "cmw9m3d7800ioxj9n6syqlmo8",
+  "conceptIndex": 7,
+  "spec": {
+   "kind": "scenario",
+   "title": "Risk-Adjusted Hurdle Rates vs. a Single WACC",
+   "caption": "A single company WACC applied to every project misprices risk. Compare a project's CAPM-based required return with the company WACC.",
+   "insight": "Using one discount rate for all projects over-invests in risky projects and under-invests in safe ones; capital allocation should use risk-adjusted hurdle rates.",
+   "params": [
+    { "name": "company_wacc", "label": "Company WACC", "min": 6, "max": 14, "step": 0.5, "default": 10, "unit": "%" },
+    { "name": "project_beta", "label": "Project Beta", "min": 0.5, "max": 2, "step": 0.05, "default": 1.2 },
+    { "name": "rf", "label": "Risk-Free Rate", "min": 2, "max": 8, "step": 0.25, "default": 4, "unit": "%" },
+    { "name": "market_return", "label": "Expected Market Return", "min": 6, "max": 14, "step": 0.25, "default": 10, "unit": "%" }
+   ],
+   "outputs": [
+    { "name": "capm_rate", "label": "Risk-Adjusted Required Return", "formula": "rf + project_beta * (market_return - rf)", "precision": 2, "emphasis": true },
+    { "name": "wacc_gap", "label": "Gap vs. Company WACC", "formula": "rf + project_beta * (market_return - rf) - company_wacc", "precision": 2 }
+   ],
+   "scenarios": [
+    { "label": "Safe replacement project", "description": "A low-beta replacement project deserves a rate below the company WACC; using WACC alone would reject value-creating projects.", "changes": [{ "name": "project_beta", "value": 0.6 }] },
+    { "label": "Average-risk project", "description": "A project with beta near 1 sits close to the company WACC, so the single-rate shortcut is roughly appropriate here.", "changes": [{ "name": "project_beta", "value": 1 }] },
+    { "label": "New-market expansion", "description": "A high-beta expansion should clear a higher hurdle; applying WACC would make it look too attractive and over-invest.", "changes": [{ "name": "project_beta", "value": 1.7 }] },
+    { "label": "Strategic R&D", "description": "The riskiest initiatives need the highest risk-adjusted rate, and strategic judgment must sit alongside the number.", "changes": [{ "name": "project_beta", "value": 2 }] }
+   ],
+   "chart": { "sweep": "project_beta", "series": ["capm_rate"], "xAxisLabel": "Project Beta", "yAxisLabel": "Required Return (%)" }
+  }
+ },
+ {
+  "topicId": "cmw9m3d7800ioxj9n6syqlmo8",
+  "conceptIndex": 8,
+  "spec": {
+   "kind": "formula",
+   "title": "Sunk Costs and Allocations That Kill Good Projects",
+   "caption": "A manager adds already-spent research and allocated overhead to the project cost. Watch a value-creating project flip to a negative NPV under the inflated cost.",
+   "insight": "Capital budgeting is the most heavily tested area of CMA Part 2; including sunk costs or allocated overhead inflates project cost and can reject an investment that actually creates value.",
+   "params": [
+    { "name": "pv_inflows", "label": "PV of Project Inflows", "min": 200000, "max": 6000000, "step": 50000, "default": 2500000, "unit": "$" },
+    { "name": "investment", "label": "Relevant Investment", "min": 100000, "max": 5000000, "step": 50000, "default": 2000000, "unit": "$" },
+    { "name": "sunk_cost", "label": "Sunk Cost Included", "min": 0, "max": 1000000, "step": 25000, "default": 300000, "unit": "$" },
+    { "name": "allocated_overhead", "label": "Allocated Overhead Included", "min": 0, "max": 500000, "step": 25000, "default": 100000, "unit": "$" }
+   ],
+   "outputs": [
+    { "name": "naive_npv", "label": "NPV Including Sunk and Allocated Costs", "formula": "pv_inflows - investment - sunk_cost - allocated_overhead", "precision": 0, "emphasis": true },
+    { "name": "correct_npv", "label": "Incremental NPV (Correct)", "formula": "pv_inflows - investment", "precision": 0, "emphasis": true },
+    { "name": "cost_bias", "label": "Cost Inflated by Irrelevant Items", "formula": "sunk_cost + allocated_overhead", "precision": 0 }
+   ],
+   "scenarios": [
+    { "label": "Good project rejected", "description": "The true incremental NPV is positive, but adding sunk and allocated costs makes the naive NPV negative and the project gets rejected.", "changes": [{ "name": "sunk_cost", "value": 500000 }, { "name": "allocated_overhead", "value": 250000 }] },
+    { "label": "Sunk research included", "description": "Completed market studies are already paid for; their cost cannot change by accepting or rejecting the project now.", "changes": [{ "name": "sunk_cost", "value": 800000 }, { "name": "allocated_overhead", "value": 0 }] },
+    { "label": "Allocated overhead included", "description": "A share of existing corporate overhead does not increase because of this project, so it is not an incremental cash flow.", "changes": [{ "name": "sunk_cost", "value": 0 }, { "name": "allocated_overhead", "value": 400000 }] },
+    { "label": "Clean incremental analysis", "description": "Strip out both irrelevant items and the project is correctly evaluated on its own incremental cash flows.", "changes": [{ "name": "sunk_cost", "value": 0 }, { "name": "allocated_overhead", "value": 0 }] }
+   ],
+   "chart": { "sweep": "sunk_cost", "series": ["naive_npv", "correct_npv"], "xAxisLabel": "Sunk Cost Included ($)", "yAxisLabel": "NPV ($)" }
+  }
+ },
+ {
+  "topicId": "cmw9m3d7800ioxj9n6syqlmo8",
+  "conceptIndex": 9,
+  "spec": {
+   "kind": "scenario",
+   "title": "How Capital Budgeting Connects Across the Syllabus",
+   "caption": "Capital budgeting sits on time value of money, cost of capital, and risk analysis. See how the discount rate and project life drive the same NPV calculation.",
+   "insight": "NPV is the hub: TVM supplies the discounting engine, WACC supplies the rate, risk analysis stress-tests the cash flows, and relevant-cost rules decide which flows belong in the model.",
+   "params": [
+    { "name": "discount_rate", "label": "Discount Rate (WACC)", "min": 5, "max": 15, "step": 0.5, "default": 10, "unit": "%" },
+    { "name": "annual_cf", "label": "Annual Cash Inflow", "min": 100000, "max": 2000000, "step": 50000, "default": 500000, "unit": "$" },
+    { "name": "years", "label": "Project Life", "min": 3, "max": 20, "step": 1, "default": 10, "unit": "years" },
+    { "name": "outlay", "label": "Initial Outlay", "min": 200000, "max": 5000000, "step": 50000, "default": 2500000, "unit": "$" }
+   ],
+   "outputs": [
+    { "name": "npv", "label": "Net Present Value", "formula": "annual_cf * (1 - pow(1 + discount_rate / 100, years)) / (discount_rate / 100) - outlay", "precision": 0, "emphasis": true },
+    { "name": "annuity_factor", "label": "Annuity Factor", "formula": "(1 - pow(1 + discount_rate / 100, years)) / (discount_rate / 100)", "precision": 3 },
+    { "name": "pv_inflows", "label": "PV of Inflows", "formula": "annual_cf * (1 - pow(1 + discount_rate / 100, years)) / (discount_rate / 100)", "precision": 0 }
+   ],
+   "scenarios": [
+    { "label": "TVM link: longer horizon", "description": "Extending the project life adds more discounted years, showing how the TVM machinery compounds the value of a steady cash flow.", "changes": [{ "name": "years", "value": 20 }] },
+    { "label": "WACC link: higher cost of capital", "description": "A higher WACC shrinks the annuity factor and can turn a positive NPV negative, which is why capital structure feeds capital budgeting.", "changes": [{ "name": "discount_rate", "value": 14 }] },
+    { "label": "Risk link: haircut the cash flows", "description": "Scenario and sensitivity analysis reduce the projected cash inflow to reflect downside risk before discounting.", "changes": [{ "name": "annual_cf", "value": 350000 }] },
+    { "label": "Real-option link: deferral", "description": "Waiting can reduce exposure but also delays inflows; the trade-off runs through the same present-value arithmetic.", "changes": [{ "name": "years", "value": 8 }, { "name": "annual_cf", "value": 450000 }] }
+   ],
+   "chart": { "sweep": "discount_rate", "series": ["npv", "pv_inflows"], "xAxisLabel": "Discount Rate (%)", "yAxisLabel": "$" }
+  }
+ },
+ {
+  "topicId": "cmw9m39p000hsxj9n048zax2s",
+  "conceptIndex": 0,
+  "spec": {
+   "kind": "formula",
+   "title": "Operating, Financial, and Combined Leverage",
+   "caption": "Contribution margin over EBIT gives operating leverage; EBIT over earnings before taxes gives financial leverage. Their product is total leverage.",
+   "insight": "DOL magnifies a sales change into EBIT, DFL magnifies an EBIT change into EPS, and DTL combines both, so fixed costs and fixed financing costs compound the volatility shareholders face.",
+   "params": [
+    { "name": "sales", "label": "Sales Revenue", "min": 100000, "max": 1000000, "step": 10000, "default": 500000, "unit": "$" },
+    { "name": "variable_pct", "label": "Variable Cost Ratio", "min": 20, "max": 60, "step": 1, "default": 40, "unit": "%" },
+    { "name": "fixed_costs", "label": "Fixed Operating Costs", "min": 10000, "max": 40000, "step": 1000, "default": 15000, "unit": "$" },
+    { "name": "interest", "label": "Interest Expense", "min": 0, "max": 20000, "step": 500, "default": 8000, "unit": "$" },
+    { "name": "tax_rate", "label": "Tax Rate", "min": 20, "max": 40, "step": 1, "default": 25, "unit": "%" },
+    { "name": "preferred_div", "label": "Preferred Dividends", "min": 0, "max": 10000, "step": 500, "default": 2000, "unit": "$" }
+   ],
+   "outputs": [
+    { "name": "dol", "label": "Degree of Operating Leverage", "formula": "(sales*(1-variable_pct/100))/max(sales*(1-variable_pct/100)-fixed_costs,1000)", "precision": 2, "emphasis": true },
+    { "name": "dfl", "label": "Degree of Financial Leverage", "formula": "max(sales*(1-variable_pct/100)-fixed_costs,1000)/max(sales*(1-variable_pct/100)-fixed_costs-interest-preferred_div/(1-tax_rate/100),1000)", "precision": 2, "emphasis": true },
+    { "name": "dtl", "label": "Degree of Total Leverage", "formula": "dol*dfl", "precision": 2 }
+   ],
+   "scenarios": [
+    { "label": "High operating leverage (software)", "description": "High fixed costs and low variable costs make EBIT swing sharply with sales, so DOL is high.", "changes": [{ "name": "sales", "value": 800000 }, { "name": "variable_pct", "value": 25 }, { "name": "fixed_costs", "value": 35000 }] },
+    { "label": "Low operating leverage (consulting)", "description": "Most costs vary with people and projects, so contribution margin and EBIT move together and DOL stays near 1.", "changes": [{ "name": "sales", "value": 300000 }, { "name": "variable_pct", "value": 55 }, { "name": "fixed_costs", "value": 12000 }] },
+    { "label": "Add financial leverage", "description": "Interest and preferred dividends sit below EBIT, so DFL rises even though operating leverage is unchanged, compounding the effect on EPS.", "changes": [{ "name": "interest", "value": 18000 }, { "name": "preferred_div", "value": 6000 }] },
+    { "label": "Unlevered firm", "description": "With no interest or preferred dividends, DFL is 1 and total leverage equals operating leverage alone.", "changes": [{ "name": "interest", "value": 0 }, { "name": "preferred_div", "value": 0 }] }
+   ],
+   "chart": { "sweep": "sales", "series": ["dol", "dfl", "dtl"], "xAxisLabel": "Sales Revenue ($)", "yAxisLabel": "Leverage Multiple" }
+  }
+ }
+]

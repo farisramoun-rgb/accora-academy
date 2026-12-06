@@ -1,0 +1,128 @@
+[
+ {
+  "topicId": "cmv0a2x9i00ao13ik48x61xvm",
+  "conceptIndex": 1,
+  "spec": {
+   "kind": "scenario",
+   "title": "The 17 COSO Principles: Present and Functioning",
+   "caption": "Score the tone at the top, how well the 17 principles are designed, and how well they operate. See why a good speech cannot rescue overridden controls.",
+   "insight": "COSO is principles-based: all 17 principles must be present and functioning, so a strong tone at the top cannot offset a control that management simply overrides.",
+   "params": [
+    { "name": "tone", "label": "Tone at the Top", "min": 0, "max": 100, "step": 5, "default": 80 },
+    { "name": "design", "label": "Principles Designed (17)", "min": 0, "max": 100, "step": 5, "default": 75 },
+    { "name": "operating", "label": "Principles Operating", "min": 0, "max": 100, "step": 5, "default": 70 }
+   ],
+   "outputs": [
+    { "name": "principles_present", "label": "Principles Present and Functioning", "formula": "round(17 * min(design, operating) / 100)", "precision": 0, "emphasis": true },
+    { "name": "effective_score", "label": "Effective Control Score", "formula": "min(tone, (design + operating) / 2)", "precision": 0 }
+   ],
+   "scenarios": [
+    { "label": "Great speech, controls overridden", "description": "The CEO talks ethics constantly but bypasses IT access controls to read a subordinate's email. Tone is high; operating effectiveness is low.", "changes": [{ "name": "tone", "value": 95 }, { "name": "design", "value": 85 }, { "name": "operating", "value": 20 }] },
+    { "label": "Designed but not operating", "description": "Policies and procedures exist on paper, yet nobody follows them in practice. The principles are present but not functioning.", "changes": [{ "name": "tone", "value": 70 }, { "name": "design", "value": 90 }, { "name": "operating", "value": 25 }] },
+    { "label": "Balanced control culture", "description": "Leadership models ethics, the principles are well designed, and they operate as written.", "changes": [{ "name": "tone", "value": 85 }, { "name": "design", "value": 85 }, { "name": "operating", "value": 85 }] },
+    { "label": "Weak tone, strong procedures", "description": "Procedures are thorough, but leadership's behavior signals that rules are optional, eroding the environment that makes them work.", "changes": [{ "name": "tone", "value": 20 }, { "name": "design", "value": 85 }, { "name": "operating", "value": 75 }] }
+   ],
+   "chart": { "sweep": "operating", "series": ["principles_present", "effective_score"], "xAxisLabel": "Principles Operating (%)", "yAxisLabel": "Score" }
+  }
+ },
+ {
+  "topicId": "cmv0a2x9i00ao13ik48x61xvm",
+  "conceptIndex": 2,
+  "spec": {
+   "kind": "scenario",
+   "title": "Using COSO: Audit, SOX, and Acquisition Gap Analysis",
+   "caption": "A common framework lets auditors, regulators, and acquirers evaluate controls the same way. See how coverage and documentation drive assessment readiness.",
+   "insight": "COSO gives one language for systematic auditing, acquisition gap analysis, and SOX compliance, so weak or undocumented areas surface quickly as assessable gaps.",
+   "params": [
+    { "name": "coverage", "label": "Framework Coverage", "min": 0, "max": 100, "step": 5, "default": 70 },
+    { "name": "documentation", "label": "Documentation Quality", "min": 0, "max": 100, "step": 5, "default": 65 },
+    { "name": "monitoring", "label": "Ongoing Monitoring", "min": 0, "max": 100, "step": 5, "default": 60 }
+   ],
+   "outputs": [
+    { "name": "readiness", "label": "Assessment Readiness", "formula": "coverage * 0.5 + documentation * 0.3 + monitoring * 0.2", "precision": 0, "emphasis": true },
+    { "name": "gap_exposure", "label": "Unassessed Gap Exposure", "formula": "100 - (coverage * 0.5 + documentation * 0.3 + monitoring * 0.2)", "precision": 0 }
+   ],
+   "scenarios": [
+    { "label": "Acquisition due diligence", "description": "An acquirer maps the target against COSO and finds whole components undocumented, turning the gap analysis into a integration work plan.", "changes": [{ "name": "coverage", "value": 45 }, { "name": "documentation", "value": 35 }, { "name": "monitoring", "value": 40 }] },
+    { "label": "SOX 404 assessment", "description": "Management uses a recognized framework to assess internal control over financial reporting, with strong coverage and evidence.", "changes": [{ "name": "coverage", "value": 90 }, { "name": "documentation", "value": 85 }, { "name": "monitoring", "value": 80 }] },
+    { "label": "External audit reliance", "description": "The external auditor can rely on documented, monitored controls instead of re-performing everything, which lowers audit effort.", "changes": [{ "name": "coverage", "value": 85 }, { "name": "documentation", "value": 90 }, { "name": "monitoring", "value": 85 }] },
+    { "label": "Controls exist but are undocumented", "description": "People follow informal routines, yet there is no evidence trail. The framework coverage is there, but readiness stays low.", "changes": [{ "name": "coverage", "value": 85 }, { "name": "documentation", "value": 20 }, { "name": "monitoring", "value": 55 }] }
+   ],
+   "chart": { "sweep": "coverage", "series": ["readiness", "gap_exposure"], "xAxisLabel": "Framework Coverage (%)", "yAxisLabel": "Score (0-100)" }
+  }
+ },
+ {
+  "topicId": "cmv0a2x9i00ao13ik48x61xvm",
+  "conceptIndex": 3,
+  "spec": {
+   "kind": "scenario",
+   "title": "Why Culture Beats Software Controls Alone",
+   "caption": "A company can buy excellent software controls yet still be fraud-prone if the control environment is toxic. Vary culture, automation, and pressure to see the exposure.",
+   "insight": "Management accountants are the first line of defense: a company that focuses entirely on software controls while ignoring a toxic culture is incubating the conditions for fraud.",
+   "params": [
+    { "name": "culture_health", "label": "Culture Health", "min": 0, "max": 100, "step": 5, "default": 55 },
+    { "name": "software_controls", "label": "Software Controls Strength", "min": 0, "max": 100, "step": 5, "default": 80 },
+    { "name": "incentive_pressure", "label": "Incentive Pressure", "min": 0, "max": 100, "step": 5, "default": 60 }
+   ],
+   "outputs": [
+    { "name": "fraud_exposure", "label": "Fraud Exposure Index", "formula": "(100 - culture_health) * 0.5 + incentive_pressure * 0.3 + (100 - software_controls) * 0.2", "precision": 0, "emphasis": true },
+    { "name": "culture_weight", "label": "Culture's Share of Exposure", "formula": "(100 - culture_health) * 0.5", "precision": 0 }
+   ],
+   "scenarios": [
+    { "label": "Toxic culture, excellent software", "description": "Automated controls are state of the art, but leaders reward results at any cost. Software cannot stop a determined override.", "changes": [{ "name": "culture_health", "value": 15 }, { "name": "software_controls", "value": 95 }, { "name": "incentive_pressure", "value": 85 }] },
+    { "label": "Healthy culture, basic controls", "description": "People do the right thing and escalate problems; modest automation is enough because the environment supports it.", "changes": [{ "name": "culture_health", "value": 90 }, { "name": "software_controls", "value": 55 }, { "name": "incentive_pressure", "value": 25 }] },
+    { "label": "Weak IT general controls", "description": "Culture is adequate, but access rights and change management are loose, leaving systems open to error and manipulation.", "changes": [{ "name": "culture_health", "value": 65 }, { "name": "software_controls", "value": 20 }, { "name": "incentive_pressure", "value": 45 }] },
+    { "label": "High pressure, weak culture", "description": "Aggressive targets meet a culture that tolerates shortcuts, the classic fraud-triangle incubator.", "changes": [{ "name": "culture_health", "value": 25 }, { "name": "software_controls", "value": 60 }, { "name": "incentive_pressure", "value": 95 }] }
+   ],
+   "chart": { "sweep": "culture_health", "series": ["fraud_exposure", "culture_weight"], "xAxisLabel": "Culture Health (0-100)", "yAxisLabel": "Exposure Index" }
+  }
+ },
+ {
+  "topicId": "cmv0a2x9i00ao13ik48x61xvm",
+  "conceptIndex": 4,
+  "spec": {
+   "kind": "scenario",
+   "title": "COSO Linkages: Governance, Fraud, and IT Controls",
+   "caption": "COSO does not stand alone. The board owns the control environment, weak monitoring feeds fraud, and IT general controls sit inside control activities.",
+   "insight": "The control environment links to corporate governance, weak environment and monitoring link to fraud prevention, and technology controls are a subset of control activities and information.",
+   "params": [
+    { "name": "governance", "label": "Board Governance Strength", "min": 0, "max": 100, "step": 5, "default": 70 },
+    { "name": "fraud_controls", "label": "Fraud Prevention Controls", "min": 0, "max": 100, "step": 5, "default": 65 },
+    { "name": "itgc", "label": "IT General Controls", "min": 0, "max": 100, "step": 5, "default": 75 }
+   ],
+   "outputs": [
+    { "name": "integrated_score", "label": "Integrated Control Score", "formula": "governance * 0.4 + fraud_controls * 0.3 + itgc * 0.3", "precision": 0, "emphasis": true },
+    { "name": "weakest_link", "label": "Weakest Link", "formula": "min(governance, fraud_controls, itgc)", "precision": 0 }
+   ],
+   "scenarios": [
+    { "label": "Strong board, weak ITGC", "description": "The board sets a strong tone and fraud controls are sound, but weak access and change controls undermine the technology side.", "changes": [{ "name": "governance", "value": 90 }, { "name": "fraud_controls", "value": 80 }, { "name": "itgc", "value": 25 }] },
+    { "label": "Fraud prevention gap", "description": "Governance and IT are reasonable, but hotlines, segregation, and monitoring of fraud risk are missing, feeding the fraud triangle.", "changes": [{ "name": "governance", "value": 75 }, { "name": "fraud_controls", "value": 20 }, { "name": "itgc", "value": 80 }] },
+    { "label": "Board asleep at the wheel", "description": "IT and fraud procedures function, yet the board does not oversee management, so the control environment at the top is hollow.", "changes": [{ "name": "governance", "value": 20 }, { "name": "fraud_controls", "value": 75 }, { "name": "itgc", "value": 85 }] },
+    { "label": "Mature and integrated", "description": "Governance, fraud prevention, and IT general controls reinforce one another across the COSO components.", "changes": [{ "name": "governance", "value": 85 }, { "name": "fraud_controls", "value": 85 }, { "name": "itgc", "value": 85 }] }
+   ],
+   "chart": { "sweep": "itgc", "series": ["integrated_score", "weakest_link"], "xAxisLabel": "IT General Controls (0-100)", "yAxisLabel": "Score" }
+  }
+ },
+ {
+  "topicId": "cmv0a2slf009g13ik9cptkodu",
+  "conceptIndex": 0,
+  "spec": {
+   "kind": "formula",
+   "title": "The Four Capacity Levels and the Overhead Rate",
+   "caption": "Start from theoretical capacity, remove unavoidable interruptions to get practical capacity, and see how the chosen denominator sets the fixed overhead rate.",
+   "insight": "Fixed overhead per unit depends entirely on the capacity denominator; practical capacity strips out unavoidable downtime and the CMA prefers it for setting overhead rates.",
+   "params": [
+    { "name": "theoretical_units", "label": "Theoretical Capacity", "min": 10000, "max": 100000, "step": 1000, "default": 50000, "unit": "units" },
+    { "name": "unavoidable_pct", "label": "Unavoidable Interruptions", "min": 5, "max": 30, "step": 1, "default": 15, "unit": "%" },
+    { "name": "fixed_overhead", "label": "Fixed Manufacturing Overhead", "min": 100000, "max": 2000000, "step": 10000, "default": 600000, "unit": "$" },
+    { "name": "master_budget_units", "label": "Master-Budget Capacity", "min": 5000, "max": 90000, "step": 1000, "default": 35000, "unit": "units" }
+   ],
+   "outputs": [
+    { "name": "practical_units", "label": "Practical Capacity", "formula": "theoretical_units * (1 - unavoidable_pct / 100)", "precision": 0, "emphasis": true },
+    { "name": "rate_practical", "label": "Overhead Rate at Practical Capacity", "formula": "fixed_overhead / (theoretical_units * (1 - unavoidable_pct / 100))", "precision": 2 },
+    { "name": "rate_master", "label": "Overhead Rate at Master Budget", "formula": "fixed_overhead / master_budget_units", "precision": 2 }
+   ],
+   "chart": { "sweep": "master_budget_units", "series": ["rate_master", "rate_practical"], "xAxisLabel": "Master-Budget Units", "yAxisLabel": "Fixed Overhead per Unit ($)" }
+  }
+ }
+]

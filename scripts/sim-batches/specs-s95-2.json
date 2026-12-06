@@ -1,0 +1,143 @@
+[
+  {
+    "topicId": "cmw9m3r0200m4xj9nnjltsrt3",
+    "conceptIndex": 0,
+    "spec": {
+      "kind": "scenario",
+      "title": "The Learning Curve Principle: Lower Rate, Faster Learning",
+      "caption": "Each doubling drops cumulative average time to the learning rate. Compare an 80%, 85% and 90% curve over three doublings (1 to 8 units) from a 100-hour first unit.",
+      "insight": "A lower learning rate means faster learning: 80% cuts average time by 20% per doubling, 90% by only 10%. The 80% curve is steeper, with greater efficiency gains per doubling.",
+      "params": [
+        { "name": "first_hours", "label": "Time for First Unit", "min": 10, "max": 500, "step": 10, "default": 100, "unit": "hours" },
+        { "name": "learning_rate_pct", "label": "Learning Rate", "min": 70, "max": 95, "step": 5, "default": 80, "unit": "%" },
+        { "name": "doublings", "label": "Number of Doublings", "min": 0, "max": 6, "step": 1, "default": 3, "unit": "doublings" }
+      ],
+      "outputs": [
+        { "name": "cum_avg_time", "label": "Cumulative Average Time per Unit", "formula": "first_hours * pow(learning_rate_pct / 100, doublings)", "precision": 1, "emphasis": true },
+        { "name": "cum_units", "label": "Cumulative Units", "formula": "pow(2, doublings)", "precision": 0 },
+        { "name": "total_time", "label": "Total Time for All Units", "formula": "cum_avg_time * cum_units", "precision": 1 }
+      ],
+      "scenarios": [
+        { "label": "80% curve (steep)", "description": "Each doubling cuts average time to 80%: 100 to 80 to 64 to 51.2 hours at 8 units. Fastest learning of the three.", "changes": [{ "name": "learning_rate_pct", "value": 80 }, { "name": "doublings", "value": 3 }] },
+        { "label": "85% curve", "description": "Each doubling cuts average time to 85%, a 15% improvement per doubling. Slower learning than the 80% curve.", "changes": [{ "name": "learning_rate_pct", "value": 85 }, { "name": "doublings", "value": 3 }] },
+        { "label": "90% curve (shallow)", "description": "Each doubling cuts average time to 90%, only a 10% improvement per doubling. Least efficiency gain per doubling.", "changes": [{ "name": "learning_rate_pct", "value": 90 }, { "name": "doublings", "value": 3 }] }
+      ],
+      "chart": { "sweep": "learning_rate_pct", "series": ["cum_avg_time"], "xAxisLabel": "Learning Rate (%)", "yAxisLabel": "Avg Time per Unit (hours)", "samples": 11 }
+    }
+  },
+  {
+    "topicId": "cmw9m3r0200m4xj9nnjltsrt3",
+    "conceptIndex": 1,
+    "spec": {
+      "kind": "scenario",
+      "title": "Two Learning Curve Models and the Plateau Trap",
+      "caption": "First identify what the percentage applies to: cumulative average time, or the time for the last unit. Then check whether the curve has already plateaued on a mature product.",
+      "insight": "Confusing the cumulative average-time model with the incremental unit-time model is the most common learning curve error. If unspecified, the CMA typically assumes cumulative average-time, and applying a curve to a plateaued mature product understates hours.",
+      "params": [
+        { "name": "first_hours", "label": "Time for First Unit", "min": 10, "max": 500, "step": 10, "default": 100, "unit": "hours" },
+        { "name": "cum_units", "label": "Cumulative Units Produced", "min": 1, "max": 128, "step": 1, "default": 8, "unit": "units" },
+        { "name": "exponent_mag", "label": "Learning Exponent Magnitude (|b|)", "min": 0.05, "max": 0.6, "step": 0.01, "default": 0.3219 },
+        { "name": "plateau_hours", "label": "Plateau Minimum Time", "min": 10, "max": 100, "step": 5, "default": 51, "unit": "hours" }
+      ],
+      "outputs": [
+        { "name": "cum_avg_time", "label": "Cumulative Average Time per Unit", "formula": "first_hours * pow(cum_units, 0 - exponent_mag)", "precision": 1, "emphasis": true },
+        { "name": "last_unit_time", "label": "Time for the Last Unit", "formula": "first_hours * pow(cum_units, 0 - exponent_mag)", "precision": 1, "emphasis": true },
+        { "name": "plateau_time", "label": "Time With Plateau Floor Applied", "formula": "max(plateau_hours, cum_avg_time)", "precision": 1 }
+      ],
+      "scenarios": [
+        { "label": "Cumulative average wording", "description": "80% applies to the cumulative average: at 8 units the average is about 51.2 hours if the first unit took 100. Total = average x 8.", "changes": [{ "name": "cum_units", "value": 8 }, { "name": "plateau_hours", "value": 10 }] },
+        { "label": "Incremental last-unit wording", "description": "80% applies to the time for the most recent unit. Each individual unit gets faster, but the cumulative average falls more slowly; total time is not last-unit time x units.", "changes": [{ "name": "cum_units", "value": 8 }, { "name": "plateau_hours", "value": 10 }] },
+        { "label": "Mature product at plateau", "description": "Workers have reached maximum efficiency after years of production. Raise the plateau floor: further volume no longer reduces hours, so the unadjusted curve understates time.", "changes": [{ "name": "cum_units", "value": 64 }, { "name": "plateau_hours", "value": 45 }] }
+      ],
+      "chart": { "sweep": "cum_units", "series": ["cum_avg_time", "plateau_time"], "xAxisLabel": "Cumulative Units", "yAxisLabel": "Hours per Unit", "samples": 24 }
+    }
+  },
+  {
+    "topicId": "cmw9m3r0200m4xj9nnjltsrt3",
+    "conceptIndex": 2,
+    "spec": {
+      "kind": "formula",
+      "title": "The Learning Curve Formula Y = a x X^b",
+      "caption": "Y is cumulative average time (cumulative model) or time for the Xth unit (incremental model). The exponent b = log(learning rate)/log(2) is always negative; here you set its magnitude directly.",
+      "insight": "Because b is negative, time falls as cumulative production X rises. Common magnitudes: 80% gives b = -0.3219, 85% gives -0.2345, 90% gives -0.1520, and 70% gives -0.5146.",
+      "params": [
+        { "name": "first_hours", "label": "a: Time for First Unit", "min": 10, "max": 500, "step": 10, "default": 100, "unit": "hours" },
+        { "name": "cum_units", "label": "X: Cumulative Units", "min": 1, "max": 128, "step": 1, "default": 8, "unit": "units" },
+        { "name": "exponent_mag", "label": "Exponent Magnitude (|b|)", "min": 0.05, "max": 0.6, "step": 0.01, "default": 0.3219 }
+      ],
+      "outputs": [
+        { "name": "y_time", "label": "Y: Time per Formula", "formula": "first_hours * pow(cum_units, 0 - exponent_mag)", "precision": 1, "emphasis": true },
+        { "name": "total_if_cumavg", "label": "Total If Cumulative Average Model", "formula": "y_time * cum_units", "precision": 1 }
+      ],
+      "chart": { "sweep": "cum_units", "series": ["y_time"], "xAxisLabel": "Cumulative Units X", "yAxisLabel": "Y (hours)", "samples": 24 }
+    }
+  },
+  {
+    "topicId": "cmw9m3r0200m4xj9nnjltsrt3",
+    "conceptIndex": 3,
+    "spec": {
+      "kind": "formula",
+      "title": "The Doubling Table Method",
+      "caption": "Build the table at each doubling: 100, 160, 256, 409.6 hours total at 1, 2, 4, 8 units on an 80% curve. The second unit alone took 160 - 100 = 60 hours.",
+      "insight": "On an exam, tabulate cumulative average time and total time at each doubling. To cost any batch, subtract the total at the start of the batch from the total at its end.",
+      "params": [
+        { "name": "first_hours", "label": "Time for First Unit", "min": 10, "max": 500, "step": 10, "default": 100, "unit": "hours" },
+        { "name": "learning_rate_pct", "label": "Learning Rate", "min": 70, "max": 95, "step": 5, "default": 80, "unit": "%" },
+        { "name": "doublings", "label": "Number of Doublings", "min": 1, "max": 6, "step": 1, "default": 3, "unit": "doublings" }
+      ],
+      "outputs": [
+        { "name": "cum_avg_time", "label": "Cumulative Avg Time per Unit", "formula": "first_hours * pow(learning_rate_pct / 100, doublings)", "precision": 1, "emphasis": true },
+        { "name": "total_time", "label": "Total Time (Cumulative)", "formula": "cum_avg_time * pow(2, doublings)", "precision": 1, "emphasis": true },
+        { "name": "block_time", "label": "Time for Last Doubling Block", "formula": "total_time - first_hours * pow(learning_rate_pct / 100, doublings - 1) * pow(2, doublings - 1)", "precision": 1 }
+      ],
+      "chart": { "sweep": "doublings", "series": ["cum_avg_time"], "xAxisLabel": "Doublings", "yAxisLabel": "Avg Time per Unit (hours)", "samples": 11 }
+    }
+  },
+  {
+    "topicId": "cmw9m3r0200m4xj9nnjltsrt3",
+    "conceptIndex": 4,
+    "spec": {
+      "kind": "formula",
+      "title": "Managerial Uses of Learning Curves",
+      "caption": "One curve serves contract bidding, labor planning, cost estimation and performance evaluation. Vary cumulative volume to see forecast labor hours and cost fall as workers learn.",
+      "insight": "Underestimating early-unit cost leads to contract losses and overestimating loses bids. Comparing actual hours with the learning-curve prediction reveals efficiency gains or problems.",
+      "params": [
+        { "name": "first_hours", "label": "Time for First Unit", "min": 10, "max": 500, "step": 10, "default": 100, "unit": "hours" },
+        { "name": "cum_units", "label": "Cumulative Units Planned", "min": 1, "max": 64, "step": 1, "default": 16, "unit": "units" },
+        { "name": "exponent_mag", "label": "Learning Exponent Magnitude (|b|)", "min": 0.05, "max": 0.6, "step": 0.01, "default": 0.3219 },
+        { "name": "wage_rate", "label": "Direct Labor Wage Rate", "min": 5, "max": 100, "step": 1, "default": 30, "unit": "$/hr" }
+      ],
+      "outputs": [
+        { "name": "cum_avg_hours", "label": "Forecast Cumulative Avg Hours per Unit", "formula": "first_hours * pow(cum_units, 0 - exponent_mag)", "precision": 1, "emphasis": true },
+        { "name": "labor_cost_per_unit", "label": "Forecast Labor Cost per Unit", "formula": "cum_avg_hours * wage_rate", "precision": 0, "emphasis": true },
+        { "name": "total_labor_cost", "label": "Forecast Total Labor Cost", "formula": "labor_cost_per_unit * cum_units", "precision": 0 }
+      ],
+      "chart": { "sweep": "cum_units", "series": ["cum_avg_hours"], "xAxisLabel": "Cumulative Units", "yAxisLabel": "Avg Hours per Unit", "samples": 24 }
+    }
+  },
+  {
+    "topicId": "cmw9m3r0200m4xj9nnjltsrt3",
+    "conceptIndex": 5,
+    "spec": {
+      "kind": "scenario",
+      "title": "Why the CMA Tests Learning Curves: Avoiding the Model Trap",
+      "caption": "Practice translating exam wording into the doubling table. The numbers are simple; naming what the percentage applies to is the tested skill.",
+      "insight": "Learning curve analysis appears on virtually every CMA Part 2 exam. A candidate who confuses cumulative average time with incremental unit time will fail every learning curve question.",
+      "params": [
+        { "name": "first_hours", "label": "Time for First Unit", "min": 10, "max": 500, "step": 10, "default": 100, "unit": "hours" },
+        { "name": "cum_units", "label": "Cumulative Units Produced", "min": 1, "max": 64, "step": 1, "default": 8, "unit": "units" },
+        { "name": "exponent_mag", "label": "Learning Exponent Magnitude (|b|)", "min": 0.05, "max": 0.6, "step": 0.01, "default": 0.3219 }
+      ],
+      "outputs": [
+        { "name": "cum_avg_time", "label": "Cumulative Average Time per Unit", "formula": "first_hours * pow(cum_units, 0 - exponent_mag)", "precision": 1, "emphasis": true },
+        { "name": "total_time", "label": "Total Time (Cumulative Model)", "formula": "cum_avg_time * cum_units", "precision": 1 }
+      ],
+      "scenarios": [
+        { "label": "Trap: mixing up the models", "description": "The prompt says the last unit gets 20% faster per doubling, but you apply 80% to the cumulative average and multiply by all units. Every downstream figure is wrong.", "changes": [{ "name": "cum_units", "value": 8 }] },
+        { "label": "Disciplined: doubling table first", "description": "Write 1, 2, 4, 8 units with average time 100, 80, 64, 51.2 hours and totals 100, 160, 256, 409.6. Then subtract totals for any batch such as units 5-8.", "changes": [{ "name": "cum_units", "value": 8 }] },
+        { "label": "Unspecified model", "description": "The prompt just says an 80% learning curve. The CMA typically assumes the cumulative average-time model unless wording says otherwise.", "changes": [{ "name": "cum_units", "value": 4 }] }
+      ],
+      "chart": { "sweep": "cum_units", "series": ["cum_avg_time"], "xAxisLabel": "Cumulative Units", "yAxisLabel": "Avg Time per Unit (hours)", "samples": 24 }
+    }
+  }
+]

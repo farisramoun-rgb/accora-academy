@@ -1,0 +1,311 @@
+﻿3.5 Short-Term Financing
+━━━━━━━━━━━━━━━━━━━━━━
+🟢 Learning Objective
+By the end of this topic, you will be able to:
+Differentiate between unsecured and secured short-term financing sources, including regular lines of credit, revolving credit agreements, commercial paper, and receivables financing.
+Calculate the true effective annual cost of short-term bank loans, adjusting for the impact of compensating balances, commitment fees, and discount interest.
+Evaluate the mechanics, costs, and strategic eligibility requirements for issuing commercial paper versus borrowing from a commercial bank.
+Distinguish between the pledging (assignment) and factoring of accounts receivable, including the critical accounting and risk implications of "with recourse" versus "without recourse" factoring.
+Recognize high-frequency CMA exam traps involving the miscalculation of effective interest rates when usable funds are restricted, and the misclassification of factoring arrangements.
+Duration: 18 minutes | Difficulty: [Medium]
+━━━━━━━━━━━━━━━━━━━━━━
+🟡 Concept Explanation
+What is this topic and why does it matter?
+You already know from Topic 3.3 that working capital management requires balancing liquidity and profitability. But what happens when a company faces a temporary, seasonal cash shortfall—like needing to build up inventory for the holiday season before the cash from sales actually rolls in?
+Short-term financing provides the bridge. It is the tactical use of liabilities with maturities of one year or less to fund temporary working capital needs. Choosing the wrong source, or misunderstanding the true cost of the financing, can quietly destroy a company's profit margins through excessive interest expenses.
+💡 Analogy: The Financial UmbrellaThink of a company's cash flow cycle like the weather. Most of the year, it's sunny (cash inflows match outflows). But during peak season, a temporary rainstorm hits (massive inventory purchases before sales are collected).
+Short-term financing is a temporary umbrella. You use it to stay dry during the storm, and you fold it up (pay it off) when the sun comes back out (cash is collected). You wouldn't build a permanent, expensive roof (issue 10-year bonds) just to handle a two-month seasonal rainstorm.
+Deep Dive: Unsecured Short-Term Financing
+Unsecured financing relies on the general creditworthiness of the borrower, without pledging specific assets as collateral.
+1. Lines of Credit
+Regular (Informal) Line of Credit: A non-binding arrangement between a bank and a borrower. The bank may lend up to a specified limit, but retains the right to revoke the line at any time if the borrower's financial condition deteriorates. No commitment fees are charged.
+Revolving Credit Agreement: A formal, legally binding commitment by the bank to lend up to a specified limit for a set period (e.g., 2-3 years). Because the bank must keep capital reserved for the borrower, the bank charges a commitment fee (e.g., 0.5%) on the unused portion of the credit line.
+2. Commercial Paper Commercial paper consists of unsecured, short-term promissory notes issued exclusively by large, blue-chip corporations with pristine credit ratings.
+Mechanics: It is sold at a discount to face value and matures in 270 days or less (to avoid SEC registration requirements).
+Cost: It is typically cheaper than bank loans because it bypasses bank intermediation. However, it is only available to the financial elite; small or mid-sized firms cannot access this market.
+Deep Dive: Secured Short-Term Financing
+When a company's credit isn't strong enough for unsecured borrowing, it must pledge current assets (Receivables or Inventory) as collateral.
+1. Accounts Receivable Financing (Pledging/Assignment) The company borrows money from a bank and uses its Accounts Receivable as collateral. The company retains ownership of the receivables, continues to collect cash from customers, and bears the risk of bad debts.
+2. Factoring Factoring is the outright sale of accounts receivable to a third-party financial institution (the factor). The factor takes over the credit checking, collection process, and (depending on the terms) the risk of non-payment.
+With Recourse: The selling company retains the risk of bad debt. If the customer defaults, the company must buy the receivable back from the factor. (Treated as a secured borrowing).
+Without Recourse: The factor assumes the risk of bad debt. The factor charges a higher commission to compensate for this risk. (Treated as a true sale of assets).
+🎯 Exam Trap: The "Stated Rate vs. Effective Rate" IllusionThe CMA exam will state that a bank offers a loan at a "10% stated annual interest rate." Your instinct is to say the cost of the loan is 10%. Wrong. If the bank requires a compensating balance, or if the interest is deducted in advance (discount basis), the usable funds are less than the face value of the loan. Dividing the interest by a smaller usable fund amount results in an effective rate that is significantly higher than the stated 10%.
+From a Managerial Decision-Making Perspective:
+Cost vs. Accessibility: Commercial paper is the cheapest source but the hardest to access. Factoring is the most accessible for struggling firms but the most expensive.
+Balance Sheet Management: Factoring without recourse removes receivables from the balance sheet, artificially boosting the Accounts Receivable Turnover ratio and improving liquidity metrics, which is highly attractive to management prior to reporting periods.
+Flexibility: Revolving credit agreements provide guaranteed liquidity for strategic agility, even if the commitment fee eats into margins.
+━━━━━━━━━━━━━━━━━━━━━━
+🔵 Core Framework / Formula / Logic
+Short-Term Financing Sources Matrix
+Source
+Security
+Availability
+Key Characteristic
+Regular Line of Credit
+Unsecured
+Medium
+Informal, non-binding. Bank can revoke at will. No commitment fee.
+Revolving Credit
+Unsecured
+Medium
+Formal, binding commitment. Bank charges a commitment fee on unused funds.
+Commercial Paper
+Unsecured
+Low (Elite firms only)
+Sold at a discount. Maturity < 270 days. Cheaper than bank loans.
+AR Pledging
+Secured
+High
+AR used as collateral. Borrower retains risk and collection duties.
+Factoring
+Secured/Sale
+High
+AR sold to a factor. Factor handles collections. Can be with/without recourse.
+Effective Interest Rate Formulas (The "Usable Funds" Concept)
+The fundamental rule of short-term debt: Effective Rate = Total Dollar Interest / Usable Funds Available to the Borrower
+Loan Structure
+Formula for Effective Rate
+Why?
+Standard Loan (Interest paid at maturity)
+Interest / Principal
+Borrower gets to use 100% of the principal.
+Compensating Balance (Interest paid at maturity)
+Interest / (Principal - Compensating Balance)
+The borrower must leave a % in a non-interest-bearing account, reducing usable cash.
+Discount Interest (Interest deducted in advance)
+Interest / (Principal - Interest)
+The bank takes the interest off the top, so the borrower never actually touches that cash.
+Discount + Compensating Balance
+Interest / (Principal - Interest - Compensating Balance)
+Both the interest and the reserve are deducted from the usable funds.
+Note: If the loan is for less than a year, annualize the rate by multiplying by (365 / Days of Loan).
+Factoring Mechanics & Cost Calculation
+When a company factors $100,000 of receivables, the cash they actually receive is reduced by three things:
+Factoring Commission: A flat fee (e.g., 2%) for credit checking and collection services.
+Factor's Reserve: A percentage (e.g., 10%) withheld to cover potential sales returns and allowances.
+Interest: Charged only on the actual cash advanced to the company, for the days until the receivables mature.
+Cash Advanced = Gross Receivables - Commission - Reserve
+Diagnostic Reasoning Table: Financing Patterns
+Observation
+Interpretation
+Action/Implication
+Company pays a 0.5% fee on $5M of unused credit.
+The company has a formal Revolving Credit Agreement.
+The fee is the cost of guaranteed liquidity (insurance against cash crunches).
+A mid-sized manufacturer tries to issue commercial paper.
+Strategic mismatch.
+Commercial paper markets are closed to firms without top-tier credit ratings. They must use bank lines.
+Company factors AR without recourse right before year-end.
+Earnings management / Window dressing.
+Management is artificially boosting the AR Turnover ratio and removing bad debt risk from the balance sheet.
+Memory Aid: "U-C-F" (The Cost Adjusters) When calculating the true cost of a loan, subtract these from the Principal to find the Usable Funds:
+Unused balances (Compensating balances)
+Commissions (Factoring fees and reserves)
+Front-loaded interest (Discount interest deducted in advance)
+Exam Logic Shortcuts:
+If a question mentions a "compensating balance," the effective interest rate is always higher than the stated rate.
+If a question mentions "discount interest" or "interest deducted in advance," the effective rate is always higher than the stated rate.
+If a question asks about "without recourse" factoring, the factor bears the risk of customer default.
+If a question asks about a "commitment fee," it applies only to the unused portion of a formal revolving credit line.
+━━━━━━━━━━━━━━━━━━━━━━
+🟣 Worked Example (Very Important)
+Scenario: Apex Manufacturing needs exactly $800,000 in usable cash for 6 months (180 days) to fund a seasonal inventory buildup. The CFO is evaluating two bank loan offers. Both loans have a stated annual interest rate of 9%.
+Option A: A standard loan where interest is paid at maturity, but the bank requires a 20% compensating balance. (Apex currently holds $0 in non-interest-bearing accounts with this bank).
+Option B: A discount interest loan where the interest is deducted in advance, with no compensating balance required.
+Required:
+Calculate the face value of the loan Apex must request under Option A to end up with $800,000 in usable cash. Then calculate the effective annual rate.
+Calculate the face value of the loan Apex must request under Option B to end up with $800,000 in usable cash. Then calculate the effective annual rate.
+Which option is cheaper for Apex?
+Step-by-Step Solution
+Step 1: Analyze Option A (Compensating Balance)
+Apex needs $800,000 to use. Because 20% of the loan must be locked up, Apex only gets to use 80% of the face value.
+Face Value Needed: $800,000 / (1 - 0.20) = $800,000 / 0.80 = $1,000,000
+Dollar Interest (for 6 months): $1,000,000 × 9% × (180/365) = $44,383.56
+Usable Funds: $800,000
+Effective Rate for 6 months: $44,383.56 / $800,000 = 5.548%
+Effective ANNUAL Rate (EAR): 5.548% × (365/180) = 11.25%
+Shortcut for EAR with Compensating Balance: Stated Rate / (1 - Compensating %) = 9% / 0.80 = 11.25%
+Step 2: Analyze Option B (Discount Interest)
+Apex needs $800,000 to use. Because the bank deducts the 6-month interest off the top, the usable funds are Face Value minus Interest.
+Let Xbe the Face Value. Usable Funds = X-X×9%×180/365
+800,000=X-X×0.04438
+800,000=X×1-0.04438=X×0.95562
+Face Value Needed: $800,000 / 0.95562 = $837,152
+Dollar Interest (deducted in advance): $837,152 × 9% × (180/365) = $37,152
+Usable Funds: $800,000
+Effective Rate for 6 months: $37,152 / $800,000 = 4.644%
+Effective ANNUAL Rate (EAR): 4.644% × (365/180) = 9.41%
+Shortcut for EAR with Discount Interest: Stated Rate / (1 - (Stated Rate × Time fraction)) = 9% / (1 - 0.04438) = 9.41%
+Step 3: Decision
+Option A (Compensating Balance) EAR = 11.25%
+Option B (Discount Interest) EAR = 9.41%
+Decision: Apex should choose Option B. Even though both have a 9% stated rate, the discount interest structure results in a lower effective annual cost for this specific 6-month timeframe.
+🎯 Exam Trap: The "Usable Funds" TrapStudents often calculate the interest on the $800,000 needed, rather than calculating the interest on the larger face value the bank requires them to borrow. You must always gross up the loan amount to ensure the net cash received equals the company's actual need.
+✅ Key Takeaway: The stated interest rate on a short-term loan is almost never the true cost of capital. You must rigorously adjust the denominator (usable funds) for compensating balances, discount interest, and factoring fees to find the true effective rate.
+━━━━━━━━━━━━━━━━━━━━━━
+🔴 Common Mistakes
+❌ Mistake
+✅ Correction
+Why It Happens
+Assuming the effective rate equals the stated rate when a compensating balance is required.
+Effective Rate = Stated Rate / (1 - Compensating %). It is always higher.
+Forgetting that the borrower cannot use the locked-up cash, inflating the true cost.
+Calculating discount interest on the usable funds instead of the face value.
+Discount interest is calculated on the gross face value of the note, then deducted.
+Confusing the mechanics of "interest deducted in advance."
+Believing any company can issue commercial paper to save on bank interest.
+Commercial paper is only available to large, highly-rated corporations.
+Ignoring the strict credit requirements of the commercial paper market.
+Confusing factoring "with recourse" and "without recourse."
+With recourse = Company bears bad debt risk. Without recourse = Factor bears bad debt risk.
+Mixing up who holds the ultimate financial risk if the customer defaults.
+Paying a commitment fee on the entire revolving credit line.
+Commitment fees are only paid on the unused portion of the credit line.
+Misunderstanding the purpose of the fee (it's to reserve unused capital).
+━━━━━━━━━━━━━━━━━━━━━━
+🟠 Exam Strategy & Tips
+CMA questions on short-term financing will test your ability to calculate effective interest rates under various restrictive conditions, identify the correct financing vehicle for a specific scenario, and classify receivables arrangements.
+If you see this phrasing, think this:
+Exam Phrasing
+What It's Really Asking
+Your Answer
+"Requires a 15% compensating balance"
+Adjust the denominator for effective rate.
+Usable funds = Principal - 15%. Effective rate goes UP.
+"Interest is deducted in advance"
+This is a discount loan.
+Usable funds = Principal - Interest. Effective rate goes UP.
+"Formal, binding agreement... fee on unused portion"
+Identify the credit facility.
+Revolving Credit Agreement. The fee is a Commitment Fee.
+"Sold to a factor who assumes the risk of uncollectible accounts"
+Identify the factoring type.
+Factoring Without Recourse.
+"Short-term, unsecured promissory note issued by a blue-chip firm"
+Identify the instrument.
+Commercial Paper.
+Computation Shortcuts:
+Compensating Balance EAR: Stated Rate / (1 - Compensating %) (Assumes a 1-year loan for simplicity).
+Discount Loan EAR: Stated Rate / (1 - Stated Rate) (Assumes a 1-year loan for simplicity).
+Factoring Cash Advance: Gross AR - Commission - Reserve = Cash Received.
+Elimination Strategy:
+If a question asks for the effective rate of a loan with a compensating balance, and an answer choice is lower than or equal to the stated rate, eliminate it immediately.
+If a scenario describes a small, regional manufacturing firm needing cash and an answer choice suggests they "issue commercial paper," eliminate it. They lack the credit rating.
+If an answer choice claims that factoring "with recourse" removes the receivables from the balance sheet, eliminate it. It is treated as a secured borrowing.
+Time Management: For effective rate calculations, immediately write down: Effective Rate = $ Interest / $ Usable Funds. Calculate the dollar interest first, then determine exactly how much cash the company actually gets to put in its pocket. Divide the two. Do not rely solely on memorized algebraic shortcuts if you are prone to algebraic errors under pressure.
+━━━━━━━━━━━━━━━━━━━━━━
+🧠 Memory Aids & Shortcuts
+The Usable Funds Mantra: "Interest is what you pay. Usable funds are what you keep. Divide the two to find the truth."
+The Credit Line Distinction: "Regular is a handshake (revocable). Revolving is a contract (binding + commitment fee)."
+The Commercial Paper Rule: "Elite credit, short-term debt, sold at a discount, bypasses the bank."
+The Factoring Risk Rule: "With Recourse = You're on the hook. Without Recourse = The Factor takes the hit (and charges you more)."
+Managerial Shortcut:
+Need guaranteed liquidity for a multi-year strategic window? Revolving Credit.
+Need the absolute lowest cost for a 60-day cash gap (and you're a Fortune 500)? Commercial Paper.
+Need to clean up the balance sheet and outsource collections? Factor without recourse.
+━━━━━━━━━━━━━━━━━━━━━━
+🟢 Quick Check (Self-Test)
+Q1 (Conceptual): A company negotiates a formal, legally binding $5 million credit facility with its bank for a period of three years. The bank charges a 0.5% annual fee on any portion of the $5 million that the company does not draw down. This arrangement is best described as a: A) Regular line of credit B) Revolving credit agreement C) Commercial paper issuance D) Factoring arrangement
+✅ Answer: B Explanation: A revolving credit agreement is a formal, binding commitment by a bank to lend up to a specified limit. Because the bank must reserve capital for this commitment, it charges a commitment fee on the unused portion. A regular line of credit is informal and non-binding, and does not typically involve commitment fees.
+Q2 (Computational): Apex Corp borrows $200,000 from its bank for one year at a stated annual interest rate of 8%. The bank requires a 10% compensating balance, and the company does not normally maintain any minimum balance at this bank. What is the effective annual interest rate of this loan? A) 8.00% B) 8.89% C) 9.00% D) 10.00%
+✅ Answer: B Explanation: Dollar Interest = $200,000 × 8% = $16,000. Compensating Balance = $200,000 × 10% = $20,000. Usable Funds = $200,000 - $20,000 = $180,000. Effective Rate = $16,000 / $180,000 = 0.0888... = 8.89%. (Shortcut: 8% / (1 - 0.10) = 8% / 0.90 = 8.89%).
+Q3 (Managerial Interpretation): A mid-sized retail chain is experiencing a severe cash flow crunch and cannot secure a traditional bank loan due to a recent credit downgrade. The CFO decides to sell $1 million of its accounts receivable to a financial institution. The financial institution assumes all responsibility for collecting the receivables and absorbs any losses if customers default. This transaction is known as: A) Pledging of accounts receivable B) Factoring with recourse C) Factoring without recourse D) Issuing commercial paper
+✅ Answer: C Explanation: Factoring is the sale of receivables. Because the financial institution (the factor) assumes the risk of customer default (credit risk), this is factoring without recourse. If the retail chain had to guarantee payment in the event of default, it would be factoring with recourse. Pledging (A) involves using AR as collateral for a loan, not selling them. Commercial paper (D) is unsecured debt, not a sale of AR, and requires a high credit rating.
+Q4 (Scenario/Application): A company borrows $100,000 for one year on a discount interest basis. The stated annual interest rate is 12%. What is the effective annual rate of this loan? A) 12.00% B) 13.64% C) 14.28% D) 10.71%
+✅ Answer: B Explanation: In a discount loan, interest is deducted in advance. Dollar Interest = $100,000 × 12% = $12,000. Usable Funds = $100,000 - $12,000 = $88,000. Effective Rate = $12,000 / $88,000 = 0.13636... = 13.64%. (Shortcut: 12% / (1 - 0.12) = 12% / 0.88 = 13.64%).
+Q5 (Mini-Essay/TBS Style): TechGrow Inc. is considering factoring its accounts receivable to improve immediate liquidity. The factor offers to buy the receivables "with recourse" for a 3% commission, withholding a 10% reserve for sales returns, and charging 8% annual interest on the cash advanced. The CFO argues this is cheaper than the company's 10% bank line of credit. As the CMA, evaluate the CFO's claim and highlight the hidden risks of this arrangement.
+✅ Model Answer:
+Evaluate the Cost Claim: The CFO is incorrectly comparing the 8% interest rate on the factored advance to the 10% bank rate. The true cost of factoring includes the 3% upfront commission (which is a massive flat fee on gross receivables) and the opportunity cost of the 10% reserve that is tied up until the receivables mature. When annualized, the effective cost of factoring is almost always significantly higher than a standard bank line of credit.
+Highlight the Hidden Risks: Because this is factoring with recourse, TechGrow retains the ultimate credit risk. If a major customer goes bankrupt, TechGrow must buy the defaulted receivable back from the factor. Furthermore, the factor will handle customer collections, which can damage TechGrow's customer relationships if the factor uses aggressive collection tactics.
+Recommendation: I advise against this factoring arrangement unless the company is entirely locked out of traditional bank financing. The 10% bank line of credit is vastly cheaper and does not risk alienating customers through third-party collections.
+━━━━━━━━━━━━━━━━━━━━━━
+🟣 Scenario-Based Application
+Scenario: Apex Automotive is preparing for its Q4 holiday production surge. It needs $5,000,000 in usable cash for exactly 90 days. The CFO has three options on the table:
+Option 1: Draw down on the company's existing $10,000,000 Revolving Credit Agreement. The stated interest rate is 8% annually. The agreement requires a 0.5% annual commitment fee on the unused portion of the line. (Currently, $2,000,000 of the line is already drawn by other departments).
+Option 2: Issue 90-day Commercial Paper. The paper will be sold at an 7.5% annual discount rate. A dealer placement fee of 0.25% (annualized) is required.
+Option 3: Factor $6,000,000 of accounts receivable. The factor charges a 2% flat commission, withholds a 15% reserve, and charges 10% annual interest on the cash actually advanced to Apex for the 90 days.
+Managerial Analysis & Decision Impact:
+Step 1: Calculate the True Cost of Option 1 (Revolving Credit)
+Total Line: $10,000,000. Already used: $2,000,000. Available: $8,000,000.
+Apex draws $5,000,000. Unused portion becomes $3,000,000.
+Interest on drawn funds (90 days): $5,000,000 × 8% × (90/365) = $98,630.
+Commitment fee on unused funds (90 days): $3,000,000 × 0.5% × (90/365) = $3,699.
+Total Cost = $98,630 + $3,699 = $102,329.
+Effective Annual Rate = ($102,329 / $5,000,000) × (365/90) = 8.30%
+Step 2: Calculate the True Cost of Option 2 (Commercial Paper)
+Discount Rate: 7.5%. Dealer Fee: 0.25%. Total annualized cost = 7.75%.
+Because it's sold at a discount, we must calculate the effective yield.
+Effective Annual Rate = 7.75% / (1 - [7.75% × (90/365)]) = 7.75% / (1 - 0.0191) = 7.75% / 0.9809 = 7.90%
+Note: Apex must be a highly-rated firm to execute this.
+Step 3: Calculate the True Cost of Option 3 (Factoring)
+Gross AR: $6,000,000.
+Commission (2%): $120,000 (paid upfront).
+Reserve (15%): $900,000 (withheld).
+Cash Advanced: $6,000,000 - $120,000 - $900,000 = $4,980,000. (This covers the $5M need closely enough for the scenario, or Apex factors slightly more. Let's assume the cost is based on this advance).
+Interest on Advance (90 days): $4,980,000 × 10% × (90/365) = $122,795.
+Total Cost for 90 days = Commission ($120,000) + Interest ($122,795) = $242,795.
+Effective Rate for 90 days = $242,795 / $4,980,000 = 4.87%.
+Effective Annual Rate = 4.87% × (365/90) = 19.77%
+Diagnostic Table
+Option
+Source
+Stated/Base Rate
+Effective Annual Rate (EAR)
+Strategic Implication
+1
+Revolving Credit
+8% + 0.5% fee
+8.30%
+Reliable, moderate cost. Uses existing relationship.
+2
+Commercial Paper
+7.75% (discount)
+7.90%
+Cheapest option, but requires elite credit rating and market access.
+3
+Factoring
+10% + 2% fee
+19.77%
+Extremely expensive. The 2% flat commission destroys the economics.
+Recommended Actions:
+Execute Option 2 (Commercial Paper): If Apex Automotive possesses the requisite high credit rating, issuing commercial paper provides the lowest effective cost of capital (7.90%) and bypasses bank intermediation.
+Fallback to Option 1: If Apex's credit rating has recently slipped, or the commercial paper market is experiencing a liquidity freeze, draw on the revolving credit facility. The 8.30% EAR is highly reasonable, and the commitment fee is a small price to pay for guaranteed access to capital.
+Avoid Option 3 (Factoring): Factoring should only be used as a last resort by distressed companies that have exhausted all bank and market credit lines. An effective annual rate of nearly 20% will severely erode the profit margins on the holiday production surge.
+━━━━━━━━━━━━━━━━━━━━━━
+🟢 Final Summary Table
+Concept
+Key Point
+Formula / Logic
+Exam Trap
+Regular Line of Credit
+Informal, non-binding bank lending limit.
+No commitment fee. Bank can revoke.
+Assuming it guarantees liquidity during a credit crunch.
+Revolving Credit
+Formal, binding multi-year lending commitment.
+Commitment fee charged on unused portion.
+Calculating the commitment fee on the total line or the used portion.
+Commercial Paper
+Unsecured, short-term promissory notes.
+Sold at a discount. Maturity < 270 days.
+Assuming small/mid-sized firms can issue it (only elite firms can).
+Compensating Balance
+Minimum cash balance locked in a non-interest bank account.
+Reduces usable funds. Effective Rate = Interest / (Principal - CB).
+Forgetting to subtract the CB from the denominator.
+Discount Interest
+Interest deducted from the face value upfront.
+Reduces usable funds. Effective Rate = Interest / (Principal - Interest).
+Calculating interest on the usable funds instead of the face value.
+AR Pledging
+Using receivables as collateral for a loan.
+Borrower retains risk and collection duties.
+Confusing it with factoring (which is a sale).
+Factoring (With Recourse)
+Selling AR, but seller guarantees payment if customer defaults.
+Treated as a secured borrowing. Seller bears bad debt risk.
+Assuming the factor takes the credit risk.
+Factoring (Without Recourse)
+Selling AR; factor assumes the risk of customer default.
+Treated as a true sale. Factor bears bad debt risk (charges higher fee).
+Assuming the seller retains the credit risk.

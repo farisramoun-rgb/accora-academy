@@ -1,0 +1,155 @@
+[
+  {
+    "topicId": "cmv0a22z5002w13ikekt9v112",
+    "conceptIndex": 0,
+    "spec": {
+      "kind": "scenario",
+      "title": "Mission (Present) vs Vision (Future) vs SMART Objectives",
+      "caption": "Provide/serve/deliver = mission. Become/lead/tomorrow = vision. Measurable + time-bound = objective.",
+      "insight": "Hierarchy cascades: each level constrains the next. Mission defines present purpose ('organize the world's information...'); vision is future aspiration ('access in one click'). Goals are broad/qualitative ('increase EV share'); objectives are SMART ('15% of NA EV market by Dec 31, 2026, two launches'). Classify by keywords.",
+      "params": [
+        { "name": "mission_clarity", "label": "Mission Clarity (Present Purpose)", "min": 0, "max": 100, "step": 5, "default": 85, "description": "Illustrative statement quality." },
+        { "name": "vision_inspiration", "label": "Vision Inspiration (Future Aspiration)", "min": 0, "max": 100, "step": 5, "default": 80, "description": "Illustrative statement quality." },
+        { "name": "objective_smartness", "label": "Objective SMARTness", "min": 0, "max": 100, "step": 5, "default": 70, "description": "Specific/Measurable/Achievable/Relevant/Time-bound (illustrative)." }
+      ],
+      "outputs": [
+        { "name": "weakest_level", "label": "Weakest Hierarchy Link (Illustrative)", "formula": "min(mission_clarity, vision_inspiration, objective_smartness)", "precision": 0, "emphasis": true },
+        { "name": "alignment_average", "label": "Average Alignment (Illustrative)", "formula": "(mission_clarity + vision_inspiration + objective_smartness) / 3", "precision": 1, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Aligned cascade", "description": "Clear mission, inspiring vision, SMART objectives: weakest link still 70.", "changes": [{ "name": "mission_clarity", "value": 85 }, { "name": "vision_inspiration", "value": 80 }, { "name": "objective_smartness", "value": 70 }] },
+        { "label": "Vague-goal trap", "description": "Inspiring vision, unmeasurable objectives ('improve satisfaction'): chain breaks at 20.", "changes": [{ "name": "objective_smartness", "value": 20 }] },
+        { "label": "No vision", "description": "Operational mission and SMART targets, nothing to become: ceiling at 60.", "changes": [{ "name": "vision_inspiration", "value": 60 }] }
+      ],
+      "chart": { "sweep": "objective_smartness", "series": ["weakest_level", "alignment_average"], "xAxisLabel": "Objective SMARTness", "yAxisLabel": "Score (Illustrative)", "samples": 21 }
+    }
+  },
+  {
+    "topicId": "cmv0a22z5002w13ikekt9v112",
+    "conceptIndex": 1,
+    "spec": {
+      "kind": "scenario",
+      "title": "Budgets Follow Strategy: Fit Decides Fair Evaluation",
+      "caption": "Capital follows strategic fit, not precedent — and managers can't be judged on misaligned goals.",
+      "insight": "Resource allocation: justify/reject budgets by strategic fit. Performance evaluation is unfair when departmental goals don't align with corporate strategy. On strategy shifts (product sales -> subscriptions), the CMA models the short-term dip vs long-term cash benefits for stakeholders.",
+      "params": [
+        { "name": "budget_strategic_fit_pct", "label": "Budget Strategic Fit", "min": 0, "max": 100, "step": 5, "default": 80, "unit": "%", "description": "Share of spend tied to current strategy (illustrative)." },
+        { "name": "goal_alignment_pct", "label": "Department Goal Alignment", "min": 0, "max": 100, "step": 5, "default": 75, "unit": "%", "description": "Dept goals vs corporate strategy (illustrative)." }
+      ],
+      "outputs": [
+        { "name": "evaluation_fairness", "label": "Evaluation Fairness Floor (Illustrative)", "formula": "min(budget_strategic_fit_pct, goal_alignment_pct)", "precision": 0, "emphasis": true },
+        { "name": "drift_exposure_pct", "label": "Strategic Drift Exposure", "formula": "100 - budget_strategic_fit_pct", "precision": 0, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Aligned budgets", "description": "Fit 80, alignment 75: evaluations are fair, drift exposure just 20%.", "changes": [{ "name": "budget_strategic_fit_pct", "value": 80 }, { "name": "goal_alignment_pct", "value": 75 }] },
+        { "label": "Legacy drift", "description": "Budgets fund yesterday's strategy at 30% fit: judging managers on those goals is punitive fiction.", "changes": [{ "name": "budget_strategic_fit_pct", "value": 30 }] },
+        { "label": "Subscription pivot", "description": "Fit high but goals lag the model shift — fairness capped by alignment.", "changes": [{ "name": "budget_strategic_fit_pct", "value": 90 }, { "name": "goal_alignment_pct", "value": 40 }] }
+      ],
+      "chart": { "sweep": "budget_strategic_fit_pct", "series": ["evaluation_fairness"], "xAxisLabel": "Budget Strategic Fit (%)", "yAxisLabel": "Fairness Floor (Illustrative)", "samples": 21 }
+    }
+  },
+  {
+    "topicId": "cmv0a22z5002w13ikekt9v112",
+    "conceptIndex": 2,
+    "spec": {
+      "kind": "scenario",
+      "title": "Strategic Drift: When Budgets Sabotage Strategy",
+      "caption": "Four years without revisiting strategy in a 50%-shifted market: plan currency drops to 80 (illustrative).",
+      "insight": "Strategic drift: continuing to budget and operate on legacy processes while the market moved. CMAs are guardians of execution — the exam tests spotting when financial plans support the stated strategy versus quietly sabotaging it.",
+      "params": [
+        { "name": "years_since_update", "label": "Years Since Strategy Update", "min": 0, "max": 10, "step": 0.5, "default": 4, "unit": "years" },
+        { "name": "market_shift_pct", "label": "Market Shift Since Plan", "min": 0, "max": 100, "step": 5, "default": 50, "unit": "%", "description": "How much the environment has moved (illustrative)." }
+      ],
+      "outputs": [
+        { "name": "drift_risk_index", "label": "Drift Risk Index (Illustrative)", "formula": "years_since_update * market_shift_pct / 10", "precision": 1, "emphasis": true },
+        { "name": "plan_currency_pct", "label": "Plan Currency", "formula": "100 - years_since_update * market_shift_pct / 10", "precision": 1, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Four years stale", "description": "4 years x 50% shift: drift index 20 — budgets still mostly relevant.", "changes": [{ "name": "years_since_update", "value": 4 }, { "name": "market_shift_pct", "value": 50 }] },
+        { "label": "Fresh strategy", "description": "Just updated: zero drift regardless of market speed.", "changes": [{ "name": "years_since_update", "value": 0 }] },
+        { "label": "Decade of legacy", "description": "10 years at 80% shift: index 80 — the plan sabotages the stated strategy.", "changes": [{ "name": "years_since_update", "value": 10 }, { "name": "market_shift_pct", "value": 80 }] }
+      ],
+      "chart": { "sweep": "years_since_update", "series": ["drift_risk_index"], "xAxisLabel": "Years Since Strategy Update", "yAxisLabel": "Drift Risk (Illustrative)", "samples": 21 }
+    }
+  },
+  {
+    "topicId": "cmv0a22z5002w13ikekt9v112",
+    "conceptIndex": 3,
+    "spec": {
+      "kind": "formula",
+      "title": "OMNICHANNEL PIVOT: 30% Online in 24 Months",
+      "caption": "22 points of share to climb in 24 months — budgets, bonuses, and app spend must all point the same way.",
+      "insight": "Retail case: mission/vision refreshed digital-first; goal 'leading omnichannel retailer'; objective 30% e-commerce sales in 24 months. CMA alignment: IT funds the app, marketing shifts print->digital, bonuses tie to buy-online-pickup-in-store — not foot traffic.",
+      "params": [
+        { "name": "ecommerce_goal_pct", "label": "E-Commerce Share Goal", "min": 5, "max": 90, "step": 1, "default": 30, "unit": "%" },
+        { "name": "current_online_share_pct", "label": "Current Online Share", "min": 0, "max": 90, "step": 1, "default": 8, "unit": "%" },
+        { "name": "months", "label": "Time Horizon", "min": 6, "max": 60, "step": 1, "default": 24, "unit": "months" },
+        { "name": "total_sales", "label": "Total Annual Sales", "min": 1000000, "max": 1000000000, "step": 100000, "default": 10000000, "unit": "$" }
+      ],
+      "outputs": [
+        { "name": "required_growth_pp", "label": "Required Share Growth (pp)", "formula": "ecommerce_goal_pct - current_online_share_pct", "precision": 1, "emphasis": true },
+        { "name": "required_monthly_gain_pp", "label": "Required Gain per Month (pp)", "formula": "(ecommerce_goal_pct - current_online_share_pct) / months", "precision": 2, "emphasis": true },
+        { "name": "online_sales_at_goal", "label": "Online Sales at Goal", "formula": "total_sales * ecommerce_goal_pct / 100", "precision": 0 }
+      ],
+      "scenarios": [
+        { "label": "Textbook objective", "description": "8% -> 30% in 24 months: +22pp at ~0.92pp/month; $3M online on $10M sales.", "changes": [{ "name": "ecommerce_goal_pct", "value": 30 }, { "name": "current_online_share_pct", "value": 8 }, { "name": "months", "value": 24 }] },
+        { "label": "Accelerated pivot", "description": "Same climb in 12 months: pace doubles to 1.83pp/month.", "changes": [{ "name": "months", "value": 12 }] },
+        { "label": "Already digital", "description": "At 25% online the remaining climb is gentle: 0.21pp/month.", "changes": [{ "name": "current_online_share_pct", "value": 25 }] }
+      ],
+      "chart": { "sweep": "months", "series": ["required_monthly_gain_pp"], "xAxisLabel": "Time Horizon (months)", "yAxisLabel": "Required Gain (pp/month)", "samples": 40 }
+    }
+  },
+  {
+    "topicId": "cmv0a38nz00dk13ik7kle61nt",
+    "conceptIndex": 0,
+    "spec": {
+      "kind": "formula",
+      "title": "Real-Time Detection: 180x Faster Warning",
+      "caption": "Month-end profit (lagging) reports damage done; today's conversion/downtime (leading) prevents it.",
+      "insight": "Real-time analytics processes data at generation, shifting focus from lagging indicators (last month's margin) to leading ones (today's conversion, current downtime). By the time lagging prints red, the money is gone — speed buys intervention time.",
+      "params": [
+        { "name": "delay_days_traditional", "label": "Traditional Reporting Delay", "min": 1, "max": 90, "step": 1, "default": 30, "unit": "days" },
+        { "name": "realtime_lag_hours", "label": "Real-Time Detection Lag", "min": 0.25, "max": 48, "step": 0.25, "default": 4, "unit": "hours" },
+        { "name": "cost_per_day_delayed", "label": "Loss per Day of Delay", "min": 1000, "max": 1000000, "step": 1000, "default": 50000, "unit": "$/day" }
+      ],
+      "outputs": [
+        { "name": "detection_speedup_x", "label": "Detection Speedup (x)", "formula": "delay_days_traditional * 24 / realtime_lag_hours", "precision": 1, "emphasis": true },
+        { "name": "loss_avoided_per_incident", "label": "Loss Avoided per Incident", "formula": "delay_days_traditional * cost_per_day_delayed - realtime_lag_hours / 24 * cost_per_day_delayed", "precision": 0, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Month-end -> realtime", "description": "30-day lag at $50k/day: $1.49M avoided per incident at 180x speed.", "changes": [{ "name": "delay_days_traditional", "value": 30 }, { "name": "realtime_lag_hours", "value": 4 }] },
+        { "label": "Daily dashboards", "description": "1-day delay: speedup just 6x, $45.8k avoided.", "changes": [{ "name": "delay_days_traditional", "value": 1 }] },
+        { "label": "Slow feed rebuild", "description": "24-hour lag halves the benefit even with a 'real-time' label.", "changes": [{ "name": "realtime_lag_hours", "value": 24 }] }
+      ],
+      "chart": { "sweep": "delay_days_traditional", "series": ["loss_avoided_per_incident"], "xAxisLabel": "Traditional Delay (days)", "yAxisLabel": "Loss Avoided per Incident ($)", "samples": 40 }
+    }
+  },
+  {
+    "topicId": "cmv0a38nz00dk13ik7kle61nt",
+    "conceptIndex": 1,
+    "spec": {
+      "kind": "formula",
+      "title": "Digital Reporting: ETL Frees the Accountant to Analyze",
+      "caption": "32 hours/month of manual compiling and 160 transcription errors — automated away.",
+      "insight": "ETL pipelines move source data to BI dashboards without manual Excel exports and PDF emails. Transcription errors vanish and accountant hours shift from compiling to analyzing — the system delivers; garbage-in still applies downstream.",
+      "params": [
+        { "name": "manual_hours_month", "label": "Manual Compilation Hours /month", "min": 1, "max": 500, "step": 1, "default": 40, "unit": "hours" },
+        { "name": "automation_saving_pct", "label": "Automation Saving", "min": 0, "max": 100, "step": 5, "default": 80, "unit": "%" },
+        { "name": "error_rate_pct", "label": "Manual Transcription Error Rate", "min": 0.1, "max": 20, "step": 0.1, "default": 2, "unit": "%" },
+        { "name": "monthly_transactions", "label": "Monthly Transactions", "min": 100, "max": 1000000, "step": 100, "default": 10000, "unit": "txns" },
+        { "name": "hourly_rate", "label": "Accountant Hourly Rate", "min": 10, "max": 500, "step": 5, "default": 75, "unit": "$/hr" }
+      ],
+      "outputs": [
+        { "name": "hours_saved_month", "label": "Hours Saved /month", "formula": "manual_hours_month * automation_saving_pct / 100", "precision": 1, "emphasis": true },
+        { "name": "errors_eliminated_month", "label": "Transcription Errors Eliminated /month", "formula": "monthly_transactions * error_rate_pct / 100 * automation_saving_pct / 100", "precision": 0, "emphasis": true },
+        { "name": "redeployed_value_month", "label": "Redeployed Analyst Value /month", "formula": "manual_hours_month * automation_saving_pct / 100 * hourly_rate", "precision": 0 }
+      ],
+      "scenarios": [
+        { "label": "Base automation", "description": "40 manual hours at 80% saving: 32 freed hours, 160 errors gone monthly.", "changes": [{ "name": "manual_hours_month", "value": 40 }, { "name": "automation_saving_pct", "value": 80 }] },
+        { "label": "Error-prone legacy process", "description": "5% transcription errors: 400 monthly errors eliminated by the pipeline.", "changes": [{ "name": "error_rate_pct", "value": 5 }] },
+        { "label": "Already lean reporting", "description": "Only 5 manual hours: upside is small however good the tooling.", "changes": [{ "name": "manual_hours_month", "value": 5 }] }
+      ],
+      "chart": { "sweep": "manual_hours_month", "series": ["hours_saved_month"], "xAxisLabel": "Manual Hours /month", "yAxisLabel": "Hours Saved /month", "samples": 40 }
+    }
+  }
+]

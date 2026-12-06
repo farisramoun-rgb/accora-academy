@@ -1,0 +1,120 @@
+[
+  {
+    "topicId": "cmv0a24xo003e13ikvmn3redz",
+    "conceptIndex": 0,
+    "spec": {
+      "kind": "scenario",
+      "title": "Expected Value: One Number, Different Risk",
+      "caption": "Both projects below have an expected value of $1,000k. Change the ranges to see how much risk the single EV number hides.",
+      "insight": "Expected value collapses a distribution into one decision-useful number, but two projects with identical EV can have very different risk. Pair EV with a risk assessment before recommending either.",
+      "params": [
+        { "name": "ev_k", "label": "Common Expected Value", "min": 100, "max": 2000, "step": 50, "default": 1000, "unit": "$000" },
+        { "name": "range_a_k", "label": "Project A Range Width", "min": 10, "max": 1000, "step": 10, "default": 200, "unit": "$000" },
+        { "name": "range_b_k", "label": "Project B Range Width", "min": 10, "max": 2000, "step": 50, "default": 2000, "unit": "$000" }
+      ],
+      "outputs": [
+        { "name": "range_multiple", "label": "B Range as Multiple of A", "formula": "range_b_k / range_a_k", "precision": 1, "emphasis": true },
+        { "name": "ev_share_a", "label": "EV per $ of A Range ($)", "formula": "ev_k / range_a_k", "precision": 2 }
+      ],
+      "scenarios": [
+        { "label": "Low risk: $900K-$1.1M", "description": "Project A outcomes cluster tightly around the $1,000k expected value: a narrow $200k range.", "changes": [{ "name": "range_a_k", "value": 200 }, { "name": "range_b_k", "value": 200 }] },
+        { "label": "High risk: $0-$2M", "description": "Project B has the same $1,000k EV but outcomes stretch from $0 to $2,000k: a $2,000k range, ten times wider.", "changes": [{ "name": "range_a_k", "value": 200 }, { "name": "range_b_k", "value": 2000 }] },
+        { "label": "Widen both ranges", "description": "Keep EV fixed and widen both distributions: the EV does not move, but the decision should.", "changes": [{ "name": "ev_k", "value": 1000 }, { "name": "range_a_k", "value": 600 }, { "name": "range_b_k", "value": 2000 }] }
+      ],
+      "chart": { "sweep": "range_b_k", "series": ["range_multiple"], "xAxisLabel": "Project B Range ($000)", "yAxisLabel": "B Range / A Range" }
+    }
+  },
+  {
+    "topicId": "cmv0a24xo003e13ikvmn3redz",
+    "conceptIndex": 1,
+    "spec": {
+      "kind": "formula",
+      "title": "Expected Value Formula: EV Is Not the Most Likely Outcome",
+      "caption": "Probability-weight the three Q1 sales scenarios ($000). Watch EV move away from the most likely $350k outcome as probabilities change; probabilities should sum to 100%.",
+      "insight": "EV = sum of (outcome x probability) is a weighted average that may equal no actual outcome. The classic trap is reporting the most likely outcome ($350,000) instead of EV ($342,500 at the base probabilities).",
+      "params": [
+        { "name": "optimistic_k", "label": "Optimistic Sales", "min": 100, "max": 800, "step": 10, "default": 500, "unit": "$000" },
+        { "name": "most_likely_k", "label": "Most Likely Sales", "min": 50, "max": 700, "step": 10, "default": 350, "unit": "$000" },
+        { "name": "pessimistic_k", "label": "Pessimistic Sales", "min": 0, "max": 400, "step": 10, "default": 200, "unit": "$000" },
+        { "name": "p_opt", "label": "P(Optimistic)", "min": 0, "max": 60, "step": 5, "default": 20, "unit": "%" },
+        { "name": "p_most", "label": "P(Most Likely)", "min": 10, "max": 80, "step": 5, "default": 55, "unit": "%" },
+        { "name": "p_pess", "label": "P(Pessimistic)", "min": 0, "max": 60, "step": 5, "default": 25, "unit": "%" }
+      ],
+      "outputs": [
+        { "name": "expected_value_k", "label": "Expected Value", "formula": "optimistic_k * p_opt / 100 + most_likely_k * p_most / 100 + pessimistic_k * p_pess / 100", "precision": 1, "emphasis": true },
+        { "name": "most_likely_outcome_k", "label": "Most Likely Outcome", "formula": "most_likely_k", "precision": 0 },
+        { "name": "ev_minus_most_k", "label": "EV Minus Most Likely", "formula": "expected_value_k - most_likely_k", "precision": 1 }
+      ],
+      "chart": { "sweep": "optimistic_k", "series": ["expected_value_k", "most_likely_outcome_k"], "xAxisLabel": "Optimistic Sales ($000)", "yAxisLabel": "Sales ($000)" }
+    }
+  },
+  {
+    "topicId": "cmv0a24xo003e13ikvmn3redz",
+    "conceptIndex": 2,
+    "spec": {
+      "kind": "formula",
+      "title": "Expected Demand for the Production Budget",
+      "caption": "A retailer weights high, normal and low holiday demand. P(Normal) is set here as 100% minus P(High) minus P(Low); keep the probabilities summing to 100%.",
+      "insight": "Base the production budget on probability-weighted expected demand (7,300 units at the base case), not the most likely 7,000. Then model the cost of rounding up (excess stock) versus down (stockouts).",
+      "params": [
+        { "name": "high_units", "label": "High Demand", "min": 5000, "max": 15000, "step": 100, "default": 10000, "unit": "units" },
+        { "name": "normal_units", "label": "Normal Demand", "min": 1000, "max": 12000, "step": 100, "default": 7000, "unit": "units" },
+        { "name": "low_units", "label": "Low Demand", "min": 500, "max": 10000, "step": 100, "default": 4000, "unit": "units" },
+        { "name": "p_high", "label": "P(High Demand)", "min": 0, "max": 50, "step": 5, "default": 30, "unit": "%" },
+        { "name": "p_low", "label": "P(Low Demand)", "min": 0, "max": 50, "step": 5, "default": 20, "unit": "%" }
+      ],
+      "outputs": [
+        { "name": "expected_demand", "label": "Expected Demand", "formula": "high_units * p_high / 100 + normal_units * (100 - p_high - p_low) / 100 + low_units * p_low / 100", "precision": 0, "emphasis": true },
+        { "name": "vs_most_likely", "label": "EV Minus Most Likely Demand", "formula": "expected_demand - normal_units", "precision": 0 },
+        { "name": "rounded_to_100", "label": "EV Rounded to Nearest 100", "formula": "round(expected_demand / 100) * 100", "precision": 0 }
+      ],
+      "chart": { "sweep": "p_high", "series": ["expected_demand", "vs_most_likely"], "xAxisLabel": "P(High Demand) (%)", "yAxisLabel": "Units" }
+    }
+  },
+  {
+    "topicId": "cmv0a24xo003e13ikvmn3redz",
+    "conceptIndex": 3,
+    "spec": {
+      "kind": "formula",
+      "title": "Expected Cost in Project Bidding: Don't Use the Base Case",
+      "caption": "Weight low, base and high material costs ($000). P(Base) is 100% minus P(Low) minus P(High). Try making the high-cost tail more extreme and watch EV pull above the base case.",
+      "insight": "Expected material cost is $1,050k, above the $1,000k base case, because the $1,400k high scenario is more extreme than the $800k low. Using the base case systematically under-budgets when downside risk is asymmetric.",
+      "params": [
+        { "name": "low_cost_k", "label": "Low Material Cost", "min": 200, "max": 1200, "step": 50, "default": 800, "unit": "$000" },
+        { "name": "base_cost_k", "label": "Base Material Cost", "min": 200, "max": 2000, "step": 50, "default": 1000, "unit": "$000" },
+        { "name": "high_cost_k", "label": "High Material Cost", "min": 300, "max": 3000, "step": 50, "default": 1400, "unit": "$000" },
+        { "name": "p_low", "label": "P(Low Cost)", "min": 0, "max": 50, "step": 5, "default": 25, "unit": "%" },
+        { "name": "p_high", "label": "P(High Cost)", "min": 0, "max": 50, "step": 5, "default": 25, "unit": "%" }
+      ],
+      "outputs": [
+        { "name": "expected_cost_k", "label": "Expected Material Cost", "formula": "low_cost_k * p_low / 100 + base_cost_k * (100 - p_low - p_high) / 100 + high_cost_k * p_high / 100", "precision": 0, "emphasis": true },
+        { "name": "base_case_k", "label": "Base Case Cost", "formula": "base_cost_k", "precision": 0 },
+        { "name": "excess_over_base_k", "label": "EV Excess Over Base Case", "formula": "expected_cost_k - base_cost_k", "precision": 0 }
+      ],
+      "chart": { "sweep": "high_cost_k", "series": ["expected_cost_k", "base_case_k"], "xAxisLabel": "High Cost Scenario ($000)", "yAxisLabel": "Cost ($000)" }
+    }
+  },
+  {
+    "topicId": "cmv0a24xo003e13ikvmn3redz",
+    "conceptIndex": 4,
+    "spec": {
+      "kind": "formula",
+      "title": "Same EV, Different Risk: Range and Coefficient of Variation",
+      "caption": "Both projects show the same EV in the base case. Compare each project's range and coefficient of variation (standard deviation / EV, shown as %).",
+      "insight": "EV captures central tendency, not dispersion. A risk-averse manager picks the narrow-range, low-CV project despite identical EV; always pair EV with range, standard deviation or CV.",
+      "params": [
+        { "name": "ev_k", "label": "Expected Value (Both)", "min": 50, "max": 2000, "step": 10, "default": 500, "unit": "$000" },
+        { "name": "range_a_k", "label": "Project A Range", "min": 10, "max": 1000, "step": 10, "default": 100, "unit": "$000" },
+        { "name": "range_b_k", "label": "Project B Range", "min": 10, "max": 2000, "step": 50, "default": 1000, "unit": "$000" },
+        { "name": "sd_a_k", "label": "Project A Std. Deviation", "min": 1, "max": 500, "step": 5, "default": 25, "unit": "$000" },
+        { "name": "sd_b_k", "label": "Project B Std. Deviation", "min": 1, "max": 1000, "step": 5, "default": 250, "unit": "$000" }
+      ],
+      "outputs": [
+        { "name": "cv_a_pct", "label": "Project A Coefficient of Variation", "formula": "sd_a_k / ev_k * 100", "precision": 1, "emphasis": true },
+        { "name": "cv_b_pct", "label": "Project B Coefficient of Variation", "formula": "sd_b_k / ev_k * 100", "precision": 1, "emphasis": true },
+        { "name": "range_multiple", "label": "B Range as Multiple of A", "formula": "range_b_k / range_a_k", "precision": 1 }
+      ],
+      "chart": { "sweep": "sd_b_k", "series": ["cv_b_pct", "cv_a_pct"], "xAxisLabel": "Project B Std. Deviation ($000)", "yAxisLabel": "Coefficient of Variation (%)" }
+    }
+  }
+]

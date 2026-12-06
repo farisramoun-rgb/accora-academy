@@ -1,0 +1,429 @@
+﻿2.4 Bond Valuation
+━━━━━━━━━━━━━━━━━━━━━━
+🟢 Learning Objective
+By the end of this topic, you will be able to:
+Calculate the fair market price of a bond by discounting its coupon annuity and par value lump sum using the appropriate market yield (YTM), adjusting for semi-annual compounding when applicable.
+Explain and apply the inverse relationship between market interest rates and bond prices, including why long-maturity and low-coupon bonds exhibit greater price sensitivity to rate changes.
+Determine Yield to Maturity (YTM) using interpolation, and distinguish it from the coupon rate and the current yield.
+Classify bonds as trading at par, premium, or discount based on the relationship between the coupon rate and the YTM, and explain the economic logic behind each classification.
+Recognize high-frequency CMA exam traps involving the failure to adjust for semi-annual compounding, the confusion of coupon rate with YTM, and the misinterpretation of bond price sensitivity to interest rate changes.
+Duration: 22 minutes | Difficulty: [Hard]
+━━━━━━━━━━━━━━━━━━━━━━
+🟡 Concept Explanation
+What is this topic and why does it matter?
+You already know from Topic 2.3 that a dollar received in the future is worth less than a dollar today, and that we use discounting to determine present value. Bond valuation is the single most important application of Time Value of Money in corporate finance.
+Every corporation that issues debt must understand what its bonds are worth in the market. Every investor who buys a bond must know whether the price being asked is fair. And every CFO who is deciding between debt and equity financing (Topic 3.2) must understand how interest rates affect the cost of that debt. Bond valuation is the bridge between the time value of money and real-world capital markets.
+💡 Analogy: The Fixed Rent ContractThink of a bond like a 10-year rental agreement. The tenant (the bond issuer) promises to pay you (the bondholder) $1,000 in rent every year (the coupon). At the end of 10 years, the tenant also gives you back the security deposit of $20,000 (the par value).
+Now imagine that interest rates in the economy suddenly rise. New rental contracts are offering $1,200 per year. Your old contract paying only $1,000 per year is now less attractive. If you wanted to sell your rental contract to someone else, you'd have to sell it at a discount below the $20,000 security deposit to make it competitive. Conversely, if rates fell and new contracts only paid $800, your $1,000 contract would be highly desirable, and you could sell it at a premium above $20,000.
+Deep Dive: The Anatomy of a Bond
+Every bond has four critical features:
+Par Value (Face Value): The amount the issuer promises to repay at maturity. Typically $1,000 for corporate bonds.
+Coupon Rate: The annual interest rate stated on the bond, expressed as a percentage of par value. This determines the dollar amount of each coupon payment.
+Maturity Date: The date on which the issuer repays the par value and the bond ceases to exist.
+Market Price: What the bond actually trades for in the secondary market. This fluctuates daily based on interest rates.
+The Core Valuation Principle:
+A bond's price is the Present Value of all future cash flows it will generate. Those cash flows are:
+The Coupon Payments: An annuity of equal periodic payments.
+The Par Value: A single lump sum received at maturity.
+Formula:
+Bond Price = PV of Coupon Annuity + PV of Par Value
+Bond Price = PMT × [1 - (1+r)^(-n)] / r + FV / (1+r)^n
+Where:
+PMT = Coupon payment per period (Coupon Rate × Par Value / periods per year)
+r = Market yield per period (YTM / periods per year)
+n = Total number of periods (Years × periods per year)
+FV = Par (Face) Value
+Concept: Yield to Maturity (YTM)
+The Yield to Maturity is the total return an investor will earn if they buy the bond at today's market price and hold it until maturity. It is the discount rate that makes the present value of all future cash flows exactly equal to the current market price.
+If the bond trades at par ($1,000): YTM = Coupon Rate
+If the bond trades at a discount (< $1,000): YTM > Coupon Rate
+If the bond trades at a premium (> $1,000): YTM < Coupon Rate
+Concept: The Inverse Relationship
+The most fundamental rule of bond markets: When interest rates rise, bond prices fall. When interest rates fall, bond prices rise. This is an inverse, seesaw relationship.
+Why? Because existing bonds have fixed coupon payments. If new bonds are issued with higher coupons (because rates rose), the old bonds with lower coupons become less attractive and must drop in price to compete.
+🎯 Exam Trap: The "Semi-Annual" IllusionThe CMA exam will state that a bond pays coupons "semi-annually" but then give you an annual coupon rate and an annual YTM. Your instinct will be to plug those annual numbers directly into the formula. Wrong. You must divide both the coupon payment and the YTM by 2, and double the number of periods. Failing to do this is the single most common error on bond valuation questions.
+✅ Insight: Duration and Price SensitivityNot all bonds react equally to interest rate changes. Three factors determine sensitivity:
+Maturity: Longer maturity = more sensitive. A 30-year bond's price swings much more than a 2-year bond's price for the same rate change.
+Coupon Rate: Lower coupon = more sensitive. A zero-coupon bond is the most sensitive of all.
+Direction: Rate increases hurt bond prices; rate decreases help them. But the magnitude of the change is not perfectly symmetric due to convexity.
+From a Managerial Decision-Making Perspective:
+Debt Issuance: When a CFO issues new bonds, they must price them at the prevailing market yield. If the coupon rate is set too low, the bonds will sell at a discount, raising less capital than par. If set too high, they sell at a premium but cost more in interest over time.
+Interest Rate Risk Management: A company with significant floating-rate debt must understand how rising rates will increase its interest expense. This connects directly to hedging strategies (Topic 7.7).
+Bond Buybacks: If market rates rise after a company issues bonds, those bonds trade at a discount. The company can buy back its own debt below par, generating a gain and reducing leverage.
+Capital Structure: Understanding bond valuation is essential for calculating the after-tax cost of debt, which feeds into WACC (Topic 3.1).
+Why the CMA Tests This Foundation:
+Management accountants must evaluate the cost of debt financing, assess the impact of interest rate changes on the company's balance sheet, and understand how bond market dynamics affect corporate financing decisions. A common real-world trap is a CFO who issues long-term bonds at a fixed rate just before rates rise, locking in above-market interest costs for decades.
+This topic directly connects to:
+Time Value of Money (2.3): Bond pricing is a direct TVM calculation (annuity + lump sum).
+Cost of Capital (3.1): The YTM on existing debt is the starting point for calculating the after-tax cost of debt in WACC.
+Capital Structure Decisions (3.2): Understanding bond pricing helps determine optimal debt levels.
+Interest Rate Risk (7.6): Bond price sensitivity is the core concept of interest rate risk management.
+Hedging Fundamentals (7.7): Duration and convexity inform hedging strategies.
+Fixed-Income Securities (8.7): Investment analysis of bonds from the investor's perspective.
+━━━━━━━━━━━━━━━━━━━━━━
+🔵 Core Framework / Formula / Logic
+Bond Pricing Formula Matrix
+Component
+Formula
+Variable Definitions
+Coupon Payment (Annual)
+PMT = Coupon Rate × Par Value
+e.g., 6% × $1,000 = $60/year
+Coupon Payment (Semi-Annual)
+PMT = (Coupon Rate × Par Value) / 2
+e.g., (6% × $1,000) / 2 = $30 every 6 months
+Periodic Yield (Semi-Annual)
+r = YTM / 2
+e.g., 8% / 2 = 4% per period
+Total Periods (Semi-Annual)
+n = Years × 2
+e.g., 10 years × 2 = 20 periods
+Bond Price
+PMT × [1-(1+r)^(-n)]/r + FV/(1+r)^n
+PV of Annuity + PV of Lump Sum
+Bond Price Classification Matrix
+Condition
+Price vs. Par
+Why?
+Coupon Rate = YTM
+Price = Par ($1,000)
+Bond's fixed payments match market expectations exactly.
+Coupon Rate > YTM
+Price > Par (Premium)
+Bond pays above-market coupons; investors pay extra to get them.
+Coupon Rate < YTM
+Price < Par (Discount)
+Bond pays below-market coupons; investors demand a price reduction.
+Interest Rate Sensitivity Factors
+Factor
+Effect on Price Sensitivity
+Example
+Longer Maturity
+More sensitive
+30-year bond swings more than 5-year bond
+Lower Coupon Rate
+More sensitive
+Zero-coupon bond is most sensitive
+Higher Coupon Rate
+Less sensitive
+High-coupon bond is more insulated
+Rate Increase
+Price falls
+Existing fixed coupons become less attractive
+Rate Decrease
+Price rises
+Existing fixed coupons become more attractive
+Yield Relationships Matrix
+Yield Measure
+Definition
+Formula / Logic
+Coupon Rate
+Stated annual interest as % of par. Fixed at issuance.
+(Annual Coupon $ / Par Value) × 100
+Current Yield
+Annual coupon as % of current market price.
+(Annual Coupon $ / Market Price) × 100
+Yield to Maturity (YTM)
+Total annualized return if held to maturity.
+The "r" that makes PV of all cash flows = Market Price
+Yield to Call (YTC)
+Return if bond is called before maturity.
+Used when bond is trading at a premium and is callable
+Key Relationship:
+Discount Bond: YTM > Current Yield > Coupon Rate
+Premium Bond: Coupon Rate > Current Yield > YTM
+Par Bond: YTM = Current Yield = Coupon Rate
+Zero-Coupon Bond Pricing
+A zero-coupon bond pays no periodic interest. The investor's entire return comes from buying the bond at a deep discount and receiving par at maturity.
+Formula: PV = FV / (1 + r)^n
+Example: A 5-year zero-coupon bond with $1,000 par and 8% YTM: PV = $1,000 / (1.08)^5 = $1,000 / 1.4693 = $680.58
+Diagnostic Reasoning Table: Bond Patterns
+Observation
+Interpretation
+Action/Implication
+Bond trading at $920 (below $1,000 par)
+Market rates have risen above the coupon rate.
+YTM > Coupon Rate. Bond is at a discount.
+Bond trading at $1,080 (above $1,000 par)
+Market rates have fallen below the coupon rate.
+YTM < Coupon Rate. Bond is at a premium.
+30-year bond price drops 15% after a 1% rate hike
+Long maturity = high sensitivity.
+Company should consider shorter-duration debt to reduce rate risk.
+2-year bond price drops only 1% after a 1% rate hike
+Short maturity = low sensitivity.
+Short-term debt is less exposed to rate volatility.
+Zero-coupon bond has extreme price swings
+No coupons to cushion the price impact.
+Highest interest rate risk of all bond types.
+Memory Aid: "P-C-I-D" (Bond Price Drivers)
+Par: What you get back at maturity.
+Coupon: What you get periodically.
+Interest Rates: The seesaw. Rates up → Price down.
+Duration: Longer maturity + lower coupon = more volatile.
+The Seesaw Rule: "Rates go UP, Prices go DOWN. Rates go DOWN, Prices go UP."
+Exam Logic Shortcuts:
+If the problem says "semi-annual coupons," immediately divide the coupon by 2, divide YTM by 2, and multiply years by 2.
+If Coupon Rate > YTM, the answer must be a price above par.
+If Coupon Rate < YTM, the answer must be a price below par.
+If Coupon Rate = YTM, the price is exactly par. No calculation needed.
+For zero-coupon bonds, there is no annuity component. Just discount the par value.
+━━━━━━━━━━━━━━━━━━━━━━
+🟣 Worked Example (Very Important)
+Scenario: Apex Manufacturing issued a bond 2 years ago with the following terms:
+Par Value: $1,000
+Coupon Rate: 6% per year, paid semi-annually
+Original Maturity: 10 years (so 8 years remaining)
+Current Market Yield (YTM): 8% per year
+The CFO wants to know the current market price of the bond to assess whether the company should consider buying it back.
+Required:
+Calculate the semi-annual coupon payment and the number of remaining periods.
+Calculate the current market price of the bond.
+Determine whether the bond is trading at a premium, discount, or par, and explain why.
+Step-by-Step Solution
+Step 1: Adjust for Semi-Annual Compounding
+Semi-Annual Coupon Payment: (6% × $1,000) / 2 = $60 / 2 = $30
+Semi-Annual YTM: 8% / 2 = 4% per period
+Remaining Periods: 8 years × 2 = 16 periods
+Step 2: Calculate the Bond Price
+Bond Price = PV of Coupon Annuity + PV of Par Value
+PV of Coupon Annuity: = $30 × [1 - (1.04)^(-16)] / 0.04 = $30 × [1 - 0.5339] / 0.04 = $30 × [0.4661] / 0.04 = $30 × 11.6523 = $349.57
+PV of Par Value: = $1,000 / (1.04)^16 = $1,000 / 1.8730 = $533.91
+Bond Price = $349.57 + $533.91 = $883.48
+Step 3: Classify the Bond
+Coupon Rate (6%) < YTM (8%)
+Therefore, the bond trades at a discount.
+Market Price ($883.48) < Par Value ($1,000). ✓
+Economic Logic: The bond pays only $30 every six months (6% annual). But the market now demands an 8% return. New bonds would pay $40 every six months. Since this bond's coupons are below market, investors will only buy it at a reduced price ($883.48) to compensate for the lower coupons. The discount effectively boosts the investor's total return to match the 8% market yield.
+🎯 Exam Trap: The "Annual vs. Semi-Annual" TrapIf you had forgotten to adjust for semi-annual compounding and used the annual figures directly (PMT = $60, r = 8%, n = 8), you would get a price of $884.95, which is close but not exactly correct. On the CMA exam, the answer choices will include both the correct semi-annual answer and the incorrect annual answer. Always adjust for compounding frequency.
+✅ Key Takeaway: Bond pricing is a two-part TVM problem: an annuity (coupons) plus a lump sum (par). Always adjust for the compounding frequency. And always verify your answer against the coupon rate vs. YTM relationship: if YTM > Coupon Rate, the price must be below par.
+━━━━━━━━━━━━━━━━━━━━━━
+🔴 Common Mistakes
+❌ Mistake
+✅ Correction
+Why It Happens
+Using annual coupon and annual YTM when the bond pays semi-annually.
+Divide coupon by 2, divide YTM by 2, multiply years by 2.
+Forgetting to read the compounding frequency in the problem.
+Confusing the coupon rate with the YTM.
+Coupon rate is fixed at issuance. YTM changes daily with market rates.
+Treating both as interchangeable "interest rates."
+Assuming a bond always trades at par.
+Bond price fluctuates with interest rates. Only at issuance (or when YTM = Coupon) does it trade at par.
+Confusing par value (fixed) with market price (variable).
+Calculating the current yield and calling it the YTM.
+Current Yield = Coupon / Price. YTM includes the capital gain/loss from price converging to par at maturity.
+Forgetting that YTM accounts for the pull-to-par effect.
+Assuming longer maturity means less price sensitivity.
+Longer maturity = MORE sensitivity. More periods to discount means greater price impact from rate changes.
+Intuitively thinking "more time = more stability," when the opposite is true.
+Forgetting that zero-coupon bonds have no annuity component.
+Zero-coupon: PV = FV / (1+r)^n only. No coupon annuity.
+Defaulting to the full bond formula even when there are no coupons.
+━━━━━━━━━━━━━━━━━━━━━━
+🟠 Exam Strategy & Tips
+CMA questions on bond valuation will test your ability to calculate bond prices, determine YTM, classify bonds as premium/discount/par, and analyze the impact of interest rate changes.
+If you see this phrasing, think this:
+Exam Phrasing
+What It's Really Asking
+Your Answer
+"Semi-annual coupon payments"
+Adjust all inputs for semi-annual
+Divide PMT and YTM by 2; multiply n by 2.
+"Market interest rates have risen"
+Impact on existing bond prices
+Existing bond prices fall (inverse relationship).
+"Coupon rate exceeds the YTM"
+Bond classification
+Premium bond. Price > Par.
+"YTM exceeds the coupon rate"
+Bond classification
+Discount bond. Price < Par.
+"Zero-coupon bond"
+No annuity component
+PV = FV / (1+r)^n only.
+"Bond is callable at $1,050"
+Yield to Call may be relevant
+If trading at premium, YTC < YTM.
+"30-year bond vs. 5-year bond, same rate change"
+Price sensitivity comparison
+30-year bond has greater price change.
+Computation Shortcuts:
+The Par Check: If Coupon Rate = YTM, the price is exactly par. Skip the calculation.
+The Direction Check: Before calculating, predict whether the price should be above or below par. If your calculation contradicts your prediction, you made an error.
+The Semi-Annual Rule: "Divide the rate, divide the payment, double the periods."
+YTM Approximation: YTM ≈ [Annual Coupon + (Par - Price)/Years] / [(Par + Price)/2]. This gives a rough estimate for interpolation.
+Elimination Strategy:
+If the coupon rate is 6% and YTM is 8%, eliminate any answer choice above $1,000. The bond must trade at a discount.
+If the problem specifies semi-annual payments and an answer choice uses n = 10 (instead of 20) for a 10-year bond, eliminate it.
+If the question asks for the price of a zero-coupon bond and an answer choice includes an annuity factor, eliminate it.
+Time Management: Bond pricing questions are calculation-intensive. Write down the four variables immediately: PMT = ?, r = ?, n = ?, FV = ?. Then plug into the formula. If the problem asks for YTM (which requires trial-and-error or interpolation), use the approximation formula first to narrow down the answer choices.
+Most Students Fail Because They:
+Forget to adjust for semi-annual compounding.
+Confuse the coupon rate (fixed) with the YTM (market-driven).
+Cannot explain why bond prices move inversely to interest rates.
+Misapply the current yield formula when the question asks for YTM.
+Forget that a bond's price converges to par as it approaches maturity (the "pull to par" effect).
+━━━━━━━━━━━━━━━━━━━━━━
+🧠 Memory Aids & Shortcuts
+The Seesaw Rule: "Rates UP → Prices DOWN. Rates DOWN → Prices UP."
+The Premium/Discount Rule: "Coupon > YTM = Premium. Coupon < YTM = Discount. Coupon = YTM = Par."
+The Semi-Annual Mantra: "Halve the rate, halve the payment, double the time."
+The Sensitivity Rule: "Long and Low = Volatile." (Long maturity + Low coupon = high sensitivity).
+The Zero-Coupon Rule: "No coupons, no annuity. Just discount the par."
+Managerial Shortcut:
+Need to price a bond? PV of Annuity (coupons) + PV of Lump Sum (par).
+Need to know if rates hurt your bond portfolio? Check duration: longer + lower coupon = more pain.
+Need to compare yields? YTM > Current Yield > Coupon Rate (for discount bonds).
+━━━━━━━━━━━━━━━━━━━━━━
+🟢 Quick Check (Self-Test)
+Q1 (Conceptual): A bond has a coupon rate of 5% and a yield to maturity of 7%. The bond will trade at: A) A premium above par value. B) Exactly par value. C) A discount below par value. D) Cannot be determined without knowing the maturity.
+✅ Answer: C Explanation: When the YTM (7%) exceeds the coupon rate (5%), the bond's fixed coupons are below what the market currently demands. Investors will only buy the bond at a price below par to compensate for the lower coupons. This is a discount bond. The relationship between coupon rate and YTM is sufficient to determine premium/discount/par classification without knowing the exact maturity.
+Q2 (Computational): A 5-year bond with a $1,000 par value pays a 10% annual coupon semi-annually. The current YTM is 8% per year. What is the bond's approximate market price? A) $1,081 B) $1,000 C) $925 D) $1,150
+✅ Answer: A Explanation:
+Semi-annual coupon = (10% × $1,000) / 2 = $50
+Semi-annual YTM = 8% / 2 = 4%
+Periods = 5 × 2 = 10
+PV of Annuity = $50 × [1 - (1.04)^(-10)] / 0.04 = $50 × 8.1109 = $405.55
+PV of Par = $1,000 / (1.04)^10 = $1,000 / 1.4802 = $675.56
+Bond Price = $405.55 + $675.56 = $1,081.11
+Since Coupon Rate (10%) > YTM (8%), the bond trades at a premium. ✓
+Q3 (Managerial Interpretation): Market interest rates increase by 2%. Which of the following bonds will experience the greatest percentage decline in price? A) A 5-year bond with a 10% coupon. B) A 5-year bond with a 4% coupon. C) A 20-year bond with a 10% coupon. D) A 20-year bond with a 4% coupon.
+✅ Answer: D Explanation: Price sensitivity increases with longer maturity and lower coupon rate. The 20-year, 4% coupon bond has both characteristics, making it the most sensitive to interest rate changes. It will experience the greatest percentage price decline when rates rise.
+Q4 (Scenario/Application): A company issued 10-year bonds at par with a 6% coupon rate three years ago. Today, the YTM on these bonds is 9%. The CFO is considering buying back the bonds on the open market. What is the financial implication of this buyback? A) The company will have to pay more than par to retire the debt. B) The company can retire the debt for less than the original amount borrowed. C) The buyback will have no gain or loss because the bonds were issued at par. D) The company cannot buy back bonds before maturity.
+✅ Answer: B Explanation: Since the YTM (9%) now exceeds the coupon rate (6%), the bonds are trading at a discount below par. The company can buy them back for less than the $1,000 face value, generating a gain on debt extinguishment and reducing its leverage. This is a common strategy when rates rise after a company issues fixed-rate debt.
+Q5 (Mini-Essay/TBS Style): Apex Corp has $50 million in outstanding 20-year bonds with a 4% coupon, issued 5 years ago. The current YTM for comparable bonds is 7%. The CFO proposes issuing new 15-year bonds at 7% and using the proceeds to retire the old 4% bonds. Evaluate this refinancing strategy from a cash flow and present value perspective.
+✅ Model Answer:
+Current Situation: The old 4% bonds are trading at a significant discount because the YTM (7%) far exceeds the coupon (4%). The market price is well below the $50 million par value.
+Refinancing Logic: The CFO would issue new bonds at 7% (raising cash at par) and use those proceeds to buy back the old bonds at their discounted market price. Since the old bonds trade below par, the company retires $50 million of debt for less than $50 million, generating an immediate gain.
+Cash Flow Trade-Off: However, the new bonds carry a 7% coupon, meaning annual interest expense increases from $2 million (4% × $50M) to $3.5 million (7% × $50M). The company saves on the principal (buying back at a discount) but pays more in annual interest.
+NPV Analysis: The CFO must calculate the NPV of the interest savings (if any) versus the cost of the higher coupon. If rates are expected to fall further, waiting might be better. If rates are expected to rise, locking in 7% now is prudent.
+Recommendation: The refinancing is beneficial only if the present value of retiring the debt at a discount exceeds the present value of the additional interest cost over the remaining life. A full NPV analysis is required before proceeding.
+━━━━━━━━━━━━━━━━━━━━━━
+🟣 Scenario-Based Application
+Scenario: TechGrow Inc. has $100 million in outstanding bonds with the following characteristics:
+Par Value: $1,000 per bond ($100 million total)
+Coupon Rate: 5%, paid semi-annually
+Maturity: 15 years remaining
+Current YTM: 8%
+The CFO is preparing for a board meeting where three strategic options will be discussed:
+Option A: Do nothing. Continue paying the 5% coupon.
+Option B: Buy back all outstanding bonds on the open market at the current price.
+Option C: Issue new 15-year bonds at 8% and use proceeds to retire the old bonds.
+The board wants to understand the current market value of the debt and the financial implications of each option.
+Managerial Analysis & Decision Impact:
+Step 1: Calculate Current Market Price per Bond
+Semi-annual coupon = (5% × $1,000) / 2 = $25
+Semi-annual YTM = 8% / 2 = 4%
+Periods = 15 × 2 = 30
+PV of Coupon Annuity = $25 × [1 - (1.04)^(-30)] / 0.04 = $25 × [1 - 0.3083] / 0.04 = $25 × 17.2920 = $432.30
+PV of Par = $1,000 / (1.04)^30 = $1,000 / 3.2434 = $308.32
+Bond Price = $432.30 + $308.32 = $740.62
+Total Market Value of Debt = ($740.62 / $1,000) × $100 million = $74.06 million
+Step 2: Evaluate Each Option
+Option
+Action
+Financial Impact
+A: Do Nothing
+Continue paying 5% coupon ($5M/year) for 15 years.
+No immediate cash impact. Company continues paying below-market interest. Bondholders bear the loss.
+B: Buy Back
+Repurchase all bonds at $740.62.
+Company pays $74.06M to retire $100M of debt. Immediate gain of $25.94M on extinguishment. Reduces leverage.
+C: Refinance
+Issue new bonds at 8% ($100M at par), use proceeds to buy back old bonds at $74.06M.
+Company retires $100M debt for $74.06M, but now pays 8% ($8M/year) instead of 5% ($5M/year). Higher annual interest cost.
+Step 3: Comparative Analysis
+Metric
+Option A (Do Nothing)
+Option B (Buy Back)
+Option C (Refinance)
+Annual Interest Cost
+$5.0 million
+$0 (debt retired)
+$8.0 million
+Immediate Cash Outflow
+$0
+$74.06 million
+$100M raised, $74.06M spent = $25.94M surplus
+Debt on Balance Sheet
+$100M (par)
+$0
+$100M (new bonds at par)
+Gain/Loss on Extinguishment
+None
++$25.94M gain
++$25.94M gain
+Long-Term Cost
+Lowest (5% rate)
+N/A
+Highest (8% rate)
+Diagnostic Table
+Observation
+Interpretation
+Strategic Implication
+Bond trading at $740.62 (26% discount)
+Market rates (8%) far exceed coupon (5%).
+Company's debt is "cheap" relative to current market.
+Buying back at $740.62 retires $1,000 of debt
+Significant gain on extinguishment.
+Attractive if company has excess cash.
+Refinancing at 8% increases annual interest by $3M
+Higher ongoing cost.
+Only justified if the company needs the debt capacity or expects rates to rise further.
+Recommended Actions:
+If TechGrow has excess cash: Option B (Buy Back) is optimal. The company retires $100M of debt for $74.06M, saves $5M/year in interest, and reduces leverage. The $25.94M gain boosts net income.
+If TechGrow needs to maintain debt capacity: Option C (Refinance) is viable but expensive. The company keeps $100M in debt but at a higher 8% rate. This only makes sense if the company expects rates to rise further or needs the debt for tax shield purposes.
+If TechGrow is cash-constrained: Option A (Do Nothing) is safest. The company continues enjoying below-market 5% interest. The bondholders bear the loss, not TechGrow. There is no obligation to buy back the bonds.
+Board Presentation: Present the NPV of each option over 15 years, discounted at the 8% WACC, to show the true economic cost/benefit of each strategy.
+This integrated analysis ensures that TechGrow's board makes an informed decision based on present value economics, not just accounting gains or surface-level interest rate comparisons.
+━━━━━━━━━━━━━━━━━━━━━━
+🟢 Final Summary Table
+Concept
+Key Point
+Formula / Logic
+Exam Trap
+Bond Price
+PV of all future cash flows.
+PV of Coupon Annuity + PV of Par Value.
+Forgetting to include the par value lump sum.
+Coupon Payment
+Periodic interest payment.
+Coupon Rate × Par Value / periods per year.
+Using annual coupon when payments are semi-annual.
+YTM
+Discount rate that equates PV of cash flows to market price.
+The "r" in the bond pricing formula.
+Confusing YTM with coupon rate or current yield.
+Premium Bond
+Coupon Rate > YTM. Price > Par.
+Investor pays extra for above-market coupons.
+Assuming the bond must trade at par.
+Discount Bond
+Coupon Rate < YTM. Price < Par.
+Investor pays less to compensate for below-market coupons.
+Forgetting that discount boosts effective yield to match YTM.
+Interest Rate Effect
+Inverse relationship with bond prices.
+Rates UP → Prices DOWN. Rates DOWN → Prices UP.
+Assuming rates and prices move in the same direction.
+Price Sensitivity
+Longer maturity + lower coupon = more sensitive.
+30-year zero-coupon is most sensitive.
+Assuming short-term bonds are more volatile.
+Semi-Annual Adjustment
+Divide coupon and YTM by 2; multiply periods by 2.
+PMT/2, r/2, n×2.
+Using annual figures directly without adjustment.
+Zero-Coupon Bond
+No periodic payments. Deep discount.
+PV = FV / (1+r)^n.
+Including an annuity component when there are no coupons.
+Current Yield
+Annual coupon / Current market price.
+Does not include capital gain/loss.
+Confusing current yield with YTM.
+Pull to Par
+Bond price converges to par as maturity approaches.
+Discount bonds rise toward par; premium bonds fall toward par.
+Forgetting this convergence effect.

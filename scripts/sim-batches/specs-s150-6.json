@@ -1,0 +1,107 @@
+[
+  {
+    "topicId": "cmv0a2hy1006s13ikq46127xl",
+    "conceptIndex": 0,
+    "spec": {
+      "kind": "formula",
+      "title": "Goal Congruence: Spite-Buying Destroys $150k",
+      "caption": "Buying outside at $55 to spite a $40-cost sister division burns $15/unit of corporate profit.",
+      "insight": "Sellers want the highest transfer price, buyers the lowest — unchecked, managers suboptimize: the buyer purchases externally at higher corporate cost just to spite the seller. The CMA designs systems aligning divisional incentives with corporate wealth maximization.",
+      "params": [
+        { "name": "variable_cost_unit", "label": "Internal Variable Cost /unit", "min": 1, "max": 10000, "step": 0.5, "default": 40, "unit": "$" },
+        { "name": "market_price", "label": "Market / Outside Price /unit", "min": 1, "max": 10000, "step": 0.5, "default": 55, "unit": "$" },
+        { "name": "units", "label": "Units Transferred", "min": 100, "max": 1000000, "step": 100, "default": 10000, "unit": "units" }
+      ],
+      "outputs": [
+        { "name": "corp_gain_internal", "label": "Corporate Gain from Internal Transfer", "formula": "(market_price - variable_cost_unit) * units", "precision": 0, "emphasis": true },
+        { "name": "per_unit_conflict_gap", "label": "Divisional Conflict Gap /unit", "formula": "market_price - variable_cost_unit", "precision": 2, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Healthy internal market", "description": "Make at $40 vs buy at $55: internal transfer saves the corporation $150k.", "changes": [{ "name": "variable_cost_unit", "value": 40 }, { "name": "market_price", "value": 55 }] },
+        { "label": "Spite-buying", "description": "Buyer pays $55 outside to deny the seller profit: the $150k evaporates corporately.", "changes": [{ "name": "market_price", "value": 55 }] },
+        { "label": "Internal cost above market", "description": "At $60 internal variable vs $55 market, buying outside is genuinely correct.", "changes": [{ "name": "variable_cost_unit", "value": 60 }] }
+      ],
+      "chart": { "sweep": "market_price", "series": ["corp_gain_internal"], "xAxisLabel": "Market / Outside Price ($)", "yAxisLabel": "Corporate Gain from Internal Transfer ($)", "samples": 40 }
+    }
+  },
+  {
+    "topicId": "cmv0a2hy1006s13ikq46127xl",
+    "conceptIndex": 1,
+    "spec": {
+      "kind": "formula",
+      "title": "Negotiation Bounds: Floor = Variable + Opportunity Cost",
+      "caption": "Idle: zone $40–$55. Full capacity: floor $60 > ceiling $55 — no deal, buy outside.",
+      "insight": "Minimum TP = incremental (variable) cost + opportunity cost ($0 with idle capacity; lost external contribution at full capacity). Maximum TP = outside supplier price (or NRV for intermediate goods). Internal transfer only when Min ≤ Max; otherwise the corporation is better off buying externally.",
+      "params": [
+        { "name": "variable_cost_unit", "label": "Seller Variable Cost /unit", "min": 1, "max": 10000, "step": 0.5, "default": 40, "unit": "$" },
+        { "name": "opportunity_cost_unit", "label": "Opportunity Cost /unit", "min": 0, "max": 10000, "step": 0.5, "default": 0, "unit": "$", "description": "0 with idle capacity; lost external CM at full capacity." },
+        { "name": "outside_price", "label": "Outside Supplier Price (Ceiling)", "min": 1, "max": 10000, "step": 0.5, "default": 55, "unit": "$" },
+        { "name": "units", "label": "Units", "min": 100, "max": 1000000, "step": 100, "default": 10000, "unit": "units" }
+      ],
+      "outputs": [
+        { "name": "min_transfer_price", "label": "Minimum TP (Seller Floor)", "formula": "variable_cost_unit + opportunity_cost_unit", "precision": 2, "emphasis": true },
+        { "name": "max_transfer_price", "label": "Maximum TP (Buyer Ceiling)", "formula": "outside_price", "precision": 2, "emphasis": true },
+        { "name": "negotiation_zone_width", "label": "Negotiation Zone Width /unit", "formula": "outside_price - (variable_cost_unit + opportunity_cost_unit)", "precision": 2 }
+      ],
+      "scenarios": [
+        { "label": "Idle capacity", "description": "Floor $40, ceiling $55: $15 zone — any price inside wins for both sides.", "changes": [{ "name": "opportunity_cost_unit", "value": 0 }] },
+        { "label": "Full capacity", "description": "Lost CM $20 lifts the floor to $60 > $55 ceiling: buy outside, corporation wins.", "changes": [{ "name": "opportunity_cost_unit", "value": 20 }] },
+        { "label": "Knife-edge deal", "description": "Floor meets ceiling at $45: transfer happens, neither side gains slack.", "changes": [{ "name": "opportunity_cost_unit", "value": 5 }, { "name": "outside_price", "value": 45 }] }
+      ],
+      "chart": { "sweep": "outside_price", "series": ["max_transfer_price"], "xAxisLabel": "Outside Supplier Price ($)", "yAxisLabel": "Buyer Ceiling ($)", "samples": 40 }
+    }
+  },
+  {
+    "topicId": "cmv0a2hy1006s13ikq46127xl",
+    "conceptIndex": 2,
+    "spec": {
+      "kind": "formula",
+      "title": "Market-Based Pricing: Objective, Congruent, Rarely Perfect",
+      "caption": "At $55 market the seller books $150k profit and both sides act like independents.",
+      "insight": "Set TP = competitive market price. Pros: objective, goal-congruent, tax-authority friendly — the GAAP/tax-preferred method when a true competitive market exists. Cons: perfect markets for the exact intermediate product rarely exist; slight product differences force subjective adjustments.",
+      "params": [
+        { "name": "market_price", "label": "Competitive Market Price /unit", "min": 1, "max": 10000, "step": 0.5, "default": 55, "unit": "$" },
+        { "name": "variable_cost_unit", "label": "Seller Variable Cost /unit", "min": 1, "max": 10000, "step": 0.5, "default": 40, "unit": "$" },
+        { "name": "units", "label": "Units Transferred", "min": 100, "max": 1000000, "step": 100, "default": 10000, "unit": "units" }
+      ],
+      "outputs": [
+        { "name": "seller_division_profit", "label": "Seller Division Profit (Market TP)", "formula": "(market_price - variable_cost_unit) * units", "precision": 0, "emphasis": true },
+        { "name": "buyer_total_cost", "label": "Buyer Total Cost (Market TP)", "formula": "market_price * units", "precision": 0 },
+        { "name": "tp_to_use", "label": "Transfer Price (= Market)", "formula": "market_price", "precision": 2, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Competitive market exists", "description": "Perfect external price at $55: seller earns $150k, incentives align.", "changes": [{ "name": "market_price", "value": 55 }] },
+        { "label": "Market sags below cost", "description": "At $35 vs $40 variable cost the seller loses on every internal unit — market discipline bites.", "changes": [{ "name": "market_price", "value": 35 }] },
+        { "label": "Rich market price", "description": "At $80 the seller books $400k — autonomy rewarded, buyer grumbles.", "changes": [{ "name": "market_price", "value": 80 }] }
+      ],
+      "chart": { "sweep": "market_price", "series": ["seller_division_profit"], "xAxisLabel": "Market Price ($)", "yAxisLabel": "Seller Profit ($)", "samples": 40 }
+    }
+  },
+  {
+    "topicId": "cmv0a2hy1006s13ikq46127xl",
+    "conceptIndex": 3,
+    "spec": {
+      "kind": "formula",
+      "title": "Cost-Based Pricing: Motivates Nobody, Distorts Make-vs-Buy",
+      "caption": "Full-cost TP $55 > market $50: buyer outsources though internal variable cost is $40 — corporation loses.",
+      "insight": "Variable-cost TP: seller earns zero — motivation destroyed. Full-cost TP: fixed allocations become buyer's variable costs and can exceed market price, triggering value-destroying external buys. Pure cost pricing is discouraged for evaluation: no selling-division profit, warped sourcing signals.",
+      "params": [
+        { "name": "variable_cost_unit", "label": "Variable Cost /unit", "min": 1, "max": 10000, "step": 0.5, "default": 40, "unit": "$" },
+        { "name": "allocated_fixed_unit", "label": "Allocated Fixed Overhead /unit", "min": 0, "max": 10000, "step": 0.5, "default": 15, "unit": "$" },
+        { "name": "outside_price", "label": "Outside Market Price /unit", "min": 1, "max": 10000, "step": 0.5, "default": 50, "unit": "$" },
+        { "name": "units", "label": "Units", "min": 100, "max": 1000000, "step": 100, "default": 10000, "unit": "units" }
+      ],
+      "outputs": [
+        { "name": "tp_variable_cost", "label": "TP at Variable Cost", "formula": "variable_cost_unit", "precision": 2 },
+        { "name": "tp_full_cost", "label": "TP at Full Cost", "formula": "variable_cost_unit + allocated_fixed_unit", "precision": 2, "emphasis": true },
+        { "name": "buyer_overpay_vs_market", "label": "Buyer Overpay if Forced Internal (Full)", "formula": "(variable_cost_unit + allocated_fixed_unit - outside_price) * units", "precision": 0, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Full cost triggers outsourcing", "description": "TP $55 vs market $50: buyer rationally buys outside; corporation loses $10/unit of real saving.", "changes": [{ "name": "allocated_fixed_unit", "value": 15 }, { "name": "outside_price", "value": 50 }] },
+        { "label": "Variable-cost TP", "description": "TP $40: buyer delighted, seller books zero and stops caring.", "changes": [{ "name": "allocated_fixed_unit", "value": 0 }] },
+        { "label": "Light fixed allocation", "description": "Full cost $45 < market $50: internal sourcing survives even full-cost pricing.", "changes": [{ "name": "allocated_fixed_unit", "value": 5 }] }
+      ],
+      "chart": { "sweep": "allocated_fixed_unit", "series": ["tp_full_cost"], "xAxisLabel": "Allocated Fixed Overhead ($/unit)", "yAxisLabel": "Full-Cost TP ($/unit)", "samples": 40 }
+    }
+  }
+]

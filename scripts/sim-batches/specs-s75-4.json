@@ -1,0 +1,134 @@
+[
+  {
+    "topicId": "cmw9m3x0v00noxj9ntvqqeioz",
+    "conceptIndex": 0,
+    "spec": {
+      "kind": "formula",
+      "title": "Indemnity: Restored, Never Enriched",
+      "caption": "Insurance pays the loss minus deductible, capped at the policy limit — you cannot profit from a claim.",
+      "insight": "The indemnity principle restores the insured to the pre-loss position (a $100k warehouse pays $100k minus deductible, not $150k), preventing moral hazard. Premiums are an operating expense, deductible and premium trade off inversely, and the policy limit is the absolute maximum payable.",
+      "params": [
+        { "name": "loss_amount", "label": "Covered Loss Amount", "min": 1000, "max": 2000000, "step": 1000, "default": 100000, "unit": "$" },
+        { "name": "deductible", "label": "Deductible", "min": 0, "max": 250000, "step": 500, "default": 5000, "unit": "$", "description": "Paid by the insured before the insurer pays." },
+        { "name": "policy_limit", "label": "Policy Limit", "min": 10000, "max": 2000000, "step": 5000, "default": 250000, "unit": "$" }
+      ],
+      "outputs": [
+        { "name": "insurer_pays", "label": "Insurer Pays", "formula": "min(max(0, loss_amount - deductible), policy_limit)", "precision": 0, "emphasis": true },
+        { "name": "out_of_pocket", "label": "Insured's Out-of-Pocket", "formula": "loss_amount - min(max(0, loss_amount - deductible), policy_limit)", "precision": 0, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Warehouse fire", "description": "$100k loss, $5k deductible: insurer pays $95k.", "changes": [{ "name": "loss_amount", "value": 100000 }, { "name": "deductible", "value": 5000 }] },
+        { "label": "Minor loss", "description": "$3k loss sits entirely inside the $5k deductible: insurer pays $0.", "changes": [{ "name": "loss_amount", "value": 3000 }] },
+        { "label": "Catastrophic loss", "description": "$400k loss against a $250k limit: the cap binds and $150k stays uninsured.", "changes": [{ "name": "loss_amount", "value": 400000 }] }
+      ],
+      "chart": { "sweep": "loss_amount", "series": ["insurer_pays", "out_of_pocket"], "xAxisLabel": "Covered Loss ($)", "yAxisLabel": "Dollars ($)", "samples": 40 }
+    }
+  },
+  {
+    "topicId": "cmw9m3x0v00noxj9ntvqqeioz",
+    "conceptIndex": 1,
+    "spec": {
+      "kind": "formula",
+      "title": "Coinsurance Clause: Underinsure, Get Penalized",
+      "caption": "Carrying less than the required % of fair value makes you a co-insurer on every partial loss.",
+      "insight": "Recovery = (Carried / Required) x Loss, where Required = Coinsurance % x Fair Value at time of loss — always capped at the actual loss and policy limit. The correct base is fair value today, not an old purchase price.",
+      "params": [
+        { "name": "fair_value", "label": "Property Fair Value at Loss", "min": 10000, "max": 10000000, "step": 10000, "default": 1000000, "unit": "$" },
+        { "name": "coinsurance_pct", "label": "Coinsurance Requirement", "min": 50, "max": 100, "step": 5, "default": 80, "unit": "%" },
+        { "name": "insurance_carried", "label": "Insurance Carried (Policy Limit)", "min": 10000, "max": 10000000, "step": 10000, "default": 600000, "unit": "$" },
+        { "name": "loss_amount", "label": "Partial Loss Amount", "min": 1000, "max": 5000000, "step": 5000, "default": 200000, "unit": "$" }
+      ],
+      "outputs": [
+        { "name": "required_insurance", "label": "Insurance Required (80% Test)", "formula": "fair_value * coinsurance_pct / 100", "precision": 0 },
+        { "name": "recovery", "label": "Insurance Recovery", "formula": "min(loss_amount, insurance_carried, insurance_carried * loss_amount / max(1, fair_value * coinsurance_pct / 100))", "precision": 0, "emphasis": true },
+        { "name": "penalty", "label": "Coinsurance Penalty (Unrecovered)", "formula": "loss_amount - min(loss_amount, insurance_carried, insurance_carried * loss_amount / max(1, fair_value * coinsurance_pct / 100))", "precision": 0, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Underinsured at 600k", "description": "$1M property insured for $600k (need $800k): a $200k loss recovers only $150k.", "changes": [{ "name": "insurance_carried", "value": 600000 }, { "name": "loss_amount", "value": 200000 }] },
+        { "label": "Fully compliant", "description": "Carrying the full $800k required: the $200k loss is paid in full.", "changes": [{ "name": "insurance_carried", "value": 800000 }] },
+        { "label": "Total loss, underinsured", "description": "$900k fire with $600k carried: recovery caps at the $600k limit.", "changes": [{ "name": "loss_amount", "value": 900000 }] }
+      ],
+      "chart": { "sweep": "insurance_carried", "series": ["recovery", "penalty"], "xAxisLabel": "Insurance Carried ($)", "yAxisLabel": "Dollars ($)", "samples": 40 }
+    }
+  },
+  {
+    "topicId": "cmw9m3x0v00noxj9ntvqqeioz",
+    "conceptIndex": 2,
+    "spec": {
+      "kind": "formula",
+      "title": "Match the Cover to the Exposure",
+      "caption": "Property, liability, interruption, key-person, D&O, and cyber each answer a different loss — size the big two here.",
+      "insight": "Commercial property replaces physical assets (subject to coinsurance); CGL covers third-party injury/damage judgments; business interruption funds lost net income and fixed costs during a rebuild — a liquidity lifeline; key-person cover funds buyouts/replacements (company is beneficiary); D&O attracts board talent; cyber covers breaches and ransomware.",
+      "params": [
+        { "name": "physical_assets", "label": "Physical Assets at Risk", "min": 100000, "max": 100000000, "step": 100000, "default": 5000000, "unit": "$" },
+        { "name": "interruption_days", "label": "Rebuild / Shutdown Duration", "min": 1, "max": 365, "step": 1, "default": 30, "unit": "days" },
+        { "name": "daily_net_income", "label": "Daily Net Income at Risk", "min": 1000, "max": 500000, "step": 1000, "default": 20000, "unit": "$/day" },
+        { "name": "key_person_cost", "label": "Key-Person Replacement Cost", "min": 0, "max": 20000000, "step": 25000, "default": 500000, "unit": "$", "description": "Buyout and replacement cost if a crucial executive dies/disabled." }
+      ],
+      "outputs": [
+        { "name": "interruption_exposure", "label": "Business Interruption Exposure", "formula": "interruption_days * daily_net_income", "precision": 0, "emphasis": true },
+        { "name": "property_exposure", "label": "Property Exposure", "formula": "physical_assets", "precision": 0 },
+        { "name": "key_person_exposure", "label": "Key-Person Exposure", "formula": "key_person_cost", "precision": 0, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Retail chain", "description": "Heavy fixed assets, 60-day rebuild risk: interruption cover is existential.", "changes": [{ "name": "physical_assets", "value": 20000000 }, { "name": "interruption_days", "value": 60 }, { "name": "key_person_cost", "value": 250000 }] },
+        { "label": "Founder-led startup", "description": "Little property, but the founder IS the business: key-person cover dominates.", "changes": [{ "name": "physical_assets", "value": 500000 }, { "name": "interruption_days", "value": 14 }, { "name": "key_person_cost", "value": 2000000 }] },
+        { "label": "Professional firm", "description": "Modest assets, people-based revenue: liability and D&O matter most.", "changes": [{ "name": "physical_assets", "value": 800000 }, { "name": "interruption_days", "value": 21 }, { "name": "key_person_cost", "value": 400000 }] }
+      ],
+      "chart": { "sweep": "interruption_days", "series": ["interruption_exposure"], "xAxisLabel": "Shutdown Duration (days)", "yAxisLabel": "Lost Net Income ($)", "samples": 40 }
+    }
+  },
+  {
+    "topicId": "cmw9m3x0v00noxj9ntvqqeioz",
+    "conceptIndex": 3,
+    "spec": {
+      "kind": "formula",
+      "title": "Self-Insurance and Captives: Keep the Margin In-House",
+      "caption": "Predictable losses don't need an insurer's profit loading — retain them or buy wholesale through a captive.",
+      "insight": "Self-insurance is risk retention (acceptance), not transfer: a fleet with frequent minor accidents reserves its own fund. A captive subsidiary accesses wholesale reinsurance, keeps underwriting profit, and may gain tax advantages. Remember: insurance is a corrective control, not preventive — sprinklers prevent; and a $1M deductible is a risk-appetite statement, self-insuring minor losses.",
+      "params": [
+        { "name": "expected_losses", "label": "Expected Annual Losses", "min": 10000, "max": 10000000, "step": 10000, "default": 800000, "unit": "$/yr" },
+        { "name": "market_loading_pct", "label": "Market Premium Loading", "min": 0, "max": 150, "step": 5, "default": 40, "unit": "%", "description": "Insurer profit + expenses over expected losses." },
+        { "name": "captive_loading_pct", "label": "Captive Reinsurance Loading", "min": 0, "max": 80, "step": 5, "default": 10, "unit": "%", "description": "Wholesale reinsurance cost over expected losses." },
+        { "name": "captive_admin", "label": "Captive Admin Cost /yr", "min": 0, "max": 1000000, "step": 10000, "default": 100000, "unit": "$" }
+      ],
+      "outputs": [
+        { "name": "market_premium", "label": "Traditional Market Premium", "formula": "expected_losses * (1 + market_loading_pct / 100)", "precision": 0, "emphasis": true },
+        { "name": "captive_cost", "label": "Captive All-In Cost", "formula": "expected_losses * (1 + captive_loading_pct / 100) + captive_admin", "precision": 0, "emphasis": true },
+        { "name": "captive_saving", "label": "Captive Saving vs Market", "formula": "expected_losses * (1 + market_loading_pct / 100) - (expected_losses * (1 + captive_loading_pct / 100) + captive_admin)", "precision": 0 }
+      ],
+      "scenarios": [
+        { "label": "Predictable fleet", "description": "Frequent minor accidents, 40% market loading: captive saves $140k/yr.", "changes": [{ "name": "expected_losses", "value": 800000 }, { "name": "market_loading_pct", "value": 40 }] },
+        { "label": "Efficient market", "description": "Only 12% loading: the market beats the captive once admin is counted.", "changes": [{ "name": "market_loading_pct", "value": 12 }] },
+        { "label": "At scale", "description": "$3M expected losses: captive economics dominate.", "changes": [{ "name": "expected_losses", "value": 3000000 }] }
+      ],
+      "chart": { "sweep": "market_loading_pct", "series": ["market_premium", "captive_cost"], "xAxisLabel": "Market Loading (%)", "yAxisLabel": "Annual Cost ($)", "samples": 30 }
+    }
+  },
+  {
+    "topicId": "cmw9m33gw00g6xj9n71mpw6hd",
+    "conceptIndex": 2,
+    "spec": {
+      "kind": "formula",
+      "title": "DuPont in Practice: Margin x Turnover x Leverage",
+      "caption": "ROE is three levers at once — and covenants cap the leverage lever. Dashboards watch all of them early.",
+      "insight": "The CFO aligns operational targets (inventory turns, DSO) with financial goals (ROE, covenants), directs capital to units with the best margin-turnover-leverage combination, and uses integrated dashboards across all four pillars to catch problems months before they reach the income statement.",
+      "params": [
+        { "name": "net_margin_pct", "label": "Net Margin", "min": 1, "max": 40, "step": 0.5, "default": 8, "unit": "%" },
+        { "name": "asset_turnover", "label": "Asset Turnover", "min": 0.2, "max": 5, "step": 0.1, "default": 1.5, "unit": "x" },
+        { "name": "leverage", "label": "Leverage (Assets / Equity)", "min": 1, "max": 6, "step": 0.25, "default": 2.5, "unit": "x" },
+        { "name": "covenant_max", "label": "Covenant Max Debt/Equity", "min": 1.5, "max": 6, "step": 0.25, "default": 3, "unit": "x" }
+      ],
+      "outputs": [
+        { "name": "roe_pct", "label": "ROE (DuPont)", "formula": "net_margin_pct * asset_turnover * leverage", "precision": 1, "emphasis": true },
+        { "name": "leverage_headroom", "label": "Leverage Headroom vs Covenant", "formula": "covenant_max - leverage", "precision": 2, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Aligned operator", "description": "8% margin x 1.5 turns x 2.5 leverage: 30% ROE with covenant headroom.", "changes": [{ "name": "net_margin_pct", "value": 8 }, { "name": "asset_turnover", "value": 1.5 }, { "name": "leverage", "value": 2.5 }] },
+        { "label": "Over-levered", "description": "Leverage 3.4x flatters ROE to ~41% but breaches the 3.0x covenant.", "changes": [{ "name": "leverage", "value": 3.4 }] },
+        { "label": "Turnover-led", "description": "Thin 5% margin, fast 3x turns, modest leverage: same ROE, far less risk.", "changes": [{ "name": "net_margin_pct", "value": 5 }, { "name": "asset_turnover", "value": 3 }, { "name": "leverage", "value": 2 }] }
+      ],
+      "chart": { "sweep": "leverage", "series": ["roe_pct"], "xAxisLabel": "Leverage (Assets/Equity)", "yAxisLabel": "ROE (%)", "samples": 21 }
+    }
+  }
+]

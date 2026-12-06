@@ -1,0 +1,112 @@
+[
+  {
+    "topicId": "cmv0a1r7k000613ikwqfv36te",
+    "conceptIndex": 3,
+    "spec": {
+      "kind": "formula",
+      "title": "Comprehensive Income",
+      "caption": "Net income of $1M plus a $200K foreign-currency translation loss in OCI gives $800K comprehensive income. Move OCI to test the bridge.",
+      "insight": "Comprehensive income = net income + other comprehensive income. OCI items affect equity but bypass net income on the income statement.",
+      "params": [
+        { "name": "net_income", "label": "Net Income", "min": -500000, "max": 5000000, "step": 10000, "default": 1000000, "unit": "$" },
+        { "name": "oci_amount", "label": "Other Comprehensive Income", "min": -1000000, "max": 1000000, "step": 10000, "default": -200000, "unit": "$" }
+      ],
+      "outputs": [
+        { "name": "comprehensive_income", "label": "Comprehensive Income", "formula": "net_income + oci_amount", "precision": 0, "emphasis": true },
+        { "name": "oci_pct_of_net", "label": "OCI as % of Net Income", "formula": "oci_amount / max(abs(net_income), 1000) * 100", "precision": 1 }
+      ],
+      "chart": { "sweep": "oci_amount", "series": ["comprehensive_income"], "xAxisLabel": "OCI ($)", "yAxisLabel": "Comprehensive Income ($)" }
+    }
+  },
+  {
+    "topicId": "cmv0a1r7k000613ikwqfv36te",
+    "conceptIndex": 4,
+    "spec": {
+      "kind": "scenario",
+      "title": "Statements as Diagnostic Tools",
+      "caption": "High net income with negative operating cash flow, or a very low inventory turnover, flags problems that a single ratio hides.",
+      "insight": "Stable gross margin with falling net margin, rising inventory days, or income without cash are diagnostic signals — investigate root causes, do not celebrate the headline ratio.",
+      "params": [
+        { "name": "net_income", "label": "Net Income", "min": 10000, "max": 2000000, "step": 10000, "default": 500000, "unit": "$" },
+        { "name": "operating_cash_flow", "label": "Operating Cash Flow", "min": -500000, "max": 2000000, "step": 10000, "default": 300000, "unit": "$" },
+        { "name": "inventory_turnover", "label": "Inventory Turnover", "min": 0.5, "max": 20, "step": 0.5, "default": 4, "unit": "x" }
+      ],
+      "outputs": [
+        { "name": "accrual_gap", "label": "Net Income Minus Operating Cash Flow", "formula": "net_income - operating_cash_flow", "precision": 0, "emphasis": true },
+        { "name": "days_in_inventory", "label": "Days in Inventory", "formula": "365 / max(inventory_turnover, 0.1)", "precision": 1 }
+      ],
+      "scenarios": [
+        { "label": "Profit without cash", "description": "High net income but negative operating cash flow may indicate aggressive revenue recognition or working-capital buildup.", "changes": [{ "name": "net_income", "value": 600000 }, { "name": "operating_cash_flow", "value": -100000 }, { "name": "inventory_turnover", "value": 3 }] },
+        { "label": "Inventory buildup", "description": "Falling turnover stretches days in inventory and can signal obsolescence risk.", "changes": [{ "name": "net_income", "value": 450000 }, { "name": "operating_cash_flow", "value": 100000 }, { "name": "inventory_turnover", "value": 1.5 }] },
+        { "label": "Cash-backed profit", "description": "Operating cash flow exceeds net income and inventory turns quickly — check whether turnover is so high it signals stockouts.", "changes": [{ "name": "net_income", "value": 500000 }, { "name": "operating_cash_flow", "value": 650000 }, { "name": "inventory_turnover", "value": 12 }] }
+      ],
+      "chart": { "sweep": "inventory_turnover", "series": ["days_in_inventory"], "xAxisLabel": "Inventory Turnover (x)", "yAxisLabel": "Days in Inventory" }
+    }
+  },
+  {
+    "topicId": "cmv0a1r7k000613ikwqfv36te",
+    "conceptIndex": 5,
+    "spec": {
+      "kind": "formula",
+      "title": "Average Balance in Turnover Ratios",
+      "caption": "Beginning inventory $300,000 and ending $350,000 average $325,000. Compare turnover on the average balance versus ending balance only.",
+      "insight": "Turnover compares a flow (COGS) with a point-in-time stock, so average inventory aligns timing better. If only ending balance is given, use it but note the limitation.",
+      "params": [
+        { "name": "beginning_inventory", "label": "Beginning Inventory", "min": 0, "max": 2000000, "step": 5000, "default": 300000, "unit": "$" },
+        { "name": "ending_inventory", "label": "Ending Inventory", "min": 1000, "max": 2000000, "step": 5000, "default": 350000, "unit": "$" },
+        { "name": "cogs", "label": "Cost of Goods Sold", "min": 0, "max": 5000000, "step": 10000, "default": 1300000, "unit": "$" }
+      ],
+      "outputs": [
+        { "name": "average_inventory", "label": "Average Inventory", "formula": "(beginning_inventory + ending_inventory) / 2", "precision": 0, "emphasis": true },
+        { "name": "turnover_average", "label": "Inventory Turnover (Average)", "formula": "cogs / max(average_inventory, 1000)", "precision": 2, "emphasis": true },
+        { "name": "turnover_ending_only", "label": "Inventory Turnover (Ending Only)", "formula": "cogs / max(ending_inventory, 1000)", "precision": 2 }
+      ],
+      "chart": { "sweep": "cogs", "series": ["turnover_average", "turnover_ending_only"], "xAxisLabel": "COGS ($)", "yAxisLabel": "Turnover (x)" }
+    }
+  },
+  {
+    "topicId": "cmv0a1r7k000613ikwqfv36te",
+    "conceptIndex": 6,
+    "spec": {
+      "kind": "scenario",
+      "title": "Ratio Interpretation in Context",
+      "caption": "A 1.5x current ratio means different things against different industry benchmarks. Measure the gap to the provided benchmark, not an absolute threshold.",
+      "insight": "Ratios need historical trends, industry benchmarks, targets and peers. 1.5x can be healthy for a fast-collecting tech firm and dangerous for a slow-inventory manufacturer.",
+      "params": [
+        { "name": "firm_current_ratio", "label": "Firm Current Ratio", "min": 0.2, "max": 5, "step": 0.1, "default": 1.5, "unit": "x" },
+        { "name": "benchmark_current_ratio", "label": "Industry Benchmark Current Ratio", "min": 0.5, "max": 5, "step": 0.1, "default": 2, "unit": "x" }
+      ],
+      "outputs": [
+        { "name": "gap_to_benchmark", "label": "Gap to Benchmark (x)", "formula": "firm_current_ratio - benchmark_current_ratio", "precision": 2, "emphasis": true },
+        { "name": "gap_pct", "label": "Gap vs Benchmark (%)", "formula": "(firm_current_ratio - benchmark_current_ratio) / max(benchmark_current_ratio, 0.1) * 100", "precision": 1 }
+      ],
+      "scenarios": [
+        { "label": "Tech firm at 1.5x", "description": "Fast receivables collection makes 1.5x roughly in line with a 1.4x industry benchmark.", "changes": [{ "name": "firm_current_ratio", "value": 1.5 }, { "name": "benchmark_current_ratio", "value": 1.4 }] },
+        { "label": "Manufacturer at 1.5x", "description": "Slow inventory turnover makes the same 1.5x dangerous against a 2.5x industry benchmark.", "changes": [{ "name": "firm_current_ratio", "value": 1.5 }, { "name": "benchmark_current_ratio", "value": 2.5 }] },
+        { "label": "Above benchmark", "description": "Firm sits comfortably above its industry benchmark on this snapshot — still check trends and inventory quality.", "changes": [{ "name": "firm_current_ratio", "value": 2.8 }, { "name": "benchmark_current_ratio", "value": 2 }] }
+      ],
+      "chart": { "sweep": "firm_current_ratio", "series": ["gap_to_benchmark"], "xAxisLabel": "Firm Current Ratio (x)", "yAxisLabel": "Gap to Benchmark (x)" }
+    }
+  },
+  {
+    "topicId": "cmv0a1r7k000613ikwqfv36te",
+    "conceptIndex": 7,
+    "spec": {
+      "kind": "formula",
+      "title": "Cash Flow vs Net Income Trap",
+      "caption": "Focusing only on net income hides liquidity surprises: compare income with operating cash flow and watch inventory days.",
+      "insight": "Celebrating gross margin while missing deteriorating inventory turnover, or income while ignoring operating cash flow, is a classic trap the CMA tests.",
+      "params": [
+        { "name": "net_income", "label": "Net Income", "min": 10000, "max": 2000000, "step": 10000, "default": 800000, "unit": "$" },
+        { "name": "operating_cash_flow", "label": "Operating Cash Flow", "min": -500000, "max": 2000000, "step": 10000, "default": 400000, "unit": "$" },
+        { "name": "inventory_turnover", "label": "Inventory Turnover", "min": 0.5, "max": 20, "step": 0.5, "default": 5, "unit": "x" }
+      ],
+      "outputs": [
+        { "name": "accrual_gap", "label": "Accrual Gap (Income - CFO)", "formula": "net_income - operating_cash_flow", "precision": 0, "emphasis": true },
+        { "name": "days_in_inventory", "label": "Days in Inventory", "formula": "365 / max(inventory_turnover, 0.1)", "precision": 1 },
+        { "name": "cash_conversion_pct", "label": "Cash Conversion (CFO / Income %)", "formula": "operating_cash_flow / max(net_income, 1000) * 100", "precision": 1 }
+      ],
+      "chart": { "sweep": "inventory_turnover", "series": ["days_in_inventory"], "xAxisLabel": "Inventory Turnover (x)", "yAxisLabel": "Days in Inventory" }
+    }
+  }
+]

@@ -1,0 +1,139 @@
+[
+  {
+    "topicId": "cmv0a2ko7007i13ikdwud4k48",
+    "conceptIndex": 5,
+    "spec": {
+      "kind": "formula",
+      "title": "Simple Average vs. Cost-Behavior Forecast",
+      "caption": "Compare the average-cost method with the true fixed-plus-variable cost as forecast volume moves.",
+      "insight": "A simple average is only a valid per-unit cost at the volume where it was computed. Because fixed cost per unit changes with volume, using it to forecast a different volume creates a systematic budget error.",
+      "params": [
+        { "name": "fixed", "label": "Total Fixed Cost", "min": 10000, "max": 500000, "step": 5000, "default": 200000, "unit": "$" },
+        { "name": "vcpu", "label": "Variable Cost per Unit", "min": 1, "max": 100, "step": 1, "default": 15, "unit": "$" },
+        { "name": "actual_units", "label": "Volume Used for the Average", "min": 1000, "max": 50000, "step": 1000, "default": 10000, "unit": "units" },
+        { "name": "forecast_units", "label": "Forecast Volume", "min": 500, "max": 60000, "step": 500, "default": 20000, "unit": "units" }
+      ],
+      "outputs": [
+        { "name": "average_based_forecast", "label": "Average-Cost Forecast", "formula": "(fixed + vcpu * actual_units) / max(actual_units, 1) * forecast_units", "precision": 0 },
+        { "name": "true_forecast", "label": "True Fixed-plus-Variable Cost", "formula": "fixed + vcpu * forecast_units", "precision": 0 },
+        { "name": "forecast_error", "label": "Forecast Error", "formula": "average_based_forecast - true_forecast", "precision": 0, "emphasis": true }
+      ],
+      "chart": { "sweep": "forecast_units", "series": ["average_based_forecast", "true_forecast"], "xAxisLabel": "Forecast Volume (units)", "yAxisLabel": "Forecast Cost ($)" }
+    }
+  },
+  {
+    "topicId": "cmv0a2ko7007i13ikdwud4k48",
+    "conceptIndex": 6,
+    "spec": {
+      "kind": "formula",
+      "title": "Cost Estimation Feeds Break-Even and Flexible Budgets",
+      "caption": "Change the estimated variable cost to see how a cost-estimation error moves the break-even point.",
+      "insight": "Break-even is fixed cost divided by price minus variable cost. If estimation understates variable cost, the break-even looks lower than it really is, and the flexible budget and later variances inherit that error.",
+      "params": [
+        { "name": "fixed", "label": "Total Fixed Cost", "min": 10000, "max": 500000, "step": 5000, "default": 200000, "unit": "$" },
+        { "name": "price", "label": "Selling Price", "min": 20, "max": 200, "step": 5, "default": 60, "unit": "$" },
+        { "name": "true_vcpu", "label": "True Variable Cost per Unit", "min": 5, "max": 100, "step": 1, "default": 25, "unit": "$" },
+        { "name": "estimated_vcpu", "label": "Estimated Variable Cost per Unit", "min": 5, "max": 100, "step": 1, "default": 20, "unit": "$" }
+      ],
+      "outputs": [
+        { "name": "estimated_breakeven", "label": "Break-Even Using the Estimate", "formula": "fixed / max(price - estimated_vcpu, 1)", "precision": 0, "emphasis": true },
+        { "name": "true_breakeven", "label": "True Break-Even", "formula": "fixed / max(price - true_vcpu, 1)", "precision": 0 },
+        { "name": "breakeven_error", "label": "Break-Even Error (Units)", "formula": "estimated_breakeven - true_breakeven", "precision": 0 }
+      ],
+      "chart": { "sweep": "estimated_vcpu", "series": ["estimated_breakeven", "true_breakeven"], "xAxisLabel": "Estimated Variable Cost ($/unit)", "yAxisLabel": "Break-Even Units" }
+    }
+  },
+  {
+    "topicId": "cmv0a2ko7007i13ikdwud4k48",
+    "conceptIndex": 7,
+    "spec": {
+      "kind": "formula",
+      "title": "Logistics: High-Low vs. Regression Under a Fuel Spike",
+      "caption": "Compare a two-point high-low forecast with a regression forecast when one month has an abnormal fuel surcharge.",
+      "insight": "An outlier at the high-activity month inflates the high-low variable rate and every forecast built from it. Regression uses all months and produces a more stable cost estimate when the anomaly is not a permanent cost change.",
+      "params": [
+        { "name": "low_miles", "label": "Low-Mileage Month Miles", "min": 100, "max": 900, "step": 50, "default": 500, "unit": "miles" },
+        { "name": "low_cost", "label": "Cost at Low Mileage", "min": 10000, "max": 100000, "step": 5000, "default": 45000, "unit": "$" },
+        { "name": "high_miles", "label": "High-Mileage Month Miles", "min": 1000, "max": 10000, "step": 100, "default": 3000, "unit": "miles" },
+        { "name": "high_cost", "label": "Cost at High Mileage", "min": 20000, "max": 300000, "step": 5000, "default": 120000, "unit": "$" },
+        { "name": "regression_rate", "label": "Regression Cost per Mile", "min": 1, "max": 50, "step": 1, "default": 22, "unit": "$/mile" },
+        { "name": "forecast_miles", "label": "Forecast Monthly Miles", "min": 1000, "max": 12000, "step": 500, "default": 5000, "unit": "miles" }
+      ],
+      "outputs": [
+        { "name": "high_low_rate", "label": "High-Low Cost per Mile", "formula": "(high_cost - low_cost) / (high_miles - low_miles)", "precision": 2 },
+        { "name": "high_low_forecast", "label": "High-Low Forecast", "formula": "low_cost + high_low_rate * (forecast_miles - low_miles)", "precision": 0 },
+        { "name": "regression_forecast", "label": "Regression Forecast", "formula": "(high_cost - regression_rate * high_miles) + regression_rate * forecast_miles", "precision": 0, "emphasis": true }
+      ],
+      "chart": { "sweep": "forecast_miles", "series": ["high_low_forecast", "regression_forecast"], "xAxisLabel": "Monthly Miles", "yAxisLabel": "Forecast Cost ($)" }
+    }
+  },
+  {
+    "topicId": "cmw9m390p00hmxj9n174yakcw",
+    "conceptIndex": 0,
+    "spec": {
+      "kind": "formula",
+      "title": "Cost of Capital as the Hurdle Rate",
+      "caption": "Set a project's return and the WACC to see the annual value created or destroyed on the invested capital.",
+      "insight": "The WACC is the minimum return investors require. A project earning above WACC creates value; one earning below WACC destroys value even if its accounting profit is positive.",
+      "params": [
+        { "name": "investment", "label": "Capital Invested", "min": 100000, "max": 10000000, "step": 50000, "default": 1000000, "unit": "$" },
+        { "name": "project_return", "label": "Project Return", "min": 1, "max": 30, "step": 0.5, "default": 12, "unit": "%" },
+        { "name": "wacc", "label": "WACC", "min": 1, "max": 20, "step": 0.5, "default": 9, "unit": "%" }
+      ],
+      "outputs": [
+        { "name": "return_spread", "label": "Return Above WACC", "formula": "project_return - wacc", "precision": 1, "emphasis": true },
+        { "name": "annual_value_created", "label": "Annual Value Created", "formula": "investment * (project_return - wacc) / 100", "precision": 0 },
+        { "name": "capital_charge", "label": "Annual Capital Charge", "formula": "investment * wacc / 100", "precision": 0 }
+      ],
+      "chart": { "sweep": "wacc", "series": ["annual_value_created"], "xAxisLabel": "WACC (%)", "yAxisLabel": "Annual Value Created ($)" }
+    }
+  },
+  {
+    "topicId": "cmw9m390p00hmxj9n174yakcw",
+    "conceptIndex": 1,
+    "spec": {
+      "kind": "formula",
+      "title": "The Three Component Costs of Capital",
+      "caption": "Adjust debt, preferred stock, and CAPM inputs to see each component cost before blending them into WACC.",
+      "insight": "Debt is adjusted for the tax shield because interest is deductible; preferred and common dividends are not. Equity's cost comes from CAPM: the risk-free rate plus beta times the market risk premium.",
+      "params": [
+        { "name": "rd", "label": "Pre-Tax Cost of Debt", "min": 1, "max": 20, "step": 0.5, "default": 8, "unit": "%" },
+        { "name": "tax", "label": "Corporate Tax Rate", "min": 0, "max": 50, "step": 1, "default": 30, "unit": "%" },
+        { "name": "dp", "label": "Annual Preferred Dividend", "min": 1, "max": 20, "step": 0.5, "default": 8, "unit": "$" },
+        { "name": "pnet", "label": "Net Preferred Issue Price", "min": 20, "max": 200, "step": 5, "default": 95, "unit": "$" },
+        { "name": "rf", "label": "Risk-Free Rate", "min": 1, "max": 10, "step": 0.5, "default": 4, "unit": "%" },
+        { "name": "beta", "label": "Beta", "min": 0.2, "max": 2.5, "step": 0.1, "default": 1.2, "unit": "beta" }
+      ],
+      "outputs": [
+        { "name": "after_tax_debt", "label": "After-Tax Cost of Debt", "formula": "rd * (1 - tax / 100)", "precision": 2, "emphasis": true },
+        { "name": "preferred", "label": "Cost of Preferred Stock", "formula": "dp / pnet * 100", "precision": 2 },
+        { "name": "capm_equity", "label": "CAPM Cost of Equity (5% MRP)", "formula": "rf + beta * 5", "precision": 2 }
+      ],
+      "chart": { "sweep": "rd", "series": ["after_tax_debt"], "xAxisLabel": "Pre-Tax Cost of Debt (%)", "yAxisLabel": "After-Tax Cost of Debt (%)" }
+    }
+  },
+  {
+    "topicId": "cmw9m390p00hmxj9n174yakcw",
+    "conceptIndex": 2,
+    "spec": {
+      "kind": "formula",
+      "title": "WACC with Market-Value Weights",
+      "caption": "Set debt and preferred weights, the remaining equity weight, and each component cost to compute WACC.",
+      "insight": "WACC is a weighted average of after-tax debt, preferred, and common equity costs using market-value weights. Book weights and pre-tax debt both bias the hurdle rate and the accept/reject decision.",
+      "params": [
+        { "name": "debt_weight", "label": "Debt Weight (Market Value)", "min": 0, "max": 0.6, "step": 0.05, "default": 0.4, "unit": "share" },
+        { "name": "preferred_weight", "label": "Preferred Weight (Market Value)", "min": 0, "max": 0.4, "step": 0.05, "default": 0.1, "unit": "share" },
+        { "name": "rd", "label": "Pre-Tax Cost of Debt", "min": 1, "max": 15, "step": 0.5, "default": 7, "unit": "%" },
+        { "name": "tax", "label": "Corporate Tax Rate", "min": 0, "max": 50, "step": 1, "default": 30, "unit": "%" },
+        { "name": "rp", "label": "Cost of Preferred Stock", "min": 1, "max": 15, "step": 0.5, "default": 8, "unit": "%" },
+        { "name": "re", "label": "Cost of Common Equity", "min": 1, "max": 25, "step": 0.5, "default": 12, "unit": "%" }
+      ],
+      "outputs": [
+        { "name": "equity_weight", "label": "Implied Equity Weight", "formula": "1 - debt_weight - preferred_weight", "precision": 2 },
+        { "name": "wacc", "label": "Weighted Average Cost of Capital", "formula": "debt_weight * rd * (1 - tax / 100) + preferred_weight * rp + equity_weight * re", "precision": 2, "emphasis": true },
+        { "name": "after_tax_debt", "label": "After-Tax Cost of Debt", "formula": "rd * (1 - tax / 100)", "precision": 2 }
+      ],
+      "chart": { "sweep": "debt_weight", "series": ["wacc"], "xAxisLabel": "Debt Weight (share)", "yAxisLabel": "WACC (%)" }
+    }
+  }
+]

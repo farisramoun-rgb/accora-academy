@@ -1,0 +1,105 @@
+﻿Section 1: Types of Controls (Preventive, Detective, Corrective)
+Q1. What is the primary objective of internal controls? A) Maximize ROI B) Safeguard assets & ensure accuracy C) Eliminate all risk D) Guarantee stock price Ans: B | Exp: Controls safeguard assets, ensure reliable reporting, and promote compliance/efficiency.
+Q2. A control designed to stop an error or fraud before it occurs is: A) Detective B) Corrective C) Preventive D) Compensating Ans: C | Exp: Preventive controls are proactive and act as the first line of defense.
+Q3. A control designed to find an error or fraud that has already occurred is: A) Detective B) Corrective C) Preventive D) Directive Ans: A | Exp: Detective controls are reactive and act as the second line of defense.
+Q4. A control designed to fix an error and recover losses is: A) Detective B) Corrective C) Preventive D) Authorization Ans: B | Exp: Corrective controls address the aftermath of a discovered issue.
+Q5. Which of the following is a Preventive control? A) Bank reconciliation B) Passwords C) Internal audit D) Data backups Ans: B | Exp: Passwords stop unauthorized access before it happens.
+Q6. Which of the following is a Detective control? A) Physical locks B) Background checks C) Variance analysis D) MFA Ans: C | Exp: Variance analysis detects deviations from budgets after they occur.
+Q7. Which of the following is a Corrective control? A) Security badges B) Insurance claims C) Authorization limits D) Cycle counts Ans: B | Exp: Insurance recovers financial losses after an event (Corrective/Recovery).
+Q8. A monthly bank reconciliation is best classified as a: A) Preventive control B) Detective control C) Corrective control D) Compensating control Ans: B | Exp: It discovers errors/fraud after they occur; it does not prevent them.
+Q9. Physical inventory counts are: A) Preventive B) Detective C) Corrective D) Custody Ans: B | Exp: They discover shrinkage or errors after the fact.
+Q10. Restoring data from an off-site server after a crash is: A) Preventive B) Detective C) Corrective D) SoD Ans: C | Exp: Data backups and restoration are classic corrective controls.
+Q11. Requiring dual authorization (two signatures) on large checks is: A) Preventive B) Detective C) Corrective D) Compensating Ans: A | Exp: It stops unilateral fraud or unauthorized payments before they occur.
+Q12. Reviewing IT system logs for weekend access is: A) Preventive B) Detective C) Corrective D) Custody Ans: B | Exp: It finds unauthorized access after it has happened.
+Q13. Conducting background checks on new hires is: A) Preventive B) Detective C) Corrective D) Recordkeeping Ans: A | Exp: It prevents hiring individuals with a history of fraud.
+Q14. Applying software patches to close a known security loophole is: A) Preventive B) Detective C) Corrective D) Custody Ans: C | Exp: The text classifies modifying systems/patching loopholes after discovery as Corrective.
+Q15. Fidelity bonds purchased by a company serve as what type of control? A) Preventive B) Detective C) Corrective D) Authorization Ans: C | Exp: They recover losses from employee theft (Corrective/Recovery).
+Q16. Terminating an employee caught committing fraud is: A) Preventive B) Detective C) Corrective D) Custody Ans: C | Exp: Disciplinary action addresses the issue and deters future occurrences.
+Q17. Locked warehouse doors are: A) Preventive B) Detective C) Corrective D) Recordkeeping Ans: A | Exp: They act as a physical barrier preventing theft.
+Q18. Modifying purchasing procedures to require three bids after discovering a conflict of interest is: A) Preventive B) Detective C) Corrective D) Custody Ans: C | Exp: It fixes the root cause to prevent recurrence.
+Q19. A surprise cash count by the controller is: A) Preventive B) Detective C) Corrective D) Compensating Ans: B | Exp: It discovers discrepancies or theft that have already occurred.
+Q20. Which statement represents a common CMA exam trap? A) Bank recs are detective B) Preventive controls eliminate the need for detective controls C) SoD separates A-C-R D) Cost-benefit applies Ans: B | Exp: Detective controls are always needed because preventive controls can fail or be bypassed.
+Section 2: Segregation of Duties (SoD)
+Q21. The SoD triad consists of: A) Authorization, Custody, Recordkeeping B) Buy, Sell, Hold C) Plan, Do, Check D) Input, Process, Output Ans: A | Exp: These three functions must be separated to prevent fraud and concealment.
+Q22. "Authorization" in the SoD triad means: A) Holding the asset B) Approving the transaction C) Posting the journal entry D) Reconciling the bank Ans: B | Exp: It is the power to approve or initiate a transaction.
+Q23. "Custody" in the SoD triad means: A) Approving POs B) Physical possession of the asset C) Recording in the ledger D) Auditing Ans: B | Exp: It involves handling cash, inventory, or checks.
+Q24. "Recordkeeping" in the SoD triad means: A) Holding cash B) Approving write-offs C) Posting to the general ledger D) Signing checks Ans: C | Exp: It is the ability to record the transaction in the accounting system.
+Q25. Combining Authorization and Custody allows an employee to: A) Steal and hide it B) Authorize a fake purchase and steal the goods C) Alter the books D) Lap accounts Ans: B | Exp: They can approve a transaction and take the asset.
+Q26. Combining Custody and Recordkeeping allows an employee to: A) Steal the asset and alter the books to hide it B) Approve own POs C) Create ghost employees D) Kite checks Ans: A | Exp: They can take the asset and manipulate the ledger to cover it up.
+Q27. Combining Authorization and Recordkeeping allows an employee to: A) Steal cash B) Create fake journal entries to cover unauthorized spending C) Skim cash D) Lap accounts Ans: B | Exp: They can approve a bad transaction and record it falsely.
+Q28. Who should have custody of incoming cash? A) AR Clerk B) Controller C) Cashier/Mailroom D) AP Clerk Ans: C | Exp: Custody must be separate from AR recordkeeping.
+Q29. Who should record Accounts Receivable? A) Cashier B) Mailroom clerk C) AR Clerk D) Treasurer Ans: C | Exp: Recordkeeping must be separate from cash custody.
+Q30. Who should authorize AR write-offs? A) AR Clerk B) Sales Rep C) Controller/CFO D) Cashier Ans: C | Exp: Authorization must be independent of AR recordkeeping and cash custody.
+Q31. The mailroom clerk should NOT: A) Open mail B) List checks C) Post to AR ledger D) Forward cash to cashier Ans: C | Exp: Posting to AR is recordkeeping; mailroom has custody.
+Q32. The AP clerk should NOT: A) Enter invoices B) Match POs C) Sign checks D) File documents Ans: C | Exp: Signing checks is custody/authorization; AP is recordkeeping.
+Q33. The warehouse clerk should NOT: A) Receive goods B) Count inventory C) Update perpetual inventory records D) Sign receiving reports Ans: C | Exp: Updating records is recordkeeping; warehouse has custody.
+Q34. The payroll clerk should NOT: A) Calculate hours B) Distribute checks C) Update HR master D) Prepare tax forms Ans: B | Exp: Distributing checks is custody; payroll is recordkeeping.
+Q35. The Treasurer (who signs checks) should NOT: A) Hold blank checks B) Reconcile the bank statement C) Custody cash D) Authorize wire transfers Ans: B | Exp: Bank recs must be done by someone without custody or auth over cash.
+Q36. An IT administrator should NOT: A) Create users B) Assign roles C) Initiate business transactions D) Patch servers Ans: C | Exp: IT has system custody/access, not business authorization.
+Q37. Proper SoD in cash receipts requires: A) Cashier records AR B) Mailroom posts AR C) Cashier deposits, AR records D) Controller holds cash Ans: C | Exp: Separates custody (cashier) from recordkeeping (AR).
+Q38. Proper SoD in disbursements requires: A) AP signs checks B) Purchasing receives C) AP records, Treasurer signs D) Warehouse approves PO Ans: C | Exp: Separates recordkeeping (AP) from custody/auth (Treasurer).
+Q39. Ghost employee fraud is prevented by separating: A) HR and Payroll B) AP and AR C) Cashier and AR D) Warehouse and Purchasing Ans: A | Exp: HR adds employees (Auth), Payroll processes checks (Rec/Custody).
+Q40. Lapping is prevented by separating: A) Custody and Recordkeeping B) Auth and Custody C) HR and Payroll D) IT and AP Ans: A | Exp: The person handling cash cannot update the AR ledger.
+Q41. Blank checks should be stored by: A) AP Clerk B) Controller C) Treasurer/Custodian D) External Auditor Ans: C | Exp: Blank checks are custody; must be secured by the Treasurer.
+Q42. The Vendor Master File should be updated by: A) AP Clerk B) Purchasing C) Independent IT/Master Data team D) Warehouse Ans: C | Exp: Prevents AP or Purchasing from creating fake vendors.
+Q43. Approving employee overtime should be done by: A) Payroll B) HR C) Department Manager D) Controller Ans: C | Exp: Department managers authorize; payroll records.
+Q44. Distributing payroll checks should be done by: A) Payroll Clerk B) HR C) Independent Paymaster D) Department Manager Ans: C | Exp: Prevents payroll clerk from creating ghost employees and stealing checks.
+Q45. If one person holds all three SoD roles, they can: A) Only make errors B) Perpetrate and conceal fraud C) Only steal small amounts D) Trigger a bank rec Ans: B | Exp: The core danger of SoD failure is the ability to steal and hide it.
+Section 3: Compensating Controls & Small Business
+Q46. A compensating control is used when: A) Budget is high B) SoD is impossible C) Risk is zero D) Audit is skipped Ans: B | Exp: Used in small businesses where staff is too limited for perfect SoD.
+Q47. The best compensating control for a 1-person bookkeeping team is: A) Owner review B) Hire more staff C) Ignore risk D) Stop business Ans: A | Exp: The owner must actively review records to compensate for lack of SoD.
+Q48. Mandatory vacations help detect: A) Preventive failures B) Ongoing concealment of fraud C) IT bugs D) Market risk Ans: B | Exp: Fraud requiring daily maintenance (like lapping) is uncovered when the perpetrator is away.
+Q49. The owner personally reviewing bank statements monthly is a: A) Preventive control B) Detective/Compensating control C) Corrective control D) Custody control Ans: B | Exp: It detects anomalies and compensates for lack of SoD.
+Q50. Job rotation is considered a: A) Preventive control B) Detective/Compensating control C) Corrective control D) Authorization control Ans: B | Exp: It detects concealed fraud when a new person takes over the role.
+Q51. In a small business, who should reconcile the bank? A) Bookkeeper B) Owner/Controller C) AP Clerk D) Sales Ans: B | Exp: The owner must do it to compensate for the bookkeeper's combined roles.
+Q52. If the bookkeeper handles cash and records it, the owner must: A) Do nothing B) Review receipts and bank recs C) Fire bookkeeper D) Buy insurance Ans: B | Exp: Active owner review is the standard compensating control.
+Q53. The Cost-Benefit principle states: A) Maximize all controls B) Control cost should not exceed its benefit C) Zero risk is required D) 100% SoD is mandatory Ans: B | Exp: Controls must be economically feasible relative to the risk mitigated.
+Q54. Installing a $50k biometric vault to protect $100 of supplies violates: A) SoD B) Cost-Benefit Principle C) EMH D) COSO Ans: B | Exp: The cost of the control far exceeds the value of the asset protected.
+Q55. Sequential numbering of checks and invoices is: A) Preventive/Detective B) Corrective C) Compensating D) Custody Ans: A | Exp: It prevents missing documents and helps detect gaps (missing numbers).
+Q56. The owner signing all checks over $500 is a: A) Compensating/Preventive control B) Detective control C) Corrective control D) Recordkeeping control Ans: A | Exp: It compensates for lack of SoD by adding owner authorization.
+Q57. An external accountant reviewing books quarterly is: A) Preventive B) Detective/Compensating C) Corrective D) Custody Ans: B | Exp: Provides independent detection in a small business environment.
+Q58. Restricting the bookkeeper from the vendor master file is: A) Preventive B) Detective C) Corrective D) Compensating Ans: A | Exp: Prevents the creation of fake vendors, mitigating AP fraud.
+Q59. Fidelity bonding of employees is primarily: A) Preventive B) Detective C) Corrective/Recovery D) SoD Ans: C | Exp: It recovers financial losses after employee theft occurs.
+Q60. Which is NOT a compensating control? A) Owner bank rec B) Mandatory vacations C) Perfect SoD D) Surprise audits Ans: C | Exp: Perfect SoD is a primary control, not a compensating one.
+Section 4: Specific Transaction & IT Controls
+Q61. A "3-way match" includes: A) PO, Receiving Report, Invoice B) Check, PO, Bank C) Invoice, AR, AP D) PO, Check, Ledger Ans: A | Exp: Ensures goods were ordered, received, and billed correctly.
+Q62. The 3-way match prevents: A) Paying for unreceived goods B) Ghost employees C) Kiting D) Lapping Ans: A | Exp: AP will not pay unless the warehouse confirms receipt.
+Q63. The Receiving Report is prepared by: A) AP B) Purchasing C) Warehouse D) Treasurer Ans: C | Exp: Warehouse has custody and verifies physical receipt.
+Q64. The Purchase Order (PO) is prepared by: A) Warehouse B) Purchasing C) AP D) Controller Ans: B | Exp: Purchasing authorizes the acquisition.
+Q65. Stamping invoices "PAID" or canceling them prevents: A) Duplicate payments B) Lapping C) Kiting D) Skimming Ans: A | Exp: Prevents the same invoice from being submitted and paid twice.
+Q66. A restrictive endorsement on a customer check ("For Deposit Only") prevents: A) Duplicate payments B) Theft/Cashing of the check C) Kiting D) Skimming Ans: B | Exp: Ensures the check can only go into the company bank account.
+Q67. A Lockbox system improves internal control by: A) Enhancing SoD B) Preventing skimming & speeding collection C) Counting inventory D) Managing payroll Ans: B | Exp: Customers send checks directly to the bank, bypassing employees.
+Q68. The petty cash custodian should NOT: A) Hold cash B) Approve reimbursements C) Record in GL D) Both B and C Ans: D | Exp: Custody must be separated from authorization and recordkeeping.
+Q69. Petty cash replenishment requires: A) Approved receipts B) Verbal approval C) No proof D) Ghost employees Ans: A | Exp: Receipts act as authorization and recordkeeping evidence.
+Q70. Role-Based Access Control (RBAC) in IT is: A) Preventive B) Detective C) Corrective D) Compensating Ans: A | Exp: Restricts system access based on job function, preventing unauthorized actions.
+Q71. Multi-Factor Authentication (MFA) is: A) Preventive B) Detective C) Corrective D) Custody Ans: A | Exp: Prevents unauthorized logins even if passwords are compromised.
+Q72. IT Audit trails and system logs are: A) Preventive B) Detective C) Corrective D) SoD Ans: B | Exp: They allow administrators to find unauthorized access after the fact.
+Q73. Data encryption primarily protects: A) Confidentiality B) Availability C) Physical assets D) SoD Ans: A | Exp: Prevents unauthorized users from reading stolen data.
+Q74. Endpoint Detection and Response (EDR) software is: A) Preventive B) Detective C) Corrective D) Custody Ans: B | Exp: Detects malicious behavior (like ransomware) on devices.
+Q75. The "Maker-Checker" concept in IT means: A) One codes, one tests B) One initiates, one approves C) One buys, one receives D) One hires, one pays Ans: B | Exp: IT equivalent of SoD; one person inputs data, another approves it.
+Q76. Phishing awareness training is: A) Preventive B) Detective C) Corrective D) Custody Ans: A | Exp: Prevents employees from falling for social engineering attacks.
+Q77. Penetration testing is: A) Preventive B) Detective C) Corrective D) SoD Ans: B | Exp: Ethical hacking that detects vulnerabilities before malicious actors exploit them.
+Q78. A Disaster Recovery Plan (DRP) is: A) Preventive B) Detective C) Corrective D) Custody Ans: C | Exp: Outlines how to restore operations and data after a disaster.
+Q79. Immutable backups prevent: A) Permanent data loss from ransomware B) Phishing C) Skimming D) Lapping Ans: A | Exp: They cannot be altered or deleted by hackers, ensuring recovery.
+Q80. Which IT control acts as the "Recordkeeping" equivalent? A) System Admin B) Database/ERP logging C) Firewall D) Biometrics Ans: B | Exp: The ERP system records the transactions; IT maintains the system.
+Section 5: Fraud Schemes, Scenarios & COSO
+Q81. Which is NOT a component of the COSO Internal Control Framework? A) Control Environment B) Risk Assessment C) Market Efficiency D) Monitoring Ans: C | Exp: COSO includes Control Environment, Risk Assessment, Control Activities, Info/Comm, and Monitoring.
+Q82. "Tone at the top" refers to which COSO component? A) Control Environment B) Risk Assessment C) Monitoring D) Info/Comm Ans: A | Exp: Management and the Board set the ethical foundation and culture.
+Q83. Scenario: AP Clerk creates a fake vendor, enters invoices, and cuts checks. What failed? A) SoD B) Bank Rec C) Inventory D) Payroll Ans: A | Exp: The clerk combined Recordkeeping (invoices) and Custody/Auth (checks).
+Q84. Best control to prevent laptop theft and data breach? A) Encryption B) Cable lock C) Password D) Both A & B Ans: D | Exp: Cable lock (physical preventive) + Encryption (data preventive).
+Q85. Data entry errors are best prevented by: A) IT Edit checks/Validation rules B) External Audit C) Backups D) Insurance Ans: A | Exp: Automated limits (e.g., rejecting negative ages) prevent bad data entry.
+Q86. A "Ghost Employee" scheme targets which cycle? A) AP B) Payroll C) AR D) Inventory Ans: B | Exp: Fraudsters add fake employees to the payroll and collect the checks.
+Q87. "Skimming" is defined as: A) Stealing cash before it is recorded B) Stealing cash after recording C) Fake vendor D) Kiting Ans: A | Exp: Off-book theft, making it harder to detect via ledger audits.
+Q88. "Lapping" is defined as: A) Stealing cash, covering with next customer's payment B) Kiting C) Skimming D) Ghost employee Ans: A | Exp: Requires continuous manipulation of AR records to hide the theft.
+Q89. "Kiting" involves: A) AR B) AP C) Interbank transfers D) Inventory Ans: C | Exp: Exploiting the float time between banks to create artificial cash balances.
+Q90. Shell company fraud typically involves: A) Fake vendors and billing schemes B) Ghost employees C) Lapping D) Skimming Ans: A | Exp: Employees create fake entities and approve payments to themselves.
+Q91. Kickbacks in purchasing are prevented by: A) Vendor rotation and SoD B) Lockbox C) Petty cash D) MFA Ans: A | Exp: Rotating buyers and separating purchasing from receiving limits collusion.
+Q92. Expense reimbursement fraud is prevented by: A) Manager approval and original receipts B) Blank checks C) Ghost employees D) Lapping Ans: A | Exp: Authorization and documentary evidence are required.
+Q93. Using an independent Paymaster to distribute checks prevents: A) Ghost employees B) Kiting C) Lapping D) Skimming Ans: A | Exp: The payroll clerk cannot steal unclaimed checks if someone else distributes them.
+Q94. Inventory shrinkage is best detected by: A) Cycle counts B) Lockbox C) Bank Rec D) MFA Ans: A | Exp: Frequent physical counts (detective) find theft or errors faster than annual counts.
+Q95. Unauthorized wire transfers are prevented by: A) Dual authorization and callback procedures B) Lockbox C) Cycle count D) Variance analysis Ans: A | Exp: Requires two people to approve and verbal verification with the bank.
+Q96. The ultimate responsibility for establishing and maintaining internal controls lies with: A) External Auditor B) Management and the Board C) IT Department D) Bookkeeper Ans: B | Exp: Management owns the controls; auditors only test them.
+Q97. "Management override" of controls is mitigated by: A) Board oversight and Audit Committee B) Lockbox C) Petty cash D) Sequential numbering Ans: A | Exp: Independent governance is the only check against executive manipulation.
+Q98. If a company discovers a massive lapping scheme, the immediate Corrective control is: A) Fire the employee and pursue restitution B) Install a lockbox C) Count inventory D) Patch the server Ans: A | Exp: Disciplinary action and legal recovery are corrective steps.
+Q99. Which scenario violates the Cost-Benefit principle? A) $500 camera for $100k inventory B) $100k security guard for $500 petty cash C) Dual signatures on $1M checks D) Background checks for CFO Ans: B | Exp: The cost of the guard vastly exceeds the asset being protected.
+Q100. A robust internal control system requires: A) Only Preventive controls B) Only Detective controls C) A layered combination of Preventive, Detective, and Corrective controls D) Zero risk tolerance Ans: C | Exp: No single control is perfect; a layered defense (P-D-C) is required.

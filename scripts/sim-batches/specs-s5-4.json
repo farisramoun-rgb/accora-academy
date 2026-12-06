@@ -1,0 +1,151 @@
+[
+ {
+  "topicId": "cmv0a360w00cw13ikh7yvfnku",
+  "conceptIndex": 0,
+  "spec": {
+   "kind": "scenario",
+   "title": "Data Warehouse vs. Data Lake: Schema On Write vs. Read",
+   "caption": "Change the share of structured data in the estate and see how much belongs in a warehouse versus a lake. Pick an estate type to see the typical split.",
+   "insight": "A warehouse stores structured, processed data with schema defined on write, so it suits known queries. A lake keeps raw structured, semi-structured, and unstructured data with schema applied on read, so email logs and video belong there.",
+   "params": [
+    { "name": "total_tb", "label": "Total Data Stored", "min": 1, "max": 500, "step": 1, "default": 120, "unit": "TB" },
+    { "name": "structured_pct", "label": "Structured Share", "min": 0, "max": 100, "step": 5, "default": 60, "unit": "%" }
+   ],
+   "outputs": [
+    { "name": "structured_tb", "label": "Structured Data (Warehouse Fit)", "formula": "total_tb * structured_pct / 100", "precision": 1, "emphasis": true },
+    { "name": "unstructured_tb", "label": "Raw/Unstructured Data (Lake Fit)", "formula": "total_tb - structured_tb", "precision": 1 }
+   ],
+   "scenarios": [
+    { "label": "Transactional ERP records", "description": "Order, invoice, and ledger tables are almost entirely structured and queried in known patterns, a natural warehouse workload.", "changes": [{ "name": "total_tb", "value": 80 }, { "name": "structured_pct", "value": 95 }] },
+    { "label": "Email and video archive", "description": "Customer email logs and surveillance footage are raw and unstructured, so a warehouse would force structure that does not exist.", "changes": [{ "name": "total_tb", "value": 120 }, { "name": "structured_pct", "value": 5 }] },
+    { "label": "Mixed analytics estate", "description": "A blend of relational transactions and clickstream or log data, needing both a warehouse and a lake.", "changes": [{ "name": "total_tb", "value": 120 }, { "name": "structured_pct", "value": 60 }] }
+   ],
+   "chart": { "sweep": "structured_pct", "series": ["structured_tb", "unstructured_tb"], "xAxisLabel": "Structured Share (%)", "yAxisLabel": "Terabytes" }
+  }
+ },
+ {
+  "topicId": "cmv0a360w00cw13ikh7yvfnku",
+  "conceptIndex": 1,
+  "spec": {
+   "kind": "formula",
+   "title": "Decision Support System: The What-If Engine",
+   "caption": "Raise material cost and price at the same time to see the projected profit land. This is the interactive modeling a DSS provides for semi-structured decisions.",
+   "insight": "A DSS exists to run what-if scenarios, not just report what happened. Changing two assumptions at once shows why managers need a flexible model rather than a rigid standard report.",
+   "params": [
+    { "name": "units", "label": "Units Sold", "min": 100, "max": 100000, "step": 100, "default": 10000, "unit": "units" },
+    { "name": "price", "label": "Current Unit Price", "min": 10, "max": 500, "step": 1, "default": 50, "unit": "$" },
+    { "name": "unit_cost", "label": "Current Unit Material Cost", "min": 1, "max": 400, "step": 1, "default": 30, "unit": "$" },
+    { "name": "fixed_costs", "label": "Fixed Costs", "min": 0, "max": 2000000, "step": 10000, "default": 100000, "unit": "$" },
+    { "name": "price_change", "label": "Price Change Assumption", "min": -20, "max": 20, "step": 0.5, "default": 2, "unit": "%" },
+    { "name": "cost_change", "label": "Material Cost Change Assumption", "min": -20, "max": 20, "step": 0.5, "default": 5, "unit": "%" }
+   ],
+   "outputs": [
+    { "name": "base_profit", "label": "Current Profit", "formula": "units * (price - unit_cost) - fixed_costs", "precision": 0 },
+    { "name": "new_profit", "label": "What-If Profit", "formula": "units * (price * (1 + price_change/100) - unit_cost * (1 + cost_change/100)) - fixed_costs", "precision": 0, "emphasis": true },
+    { "name": "profit_change", "label": "Profit Change", "formula": "new_profit - base_profit", "precision": 0 }
+   ],
+   "chart": { "sweep": "cost_change", "series": ["new_profit", "base_profit"], "xAxisLabel": "Material Cost Change (%)", "yAxisLabel": "Profit ($)" }
+  }
+ },
+ {
+  "topicId": "cmv0a360w00cw13ikh7yvfnku",
+  "conceptIndex": 2,
+  "spec": {
+   "kind": "formula",
+   "title": "OLTP vs. OLAP: Capture Versus Scan",
+   "caption": "Grow transaction volume and retention to see the table explode, then set the analytical scan share to see the slice an OLAP query must read.",
+   "insight": "OLTP systems capture small, routine transactions and are tuned for speed and data entry. OLAP systems pull that history into a structure optimized for scanning and multi-dimensional analysis, so the same data supports opposite workloads.",
+   "params": [
+    { "name": "txn_per_day", "label": "Transactions per Day", "min": 100, "max": 1000000, "step": 100, "default": 50000, "unit": "txns" },
+    { "name": "rows_per_txn", "label": "Rows Written per Transaction", "min": 1, "max": 50, "step": 1, "default": 5, "unit": "rows" },
+    { "name": "retention_days", "label": "History Retained", "min": 30, "max": 3650, "step": 30, "default": 365, "unit": "days" },
+    { "name": "scan_pct", "label": "Analytical Scan Share", "min": 0.1, "max": 100, "step": 0.1, "default": 5, "unit": "%" }
+   ],
+   "outputs": [
+    { "name": "daily_rows", "label": "Rows Captured per Day", "formula": "txn_per_day * rows_per_txn", "precision": 0 },
+    { "name": "table_rows", "label": "Rows Stored in History", "formula": "daily_rows * retention_days", "precision": 0, "emphasis": true },
+    { "name": "scan_rows", "label": "Rows Scanned per Analysis", "formula": "table_rows * scan_pct / 100", "precision": 0 }
+   ],
+   "chart": { "sweep": "txn_per_day", "series": ["table_rows", "scan_rows"], "xAxisLabel": "Transactions per Day", "yAxisLabel": "Rows" }
+  }
+ },
+ {
+  "topicId": "cmv0a360w00cw13ikh7yvfnku",
+  "conceptIndex": 3,
+  "spec": {
+   "kind": "scenario",
+   "title": "BI Value: Analyst Hours Freed by Self-Service",
+   "caption": "Estimate the annual hours and labor value released when dashboards replace manual query requests. Compare adoption and reporting-maturity cases.",
+   "insight": "BI creates managerial value through faster visibility and data democratization: non-technical managers query dashboards instead of queuing for SQL. The value shows up as analyst hours redirected from report assembly to analysis.",
+   "params": [
+    { "name": "analyst_count", "label": "Analysts and Managers Using BI", "min": 1, "max": 500, "step": 1, "default": 40, "unit": "people" },
+    { "name": "hours_saved_per_week", "label": "Hours Saved per Person per Week", "min": 0, "max": 20, "step": 0.5, "default": 4, "unit": "hours" },
+    { "name": "loaded_hourly_cost", "label": "Loaded Hourly Cost", "min": 30, "max": 200, "step": 5, "default": 75, "unit": "$/hour" }
+   ],
+   "outputs": [
+    { "name": "annual_hours", "label": "Annual Hours Freed", "formula": "analyst_count * hours_saved_per_week * 52", "precision": 0, "emphasis": true },
+    { "name": "annual_value", "label": "Annual Labor Value Freed", "formula": "annual_hours * loaded_hourly_cost", "precision": 0 }
+   ],
+   "scenarios": [
+    { "label": "Self-service dashboards", "description": "Managers answer routine questions themselves, freeing about four hours per person per week.", "changes": [{ "name": "analyst_count", "value": 40 }, { "name": "hours_saved_per_week", "value": 4 }] },
+    { "label": "SQL request queue", "description": "Every question waits on the analytics team, so the same users recover only about one hour per week.", "changes": [{ "name": "analyst_count", "value": 40 }, { "name": "hours_saved_per_week", "value": 1 }] },
+    { "label": "Real-time operations dashboards", "description": "Live operational visibility removes manual reconciliation and speeds decisions, freeing six hours per week.", "changes": [{ "name": "analyst_count", "value": 40 }, { "name": "hours_saved_per_week", "value": 6 }] },
+    { "label": "Low adoption rollout", "description": "Tools exist but few use them, so the average time saved collapses to half an hour per week.", "changes": [{ "name": "analyst_count", "value": 40 }, { "name": "hours_saved_per_week", "value": 0.5 }] }
+   ],
+   "chart": { "sweep": "analyst_count", "series": ["annual_value"], "xAxisLabel": "BI Users", "yAxisLabel": "Annual Value Freed ($)" }
+  }
+ },
+ {
+  "topicId": "cmv0a360w00cw13ikh7yvfnku",
+  "conceptIndex": 4,
+  "spec": {
+   "kind": "scenario",
+   "title": "The Shelfware Trap: Warehouse Without a DSS",
+   "caption": "Split the BI budget between the warehouse and the user-facing decision layer, then see the cost per active user as adoption moves.",
+   "insight": "The classic failure is a large, expensive warehouse with no user-friendly decision layer, so nobody uses it. Cost per active user exposes shelfware: heavy infrastructure with thin adoption is the most expensive BI outcome.",
+   "params": [
+    { "name": "warehouse_spend", "label": "Data Warehouse Investment", "min": 50000, "max": 2000000, "step": 50000, "default": 800000, "unit": "$" },
+    { "name": "dss_spend", "label": "DSS and Dashboard Investment", "min": 0, "max": 1000000, "step": 50000, "default": 100000, "unit": "$" },
+    { "name": "users", "label": "Licensed Users", "min": 10, "max": 5000, "step": 10, "default": 400, "unit": "users" },
+    { "name": "adoption_pct", "label": "Active Usage Rate", "min": 0, "max": 100, "step": 5, "default": 30, "unit": "%" }
+   ],
+   "outputs": [
+    { "name": "total_investment", "label": "Total BI Investment", "formula": "warehouse_spend + dss_spend", "precision": 0 },
+    { "name": "active_users", "label": "Active Users", "formula": "users * adoption_pct / 100", "precision": 0 },
+    { "name": "cost_per_active_user", "label": "Cost per Active User", "formula": "total_investment / max(1, active_users)", "precision": 0, "emphasis": true }
+   ],
+   "scenarios": [
+    { "label": "Balanced rollout", "description": "Moderate warehouse spend paired with a strong decision layer; adoption reaches 70% of licensed users.", "changes": [{ "name": "warehouse_spend", "value": 600000 }, { "name": "dss_spend", "value": 400000 }, { "name": "adoption_pct", "value": 70 }] },
+    { "label": "Warehouse-only shelfware", "description": "Heavy infrastructure, almost no user-facing layer, and 15% adoption: the classic expensive system nobody uses.", "changes": [{ "name": "warehouse_spend", "value": 800000 }, { "name": "dss_spend", "value": 50000 }, { "name": "adoption_pct", "value": 15 }] },
+    { "label": "DSS-first", "description": "A lighter warehouse with more spent on dashboards; adoption climbs to about two-thirds of users.", "changes": [{ "name": "warehouse_spend", "value": 200000 }, { "name": "dss_spend", "value": 300000 }, { "name": "adoption_pct", "value": 65 }] }
+   ],
+   "chart": { "sweep": "adoption_pct", "series": ["cost_per_active_user"], "xAxisLabel": "Active Usage Rate (%)", "yAxisLabel": "Cost per Active User ($)" }
+  }
+ },
+ {
+  "topicId": "cmv0a360w00cw13ikh7yvfnku",
+  "conceptIndex": 5,
+  "spec": {
+   "kind": "scenario",
+   "title": "End-to-End BI: TPS to Warehouse to Dashboard",
+   "caption": "Count how many source systems feed the warehouse and how many are integrated, then vary refresh frequency to see the data lag.",
+   "insight": "BI sits on top of transaction systems and delivers through visualization, so value depends on integration across the whole chain. A warehouse disconnected from the reporting layer, or refreshed too slowly, cannot support analytics or dashboards.",
+   "params": [
+    { "name": "source_systems", "label": "Source Transaction Systems", "min": 1, "max": 50, "step": 1, "default": 12, "unit": "systems" },
+    { "name": "integrated_systems", "label": "Integrated into the Warehouse", "min": 0, "max": 50, "step": 1, "default": 6, "unit": "systems" },
+    { "name": "refresh_hours", "label": "Warehouse Refresh Interval", "min": 1, "max": 168, "step": 1, "default": 24, "unit": "hours" }
+   ],
+   "outputs": [
+    { "name": "integration_pct", "label": "Source Integration Coverage", "formula": "min(100, integrated_systems / source_systems * 100)", "precision": 0, "emphasis": true },
+    { "name": "daily_refreshes", "label": "Refreshes per Day", "formula": "24 / refresh_hours", "precision": 1 },
+    { "name": "data_lag_days", "label": "Data Lag", "formula": "refresh_hours / 24", "precision": 1 }
+   ],
+   "scenarios": [
+    { "label": "End-to-end stack", "description": "Every source feeds the warehouse and dashboards refresh hourly, so analytics and visualization see current data.", "changes": [{ "name": "integrated_systems", "value": 12 }, { "name": "refresh_hours", "value": 1 }] },
+    { "label": "Warehouse silo", "description": "Only half the sources are integrated and refreshes run nightly, so dashboards trail operations by a day.", "changes": [{ "name": "integrated_systems", "value": 6 }, { "name": "refresh_hours", "value": 24 }] },
+    { "label": "Spreadsheet exports", "description": "A quarter of sources reach the warehouse and refreshes are weekly, leaving analysis on stale extracts.", "changes": [{ "name": "integrated_systems", "value": 3 }, { "name": "refresh_hours", "value": 168 }] }
+   ],
+   "chart": { "sweep": "integrated_systems", "series": ["integration_pct"], "xAxisLabel": "Integrated Systems", "yAxisLabel": "Coverage (%)" }
+  }
+ }
+]

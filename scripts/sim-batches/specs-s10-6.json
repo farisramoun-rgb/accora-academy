@@ -1,0 +1,145 @@
+[
+ {
+  "topicId": "cmw9m39p000hsxj9n048zax2s",
+  "conceptIndex": 1,
+  "spec": {
+   "kind": "formula",
+   "title": "Modigliani-Miller: Tax Shield and Firm Value",
+   "caption": "In a world with corporate taxes, interest is deductible, so each dollar of debt adds a tax shield to firm value. Without taxes, capital structure would not matter.",
+   "insight": "MM without taxes says firm value is independent of capital structure and WACC is constant; with taxes, the interest shield adds tax rate times debt to value, making 100% debt optimal before distress costs.",
+   "params": [
+    { "name": "unlevered_value", "label": "Unlevered Firm Value", "min": 1000000, "max": 20000000, "step": 500000, "default": 8000000, "unit": "$" },
+    { "name": "debt", "label": "Debt Outstanding", "min": 0, "max": 10000000, "step": 250000, "default": 3000000, "unit": "$" },
+    { "name": "tax_rate", "label": "Corporate Tax Rate", "min": 0, "max": 40, "step": 1, "default": 25, "unit": "%" },
+    { "name": "r0", "label": "All-Equity Cost of Capital", "min": 6, "max": 16, "step": 0.5, "default": 10, "unit": "%" },
+    { "name": "rd", "label": "Cost of Debt", "min": 2, "max": 10, "step": 0.25, "default": 6, "unit": "%" }
+   ],
+   "outputs": [
+    { "name": "tax_shield", "label": "Interest Tax Shield", "formula": "tax_rate / 100 * debt", "precision": 0 },
+    { "name": "levered_value", "label": "Levered Firm Value", "formula": "unlevered_value + tax_rate / 100 * debt", "precision": 0, "emphasis": true },
+    { "name": "wacc", "label": "WACC with Tax Shield", "formula": "r0 * (1 - (tax_rate / 100) * debt / (unlevered_value + tax_rate / 100 * debt))", "precision": 2 }
+   ],
+   "scenarios": [
+    { "label": "No taxes, no debt", "description": "With no debt there is no shield; in the no-tax MM world any mix of debt and equity leaves total firm value unchanged.", "changes": [{ "name": "debt", "value": 0 }, { "name": "tax_rate", "value": 0 }] },
+    { "label": "Moderate debt with taxes", "description": "Each dollar of debt adds tax rate times debt to value, and the WACC falls as the shield grows.", "changes": [{ "name": "debt", "value": 3000000 }, { "name": "tax_rate", "value": 25 }] },
+    { "label": "Theoretical 100% debt", "description": "With taxes and no bankruptcy costs, value rises with every dollar of debt, so the model points to all-debt financing.", "changes": [{ "name": "debt", "value": 10000000 }, { "name": "tax_rate", "value": 30 }] },
+    { "label": "High tax rate, no shield used", "description": "A high tax rate makes the unused shield expensive; the gain only appears once the firm actually carries debt.", "changes": [{ "name": "debt", "value": 0 }, { "name": "tax_rate", "value": 40 }] }
+   ],
+   "chart": { "sweep": "debt", "series": ["levered_value", "tax_shield"], "xAxisLabel": "Debt Outstanding ($)", "yAxisLabel": "$" }
+  }
+ },
+ {
+  "topicId": "cmw9m39p000hsxj9n048zax2s",
+  "conceptIndex": 2,
+  "spec": {
+   "kind": "formula",
+   "title": "EBIT-EPS Indifference: Debt vs. Equity Financing",
+   "caption": "Debt financing leaves fewer shares outstanding but adds interest; equity financing adds shares without interest. Find the EBIT where both produce the same EPS.",
+   "insight": "Above the indifference EBIT debt financing produces higher EPS because fixed interest lets fewer shares capture the upside; below it, equity financing wins.",
+   "params": [
+    { "name": "shares_debt", "label": "Shares Under Debt Plan", "min": 600000, "max": 900000, "step": 10000, "default": 700000, "unit": "shares" },
+    { "name": "shares_equity", "label": "Shares Under Equity Plan", "min": 1000000, "max": 1600000, "step": 10000, "default": 1200000, "unit": "shares" },
+    { "name": "interest_debt", "label": "Interest Under Debt Plan", "min": 0, "max": 300000, "step": 10000, "default": 150000, "unit": "$" },
+    { "name": "interest_equity", "label": "Interest Under Equity Plan", "min": 0, "max": 50000, "step": 5000, "default": 0, "unit": "$" },
+    { "name": "tax_rate", "label": "Tax Rate", "min": 20, "max": 40, "step": 1, "default": 25, "unit": "%" },
+    { "name": "ebit", "label": "Expected EBIT", "min": 100000, "max": 2000000, "step": 50000, "default": 700000, "unit": "$" }
+   ],
+   "outputs": [
+    { "name": "indifference_ebit", "label": "Indifference EBIT", "formula": "(shares_debt * interest_equity - shares_equity * interest_debt) / (shares_debt - shares_equity)", "precision": 0, "emphasis": true },
+    { "name": "eps_debt", "label": "EPS Under Debt Plan", "formula": "(ebit - interest_debt) * (1 - tax_rate / 100) / shares_debt", "precision": 2, "emphasis": true },
+    { "name": "eps_equity", "label": "EPS Under Equity Plan", "formula": "(ebit - interest_equity) * (1 - tax_rate / 100) / shares_equity", "precision": 2 }
+   ],
+   "scenarios": [
+    { "label": "Below indifference", "description": "At low EBIT, the interest burden of debt outweighs the benefit of fewer shares, so the equity plan earns the higher EPS.", "changes": [{ "name": "ebit", "value": 250000 }] },
+    { "label": "At the indifference point", "description": "The two financing plans produce exactly the same EPS, so EBIT expectations decide which side of the line the firm prefers.", "changes": [{ "name": "ebit", "value": 360000 }] },
+    { "label": "Above indifference", "description": "At high EBIT, fixed interest stays flat while the smaller share count spreads the gain, so debt financing wins.", "changes": [{ "name": "ebit", "value": 1400000 }] },
+    { "label": "Debt gets expensive", "description": "Higher interest on the debt plan raises the indifference EBIT, requiring more operating profit before leverage pays off for shareholders.", "changes": [{ "name": "interest_debt", "value": 280000 }, { "name": "ebit", "value": 700000 }] }
+   ],
+   "chart": { "sweep": "ebit", "series": ["eps_debt", "eps_equity"], "xAxisLabel": "EBIT ($)", "yAxisLabel": "EPS ($)" }
+  }
+ },
+ {
+  "topicId": "cmw9m39p000hsxj9n048zax2s",
+  "conceptIndex": 3,
+  "spec": {
+   "kind": "scenario",
+   "title": "Leverage Sustainability: Coverage and Distress Risk",
+   "caption": "How much debt can the company carry? Compare interest coverage across a conservative balance sheet, a utility-like structure, and a leveraged startup in a downturn.",
+   "insight": "A CFO must size leverage so interest stays comfortably covered through a downturn; the right amount depends on cash-flow stability, industry norms, and how the market reads each financing choice.",
+   "params": [
+    { "name": "debt", "label": "Debt Outstanding", "min": 1000000, "max": 10000000, "step": 250000, "default": 4000000, "unit": "$" },
+    { "name": "ebit", "label": "EBIT", "min": 500000, "max": 5000000, "step": 50000, "default": 1200000, "unit": "$" },
+    { "name": "interest_rate", "label": "Interest Rate on Debt", "min": 3, "max": 12, "step": 0.25, "default": 7, "unit": "%" }
+   ],
+   "outputs": [
+    { "name": "interest_expense", "label": "Annual Interest Expense", "formula": "debt * interest_rate / 100", "precision": 0 },
+    { "name": "coverage", "label": "Interest Coverage Ratio", "formula": "ebit / max(debt * interest_rate / 100, 1)", "precision": 2, "emphasis": true },
+    { "name": "income_after_interest", "label": "EBIT Less Interest", "formula": "ebit - debt * interest_rate / 100", "precision": 0 }
+   ],
+   "scenarios": [
+    { "label": "Conservative balance sheet", "description": "Modest debt and strong EBIT give generous coverage, leaving room to absorb a downturn without distress.", "changes": [{ "name": "debt", "value": 1500000 }, { "name": "ebit", "value": 1000000 }, { "name": "interest_rate", "value": 6 }] },
+    { "label": "Utility-like 60% debt", "description": "Stable regulated cash flows can support heavy debt that would be reckless for a volatile business.", "changes": [{ "name": "debt", "value": 6000000 }, { "name": "ebit", "value": 1500000 }, { "name": "interest_rate", "value": 5 }] },
+    { "label": "Tech startup with high debt", "description": "Volatile earnings and expensive debt leave thin coverage, so a modest revenue miss threatens the capital structure.", "changes": [{ "name": "debt", "value": 8000000 }, { "name": "ebit", "value": 600000 }, { "name": "interest_rate", "value": 11 }] },
+    { "label": "Downturn hits a levered firm", "description": "The same debt that looked affordable in good times now consumes most of EBIT, raising financial distress risk.", "changes": [{ "name": "debt", "value": 8000000 }, { "name": "ebit", "value": 500000 }, { "name": "interest_rate", "value": 9 }] }
+   ],
+   "chart": { "sweep": "debt", "series": ["coverage"], "xAxisLabel": "Debt Outstanding ($)", "yAxisLabel": "Interest Coverage (x)" }
+  }
+ },
+ {
+  "topicId": "cmw9m39p000hsxj9n048zax2s",
+  "conceptIndex": 4,
+  "spec": {
+   "kind": "formula",
+   "title": "The EPS Boost That Becomes a Liquidity Crisis",
+   "caption": "Leverage can lift EPS while EBIT is healthy, then crush it when revenue falls. Vary debt, EBIT, and the interest rate to see earnings and coverage move together.",
+   "insight": "Taking on debt to boost short-term EPS looks smart until revenues decline, when fixed interest consumes earnings and creates a liquidity crisis; the CMA must weigh the trade-off.",
+   "params": [
+    { "name": "debt", "label": "Debt Outstanding", "min": 0, "max": 10000000, "step": 250000, "default": 5000000, "unit": "$" },
+    { "name": "ebit", "label": "EBIT", "min": 200000, "max": 3000000, "step": 50000, "default": 900000, "unit": "$" },
+    { "name": "interest_rate", "label": "Interest Rate", "min": 3, "max": 12, "step": 0.25, "default": 8, "unit": "%" },
+    { "name": "shares", "label": "Shares Outstanding", "min": 500000, "max": 2000000, "step": 25000, "default": 1000000, "unit": "shares" },
+    { "name": "tax_rate", "label": "Tax Rate", "min": 20, "max": 40, "step": 1, "default": 25, "unit": "%" }
+   ],
+   "outputs": [
+    { "name": "eps", "label": "Earnings per Share", "formula": "(ebit - debt * interest_rate / 100) * (1 - tax_rate / 100) / shares", "precision": 2, "emphasis": true },
+    { "name": "coverage", "label": "Interest Coverage Ratio", "formula": "ebit / max(debt * interest_rate / 100, 1)", "precision": 2 },
+    { "name": "interest_expense", "label": "Interest Expense", "formula": "debt * interest_rate / 100", "precision": 0 }
+   ],
+   "scenarios": [
+    { "label": "Lever up for the EPS boost", "description": "Adding debt cuts the share count and lifts EPS while EBIT is strong, which is exactly the short-term appeal of leverage.", "changes": [{ "name": "debt", "value": 9000000 }, { "name": "ebit", "value": 1800000 }, { "name": "interest_rate", "value": 6 }, { "name": "shares", "value": 700000 }] },
+    { "label": "Revenues decline", "description": "EBIT falls while interest stays fixed, so EPS collapses and coverage approaches the danger zone.", "changes": [{ "name": "debt", "value": 9000000 }, { "name": "ebit", "value": 600000 }, { "name": "interest_rate", "value": 6 }, { "name": "shares", "value": 700000 }] },
+    { "label": "Liquidity crisis", "description": "Interest exceeds EBIT, coverage drops below 1, and the firm cannot service debt from operations, the trap the leverage decision created.", "changes": [{ "name": "debt", "value": 9000000 }, { "name": "ebit", "value": 300000 }, { "name": "interest_rate", "value": 10 }, { "name": "shares", "value": 700000 }] },
+    { "label": "Conservative structure", "description": "Low debt keeps interest cheap and coverage comfortable, sacrificing some EPS upside for resilience.", "changes": [{ "name": "debt", "value": 1500000 }, { "name": "ebit", "value": 900000 }, { "name": "interest_rate", "value": 6 }, { "name": "shares", "value": 1000000 }] }
+   ],
+   "chart": { "sweep": "debt", "series": ["eps", "coverage"], "xAxisLabel": "Debt Outstanding ($)", "yAxisLabel": "EPS / Coverage" }
+  }
+ },
+ {
+  "topicId": "cmw9m39p000hsxj9n048zax2s",
+  "conceptIndex": 5,
+  "spec": {
+   "kind": "scenario",
+   "title": "Capital Structure's Links to WACC, Debt Pricing, and Payout",
+   "caption": "Capital structure does not stand alone: it sets the weights in WACC, shapes the cost of debt, and interacts with dividend and working-capital policy.",
+   "insight": "The debt-equity mix determines WACC and therefore the discount rate on every NPV, while debt characteristics drive its cost and retained earnings sit first in the financing pecking order.",
+   "params": [
+    { "name": "debt_ratio", "label": "Debt to Total Capital", "min": 0, "max": 80, "step": 5, "default": 40, "unit": "%" },
+    { "name": "rd", "label": "Pre-Tax Cost of Debt", "min": 3, "max": 10, "step": 0.25, "default": 6, "unit": "%" },
+    { "name": "tax_rate", "label": "Tax Rate", "min": 20, "max": 40, "step": 1, "default": 25, "unit": "%" },
+    { "name": "wacc_base", "label": "All-Equity Cost of Capital", "min": 6, "max": 14, "step": 0.5, "default": 10, "unit": "%" }
+   ],
+   "outputs": [
+    { "name": "after_tax_debt", "label": "After-Tax Cost of Debt", "formula": "rd * (1 - tax_rate / 100)", "precision": 2, "emphasis": true },
+    { "name": "debt_weight", "label": "Debt Weight in WACC", "formula": "debt_ratio / 100", "precision": 2 },
+    { "name": "equity_weight", "label": "Equity Weight in WACC", "formula": "1 - debt_ratio / 100", "precision": 2 }
+   ],
+   "scenarios": [
+    { "label": "Low-debt, equity-funded firm", "description": "Equity dominates the WACC weights and retained earnings are the first financing source, consistent with the pecking order.", "changes": [{ "name": "debt_ratio", "value": 10 }] },
+    { "label": "Utility-style 60% debt", "description": "Heavy debt use lowers the after-tax cost of debt in the WACC, though it raises the risk and required return on equity.", "changes": [{ "name": "debt_ratio", "value": 60 }, { "name": "rd", "value": 5 }] },
+    { "label": "Rising rates on existing debt", "description": "A higher pre-tax cost of debt raises the after-tax cost and feeds directly into the discount rate used for NPV.", "changes": [{ "name": "debt_ratio", "value": 70 }, { "name": "rd", "value": 9 }] },
+    { "label": "Higher tax rate", "description": "A higher tax rate increases the tax benefit of interest, lowering the after-tax cost of debt and strengthening the case for leverage.", "changes": [{ "name": "tax_rate", "value": 40 }, { "name": "debt_ratio", "value": 50 }] }
+   ],
+   "chart": { "sweep": "debt_ratio", "series": ["debt_weight", "equity_weight"], "xAxisLabel": "Debt to Total Capital (%)", "yAxisLabel": "WACC Weight" }
+  }
+ }
+]

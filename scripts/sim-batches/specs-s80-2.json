@@ -1,0 +1,121 @@
+[
+  {
+    "topicId": "cmv0a30jq00bi13ik0otnbvlx",
+    "conceptIndex": 2,
+    "spec": {
+      "kind": "scenario",
+      "title": "Assurance vs. Consulting Roles of Internal Audit",
+      "caption": "Shift hours between assurance testing and consulting advice: assurance asks 'Is this control working?', consulting asks 'How can we make this process better?'",
+      "insight": "Assurance is an objective examination of evidence providing an independent assessment, while consulting is advisory work intended to add value and improve operations.",
+      "params": [
+        { "name": "assurance_hours", "label": "Assurance Hours", "min": 100, "max": 3000, "step": 100, "default": 1500, "unit": "hrs", "description": "Objective examination/testing work, e.g. testing purchase-order approvals." },
+        { "name": "consulting_hours", "label": "Consulting Hours", "min": 100, "max": 3000, "step": 100, "default": 800, "unit": "hrs", "description": "Advisory work, e.g. advising on design of a new IT system before implementation." }
+      ],
+      "outputs": [
+        { "name": "total_hours", "label": "Total Internal Audit Hours", "formula": "assurance_hours + consulting_hours", "precision": 0 },
+        { "name": "assurance_share_pct", "label": "Assurance Share (%)", "formula": "assurance_hours * 100 / (assurance_hours + consulting_hours)", "precision": 1, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Assurance engagement", "description": "Testing whether purchase orders are properly approved — an objective examination of evidence answering 'Is this control working?'", "changes": [{ "name": "assurance_hours", "value": 2000 }, { "name": "consulting_hours", "value": 300 }] },
+        { "label": "Consulting engagement", "description": "Advising management on the design of a new IT system before it is implemented — advisory work answering 'How can we make this process better?'", "changes": [{ "name": "assurance_hours", "value": 300 }, { "name": "consulting_hours", "value": 2000 }] },
+        { "label": "Balanced plan", "description": "A mix of independent testing and forward-looking advice on process design.", "changes": [{ "name": "assurance_hours", "value": 1200 }, { "name": "consulting_hours", "value": 1200 }] }
+      ],
+      "chart": { "sweep": "assurance_hours", "series": ["assurance_share_pct"], "xAxisLabel": "Assurance Hours", "yAxisLabel": "Assurance Share (%)" }
+    }
+  },
+  {
+    "topicId": "cmv0a30jq00bi13ik0otnbvlx",
+    "conceptIndex": 3,
+    "spec": {
+      "kind": "scenario",
+      "title": "Internal Audit Value: Risk, Process Improvement & Governance",
+      "caption": "Internal audit pays back as an early-warning system for control weaknesses, a finder of bottlenecks and waste, and a source of Board confidence in management.",
+      "insight": "From a managerial view, internal audit mitigates risk before loss or fines, improves processes and the bottom line, and gives the Board confidence that management runs the company effectively and ethically.",
+      "params": [
+        { "name": "weaknesses_found", "label": "Control Weaknesses Caught Early", "min": 0, "max": 50, "step": 1, "default": 8, "unit": "findings" },
+        { "name": "avg_loss_avoided", "label": "Illustrative Loss Avoided per Weakness", "min": 0, "max": 200000, "step": 5000, "default": 40000, "unit": "$" },
+        { "name": "process_savings", "label": "Process Improvement Savings", "min": 0, "max": 500000, "step": 10000, "default": 120000, "unit": "$", "description": "Savings from identifying bottlenecks and waste in operational audits." },
+        { "name": "governance_score", "label": "Board Confidence Score (0-100)", "min": 0, "max": 100, "step": 5, "default": 75 }
+      ],
+      "outputs": [
+        { "name": "loss_avoided", "label": "Illustrative Loss Avoided", "formula": "weaknesses_found * avg_loss_avoided", "precision": 0, "emphasis": true },
+        { "name": "total_value", "label": "Loss Avoided + Process Savings", "formula": "loss_avoided + process_savings", "precision": 0, "emphasis": true },
+        { "name": "board_confidence", "label": "Board Confidence Score", "formula": "governance_score", "precision": 0 }
+      ],
+      "scenarios": [
+        { "label": "Early-warning risk mitigation", "description": "Internal audit identifies control weaknesses before they result in financial loss or regulatory fines.", "changes": [{ "name": "weaknesses_found", "value": 12 }, { "name": "avg_loss_avoided", "value": 60000 }, { "name": "process_savings", "value": 50000 }, { "name": "governance_score", "value": 90 }] },
+        { "label": "Process improvement", "description": "Operational audits identify bottlenecks and waste, directly contributing to the bottom line.", "changes": [{ "name": "weaknesses_found", "value": 3 }, { "name": "avg_loss_avoided", "value": 20000 }, { "name": "process_savings", "value": 300000 }, { "name": "governance_score", "value": 70 }] },
+        { "label": "Governance support", "description": "A strong internal audit function gives the Board confidence management is running the company effectively and ethically.", "changes": [{ "name": "weaknesses_found", "value": 5 }, { "name": "avg_loss_avoided", "value": 30000 }, { "name": "process_savings", "value": 80000 }, { "name": "governance_score", "value": 95 }] }
+      ],
+      "chart": { "sweep": "weaknesses_found", "series": ["loss_avoided", "total_value"], "xAxisLabel": "Weaknesses Caught Early", "yAxisLabel": "Illustrative Value ($)" }
+    }
+  },
+  {
+    "topicId": "cmv0a30jq00bi13ik0otnbvlx",
+    "conceptIndex": 4,
+    "spec": {
+      "kind": "scenario",
+      "title": "Why the CMA Tests Internal Audit: Partner, Not Police",
+      "caption": "When management sees internal audit as the 'corporate police', collaboration collapses; as a strategic partner for process improvement, findings get an honest hearing.",
+      "insight": "Management accountants work closely with internal auditors and must know when to ask for their help and how to respond to findings — the trap is treating audit as corporate police rather than a strategic partner.",
+      "params": [
+        { "name": "police_perception", "label": "Seen as Corporate Police (0-100)", "min": 0, "max": 100, "step": 5, "default": 70 },
+        { "name": "partner_trust", "label": "Strategic Partner Trust (0-100)", "min": 0, "max": 100, "step": 5, "default": 40 }
+      ],
+      "outputs": [
+        { "name": "collaboration_score", "label": "Collaboration Score", "formula": "partner_trust * 0.6 + (100 - police_perception) * 0.4", "precision": 0, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Corporate police mindset", "description": "Management views internal audit as the corporate police, so issues are hidden and help is sought too late — the common real-world trap.", "changes": [{ "name": "police_perception", "value": 90 }, { "name": "partner_trust", "value": 20 }] },
+        { "label": "Strategic partner mindset", "description": "Management accountants work closely with auditors, ask for help early, and respond constructively to findings.", "changes": [{ "name": "police_perception", "value": 10 }, { "name": "partner_trust", "value": 90 }] },
+        { "label": "Mindset in transition", "description": "Trust is building, but some managers still treat audit findings defensively.", "changes": [{ "name": "police_perception", "value": 50 }, { "name": "partner_trust", "value": 60 }] }
+      ],
+      "chart": { "sweep": "partner_trust", "series": ["collaboration_score"], "xAxisLabel": "Strategic Partner Trust", "yAxisLabel": "Collaboration Score" }
+    }
+  },
+  {
+    "topicId": "cmv0a30jq00bi13ik0otnbvlx",
+    "conceptIndex": 5,
+    "spec": {
+      "kind": "scenario",
+      "title": "Internal Audit Connections: COSO Monitoring & Governance",
+      "caption": "Internal audit is a key element of COSO Monitoring Activities, the Audit Committee relies on it for oversight, and it contrasts with external audit's historical focus.",
+      "insight": "Internal audit supports COSO monitoring (10.3) and corporate governance (10.1) via the Audit Committee, while external audit focuses on historical financial statements and internal audit on operations and future improvements.",
+      "params": [
+        { "name": "monitoring_strength", "label": "COSO Monitoring Strength (0-100)", "min": 0, "max": 100, "step": 5, "default": 80, "description": "Strength of internal audit as a Monitoring Activities component." },
+        { "name": "committee_reliance", "label": "Audit Committee Reliance (0-100)", "min": 0, "max": 100, "step": 5, "default": 75, "description": "How much the Audit Committee relies on internal audit for oversight." }
+      ],
+      "outputs": [
+        { "name": "oversight_score", "label": "Governance Oversight Score", "formula": "monitoring_strength * 0.5 + committee_reliance * 0.5", "precision": 0, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Strong COSO monitoring", "description": "Internal audit is a key element of the Monitoring Activities component of internal control, catching issues on an ongoing basis.", "changes": [{ "name": "monitoring_strength", "value": 95 }, { "name": "committee_reliance", "value": 70 }] },
+        { "label": "Strong Audit Committee reliance", "description": "The Audit Committee relies on internal audit for corporate governance oversight, reinforcing Board confidence.", "changes": [{ "name": "monitoring_strength", "value": 70 }, { "name": "committee_reliance", "value": 95 }] },
+        { "label": "Weak links", "description": "Monitoring is thin and the committee gets little internal-audit support — oversight rests mainly on the external audit of historical statements.", "changes": [{ "name": "monitoring_strength", "value": 30 }, { "name": "committee_reliance", "value": 30 }] }
+      ],
+      "chart": { "sweep": "monitoring_strength", "series": ["oversight_score"], "xAxisLabel": "COSO Monitoring Strength", "yAxisLabel": "Oversight Score" }
+    }
+  },
+  {
+    "topicId": "cmw9m3tp200muxj9nyzcdwj6u",
+    "conceptIndex": 0,
+    "spec": {
+      "kind": "formula",
+      "title": "Three Types of Controls: Preventive, Detective & Corrective",
+      "caption": "Preventive controls (segregation of duties, locks, authorization limits, access controls) stop errors at the source; detective controls (bank reconciliations, inventory counts, audits, variance analysis, system logs) find what slipped through; corrective controls fix and recover.",
+      "insight": "Preventive controls are the first and generally most desirable, cost-effective line because they stop the issue at the source; detective controls are the second line, and corrective controls then fix the error, recover the loss, and modify the system.",
+      "params": [
+        { "name": "exposure", "label": "Annual Loss Exposure Before Controls", "min": 10000, "max": 1000000, "step": 10000, "default": 200000, "unit": "$", "description": "Illustrative potential annual loss before any controls." },
+        { "name": "preventive_pct", "label": "Preventive Controls Stop (%)", "min": 0, "max": 100, "step": 5, "default": 70, "unit": "%" },
+        { "name": "detective_pct", "label": "Detective Controls Catch (%)", "min": 0, "max": 100, "step": 5, "default": 60, "unit": "%", "description": "Share of what preventive controls miss that detective controls find." },
+        { "name": "corrective_pct", "label": "Corrective Recovery (%)", "min": 0, "max": 100, "step": 5, "default": 50, "unit": "%", "description": "Share of the remaining loss recovered/fixed by corrective controls." }
+      ],
+      "outputs": [
+        { "name": "residual_after_detective", "label": "Loss Reaching Corrective Stage", "formula": "exposure * (1 - preventive_pct / 100) * (1 - detective_pct / 100)", "precision": 0 },
+        { "name": "net_loss", "label": "Net Loss After Correction", "formula": "residual_after_detective * (1 - corrective_pct / 100)", "precision": 0, "emphasis": true },
+        { "name": "loss_avoided", "label": "Loss Avoided vs. No Controls", "formula": "exposure - net_loss", "precision": 0, "emphasis": true }
+      ],
+      "chart": { "sweep": "preventive_pct", "series": ["net_loss"], "xAxisLabel": "Preventive Controls Stop (%)", "yAxisLabel": "Net Loss ($)" }
+    }
+  }
+]

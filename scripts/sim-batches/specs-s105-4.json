@@ -1,0 +1,168 @@
+[
+  {
+    "topicId": "cmw9m3em900j0xj9ncwi580we",
+    "conceptIndex": 6,
+    "spec": {
+      "kind": "scenario",
+      "title": "NPV Under Capital Rationing and the Profitability Index",
+      "caption": "When the budget cannot fund every positive-NPV project, rank by Profitability Index PI = PV of Future Cash Flows / Initial Investment, then pick the whole-project combination maximizing total NPV within the budget.",
+      "insight": "The trap is picking the single highest NPV: a $5m NPV on a $50m investment (PI 1.10) loses to three $2m NPV projects on $10m each (PI 1.20, $6m total). Soft rationing is self-imposed; hard rationing comes from capital markets.",
+      "params": [
+        { "name": "budget", "label": "Capital Budget", "min": 0, "max": 200, "step": 1, "default": 50, "unit": "$m", "description": "Self-imposed or market-imposed spending limit." },
+        { "name": "big_inv", "label": "Big Project Investment", "min": 1, "max": 200, "step": 1, "default": 50, "unit": "$m" },
+        { "name": "big_npv", "label": "Big Project NPV", "min": -50, "max": 200, "step": 1, "default": 5, "unit": "$m" },
+        { "name": "small_inv", "label": "Each Small Project Investment", "min": 1, "max": 100, "step": 1, "default": 10, "unit": "$m" },
+        { "name": "small_npv", "label": "Each Small Project NPV", "min": -20, "max": 100, "step": 1, "default": 2, "unit": "$m" }
+      ],
+      "outputs": [
+        { "name": "pi_big", "label": "PI - Big Project", "formula": "(big_inv + big_npv) / big_inv", "precision": 2, "emphasis": true },
+        { "name": "pi_small", "label": "PI - Each Small Project", "formula": "(small_inv + small_npv) / small_inv", "precision": 2, "emphasis": true },
+        { "name": "three_small_npv", "label": "NPV of Three Small Projects", "formula": "3 * small_npv", "precision": 0 }
+      ],
+      "scenarios": [
+        { "label": "Textbook example, $50m budget", "description": "Big project: $50m in, $5m NPV, PI 1.10. Three small: $10m each, $2m NPV each, PI 1.20 and $6m total NPV for $30m. Choose the three small projects.", "changes": [{ "name": "budget", "value": 50 }, { "name": "big_inv", "value": 50 }, { "name": "big_npv", "value": 5 }, { "name": "small_inv", "value": 10 }, { "name": "small_npv", "value": 2 }] },
+        { "label": "Tight $30m budget", "description": "The $50m big project cannot be funded in full. Three small projects at $10m each exactly exhaust the $30m budget and create $6m of NPV.", "changes": [{ "name": "budget", "value": 30 }, { "name": "big_inv", "value": 50 }, { "name": "big_npv", "value": 5 }, { "name": "small_inv", "value": 10 }, { "name": "small_npv", "value": 2 }] },
+        { "label": "Small projects lose efficiency", "description": "If each small project earns only $0.5m NPV, its PI falls to 1.05, below the big project's 1.10 - now the big project is the better use of scarce capital.", "changes": [{ "name": "budget", "value": 50 }, { "name": "big_inv", "value": 50 }, { "name": "big_npv", "value": 5 }, { "name": "small_inv", "value": 10 }, { "name": "small_npv", "value": 0.5 }] }
+      ],
+      "chart": { "sweep": "big_inv", "series": ["pi_big", "pi_small"], "xAxisLabel": "Big Project Investment ($m)", "yAxisLabel": "Profitability Index", "samples": 24 }
+    }
+  },
+  {
+    "topicId": "cmw9m3em900j0xj9ncwi580we",
+    "conceptIndex": 7,
+    "spec": {
+      "kind": "scenario",
+      "title": "NPV from a Managerial Perspective",
+      "caption": "NPV directly measures dollars of shareholder value created. Stress the forecast cash flows and the discount rate to see how easily the verdict flips, and price the cost of accepting a negative-NPV strategic project.",
+      "insight": "A slightly negative NPV may still be accepted for strategic reasons, but quantify that NPV cost explicitly. Post-audits comparing actual with projected NPV expose forecasting errors before the next analysis repeats them.",
+      "params": [
+        { "name": "initial_investment", "label": "Initial Investment", "min": 0, "max": 1000000, "step": 5000, "default": 100000, "unit": "$" },
+        { "name": "annual_cf", "label": "Projected Annual Cash Flow", "min": 0, "max": 500000, "step": 1000, "default": 30000, "unit": "$" },
+        { "name": "life_years", "label": "Project Life", "min": 1, "max": 30, "step": 1, "default": 5, "unit": "years" },
+        { "name": "rate_pct", "label": "Discount Rate (%)", "min": 1, "max": 40, "step": 0.5, "default": 10, "unit": "%" },
+        { "name": "cf_shortfall_pct", "label": "Cash Flow Shortfall (%)", "min": 0, "max": 80, "step": 1, "default": 20, "unit": "%", "description": "Actual cash flows below forecast, found in a post-audit." }
+      ],
+      "outputs": [
+        { "name": "base_npv", "label": "Base-Case NPV", "formula": "annual_cf * (1 - 1 / pow(1 + rate_pct / 100, life_years)) / (rate_pct / 100) - initial_investment", "precision": 0, "emphasis": true },
+        { "name": "npv_if_shortfall", "label": "NPV if Cash Flows Fall Short", "formula": "annual_cf * (1 - cf_shortfall_pct / 100) * (1 - 1 / pow(1 + rate_pct / 100, life_years)) / (rate_pct / 100) - initial_investment", "precision": 0 },
+        { "name": "npv_higher_rate", "label": "NPV if Rate Rises 5 Points", "formula": "annual_cf * (1 - 1 / pow(1 + (rate_pct + 5) / 100, life_years)) / ((rate_pct + 5) / 100) - initial_investment", "precision": 0, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Base case as projected", "description": "Forecast holds: $30k a year for 5 years on $100k at 10% gives a positive NPV - value created for shareholders.", "changes": [{ "name": "initial_investment", "value": 100000 }, { "name": "annual_cf", "value": 30000 }, { "name": "life_years", "value": 5 }, { "name": "rate_pct", "value": 10 }, { "name": "cf_shortfall_pct", "value": 0 }] },
+        { "label": "Post-audit finds a miss", "description": "Actual cash flows come in 30% below forecast. Recomputed NPV turns negative - the forecast error that future analyses must correct.", "changes": [{ "name": "initial_investment", "value": 100000 }, { "name": "annual_cf", "value": 30000 }, { "name": "life_years", "value": 5 }, { "name": "rate_pct", "value": 10 }, { "name": "cf_shortfall_pct", "value": 30 }] },
+        { "label": "Hurdle rate rises", "description": "Discounting at 15% instead of 10% shrinks the base NPV sharply - small assumption changes can flip the decision.", "changes": [{ "name": "initial_investment", "value": 100000 }, { "name": "annual_cf", "value": 30000 }, { "name": "life_years", "value": 5 }, { "name": "rate_pct", "value": 15 }, { "name": "cf_shortfall_pct", "value": 0 }] },
+        { "label": "Strategic entry, slight negative", "description": "A market-entry project at $120k in and $26k a year has a negative NPV. Accepting it for strategy means knowingly paying roughly that NPV as the price of entry.", "changes": [{ "name": "initial_investment", "value": 120000 }, { "name": "annual_cf", "value": 26000 }, { "name": "life_years", "value": 5 }, { "name": "rate_pct", "value": 10 }, { "name": "cf_shortfall_pct", "value": 0 }] }
+      ],
+      "chart": { "sweep": "rate_pct", "series": ["base_npv", "npv_higher_rate"], "xAxisLabel": "Discount Rate (%)", "yAxisLabel": "NPV ($)", "samples": 32 }
+    }
+  },
+  {
+    "topicId": "cmw9m3em900j0xj9ncwi580we",
+    "conceptIndex": 8,
+    "spec": {
+      "kind": "scenario",
+      "title": "Why the CMA Tests NPV: Two Classic Traps",
+      "caption": "NPV appears in virtually every CMA Part 2 exam, often in multi-part questions: build the cash-flow timeline, discount at WACC, compare mutually exclusive projects or unequal lives. These cases show the two traps examiners plant.",
+      "insight": "Rejecting a positive-NPV project because IRR sits below an arbitrary hurdle, or accepting a negative-NPV project because payback is short, are the classic errors. NPV - the dollar value created - is the deciding measure.",
+      "params": [
+        { "name": "project_npv", "label": "Project NPV at WACC", "min": -200000, "max": 200000, "step": 5000, "default": 80000, "unit": "$" },
+        { "name": "irr_pct", "label": "Project IRR (%)", "min": 0, "max": 60, "step": 1, "default": 12, "unit": "%" },
+        { "name": "hurdle_pct", "label": "Arbitrary Hurdle Rate (%)", "min": 0, "max": 60, "step": 1, "default": 15, "unit": "%" },
+        { "name": "payback_years", "label": "Payback Period", "min": 0.1, "max": 10, "step": 0.1, "default": 1.2, "unit": "years" }
+      ],
+      "outputs": [
+        { "name": "value_created", "label": "Value Created (NPV)", "formula": "project_npv", "precision": 0, "emphasis": true },
+        { "name": "irr_gap", "label": "IRR Minus Hurdle (Points)", "formula": "irr_pct - hurdle_pct", "precision": 0 }
+      ],
+      "scenarios": [
+        { "label": "Trap: reject a good project", "description": "IRR of 12% misses a 15% arbitrary hurdle, tempting rejection - yet NPV at the required rate is +$80,000. The project creates value and should be accepted.", "changes": [{ "name": "project_npv", "value": 80000 }, { "name": "irr_pct", "value": 12 }, { "name": "hurdle_pct", "value": 15 }, { "name": "payback_years", "value": 1.2 }] },
+        { "label": "Trap: accept a bad project", "description": "Payback is a quick 0.8 years, tempting acceptance - yet NPV is -$40,000 at the required rate. Short payback ignores later cash flows and destroys value.", "changes": [{ "name": "project_npv", "value": -40000 }, { "name": "irr_pct", "value": 6 }, { "name": "hurdle_pct", "value": 10 }, { "name": "payback_years", "value": 0.8 }] },
+        { "label": "All signals agree: accept", "description": "NPV +$120,000, IRR above hurdle, solid payback. When NPV is positive, accept - it is the only measure of dollars of wealth created.", "changes": [{ "name": "project_npv", "value": 120000 }, { "name": "irr_pct", "value": 22 }, { "name": "hurdle_pct", "value": 10 }, { "name": "payback_years", "value": 2.5 }] }
+      ],
+      "chart": { "sweep": "irr_pct", "series": ["irr_gap"], "xAxisLabel": "Project IRR (%)", "yAxisLabel": "IRR Minus Hurdle", "samples": 24 }
+    }
+  },
+  {
+    "topicId": "cmw9m3em900j0xj9ncwi580we",
+    "conceptIndex": 9,
+    "spec": {
+      "kind": "scenario",
+      "title": "How NPV Connects to the Rest of Capital Budgeting",
+      "caption": "The chain: incremental cash flows are the inputs, time value of money discounts them, WACC supplies the rate, IRR is where NPV hits zero, payback and PI defer to NPV, sensitivity stresses assumptions, and real options add value beyond base-case NPV.",
+      "insight": "Every neighboring topic feeds NPV or defers to it. Start from the incremental cash-flow timeline, discount at the risk-matched cost of capital, then let NPV arbitrate conflicts with IRR, payback and PI.",
+      "params": [
+        { "name": "initial_investment", "label": "Initial Investment", "min": 0, "max": 1000000, "step": 5000, "default": 150000, "unit": "$" },
+        { "name": "annual_cf", "label": "Annual Incremental Cash Flow", "min": 0, "max": 500000, "step": 1000, "default": 45000, "unit": "$" },
+        { "name": "life_years", "label": "Project Life", "min": 1, "max": 30, "step": 1, "default": 5, "unit": "years" },
+        { "name": "wacc_pct", "label": "WACC (Discount Rate)", "min": 0.5, "max": 40, "step": 0.5, "default": 10, "unit": "%" },
+        { "name": "irr_pct", "label": "Project IRR (%)", "min": 0, "max": 60, "step": 1, "default": 18, "unit": "%" },
+        { "name": "shock_pct", "label": "Sensitivity Shock (Points)", "min": 0, "max": 15, "step": 1, "default": 3, "unit": "pts" }
+      ],
+      "outputs": [
+        { "name": "npv_at_wacc", "label": "NPV at WACC", "formula": "annual_cf * (1 - 1 / pow(1 + wacc_pct / 100, life_years)) / (wacc_pct / 100) - initial_investment", "precision": 0, "emphasis": true },
+        { "name": "irr_gap", "label": "IRR Minus WACC (Points)", "formula": "irr_pct - wacc_pct", "precision": 0 },
+        { "name": "npv_sensitivity", "label": "NPV After Rate Shock", "formula": "annual_cf * (1 - 1 / pow(1 + (wacc_pct + shock_pct) / 100, life_years)) / ((wacc_pct + shock_pct) / 100) - initial_investment", "precision": 0, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Step 1: Build incremental cash flows", "description": "First build the timeline from incremental cash flows (Topic 4.1A): $150k out today, $45k a year for 5 years. NPV at a 10% WACC is modestly positive.", "changes": [{ "name": "initial_investment", "value": 150000 }, { "name": "annual_cf", "value": 45000 }, { "name": "life_years", "value": 5 }, { "name": "wacc_pct", "value": 10 }, { "name": "irr_pct", "value": 18 }, { "name": "shock_pct", "value": 3 }] },
+        { "label": "Step 2: WACC rises (TVM + cost of capital)", "description": "Time value and the cost of capital set the rate: at a 16% WACC the same timeline goes slightly negative - the discount rate can flip the verdict.", "changes": [{ "name": "initial_investment", "value": 150000 }, { "name": "annual_cf", "value": 45000 }, { "name": "life_years", "value": 5 }, { "name": "wacc_pct", "value": 16 }, { "name": "irr_pct", "value": 18 }, { "name": "shock_pct", "value": 3 }] },
+        { "label": "Step 3: Sensitivity shock", "description": "Sensitivity analysis (Topic 4.5) adds an 8-point rate shock: watch NPV after the shock. IRR (4.3) is where the profile crosses zero; payback and PI (4.4) defer to NPV.", "changes": [{ "name": "initial_investment", "value": 150000 }, { "name": "annual_cf", "value": 45000 }, { "name": "life_years", "value": 5 }, { "name": "wacc_pct", "value": 10 }, { "name": "irr_pct", "value": 18 }, { "name": "shock_pct", "value": 8 }] }
+      ],
+      "chart": { "sweep": "wacc_pct", "series": ["npv_at_wacc", "npv_sensitivity"], "xAxisLabel": "WACC (%)", "yAxisLabel": "NPV ($)", "samples": 32 }
+    }
+  },
+  {
+    "topicId": "cmw9m31k100foxj9n3jfdbtfb",
+    "conceptIndex": 0,
+    "spec": {
+      "kind": "scenario",
+      "title": "Lease Accounting After ASC 842 / IFRS 16",
+      "caption": "Historically an operating lease kept assets and debt off the balance sheet like rent. Now almost every lease over 12 months books a Right-of-Use asset and a lease liability; only short-term and low-value leases can stay off.",
+      "insight": "The loophole is essentially closed: a 36-month lease creates a liability near the present value of its payments under ASC 842 / IFRS 16. The surviving exceptions are leases of 12 months or less and low-value assets such as tablets.",
+      "params": [
+        { "name": "term_months", "label": "Lease Term", "min": 1, "max": 120, "step": 1, "default": 36, "unit": "months" },
+        { "name": "monthly_payment", "label": "Monthly Payment", "min": 0, "max": 20000, "step": 100, "default": 2000, "unit": "$" },
+        { "name": "rate_pct", "label": "Discount Rate (%)", "min": 1, "max": 30, "step": 0.5, "default": 6, "unit": "%" },
+        { "name": "asset_value_new", "label": "Asset Value When New", "min": 0, "max": 1000000, "step": 1000, "default": 50000, "unit": "$", "description": "Governs the low-value lease exception." }
+      ],
+      "outputs": [
+        { "name": "total_payments", "label": "Total Lease Payments", "formula": "monthly_payment * term_months", "precision": 0 },
+        { "name": "pv_liability", "label": "PV of Payments (Approx. Liability)", "formula": "monthly_payment * (1 - 1 / pow(1 + rate_pct / 100 / 12, term_months)) / (rate_pct / 100 / 12)", "precision": 0, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "3-year equipment lease", "description": "36 months, $5,000: term exceeds 12 months, so a Right-of-Use asset and a liability near the PV of payments now appear on the balance sheet.", "changes": [{ "name": "term_months", "value": 36 }, { "name": "monthly_payment", "value": 2000 }, { "name": "asset_value_new", "value": 50000 }, { "name": "rate_pct", "value": 6 }] },
+        { "label": "9-month short-term lease", "description": "Term of 12 months or less: the short-term exception can keep this lease off the balance sheet as a rental expense.", "changes": [{ "name": "term_months", "value": 9 }, { "name": "monthly_payment", "value": 2000 }, { "name": "asset_value_new", "value": 50000 }, { "name": "rate_pct", "value": 6 }] },
+        { "label": "Low-value tablets", "description": "24-month lease of tablets worth little when new: the low-value asset exception applies even though the term exceeds 12 months.", "changes": [{ "name": "term_months", "value": 24 }, { "name": "monthly_payment", "value": 40 }, { "name": "asset_value_new", "value": 400 }, { "name": "rate_pct", "value": 6 }] },
+        { "label": "Old-style operating lease", "description": "A 5-year building lease once sat entirely off the balance sheet. Under ASC 842 / IFRS 16 that treatment is gone for terms over 12 months.", "changes": [{ "name": "term_months", "value": 60 }, { "name": "monthly_payment", "value": 5000 }, { "name": "asset_value_new", "value": 200000 }, { "name": "rate_pct", "value": 6 }] }
+      ],
+      "chart": { "sweep": "term_months", "series": ["total_payments", "pv_liability"], "xAxisLabel": "Lease Term (months)", "yAxisLabel": "Payments / PV ($)", "samples": 32 }
+    }
+  },
+  {
+    "topicId": "cmw9m31k100foxj9n3jfdbtfb",
+    "conceptIndex": 3,
+    "spec": {
+      "kind": "scenario",
+      "title": "Off-Balance Sheet Financing: Motives and Risks",
+      "caption": "Move off-balance-sheet obligations up or down and compare reported leverage with adjusted leverage. The same structures serve covenant management, legitimate risk isolation, or - disgracefully - obfuscation.",
+      "insight": "OBS financing can keep a firm inside debt-to-EBITDA or debt-to-equity covenants and SPEs legitimately isolate risky projects, but structures designed to deceive investors about true risk - Enron being the warning - are obfuscation, not finance.",
+      "params": [
+        { "name": "recognized_debt", "label": "Recognized Debt", "min": 0, "max": 500, "step": 1, "default": 40, "unit": "$m" },
+        { "name": "ebitda", "label": "EBITDA", "min": 1, "max": 500, "step": 1, "default": 10, "unit": "$m" },
+        { "name": "equity", "label": "Equity", "min": 1, "max": 500, "step": 1, "default": 30, "unit": "$m" },
+        { "name": "obs_obligations", "label": "Off-BS Obligations", "min": 0, "max": 500, "step": 1, "default": 10, "unit": "$m" }
+      ],
+      "outputs": [
+        { "name": "reported_d_ebitda", "label": "Reported Debt / EBITDA", "formula": "recognized_debt / ebitda", "precision": 2 },
+        { "name": "adjusted_d_ebitda", "label": "Adjusted Debt / EBITDA", "formula": "(recognized_debt + obs_obligations) / ebitda", "precision": 2, "emphasis": true },
+        { "name": "adjusted_d_equity", "label": "Adjusted Debt / Equity", "formula": "(recognized_debt + obs_obligations) / equity", "precision": 2 }
+      ],
+      "scenarios": [
+        { "label": "Covenant pressure", "description": "Reported leverage is 4.0x debt-to-EBITDA inside covenants, but $20m of OBS obligations lift adjusted leverage to 6.0x. Lenders who look through see the true risk.", "changes": [{ "name": "recognized_debt", "value": 40 }, { "name": "ebitda", "value": 10 }, { "name": "equity", "value": 30 }, { "name": "obs_obligations", "value": 20 }] },
+        { "label": "Legitimate risk isolation", "description": "A special-purpose entity holds a risky project: if it fails, the parent's core assets are protected. Small, disclosed obligations barely move adjusted leverage.", "changes": [{ "name": "recognized_debt", "value": 40 }, { "name": "ebitda", "value": 20 }, { "name": "equity", "value": 50 }, { "name": "obs_obligations", "value": 5 }] },
+        { "label": "Transparent disclosure", "description": "Only $2m of OBS obligations, openly disclosed: adjusted leverage nearly matches reported. Transparency is what separates a business tool from deceit.", "changes": [{ "name": "recognized_debt", "value": 40 }, { "name": "ebitda", "value": 10 }, { "name": "equity", "value": 30 }, { "name": "obs_obligations", "value": 2 }] }
+      ],
+      "chart": { "sweep": "obs_obligations", "series": ["reported_d_ebitda", "adjusted_d_ebitda"], "xAxisLabel": "Off-BS Obligations ($m)", "yAxisLabel": "Debt / EBITDA", "samples": 24 }
+    }
+  }
+]

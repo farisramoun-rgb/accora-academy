@@ -1,0 +1,104 @@
+[
+  {
+    "topicId": "cmw9m480000qmxj9n2jq3ga55",
+    "conceptIndex": 1,
+    "spec": {
+      "kind": "scenario",
+      "title": "Error vs. Fraud: Intent Is the Differentiator",
+      "caption": "Drag the intent score from unintentional (0) to clearly intentional (100) and see how much of a misstatement is intentional. Errors are unintentional; fraud is an intentional act to deceive that materially misstates the statements.",
+      "insight": "Intent is the sole differentiator: a math mistake or a misunderstood GAAP rule is an error, while deliberately recording revenue early or hiding a known liability is fraud. Repeatedly biased 'aggressive' estimates cross the line from gray area into fraud.",
+      "params": [
+        { "name": "intent", "label": "Intent to Deceive (0-100)", "min": 0, "max": 100, "step": 5, "default": 50 },
+        { "name": "misstatement", "label": "Misstatement Amount", "min": 0, "max": 1000000, "step": 10000, "default": 200000, "unit": "$" }
+      ],
+      "outputs": [
+        { "name": "intentional_portion", "label": "Intentional Portion of Misstatement", "formula": "misstatement * intent / 100", "precision": 0, "emphasis": true },
+        { "name": "unintentional_portion", "label": "Unintentional Portion", "formula": "misstatement * (100 - intent) / 100", "precision": 0 }
+      ],
+      "scenarios": [
+        { "label": "Mathematical error", "description": "An unintentional arithmetic mistake or oversight of a fact - an error, regardless of the dollar amount.", "changes": [{ "name": "intent", "value": 0 }, { "name": "misstatement", "value": 20000 }] },
+        { "label": "Misapplied GAAP, in good faith", "description": "Revenue guidance misunderstood due to lack of understanding, with no intent to deceive - still an error, not fraud.", "changes": [{ "name": "intent", "value": 10 }, { "name": "misstatement", "value": 50000 }] },
+        { "label": "Revenue recorded early on purpose", "description": "Management intentionally books revenue early to hit a target - an intentional misstatement designed to deceive, i.e. fraud.", "changes": [{ "name": "intent", "value": 95 }, { "name": "misstatement", "value": 500000 }] },
+        { "label": "Biased warranty estimate, year after year", "description": "The warranty reserve is always set at the lowest acceptable end to lift earnings. Repeated intentional bias crosses from aggressive into fraud.", "changes": [{ "name": "intent", "value": 70 }, { "name": "misstatement", "value": 120000 }] }
+      ],
+      "chart": { "sweep": "intent", "series": ["intentional_portion", "unintentional_portion"], "xAxisLabel": "Intent to Deceive", "yAxisLabel": "Misstatement ($)" }
+    }
+  },
+  {
+    "topicId": "cmw9m480000qmxj9n2jq3ga55",
+    "conceptIndex": 2,
+    "spec": {
+      "kind": "scenario",
+      "title": "Management Override: Strong Controls Don't Eliminate Fraud Risk",
+      "caption": "Raise control strength toward flawless segregation of duties, automated IT controls and daily reconciliations. Asset-misappropriation risk falls, but financial-statement fraud risk stays high when senior managers can override and collude.",
+      "insight": "Management override is a presumed fraud risk in every entity because managers design the controls and know how to bypass them. Strong controls reduce lower-level asset theft, but cannot stop the CEO and CFO colluding to falsify the statements.",
+      "params": [
+        { "name": "control_strength", "label": "Control Strength (0-100)", "min": 0, "max": 100, "step": 5, "default": 80 },
+        { "name": "override_authority", "label": "Manager Override Authority (0-100)", "min": 0, "max": 100, "step": 5, "default": 70 },
+        { "name": "collusion", "label": "Collusion at the Top (0-100)", "min": 0, "max": 100, "step": 5, "default": 60 }
+      ],
+      "outputs": [
+        { "name": "stmt_fraud_risk", "label": "Financial Statement Fraud Risk", "formula": "override_authority * 0.7 + collusion * 0.3", "precision": 0, "emphasis": true },
+        { "name": "asset_theft_risk", "label": "Asset Misappropriation Risk", "formula": "100 - control_strength", "precision": 0, "emphasis": true },
+        { "name": "override_floor", "label": "Residual Override Risk Floor", "formula": "override_authority", "precision": 0 }
+      ],
+      "scenarios": [
+        { "label": "Flawless controls, powerful CFO", "description": "Three approvals for a wire, automated IT controls and daily reconciliations - yet the CFO can order a clerk to bypass the system. Override risk remains.", "changes": [{ "name": "control_strength", "value": 95 }, { "name": "override_authority", "value": 90 }, { "name": "collusion", "value": 80 }] },
+        { "label": "Flawless controls, limited override", "description": "Strong controls plus accountable leadership with little override power or collusion, so both risks are low.", "changes": [{ "name": "control_strength", "value": 95 }, { "name": "override_authority", "value": 15 }, { "name": "collusion", "value": 10 }] },
+        { "label": "Weak controls, limited override", "description": "Poor segregation of duties leaves asset theft wide open even though top-management override is limited.", "changes": [{ "name": "control_strength", "value": 25 }, { "name": "override_authority", "value": 20 }, { "name": "collusion", "value": 15 }] }
+      ],
+      "chart": { "sweep": "control_strength", "series": ["asset_theft_risk", "stmt_fraud_risk"], "xAxisLabel": "Control Strength", "yAxisLabel": "Risk Index" }
+    }
+  },
+  {
+    "topicId": "cmw9m3ybc00o0xj9nc1vlu4fd",
+    "conceptIndex": 0,
+    "spec": {
+      "kind": "scenario",
+      "title": "Fraud Triangle & Diamond: Capability Completes the Picture",
+      "caption": "All three triangle legs - pressure, opportunity, rationalization - must be present, and the diamond adds capability. The indexes use the weakest leg, so removing opportunity (the leg management can directly control) caps the risk.",
+      "insight": "Cressey's triangle needs pressure, opportunity and rationalization together; the fraud diamond adds capability - the position, skills and ego to execute and conceal. A mailroom clerk lacks the capability for financial statement fraud that a CFO has.",
+      "params": [
+        { "name": "pressure", "label": "Pressure / Incentive (0-100)", "min": 0, "max": 100, "step": 5, "default": 70 },
+        { "name": "opportunity", "label": "Opportunity - Weak Controls (0-100)", "min": 0, "max": 100, "step": 5, "default": 60 },
+        { "name": "rationalization", "label": "Rationalization (0-100)", "min": 0, "max": 100, "step": 5, "default": 65 },
+        { "name": "capability", "label": "Capability (0-100)", "min": 0, "max": 100, "step": 5, "default": 75 }
+      ],
+      "outputs": [
+        { "name": "triangle_risk", "label": "Fraud Triangle Risk (Weakest Leg)", "formula": "min(pressure, opportunity, rationalization)", "precision": 0, "emphasis": true },
+        { "name": "diamond_risk", "label": "Fraud Diamond Risk (Incl. Capability)", "formula": "min(min(pressure, opportunity, rationalization), capability)", "precision": 0, "emphasis": true },
+        { "name": "opportunity_room", "label": "Room to Reduce Opportunity Leg", "formula": "100 - opportunity", "precision": 0 }
+      ],
+      "scenarios": [
+        { "label": "Capable CFO, all legs present", "description": "Intense pressure to meet targets, a control weakness to exploit, a ready rationalization, and the CFO's position and skills to conceal it.", "changes": [{ "name": "pressure", "value": 85 }, { "name": "opportunity", "value": 80 }, { "name": "rationalization", "value": 75 }, { "name": "capability", "value": 90 }] },
+        { "label": "Mailroom clerk", "description": "Pressure, opportunity and rationalization may exist, but the clerk lacks the capability to commit financial statement fraud - the diamond risk collapses.", "changes": [{ "name": "pressure", "value": 80 }, { "name": "opportunity", "value": 70 }, { "name": "rationalization", "value": 70 }, { "name": "capability", "value": 10 }] },
+        { "label": "Opportunity removed by controls", "description": "Segregation of duties closes the opportunity leg - the one leg management directly controls - capping both triangle and diamond risk.", "changes": [{ "name": "pressure", "value": 85 }, { "name": "opportunity", "value": 15 }, { "name": "rationalization", "value": 80 }, { "name": "capability", "value": 85 }] }
+      ],
+      "chart": { "sweep": "opportunity", "series": ["triangle_risk", "diamond_risk"], "xAxisLabel": "Opportunity (Weak Controls)", "yAxisLabel": "Risk Index" }
+    }
+  },
+  {
+    "topicId": "cmw9m3ybc00o0xj9nc1vlu4fd",
+    "conceptIndex": 1,
+    "spec": {
+      "kind": "scenario",
+      "title": "ACFE Fraud Tree: Most Common Is Not Most Costly",
+      "caption": "Compare branches of the ACFE tree using the context's profiles: asset misappropriation is nearly 90% of cases at about $100k median loss, while financial statement fraud is under 10% of cases at over $700k median - pick a branch to load its profile.",
+      "insight": "Frequency and severity run in opposite directions: asset misappropriation happens most but costs least per incident, corruption sits in the middle, and financial statement fraud is rarest yet by far the most costly, with catastrophic reputational damage on top.",
+      "params": [
+        { "name": "case_count", "label": "Number of Cases Examined", "min": 1, "max": 500, "step": 1, "default": 90, "unit": "cases" },
+        { "name": "median_loss", "label": "Median Loss per Case", "min": 10000, "max": 2000000, "step": 10000, "default": 100000, "unit": "$" }
+      ],
+      "outputs": [
+        { "name": "loss_per_case", "label": "Median Loss per Case", "formula": "median_loss", "precision": 0, "emphasis": true },
+        { "name": "total_exposure", "label": "Exposure for Examined Cases", "formula": "case_count * median_loss", "precision": 0, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Asset misappropriation", "description": "Stealing resources - skimming, billing and payroll schemes, inventory theft. Most common (nearly 90% of cases), least costly per incident (median about $100k).", "changes": [{ "name": "case_count", "value": 90 }, { "name": "median_loss", "value": 100000 }] },
+        { "label": "Corruption", "description": "Conflicts of interest, bribery, extortion and kickbacks, e.g. a procurement manager favouring a vendor. Moderately common and moderately costly - raise case count and loss to model heavier exposure.", "changes": [{ "name": "case_count", "value": 40 }, { "name": "median_loss", "value": 250000 }] },
+        { "label": "Financial statement fraud", "description": "Revenue booked early, liabilities hidden, expenses capitalized. Least common (under 10% of cases) but most costly by far (median over $700k, often millions, plus reputational damage).", "changes": [{ "name": "case_count", "value": 8 }, { "name": "median_loss", "value": 700000 }] }
+      ],
+      "chart": { "sweep": "case_count", "series": ["total_exposure"], "xAxisLabel": "Number of Cases", "yAxisLabel": "Total Exposure ($)" }
+    }
+  }
+]

@@ -1,0 +1,292 @@
+﻿3.6 Long-Term Financing
+━━━━━━━━━━━━━━━━━━━━━━
+🟢 Learning Objective
+By the end of this topic, you will be able to:
+Differentiate between long-term debt and equity financing, evaluating the trade-offs in cost, risk, control, and tax treatment for each capital source.
+Analyze the mechanics and strategic purposes of various equity issuance methods, including Initial Public Offerings (IPOs), Seasoned Equity Offerings (SEOs), Rights Offerings, and Private Placements.
+Evaluate the financial and operational implications of leasing versus buying, distinguishing between Finance (Capital) leases and Operating leases under current accounting standards (ASC 842 / IFRS 16).
+Understand the role of protective covenants in debt agreements and how credit ratings impact a firm's cost of long-term borrowing.
+Recognize high-frequency CMA exam traps involving the dilution effects of equity issuance, the misclassification of lease types, and the failure to account for the preemptive rights of existing shareholders.
+Duration: 18 minutes | Difficulty: [Medium]
+━━━━━━━━━━━━━━━━━━━━━━
+🟡 Concept Explanation
+What is this topic and why does it matter?
+You already know from Topic 3.1 how to calculate the Weighted Average Cost of Capital (WACC) and from Topic 3.2 how to find the optimal capital structure. Now we look at the actual execution of raising that long-term capital.
+When a company needs $100 million to build a new factory, it cannot use a short-term bank loan or a credit card. It must tap the long-term capital markets. The choice between issuing debt, issuing equity, or leasing the asset fundamentally alters the company's risk profile, its earnings per share (EPS), and the wealth of its existing shareholders.
+💡 Analogy: Buying a House vs. RentingThink of corporate financing like acquiring a place to live.
+Debt Financing (The Mortgage): You borrow money from a bank. You must make mandatory monthly payments (interest and principal), and if you miss them, the bank forecloses (bankruptcy). But you get to keep all the future appreciation of the house (no dilution of ownership).
+Equity Financing (Taking on a Roommate/Partner): You sell a 50% stake in the house to a partner to raise cash. You have no mandatory monthly payments to them, but you now have to split all future profits and give up half your voting power on what color to paint the walls (dilution of control and EPS).
+Leasing (Renting): You pay a landlord for the right to use the house. You don't build equity, but you aren't stuck with the asset if the neighborhood goes bad (flexibility and obsolescence risk transfer).
+Deep Dive: Long-Term Debt Issuance
+Debt is typically the cheapest source of long-term capital because it is senior to equity in bankruptcy and interest payments are tax-deductible (the tax shield).
+Bonds: Sold to the public or institutional investors. Can be secured (mortgage bonds) or unsecured (debentures).
+Term Loans: Borrowed directly from a bank or syndicate of banks.
+Protective Covenants: Lenders protect themselves by embedding restrictive covenants in the debt contract. Affirmative covenants require the company to do things (e.g., maintain insurance, provide audited financials). Negative covenants restrict the company (e.g., limiting additional debt, restricting dividend payouts, prohibiting the sale of key assets).
+Credit Ratings: Agencies like Moody's and S&P rate a company's debt. A higher rating (e.g., AAA) means lower default risk and a lower interest rate. A "fallen angel" is a bond downgraded from investment-grade to junk (high-yield) status.
+Concept: Equity Financing
+Equity is the most expensive source of capital because shareholders bear the highest risk (residual claim) and dividends are not tax-deductible. However, it is the safest for the company because dividends are discretionary and there is no maturity date.
+Initial Public Offering (IPO): A private company sells shares to the public for the first time.
+Seasoned Equity Offering (SEO): An already-public company issues new shares to the market to raise additional capital. This dilutes existing shareholders.
+Rights Offering: The company issues "rights" to existing shareholders, allowing them to buy new shares at a discount before they are offered to the public. This protects the shareholders' preemptive right to maintain their proportional ownership and avoid dilution.
+Private Placement / Venture Capital: Selling shares directly to a small group of wealthy investors or institutions (e.g., Private Equity). It avoids the massive regulatory costs and disclosure requirements of a public offering.
+Concept: Leasing as Financing
+Leasing is an alternative to buying an asset with debt. Under modern accounting standards (ASC 842 / IFRS 16), almost all leases must be capitalized on the balance sheet as a Right-of-Use (ROU) Asset and a Lease Liability. However, the income statement treatment still differs:
+Finance (Capital) Lease: Transfers substantially all risks and rewards of ownership to the lessee. The lessee records Amortization Expense on the ROU asset and Interest Expense on the liability. Total expense is front-loaded (higher in early years).
+Operating Lease: Does not transfer risks and rewards. The lessee records a single, straight-line Lease Expense over the life of the lease.
+Sale-Leaseback: A company sells an asset it owns to a lessor and immediately leases it back. This is a powerful tool to unlock trapped cash from illiquid assets (like real estate) while retaining the use of the asset.
+🎯 Exam Trap: The "Rights Offering" IllusionThe CMA exam will describe a company issuing new shares and ask about the impact on existing shareholders. If the company does a standard SEO, existing shareholders suffer dilution of their ownership percentage and EPS. But if the company does a Rights Offering, shareholders who exercise their rights suffer no dilution of their ownership percentage.
+✅ Insight: The Pecking Order in ActionRecall the Pecking Order Theory (Topic 3.2): Companies prefer internal funds, then debt, then equity. Therefore, a public equity issuance (SEO) is often viewed by the market as a "last resort." Consequently, SEO announcements frequently cause the stock price to drop, as the market signals that management believes the stock is currently overvalued.
+From a Managerial Decision-Making Perspective:
+Cost vs. Risk Trade-off: Debt lowers WACC and boosts EPS (via leverage), but increases the risk of financial distress. Equity is safe but expensive and dilutive.
+Asset Flexibility: If technology changes rapidly (e.g., IT equipment, aircraft), leasing is often superior to buying because it shifts the risk of obsolescence to the lessor.
+Market Timing: CFOs try to issue equity when the stock market is booming (stock is overvalued) and issue debt when interest rates are at historic lows.
+━━━━━━━━━━━━━━━━━━━━━━
+🔵 Core Framework / Formula / Logic
+Debt vs. Equity Financing Matrix
+Feature
+Long-Term Debt
+Common Equity
+Cost of Capital
+Lower (Tax shield, senior claim).
+Higher (No tax shield, residual risk).
+Financial Risk
+Higher (Mandatory interest/principal payments).
+Lower (No mandatory dividends, no maturity).
+Control / Voting
+No dilution of voting control.
+Dilutes voting control and ownership %.
+Impact on EPS
+Can boost EPS via financial leverage.
+Dilutes EPS (increases share count).
+Covenants
+Strict restrictive covenants required by lenders.
+Fewer restrictions (mostly voting rights).
+Equity Issuance Methods Matrix
+Method
+Target Audience
+Key Characteristic
+Market Reaction
+IPO
+General Public / Institutions
+First-time public listing. High regulatory cost.
+High visibility; establishes market valuation.
+SEO (Seasoned)
+General Public / Institutions
+New shares by an existing public company.
+Often negative (signals overvaluation / dilution).
+Rights Offering
+Existing Shareholders
+Allows current owners to buy at a discount. Protects preemptive rights.
+Neutral to positive (prevents involuntary dilution).
+Private Placement
+VC, PE, Institutional Investors
+Exempt from full SEC registration. Faster, cheaper.
+Neutral; often used by startups or distressed firms.
+Lease Classification Matrix (ASC 842 / IFRS 16)
+Feature
+Finance (Capital) Lease
+Operating Lease
+Economic Substance
+Lessee effectively "buys" the asset.
+Lessee is merely "renting" the asset.
+Balance Sheet
+ROU Asset + Lease Liability.
+ROU Asset + Lease Liability. (Both are on BS now!)
+Income Statement
+Amortization Expense + Interest Expense.
+Single straight-line Lease Expense.
+Expense Pattern
+Front-loaded (higher total expense in early years).
+Level / Straight-line over the lease term.
+Cash Flow Statement
+Principal repayment = Financing. Interest = Operating.
+Entire lease payment = Operating.
+Memory Aid: "D-E-L" (The Long-Term Toolkit)
+Debt: Cheaper, tax-deductible, but risky (mandatory payments).
+Equity: Safer, no maturity, but expensive and dilutive.
+Leasing: 100% financing, shifts obsolescence risk, frees up cash (sale-leaseback).
+Exam Logic Shortcuts:
+If a question asks how to prevent the dilution of existing shareholders' ownership, the answer is always a Rights Offering.
+If a question asks which lease type results in higher expenses in the early years of the lease, the answer is a Finance (Capital) Lease (due to front-loaded interest).
+If a company issues new common stock, EPS will decrease (assuming Net Income doesn't immediately jump by a proportional amount) because the denominator (shares outstanding) increases.
+━━━━━━━━━━━━━━━━━━━━━━
+🟣 Worked Example (Very Important)
+Scenario: Apex Manufacturing needs to acquire a new $50 million piece of specialized equipment that will generate an additional $8 million in EBIT annually. Apex currently has:
+EBIT: $20 million
+Interest Expense: $2 million
+Tax Rate: 30%
+Shares Outstanding: 4 million
+Current EPS: $3.15
+The CFO is evaluating two financing alternatives:
+Option A (Debt): Issue $50 million in 10-year bonds at a 6% interest rate.
+Option B (Equity): Issue 1 million new shares of common stock at $50 per share.
+Required:
+Calculate the new EPS under Option A (Debt).
+Calculate the new EPS under Option B (Equity).
+Evaluate the trade-offs between the two options.
+Step-by-Step Solution
+Step 1: Option A (Debt Financing)
+New EBIT = $20M (existing) + $8M (new equipment) = $28 million.
+New Interest = $2M (existing) + ($50M × 6%) = $2M + $3M = $5 million.
+Earnings Before Tax (EBT) = $28M - $5M = $23 million.
+Net Income = $23M × (1 - 0.30) = $16.1 million.
+Shares Outstanding = 4 million (unchanged).
+New EPS = $16.1M / 4M = $4.025
+Step 2: Option B (Equity Financing)
+New EBIT = $28 million.
+New Interest = $2 million (unchanged).
+EBT = $28M - $2M = $26 million.
+Net Income = $26M × (1 - 0.30) = $18.2 million.
+Shares Outstanding = 4M + 1M = 5 million.
+New EPS = $18.2M / 5M = $3.64
+Step 3: Evaluate Trade-offs
+EPS Impact: Debt financing yields a higher EPS ($4.025 vs. $3.64) due to the tax shield on interest and the avoidance of share dilution. This is an example of positive financial leverage.
+Risk Impact: Under Option A, the company's interest coverage ratio drops, and it takes on mandatory $3M annual cash outflows for interest. If the new equipment fails to generate the expected $8M EBIT, the company could face financial distress. Option B is much safer; if the equipment generates $0 EBIT, the company has no new mandatory debt payments to make, though EPS will be diluted.
+🎯 Exam Trap: The "Net Income vs. EPS" TrapNotice that under Option B, the Net Income ($18.2M) is actually higher than under Option A ($16.1M) because there is no new interest expense. However, the EPS is lower because the profit is sliced across more shares. The CMA exam will frequently ask which option is better for the shareholder's per-share wealth. The answer is usually the one with the higher EPS (Debt), provided the financial risk is manageable.
+✅ Key Takeaway: Debt financing magnifies EPS (leverage) but increases bankruptcy risk. Equity financing protects the balance sheet but dilutes the existing shareholders' slice of the pie.
+━━━━━━━━━━━━━━━━━━━━━━
+🔴 Common Mistakes
+❌ Mistake
+✅ Correction
+Why It Happens
+Believing operating leases are "off-balance sheet" under current rules.
+Under ASC 842 / IFRS 16, both operating and finance leases create an ROU Asset and Lease Liability on the balance sheet.
+Relying on outdated accounting rules (pre-2019).
+Thinking a Rights Offering dilutes existing shareholders.
+A Rights Offering protects against dilution by giving existing shareholders the first right to buy new shares (preemptive right).
+Confusing a standard Seasoned Equity Offering (SEO) with a Rights Offering.
+Assuming equity is cheaper than debt because dividends are optional.
+Equity is more expensive than debt because shareholders demand a higher return for bearing residual risk, and dividends lack a tax shield.
+Confusing "mandatory cash outflows" with the "cost of capital."
+Forgetting that Finance Leases front-load expenses.
+Finance leases record Amortization + Interest, resulting in higher total expenses in early years compared to the straight-line Operating Lease.
+Assuming all lease expenses are recognized evenly over time.
+Believing a Sale-Leaseback increases total assets.
+A Sale-Leaseback swaps a fixed asset (PPE) for Cash, and then creates an ROU Asset and Liability. It is primarily a cash-generation tool, not an asset-growth tool.
+Misunderstanding the mechanics of the transaction.
+━━━━━━━━━━━━━━━━━━━━━━
+🟠 Exam Strategy & Tips
+CMA questions on long-term financing will test your ability to evaluate the strategic trade-offs of debt vs. equity, calculate the EPS impact of financing decisions, and classify lease structures.
+If you see this phrasing, think this:
+Exam Phrasing
+What It's Really Asking
+Your Answer
+"Protect existing shareholders from dilution"
+Identify the equity issuance method.
+Rights Offering (Preemptive rights).
+"Shifts the risk of asset obsolescence to the lessor"
+Identify the financing method.
+Operating Lease (or short-term leasing).
+"Unlock trapped cash from owned real estate"
+Identify the transaction.
+Sale-Leaseback.
+"Restricts the company from paying dividends"
+Identify the debt feature.
+Negative (Restrictive) Covenant.
+"Front-loaded expense recognition on the income statement"
+Identify the lease type.
+Finance (Capital) Lease.
+Computation Shortcuts:
+The EPS Dilution Test: If a company issues new stock, the denominator increases. Unless the new capital generates an immediate, massive spike in Net Income, EPS will drop.
+The Lease Expense Test: Finance Lease = Amortization + Interest (Front-loaded). Operating Lease = Single straight-line expense (Level).
+Elimination Strategy:
+If an answer choice claims that an Operating Lease keeps the liability off the balance sheet under current GAAP/IFRS, eliminate it immediately.
+If a scenario describes a company wanting to avoid mandatory cash outflows, and an answer choice recommends issuing bonds, eliminate it. (Bonds require mandatory interest; equity does not).
+If an answer choice suggests that a standard SEO protects preemptive rights, eliminate it. Only a Rights Offering does that.
+Time Management: For EPS impact questions, quickly set up a 3-line income statement (EBIT - Interest = EBT -> Taxes -> Net Income) and divide by the new share count. Do not try to do the leverage math in your head.
+━━━━━━━━━━━━━━━━━━━━━━
+🧠 Memory Aids & Shortcuts
+The Debt vs. Equity Seesaw: "Debt is cheap but risky (mandatory payments). Equity is safe but expensive (dilution, no tax shield)."
+The Rights Offering Rule: "Rights = Preemptive. Protects the slice of the pie for those already at the table."
+The Lease Accounting Shift: "ASC 842 put everything on the Balance Sheet. The difference is now on the Income Statement (Front-loaded vs. Straight-line)."
+The Sale-Leaseback Trick: "Sell the building, lease it back. You get the cash, but keep the keys."
+Managerial Shortcut:
+Need cash but stock is overvalued? Issue Equity (SEO).
+Need cash but stock is undervalued? Issue Debt.
+Need equipment that will be obsolete in 3 years? Lease it.
+Need to free up cash from a headquarters building? Sale-Leaseback.
+━━━━━━━━━━━━━━━━━━━━━━
+🟢 Quick Check (Self-Test)
+Q1 (Conceptual): A publicly traded company needs to raise $50 million for a new acquisition. The Board of Directors wants to raise the capital by issuing new common stock, but they are deeply concerned about the anger of existing shareholders who fear their ownership percentages will be diluted. Which of the following issuance methods should the CFO recommend to address this concern? A) A Seasoned Equity Offering (SEO) to the general public. B) A Private Placement to a venture capital firm. C) A Rights Offering to existing shareholders. D) Issuing long-term debentures.
+✅ Answer: C Explanation: A Rights Offering grants existing shareholders the preemptive right to purchase new shares in proportion to their current ownership, usually at a discount. If shareholders exercise their rights, their proportional ownership percentage is protected from dilution. Options A and B would dilute existing shareholders. Option D is debt, not equity.
+Q2 (Scenario/Application): Under current U.S. GAAP (ASC 842), how does a Finance (Capital) Lease differ from an Operating Lease on the lessee's financial statements? A) Finance leases are recorded on the balance sheet, while operating leases are kept off-balance sheet. B) Finance leases result in front-loaded total expenses (amortization + interest), while operating leases result in straight-line lease expenses. C) Operating leases require the lessee to record depreciation, while finance leases do not. D) Finance lease payments are entirely classified as operating cash flows, while operating lease payments are financing cash flows.
+✅ Answer: B Explanation: Under ASC 842, both finance and operating leases are capitalized on the balance sheet as an ROU Asset and a Lease Liability. The primary difference is on the income statement: Finance leases record separate amortization and interest expenses (resulting in higher total expenses in the early years), while operating leases record a single, straight-line lease expense.
+Q3 (Managerial Interpretation): A company executes a "sale-leaseback" transaction involving its primary manufacturing facility. What is the primary strategic and financial motivation for this transaction? A) To reduce the company's total long-term liabilities. B) To permanently eliminate the need for the manufacturing facility. C) To unlock trapped cash equity in the real estate while retaining the operational use of the asset. D) To avoid recognizing any lease liability on the balance sheet.
+✅ Answer: C Explanation: A sale-leaseback allows a company to sell an illiquid, owned asset (like real estate) to generate an immediate, massive influx of cash, while simultaneously signing a lease to continue using the asset for operations. It is a powerful liquidity and capital allocation tool. It does not eliminate liabilities (a lease liability is created) and does not avoid balance sheet recognition under current rules.
+Q4 (Scenario/Application): Apex Corp is negotiating a $100 million long-term loan with a syndicate of banks. The loan agreement includes a clause stating that Apex must maintain a minimum Current Ratio of 2.0 and is prohibited from selling its core patents without bank approval. These clauses are best described as: A) Affirmative and Negative Protective Covenants. B) Preemptive Rights. C) Call Provisions. D) Conversion Features.
+✅ Answer: A Explanation: Protective covenants are restrictions placed on a borrower to protect the lenders. An affirmative covenant requires the borrower to take a specific action (maintaining a minimum Current Ratio). A negative (or restrictive) covenant prohibits the borrower from taking a specific action (selling core assets).
+Q5 (Mini-Essay/TBS Style): TechGrow Inc. is a high-growth software company that currently has zero debt. The CFO proposes issuing $200 million in 10-year bonds to fund a massive new R&D campus. The CEO objects, stating, "We are a tech company; tech companies don't carry heavy debt. Furthermore, if our new software fails, the mandatory interest payments will bankrupt us. We should just issue more stock." As the CMA, evaluate the CEO's concerns and the CFO's proposal.
+✅ Model Answer:
+Evaluate the CEO's Concern (Financial Risk): The CEO is entirely correct regarding financial risk. Software development is inherently high-risk (business risk). Adding high fixed financial costs (mandatory interest payments) to high business risk creates a dangerous level of total risk. If the R&D fails to generate immediate cash flows, the mandatory interest payments could indeed trigger financial distress or bankruptcy.
+Evaluate the CFO's Proposal (Cost of Capital): The CFO is correct that debt is cheaper than equity due to the tax shield, and issuing debt avoids diluting the founders' voting control and EPS.
+Strategic Recommendation: A balanced approach is required. The company should not take on $200 million in rigid, senior secured debt. Instead, they might consider a smaller debt issuance combined with a convertible bond (which offers a lower interest rate in exchange for future equity conversion) or a targeted equity issuance. The capital structure must match the volatile, uncertain cash flow profile of a tech R&D cycle.
+━━━━━━━━━━━━━━━━━━━━━━
+🟣 Scenario-Based Application
+Scenario: Apex Airlines needs to acquire 10 new Boeing jets costing $1.5 billion. The CFO is evaluating three financing structures:
+Option A: Issue $1.5 billion in 15-year secured equipment bonds.
+Option B: Enter into a 15-year Finance (Capital) Lease with an aircraft lessor.
+Option C: Enter into a 5-year Operating Lease with an aircraft lessor, with an option to renew.
+The airline industry is highly cyclical, and Apex's cash flows fluctuate wildly with the economy. Furthermore, aviation technology is shifting rapidly toward more fuel-efficient, electric-hybrid models.
+Managerial Analysis & Decision Impact:
+Option A (Bonds): Locks the company into 15 years of mandatory principal and interest payments. In a recession (when travel drops), these fixed costs could trigger bankruptcy. Furthermore, if electric-hybrid jets become the standard in 10 years, Apex will be stuck owning obsolete, 15-year-old fuel-guzzling assets that are worthless on the secondary market.
+Option B (Finance Lease): Economically similar to buying the jets with debt. The balance sheet will show a massive ROU Asset and Lease Liability. The income statement will be hit with front-loaded expenses. It carries the same obsolescence and financial distress risks as Option A.
+Option C (Operating Lease): A 5-year term with renewal options provides massive strategic flexibility. If a recession hits, Apex can return the jets at the end of the term and shrink its capacity. If electric jets become viable in 7 years, Apex is not trapped in a 15-year ownership cycle; it can simply walk away and lease the new technology. The lessor bears the residual value (obsolescence) risk.
+Diagnostic Table
+Financing Option
+Impact on Balance Sheet
+Impact on Cash Flow Flexibility
+Obsolescence Risk
+15-Year Bonds (Buy)
+Massive increase in PPE and Long-Term Debt.
+Low (Mandatory fixed payments for 15 years).
+High (Airline is stuck with old tech).
+15-Year Finance Lease
+Massive increase in ROU Asset and Lease Liability.
+Low (Mandatory fixed lease payments).
+High (Economically equivalent to ownership).
+5-Year Operating Lease
+Moderate increase in ROU Asset and Lease Liability (only 5 years).
+High (Can return jets and shrink capacity in a downturn).
+Low (Lessor bears the residual value risk).
+Recommended Actions:
+Select Option C (Operating Lease): Given the cyclical nature of the airline industry (requiring capacity flexibility) and the rapid pace of technological change (requiring protection against obsolescence), the 5-year operating lease is the superior strategic choice.
+Negotiate Renewal Terms: Ensure the renewal options on the 5-year lease are favorable, allowing Apex to keep the jets if the economy is booming, but walk away if it is not.
+Manage the Balance Sheet: Even though the 5-year lease is shorter, ASC 842 requires it to be capitalized. The CFO must ensure the resulting lease liability does not violate existing debt covenants with other lenders.
+━━━━━━━━━━━━━━━━━━━━━━
+🟢 Final Summary Table
+Concept
+Key Point
+Formula / Logic
+Exam Trap
+Long-Term Debt
+Cheaper capital, tax shield, no dilution.
+Increases financial risk (mandatory payments).
+Assuming debt is always better because it's cheaper (ignores bankruptcy risk).
+Common Equity
+Safest capital, no maturity, no mandatory dividends.
+Most expensive capital, dilutes EPS and voting control.
+Forgetting that issuing new stock usually causes a short-term drop in stock price (signaling).
+Rights Offering
+Issues rights to existing shareholders to buy at a discount.
+Protects preemptive rights and prevents ownership dilution.
+Confusing it with a standard Seasoned Equity Offering (SEO).
+Protective Covenants
+Restrictions in debt agreements to protect lenders.
+Affirmative (must do) vs. Negative (cannot do).
+Assuming covenants protect the borrower (they protect the lender).
+Finance (Capital) Lease
+Transfers risks/rewards of ownership.
+BS: ROU Asset + Liability. IS: Amortization + Interest (Front-loaded).
+Assuming it is off-balance sheet under current ASC 842 rules.
+Operating Lease
+Does not transfer risks/rewards.
+BS: ROU Asset + Liability. IS: Single straight-line Lease Expense.
+Confusing the IS treatment with the Finance Lease.
+Sale-Leaseback
+Sell an owned asset and immediately lease it back.
+Frees up trapped cash; retains use of the asset.
+Assuming it removes all liabilities from the balance sheet.
+EPS Impact of Financing
+Debt boosts EPS (leverage); Equity dilutes EPS.
+Compare (EBIT - Interest)(1-t) / Shares for both options.
+Looking only at Net Income instead of EPS when evaluating shareholder wealth.

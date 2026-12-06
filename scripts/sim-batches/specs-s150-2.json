@@ -1,0 +1,156 @@
+[
+  {
+    "topicId": "cmv0a38nz00dk13ik7kle61nt",
+    "conceptIndex": 2,
+    "spec": {
+      "kind": "formula",
+      "title": "Automated KPI Alerts: Breach Signals vs Alert Fatigue",
+      "caption": "Turns 3.2 vs threshold 4.0 breaches by 20% — but 98% noise trains managers to ignore everything.",
+      "insight": "KPI tracking monitors metrics vs thresholds and acts on breach (e.g., turns < 4.0 auto-alerts supply chain). Traps: real-time speed is not real accuracy (GIGO applies faster), and alerting on every wobble creates fatigue that buries critical warnings — set thresholds statistically, not by guess.",
+      "params": [
+        { "name": "inventory_turns", "label": "Actual Inventory Turnover", "min": 0.5, "max": 20, "step": 0.1, "default": 3.2, "unit": "x" },
+        { "name": "breach_threshold", "label": "Alert Threshold (turns)", "min": 0.5, "max": 20, "step": 0.1, "default": 4, "unit": "x" },
+        { "name": "alerts_per_day", "label": "Alerts Sent per Day", "min": 1, "max": 1000, "step": 1, "default": 50, "unit": "alerts" },
+        { "name": "critical_alerts_per_day", "label": "Truly Critical Alerts /day", "min": 0, "max": 100, "step": 1, "default": 2, "unit": "alerts" }
+      ],
+      "outputs": [
+        { "name": "breach_gap_pct", "label": "Breach Gap vs Threshold (%)", "formula": "(inventory_turns - breach_threshold) / max(0.1, breach_threshold) * 100", "precision": 1, "emphasis": true },
+        { "name": "noise_ratio_pct", "label": "Noise Share of Alerts (%)", "formula": "(alerts_per_day - critical_alerts_per_day) / max(1, alerts_per_day) * 100", "precision": 1, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Textbook breach", "description": "Turns 3.2 below 4.0 threshold: -20% gap fires the supply-chain alert.", "changes": [{ "name": "inventory_turns", "value": 3.2 }, { "name": "breach_threshold", "value": 4 }] },
+        { "label": "Alert flood", "description": "200 alerts, 2 critical: 99% noise — fatigue guarantees the critical one is missed.", "changes": [{ "name": "alerts_per_day", "value": 200 }, { "name": "critical_alerts_per_day", "value": 2 }] },
+        { "label": "Healthy metric", "description": "Turns 4.6 vs 4.0 threshold: +15% headroom, no alert needed.", "changes": [{ "name": "inventory_turns", "value": 4.6 }] }
+      ],
+      "chart": { "sweep": "inventory_turns", "series": ["breach_gap_pct"], "xAxisLabel": "Inventory Turnover (x)", "yAxisLabel": "Gap vs Threshold (%)", "samples": 40 }
+    }
+  },
+  {
+    "topicId": "cmv0a38nz00dk13ik7kle61nt",
+    "conceptIndex": 3,
+    "spec": {
+      "kind": "formula",
+      "title": "Agility Dividend: Pivots in Hours, Hours Back to Analysis",
+      "caption": "30-day pivots become 8-hour pivots (90x) and 84 accountant hours/month return to partnering.",
+      "insight": "Real-time data lets pricing/marketing/production pivot within hours, not weeks. Accountants trade compilation for business partnering and variance investigation. Continuous automated tracking feeds Kaizen/Lean improvement streams.",
+      "params": [
+        { "name": "pivot_days_traditional", "label": "Traditional Pivot Time", "min": 1, "max": 90, "step": 1, "default": 30, "unit": "days" },
+        { "name": "realtime_pivot_hours", "label": "Real-Time Pivot Time", "min": 0.5, "max": 72, "step": 0.5, "default": 8, "unit": "hours" },
+        { "name": "compilation_hours_month", "label": "Accountant Compilation Hours /month", "min": 10, "max": 500, "step": 5, "default": 120, "unit": "hours" },
+        { "name": "redeployable_pct", "label": "Redeployable Share", "min": 0, "max": 100, "step": 5, "default": 70, "unit": "%" },
+        { "name": "hourly_rate", "label": "Accountant Hourly Rate", "min": 10, "max": 500, "step": 5, "default": 100, "unit": "$/hr" }
+      ],
+      "outputs": [
+        { "name": "pivot_speedup_x", "label": "Pivot Speedup (x)", "formula": "pivot_days_traditional * 24 / realtime_pivot_hours", "precision": 1, "emphasis": true },
+        { "name": "hours_freed_month", "label": "Hours Freed /month", "formula": "compilation_hours_month * redeployable_pct / 100", "precision": 0, "emphasis": true },
+        { "name": "redeployed_value_month", "label": "Redeployed Time Value /month", "formula": "compilation_hours_month * redeployable_pct / 100 * hourly_rate", "precision": 0 }
+      ],
+      "scenarios": [
+        { "label": "Base transformation", "description": "30 days -> 8 hours: 90x faster pivots; 84 hours/month back to analysis ($8,400).", "changes": [{ "name": "pivot_days_traditional", "value": 30 }, { "name": "realtime_pivot_hours", "value": 8 }] },
+        { "label": "Daily cadence already", "description": "1-day pivots: realtime gains only 3x — context matters.", "changes": [{ "name": "pivot_days_traditional", "value": 1 }] },
+        { "label": "Compilation-heavy finance team", "description": "200 compilation hours: 140 freed monthly for partnering.", "changes": [{ "name": "compilation_hours_month", "value": 200 }] }
+      ],
+      "chart": { "sweep": "pivot_days_traditional", "series": ["pivot_speedup_x"], "xAxisLabel": "Traditional Pivot Time (days)", "yAxisLabel": "Speedup (x)", "samples": 40 }
+    }
+  },
+  {
+    "topicId": "cmv0a38nz00dk13ik7kle61nt",
+    "conceptIndex": 4,
+    "spec": {
+      "kind": "formula",
+      "title": "Beautiful Dashboards, Confidently Wrong Numbers",
+      "caption": "Millions on BI with 35% governance maturity: over $1M of expected failure cost (illustrative).",
+      "insight": "The trap: investing millions in real-time BI while neglecting data-governance policies, producing gorgeous dashboards of wrong information. Management accountants architect measurement — governance and source-data quality gate every downstream decision.",
+      "params": [
+        { "name": "bi_investment", "label": "BI System Investment", "min": 100000, "max": 50000000, "step": 50000, "default": 2000000, "unit": "$" },
+        { "name": "governance_maturity_pct", "label": "Data Governance Maturity", "min": 0, "max": 100, "step": 5, "default": 35, "unit": "%" },
+        { "name": "source_data_accuracy_pct", "label": "Source Data Accuracy", "min": 0, "max": 100, "step": 5, "default": 60, "unit": "%" }
+      ],
+      "outputs": [
+        { "name": "failure_risk_index", "label": "Failure Risk Index (Illustrative)", "formula": "((100 - governance_maturity_pct) + (100 - source_data_accuracy_pct)) / 2", "precision": 1 },
+        { "name": "expected_failure_cost", "label": "Expected Failure Cost (Illustrative)", "formula": "bi_investment * (((100 - governance_maturity_pct) + (100 - source_data_accuracy_pct)) / 2) / 100", "precision": 0, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Ungoverned rollout", "description": "35% governance, 60% accuracy: risk 52.5 — $1.05M expected waste on $2M.", "changes": [{ "name": "governance_maturity_pct", "value": 35 }, { "name": "source_data_accuracy_pct", "value": 60 }] },
+        { "label": "Governed implementation", "description": "95/95 maturity and accuracy: risk ~5, expected cost $100k.", "changes": [{ "name": "governance_maturity_pct", "value": 95 }, { "name": "source_data_accuracy_pct", "value": 95 }] },
+        { "label": "Accurate data, weak governance", "description": "Clean sources but no policies: risk stays 37.5 — drift will re-poison it.", "changes": [{ "name": "governance_maturity_pct", "value": 30 }, { "name": "source_data_accuracy_pct", "value": 95 }] }
+      ],
+      "chart": { "sweep": "governance_maturity_pct", "series": ["expected_failure_cost"], "xAxisLabel": "Data Governance Maturity (%)", "yAxisLabel": "Expected Failure Cost ($, Illustrative)", "samples": 21 }
+    }
+  },
+  {
+    "topicId": "cmv0a38nz00dk13ik7kle61nt",
+    "conceptIndex": 5,
+    "spec": {
+      "kind": "scenario",
+      "title": "Stack Matters: Analytics Ceiling, Dashboard Delivery, ITGC Floor",
+      "caption": "Diagnostic maturity caps insight at 60; pretty-but-uncontrolled dashboards cap readiness at 25.",
+      "insight": "Real-time analytics is the apex of descriptive + diagnostic analytics (11.3) — you can't diagnose on bad TPS data. Digital reporting (11.4) is the delivery mechanism. Automated systems need IT general controls (10.6) for integrity and protection from unauthorized alteration.",
+      "params": [
+        { "name": "descriptive_maturity", "label": "Descriptive Analytics Maturity", "min": 0, "max": 100, "step": 5, "default": 70, "description": "Reporting/what-happened capability (illustrative)." },
+        { "name": "diagnostic_maturity", "label": "Diagnostic Analytics Maturity", "min": 0, "max": 100, "step": 5, "default": 60, "description": "Why-it-happened capability (illustrative)." },
+        { "name": "visualization_quality", "label": "Dashboard Visualization Quality", "min": 0, "max": 100, "step": 5, "default": 80, "description": "Delivery polish (illustrative)." },
+        { "name": "itgc_strength", "label": "IT General Controls Strength", "min": 0, "max": 100, "step": 5, "default": 75, "description": "Integrity/alteration controls (illustrative)." }
+      ],
+      "outputs": [
+        { "name": "analytics_ceiling", "label": "Analytics Ceiling (Desc. x Diagn.)", "formula": "min(descriptive_maturity, diagnostic_maturity)", "precision": 0, "emphasis": true },
+        { "name": "delivery_readiness", "label": "Delivery Readiness (Weakest Link)", "formula": "min(min(descriptive_maturity, diagnostic_maturity), min(visualization_quality, itgc_strength))", "precision": 0, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Description-rich, diagnosis-poor", "description": "70/60 base: ceiling 60 — dashboards show, nobody knows why.", "changes": [{ "name": "descriptive_maturity", "value": 70 }, { "name": "diagnostic_maturity", "value": 60 }] },
+        { "label": "Governed full stack", "description": "All layers strong: readiness 80+ with integrity controls underneath.", "changes": [{ "name": "descriptive_maturity", "value": 85 }, { "name": "diagnostic_maturity", "value": 80 }, { "name": "visualization_quality", "value": 85 }, { "name": "itgc_strength", "value": 90 }] },
+        { "label": "Pretty but uncontrolled", "description": "95 visualization over 25-point ITGCs: readiness collapses to 25.", "changes": [{ "name": "visualization_quality", "value": 95 }, { "name": "itgc_strength", "value": 25 }] }
+      ],
+      "chart": { "sweep": "diagnostic_maturity", "series": ["analytics_ceiling", "delivery_readiness"], "xAxisLabel": "Diagnostic Maturity", "yAxisLabel": "Score (Illustrative)", "samples": 21 }
+    }
+  },
+  {
+    "topicId": "cmv0a2ukg009y13ikxlobfi2n",
+    "conceptIndex": 0,
+    "spec": {
+      "kind": "formula",
+      "title": "Five Focusing Steps: Throughput Lives at the Constraint",
+      "caption": "Woodworking at 100/day vs painting at 50: speeding woodworking only piles inventory before paint.",
+      "insight": "Identify -> Exploit -> Subordinate -> Elevate -> Repeat; a new bottleneck emerges each cycle. Local-optimization illusion: upgrading a non-bottleneck 20% adds zero throughput — only pre-bottleneck inventory. Efficiency is measured at the constraint alone.",
+      "params": [
+        { "name": "bottleneck_capacity_day", "label": "Bottleneck Capacity (units/day)", "min": 5, "max": 10000, "step": 1, "default": 50, "unit": "units/day" },
+        { "name": "nonbottleneck_capacity_day", "label": "Non-Bottleneck Capacity (units/day)", "min": 5, "max": 10000, "step": 1, "default": 100, "unit": "units/day" }
+      ],
+      "outputs": [
+        { "name": "factory_throughput_day", "label": "Factory Throughput (units/day)", "formula": "min(bottleneck_capacity_day, nonbottleneck_capacity_day)", "precision": 0, "emphasis": true },
+        { "name": "excess_wip_buildup_day", "label": "Excess WIP Buildup if Unsubordinated", "formula": "max(0, nonbottleneck_capacity_day - bottleneck_capacity_day)", "precision": 0, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Identify the constraint (painting)", "description": "Paint 50 vs woodwork 100: throughput 50/day; running woodwork flat-out piles 50/day of WIP.", "changes": [{ "name": "bottleneck_capacity_day", "value": 50 }, { "name": "nonbottleneck_capacity_day", "value": 100 }] },
+        { "label": "Subordinate everything else", "description": "Woodwork throttled to 50: zero excess buildup, same 50/day throughput.", "changes": [{ "name": "nonbottleneck_capacity_day", "value": 50 }] },
+        { "label": "Elevate the constraint", "description": "Second booth: bottleneck 100 meets woodwork 100 — throughput doubles to 100/day.", "changes": [{ "name": "bottleneck_capacity_day", "value": 100 }] }
+      ],
+      "chart": { "sweep": "nonbottleneck_capacity_day", "series": ["factory_throughput_day", "excess_wip_buildup_day"], "xAxisLabel": "Non-Bottleneck Capacity (units/day)", "yAxisLabel": "Units/day", "samples": 40 }
+    }
+  },
+  {
+    "topicId": "cmv0a2ukg009y13ikxlobfi2n",
+    "conceptIndex": 1,
+    "spec": {
+      "kind": "formula",
+      "title": "Drum-Buffer-Rope: Protect the Beat, Release by the Rope",
+      "caption": "50 units of buffer at 10/hr buys 5 hours of hiccup protection exactly where it matters.",
+      "insight": "Drum = bottleneck schedule sets the factory beat. Buffer = small inventory directly before the bottleneck so it never starves. Rope = release signal pacing the first machine to bottleneck speed. Unlike JIT (zero buffers everywhere — dangerous if the bottleneck breaks), TOC protects the constraint at all costs.",
+      "params": [
+        { "name": "bottleneck_rate_per_hour", "label": "Bottleneck Rate", "min": 1, "max": 1000, "step": 1, "default": 10, "unit": "units/hr" },
+        { "name": "buffer_units", "label": "Buffer Before Bottleneck", "min": 0, "max": 10000, "step": 5, "default": 50, "unit": "units" },
+        { "name": "demand_rate_per_hour", "label": "Demand / Release Rate (Rope)", "min": 1, "max": 1000, "step": 1, "default": 10, "unit": "units/hr", "description": "Rope releases work at bottleneck pace." }
+      ],
+      "outputs": [
+        { "name": "buffer_coverage_hours", "label": "Buffer Coverage (hours of protection)", "formula": "buffer_units / max(1, bottleneck_rate_per_hour)", "precision": 1, "emphasis": true },
+        { "name": "rope_release_rate", "label": "Rope Release Rate (units/hr)", "formula": "demand_rate_per_hour", "precision": 0, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Standard DBR buffer", "description": "50 units at 10/hr: 5 hours of upstream hiccups absorbed.", "changes": [{ "name": "buffer_units", "value": 50 }, { "name": "bottleneck_rate_per_hour", "value": 10 }] },
+        { "label": "Zero buffer (pure JIT)", "description": "0 units = 0 hours: first hiccup starves the drum immediately.", "changes": [{ "name": "buffer_units", "value": 0 }] },
+        { "label": "Generous buffer", "description": "200 units: 20 hours protected — at working-capital cost.", "changes": [{ "name": "buffer_units", "value": 200 }] }
+      ],
+      "chart": { "sweep": "buffer_units", "series": ["buffer_coverage_hours"], "xAxisLabel": "Buffer Units", "yAxisLabel": "Coverage (hours)", "samples": 40 }
+    }
+  }
+]

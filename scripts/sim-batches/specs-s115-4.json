@@ -1,0 +1,166 @@
+[
+  {
+    "topicId": "cmw9m3kvq00kkxj9n02yd1wvn",
+    "conceptIndex": 2,
+    "spec": {
+      "kind": "scenario",
+      "title": "Multiple Constraints and Linear Programming",
+      "caption": "With machine and labour hours both scarce, single-factor ranking breaks down. This LP example bakes in consumption (A: 2 machine + 1 labour hour; B: 1 machine + 2 labour hours) - set a mix and check objective and slack at each corner.",
+      "insight": "When two or more resources bind simultaneously, maximize Z = CM1*X1 + CM2*X2 subject to all constraints using linear programming, comparing feasible corners rather than ranking by one resource.",
+      "params": [
+        { "name": "cm_a", "label": "Product A Unit CM", "min": 10, "max": 120, "step": 5, "default": 60, "unit": "$" },
+        { "name": "cm_b", "label": "Product B Unit CM", "min": 10, "max": 120, "step": 5, "default": 50, "unit": "$" },
+        { "name": "units_a", "label": "Units of A to Produce (X1)", "min": 0, "max": 600, "step": 10, "default": 330, "unit": "units" },
+        { "name": "units_b", "label": "Units of B to Produce (X2)", "min": 0, "max": 600, "step": 10, "default": 330, "unit": "units" },
+        { "name": "machine_avail", "label": "Available Machine Hours", "min": 100, "max": 2000, "step": 50, "default": 1000, "unit": "hours" },
+        { "name": "labor_avail", "label": "Available Labour Hours", "min": 100, "max": 2000, "step": 50, "default": 1000, "unit": "hours" }
+      ],
+      "outputs": [
+        { "name": "total_cm", "label": "Total Contribution Margin Z", "formula": "cm_a * units_a + cm_b * units_b", "precision": 0, "emphasis": true },
+        { "name": "machine_slack", "label": "Machine Slack (Negative = Infeasible)", "formula": "machine_avail - (2 * units_a + units_b)", "precision": 0 },
+        { "name": "labor_slack", "label": "Labour Slack (Negative = Infeasible)", "formula": "labor_avail - (units_a + 2 * units_b)", "precision": 0 }
+      ],
+      "scenarios": [
+        { "label": "Both constraints bind (LP optimum)", "description": "330 A and 330 B use roughly 990 of each resource. At the corner where both constraints intersect, Z = 60*330 + 50*330 = $36,300, beating either single-product corner.", "changes": [{ "name": "units_a", "value": 330 }, { "name": "units_b", "value": 330 }] },
+        { "label": "Only A corner", "description": "500 A uses all 1,000 machine hours but only 500 labour hours. Feasible, yet Z = $30,000 is lower - machine hours are wasted on the lower-value ranking.", "changes": [{ "name": "units_a", "value": 500 }, { "name": "units_b", "value": 0 }] },
+        { "label": "Only B corner", "description": "500 B uses all 1,000 labour hours but only 500 machine hours. Feasible, yet Z = $25,000 is lowest at these CMs.", "changes": [{ "name": "units_a", "value": 0 }, { "name": "units_b", "value": 500 }] },
+        { "label": "Infeasible mix", "description": "400 A and 400 B needs 1,200 hours of each resource, so both slacks go negative - outside the feasible region no matter how high Z looks.", "changes": [{ "name": "units_a", "value": 400 }, { "name": "units_b", "value": 400 }] }
+      ],
+      "chart": { "sweep": "units_a", "series": ["total_cm", "machine_slack", "labor_slack"], "xAxisLabel": "Units of A", "yAxisLabel": "Z / Slack Hours" }
+    }
+  },
+  {
+    "topicId": "cmw9m3kvq00kkxj9n02yd1wvn",
+    "conceptIndex": 3,
+    "spec": {
+      "kind": "scenario",
+      "title": "Shadow Prices: Maximum Premium for a Scarce Resource",
+      "caption": "A $25 shadow price means one more machine hour adds $25 of CM. Compare that with the overtime premium per extra hour.",
+      "insight": "The shadow price is the marginal CM from one more unit of a binding constraint and the maximum premium worth paying for it; a non-binding constraint has a $0 shadow price.",
+      "params": [
+        { "name": "shadow_price", "label": "Shadow Price of Scarce Resource", "min": 0, "max": 100, "step": 1, "default": 25, "unit": "$/hour" },
+        { "name": "extra_hours", "label": "Extra Hours Considered", "min": 0, "max": 500, "step": 10, "default": 100, "unit": "hours" },
+        { "name": "overtime_premium", "label": "Overtime Premium per Hour", "min": 0, "max": 60, "step": 1, "default": 20, "unit": "$/hour" }
+      ],
+      "outputs": [
+        { "name": "added_cm", "label": "Added Contribution Margin", "formula": "shadow_price * extra_hours", "precision": 0 },
+        { "name": "overtime_cost", "label": "Cost of Overtime Premium", "formula": "overtime_premium * extra_hours", "precision": 0 },
+        { "name": "net_benefit", "label": "Net Benefit of Overtime", "formula": "added_cm - overtime_cost", "precision": 0, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Authorize overtime ($20 < $25)", "description": "Each extra hour adds $25 of CM for a $20 premium, a $5 per hour net benefit - $500 on 100 hours.", "changes": [{ "name": "shadow_price", "value": 25 }, { "name": "overtime_premium", "value": 20 }] },
+        { "label": "Reject overtime ($30 > $25)", "description": "Paying $30 to gain $25 loses $5 per hour. The shadow price is the ceiling, not a target to exceed.", "changes": [{ "name": "shadow_price", "value": 25 }, { "name": "overtime_premium", "value": 30 }] },
+        { "label": "Non-binding constraint", "description": "Unused capacity remains, so an extra hour adds nothing: shadow price $0 and any premium is wasted.", "changes": [{ "name": "shadow_price", "value": 0 }, { "name": "overtime_premium", "value": 10 }] }
+      ],
+      "chart": { "sweep": "extra_hours", "series": ["added_cm", "overtime_cost", "net_benefit"], "xAxisLabel": "Extra Hours", "yAxisLabel": "$" }
+    }
+  },
+  {
+    "topicId": "cmw9m3kvq00kkxj9n02yd1wvn",
+    "conceptIndex": 4,
+    "spec": {
+      "kind": "scenario",
+      "title": "Qualitative Factors in Product Mix Decisions",
+      "caption": "Set the quantitative gain from dropping a low-CM product against customer, complementary-sales, contract, and retraining costs that the LP cannot see.",
+      "insight": "After quantitative optimization, weigh customer relationships, market presence, complementary products, long-term contracts, employee skills, quality, and reputation before finalizing the mix.",
+      "params": [
+        { "name": "quant_gain", "label": "Quantitative Gain from Dropping Low-CM Product", "min": 0, "max": 200000, "step": 5000, "default": 40000, "unit": "$" },
+        { "name": "customer_loss", "label": "Lost Bundled Customer Sales", "min": 0, "max": 200000, "step": 5000, "default": 30000, "unit": "$" },
+        { "name": "complementary_loss", "label": "Lost Complementary / Accessory Sales", "min": 0, "max": 200000, "step": 5000, "default": 20000, "unit": "$" },
+        { "name": "contract_cost", "label": "Contract Penalties + Retraining Costs", "min": 0, "max": 200000, "step": 5000, "default": 10000, "unit": "$" }
+      ],
+      "outputs": [
+        { "name": "qualitative_costs", "label": "Total Qualitative Costs", "formula": "customer_loss + complementary_loss + contract_cost", "precision": 0 },
+        { "name": "net_adjusted_gain", "label": "Net Gain After Qualitative Costs", "formula": "quant_gain - qualitative_costs", "precision": 0, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Bundled buyers alienated", "description": "Dropping the low-CM product also loses $30,000 of bundled high-CM sales and $20,000 of accessory sales, wiping out the $40,000 quantitative gain.", "changes": [{ "name": "quant_gain", "value": 40000 }, { "name": "customer_loss", "value": 30000 }, { "name": "complementary_loss", "value": 20000 }, { "name": "contract_cost", "value": 10000 }] },
+        { "label": "Long-term contract obligates production", "description": "Contract penalties and worker retraining make dropping the product more expensive than keeping the suboptimal mix.", "changes": [{ "name": "quant_gain", "value": 40000 }, { "name": "customer_loss", "value": 5000 }, { "name": "complementary_loss", "value": 5000 }, { "name": "contract_cost", "value": 60000 }] },
+        { "label": "Qualitative costs are small", "description": "No bundling, contract, or retraining issues: almost all of the quantitative gain survives and the optimized mix stands.", "changes": [{ "name": "quant_gain", "value": 40000 }, { "name": "customer_loss", "value": 0 }, { "name": "complementary_loss", "value": 5000 }, { "name": "contract_cost", "value": 5000 }] }
+      ],
+      "chart": { "sweep": "quant_gain", "series": ["qualitative_costs", "net_adjusted_gain"], "xAxisLabel": "Quantitative Gain ($)", "yAxisLabel": "$" }
+    }
+  },
+  {
+    "topicId": "cmw9m3kvq00kkxj9n02yd1wvn",
+    "conceptIndex": 5,
+    "spec": {
+      "kind": "scenario",
+      "title": "Managerial Uses of the Bottleneck: Expand, Price, Outsource",
+      "caption": "Compare the shadow price of the bottleneck with the per-hour cost of outsourcing or expanding capacity across all constrained hours.",
+      "insight": "Bottleneck knowledge guides capacity investment, pricing (raise prices on resource-hungry products), outsourcing when its cost is below the shadow price, and discontinuing products with very low CM per limiting factor.",
+      "params": [
+        { "name": "shadow_price", "label": "Shadow Price of Bottleneck", "min": 0, "max": 100, "step": 1, "default": 40, "unit": "$/hour" },
+        { "name": "constrained_hours", "label": "Constrained Hours Affected", "min": 0, "max": 5000, "step": 50, "default": 1000, "unit": "hours" },
+        { "name": "outsource_cost", "label": "Outsourcing Premium per Freed Hour", "min": 0, "max": 100, "step": 1, "default": 25, "unit": "$/hour" },
+        { "name": "expansion_cost", "label": "Capacity Expansion Cost per Hour", "min": 0, "max": 100, "step": 1, "default": 30, "unit": "$/hour" }
+      ],
+      "outputs": [
+        { "name": "value_of_capacity", "label": "Value of All Constrained Hours", "formula": "shadow_price * constrained_hours", "precision": 0 },
+        { "name": "outsource_net", "label": "Net Gain from Outsourcing", "formula": "(shadow_price - outsource_cost) * constrained_hours", "precision": 0 },
+        { "name": "expansion_net", "label": "Net Gain from Capacity Expansion", "formula": "(shadow_price - expansion_cost) * constrained_hours", "precision": 0, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Outsource the bottleneck work", "description": "Outsourcing at $25 frees an hour worth $40 of CM, a $15 per hour gain. Free the scarce resource for higher-CM products.", "changes": [{ "name": "shadow_price", "value": 40 }, { "name": "outsource_cost", "value": 25 }, { "name": "expansion_cost", "value": 30 }] },
+        { "label": "Both options too expensive", "description": "Outsourcing at $50 and expansion at $45 both exceed the $40 shadow price, so raise the price of resource-hungry products instead of buying capacity.", "changes": [{ "name": "shadow_price", "value": 40 }, { "name": "outsource_cost", "value": 50 }, { "name": "expansion_cost", "value": 45 }] },
+        { "label": "Expansion is the bargain", "description": "Expansion at $20 per hour beats outsourcing at $35 against a $40 shadow price; invest where the bottleneck sits.", "changes": [{ "name": "shadow_price", "value": 40 }, { "name": "outsource_cost", "value": 35 }, { "name": "expansion_cost", "value": 20 }] }
+      ],
+      "chart": { "sweep": "shadow_price", "series": ["outsource_net", "expansion_net"], "xAxisLabel": "Shadow Price ($/hour)", "yAxisLabel": "Net Gain ($)" }
+    }
+  },
+  {
+    "topicId": "cmw9m3kvq00kkxj9n02yd1wvn",
+    "conceptIndex": 6,
+    "spec": {
+      "kind": "scenario",
+      "title": "Why the CMA Tests CM per Limiting Factor",
+      "caption": "Product A shows a $50 unit CM and Product B only $30 - the deliberate trap. Convert both to CM per scarce hour before ranking.",
+      "insight": "Ranking by unit CM instead of CM per limiting factor consistently leaves profit on the table. The exam repeats this counterintuitive shift from profit per unit to profit per scarce resource.",
+      "params": [
+        { "name": "cm_a", "label": "Product A Unit CM", "min": 10, "max": 80, "step": 1, "default": 50, "unit": "$" },
+        { "name": "lh_a", "label": "Product A Hours per Unit", "min": 1, "max": 15, "step": 1, "default": 10, "unit": "hours" },
+        { "name": "cm_b", "label": "Product B Unit CM", "min": 10, "max": 80, "step": 1, "default": 30, "unit": "$" },
+        { "name": "lh_b", "label": "Product B Hours per Unit", "min": 1, "max": 15, "step": 1, "default": 2, "unit": "hours" },
+        { "name": "avail_hours", "label": "Available Hours (Illustrative, Ignoring Demand Caps)", "min": 100, "max": 5000, "step": 50, "default": 1000, "unit": "hours" }
+      ],
+      "outputs": [
+        { "name": "cm_per_hour_a", "label": "Product A CM per Hour", "formula": "cm_a / lh_a", "precision": 2 },
+        { "name": "cm_per_hour_b", "label": "Product B CM per Hour", "formula": "cm_b / lh_b", "precision": 2 },
+        { "name": "b_advantage", "label": "Advantage of Giving Hours to B Rather Than A", "formula": "avail_hours * (cm_b / lh_b - cm_a / lh_a)", "precision": 0, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "The exam trap (A $50, B $30)", "description": "Unit CM favours A, but per hour B earns $15 against A's $5. Giving 1,000 hours to B instead of A gains $10,000 - before demand caps bind.", "changes": [{ "name": "cm_a", "value": 50 }, { "name": "lh_a", "value": 10 }, { "name": "cm_b", "value": 30 }, { "name": "lh_b", "value": 2 }] },
+        { "label": "Narrower trap", "description": "A still leads on unit CM ($40 vs $30) and B still wins per hour ($15 vs $10), a smaller $5,000 advantage on 1,000 hours.", "changes": [{ "name": "cm_a", "value": 40 }, { "name": "lh_a", "value": 4 }, { "name": "cm_b", "value": 30 }, { "name": "lh_b", "value": 2 }] },
+        { "label": "Unit-CM ranking happens to agree", "description": "A leads both per unit ($60) and per hour ($20 vs $15), so the B advantage turns negative and A correctly goes first.", "changes": [{ "name": "cm_a", "value": 60 }, { "name": "lh_a", "value": 3 }, { "name": "cm_b", "value": 30 }, { "name": "lh_b", "value": 2 }] }
+      ],
+      "chart": { "sweep": "avail_hours", "series": ["b_advantage"], "xAxisLabel": "Available Hours", "yAxisLabel": "Advantage of B ($)" }
+    }
+  },
+  {
+    "topicId": "cmw9m3kvq00kkxj9n02yd1wvn",
+    "conceptIndex": 7,
+    "spec": {
+      "kind": "scenario",
+      "title": "Product Mix Connections: Pricing, Make-or-Buy, Capital Rationing",
+      "caption": "One scarce-resource value, several topics: use CM per limiting factor to set a price floor uplift, judge outsourcing, and rank capital projects analogously.",
+      "insight": "Product mix builds on marginal and relevant-cost analysis (5.2, 5.1), drives make-or-buy (5.5) and pricing that reflects opportunity cost (5.3), extends to linear programming (6.3), and mirrors capital rationing (4.4).",
+      "params": [
+        { "name": "value_per_unit_scarce", "label": "Value per Unit of Scarce Resource", "min": 0, "max": 100, "step": 1, "default": 25, "unit": "$" },
+        { "name": "scarce_units_used", "label": "Scarce Units Product Consumes", "min": 0, "max": 5000, "step": 50, "default": 400, "unit": "units" },
+        { "name": "hours_per_unit", "label": "Scarce Hours per Product Unit", "min": 0, "max": 20, "step": 1, "default": 2, "unit": "hours" },
+        { "name": "outsource_premium", "label": "Outsourcing Premium per Scarce Unit", "min": 0, "max": 100, "step": 1, "default": 15, "unit": "$" }
+      ],
+      "outputs": [
+        { "name": "opportunity_cost", "label": "Opportunity Cost per Product Unit (Pricing Floor Uplift)", "formula": "value_per_unit_scarce * hours_per_unit", "precision": 0 },
+        { "name": "value_at_stake", "label": "Total Value at Stake", "formula": "value_per_unit_scarce * scarce_units_used", "precision": 0 },
+        { "name": "outsource_net", "label": "Net Gain from Outsourcing (Make-or-Buy)", "formula": "(value_per_unit_scarce - outsource_premium) * scarce_units_used", "precision": 0, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Pricing decision (5.3)", "description": "A product using 2 scarce hours must carry at least $50 of CM per unit to cover the $25-per-hour opportunity cost - relevant cost (5.1) in action.", "changes": [{ "name": "value_per_unit_scarce", "value": 25 }, { "name": "hours_per_unit", "value": 2 }, { "name": "outsource_premium", "value": 15 }] },
+        { "label": "Make-or-buy (5.5)", "description": "Outsourcing frees hours worth $25 for a $15 premium, a $10 net gain per unit on 400 units.", "changes": [{ "name": "value_per_unit_scarce", "value": 25 }, { "name": "hours_per_unit", "value": 2 }, { "name": "outsource_premium", "value": 15 }, { "name": "scarce_units_used", "value": 400 }] },
+        { "label": "Capital rationing analogue (4.4)", "description": "Ranking projects by return per dollar of limited capital mirrors ranking products by CM per limiting factor; multiple limits push you to LP (6.3).", "changes": [{ "name": "value_per_unit_scarce", "value": 25 }, { "name": "hours_per_unit", "value": 4 }, { "name": "outsource_premium", "value": 30 }, { "name": "scarce_units_used", "value": 1000 }] }
+      ],
+      "chart": { "sweep": "value_per_unit_scarce", "series": ["opportunity_cost", "outsource_net"], "xAxisLabel": "Value per Scarce Unit ($)", "yAxisLabel": "$" }
+    }
+  }
+]

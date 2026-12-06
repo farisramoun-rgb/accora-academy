@@ -1,0 +1,132 @@
+[
+  {
+    "topicId": "cmv0a24a0003813ik1heh9b09",
+    "conceptIndex": 0,
+    "spec": {
+      "kind": "scenario",
+      "title": "Quantitative vs. Qualitative Forecasting",
+      "caption": "The indexes are illustrative orderings along the methods spectrum, not empirical estimates. Strong history with little structural change favours quantitative methods; missing history or unprecedented disruption favours qualitative judgment.",
+      "insight": "Quantitative methods such as regression, time series, and moving averages are objective but assume historical patterns continue, so they fail at structural market shifts. Qualitative methods are essential when history is unavailable, such as a new product launch, or the market is disrupted.",
+      "params": [
+        { "name": "historical_data", "label": "Historical Data Strength (0-100)", "min": 0, "max": 100, "step": 5, "default": 80 },
+        { "name": "structural_shift", "label": "Structural Market Shift (0-100)", "min": 0, "max": 100, "step": 5, "default": 20 },
+        { "name": "expert_judgment", "label": "Expert Judgment Available (0-100)", "min": 0, "max": 100, "step": 5, "default": 50 }
+      ],
+      "outputs": [
+        { "name": "quantitative_fit", "label": "Quantitative Fit (illustrative index)", "formula": "historical_data - structural_shift * 0.8", "precision": 0, "emphasis": true },
+        { "name": "qualitative_need", "label": "Qualitative Need (illustrative index)", "formula": "min(150, 100 - historical_data + structural_shift * 0.5 + expert_judgment * 0.2)", "precision": 0, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Stable mature product, rich history", "description": "Long, relevant history and little structural change: quantitative patterns can be trusted to continue.", "changes": [{ "name": "historical_data", "value": 90 }, { "name": "structural_shift", "value": 10 }, { "name": "expert_judgment", "value": 40 }] },
+        { "label": "New product launch, no history", "description": "There is almost no historical data to extrapolate, so judgment and market intelligence must drive the forecast.", "changes": [{ "name": "historical_data", "value": 5 }, { "name": "structural_shift", "value": 20 }, { "name": "expert_judgment", "value": 85 }] },
+        { "label": "Unprecedented market disruption", "description": "History exists but a structural shift breaks the old patterns, so blind extrapolation is dangerous and judgment matters most.", "changes": [{ "name": "historical_data", "value": 60 }, { "name": "structural_shift", "value": 95 }, { "name": "expert_judgment", "value": 90 }] }
+      ],
+      "chart": { "sweep": "structural_shift", "series": ["quantitative_fit"], "xAxisLabel": "Structural Market Shift (0-100)", "yAxisLabel": "Quantitative Fit (index)", "samples": 20 }
+    }
+  },
+  {
+    "topicId": "cmv0a24a0003813ik1heh9b09",
+    "conceptIndex": 1,
+    "spec": {
+      "kind": "formula",
+      "title": "Simple Linear Regression: Y = a + bX",
+      "caption": "Predicted sales follow Y = a + bX, fitted by least squares to minimise the sum of squared vertical distances from the actual points. Between two models, choose the higher R-squared and the lower standard error of the estimate.",
+      "insight": "R-squared is the percentage of variation in the dependent variable explained by the independent variable, so R-squared of 0.85 means 85% of the change is explained. A lower standard error means points sit closer to the line, and a high correlation or R-squared never by itself implies causation.",
+      "params": [
+        { "name": "advertising_spend", "label": "Advertising Spend (X)", "min": 0, "max": 100, "step": 5, "default": 50, "unit": "$000" },
+        { "name": "intercept", "label": "Y-Intercept (a)", "min": 0, "max": 500, "step": 10, "default": 100, "unit": "$000" },
+        { "name": "slope", "label": "Slope (b)", "min": 0, "max": 10, "step": 0.25, "default": 2.4, "unit": "sales/ad" },
+        { "name": "r_squared", "label": "Coefficient of Determination (R-squared)", "min": 0, "max": 1, "step": 0.05, "default": 0.85, "unit": "ratio" }
+      ],
+      "outputs": [
+        { "name": "predicted_sales", "label": "Predicted Sales (Y) ($000)", "formula": "intercept + slope * advertising_spend", "precision": 1, "emphasis": true },
+        { "name": "explained_variation", "label": "Variation Explained (%)", "formula": "r_squared * 100", "precision": 0, "emphasis": true },
+        { "name": "unexplained_variation", "label": "Variation Unexplained (%)", "formula": "100 - explained_variation", "precision": 0 }
+      ],
+      "chart": { "sweep": "advertising_spend", "series": ["predicted_sales"], "xAxisLabel": "Advertising Spend ($000)", "yAxisLabel": "Predicted Sales ($000)", "samples": 20 }
+    }
+  },
+  {
+    "topicId": "cmv0a24a0003813ik1heh9b09",
+    "conceptIndex": 2,
+    "spec": {
+      "kind": "scenario",
+      "title": "Time Series Decomposition: T, S, C, I",
+      "caption": "An additive illustration: forecast equals trend plus seasonality plus cyclical plus irregular effects. Raise the period to extend the trend, or switch on a seasonal, cyclical, or one-off irregular effect.",
+      "insight": "Trend is the long-term direction, seasonality repeats within a year, the cyclical component is a macro wave lasting more than a year, and the irregular component is an unpredictable one-time shock. Trend analysis suits mature products in stable markets but blindly assumes the future mimics the past.",
+      "params": [
+        { "name": "base_level", "label": "Base Trend Level", "min": 0, "max": 10000, "step": 50, "default": 1000, "unit": "units" },
+        { "name": "trend_per_period", "label": "Trend Change per Period", "min": -100, "max": 200, "step": 5, "default": 50, "unit": "units" },
+        { "name": "period_index", "label": "Period Index", "min": 0, "max": 20, "step": 1, "default": 4, "unit": "periods" },
+        { "name": "seasonal_effect", "label": "Seasonality Effect", "min": -500, "max": 1000, "step": 10, "default": 200, "unit": "units" },
+        { "name": "cyclical_effect", "label": "Cyclical Effect", "min": -500, "max": 1000, "step": 10, "unit": "units", "default": 0 },
+        { "name": "irregular_effect", "label": "Irregular/Random Effect", "min": -1000, "max": 1000, "step": 10, "default": 0, "unit": "units" }
+      ],
+      "outputs": [
+        { "name": "trend_value", "label": "Trend Component (units)", "formula": "base_level + trend_per_period * period_index", "precision": 0, "emphasis": true },
+        { "name": "forecast_total", "label": "Decomposed Forecast (units)", "formula": "trend_value + seasonal_effect + cyclical_effect + irregular_effect", "precision": 0, "emphasis": true },
+        { "name": "non_trend_effects", "label": "Seasonal + Cyclical + Irregular (units)", "formula": "seasonal_effect + cyclical_effect + irregular_effect", "precision": 0 }
+      ],
+      "scenarios": [
+        { "label": "December seasonal spike", "description": "Retail-style seasonality: a predictable within-year surge adds 400 units on top of trend.", "changes": [{ "name": "seasonal_effect", "value": 400 }, { "name": "cyclical_effect", "value": 0 }, { "name": "irregular_effect", "value": 0 }] },
+        { "label": "Recession: cyclical downturn", "description": "A macro cyclical wave lasting more than a year subtracts 300 units from the trend.", "changes": [{ "name": "seasonal_effect", "value": 0 }, { "name": "cyclical_effect", "value": -300 }, { "name": "irregular_effect", "value": 0 }] },
+        { "label": "One-off shock: strike or disaster", "description": "An unpredictable irregular shock subtracts 250 units in this period only.", "changes": [{ "name": "seasonal_effect", "value": 0 }, { "name": "cyclical_effect", "value": 0 }, { "name": "irregular_effect", "value": -250 }] },
+        { "label": "Trend only, stable market", "description": "No seasonal, cyclical, or irregular effects: the forecast is simply the extended long-term trend.", "changes": [{ "name": "seasonal_effect", "value": 0 }, { "name": "cyclical_effect", "value": 0 }, { "name": "irregular_effect", "value": 0 }] }
+      ],
+      "chart": { "sweep": "period_index", "series": ["trend_value", "forecast_total"], "xAxisLabel": "Period", "yAxisLabel": "Units", "samples": 20 }
+    }
+  },
+  {
+    "topicId": "cmv0a24a0003813ik1heh9b09",
+    "conceptIndex": 3,
+    "spec": {
+      "kind": "scenario",
+      "title": "Moving Averages and the Lag Effect",
+      "caption": "The simple moving average equally weights the three most recent periods; the weighted average uses illustrative weights of 0.2, 0.3, and 0.5 favouring the most recent. The error output compares the forecast with next period if the current trend step continues.",
+      "insight": "Moving averages smooth out irregular fluctuations and reveal trend, but they lag: with rapidly rising sales they under-forecast and with rapidly falling sales they over-forecast. They perform poorly with strong seasonality or a sudden trend shift.",
+      "params": [
+        { "name": "sales_oldest", "label": "Sales - Oldest of 3 Periods", "min": 0, "max": 1000, "step": 5, "default": 100, "unit": "units" },
+        { "name": "sales_middle", "label": "Sales - Middle Period", "min": 0, "max": 1000, "step": 5, "default": 110, "unit": "units" },
+        { "name": "sales_recent", "label": "Sales - Most Recent Period", "min": 0, "max": 1000, "step": 5, "default": 120, "unit": "units" },
+        { "name": "trend_step", "label": "Trend Step per Period", "min": -50, "max": 50, "step": 1, "default": 10, "unit": "units" }
+      ],
+      "outputs": [
+        { "name": "sma_forecast", "label": "Simple Moving Average Forecast (units)", "formula": "(sales_oldest + sales_middle + sales_recent) / 3", "precision": 1, "emphasis": true },
+        { "name": "wma_forecast", "label": "Weighted Moving Average Forecast (units)", "formula": "sales_oldest * 0.2 + sales_middle * 0.3 + sales_recent * 0.5", "precision": 1, "emphasis": true },
+        { "name": "sma_error_next", "label": "SMA Error vs Next Period if Trend Continues", "formula": "sales_recent + trend_step - sma_forecast", "precision": 1 }
+      ],
+      "scenarios": [
+        { "label": "Rapidly rising sales", "description": "Sales climb 100, 110, 120. Both averages sit below the next period of 130, so the SMA under-forecasts by 20.", "changes": [{ "name": "sales_oldest", "value": 100 }, { "name": "sales_middle", "value": 110 }, { "name": "sales_recent", "value": 120 }, { "name": "trend_step", "value": 10 }] },
+        { "label": "Rapidly falling sales", "description": "Sales fall 120, 110, 100. Both averages sit above the next period of 90, so the SMA over-forecasts by 20.", "changes": [{ "name": "sales_oldest", "value": 120 }, { "name": "sales_middle", "value": 110 }, { "name": "sales_recent", "value": 100 }, { "name": "trend_step", "value": -10 }] },
+        { "label": "Stable sales, no trend", "description": "With flat sales of 100 each period, both averages hit 100 and the lag error disappears because there is no trend to lag behind.", "changes": [{ "name": "sales_oldest", "value": 100 }, { "name": "sales_middle", "value": 100 }, { "name": "sales_recent", "value": 100 }, { "name": "trend_step", "value": 0 }] }
+      ],
+      "chart": { "sweep": "sales_recent", "series": ["sma_forecast", "wma_forecast"], "xAxisLabel": "Most Recent Sales (units)", "yAxisLabel": "Forecast (units)", "samples": 20 }
+    }
+  },
+  {
+    "topicId": "cmv0a24a0003813ik1heh9b09",
+    "conceptIndex": 4,
+    "spec": {
+      "kind": "scenario",
+      "title": "Judgmental Forecasting: Delphi and Other Techniques",
+      "caption": "The index is an illustrative ordering, not an empirical measurement. Anonymity and structured feedback raise consensus quality; bias risk lowers it. Compare how the four techniques score as the sliders change.",
+      "insight": "The Delphi method uses anonymous, iterative questionnaires summarised by a facilitator until consensus, so anonymity stops dominant personalities swaying the group and avoids groupthink. Market research is accurate but expensive and slow, executive opinion is fast but prone to groupthink, and a sales force composite is detailed yet salespeople may under-forecast to ease quotas.",
+      "params": [
+        { "name": "anonymity_score", "label": "Anonymity (0-100)", "min": 0, "max": 100, "step": 5, "default": 95 },
+        { "name": "feedback_score", "label": "Iterative Feedback / Customer Evidence (0-100)", "min": 0, "max": 100, "step": 5, "default": 90 },
+        { "name": "bias_risk", "label": "Bias / Groupthink Risk (0-100)", "min": 0, "max": 100, "step": 5, "default": 10 }
+      ],
+      "outputs": [
+        { "name": "consensus_quality", "label": "Illustrative Consensus Quality (index)", "formula": "min(120, anonymity_score * 0.5 + feedback_score * 0.5 - bias_risk * 0.3)", "precision": 0, "emphasis": true },
+        { "name": "groupthink_risk", "label": "Illustrative Groupthink Risk (index)", "formula": "(100 - anonymity_score) * 0.6 + bias_risk * 0.4", "precision": 0, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Delphi method", "description": "External experts answer anonymously; a facilitator summarises and re-circulates results over several rounds until consensus is reached.", "changes": [{ "name": "anonymity_score", "value": 95 }, { "name": "feedback_score", "value": 90 }, { "name": "bias_risk", "value": 10 }] },
+        { "label": "Market research", "description": "Surveys, focus groups, and test marketing test real customer demand: highly accurate, but expensive and time-consuming.", "changes": [{ "name": "anonymity_score", "value": 50 }, { "name": "feedback_score", "value": 95 }, { "name": "bias_risk", "value": 25 }] },
+        { "label": "Jury of executive opinion", "description": "The CFO, CMO, and COO pool expertise quickly, but a small powerful group is prone to groupthink.", "changes": [{ "name": "anonymity_score", "value": 20 }, { "name": "feedback_score", "value": 30 }, { "name": "bias_risk", "value": 70 }] },
+        { "label": "Sales force composite", "description": "Individual salespeople closest to the customer estimate sales, but built-in slack from under-forecasting to make quotas easier is a risk.", "changes": [{ "name": "anonymity_score", "value": 40 }, { "name": "feedback_score", "value": 60 }, { "name": "bias_risk", "value": 85 }] }
+      ],
+      "chart": { "sweep": "anonymity_score", "series": ["consensus_quality"], "xAxisLabel": "Anonymity (0-100)", "yAxisLabel": "Consensus Quality (index)", "samples": 20 }
+    }
+  }
+]

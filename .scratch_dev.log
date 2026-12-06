@@ -1,0 +1,42 @@
+$ next dev
+▲ Next.js 16.2.10 (Turbopack)
+- Local:         http://localhost:3000
+- Network:       http://192.168.1.15:3000
+- Environments: .env.local
+✓ Ready in 911ms
+⚠ The "middleware" file convention is deprecated. Please use "proxy" instead. Learn more: https://nextjs.org/docs/messages/middleware-to-proxy
+- Experiments (use with caution):
+  · serverActions
+
+ GET /api/auth/providers 200 in 1864ms (next.js: 1818ms, application-code: 46ms)
+ GET /api/auth/csrf 200 in 43ms (next.js: 13ms, application-code: 31ms)
+ POST /api/auth/callback/credentials 200 in 2.1s (next.js: 7ms, application-code: 2.1s)
+ GET /api/auth/csrf 200 in 34ms (next.js: 17ms, application-code: 17ms)
+ POST /api/auth/callback/credentials 200 in 570ms (next.js: 9ms, application-code: 562ms)
+ GET /api/auth/session 200 in 37ms (next.js: 10ms, application-code: 27ms)
+ PATCH /api/admin/users/cmrnzdkex0001ou6fyyhl4jmf/subscription 200 in 3.4s (next.js: 1831ms, application-code: 1562ms)
+ POST /api/entitlements 200 in 1751ms (next.js: 355ms, application-code: 1396ms)
+ GET /api/entitlements 200 in 1792ms (next.js: 4ms, application-code: 1788ms)
+ GET /api/study/topic/cmrp53fgi000532mh0jax1xa9 200 in 5.8s (next.js: 1578ms, application-code: 4.2s)
+ GET /api/auth/session 200 in 45ms (next.js: 13ms, application-code: 33ms)
+ PATCH /api/admin/users/cmrnzdkex0001ou6fyyhl4jmf/subscription 200 in 1355ms (next.js: 11ms, application-code: 1344ms)
+ GET /api/entitlements 200 in 820ms (next.js: 5ms, application-code: 815ms)
+ PATCH /api/admin/topics/cmrp53f8w000332mhnf36lzwx 200 in 2.2s (next.js: 1317ms, application-code: 844ms)
+ PATCH /api/admin/topics/cmrp53f8w000332mhnf36lzwx 200 in 428ms (next.js: 10ms, application-code: 417ms)
+ PATCH /api/admin/topics/cmrp53f8w000332mhnf36lzwx 200 in 590ms (next.js: 13ms, application-code: 577ms)
+✦Aj WARN Arcjet will use 127.0.0.1 when missing public IP address in development mode
+○ Compiling /study ...
+ GET /study 200 in 5.8s (next.js: 4.6s, proxy.ts: 614ms, application-code: 597ms)
+ GET /settings/billing 200 in 1509ms (next.js: 1174ms, proxy.ts: 212ms, application-code: 122ms)
+○ Compiling /admin/topics ...
+ GET /admin/topics 200 in 3.5s (next.js: 3.1s, proxy.ts: 183ms, application-code: 255ms)
+ GET /admin/monetization 200 in 1147ms (next.js: 917ms, proxy.ts: 103ms, application-code: 128ms)
+ GET /admin/analytics 200 in 1294ms (next.js: 772ms, proxy.ts: 426ms, application-code: 96ms)
+⨯ SyntaxError: Unexpected end of JSON input
+    at JSON.parse (<anonymous>)
+ POST /api/auth/callback/credentials 500 in 100ms (next.js: 12ms, application-code: 88ms)
+ GET /api/auth/csrf 200 in 49ms (next.js: 4ms, application-code: 45ms)
+ POST /api/auth/callback/credentials 401 in 1320ms (next.js: 3ms, application-code: 1317ms)
+ GET /api/entitlements 401 in 25ms (next.js: 5ms, application-code: 20ms)
+[?25h
+[ELIFECYCLE] Command failed with exit code 1.

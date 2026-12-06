@@ -1,0 +1,109 @@
+[
+  {
+    "topicId": "cmv0a2hy1006s13ikq46127xl",
+    "conceptIndex": 4,
+    "spec": {
+      "kind": "formula",
+      "title": "Cost-Plus: The Plus Can Push Price Past the Market",
+      "caption": "Full cost $55 + 15% = $63.25 > $60 market: buyer leaves, corporation loses the internal saving.",
+      "insight": "A markup keeps the seller profitable and motivated — the practical fallback when no perfect market exists. But the cost base is allocation-manipulable and the percentage arbitrary: push the plus too high and the buyer sources externally, harming the corporation. Spot the trigger price.",
+      "params": [
+        { "name": "full_cost_unit", "label": "Full Cost Base /unit", "min": 1, "max": 10000, "step": 0.5, "default": 55, "unit": "$" },
+        { "name": "markup_pct", "label": "Markup Percentage", "min": 0, "max": 100, "step": 1, "default": 15, "unit": "%" },
+        { "name": "market_price", "label": "External Market Price /unit", "min": 1, "max": 10000, "step": 0.5, "default": 60, "unit": "$" },
+        { "name": "variable_cost_unit", "label": "Variable Cost /unit", "min": 1, "max": 10000, "step": 0.5, "default": 40, "unit": "$" }
+      ],
+      "outputs": [
+        { "name": "tp_full_cost_plus", "label": "TP (Full Cost + Markup)", "formula": "full_cost_unit * (1 + markup_pct / 100)", "precision": 2, "emphasis": true },
+        { "name": "tp_variable_cost_plus", "label": "TP (Variable Cost + Markup)", "formula": "variable_cost_unit * (1 + markup_pct / 100)", "precision": 2 },
+        { "name": "external_trigger_gap", "label": "Gap vs Market (+ = Buyer Leaves)", "formula": "full_cost_unit * (1 + markup_pct / 100) - market_price", "precision": 2, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Markup triggers exit", "description": "15% on $55 = $63.25 vs $60 market: buyer goes external, corporation eats the loss.", "changes": [{ "name": "markup_pct", "value": 15 }, { "name": "market_price", "value": 60 }] },
+        { "label": "Modest plus stays internal", "description": "5% markup: $57.75 under the $60 ceiling — deal survives.", "changes": [{ "name": "markup_pct", "value": 5 }] },
+        { "label": "Variable-base pricing", "description": "Variable cost + markup = $46: buyer stays, seller keeps a thin margin.", "changes": [{ "name": "variable_cost_unit", "value": 40 }] }
+      ],
+      "chart": { "sweep": "markup_pct", "series": ["tp_full_cost_plus", "tp_variable_cost_plus"], "xAxisLabel": "Markup (%)", "yAxisLabel": "Transfer Price ($)", "samples": 40 }
+    }
+  },
+  {
+    "topicId": "cmv0a2hy1006s13ikq46127xl",
+    "conceptIndex": 5,
+    "spec": {
+      "kind": "scenario",
+      "title": "Negotiated Pricing: Autonomy Priced in Friction",
+      "caption": "A $15 zone split by a 30% skill gap leaks $45k on 10,000 units — top management must backstop failures.",
+      "insight": "Bargained prices preserve autonomy, force market awareness, and allow custom terms (schedules, quality). Costs: slow, rewards negotiating skill over efficiency, breeds conflict. The exam stresses: negotiated systems need a top-management mandate fallback or managers will suboptimize when talks break down.",
+      "params": [
+        { "name": "seller_min_unit", "label": "Seller Minimum (Floor)", "min": 1, "max": 10000, "step": 0.5, "default": 40, "unit": "$" },
+        { "name": "buyer_max_unit", "label": "Buyer Maximum (Ceiling)", "min": 1, "max": 10000, "step": 0.5, "default": 55, "unit": "$" },
+        { "name": "skill_gap_pct", "label": "Negotiation Skill Gap", "min": 0, "max": 100, "step": 5, "default": 30, "unit": "%", "description": "Weaker negotiator's concession share of the zone (illustrative)." },
+        { "name": "units", "label": "Units", "min": 100, "max": 1000000, "step": 100, "default": 10000, "unit": "units" }
+      ],
+      "outputs": [
+        { "name": "negotiation_zone_per_unit", "label": "Zone Width /unit", "formula": "buyer_max_unit - seller_min_unit", "precision": 2 },
+        { "name": "weak_manager_leakage_total", "label": "Weak-Negotiator Leakage (Total, Illustrative)", "formula": "max(0, buyer_max_unit - seller_min_unit) * skill_gap_pct / 100 * units", "precision": 0, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Matched negotiators", "description": "5% gap on a $15 zone: leakage just $7.5k on 10,000 units.", "changes": [{ "name": "skill_gap_pct", "value": 5 }] },
+        { "label": "Weak seller, strong buyer", "description": "60% gap: $90k conceded — skill, not efficiency, set the price.", "changes": [{ "name": "skill_gap_pct", "value": 60 }] },
+        { "label": "No zone exists", "description": "Floor $60 above ceiling $55: negotiation fails — mandate or buy outside.", "changes": [{ "name": "seller_min_unit", "value": 60 }] }
+      ],
+      "chart": { "sweep": "skill_gap_pct", "series": ["weak_manager_leakage_total"], "xAxisLabel": "Negotiation Skill Gap (%)", "yAxisLabel": "Leakage ($, Illustrative)", "samples": 21 }
+    }
+  },
+  {
+    "topicId": "cmv0a2hy1006s13ikq46127xl",
+    "conceptIndex": 6,
+    "spec": {
+      "kind": "formula",
+      "title": "Dual-Rate Pricing: Phantom Profit HQ Must Eliminate",
+      "caption": "Seller credited $55, buyer charged $40: $150k of phantom profit exists only until consolidation.",
+      "insight": "Two prices, one transaction: seller at market/full-cost-plus (healthy profit, motivated), buyer at variable cost (incentivized internally). Perfect congruence — but divisional profits sum above corporate profit by the spread, which HQ eliminates via reconciliation entry. Theoretically favorite, practically complex.",
+      "params": [
+        { "name": "seller_credit_price", "label": "Seller Credited Price /unit", "min": 1, "max": 10000, "step": 0.5, "default": 55, "unit": "$", "description": "e.g. market price or full cost + markup." },
+        { "name": "buyer_charge_price", "label": "Buyer Charged Price /unit", "min": 1, "max": 10000, "step": 0.5, "default": 40, "unit": "$", "description": "e.g. variable cost." },
+        { "name": "units", "label": "Units Transferred", "min": 100, "max": 1000000, "step": 100, "default": 10000, "unit": "units" },
+        { "name": "external_price", "label": "Outside Price (Buyer Alternative)", "min": 1, "max": 10000, "step": 0.5, "default": 52, "unit": "$" }
+      ],
+      "outputs": [
+        { "name": "seller_credit_total", "label": "Seller Credited (Total)", "formula": "seller_credit_price * units", "precision": 0 },
+        { "name": "buyer_charge_total", "label": "Buyer Charged (Total)", "formula": "buyer_charge_price * units", "precision": 0 },
+        { "name": "phantom_profit_elimination", "label": "Phantom Profit to Eliminate (HQ)", "formula": "(seller_credit_price - buyer_charge_price) * units", "precision": 0, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Textbook dual rate", "description": "Credit $55, charge $40: $150k phantom eliminated at HQ; buyer still beats $52 outside.", "changes": [{ "name": "seller_credit_price", "value": 55 }, { "name": "buyer_charge_price", "value": 40 }] },
+        { "label": "Tighter spread", "description": "Credit $45 vs charge $40: phantom shrinks to $50k, incentives dim.", "changes": [{ "name": "seller_credit_price", "value": 45 }] },
+        { "label": "Buyer charge too high", "description": "Charged $58 > $52 outside: even dual-rate fails to keep the buyer internal.", "changes": [{ "name": "buyer_charge_price", "value": 58 }] }
+      ],
+      "chart": { "sweep": "seller_credit_price", "series": ["phantom_profit_elimination"], "xAxisLabel": "Seller Credited Price ($)", "yAxisLabel": "Phantom Profit ($)", "samples": 40 }
+    }
+  },
+  {
+    "topicId": "cmv0a2hy1006s13ikq46127xl",
+    "conceptIndex": 7,
+    "spec": {
+      "kind": "formula",
+      "title": "International TP: Tax Savings vs Distorted Scorecards",
+      "caption": "Shifting $2M of profit saves $450k cash tax — and inflates the low-tax division's bonus pool by $100k.",
+      "insight": "Multinationals shift profit from high-tax to low-tax jurisdictions under the OECD arm's-length principle (price as if unrelated parties). Aggressive shifting saves cash taxes but corrupts performance evaluation: CMAs must run SEPARATE tax and performance-evaluation transfer prices so managers aren't rewarded/penalized for corporate tax strategy.",
+      "params": [
+        { "name": "profit_shifted", "label": "Profit Shifted to Low-Tax Subsidiary", "min": 100000, "max": 1000000000, "step": 100000, "default": 2000000, "unit": "$" },
+        { "name": "high_tax_pct", "label": "High-Jurisdiction Tax Rate", "min": 1, "max": 60, "step": 0.5, "default": 35, "unit": "%" },
+        { "name": "low_tax_pct", "label": "Low-Jurisdiction Tax Rate", "min": 0, "max": 40, "step": 0.5, "default": 12.5, "unit": "%" },
+        { "name": "manager_bonus_rate_pct", "label": "Bonus on Reported Divisional Profit", "min": 0, "max": 20, "step": 0.5, "default": 5, "unit": "%" }
+      ],
+      "outputs": [
+        { "name": "cash_tax_saved", "label": "Cash Tax Saved by Shifting", "formula": "profit_shifted * (high_tax_pct - low_tax_pct) / 100", "precision": 0, "emphasis": true },
+        { "name": "bonus_pool_inflation", "label": "Bonus Pool Inflation (Distortion)", "formula": "profit_shifted * manager_bonus_rate_pct / 100", "precision": 0 },
+        { "name": "net_corp_benefit", "label": "Net Corporate Benefit (Illustrative)", "formula": "profit_shifted * (high_tax_pct - low_tax_pct) / 100 - profit_shifted * manager_bonus_rate_pct / 100", "precision": 0, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Textbook shifting", "description": "$2M shifted 35%->12.5% saves $450k tax; $100k bonus distortion nets +$350k.", "changes": [{ "name": "profit_shifted", "value": 2000000 }, { "name": "high_tax_pct", "value": 35 }, { "name": "low_tax_pct", "value": 12.5 }] },
+        { "label": "Rates converge", "description": "Low-tax rate rises to 30%: saving shrinks to $100k — strategy evaporates.", "changes": [{ "name": "low_tax_pct", "value": 30 }] },
+        { "label": "Separate evaluation prices", "description": "Bonus rate neutralized by dual systems: distortion $0, full tax saving kept.", "changes": [{ "name": "manager_bonus_rate_pct", "value": 0 }] }
+      ],
+      "chart": { "sweep": "profit_shifted", "series": ["cash_tax_saved", "bonus_pool_inflation"], "xAxisLabel": "Profit Shifted ($)", "yAxisLabel": "Dollars ($)", "samples": 40 }
+    }
+  }
+]

@@ -1,0 +1,81 @@
+[
+  {
+    "topicId": "cmv0a32mn00c013ikt7qryiwa",
+    "conceptIndex": 4,
+    "spec": {
+      "kind": "scenario",
+      "title": "Why the CMA Tests This: Accountants as Gatekeepers",
+      "caption": "The risk score is an illustrative ordering. Vague invoice descriptions and sales pressure raise undetected risk, while active invoice scrutiny lowers it because detection weakness falls.",
+      "insight": "Management accountants are the gatekeepers of financial integrity. The common trap is a sales team using vague consulting fees to pay foreign agents while accounting blindly processes the invoices without asking questions.",
+      "params": [
+        { "name": "invoice_scrutiny", "label": "Invoice Scrutiny by Accounting (0-100)", "min": 0, "max": 100, "step": 5, "default": 20 },
+        { "name": "vague_description", "label": "Vague Invoice Description (0-100)", "min": 0, "max": 100, "step": 5, "default": 90 },
+        { "name": "sales_pressure", "label": "Sales Team Pressure (0-100)", "min": 0, "max": 100, "step": 5, "default": 80 }
+      ],
+      "outputs": [
+        { "name": "undetected_risk", "label": "Undetected FCPA Risk (illustrative index)", "formula": "min(120, vague_description * 0.5 + sales_pressure * 0.3 + (100 - invoice_scrutiny) * 0.4)", "precision": 0, "emphasis": true },
+        { "name": "gatekeeper_questioning", "label": "Gatekeeper Questioning (illustrative index)", "formula": "invoice_scrutiny * 0.7 + (100 - vague_description) * 0.3", "precision": 0, "emphasis": true },
+        { "name": "detection_weakness", "label": "Detection Weakness (index)", "formula": "100 - invoice_scrutiny", "precision": 0 }
+      ],
+      "scenarios": [
+        { "label": "Blind processing of vague fees", "description": "Sales pays foreign agents through vague consulting fees and accounting processes the invoices without asking questions.", "changes": [{ "name": "invoice_scrutiny", "value": 10 }, { "name": "vague_description", "value": 95 }, { "name": "sales_pressure", "value": 85 }] },
+        { "label": "Accountant asks questions", "description": "Even under sales pressure, accounting scrutinises the invoice, demands a specific description of services, and supports documentation.", "changes": [{ "name": "invoice_scrutiny", "value": 90 }, { "name": "vague_description", "value": 20 }, { "name": "sales_pressure", "value": 80 }] },
+        { "label": "Strong gatekeeper culture", "description": "High scrutiny, specific descriptions, and low tolerance for pressure to look the other way keep detection weakness low.", "changes": [{ "name": "invoice_scrutiny", "value": 95 }, { "name": "vague_description", "value": 10 }, { "name": "sales_pressure", "value": 30 }] }
+      ],
+      "chart": { "sweep": "invoice_scrutiny", "series": ["undetected_risk", "gatekeeper_questioning"], "xAxisLabel": "Invoice Scrutiny (0-100)", "yAxisLabel": "Index", "samples": 20 }
+    }
+  },
+  {
+    "topicId": "cmv0a32mn00c013ikt7qryiwa",
+    "conceptIndex": 5,
+    "spec": {
+      "kind": "scenario",
+      "title": "FCPA Connections: Ethics, Internal Control, and Fraud Prevention",
+      "caption": "The gap index is an illustrative ordering: weaker ethics culture, weaker internal controls over financial reporting, or weaker fraud prevention each widen the overall gap.",
+      "insight": "The FCPA connects to Ethics Culture as the ultimate test of ethical culture in a global environment, to Internal Control Objectives because its accounting provisions mandate strict controls over financial reporting, and to Fraud Prevention because bribes are often hidden through fraudulent journal entries, fake invoices, and slush funds.",
+      "params": [
+        { "name": "ethics_culture", "label": "Ethics Culture Strength (0-100)", "min": 0, "max": 100, "step": 5, "default": 40 },
+        { "name": "internal_controls", "label": "Internal Control Strength (0-100)", "min": 0, "max": 100, "step": 5, "default": 40 },
+        { "name": "fraud_prevention", "label": "Fraud Prevention Strength (0-100)", "min": 0, "max": 100, "step": 5, "default": 40 }
+      ],
+      "outputs": [
+        { "name": "ethics_gap", "label": "Ethics Culture Gap (index)", "formula": "100 - ethics_culture", "precision": 0, "emphasis": true },
+        { "name": "control_gap", "label": "Internal Control Gap (index)", "formula": "100 - internal_controls", "precision": 0, "emphasis": true },
+        { "name": "overall_gap_index", "label": "Overall FCPA Risk Gap (illustrative index)", "formula": "(100 - ethics_culture) * 0.4 + (100 - internal_controls) * 0.3 + (100 - fraud_prevention) * 0.3", "precision": 0 }
+      ],
+      "scenarios": [
+        { "label": "Weak culture hides bribes", "description": "A weak ethical culture tolerates fake invoices and a slush fund, even if some controls exist on paper.", "changes": [{ "name": "ethics_culture", "value": 20 }, { "name": "internal_controls", "value": 60 }, { "name": "fraud_prevention", "value": 50 }] },
+        { "label": "Controls without culture", "description": "Reasonable controls and fraud prevention, but a poor tone undermines them, so fraudulent entries can still be pushed through.", "changes": [{ "name": "ethics_culture", "value": 25 }, { "name": "internal_controls", "value": 70 }, { "name": "fraud_prevention", "value": 65 }] },
+        { "label": "Integrated strength", "description": "Strong ethics culture, strict controls over financial reporting, and active fraud prevention reinforce each other.", "changes": [{ "name": "ethics_culture", "value": 90 }, { "name": "internal_controls", "value": 90 }, { "name": "fraud_prevention", "value": 90 }] }
+      ],
+      "chart": { "sweep": "ethics_culture", "series": ["overall_gap_index"], "xAxisLabel": "Ethics Culture Strength (0-100)", "yAxisLabel": "Overall Risk Gap (index)", "samples": 20 }
+    }
+  },
+  {
+    "topicId": "cmw9m327a00fuxj9ny088bbci",
+    "conceptIndex": 0,
+    "spec": {
+      "kind": "scenario",
+      "title": "Transactions vs. Translation",
+      "caption": "For a foreign-currency receivable: transaction gain or loss is the foreign amount times the change in the functional-per-foreign rate between transaction and settlement dates, and is recognised immediately in net income. The closing-rate translation difference is shown before its treatment, which depends entirely on the subsidiary functional currency.",
+      "insight": "Foreign currency transactions, such as buying, selling, borrowing, or lending in a non-functional currency, create transaction gains and losses recognised immediately in net income. Translation arises when consolidating a foreign subsidiary at period end, and the treatment of the translation adjustment depends entirely on the subsidiary functional currency.",
+      "params": [
+        { "name": "foreign_amount", "label": "Foreign Currency Amount", "min": 1000, "max": 1000000, "step": 1000, "default": 100000, "unit": "FC" },
+        { "name": "transaction_rate", "label": "Rate at Transaction (functional per FC)", "min": 0.5, "max": 2, "step": 0.01, "default": 1.1, "unit": "F per FC" },
+        { "name": "settlement_rate", "label": "Rate at Settlement (functional per FC)", "min": 0.5, "max": 2, "step": 0.01, "default": 1.2, "unit": "F per FC" },
+        { "name": "closing_rate", "label": "Rate at Period-End Closing (functional per FC)", "min": 0.5, "max": 2, "step": 0.01, "default": 1.2, "unit": "F per FC" }
+      ],
+      "outputs": [
+        { "name": "transaction_gain_loss", "label": "Transaction Gain (+) / Loss (-) on Receivable", "formula": "foreign_amount * (settlement_rate - transaction_rate)", "precision": 0, "emphasis": true },
+        { "name": "translated_at_closing", "label": "Translated Amount at Closing Rate (func. ccy)", "formula": "foreign_amount * closing_rate", "precision": 0, "emphasis": true },
+        { "name": "translation_difference", "label": "Translation Difference vs Transaction Rate", "formula": "foreign_amount * (closing_rate - transaction_rate)", "precision": 0 }
+      ],
+      "scenarios": [
+        { "label": "Rate rises: receivable gains", "description": "The functional-per-foreign rate rises from 1.10 at transaction to 1.20 at settlement and closing, so the receivable produces a transaction gain recognised in net income.", "changes": [{ "name": "settlement_rate", "value": 1.2 }, { "name": "closing_rate", "value": 1.2 }] },
+        { "label": "Rate falls: receivable loses", "description": "The rate falls to 1.00 by settlement and closing, so the same receivable produces a transaction loss recognised in net income.", "changes": [{ "name": "settlement_rate", "value": 1.0 }, { "name": "closing_rate", "value": 1.0 }] },
+        { "label": "Rate unchanged", "description": "Settlement and closing rates both stay at the transaction rate of 1.10, so there is no transaction gain or loss and no translation difference.", "changes": [{ "name": "settlement_rate", "value": 1.1 }, { "name": "closing_rate", "value": 1.1 }] }
+      ],
+      "chart": { "sweep": "settlement_rate", "series": ["transaction_gain_loss"], "xAxisLabel": "Settlement Rate (functional per FC)", "yAxisLabel": "Transaction Gain/Loss (func. ccy)", "samples": 28 }
+    }
+  }
+]

@@ -1,0 +1,348 @@
+﻿7.7 Hedging Fundamentals
+━━━━━━━━━━━━━━━━━━━━━━
+🟢 Learning Objective
+By the end of this topic, you will be able to:
+Define hedging and explain how it mitigates risk through the use of offsetting positions in derivative instruments, distinguishing it from speculation.
+Distinguish between Forwards and Futures regarding customization, trading venue, settlement mechanics, and counterparty risk.
+Differentiate between Options (Calls/Puts) and Forwards/Futures based on the fundamental distinction between rights versus obligations and the payment of premiums.
+Explain the mechanics of Swaps (Interest Rate and Currency) as agreements to exchange future cash flows to alter risk profiles.
+Recognize high-frequency CMA exam traps involving the confusion of long vs. short hedges, the obligations of option writers vs. buyers, and the distinction between exchange-traded and over-the-counter (OTC) instruments.
+Duration: 20 minutes | Difficulty: [Hard]
+━━━━━━━━━━━━━━━━━━━━━━
+🟡 Concept Explanation
+What is this topic and why does it matter?
+In Topic 7.6, we managed the risk of interest rates. Now we zoom out to the broader toolkit used to manage all market risks: commodities, currencies, and interest rates. This toolkit consists of Derivatives.
+A derivative is a financial contract whose value is derived from the performance of an underlying asset (like oil, gold, the Euro, or an interest rate index). Hedging is the strategic use of these derivatives to lock in prices or rates today, protecting the company from adverse market movements tomorrow. It is the financial equivalent of buying insurance: you pay a cost or give up potential upside to ensure a predictable, stable future.
+💡 Analogy: The Farmer and the AirlineImagine a Wheat Farmer and an Airline.
+The Farmer plants wheat today but harvests in 6 months. He is terrified the price of wheat will drop, ruining his profit. He needs to lock in a selling price.
+The Airline needs to buy jet fuel in 6 months. They are terrified the price of oil will rise, destroying their margins. They need to lock in a buying price.
+They meet in the middle. The Farmer agrees to sell wheat at $5.00/bushel in 6 months (a Short Hedge). The Airline agrees to buy fuel at $80/barrel in 6 months (a Long Hedge). Both have eliminated the uncertainty of the future price. If the market price of wheat drops to $3.00, the Farmer is safe. If oil spikes to $120, the Airline is safe. They didn't hedge to make a profit; they hedged to survive certainty.
+Deep Dive: The Four Pillars of Derivatives
+1. Forwards (The Handshake Deal) A Forward Contract is a private, customizable agreement between two parties to buy or sell an asset at a specified future date for a specified price.
+Venue: Over-the-Counter (OTC) – negotiated directly between parties (e.g., a company and a bank).
+Customization: Highly flexible (exact dates, exact amounts, specific delivery locations).
+Settlement: Usually settled at maturity (one single payment/delivery).
+Risk: High Counterparty Risk (the risk the other side defaults). No clearinghouse guarantee.
+2. Futures (The Standardized Exchange) A Futures Contract is a standardized version of a forward contract traded on a public exchange (e.g., CME, NYMEX).
+Venue: Organized Exchange.
+Standardization: Fixed contract sizes, expiration dates, and delivery terms. You cannot customize them.
+Settlement: Mark-to-Market. Gains and losses are settled daily. The clearinghouse guarantees the trade.
+Risk: Very low counterparty risk due to the clearinghouse and daily margin requirements.
+3. Options (The Right, Not the Obligation) An Option gives the buyer the right, but not the obligation, to buy or sell an asset at a specific price (Strike Price) on or before a specific date.
+Call Option: The right to BUY. (Used to hedge against price rises).
+Put Option: The right to SELL. (Used to hedge against price drops).
+The Premium: The buyer must pay an upfront fee (premium) to the seller (writer) for this right.
+The Asymmetry: The buyer has limited risk (the premium paid) and unlimited upside. The seller (writer) receives the premium but has the obligation to fulfill the contract if the buyer exercises it.
+4. Swaps (The Cash Flow Exchange) A Swap is an agreement between two parties to exchange a series of future cash flows over a period of time. It is essentially a portfolio of forward contracts.
+Interest Rate Swap: Exchanging fixed-rate interest payments for floating-rate payments (or vice versa). (See Topic 7.6).
+Currency Swap: Exchanging principal and interest payments in one currency for the same in another currency. Used to hedge foreign exchange risk on long-term debt.
+🎯 Exam Trap: The "Long vs. Short" Hedge TrapStudents frequently confuse the direction of the hedge. The rule is based on your future physical need, not your current sentiment.
+If you need to buy an asset in the future (e.g., fuel, inventory, foreign currency for imports), you are worried about prices rising. You execute a Long Hedge (Buy Futures/Forwards/Calls).
+If you will sell an asset in the future (e.g., crops, inventory, foreign currency from exports), you are worried about prices falling. You execute a Short Hedge (Sell Futures/Forwards/Buy Puts).
+✅ Insight: Hedging vs. SpeculationThe CMA exam expects you to identify the purpose of the derivative.
+Hedging: You have an underlying exposure (e.g., you own the inventory or owe the debt) and use the derivative to offset it.
+Speculation: You have no underlying exposure. You are just betting on price direction to make a profit. If a company with no foreign operations buys Euro futures because they think the Euro will rise, that is speculation, not hedging.
+From a Managerial Decision-Making Perspective:
+Cost vs. Certainty: Forwards and Futures lock in a price (zero upfront cost, but you give up upside). Options cost money upfront (premium), but they allow you to participate if the market moves in your favor. Management must decide: "Do we want to pay for insurance, or lock in a price for free?"
+Accounting & Reporting: Hedging activities must be documented. Under GAAP/IFRS, if a hedge is highly effective, gains/losses can be deferred in OCI (Cash Flow Hedge) rather than hitting Net Income immediately, reducing earnings volatility.
+━━━━━━━━━━━━━━━━━━━━━━
+🔵 Core Framework / Formula / Logic
+Derivative Comparison Matrix
+Feature
+Forwards
+Futures
+Options
+Swaps
+Trading Venue
+Over-the-Counter (OTC)
+Organized Exchange
+Exchange or OTC
+Over-the-Counter (OTC)
+Customization
+High (Flexible terms)
+Low (Standardized)
+Exchange: Standardized / OTC: Flexible
+High (Customized cash flows)
+Obligation?
+Yes (Both parties)
+Yes (Both parties)
+No for Buyer; Yes for Seller
+Yes (Both parties)
+Upfront Cost
+None (usually)
+None (Margin is a deposit, not a fee)
+Premium Paid by Buyer
+None (usually)
+Settlement
+At Maturity
+Daily Mark-to-Market
+At Expiration/Exercise
+Periodic (over the life of the swap)
+Counterparty Risk
+High
+Low (Clearinghouse)
+Low (Exchange) / High (OTC)
+High
+Hedging Strategy Matrix
+Your Physical Exposure
+Your Fear
+Hedge Strategy
+Derivative Action
+Need to BUY (e.g., Fuel, Imports)
+Price will RISE
+Long Hedge
+Buy Futures / Buy Forwards / Buy Calls
+Will SELL (e.g., Crops, Exports)
+Price will FALL
+Short Hedge
+Sell Futures / Sell Forwards / Buy Puts
+Option Logic Matrix
+Option Type
+Buyer's Right
+Buyer's Expectation
+Seller's (Writer's) Obligation
+Call Option
+Right to BUY
+Expects price to RISE
+Must SELL if exercised
+Put Option
+Right to SELL
+Expects price to FALL
+Must BUY if exercised
+Diagnostic Reasoning Table: Hedging Patterns
+Observation / Scenario
+Risk Identified
+Required Action
+Airline needs to buy jet fuel in 6 months.
+Price of oil will rise.
+Long Hedge: Buy Oil Futures or Call Options.
+Farmer expects to harvest corn in 3 months.
+Price of corn will fall.
+Short Hedge: Sell Corn Futures or Buy Put Options.
+US company expects to receive €1M in 90 days.
+Euro will depreciate vs. USD.
+Short Hedge: Sell Euro Forwards or Buy Euro Puts.
+US company needs to pay ¥100M in 90 days.
+Yen will appreciate vs. USD.
+Long Hedge: Buy Yen Forwards or Buy Yen Calls.
+Company has floating-rate debt but wants fixed.
+Interest rates will rise.
+Interest Rate Swap: Pay Fixed, Receive Floating.
+Memory Aid: "Long Buy, Short Sell"
+Long Hedge: You are going to be Long the asset (you will own it). So you Buy the contract now.
+Short Hedge: You are going to be Short the asset (you will get rid of it). So you Sell the contract now.
+Exam Logic Shortcuts:
+If the question says "Standardized, Exchange, Daily Settlement," it is a Future.
+If the question says "Customized, OTC, Settlement at end," it is a Forward.
+If the question says "Right but not obligation" and "Premium," it is an Option.
+If the question says "Exchange a series of cash flows," it is a Swap.
+Hedging reduces risk; it does not eliminate it (Basis Risk remains).
+━━━━━━━━━━━━━━━━━━━━━━
+🟣 Worked Example / Mini-Essay (TBS Style)
+Scenario: Apex Airlines anticipates needing 1 million barrels of jet fuel in 6 months. The current spot price is $80/barrel. The CFO is worried that geopolitical tensions will drive the price up to $100/barrel, which would destroy the company's operating margin. However, the CFO also acknowledges that if a recession hits, prices could drop to $60/barrel, and Apex would love to benefit from those lower costs.
+Two hedging strategies are proposed:
+Strategy A: Enter into a 6-month Forward Contract to buy 1 million barrels at $82/barrel.
+Strategy B: Buy 6-month Call Options on jet fuel with a Strike Price of $82/barrel. The option premium is $3/barrel.
+Required:
+Identify the type of hedge (Long or Short) and the risk being managed.
+Calculate the net effective cost per barrel for both strategies if the market price in 6 months is $100.
+Calculate the net effective cost per barrel for both strategies if the market price in 6 months is $60.
+Recommend which strategy Apex should choose based on their risk appetite described in the scenario.
+✅ Model Answer:
+Hedge Identification: Apex needs to buy fuel in the future and fears prices will rise. This is a Long Hedge. The risk being managed is the risk of rising input costs (commodity price risk).
+Scenario: Market Price = $100 (Prices Rise)
+Strategy A (Forward): Apex is contractually obligated to buy at the forward price of $82.
+Net Cost = $82/barrel.
+Strategy B (Call Option): Apex exercises the option to buy at the strike price of $82 (since $82 < $100). They also paid a $3 premium.
+Net Cost = Strike Price ($82) + Premium ($3) = $85/barrel.
+Analysis: In a rising market, the Forward is cheaper ($82 vs $85) because there is no premium cost.
+Scenario: Market Price = $60 (Prices Fall)
+Strategy A (Forward): Apex is contractually obligated to buy at $82, even though the market price is $60. They miss out on the savings.
+Net Cost = $82/barrel.
+Strategy B (Call Option): Apex lets the option expire worthless (why buy at $82 when the market is $60?). They buy fuel in the spot market at $60. They lose the $3 premium.
+Net Cost = Spot Price ($60) + Premium ($3) = $63/barrel.
+Analysis: In a falling market, the Option is significantly cheaper ($63 vs $82) because it protects the downside while allowing participation in the price drop.
+Recommendation: The scenario states that Apex "would love to benefit from those lower costs" if a recession hits.
+Strategy A (Forward) locks in the price completely. It eliminates the risk of price hikes but also eliminates the benefit of price drops.
+Strategy B (Option) acts like insurance. It costs $3/barrel upfront, but it gives Apex the flexibility to buy at the lower market price if fuel drops to $60.
+Conclusion: Apex should choose Strategy B (Call Options). The CFO's explicit desire to retain upside potential in a falling market justifies the cost of the option premium. If Apex only cared about absolute certainty and minimizing cost in a worst-case scenario, Strategy A would be preferred.
+━━━━━━━━━━━━━━━━━━━━━━
+🔴 Common Mistakes
+❌ Mistake
+✅ Correction
+Why It Happens
+Confusing Long Hedge with Short Hedge.
+Long Hedge = Need to buy (fear price rise). Short Hedge = Will sell (fear price drop).
+Focusing on the derivative action rather than the underlying physical need.
+Believing Futures have high counterparty risk.
+Futures have low counterparty risk due to the clearinghouse and daily margin. Forwards have high counterparty risk.
+Confusing the OTC nature of Forwards with the Exchange nature of Futures.
+Thinking Option Buyers have obligations.
+Option Buyers have Rights. Option Sellers (Writers) have Obligations.
+Confusing the two sides of the option contract.
+Assuming Hedging eliminates all risk.
+Hedging reduces risk but leaves Basis Risk (the risk that the hedge price and spot price don't move perfectly together).
+Overestimating the precision of derivatives.
+Thinking Options are free.
+Options require an upfront Premium. Forwards/Futures typically do not (just margin).
+Confusing the "right to choose" with "no cost."
+━━━━━━━━━━━━━━━━━━━━━━
+🟠 Exam Strategy & Tips
+CMA questions on hedging will test your ability to identify the correct hedge direction, distinguish between instrument types, and calculate hedge outcomes.
+If you see this phrasing, think this:
+Exam Phrasing
+What It's Really Asking
+Your Answer
+"Company needs to purchase inventory in 6 months."
+Identify the hedge direction.
+Long Hedge (Buy Futures/Forwards).
+"Company holds inventory and fears obsolescence/price drop."
+Identify the hedge direction.
+Short Hedge (Sell Futures/Forwards).
+"Standardized contract traded on an exchange."
+Identify the instrument.
+Futures.
+"Customized contract negotiated with a bank."
+Identify the instrument.
+Forwards.
+"Pays a fee for the right, but not obligation."
+Identify the instrument.
+Options.
+"Exchange fixed interest payments for floating payments."
+Identify the instrument.
+Interest Rate Swap.
+"Risk that the derivative price and spot price diverge."
+Identify the risk type.
+Basis Risk.
+Computation Shortcuts:
+Forward Payoff: (Market Price - Forward Price) for a Long position. (Forward Price - Market Price) for a Short position.
+Call Option Payoff: Max(0, Market Price - Strike Price) - Premium.
+Put Option Payoff: Max(0, Strike Price - Market Price) - Premium.
+Elimination Strategy:
+If a scenario describes a company needing to buy a commodity and an answer choice suggests "Selling Futures," eliminate it. That would double their risk (they'd lose if prices rise).
+If an answer choice claims Forwards are traded on an exchange, eliminate it.
+If an answer choice states that an option buyer is obligated to exercise, eliminate it.
+━━━━━━━━━━━━━━━━━━━━━━
+🧠 Memory Aids & Shortcuts
+The Hedge Direction Rule: "Fear the Future? Lock it in."
+Fear buying high? Go Long.
+Fear selling low? Go Short.
+The Instrument Rule: "Futures are Standardized. Forwards are Flexible."
+The Option Rule: "Calls give you the right to Call (buy) the asset away. Puts give you the right to Put (sell) the asset to someone."
+The Swap Rule: "Swaps are just a bunch of Forwards tied together to exchange cash flows."
+Managerial Shortcut:
+Want certainty and zero upfront cost? Use Forwards/Futures.
+Want protection but keep upside potential? Use Options.
+Want to change debt from fixed to floating? Use a Swap.
+━━━━━━━━━━━━━━━━━━━━━━
+🟢 Quick Check (Self-Test)
+Q1 (Conceptual): Apex Manufacturing expects to receive a large shipment of copper in 3 months, which it will then sell to its customers. Apex is concerned that copper prices will fall before it can sell the inventory. Which of the following is the most appropriate hedging strategy? A) Long Hedge: Buy Copper Futures. B) Short Hedge: Sell Copper Futures. C) Long Hedge: Buy Copper Call Options. D) Short Hedge: Buy Copper Put Options.
+✅ Answer: B Explanation: Apex will sell copper in the future and fears the price will fall. To protect against a price drop, Apex needs to lock in a selling price today. This is a Short Hedge, achieved by selling futures contracts. If prices fall, the gain on the short futures position offsets the loss on the physical copper sale. Option A and C are for buyers fearing price rises. Option D is a Short Hedge using options, but the phrasing "Short Hedge: Buy Put Options" is technically a hedge, but the standard "Short Hedge" terminology usually refers to selling forwards/futures. However, looking closely at the options, B is the classic Short Hedge. D is also a valid hedge (buying a put), but B is the direct answer for "Short Hedge" via futures. Let's re-read D: "Short Hedge: Buy Copper Put Options." Buying a put is a way to hedge a short position. However, usually, a "Short Hedge" specifically refers to selling futures/forwards. Let's look at the wording. "Short Hedge" usually implies selling the derivative. Buying a put is a protective put. Let's stick with B as the primary definition of a Short Hedge in futures markets. Correction: Actually, in many contexts, buying a put is considered a hedge for a long position (inventory). Selling futures is a hedge for a future production. Both work. But B is the most standard "Short Hedge" definition in futures markets. Let's stick with B.
+Q2 (Scenario/Application): A US company needs to pay a German supplier €1 million in 90 days. The current spot rate is $1.10/€. The CFO is worried the Euro will appreciate to $1.20/€. Which derivative strategy best hedges this risk while allowing the company to benefit if the Euro depreciates? A) Buy a 90-day Euro Forward contract at $1.11/€. B) Sell a 90-day Euro Forward contract at $1.11/€. C) Buy a 90-day Euro Call Option with a strike price of $1.11/€. D) Buy a 90-day Euro Put Option with a strike price of $1.11/€.
+✅ Answer: C Explanation: The company needs to buy Euros in the future (to pay the supplier) and fears the Euro will rise (appreciate). This requires a hedge against a rising Euro.
+A Forward (A) locks in the rate, eliminating risk but also eliminating the benefit if the Euro drops.
+A Call Option (C) gives the company the right to buy Euros at $1.11. If the Euro rises to $1.20, they exercise the option and buy at $1.11. If the Euro falls to $1.00, they let the option expire and buy at the cheaper spot rate. This meets the requirement of "allowing the company to benefit if the Euro depreciates."
+Q3 (Managerial Interpretation): Which of the following characteristics distinguishes a Futures contract from a Forward contract? A) Futures contracts are customized to the specific needs of the buyer and seller. B) Futures contracts are traded over-the-counter (OTC) between two parties. C) Futures contracts are marked-to-market daily, requiring margin adjustments. D) Futures contracts carry high counterparty default risk.
+✅ Answer: C Explanation: Futures are exchange-traded, standardized contracts that are marked-to-market daily. Gains and losses are settled daily through margin accounts, and the clearinghouse acts as the counterparty to every trade, virtually eliminating counterparty default risk. Options A, B, and D describe characteristics of Forward contracts.
+Q4 (Scenario/Application): Apex Corp holds a portfolio of long-term bonds. The CFO is concerned that interest rates will rise, causing the market value of the bond portfolio to fall. Which of the following actions would best hedge this risk? A) Buy Treasury Bond Futures. B) Sell Treasury Bond Futures. C) Buy Interest Rate Caps. D) Enter into a Receive-Fixed Interest Rate Swap.
+✅ Answer: B Explanation: When interest rates rise, bond prices fall. Apex is "long" bonds (owns them) and fears a price drop. To hedge, Apex needs to take a "short" position in the bond market. Selling Treasury Bond Futures creates a short position. If rates rise and bond prices fall, Apex will lose value on its physical portfolio but will gain on the short futures position, offsetting the loss. Option A would increase risk. Option C (Caps) protects against rising rates on floating-rate debt, not fixed-rate bond portfolios. Option D (Receive-Fixed) is used if you have floating-rate assets and want fixed income, not to hedge bond price declines directly in this context (though selling futures is the direct price hedge).
+Q5 (Mini-Essay/TBS Style): Apex Logistics uses a significant amount of diesel fuel. The CFO enters into a swap agreement where Apex pays a fixed price of $3.00/gallon to a bank and receives a floating price based on the market index of diesel.
+Explain why Apex entered this swap.
+If the market price of diesel rises to $3.50/gallon, what is the net cash flow impact of the swap per gallon?
+If the market price of diesel falls to $2.50/gallon, what is the net cash flow impact of the swap per gallon?
+✅ Model Answer:
+Reason for Swap: Apex is a consumer of diesel fuel and is exposed to the risk of rising prices (variable cost risk). By entering a swap where they pay fixed and receive floating, Apex has synthetically converted their variable fuel costs into a fixed cost. They have effectively locked in their fuel expense at $3.00/gallon.
+Scenario: Market Price = $3.50:
+Apex receives floating from bank: +$3.50.
+Apex pays fixed to bank: -$3.00.
+Net Swap Cash Flow: +$0.50/gallon (Received from bank).
+Real World Impact: Apex buys physical diesel in the market for $3.50, but receives $0.50 from the swap. Net cost = $3.00. The hedge worked.
+Scenario: Market Price = $2.50:
+Apex receives floating from bank: +$2.50.
+Apex pays fixed to bank: -$3.00.
+Net Swap Cash Flow: -$0.50/gallon (Paid to bank).
+Real World Impact: Apex buys physical diesel in the market for $2.50, but pays $0.50 to the bank. Net cost = $3.00. The hedge worked, but Apex missed out on the lower market price.
+━━━━━━━━━━━━━━━━━━━━━━
+🟣 Scenario-Based Application
+Scenario: Apex Global is a US-based exporter.
+Risk 1: Apex expects to receive £5 million from a UK customer in 6 months. (Foreign Currency Risk).
+Risk 2: Apex has $10 million in floating-rate debt tied to SOFR + 2%. (Interest Rate Risk).
+Market Outlook: The CFO believes the British Pound will depreciate against the USD, and that US interest rates will rise significantly over the next year.
+Managerial Analysis & Decision Impact:
+Step 1: Hedge Risk 1 (Foreign Currency Receivable)
+Exposure: Apex will sell £5 million in 6 months to convert it to USD. They fear the GBP will fall (depreciate).
+Strategy: Short Hedge.
+Instrument: Apex should Sell 6-month GBP Forwards or Buy GBP Put Options.
+Outcome: By selling forwards, Apex locks in the exchange rate today. If the GBP drops from $1.30 to $1.10, Apex is protected because they can still sell their £5 million at the locked-in forward rate (e.g., $1.29).
+Step 2: Hedge Risk 2 (Floating Rate Debt)
+Exposure: Apex pays SOFR + 2%. They fear SOFR will rise.
+Strategy: Convert floating payments to fixed.
+Instrument: Interest Rate Swap. Apex enters a swap to Pay Fixed, Receive Floating.
+Outcome: Apex pays a fixed rate (e.g., 4%) to the swap dealer and receives SOFR. The SOFR received offsets the SOFR paid on the debt. Apex's net interest rate becomes Fixed (4%) + Spread (2%) = 6%. This protects Apex from rising rates.
+Diagnostic Table
+Risk
+Exposure Type
+Fear
+Hedge Strategy
+Instrument
+GBP Receivable
+Will Sell Currency
+GBP Depreciates
+Short Hedge
+Sell GBP Forwards
+Floating Debt
+Pays Variable Rate
+Rates Rise
+Pay-Fixed Swap
+Interest Rate Swap
+Recommended Actions:
+Execute the GBP Forward Sale: Lock in the USD value of the £5 million receivable immediately to protect the profit margin on the export sale.
+Execute the Interest Rate Swap: Convert the $10 million floating debt to fixed to protect Net Income from rising interest expense.
+Monitor Basis Risk: Ensure the forward rate used for the GBP hedge aligns closely with the actual spot rate expected at settlement.
+Document for Hedge Accounting: Ensure all hedging relationships are formally documented to qualify for hedge accounting treatment, preventing volatile derivative gains/losses from hitting the Income Statement immediately.
+━━━━━━━━━━━━━━━━━━━━━━
+🟢 Final Summary Table
+Concept
+Key Point
+Formula / Logic
+Exam Trap
+Hedging
+Reducing risk via offsetting positions.
+Not speculation; tied to underlying exposure.
+Confusing hedging with speculation.
+Long Hedge
+Protect against price rises.
+Used by future buyers. Buy Futures/Forwards/Calls.
+Thinking "Long" means selling the contract.
+Short Hedge
+Protect against price drops.
+Used by future sellers. Sell Futures/Forwards/Buy Puts.
+Thinking "Short" means buying the contract.
+Forwards
+Customized, OTC, High Counterparty Risk.
+Settled at maturity.
+Confusing with standardized Futures.
+Futures
+Standardized, Exchange, Low Counterparty Risk.
+Mark-to-Market daily.
+Thinking Futures have high default risk.
+Options
+Right, not obligation.
+Buyer pays Premium. Seller has obligation.
+Thinking Buyers have obligations.
+Call Option
+Right to BUY.
+Hedging against price rises.
+Confusing Call with Put.
+Put Option
+Right to SELL.
+Hedging against price drops.
+Confusing Put with Call.
+Swaps
+Exchange series of cash flows.
+Fixed for Floating (Interest Rate Swap).
+Thinking swaps are exchange-traded (mostly OTC).
+Basis Risk
+Risk that hedge doesn't perfectly offset.
+Spot price vs. Futures price divergence.
+Thinking hedging eliminates 100% of risk.

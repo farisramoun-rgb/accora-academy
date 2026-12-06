@@ -1,0 +1,139 @@
+[
+  {
+    "topicId": "cmv0a1vw8001613ikablazc56",
+    "conceptIndex": 4,
+    "spec": {
+      "kind": "scenario",
+      "title": "Debt Classification and the Refinancing Exception",
+      "caption": "A $1 million note due in 6 months. Whether it is current depends on intent AND ability to refinance long-term, evidenced by timing of the agreement relative to the balance sheet and issuance dates.",
+      "insight": "To classify short-term debt as long-term, management must intend to refinance and prove ability: a refinancing agreement signed after year-end but before statements are issued can qualify under U.S. GAAP.",
+      "params": [
+        { "name": "note_amount", "label": "Note Payable Amount", "min": 50000, "max": 3000000, "step": 25000, "default": 1000000, "unit": "$" },
+        { "name": "classified_current", "label": "Portion Classified Current", "min": 0, "max": 2000000, "step": 25000, "default": 1000000, "unit": "$" },
+        { "name": "current_assets", "label": "Current Assets", "min": 10000, "max": 3000000, "step": 25000, "default": 1200000, "unit": "$" },
+        { "name": "other_current_liab", "label": "Other Current Liabilities", "min": 10000, "max": 1000000, "step": 25000, "default": 300000, "unit": "$" }
+      ],
+      "outputs": [
+        { "name": "longterm_portion", "label": "Long-Term Portion of Note", "formula": "note_amount - classified_current", "precision": 0, "emphasis": true },
+        { "name": "current_ratio", "label": "Current Ratio", "formula": "current_assets / (other_current_liab + classified_current)", "precision": 2, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Due in 6 months, no refinancing", "description": "No agreement and no long-term arrangement. The full $1 million is current at December 31 and depresses the current ratio.", "changes": [{ "name": "classified_current", "value": 1000000 }] },
+        { "label": "Refinanced Feb 15, issued after", "description": "Management signs an agreement on February 15, after the December 31 year-end, extending maturity to 3 years, and statements are issued after February 15. Intent plus ability is evidenced, so classify as long-term at December 31.", "changes": [{ "name": "classified_current", "value": 0 }] },
+        { "label": "Long-term facility already in place", "description": "A long-term financing arrangement was in place before the balance sheet date supporting refinancing. The note may be classified long-term even though it matures within a year.", "changes": [{ "name": "classified_current", "value": 0 }] },
+        { "label": "Intent only, no ability", "description": "Management intends to refinance but has no agreement or arrangement. Intent alone is not enough: the note stays current. Key phrases are intent and ability, post-balance-sheet agreement, issued after the agreement date.", "changes": [{ "name": "classified_current", "value": 1000000 }] }
+      ],
+      "chart": { "sweep": "classified_current", "series": ["current_ratio", "longterm_portion"], "xAxisLabel": "Portion Classified Current ($)", "yAxisLabel": "Current Ratio / Long-Term Portion", "samples": 21 }
+    }
+  },
+  {
+    "topicId": "cmv0a1vw8001613ikablazc56",
+    "conceptIndex": 5,
+    "spec": {
+      "kind": "scenario",
+      "title": "Managerial Decisions: Liquidity, Risk and Covenants",
+      "caption": "Accurate current liabilities, warranty accruals and contingency accruals signal near-term cash outflows. Understate them and liquidity surprises, tight pricing and covenant trouble follow.",
+      "insight": "Liability accounting feeds cash-flow forecasting, capital-structure choices, risk disclosure, warranty-driven pricing and quality investment, and covenant negotiation to avoid technical defaults.",
+      "params": [
+        { "name": "current_assets", "label": "Current Assets", "min": 10000, "max": 2000000, "step": 25000, "default": 600000, "unit": "$" },
+        { "name": "base_current_liab", "label": "Base Current Liabilities", "min": 10000, "max": 1000000, "step": 25000, "default": 250000, "unit": "$" },
+        { "name": "warranty_liability", "label": "Warranty Liability Accrued", "min": 0, "max": 300000, "step": 5000, "default": 30000, "unit": "$" },
+        { "name": "contingency_accrual", "label": "Contingency Accrual", "min": 0, "max": 500000, "step": 10000, "default": 0, "unit": "$" }
+      ],
+      "outputs": [
+        { "name": "total_current_liab", "label": "Total Current Liabilities", "formula": "base_current_liab + warranty_liability + contingency_accrual", "precision": 0, "emphasis": true },
+        { "name": "working_capital", "label": "Working Capital", "formula": "current_assets - total_current_liab", "precision": 0, "emphasis": true },
+        { "name": "current_ratio", "label": "Current Ratio", "formula": "current_assets / total_current_liab", "precision": 2 }
+      ],
+      "scenarios": [
+        { "label": "Sound accruals, clean forecast", "description": "Warranty and probable contingencies are accrued at best estimates. Near-term cash outflows are visible in the forecast, so there are no liquidity surprises.", "changes": [{ "name": "warranty_liability", "value": 30000 }, { "name": "contingency_accrual", "value": 0 }] },
+        { "label": "Under-accrued exposure", "description": "A probable contingency is left unaccrued: reported working capital looks healthier, but risk management and stakeholder trust suffer when the loss lands.", "changes": [{ "name": "warranty_liability", "value": 10000 }, { "name": "contingency_accrual", "value": 0 }] },
+        { "label": "Estimates revised upward", "description": "Higher warranty accrual (feeding product pricing and quality investment) and a probable contingency accrual lower working capital and may pressure covenants.", "changes": [{ "name": "warranty_liability", "value": 80000 }, { "name": "contingency_accrual", "value": 150000 }] }
+      ],
+      "chart": { "sweep": "warranty_liability", "series": ["working_capital", "current_ratio"], "xAxisLabel": "Warranty Liability ($)", "yAxisLabel": "Working Capital / Current Ratio", "samples": 21 }
+    }
+  },
+  {
+    "topicId": "cmv0a1vw8001613ikablazc56",
+    "conceptIndex": 6,
+    "spec": {
+      "kind": "scenario",
+      "title": "IFRS vs. U.S. GAAP: Contingencies, Warranties and Refinancing",
+      "caption": "Same facts, different framework: a 60% lawsuit, discounted warranties, and post-year-end refinancing agreements. Identify the framework before applying thresholds.",
+      "insight": "IFRS probable means more likely than not (over 50%), so a 60% loss is accrued; U.S. GAAP probable means likely (typically over 70-75%), so 60% is generally disclosed only. IFRS also discounts material warranty liabilities and requires refinancing before the balance sheet date.",
+      "params": [
+        { "name": "probability_pct", "label": "Probability of Loss", "min": 1, "max": 99, "step": 1, "default": 60, "unit": "%" },
+        { "name": "loss_estimate", "label": "Estimated Loss", "min": 10000, "max": 10000000, "step": 50000, "default": 2000000, "unit": "$" },
+        { "name": "warranty_nominal", "label": "Warranty Liability (Undiscounted)", "min": 10000, "max": 1000000, "step": 10000, "default": 300000, "unit": "$" },
+        { "name": "discount_rate_pct", "label": "Discount Rate", "min": 1, "max": 15, "step": 0.5, "default": 5, "unit": "%" },
+        { "name": "years_to_pay", "label": "Years Until Warranty Paid", "min": 0, "max": 10, "step": 1, "default": 3, "unit": "years" }
+      ],
+      "outputs": [
+        { "name": "expected_loss", "label": "Probability-Weighted Loss", "formula": "loss_estimate * probability_pct / 100", "precision": 0, "emphasis": true },
+        { "name": "warranty_discounted", "label": "Warranty Liability If Discounted", "formula": "warranty_nominal * pow(1 + discount_rate_pct / 100, 0 - years_to_pay)", "precision": 0, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "IFRS: 60% lawsuit, accrue", "description": "60% is more likely than not under IAS 37, so accrue the best estimate if it is estimable.", "changes": [{ "name": "probability_pct", "value": 60 }, { "name": "years_to_pay", "value": 0 }] },
+        { "label": "U.S. GAAP: 60% lawsuit, disclose", "description": "60% may not meet the U.S. GAAP probable threshold of likely to occur, so generally disclose the nature and range rather than accrue.", "changes": [{ "name": "probability_pct", "value": 60 }, { "name": "years_to_pay", "value": 0 }] },
+        { "label": "IFRS warranty: discount", "description": "Warranty payable in 3 years is discounted when the effect is material, producing a lower liability than the nominal amount.", "changes": [{ "name": "probability_pct", "value": 60 }, { "name": "years_to_pay", "value": 3 }, { "name": "discount_rate_pct", "value": 5 }] },
+        { "label": "U.S. GAAP refinancing timing", "description": "U.S. GAAP may allow a post-balance-sheet refinancing agreement if statements are not yet issued; IFRS requires the agreement before the balance sheet date. U.S. GAAP generally does not discount warranty liabilities.", "changes": [{ "name": "probability_pct", "value": 60 }, { "name": "years_to_pay", "value": 0 }] }
+      ],
+      "chart": { "sweep": "probability_pct", "series": ["expected_loss"], "xAxisLabel": "Probability of Loss (%)", "yAxisLabel": "Probability-Weighted Loss ($)", "samples": 21 }
+    }
+  },
+  {
+    "topicId": "cmv0a1vw8001613ikablazc56",
+    "conceptIndex": 7,
+    "spec": {
+      "kind": "scenario",
+      "title": "Why the CMA Tests Liabilities: Don't Under-Accrue to Boost Earnings",
+      "caption": "Accruing a probable loss lowers reported income now; skipping the accrual flatters earnings but leaves the full exposure unrecognized. The exam and regulators punish the second choice.",
+      "insight": "Management accountants must reflect economic reality while advising on liquidity, risk and capital strategy. Under-accruing contingencies to boost short-term earnings erodes stakeholder trust and invites regulatory action.",
+      "params": [
+        { "name": "income_before", "label": "Income Before Contingency Accrual", "min": 100000, "max": 10000000, "step": 50000, "default": 3000000, "unit": "$" },
+        { "name": "loss_estimate", "label": "Best Estimate of Loss", "min": 0, "max": 5000000, "step": 50000, "default": 2000000, "unit": "$" },
+        { "name": "amount_accrued", "label": "Amount Actually Accrued", "min": 0, "max": 5000000, "step": 50000, "default": 2000000, "unit": "$" },
+        { "name": "probability_pct", "label": "Probability of Loss", "min": 1, "max": 99, "step": 1, "default": 70, "unit": "%" }
+      ],
+      "outputs": [
+        { "name": "income_after", "label": "Income After Accrued Amount", "formula": "income_before - amount_accrued", "precision": 0, "emphasis": true },
+        { "name": "unaccrued_exposure", "label": "Estimate Not Yet Accrued", "formula": "loss_estimate - amount_accrued", "precision": 0, "emphasis": true },
+        { "name": "expected_loss", "label": "Probability-Weighted Loss", "formula": "loss_estimate * probability_pct / 100", "precision": 0 }
+      ],
+      "scenarios": [
+        { "label": "Proper accrual at best estimate", "description": "Probable and estimable: accrue the full $2 million best estimate. Income falls now, but the liability reflects economic reality and connects to budgeting, performance metrics and internal controls.", "changes": [{ "name": "probability_pct", "value": 70 }, { "name": "amount_accrued", "value": 2000000 }] },
+        { "label": "Under-accrue to boost earnings", "description": "Accrue nothing and reported income stays high, but $2 million of exposure remains unrecognized. This trap erodes trust and invites regulatory action.", "changes": [{ "name": "probability_pct", "value": 70 }, { "name": "amount_accrued", "value": 0 }] },
+        { "label": "Reasonably possible: disclose only", "description": "At 40% the loss is reasonably possible, so disclose nature and range without accruing. The accounting follows the threshold, not the desired earnings.", "changes": [{ "name": "probability_pct", "value": 40 }, { "name": "amount_accrued", "value": 0 }] }
+      ],
+      "chart": { "sweep": "amount_accrued", "series": ["income_after", "unaccrued_exposure"], "xAxisLabel": "Amount Accrued ($)", "yAxisLabel": "Income / Unaccrued Exposure ($)", "samples": 21 }
+    }
+  },
+  {
+    "topicId": "cmv0a1vw8001613ikablazc56",
+    "conceptIndex": 8,
+    "spec": {
+      "kind": "scenario",
+      "title": "Real-World Launch: Warranty, Debt and Disclosure Trade-Offs",
+      "caption": "Launching a product ties warranty estimation to pricing and cash planning, debt classification to covenant compliance, and contingency disclosure to market reaction.",
+      "insight": "Overestimating warranty ties up capital while underestimating creates future earnings volatility. Obligations are dynamic reflections of operational risk, strategic financing and stakeholder expectations, not static entries.",
+      "params": [
+        { "name": "units_sold", "label": "Units Sold at Launch", "min": 100, "max": 100000, "step": 500, "default": 10000, "unit": "units" },
+        { "name": "price_per_unit", "label": "Price per Unit", "min": 10, "max": 1000, "step": 10, "default": 100, "unit": "$" },
+        { "name": "warranty_pct", "label": "Estimated Warranty Cost", "min": 0, "max": 20, "step": 0.5, "default": 3, "unit": "% of sales" },
+        { "name": "current_assets", "label": "Current Assets", "min": 10000, "max": 3000000, "step": 25000, "default": 800000, "unit": "$" },
+        { "name": "base_current_liab", "label": "Base Current Liabilities", "min": 10000, "max": 1500000, "step": 25000, "default": 300000, "unit": "$" }
+      ],
+      "outputs": [
+        { "name": "warranty_liability", "label": "Warranty Liability Accrued at Sale", "formula": "units_sold * price_per_unit * warranty_pct / 100", "precision": 0, "emphasis": true },
+        { "name": "current_ratio", "label": "Current Ratio After Warranty Accrual", "formula": "current_assets / (base_current_liab + warranty_liability)", "precision": 2, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Launch at 3% warranty estimate", "description": "Base case: warranty cost estimated from history affects pricing, profitability projections and cash-flow planning from day one.", "changes": [{ "name": "warranty_pct", "value": 3 }, { "name": "base_current_liab", "value": 300000 }] },
+        { "label": "Overestimate warranty ($8%)", "description": "A cautious 8% accrual depresses the current ratio and ties up capital, even though it protects against future claims.", "changes": [{ "name": "warranty_pct", "value": 8 }, { "name": "base_current_liab", "value": 300000 }] },
+        { "label": "Underestimate warranty (1%)", "description": "A 1% accrual flatters launch margins and liquidity now, but risks future earnings volatility when actual claims exceed the estimate.", "changes": [{ "name": "warranty_pct", "value": 1 }, { "name": "base_current_liab", "value": 300000 }] },
+        { "label": "Note refinanced long-term", "description": "Drop the current maturities from base current liabilities through a credible long-term refinancing: current ratio and covenant compliance improve, while disclosure of a reasonably possible lawsuit can still affect credit assessments.", "changes": [{ "name": "warranty_pct", "value": 3 }, { "name": "base_current_liab", "value": 150000 }] }
+      ],
+      "chart": { "sweep": "warranty_pct", "series": ["warranty_liability", "current_ratio"], "xAxisLabel": "Warranty Cost (% of Sales)", "yAxisLabel": "Warranty Liability / Current Ratio", "samples": 21 }
+    }
+  }
+]

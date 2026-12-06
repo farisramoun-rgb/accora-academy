@@ -1,0 +1,278 @@
+﻿8.10 Investment Performance Measurement
+━━━━━━━━━━━━━━━━━━━━━━
+🟢 Learning Objective
+By the end of this topic, you will be able to:
+Distinguish between raw returns and risk-adjusted returns, explaining why evaluating investment performance based solely on returns is misleading.
+Calculate and interpret the Sharpe Ratio, understanding that it measures excess return per unit of total risk (Standard Deviation).
+Calculate and interpret the Treynor Ratio, understanding that it measures excess return per unit of systematic risk (Beta).
+Compute Jensen's Alpha to determine whether a portfolio manager generated positive or negative value relative to the Capital Asset Pricing Model (CAPM) benchmark.
+Recognize high-frequency CMA exam traps involving the confusion of total risk (Sharpe) versus systematic risk (Treynor), the misinterpretation of negative alpha, and the error of comparing portfolios with different benchmarks without adjusting for risk.
+Duration: 18 minutes | Difficulty: [Medium]
+━━━━━━━━━━━━━━━━━━━━━━
+🟡 Concept Explanation
+What is this topic and why does it matter?
+In Topics 8.1 through 8.9, we analyzed the mechanics of investing. Now we answer the ultimate question: How do we know if an investment manager actually did a good job?
+Imagine two mutual funds. Fund X returned 25% last year, while Fund Y returned 12%. On the surface, Fund X looks superior. But what if Fund X achieved that 25% return by investing in highly volatile, speculative tech startups (taking massive risk), while Fund Y achieved 12% by investing in stable, government-backed bonds (taking almost no risk)? If the market crashed, Fund X might lose 50%, while Fund Y might only lose 2%.
+Investment Performance Measurement introduces risk-adjusted return metrics. These metrics penalize returns based on the amount of risk taken to achieve them. They ensure we are comparing "apples to apples" and evaluating whether a manager is genuinely skilled or simply gambling with high risk.
+💡 Analogy: The Marathon RunnersImagine two marathon runners competing.
+Runner A finishes in 2 hours and 10 minutes but ran on a flat, paved road with a tailwind.
+Runner B finishes in 2 hours and 20 minutes but ran through a dense jungle, carrying a 50-pound backpack, in the rain.
+If you only look at the finish time (raw return), Runner A wins. But if you account for the difficulty of the terrain and the heavy backpack (risk), Runner B is the superior athlete. Risk-adjusted performance measurement is the process of calculating how fast the runner would have gone if they weren't carrying the backpack.
+Deep Dive: The Three Primary Risk-Adjusted Metrics
+1. The Sharpe Ratio (Total Risk) The Sharpe Ratio measures the excess return earned per unit of total risk. Total risk is measured by Standard Deviation (σ), which includes both systematic (market) and unsystematic (company-specific) risk.
+Formula: Sharpe=Rp-Rfσp
+When to use: When the fund represents the investor's entire portfolio. Since the investor holds nothing else, they are exposed to total risk, so we must adjust for it.
+2. The Treynor Ratio (Systematic Risk) The Treynor Ratio measures the excess return earned per unit of systematic risk (market risk). Systematic risk is measured by Beta (β). It ignores unsystematic risk, assuming the portfolio is already well-diversified.
+Formula: Treynor=Rp-Rfβp
+When to use: When the fund is just one component of a larger, diversified portfolio. Since unsystematic risk has already been diversified away in the broader portfolio, we only care about the market risk the fund adds.
+3. Jensen's Alpha (Absolute Excess Return) Alpha measures the absolute difference between the portfolio's actual return and the return it should have earned given its risk level, as predicted by the CAPM.
+Formula: α=Rp-Rf+βpRm-Rf
+Interpretation:
+Positive Alpha (>0): The manager outperformed the benchmark. They added value.
+Negative Alpha (<0): The manager underperformed the benchmark. They destroyed value.
+Zero Alpha: The manager performed exactly as expected for the risk taken.
+🎯 Exam Trap: The "Sharpe vs. Treynor" TrapThe CMA exam loves to test whether you know which ratio to use.
+If the question asks to evaluate a fund that is the only investment the client holds, use the Sharpe Ratio (Total Risk).
+If the question asks to evaluate a fund that is being added to an existing, diversified portfolio, use the Treynor Ratio (Systematic Risk).
+🎯 Exam Trap: The "Alpha Sign" TrapStudents often see a negative alpha and assume the portfolio lost money. Wrong. A portfolio can have a positive raw return (e.g., +5%) but still have a negative alpha (e.g., -2%). This means the portfolio made money, but it made less money than the CAPM predicted it should have, given the market's performance. The manager underperformed relative to the risk.
+━━━━━━━━━━━━━━━━━━━━━━
+🔵 Core Framework / Formula / Logic
+The Risk-Adjusted Metrics Matrix
+Metric
+Formula
+Risk Measure Used
+Best Use Case
+Sharpe Ratio
+Rp-Rf/σp
+Total Risk (Standard Deviation)
+Evaluating an entire portfolio or a non-diversified fund.
+Treynor Ratio
+Rp-Rf/βp
+Systematic Risk (Beta)
+Evaluating a sub-portfolio within a diversified portfolio.
+Jensen's Alpha
+Rp-Rf+βpRm-Rf
+Systematic Risk (Beta)
+Measuring absolute manager skill vs. the CAPM benchmark.
+Diagnostic Reasoning Table: Performance Patterns
+Observation
+Interpretation
+Action
+High raw return, but low Sharpe Ratio.
+The manager took massive total risk to achieve the return.
+Penalize the manager; the return is not commensurate with the volatility.
+Positive Alpha.
+The manager outperformed the CAPM prediction.
+The manager has genuine skill (or luck). Retain them.
+Negative Alpha.
+The manager underperformed the CAPM prediction.
+The manager destroyed value relative to the risk taken. Review or fire them.
+Treynor Ratio > Market Treynor Ratio.
+The fund generated more return per unit of market risk than the market itself.
+Excellent addition to a diversified portfolio.
+Memory Aid: "S-T-A-R"
+Sharpe uses Standard Deviation (Total Risk).
+Treynor uses BeTa (Systematic Risk).
+Alpha is the Actual minus the Anticipated (CAPM) return.
+Return must always be evaluated against Risk.
+━━━━━━━━━━━━━━━━━━━━━━
+🟣 Worked Example / Mini-Essay (TBS Style)
+Scenario: Apex Capital is evaluating two mutual fund managers for its pension portfolio.
+Fund Manager X: Generated a return of 16%. The portfolio had a Standard Deviation of 20% and a Beta of 1.4.
+Fund Manager Y: Generated a return of 12%. The portfolio had a Standard Deviation of 10% and a Beta of 0.8.
+Market Data:
+Risk-Free Rate (Rf): 4%
+Market Return (Rm): 10%
+Required:
+Calculate the Sharpe Ratio for both managers.
+Calculate the Treynor Ratio for both managers.
+Calculate Jensen's Alpha for both managers.
+Recommend which manager is better if the pension fund is already highly diversified.
+Step-by-Step Solution
+Step 1: Calculate Sharpe Ratios (Total Risk)
+Manager X: 16%-4%/20%=12%/20%=0.60
+Manager Y: 12%-4%/10%=8%/10%=0.80
+Step 2: Calculate Treynor Ratios (Systematic Risk)
+Manager X: 16%-4%/1.4=12%/1.4=8.57
+Manager Y: 12%-4%/0.8=8%/0.8=10.00
+Step 3: Calculate Jensen's Alpha
+Manager X:
+CAPM Expected Return = 4%+1.410%-4%=4%+8.4%=12.4%
+Alpha = 16%-12.4%=+3.6%
+Manager Y:
+CAPM Expected Return = 4%+0.810%-4%=4%+4.8%=8.8%
+Alpha = 12%-8.8%=+3.2%
+Step 4: Recommendation
+If evaluating total risk (Sharpe): Manager Y is superior (0.80 > 0.60). Manager Y generated more return per unit of total volatility.
+If evaluating systematic risk (Treynor): Manager Y is superior (10.00 > 8.57). Manager Y generated more return per unit of market risk.
+If evaluating absolute skill (Alpha): Manager X has a slightly higher Alpha (+3.6% vs +3.2%), meaning they beat the CAPM benchmark by a wider margin.
+Conclusion: Since the pension fund is already highly diversified, unsystematic risk is irrelevant. The committee should focus on the Treynor Ratio (systematic risk). Based on the Treynor Ratio, Manager Y is the better choice. Manager Y achieved a highly efficient return relative to the market risk taken, whereas Manager X required significantly more market risk (Beta 1.4) to achieve their higher raw return.
+🎯 Exam Trap: The "Alpha vs. Treynor" ConflictIn this example, Manager X had a higher Alpha, but Manager Y had a better Treynor ratio. This happens because Alpha is an absolute dollar/percentage difference, while Treynor is a ratio. If the question asks for the "best risk-adjusted performance," Treynor or Sharpe are typically the definitive metrics. If it asks "who beat the CAPM benchmark by the most," use Alpha.
+━━━━━━━━━━━━━━━━━━━━━━
+🔴 Common Mistakes
+❌ Mistake
+✅ Correction
+Why It Happens
+Comparing raw returns without adjusting for risk.
+Always calculate Sharpe, Treynor, or Alpha before comparing managers.
+Assuming higher raw return always equals better performance.
+Using Standard Deviation in the Treynor Ratio.
+Treynor uses Beta. Sharpe uses Standard Deviation.
+Confusing the two risk metrics.
+Thinking a negative Alpha means the portfolio lost money.
+Negative Alpha means the portfolio underperformed the CAPM benchmark, even if the raw return was positive.
+Confusing absolute return with risk-adjusted excess return.
+Using the Sharpe Ratio for a sub-portfolio.
+Use the Treynor Ratio for sub-portfolios within a diversified portfolio.
+Forgetting that unsystematic risk is already diversified away.
+Forgetting to subtract the Risk-Free Rate.
+The numerator for Sharpe and Treynor is always Rp-Rf.
+Rushing the calculation and using raw returns.
+━━━━━━━━━━━━━━━━━━━━━━
+🟠 Exam Strategy & Tips
+CMA questions on performance measurement will test your ability to select the correct metric and interpret the results.
+If you see this phrasing, think this:
+Exam Phrasing
+What It's Really Asking
+Your Answer
+"Evaluate the manager of a well-diversified portfolio."
+Use a systematic risk metric.
+Treynor Ratio or Jensen's Alpha.
+"Evaluate the manager of the client's entire portfolio."
+Use a total risk metric.
+Sharpe Ratio.
+"The portfolio outperformed the S&P 500 by 2% after adjusting for Beta."
+Identify the metric.
+Jensen's Alpha.
+"Which manager generated the most return per unit of total volatility?"
+Identify the metric.
+Sharpe Ratio.
+"The portfolio had a positive return but a negative Alpha."
+Interpret the result.
+The manager underperformed relative to the risk taken (CAPM benchmark).
+Computation Shortcuts:
+Sharpe: Rp-Rf/σ. Think "S" for Standard Deviation.
+Treynor: Rp-Rf/β. Think "T" for Beta.
+Alpha: Actual Return - CAPM Expected Return.
+Elimination Strategy:
+If a question asks for the Sharpe Ratio and the answer choices use Beta in the denominator, eliminate them.
+If an answer choice claims a manager with a negative Alpha "outperformed the market," eliminate it.
+If a question asks to evaluate a sub-portfolio and suggests using Standard Deviation, eliminate it. Use Beta.
+━━━━━━━━━━━━━━━━━━━━━━
+🧠 Memory Aids & Shortcuts
+The Sharpe Rule: "Sharpe punishes total volatility."
+The Treynor Rule: "Treynor punishes market risk."
+The Alpha Rule: "Alpha is the manager's true skill. Positive means they beat the benchmark; negative means they lagged behind."
+The Diversification Shortcut: "If it's diversified, ignore the specific risk (Sharpe). Focus only on the market risk (Treynor)."
+Managerial Shortcut:
+Need to evaluate the entire portfolio? Use Sharpe.
+Need to evaluate a single fund in a large portfolio? Use Treynor.
+Need to know if the manager beat the CAPM prediction? Use Alpha.
+━━━━━━━━━━━━━━━━━━━━━━
+🟢 Quick Check (Self-Test)
+Q1 (Conceptual): Which of the following metrics is most appropriate for evaluating the performance of a mutual fund that represents the entire investment portfolio of a client? A) Treynor Ratio B) Jensen's Alpha C) Sharpe Ratio D) Beta
+✅ Answer: C Explanation: Since the mutual fund represents the client's entire portfolio, the client is exposed to both systematic and unsystematic risk (total risk). The Sharpe Ratio is the only metric that adjusts for total risk (Standard Deviation). The Treynor Ratio and Alpha only adjust for systematic risk (Beta), which assumes unsystematic risk has been diversified away.
+Q2 (Scenario/Application): Fund A has a return of 15%, a Beta of 1.2, and a Standard Deviation of 18%. The Risk-Free Rate is 3%, and the Market Return is 11%. What is Fund A's Jensen's Alpha? A) +2.4% B) +3.0% C) -2.4% D) +1.2%
+✅ Answer: A Explanation: CAPM Expected Return = Rf+βRm-RfCAPM Expected Return = 3%+1.211%-3%=3%+1.28%=3%+9.6%=12.6%. Jensen's Alpha = Actual Return - CAPM Expected Return = 15%-12.6%=+2.4%.
+Q3 (Managerial Interpretation): Two portfolio managers, X and Y, are being evaluated. Manager X has a Sharpe Ratio of 0.8, and Manager Y has a Sharpe Ratio of 0.6. However, Manager X has a Beta of 1.5, while Manager Y has a Beta of 0.7. If an investor is adding these funds to an already highly diversified portfolio, which manager should be preferred and why? A) Manager X, because they have a higher Sharpe Ratio. B) Manager Y, because they have a lower Beta. C) Manager X, because they have a higher raw return. D) Manager Y, because the Treynor Ratio is more appropriate for a diversified portfolio, and Y likely has a better Treynor Ratio.
+✅ Answer: D Explanation: When adding a fund to an already diversified portfolio, unsystematic risk is irrelevant. Therefore, the Treynor Ratio (which uses Beta) is the appropriate metric, not the Sharpe Ratio. While we don't have the exact Treynor numbers, Manager Y's significantly lower Beta (0.7 vs 1.5) suggests they achieved their return with far less market risk, likely resulting in a superior Treynor Ratio.
+Q4 (Scenario/Application): A portfolio manager generated a return of 9% last year. The market returned 12%, and the risk-free rate was 3%. The portfolio's Beta was 0.8. Did the manager outperform or underperform the CAPM benchmark, and by how much? A) Outperformed by 1.2% B) Underperformed by 1.2% C) Outperformed by 3.0% D) Underperformed by 3.0%
+✅ Answer: B Explanation: CAPM Expected Return = 3%+0.812%-3%=3%+0.89%=3%+7.2%=10.2%. Actual Return = 9%. Alpha = 9%-10.2%=-1.2%. The manager underperformed the CAPM benchmark by 1.2%.
+Q5 (Mini-Essay/TBS Style): Apex Corp's pension committee is reviewing their external equity manager. The manager proudly reports that they returned 18% last year, beating the S&P 500's return of 15%. The committee is impressed. As the CMA, you pull the risk data and discover the manager's portfolio had a Beta of 1.6 and a Standard Deviation of 25%. The Risk-Free Rate was 4%. Evaluate the manager's true performance.
+✅ Model Answer:
+Calculate the CAPM Benchmark: The manager's portfolio had a Beta of 1.6, meaning it was 60% more volatile than the market. Given the market returned 15%, the portfolio should have returned: 4%+1.615%-4%=4%+1.611%=4%+17.6%=21.6%.
+Calculate Alpha: The manager returned 18%, but the CAPM predicted they should have returned 21.6%. Alpha = 18%-21.6%=-3.6%.
+Evaluate Performance: Despite beating the S&P 500 in raw returns (18% vs 15%), the manager actually underperformed relative to the risk they took. They took massive market risk (Beta 1.6) and still failed to meet the CAPM benchmark by 3.6%.
+Recommendation: The committee should not be impressed by the raw return. The manager's performance was poor on a risk-adjusted basis. The committee should review the manager's strategy and consider replacing them with a manager who can generate alpha without taking excessive market risk.
+━━━━━━━━━━━━━━━━━━━━━━
+🟣 Scenario-Based Application
+Scenario: Apex Global is constructing a "Fund of Funds" portfolio. They are evaluating three hedge funds to add to their existing, highly diversified portfolio.
+Fund Alpha: Return = 14%, Beta = 1.1, Std Dev = 15%
+Fund Beta: Return = 10%, Beta = 0.6, Std Dev = 8%
+Fund Gamma: Return = 18%, Beta = 1.8, Std Dev = 30%
+Market Return = 12%, Risk-Free Rate = 3%.
+Managerial Analysis & Decision Impact:
+Step 1: Calculate Treynor Ratios (Systematic Risk) Since Apex Global is adding these funds to an existing diversified portfolio, the Treynor Ratio is the most appropriate metric.
+Fund Alpha: 14%-3%/1.1=11%/1.1=10.00
+Fund Beta: 10%-3%/0.6=7%/0.6=11.67
+Fund Gamma: 18%-3%/1.8=15%/1.8=8.33
+Step 2: Calculate Jensen's Alpha
+Fund Alpha: 14%-3%+1.112%-3%=14%-3%+9.9%=14%-12.9%=+1.1%
+Fund Beta: 10%-3%+0.612%-3%=10%-3%+5.4%=10%-8.4%=+1.6%
+Fund Gamma: 18%-3%+1.812%-3%=18%-3%+16.2%=18%-19.2%=-1.2%
+Step 3: Evaluate and Recommend
+Fund Gamma has the highest raw return (18%), but it has a negative Alpha (-1.2%) and the lowest Treynor Ratio (8.33). This means the manager took massive market risk (Beta 1.8) and still failed to meet the CAPM benchmark. Reject Fund Gamma.
+Fund Alpha has a positive Alpha (+1.1%) and a decent Treynor Ratio (10.00). Consider Fund Alpha.
+Fund Beta has the highest Treynor Ratio (11.67) and the highest Alpha (+1.6%). Despite having the lowest raw return (10%), it generated the most return per unit of market risk and beat the CAPM benchmark by the widest margin. Select Fund Beta.
+Diagnostic Table
+Metric
+Fund Alpha
+Fund Beta
+Fund Gamma
+Interpretation
+Raw Return
+14%
+10%
+18%
+Gamma looks best on the surface.
+Treynor Ratio
+10.00
+11.67
+8.33
+Beta is the most efficient per unit of market risk.
+Jensen's Alpha
++1.1%
++1.6%
+-1.2%
+Beta added the most value; Gamma destroyed value.
+Recommendation
+Consider
+Select
+Reject
+Beta is the best risk-adjusted performer.
+Recommended Actions:
+Select Fund Beta: It offers the highest risk-adjusted return (Treynor) and the highest positive Alpha, making it the most efficient addition to the diversified portfolio.
+Reject Fund Gamma: Despite the flashy 18% raw return, the manager underperformed the CAPM benchmark by 1.2%. The high return was simply a result of taking excessive market risk (Beta 1.8).
+Monitor Fund Alpha: It is a solid performer, but Fund Beta is superior. If Apex Global wants to diversify further, Fund Alpha could be considered as a secondary holding.
+━━━━━━━━━━━━━━━━━━━━━━
+🟢 Final Summary Table
+Concept
+Key Point
+Formula / Logic
+Exam Trap
+Risk-Adjusted Return
+Returns must be evaluated relative to the risk taken.
+Higher return with lower risk = better performance.
+Comparing raw returns without adjusting for risk.
+Sharpe Ratio
+Excess return per unit of Total Risk.
+Rp-Rf/σp.
+Confusing it with the Treynor Ratio.
+Treynor Ratio
+Excess return per unit of Systematic Risk.
+Rp-Rf/βp.
+Using Standard Deviation instead of Beta.
+Jensen's Alpha
+Absolute excess return vs. CAPM benchmark.
+Rp-Rf+βpRm-Rf.
+Thinking negative Alpha means the portfolio lost money.
+Total Risk
+Systematic + Unsystematic Risk.
+Measured by Standard Deviation.
+Using it for a sub-portfolio within a diversified portfolio.
+Systematic Risk
+Market risk that cannot be diversified away.
+Measured by Beta.
+Using it for an entire, non-diversified portfolio.
+Positive Alpha
+The manager outperformed the CAPM benchmark.
+Alpha > 0.
+Assuming it means the manager beat the S&P 500 raw return.
+Negative Alpha
+The manager underperformed the CAPM benchmark.
+Alpha < 0.
+Assuming it means the portfolio lost money.
+Benchmarking
+Comparing performance to a relevant index.
+Must use the same benchmark for fair comparison.
+Comparing a bond fund to a stock index.

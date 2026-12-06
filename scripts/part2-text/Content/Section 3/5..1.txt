@@ -1,0 +1,743 @@
+﻿5.1 Relevant Cost Analysis
+━━━━━━━━━━━━━━━━━━━━━━
+🟢 Learning Objective
+By the end of this topic, you will be able to:
+Define relevant costs as costs that are both future-oriented and differential between alternatives, and apply the two-part relevance test to any cost item.
+Identify and exclude sunk costs and committed costs from decision analysis, explaining why they are always irrelevant regardless of their magnitude.
+Calculate and incorporate opportunity costs into decision models, recognizing that opportunity costs are never recorded in accounting records but are always relevant.
+Distinguish between avoidable and unavoidable costs, and apply this distinction to make-or-buy, keep-or-replace, and special order decisions.
+Recognize high-frequency CMA exam traps involving the inclusion of sunk costs in relevant analysis, the exclusion of opportunity costs, the misclassification of allocated overhead as relevant, and the confusion of book value with economic value.
+Duration: 22 minutes | Difficulty: [Hard]
+━━━━━━━━━━━━━━━━━━━━━━
+🟡 Concept Explanation
+What is this topic and why does it matter?
+You already know from Topics 4.1 and 4.1A that capital budgeting decisions require you to identify incremental cash flows and exclude sunk costs. Relevant cost analysis applies the exact same logic to short-term operational decisions: Should we make this component in-house or buy it from a supplier? Should we keep this old machine or replace it? Should we accept this special order at a discounted price?
+Every one of these decisions hinges on a single question: "Which costs and revenues will actually change if I make this decision?" Costs that change are relevant. Costs that stay the same regardless of the decision are irrelevant and must be excluded. Including irrelevant costs leads to bad decisions. Excluding relevant costs leads to equally bad decisions.
+💡 Analogy: The Car Repair DecisionYou drive a car that you bought five years ago for $30,000. The transmission just failed, and the mechanic quotes you $4,000 to fix it. A neighbor offers to buy the car "as is" for $2,500, or you could buy a new car for $28,000.
+What should you do?
+The $30,000 you paid five years ago is gone. It does not matter. It is a sunk cost.
+The $4,000 repair is a future cost that differs between alternatives (repair vs. replace). It is relevant.
+The $2,500 the neighbor offers is an opportunity cost of keeping the car. If you keep the car, you forgo $2,500. It is relevant.
+The $28,000 new car price is a future cost that differs between alternatives. It is relevant.
+The insurance you pay every month is the same whether you keep the old car or buy the new one. It is irrelevant.
+The correct decision compares only the costs and benefits that change based on your choice.
+Deep Dive: The Two-Part Relevance Test
+A cost is relevant if and only if it satisfies both of the following criteria:
+Criterion
+Definition
+Example
+Future Cost
+The cost has not yet been incurred. It will occur in the future.
+The cost of raw materials needed next month.
+Differential Cost
+The cost differs between the alternatives being considered.
+The cost of buying a component externally vs. making it internally.
+If a cost fails either test, it is irrelevant:
+A cost that was already incurred (past cost) fails the "future" test → Sunk cost.
+A cost that is the same regardless of the decision fails the "differential" test → Committed cost.
+Concept: Sunk Costs
+A sunk cost is a cost that has already been incurred and cannot be recovered or changed by any future decision. Sunk costs are always irrelevant, no matter how large they are.
+Examples: Research already conducted, equipment already purchased, a non-refundable deposit, depreciation on existing equipment, the original purchase price of an asset.
+Why they are irrelevant: The money is already spent. No decision you make today can get it back. Including sunk costs in a decision analysis creates the "sunk cost fallacy"—the emotional tendency to continue a losing project because "we've already invested so much."
+🎯 Exam Trap: The "Sunk Cost Fallacy" TrapThe CMA exam will present a scenario where a company has spent $5 million developing a product that is now obsolete, and management argues, "We've already spent $5 million, so we must finish the project." Your instinct may be to agree. Wrong. The $5 million is a sunk cost. The only relevant question is: "Will the additional future costs of finishing the project be less than the additional future revenues?" If not, stop. The $5 million is gone either way.
+Concept: Committed Costs
+A committed cost is a future cost that will be incurred regardless of the decision being made. It is a future cost, but it fails the differential test because it is the same under all alternatives.
+Example: A factory's annual lease payment of $100,000. Whether the company makes Product A or Product B in that factory, the lease must be paid. The lease is a committed cost and is irrelevant to the product decision.
+Example: Allocated corporate overhead that does not change based on the decision. If corporate headquarters costs $1 million per year and this amount is allocated to divisions, but the total $1 million does not change regardless of the decision, the allocated overhead is irrelevant.
+🎯 Exam Trap: The "Allocated Overhead" TrapThe CMA exam loves to include allocated fixed overhead in a make-or-buy or keep-or-replace decision. Students see the overhead number and subtract it from the relevant costs. Stop. Ask: "Does this overhead actually change if I make the decision?" If the answer is no, the allocated overhead is irrelevant. Only avoidable overhead—overhead that will actually be eliminated if the decision is made—is relevant.
+Concept: Opportunity Costs
+An opportunity cost is the benefit forgone by choosing one alternative over another. It represents the value of the best rejected alternative.
+Opportunity costs are never recorded in accounting records because no actual transaction occurs.
+Opportunity costs are always relevant because they represent a real economic sacrifice.
+Opportunity costs only exist when there is a constrained resource or a foregone alternative.
+Example: A company owns a warehouse that is currently unused. If the company uses the warehouse for a new project, the opportunity cost is the rent it could have earned by leasing the warehouse to a third party (e.g., $50,000 per year).
+Example: A company uses a machine to produce Product A. If it switches to producing Product B, the opportunity cost is the contribution margin lost from Product A.
+Concept: Avoidable vs. Unavoidable Costs
+This distinction is critical for make-or-buy, keep-or-replace, and segment elimination decisions.
+Avoidable costs: Costs that will be eliminated if a particular decision is made. These are relevant.
+Unavoidable costs: Costs that will continue regardless of the decision. These are irrelevant.
+Example: If a company is deciding whether to shut down a division:
+The division's direct labor and materials are avoidable (relevant).
+The division's allocated share of corporate headquarters costs is unavoidable (irrelevant) because headquarters will still exist.
+The division manager's salary may be avoidable if the manager will be terminated, or unavoidable if the manager will be reassigned.
+Concept: Qualitative Factors
+Not all decision factors can be quantified. After performing the quantitative relevant cost analysis, management must also consider:
+Employee morale: Shutting down a division may devastate workforce morale.
+Customer relationships: Discontinuing a product may damage relationships with customers who also buy other products.
+Supplier relationships: Outsourcing may damage a long-term supplier relationship.
+Quality control: Making in-house may provide better quality control than outsourcing.
+Strategic positioning: A product may be unprofitable on its own but strategically important for market presence.
+Legal and regulatory obligations: Contractual commitments may prevent certain decisions.
+✅ Insight: The "Relevant Cost" Mindset ShiftThe hardest part of relevant cost analysis is not the math—it is the mindset shift from financial accounting to decision analysis. Financial accounting records all costs (sunk, allocated, historical) because its purpose is to report what happened. Decision analysis ignores all costs except those that change because its purpose is to determine what should happen next. You must mentally "erase" the accounting records and ask only: "What will be different if I choose Option A instead of Option B?"
+From a Managerial Decision-Making Perspective:
+Make-or-Buy Decisions: Should we manufacture a component in-house or purchase it from an external supplier? Only the avoidable manufacturing costs are relevant.
+Keep-or-Replace Decisions: Should we keep an old machine or buy a new one? The book value of the old machine is a sunk cost and is irrelevant. Only the future operating costs and the disposal/salvage values matter.
+Special Order Decisions: Should we accept a one-time order at a discounted price? Only the incremental costs of fulfilling the order are relevant.
+Segment Elimination: Should we shut down an unprofitable division? Only the avoidable costs of the division are relevant.
+Resource Allocation: When a resource is scarce, the opportunity cost of using it for one purpose is the contribution margin lost from the next best use.
+Why the CMA Tests This Foundation:
+Relevant cost analysis is the foundation of every decision topic in Section 3. Topics 5.2 through 5.8 all build on the ability to correctly identify relevant and irrelevant costs. A candidate who includes sunk costs or allocated overhead in a make-or-buy analysis will get every subsequent decision question wrong. The CMA exam tests this concept repeatedly because it is the single most common source of errors in managerial decision-making.
+This topic directly connects to:
+Capital Budgeting Framework (4.1): The principles of incremental cash flows and sunk costs are identical.
+Marginal Analysis (5.2): Contribution margin analysis builds on relevant cost logic.
+Make-or-Buy (5.5): The most common application of relevant cost analysis.
+Special Orders (5.6): Requires identifying incremental costs only.
+Product Mix (5.4): Opportunity costs are central when resources are constrained.
+Sell-or-Process-Further (5.7): Sunk joint costs are always irrelevant.
+━━━━━━━━━━━━━━━━━━━━━━
+🔵 Core Framework / Formula / Logic
+The Two-Part Relevance Test
+Test
+Question
+If YES →
+If NO →
+Future Cost?
+Has the cost already been incurred?
+Proceed to Test 2.
+Sunk Cost → Irrelevant. Exclude.
+Differential Cost?
+Does the cost differ between alternatives?
+Relevant. Include in analysis.
+Committed Cost → Irrelevant. Exclude.
+Cost Classification Decision Tree
+Is the cost already incurred?
+│
+├── YES → SUNK COST → Always IRRELEVANT. Exclude.
+│
+└── NO → Does the cost differ between alternatives?
+│
+├── YES → RELEVANT COST → Include in analysis.
+│
+└── NO → COMMITTED COST → IRRELEVANT. Exclude.
+Relevant Cost Categories Matrix
+Cost Type
+Relevant?
+Reason
+Example
+Sunk Cost
+Never
+Already incurred; cannot be changed.
+Original purchase price of equipment.
+Book Value / Depreciation
+Never
+Sunk cost allocation; not a cash flow.
+Accumulated depreciation on old machine.
+Opportunity Cost
+Always
+Benefit forgone by choosing one alternative.
+Rent forgone by using owned warehouse.
+Avoidable Fixed Cost
+Yes
+Will be eliminated if decision is made.
+Salary of a manager who will be terminated.
+Unavoidable Fixed Cost
+No
+Continues regardless of decision.
+Allocated corporate overhead.
+Variable Cost
+Usually
+Typically differs between alternatives.
+Direct materials, direct labor.
+Incremental Revenue
+Yes
+Additional revenue from the decision.
+Revenue from a special order.
+Committed Cost
+No
+Same under all alternatives.
+Annual factory lease payment.
+Opportunity Cost Logic
+Scenario
+Opportunity Cost
+Using an owned asset that could be rented out.
+Foregone rental income (after-tax).
+Using a machine for Product A instead of Product B.
+Contribution margin lost from Product B.
+Using scarce labor for Project X instead of Project Y.
+Contribution margin lost from Project Y.
+Accepting a special order that displaces regular sales.
+Contribution margin lost from displaced regular sales.
+Make-or-Buy Relevant Cost Framework
+Cost Item
+Make In-House
+Buy Externally
+Relevant?
+Direct Materials
+Incurred
+Avoided
+Yes
+Direct Labor
+Incurred
+Avoided
+Yes (if workers can be reassigned or laid off)
+Variable Overhead
+Incurred
+Avoided
+Yes
+Avoidable Fixed Overhead
+Incurred
+Avoided
+Yes
+Unavoidable Fixed Overhead
+Incurred
+Incurred
+No
+Purchase Price
+Not incurred
+Incurred
+Yes
+Opportunity Cost of Freed Capacity
+Forgone
+Gained
+Yes
+Keep-or-Replace Relevant Cost Framework
+Cost Item
+Keep Old
+Replace with New
+Relevant?
+Book Value of Old Asset
+Sunk
+Sunk
+No (Always irrelevant)
+Original Cost of Old Asset
+Sunk
+Sunk
+No (Always irrelevant)
+Accumulated Depreciation
+Sunk
+Sunk
+No (Always irrelevant)
+Current Disposal/Salvage Value of Old
+Forgone
+Received
+Yes (Opportunity cost of keeping)
+Purchase Price of New Asset
+Not incurred
+Incurred
+Yes
+Future Operating Costs (Old vs. New)
+Higher
+Lower
+Yes (Differential)
+Future Maintenance Costs (Old vs. New)
+Higher
+Lower
+Yes (Differential)
+Salvage Value of New Asset at End
+Not applicable
+Received
+Yes
+Diagnostic Reasoning Table: Relevant Cost Patterns
+Observation
+Interpretation
+Action
+A cost was incurred last year.
+Sunk cost.
+Exclude from analysis.
+A cost is allocated from corporate headquarters.
+Check if it actually changes.
+Exclude if unavoidable; include only the avoidable portion.
+An owned building is being used for a project.
+Opportunity cost exists.
+Include foregone rent or sale value.
+A machine's book value is $50,000.
+Sunk cost allocation.
+Ignore book value. Use current disposal value instead.
+Direct labor will be reassigned, not laid off.
+Labor cost may be unavoidable.
+Exclude if labor cost continues regardless.
+A special order displaces regular sales.
+Opportunity cost of displaced sales.
+Subtract lost contribution margin from order revenue.
+Memory Aid: "F-D" (The Relevance Test)
+Future: Has it been spent yet? If yes, it's sunk. Exclude.
+Differential: Does it change between options? If no, it's committed. Exclude.
+Only costs that pass both tests are relevant.
+Exam Logic Shortcuts:
+Sunk costs are always irrelevant. No exceptions. Not even if they are large.
+Opportunity costs are always relevant. Even though they are not in the accounting records.
+Book value is always irrelevant. It is a sunk cost allocation. Use disposal/salvage value instead.
+Allocated fixed overhead is usually irrelevant. Unless the overhead actually changes.
+Variable costs are usually relevant. But check if they truly differ between alternatives.
+Depreciation is never a relevant cost. It is a non-cash allocation of a sunk cost. However, future depreciation on a new asset affects taxes and is relevant for tax purposes.
+━━━━━━━━━━━━━━━━━━━━━━
+🟣 Worked Example (Very Important)
+Scenario: Apex Manufacturing produces a critical component, Part X-100, in its own factory. The company is considering whether to continue making Part X-100 in-house or to purchase it from an external supplier, Beta Components, at a price of $42 per unit. Apex needs 10,000 units per year.
+The following cost data has been gathered for making Part X-100 in-house:
+Cost Item
+Per Unit
+Total (10,000 units)
+Direct Materials
+$12
+$120,000
+Direct Labor
+$10
+$100,000
+Variable Manufacturing Overhead
+$6
+$60,000
+Fixed Manufacturing Overhead (allocated)
+$15
+$150,000
+Total Cost to Make
+$43
+$430,000
+Additional Information:
+Of the $15 fixed manufacturing overhead per unit, $9 per unit is avoidable (the equipment lease and supervisor salary will be eliminated if production stops). The remaining $6 per unit is unavoidable (allocated corporate overhead that will continue regardless).
+If Apex stops making Part X-100, the freed factory space could be rented out for $40,000 per year.
+The direct labor workers will be reassigned to other production, not laid off. Their $10 per unit cost will continue regardless.
+Beta Components offers to sell Part X-100 at $42 per unit, delivered.
+Required:
+Identify which costs are relevant and which are irrelevant.
+Calculate the total relevant cost to make Part X-100 in-house.
+Calculate the total relevant cost to buy Part X-100 from Beta Components.
+Determine whether Apex should make or buy Part X-100.
+Step-by-Step Solution
+Step 1: Classify Each Cost
+Cost Item
+Per Unit
+Relevant?
+Reason
+Direct Materials ($12)
+$12
+Yes
+Avoidable; differs between make and buy.
+Direct Labor ($10)
+$10
+No
+Workers will be reassigned, not laid off. Cost continues regardless.
+Variable Mfg Overhead ($6)
+$6
+Yes
+Avoidable; differs between make and buy.
+Fixed Mfg Overhead - Avoidable ($9)
+$9
+Yes
+Will be eliminated if production stops.
+Fixed Mfg Overhead - Unavoidable ($6)
+$6
+No
+Allocated corporate overhead; continues regardless.
+Opportunity Cost (Rent)
+$4/unit
+Yes
+Foregone rent of $40,000 / 10,000 units = $4 per unit.
+Step 2: Calculate Total Relevant Cost to Make
+Relevant Cost to Make
+Per Unit
+Total
+Direct Materials
+$12
+$120,000
+Variable Mfg Overhead
+$6
+$60,000
+Avoidable Fixed Overhead
+$9
+$90,000
+Opportunity Cost (Foregone Rent)
+$4
+$40,000
+Total Relevant Cost to Make
+$31
+$310,000
+Note: Direct labor ($10) is excluded because workers are reassigned. Unavoidable fixed overhead ($6) is excluded because it continues regardless.
+Step 3: Calculate Total Relevant Cost to Buy
+Relevant Cost to Buy
+Per Unit
+Total
+Purchase Price from Beta
+$42
+$420,000
+Total Relevant Cost to Buy
+$42
+$420,000
+Step 4: Decision
+Alternative
+Total Relevant Cost
+Make In-House
+$310,000
+Buy from Beta
+$420,000
+Savings from Making
+$110,000
+Decision: Make Part X-100 in-house. Apex saves $110,000 per year by continuing to manufacture the component internally.
+🎯 Exam Trap: The "Total Cost Comparison" TrapThe total cost to make is $430,000 ($43/unit), which is higher than the purchase price of $42/unit ($420,000). A student who compares total costs would conclude that buying is cheaper. This is wrong. The $430,000 includes $100,000 of irrelevant direct labor and $60,000 of irrelevant unavoidable overhead. When only relevant costs are compared, making is $110,000 cheaper. The CMA exam deliberately includes irrelevant costs to test whether you can filter them out.
+🎯 Exam Trap: The "Opportunity Cost" TrapMany students forget to include the $40,000 foregone rent as an opportunity cost of making the part in-house. If you omit this, the relevant cost to make drops to $270,000, and the savings from making increase to $150,000. While the decision (make) is the same, the dollar amount is wrong. The CMA exam will test whether you include opportunity costs.
+✅ Key Takeaway: Relevant cost analysis requires you to ignore the accounting records and focus only on costs that will actually change based on the decision. In this example, the "correct" accounting cost of $43 per unit is misleading. The true relevant cost of making is only $31 per unit.
+━━━━━━━━━━━━━━━━━━━━━━
+🟣 Worked Example 2: Keep-or-Replace Decision
+Scenario: Apex Manufacturing owns a machine that was purchased 3 years ago for $200,000. It has a 10-year useful life and zero salvage value. Straight-line depreciation is used. The machine's current book value is $140,000.
+A new machine is available for $180,000. It has a 7-year useful life and zero salvage value. The new machine will reduce annual operating costs by $35,000.
+The old machine can be sold today for $100,000. If kept, it will have zero salvage value at the end of its remaining 7-year life.
+Required:
+Identify the relevant and irrelevant costs.
+Calculate the net advantage of replacing the old machine.
+Determine whether Apex should keep or replace the machine.
+Step-by-Step Solution
+Step 1: Classify Costs
+Item
+Amount
+Relevant?
+Reason
+Original cost of old machine
+$200,000
+No
+Sunk cost. Already incurred.
+Accumulated depreciation on old machine
+$60,000
+No
+Sunk cost allocation.
+Book value of old machine
+$140,000
+No
+Sunk cost (Original cost - Accum. Dep.).
+Current disposal value of old machine
+$100,000
+Yes
+Opportunity cost of keeping. Cash received if replaced.
+Purchase price of new machine
+$180,000
+Yes
+Future cost that differs between alternatives.
+Annual operating cost savings
+$35,000/yr
+Yes
+Future differential cash flow.
+Step 2: Calculate Net Advantage of Replacing
+Item
+Amount
+Cost of new machine
+-$180,000
+Disposal value received from old machine
++$100,000
+Net initial investment
+-$80,000
+Annual operating cost savings (7 years)
++$35,000/yr
+Total savings over 7 years
++$245,000
+Net advantage of replacing
++$165,000
+(Note: This is an undiscounted analysis. For a discounted analysis, the savings would be discounted at the WACC. The CMA exam may use either approach depending on the question.)
+Step 3: Decision
+The net advantage of replacing is +$165,000. Apex should replace the old machine.
+🎯 Exam Trap: The "Book Value" TrapThe book value of the old machine is $140,000. Students often subtract this from the analysis or treat it as a "loss" if the machine is sold for only $100,000. This is wrong. The book value is a sunk cost. The $40,000 "loss" on disposal ($140,000 book value - $100,000 sale price) is irrelevant. The only relevant number is the $100,000 cash that will be received if the machine is sold.
+✅ Key Takeaway: In keep-or-replace decisions, the book value of the old asset is always irrelevant. Focus on the current disposal value, the cost of the new asset, and the differential future operating costs.
+━━━━━━━━━━━━━━━━━━━━━━
+🔴 Common Mistakes
+❌ Mistake
+✅ Correction
+Why It Happens
+Including sunk costs in the analysis.
+Sunk costs are always irrelevant. Exclude them.
+Emotional attachment to past investments ("we've already spent so much").
+Excluding opportunity costs.
+Opportunity costs are always relevant. Include them.
+They are not in the accounting records, so students forget them.
+Using book value instead of disposal value.
+Book value is a sunk cost. Use current disposal/salvage value.
+Confusing accounting records with economic reality.
+Including allocated fixed overhead that doesn't change.
+Only include avoidable overhead. Exclude unavoidable allocated overhead.
+Seeing a cost number and assuming it's relevant.
+Including direct labor when workers are reassigned.
+If labor cost continues regardless, it is irrelevant.
+Assuming all variable costs are automatically relevant.
+Comparing total costs instead of relevant costs.
+Only compare costs that differ between alternatives.
+The "total cost" approach feels more "complete."
+Forgetting that depreciation is not a cash flow.
+Depreciation is a non-cash allocation of a sunk cost. It is irrelevant (except for tax effects).
+Confusing accounting entries with cash flows.
+Treating all fixed costs as irrelevant.
+Only unavoidable fixed costs are irrelevant. Avoidable fixed costs are relevant.
+Overgeneralizing the "fixed costs are irrelevant" rule.
+Ignoring qualitative factors.
+After the quantitative analysis, consider morale, quality, strategy, and customer impact.
+Focusing exclusively on the numbers.
+━━━━━━━━━━━━━━━━━━━━━━
+🟠 Exam Strategy & Tips
+CMA questions on relevant cost analysis will present a decision scenario with a mix of relevant and irrelevant costs. Your task is to filter out the irrelevant costs and make a decision based only on the relevant ones.
+If you see this phrasing, think this:
+Exam Phrasing
+What It's Really Asking
+Your Answer
+"The machine was purchased 5 years ago for $X."
+Identify the sunk cost.
+Exclude. Original cost is sunk.
+"The book value of the asset is $X."
+Identify the sunk cost allocation.
+Exclude. Book value is irrelevant.
+"The asset can be sold today for $X."
+Identify the opportunity cost / disposal value.
+Include. Current disposal value is relevant.
+"Allocated corporate overhead of $X per unit."
+Determine if overhead is avoidable.
+Exclude if unavoidable. Include only avoidable portion.
+"Workers will be reassigned, not laid off."
+Determine if labor cost is avoidable.
+Exclude. Labor cost continues regardless.
+"The factory space could be rented for $X."
+Identify the opportunity cost.
+Include. Foregone rent is an opportunity cost.
+"Depreciation of $X per year."
+Identify the non-cash sunk cost allocation.
+Exclude from cash flow analysis. (Include only for tax effects.)
+"The company has already spent $X on research."
+Identify the sunk cost.
+Exclude. Research cost is sunk.
+Computation Shortcuts:
+Relevant Cost to Make: Sum of Direct Materials + Variable Overhead + Avoidable Fixed Overhead + Opportunity Costs. Exclude direct labor if workers are reassigned. Exclude unavoidable overhead.
+Relevant Cost to Buy: Purchase Price + Any Additional Costs (shipping, inspection). Subtract any freed capacity value.
+Keep-or-Replace: Compare (Cost of New - Disposal Value of Old) vs. (Present Value of Operating Cost Savings). Ignore book value entirely.
+Opportunity Cost of Scarce Resource: Contribution margin of the best alternative use.
+Elimination Strategy:
+If an answer choice includes the original purchase price or book value of an existing asset, eliminate it.
+If an answer choice excludes an opportunity cost (e.g., foregone rent), eliminate it.
+If an answer choice includes allocated corporate overhead that does not change, eliminate it.
+If an answer choice includes depreciation as a cash cost, eliminate it.
+Time Management: For relevant cost questions:
+Read the question and identify the decision (make/buy, keep/replace, accept/reject).
+List all costs mentioned in the problem.
+Apply the two-part relevance test to each cost: Future? Differential?
+Build a table with only the relevant costs.
+Compare the totals and make the decision.
+Most Students Fail Because They:
+Include sunk costs (book value, original cost, past research).
+Forget opportunity costs (foregone rent, lost contribution margin).
+Include allocated overhead that doesn't actually change.
+Include direct labor when workers are reassigned.
+Compare total costs instead of relevant costs.
+━━━━━━━━━━━━━━━━━━━━━━
+🧠 Memory Aids & Shortcuts
+The Relevance Mantra: "Future AND Different. If it's not both, it's irrelevant."
+The Sunk Cost Rule: "Spent is spent. Forget it."
+The Opportunity Cost Rule: "What you give up is what it costs."
+The Book Value Rule: "Book value is a ghost. It's already gone. Use disposal value."
+The Allocated Overhead Rule: "Does it actually go away? If not, it's irrelevant."
+The Labor Rule: "Reassigned = Irrelevant. Laid off = Relevant."
+The Depreciation Rule: "Depreciation is not cash. Ignore it (except for taxes)."
+Managerial Shortcut:
+Making a cost decision? List only costs that change.
+Evaluating an existing asset? Ignore book value. Use disposal value.
+Using an owned resource? Ask: What else could it earn?
+Seeing allocated overhead? Ask: Does it actually disappear?
+Comparing make vs. buy? Compare relevant costs only. Not total costs.
+━━━━━━━━━━━━━━━━━━━━━━
+🟢 Quick Check (Self-Test)
+Q1 (Conceptual): Which of the following is ALWAYS irrelevant in a decision analysis? A) Variable manufacturing costs. B) The book value of existing equipment. C) The purchase price of a new machine being considered. D) The foregone rent from using an owned building.
+✅ Answer: B Explanation: The book value of existing equipment is a sunk cost allocation (original cost minus accumulated depreciation). It represents money that has already been spent and cannot be recovered. It is always irrelevant regardless of the decision. Variable costs (A) are usually relevant. The purchase price of a new machine (C) is a future differential cost and is relevant. Foregone rent (D) is an opportunity cost and is always relevant.
+Q2 (Scenario/Application): Apex Corp is deciding whether to make a component in-house or buy it from a supplier. The in-house cost per unit is: Direct Materials $8, Direct Labor $5, Variable Overhead $3, Allocated Fixed Overhead $7. The supplier's price is $18 per unit. Of the $7 fixed overhead, $4 is avoidable if production stops. The direct labor workers will be reassigned, not laid off. What is the relevant cost per unit to make in-house? A) $23 B) $16 C) $15 D) $20
+✅ Answer: C Explanation: Relevant costs to make: Direct Materials ($8) + Variable Overhead ($3) + Avoidable Fixed Overhead ($4) = $15. Direct Labor ($5) is excluded because workers are reassigned (cost continues regardless). Unavoidable Fixed Overhead ($3 of the $7) is excluded because it continues regardless. The relevant cost to buy is $18. Since $15 < $18, making is cheaper.
+Q3 (Managerial Interpretation): A company owns a warehouse that is currently idle. The warehouse could be rented out for $60,000 per year. The company is considering using the warehouse for a new project. How should the $60,000 rental income be treated in the project analysis? A) Excluded, because the warehouse is already owned. B) Included as a relevant revenue of the project. C) Included as an opportunity cost (a cost of using the warehouse). D) Excluded, because no cash transaction occurs.
+✅ Answer: C Explanation: The $60,000 foregone rent is an opportunity cost of using the warehouse for the new project. Even though no cash transaction occurs, the company gives up $60,000 in rental income by using the warehouse. This is a real economic cost and must be included as a cost of the project. Option A is wrong because ownership doesn't eliminate opportunity cost. Option B is wrong because the rent is not a revenue of the project; it is a cost (foregone income). Option D is wrong because opportunity costs are relevant even without a cash transaction.
+Q4 (Scenario/Application): Apex Manufacturing is deciding whether to keep an old machine or replace it with a new one. The old machine has a book value of $80,000 and can be sold today for $50,000. The new machine costs $120,000. Which of the following is the correct treatment of the $80,000 book value? A) Subtract $80,000 from the cost of the new machine. B) Add $80,000 to the cost of keeping the old machine. C) Treat the $80,000 as a sunk cost and exclude it from the analysis. D) Treat the $30,000 difference ($80,000 - $50,000) as a loss that must be included.
+✅ Answer: C Explanation: The book value of $80,000 is a sunk cost. It represents the original purchase price minus accumulated depreciation, both of which are past costs. It cannot be changed by any future decision. The only relevant value is the $50,000 disposal value (the cash that would be received if the machine is sold). The $30,000 "loss" on disposal is irrelevant because it is based on the sunk book value.
+Q5 (Mini-Essay/TBS Style): Apex Corp spent $2 million developing a new software product. The product is now 60% complete, but market research indicates that demand will be much lower than originally expected. The CFO argues: "We've already spent $2 million. We can't waste that investment. We must spend the additional $1 million to finish the product." As the CMA, evaluate the CFO's argument using relevant cost analysis.
+✅ Model Answer:
+Identify the Sunk Cost: The $2 million already spent on development is a sunk cost. It has been incurred and cannot be recovered regardless of whether the project is completed or abandoned. It is irrelevant to the decision.
+Identify the Relevant Costs: The only relevant cost is the additional $1 million needed to complete the product. This is a future cost that differs between the two alternatives (complete vs. abandon).
+Identify the Relevant Revenues: The relevant revenue is the expected future revenue from selling the completed product, net of any additional selling and distribution costs.
+Decision Framework: The decision should be: "Will the $1 million additional investment generate more than $1 million in incremental future revenue?" If yes, complete the project. If no, abandon it. The $2 million already spent is irrelevant.
+Evaluate the CFO's Argument: The CFO is committing the sunk cost fallacy. The statement "We can't waste that investment" is emotionally compelling but economically incorrect. The $2 million is already wasted if the project cannot generate sufficient future returns. Spending an additional $1 million on a project that will not generate adequate returns wastes $1 million more.
+Recommendation: Perform a relevant cost analysis comparing the $1 million completion cost to the expected incremental revenues. If the incremental revenues exceed $1 million, complete the project. If not, abandon it and cut losses. Do not let the $2 million sunk cost influence the decision.
+━━━━━━━━━━━━━━━━━━━━━━
+🟣 Scenario-Based Application
+Scenario: Apex Automotive manufactures a specialized engine component, Part Z-500, used in its premium vehicle line. The company produces 20,000 units per year. The current in-house manufacturing cost is:
+Cost Item
+Per Unit
+Total (20,000 units)
+Direct Materials
+$18
+$360,000
+Direct Labor
+$14
+$280,000
+Variable Manufacturing Overhead
+$8
+$160,000
+Fixed Manufacturing Overhead (total)
+$12
+$240,000
+Total Cost to Make
+$52
+$1,040,000
+A supplier, Omega Parts, offers to sell Part Z-500 at $48 per unit, delivered.
+Additional Information:
+Of the $12 fixed overhead per unit: $5 is avoidable (equipment lease and quality inspector salary), $7 is unavoidable (allocated plant manager salary and building depreciation).
+Direct labor workers are covered by a union contract and cannot be laid off for 2 more years. They will be reassigned to other production.
+If Apex stops making Part Z-500, the freed production space could be used to produce a different component, Part W-200, which would generate a contribution margin of $80,000 per year.
+Apex's current annual demand for Part Z-500 is 20,000 units and is expected to remain stable.
+Required:
+Classify each cost as relevant or irrelevant.
+Calculate the total relevant cost to make Part Z-500.
+Calculate the total relevant cost to buy Part Z-500 from Omega.
+Determine whether Apex should make or buy Part Z-500.
+Discuss qualitative factors that should be considered before making the final decision.
+Step-by-Step Solution
+Step 1: Classify Each Cost
+Cost Item
+Per Unit
+Relevant?
+Reason
+Direct Materials ($18)
+$18
+Yes
+Avoidable; saved if production stops.
+Direct Labor ($14)
+$14
+No
+Union contract; workers reassigned. Cost continues.
+Variable Mfg Overhead ($8)
+$8
+Yes
+Avoidable; saved if production stops.
+Fixed Overhead - Avoidable ($5)
+$5
+Yes
+Equipment lease and inspector salary eliminated.
+Fixed Overhead - Unavoidable ($7)
+$7
+No
+Plant manager salary and building depreciation continue.
+Opportunity Cost (Part W-200)
+$4/unit
+Yes
+Foregone contribution margin of $80,000 / 20,000 units.
+Step 2: Total Relevant Cost to Make
+Relevant Cost to Make
+Per Unit
+Total
+Direct Materials
+$18
+$360,000
+Variable Mfg Overhead
+$8
+$160,000
+Avoidable Fixed Overhead
+$5
+$100,000
+Opportunity Cost (Part W-200)
+$4
+$80,000
+Total Relevant Cost to Make
+$35
+$700,000
+Step 3: Total Relevant Cost to Buy
+Relevant Cost to Buy
+Per Unit
+Total
+Purchase Price from Omega
+$48
+$960,000
+Total Relevant Cost to Buy
+$48
+$960,000
+Step 4: Decision
+Alternative
+Total Relevant Cost
+Make In-House
+$700,000
+Buy from Omega
+$960,000
+Savings from Making
+$260,000
+Quantitative Decision: Make Part Z-500 in-house. Apex saves $260,000 per year by continuing to manufacture the component internally.
+Step 5: Qualitative Factors
+Before making the final decision, Apex should consider:
+Quality Control: Does Omega Parts meet Apex's quality standards? A defect in Part Z-500 could cause vehicle recalls.
+Supply Chain Risk: Relying on an external supplier creates dependency. What if Omega raises prices or experiences disruptions?
+Strategic Importance: Is Part Z-500 a proprietary component that gives Apex a competitive advantage? If so, keeping production in-house may be strategically important.
+Long-Term Labor Implications: The union contract expires in 2 years. After that, direct labor may become avoidable, changing the analysis.
+Supplier Relationship: If Apex becomes a major customer of Omega, it may gain negotiating leverage for other components.
+Capacity Flexibility: If Apex uses the freed space for Part W-200, does it lose the flexibility to respond to future demand increases for Part Z-500?
+Diagnostic Table
+Metric
+Make In-House
+Buy from Omega
+Total Accounting Cost
+$1,040,000
+$960,000
+Total Relevant Cost
+$700,000
+$960,000
+Irrelevant Costs Included in Accounting Cost
+$340,000
+$0
+Opportunity Cost Included
+$80,000
+$0
+Relevant Cost Savings
+$260,000
+—
+Note: The total accounting cost to make ($1,040,000) is higher than the purchase price ($960,000), which would misleadingly suggest buying is cheaper. But when only relevant costs are compared, making saves $260,000.
+Recommended Actions:
+Make Part Z-500 in-house based on the quantitative analysis.
+Re-evaluate in 2 years when the union contract expires and direct labor may become avoidable.
+Monitor Omega Parts as a potential backup supplier in case of production disruptions.
+Investigate Part W-200 to confirm the $80,000 contribution margin estimate and assess whether the freed space could be used even more profitably.
+Document the decision rationale for the post-audit review, including the qualitative factors considered.
+This integrated analysis ensures that Apex Automotive makes a decision based on economically relevant costs rather than misleading accounting allocations, while also considering the strategic and operational factors that numbers alone cannot capture.
+━━━━━━━━━━━━━━━━━━━━━━
+🟢 Final Summary Table
+Concept
+Key Point
+Formula / Logic
+Exam Trap
+Relevant Cost
+Future cost that differs between alternatives.
+Must pass both tests: Future AND Differential.
+Including costs that fail either test.
+Sunk Cost
+Already incurred; cannot be recovered.
+Always irrelevant. Exclude.
+Including past costs due to emotional attachment.
+Committed Cost
+Future cost that is the same regardless of decision.
+Irrelevant. Exclude.
+Including allocated overhead that doesn't change.
+Opportunity Cost
+Benefit forgone by choosing one alternative.
+Always relevant. Include.
+Forgetting because it's not in accounting records.
+Avoidable Cost
+Will be eliminated if the decision is made.
+Relevant. Include.
+Confusing with unavoidable allocated costs.
+Unavoidable Cost
+Continues regardless of the decision.
+Irrelevant. Exclude.
+Treating all fixed costs as unavoidable.
+Book Value
+Original cost minus accumulated depreciation.
+Sunk cost allocation. Always irrelevant.
+Using book value instead of disposal value.
+Depreciation
+Non-cash allocation of a sunk cost.
+Irrelevant (except for tax effects).
+Treating depreciation as a cash cost.
+Direct Labor (Reassigned)
+Workers continue to be paid.
+Irrelevant if cost continues regardless.
+Assuming all labor is avoidable.
+Direct Labor (Laid Off)
+Workers are terminated.
+Relevant because cost is eliminated.
+Forgetting to include labor savings.
+Make-or-Buy
+Compare relevant costs only.
+Relevant Make Cost vs. Purchase Price.
+Comparing total accounting costs.
+Keep-or-Replace
+Ignore book value. Use disposal value.
+(New Cost - Disposal Value) vs. PV of Savings.
+Including book value or original cost.
+Qualitative Factors
+Non-quantifiable considerations.
+Morale, quality, strategy, customer impact.
+Ignoring qualitative factors entirely.
+Sunk Cost Fallacy
+Continuing a project because of past investment.
+Only future incremental costs and revenues matter.
+"We've already spent so much" reasoning.

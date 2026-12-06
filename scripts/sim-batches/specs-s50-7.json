@@ -1,0 +1,130 @@
+[
+  {
+    "topicId": "cmw9m366p00gwxj9ns9jijh2y",
+    "conceptIndex": 2,
+    "spec": {
+      "kind": "scenario",
+      "title": "Efficient Market Hypothesis: Three Forms, Three Implications",
+      "caption": "Edge scores below are illustrative relative advantages before information is priced in. Raise the share already reflected in price and watch each strategy's remaining risk-adjusted edge shrink toward zero.",
+      "insight": "Weak (past data), semi-strong (all public) and strong (public plus private) efficiency each kill a strategy: technical analysis, fundamental analysis, and even insider advantage. Efficiency means prices instantly reflect known information, flawed or panicked, not that they are right.",
+      "params": [
+        { "name": "past_data_edge", "label": "Edge From Past Prices/Volume (illustrative)", "min": 0, "max": 100, "step": 5, "default": 80 },
+        { "name": "public_info_edge", "label": "Edge From Public Information (illustrative)", "min": 0, "max": 100, "step": 5, "default": 80 },
+        { "name": "private_info_edge", "label": "Edge From Private Information (illustrative)", "min": 0, "max": 100, "step": 5, "default": 60 },
+        { "name": "reflected_pct", "label": "Information Already in Price", "min": 0, "max": 100, "step": 5, "default": 90, "unit": "%" }
+      ],
+      "outputs": [
+        { "name": "remaining_past_edge", "label": "Remaining Edge: Technical Analysis", "formula": "past_data_edge * (100 - reflected_pct) / 100", "precision": 1, "emphasis": true },
+        { "name": "remaining_public_edge", "label": "Remaining Edge: Fundamental Analysis", "formula": "public_info_edge * (100 - reflected_pct) / 100", "precision": 1, "emphasis": true },
+        { "name": "remaining_private_edge", "label": "Remaining Edge: Insider Information", "formula": "private_info_edge * (100 - reflected_pct) / 100", "precision": 1 }
+      ],
+      "scenarios": [
+        { "label": "Weak form holds", "description": "Prices reflect all past market data, so charting past prices and volume cannot consistently beat the market on a risk-adjusted basis.", "changes": [{ "name": "past_data_edge", "value": 80 }, { "name": "reflected_pct", "value": 100 }] },
+        { "label": "Semi-strong form holds", "description": "Prices also reflect public statements, news and earnings announcements instantly, so fundamental analysis generates no consistent alpha.", "changes": [{ "name": "public_info_edge", "value": 80 }, { "name": "reflected_pct", "value": 100 }] },
+        { "label": "Strong form (theoretical)", "description": "Even private insider information is priced in, so insiders cannot beat the market; a theoretical extreme, since insider-trading laws exist because insiders do hold an advantage.", "changes": [{ "name": "private_info_edge", "value": 90 }, { "name": "reflected_pct", "value": 100 }] },
+        { "label": "Slow incorporation", "description": "With only part of the information reflected, a residual edge remains: the less efficient the market, the more room each strategy has.", "changes": [{ "name": "reflected_pct", "value": 50 }] }
+      ],
+      "chart": { "sweep": "reflected_pct", "series": ["remaining_past_edge", "remaining_public_edge", "remaining_private_edge"], "xAxisLabel": "Information Reflected in Price (%)", "yAxisLabel": "Remaining Edge (illustrative)" }
+    }
+  },
+  {
+    "topicId": "cmw9m366p00gwxj9ns9jijh2y",
+    "conceptIndex": 3,
+    "spec": {
+      "kind": "scenario",
+      "title": "Managing Under Semi-Strong Efficiency",
+      "caption": "Assume the market sees through accounting gimmicks and prices targets fairly. Amounts are illustrative $000 dealing with one financing, one timing attempt, and one acquisition.",
+      "insight": "Do not waste time tricking the market before an issuance, timing debt or equity on macro predictions, or assuming a listed target is cheap just because you think you are smarter than the market; issue capital for positive-NPV projects when the business needs it.",
+      "params": [
+        { "name": "gimmick_boost_k", "label": "Apparent Boost From Accounting Gimmick", "min": 0, "max": 1000, "step": 25, "default": 200, "unit": "$000" },
+        { "name": "transparency_pct", "label": "Share Market Sees Through", "min": 0, "max": 100, "step": 5, "default": 90, "unit": "%" },
+        { "name": "hoped_timing_saving_k", "label": "Hoped Saving From Timing the Issue", "min": 0, "max": 1000, "step": 25, "default": 100, "unit": "$000" },
+        { "name": "assumed_target_discount_k", "label": "Assumed Discount on Target", "min": 0, "max": 2000, "step": 25, "default": 500, "unit": "$000" }
+      ],
+      "outputs": [
+        { "name": "value_after_seethrough_k", "label": "Boost Left After Market Sees Through", "formula": "gimmick_boost_k * (100 - transparency_pct) / 100", "precision": 0, "emphasis": true },
+        { "name": "assumed_discount_view_k", "label": "Assumed Target Discount (Before Premium)", "formula": "assumed_target_discount_k", "precision": 0 }
+      ],
+      "scenarios": [
+        { "label": "Gimmick before an equity issue", "description": "A CFO dresses up earnings to lift the price before issuing shares; a semi-strong market sees through it, so the surviving boost is small.", "changes": [{ "name": "gimmick_boost_k", "value": 200 }, { "name": "transparency_pct", "value": 95 }] },
+        { "label": "Timing the market", "description": "Waiting for a predicted rate bottom postpones a needed positive-NPV project; under efficiency the hoped timing saving is a fool's errand.", "changes": [{ "name": "hoped_timing_saving_k", "value": 100 }, { "name": "transparency_pct", "value": 90 }] },
+        { "label": "Buying a target 'on the cheap'", "description": "An acquirer assumes its public target is undervalued because management thinks it is smarter than the market; efficiency says the price is already fair.", "changes": [{ "name": "assumed_target_discount_k", "value": 500 }, { "name": "transparency_pct", "value": 90 }] }
+      ],
+      "chart": { "sweep": "transparency_pct", "series": ["value_after_seethrough_k"], "xAxisLabel": "Share Market Sees Through (%)", "yAxisLabel": "$000" }
+    }
+  },
+  {
+    "topicId": "cmv0a3kaw00gi13iko27d191u",
+    "conceptIndex": 0,
+    "spec": {
+      "kind": "formula",
+      "title": "DuPont ROE: Operations vs Leverage Interaction",
+      "caption": "ROE = Net Margin x Asset Turnover (= ROA) x Equity Multiplier. Raise leverage and watch ROE climb even when operations (ROA) do not move at all.",
+      "insight": "Ratios interact: high margin plus high turnover reinforces into exceptional ROA, but ROE driven entirely by the equity multiplier is low-quality. Trends, benchmarks and masking (e.g. high current ratio hiding low quick ratio) must be read together, not ratio by ratio.",
+      "params": [
+        { "name": "net_margin_pct", "label": "Net Profit Margin", "min": 1, "max": 30, "step": 1, "default": 8, "unit": "%" },
+        { "name": "asset_turnover", "label": "Asset Turnover", "min": 0.5, "max": 3, "step": 0.1, "default": 1.5, "unit": "x" },
+        { "name": "equity_multiplier", "label": "Equity Multiplier (Assets/Equity)", "min": 1, "max": 5, "step": 0.25, "default": 2, "unit": "x" }
+      ],
+      "outputs": [
+        { "name": "roa_pct", "label": "Return on Assets (Margin x Turnover)", "formula": "net_margin_pct * asset_turnover", "precision": 1, "emphasis": true },
+        { "name": "roe_pct", "label": "Return on Equity (ROA x Multiplier)", "formula": "roa_pct * equity_multiplier", "precision": 1, "emphasis": true },
+        { "name": "leverage_boost_pct", "label": "ROE Points From Leverage Alone", "formula": "roe_pct - roa_pct", "precision": 1 }
+      ],
+      "chart": { "sweep": "equity_multiplier", "series": ["roe_pct", "roa_pct"], "xAxisLabel": "Equity Multiplier (x)", "yAxisLabel": "%" }
+    }
+  },
+  {
+    "topicId": "cmv0a3kaw00gi13iko27d191u",
+    "conceptIndex": 1,
+    "spec": {
+      "kind": "scenario",
+      "title": "Integrated Case Analysis: Four Decisions, One Set of Ratios",
+      "caption": "The same liquidity, coverage, margin and growth signals feed a credit decision, equity valuation, M&A diligence and internal review. Pick a lens and re-read the profile.",
+      "insight": "No single ratio decides: credit integrates liquidity, solvency and cash flow; valuation integrates profitability, growth and earnings quality; diligence adjusts for accounting-policy differences; internal review allocates next year's budget capital.",
+      "params": [
+        { "name": "current_ratio", "label": "Current Ratio", "min": 0.5, "max": 4, "step": 0.1, "default": 1.8, "unit": "x" },
+        { "name": "dscr", "label": "Debt Service Coverage", "min": 0.5, "max": 4, "step": 0.1, "default": 2.2, "unit": "x" },
+        { "name": "net_margin_pct", "label": "Net Margin", "min": 1, "max": 20, "step": 1, "default": 6, "unit": "%" },
+        { "name": "revenue_growth_pct", "label": "Revenue Growth", "min": 0, "max": 30, "step": 1, "default": 8, "unit": "%" }
+      ],
+      "outputs": [
+        { "name": "liquidity_headroom", "label": "Liquidity Headroom (Current Ratio - 1)", "formula": "current_ratio - 1", "precision": 1, "emphasis": true },
+        { "name": "solvency_headroom", "label": "Solvency Headroom (DSCR - 1)", "formula": "dscr - 1", "precision": 1, "emphasis": true },
+        { "name": "growth_margin_product", "label": "Growth x Margin Interaction", "formula": "revenue_growth_pct * net_margin_pct / 100", "precision": 2 }
+      ],
+      "scenarios": [
+        { "label": "Credit decision", "description": "A bank analyst integrates liquidity and debt-service coverage with cash flow to judge whether the borrower can service debt.", "changes": [{ "name": "current_ratio", "value": 2 }, { "name": "dscr", "value": 3 }, { "name": "net_margin_pct", "value": 4 }, { "name": "revenue_growth_pct", "value": 3 }] },
+        { "label": "Equity valuation", "description": "An investor weighs profitability and growth trends plus earnings quality to judge whether the stock is over- or undervalued.", "changes": [{ "name": "current_ratio", "value": 1 }, { "name": "dscr", "value": 2 }, { "name": "net_margin_pct", "value": 12 }, { "name": "revenue_growth_pct", "value": 18 }] },
+        { "label": "M&A due diligence", "description": "An acquirer integrates efficiency and capital structure and adjusts for accounting differences (e.g. LIFO vs FIFO, capitalized vs expensed R&D) to find true value.", "changes": [{ "name": "current_ratio", "value": 1 }, { "name": "dscr", "value": 2 }, { "name": "net_margin_pct", "value": 8 }, { "name": "revenue_growth_pct", "value": 10 }] },
+        { "label": "Internal performance review", "description": "A CFO integrates segment profitability, capital allocation and KPIs to decide where next year's budget belongs.", "changes": [{ "name": "current_ratio", "value": 2 }, { "name": "dscr", "value": 2 }, { "name": "net_margin_pct", "value": 10 }, { "name": "revenue_growth_pct", "value": 5 }] }
+      ],
+      "chart": { "sweep": "current_ratio", "series": ["liquidity_headroom"], "xAxisLabel": "Current Ratio (x)", "yAxisLabel": "Headroom Above 1.0x" }
+    }
+  },
+  {
+    "topicId": "cmv0a3kaw00gi13iko27d191u",
+    "conceptIndex": 2,
+    "spec": {
+      "kind": "scenario",
+      "title": "Thinking Critically Under Ambiguity: Resolving Conflicting Signals",
+      "caption": "High net income with negative operating cash flow is the classic contradiction. Weigh how strongly cash flow confirms the profit story against how severe the conflicting signal is (scores are illustrative).",
+      "insight": "The credential tests whether you can resolve conflicting signals and defend a conclusion in a boardroom, credit committee or investment meeting, exactly as a strategic finance professional must, rather than reading ratios mechanically.",
+      "params": [
+        { "name": "conflict_severity", "label": "Conflicting Signal Severity (0-100)", "min": 0, "max": 100, "step": 5, "default": 80 },
+        { "name": "cash_confirmation", "label": "Cash-Flow Confirmation of Profit (0-100)", "min": 0, "max": 100, "step": 5, "default": 10 },
+        { "name": "evidence_depth", "label": "Depth of Corroborating Evidence (0-100)", "min": 0, "max": 100, "step": 5, "default": 30 }
+      ],
+      "outputs": [
+        { "name": "unresolved_conflict", "label": "Unresolved Conflict (Conflict - Cash Confirmation)", "formula": "conflict_severity - cash_confirmation", "precision": 0, "emphasis": true },
+        { "name": "conclusion_support", "label": "Support for a Defensible Conclusion", "formula": "cash_confirmation * 0.6 + evidence_depth * 0.4", "precision": 0, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Profit without cash (red flag)", "description": "High net income alongside negative operating cash flow: the profit is not backed by cash, so the surface story contradicts itself.", "changes": [{ "name": "conflict_severity", "value": 90 }, { "name": "cash_confirmation", "value": 5 }, { "name": "evidence_depth", "value": 20 }] },
+        { "label": "Credit committee review", "description": "Integrate liquidity, solvency and cash flow before lending; corroborating evidence resolves part of the ambiguity.", "changes": [{ "name": "conflict_severity", "value": 50 }, { "name": "cash_confirmation", "value": 70 }, { "name": "evidence_depth", "value": 80 }] },
+        { "label": "Boardroom conclusion", "description": "Profit, cash and trends tell one consistent story, so a defensible strategic conclusion can be communicated with confidence.", "changes": [{ "name": "conflict_severity", "value": 20 }, { "name": "cash_confirmation", "value": 90 }, { "name": "evidence_depth", "value": 85 }] }
+      ],
+      "chart": { "sweep": "cash_confirmation", "series": ["conclusion_support", "unresolved_conflict"], "xAxisLabel": "Cash-Flow Confirmation (0-100)", "yAxisLabel": "Score" }
+    }
+  }
+]

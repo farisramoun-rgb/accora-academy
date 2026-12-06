@@ -1,0 +1,130 @@
+[
+  {
+    "topicId": "cmw9m42ti00p8xj9n9lesfbwc",
+    "conceptIndex": 0,
+    "spec": {
+      "kind": "formula",
+      "title": "Bond Pricing and the Premium/Discount Matrix",
+      "caption": "Price a bond as the present value of its coupon annuity plus par at maturity, discounted at the yield to maturity. Compare the coupon rate with the YTM: a coupon above YTM means a premium, below means a discount.",
+      "insight": "Coupon Rate > YTM trades at a premium (price > par), Coupon Rate < YTM trades at a discount (price < par), and Coupon Rate = YTM trades at par, because investors bid the price up or down to align the yield with the market.",
+      "params": [
+        { "name": "par", "label": "Par Value", "min": 100, "max": 10000, "step": 100, "default": 1000, "unit": "$" },
+        { "name": "coupon_rate", "label": "Coupon Rate", "min": 0, "max": 15, "step": 0.5, "default": 6, "unit": "%" },
+        { "name": "ytm", "label": "Yield to Maturity (YTM)", "min": 0.5, "max": 15, "step": 0.5, "default": 4, "unit": "%" },
+        { "name": "years", "label": "Years to Maturity", "min": 1, "max": 30, "step": 1, "default": 5, "unit": "years" }
+      ],
+      "outputs": [
+        { "name": "annual_coupon", "label": "Annual Coupon Payment ($)", "formula": "par * coupon_rate / 100", "precision": 2 },
+        { "name": "bond_price", "label": "Bond Price ($)", "formula": "annual_coupon * (1 - pow(1 + ytm / 100, 0 - years)) / (ytm / 100) + par * pow(1 + ytm / 100, 0 - years)", "precision": 2, "emphasis": true },
+        { "name": "premium_over_par", "label": "Premium (+) / Discount (-) vs Par ($)", "formula": "bond_price - par", "precision": 2, "emphasis": true }
+      ],
+      "chart": { "sweep": "ytm", "series": ["bond_price"], "xAxisLabel": "Yield to Maturity (%)", "yAxisLabel": "Bond Price ($)", "samples": 28 }
+    }
+  },
+  {
+    "topicId": "cmw9m42ti00p8xj9n9lesfbwc",
+    "conceptIndex": 1,
+    "spec": {
+      "kind": "scenario",
+      "title": "Embedded Options: Who Holds the Power?",
+      "caption": "The scores are illustrative indexes, not market yields. Raise callable exposure and the yield adjustment investors demand rises; raise putable protection or convertible upside and the yield they will accept falls.",
+      "insight": "A callable bond caps investor upside and creates reinvestment risk when rates fall, so investors demand a higher yield; putable and convertible options help the investor, so investors accept a lower yield or coupon.",
+      "params": [
+        { "name": "callable_exposure", "label": "Callable Exposure - Issuer Option (0-100)", "min": 0, "max": 100, "step": 5, "default": 80 },
+        { "name": "putable_protection", "label": "Putable Protection - Investor Option (0-100)", "min": 0, "max": 100, "step": 5, "default": 0 },
+        { "name": "convertible_upside", "label": "Convertible Upside - Investor Option (0-100)", "min": 0, "max": 100, "step": 5, "default": 0 },
+        { "name": "rates_have_fallen", "label": "Interest Rates Have Fallen (0-100)", "min": 0, "max": 100, "step": 5, "default": 80 }
+      ],
+      "outputs": [
+        { "name": "yield_adjustment", "label": "Illustrative Yield Adjustment (index)", "formula": "callable_exposure * 0.8 - putable_protection * 0.5 - convertible_upside * 0.6", "precision": 0, "emphasis": true },
+        { "name": "investor_position", "label": "Illustrative Investor Position (index)", "formula": "putable_protection * 0.6 + convertible_upside * 0.7 - callable_exposure * 0.8", "precision": 0, "emphasis": true },
+        { "name": "refinancing_pressure", "label": "Refinancing Pressure When Rates Fall (index)", "formula": "callable_exposure * rates_have_fallen / 100", "precision": 0 }
+      ],
+      "scenarios": [
+        { "label": "Callable: issuer refinances", "description": "Rates fall, so the issuer calls the high-coupon bond and refinances at the new lower rate. The investor gets cash back when rates are low.", "changes": [{ "name": "callable_exposure", "value": 90 }, { "name": "putable_protection", "value": 0 }, { "name": "convertible_upside", "value": 0 }, { "name": "rates_have_fallen", "value": 90 }] },
+        { "label": "Putable: investor floors downside", "description": "Rates rise or credit quality deteriorates, so the investor forces the issuer to buy the bond back early at the put price.", "changes": [{ "name": "callable_exposure", "value": 0 }, { "name": "putable_protection", "value": 90 }, { "name": "convertible_upside", "value": 0 }, { "name": "rates_have_fallen", "value": 10 }] },
+        { "label": "Convertible: equity upside", "description": "The investor can convert into a predetermined number of shares, offering bond-like downside protection with equity-like upside.", "changes": [{ "name": "callable_exposure", "value": 0 }, { "name": "putable_protection", "value": 0 }, { "name": "convertible_upside", "value": 90 }, { "name": "rates_have_fallen", "value": 20 }] },
+        { "label": "Plain non-callable bond", "description": "No embedded option is held by either side, so there is no option-driven yield adjustment.", "changes": [{ "name": "callable_exposure", "value": 0 }, { "name": "putable_protection", "value": 0 }, { "name": "convertible_upside", "value": 0 }, { "name": "rates_have_fallen", "value": 50 }] }
+      ],
+      "chart": { "sweep": "callable_exposure", "series": ["yield_adjustment"], "xAxisLabel": "Callable Exposure (0-100)", "yAxisLabel": "Yield Adjustment (index)", "samples": 20 }
+    }
+  },
+  {
+    "topicId": "cmw9m42ti00p8xj9n9lesfbwc",
+    "conceptIndex": 2,
+    "spec": {
+      "kind": "scenario",
+      "title": "Duration, Interest Rate Risk, and the Current Yield Trap",
+      "caption": "Enter a duration consistent with the rules, then change the yield. Estimated price change is approximately -duration x yield change. Current Yield is annual coupon divided by market price; it ignores the gain or loss to par at maturity and is not YTM.",
+      "insight": "Longer maturity and a lower coupon raise duration, and a zero-coupon bond's duration equals its maturity, so it carries the highest rate risk for its maturity. Current Yield ignores capital gain or loss at maturity and must not be confused with YTM.",
+      "params": [
+        { "name": "maturity", "label": "Maturity", "min": 1, "max": 30, "step": 1, "default": 10, "unit": "years" },
+        { "name": "coupon_rate", "label": "Coupon Rate", "min": 0, "max": 12, "step": 0.5, "default": 4, "unit": "%" },
+        { "name": "duration", "label": "Estimated Duration", "min": 0, "max": 30, "step": 0.5, "default": 9, "unit": "years" },
+        { "name": "yield_change", "label": "Yield Change", "min": -2, "max": 2, "step": 0.25, "default": 1, "unit": "% pts" },
+        { "name": "market_price", "label": "Market Price per 100 Par", "min": 10, "max": 200, "step": 1, "default": 95, "unit": "$" }
+      ],
+      "outputs": [
+        { "name": "estimated_price_change", "label": "Estimated Price Change (%)", "formula": "0 - duration * yield_change", "precision": 1, "emphasis": true },
+        { "name": "current_yield", "label": "Current Yield (%)", "formula": "coupon_rate * 100 / market_price", "precision": 2, "emphasis": true },
+        { "name": "maturity_minus_duration", "label": "Maturity Minus Duration (years)", "formula": "maturity - duration", "precision": 1 }
+      ],
+      "scenarios": [
+        { "label": "Zero-coupon: duration = maturity", "description": "No interim interest, all cash flow at maturity, so duration equals the 10-year maturity and a +1 yield change implies about a -10% price change.", "changes": [{ "name": "maturity", "value": 10 }, { "name": "coupon_rate", "value": 0 }, { "name": "duration", "value": 10 }, { "name": "yield_change", "value": 1 }, { "name": "market_price", "value": 70 }] },
+        { "label": "Long maturity, low coupon", "description": "A 20-year low-coupon bond has high duration, so the same +1 yield change implies a large price fall.", "changes": [{ "name": "maturity", "value": 20 }, { "name": "coupon_rate", "value": 2 }, { "name": "duration", "value": 16 }, { "name": "yield_change", "value": 1 }, { "name": "market_price", "value": 85 }] },
+        { "label": "Short maturity, high coupon", "description": "A 3-year high-coupon bond has low duration, so a +1 yield change implies only a small price fall.", "changes": [{ "name": "maturity", "value": 3 }, { "name": "coupon_rate", "value": 8 }, { "name": "duration", "value": 2.5 }, { "name": "yield_change", "value": 1 }, { "name": "market_price", "value": 105 }] }
+      ],
+      "chart": { "sweep": "yield_change", "series": ["estimated_price_change"], "xAxisLabel": "Yield Change (% pts)", "yAxisLabel": "Estimated Price Change (%)", "samples": 17 }
+    }
+  },
+  {
+    "topicId": "cmv0a2bpb005613ikmblt5ybq",
+    "conceptIndex": 0,
+    "spec": {
+      "kind": "formula",
+      "title": "Responsibility Accounting and the Static Budget Illusion",
+      "caption": "Hold the actual variable cost per unit at the standard and raise actual units 20% above plan. The static budget looks unfavourable, but the flexible budget variance is zero: the extra cost was forced by volume, not inefficiency.",
+      "insight": "Managers should only be held accountable for what they can influence. A static budget punishes a production manager for a volume surge they did not choose; flexing to actual volume reveals true efficiency.",
+      "params": [
+        { "name": "planned_units", "label": "Planned Units", "min": 1000, "max": 50000, "step": 1000, "default": 10000, "unit": "units" },
+        { "name": "actual_units", "label": "Actual Units", "min": 0, "max": 50000, "step": 1000, "default": 12000, "unit": "units" },
+        { "name": "std_var_cost", "label": "Standard Variable Cost", "min": 1, "max": 200, "step": 1, "default": 20, "unit": "$/unit" },
+        { "name": "actual_var_cost", "label": "Actual Variable Cost", "min": 1, "max": 200, "step": 1, "default": 20, "unit": "$/unit" }
+      ],
+      "outputs": [
+        { "name": "static_variance_cost", "label": "Static Variance: Actual - Static ($)", "formula": "actual_units * actual_var_cost - planned_units * std_var_cost", "precision": 0, "emphasis": true },
+        { "name": "flexible_variance_cost", "label": "Flexible Variance: Actual - Flexible ($)", "formula": "actual_units * actual_var_cost - actual_units * std_var_cost", "precision": 0, "emphasis": true },
+        { "name": "volume_effect_cost", "label": "Volume Effect: Flexible - Static ($)", "formula": "actual_units * std_var_cost - planned_units * std_var_cost", "precision": 0 }
+      ],
+      "chart": { "sweep": "actual_units", "series": ["static_variance_cost", "flexible_variance_cost", "volume_effect_cost"], "xAxisLabel": "Actual Units", "yAxisLabel": "Variance in Cost ($)", "samples": 24 }
+    }
+  },
+  {
+    "topicId": "cmv0a2bpb005613ikmblt5ybq",
+    "conceptIndex": 1,
+    "spec": {
+      "kind": "scenario",
+      "title": "Static vs. Flexible Budgeting",
+      "caption": "The static budget is set for one planned level at the start of the period; the flexible budget is rebuilt at the end for the actual level. Watch what profit should have been at each actual volume, holding budgeted price, variable cost, and fixed cost constant.",
+      "insight": "Use the static budget for initial planning and strategic targets, and the flexible budget for end-of-period performance evaluation and variance analysis: given actual volume, what should revenues and costs have been?",
+      "params": [
+        { "name": "planned_units", "label": "Planned Units", "min": 1000, "max": 50000, "step": 1000, "default": 10000, "unit": "units" },
+        { "name": "actual_units", "label": "Actual Units", "min": 1000, "max": 50000, "step": 1000, "default": 12000, "unit": "units" },
+        { "name": "budgeted_price", "label": "Budgeted Selling Price", "min": 1, "max": 500, "step": 1, "default": 40, "unit": "$/unit" },
+        { "name": "budgeted_var_cost", "label": "Budgeted Variable Cost", "min": 0, "max": 400, "step": 1, "default": 25, "unit": "$/unit" },
+        { "name": "fixed_costs", "label": "Budgeted Fixed Costs", "min": 0, "max": 1000000, "step": 5000, "default": 100000, "unit": "$" }
+      ],
+      "outputs": [
+        { "name": "static_profit", "label": "Static Budget Profit ($)", "formula": "planned_units * (budgeted_price - budgeted_var_cost) - fixed_costs", "precision": 0, "emphasis": true },
+        { "name": "flexible_profit", "label": "Flexible Budget Profit ($)", "formula": "actual_units * (budgeted_price - budgeted_var_cost) - fixed_costs", "precision": 0, "emphasis": true },
+        { "name": "volume_variance_profit", "label": "Sales Volume Variance - Profit ($)", "formula": "flexible_profit - static_profit", "precision": 0 }
+      ],
+      "scenarios": [
+        { "label": "Volume exactly as planned", "description": "Actual equals planned, so static and flexible budgets coincide and the volume variance is zero.", "changes": [{ "name": "actual_units", "value": 10000 }] },
+        { "label": "Volume surges 20%", "description": "Actual volume is 12,000 against a 10,000 plan. The flexible budget shows the higher profit that should have resulted from that volume.", "changes": [{ "name": "actual_units", "value": 12000 }] },
+        { "label": "Volume falls short", "description": "Actual volume is 8,000. The flexible budget isolates how much of any profit shortfall is pure volume.", "changes": [{ "name": "actual_units", "value": 8000 }] }
+      ],
+      "chart": { "sweep": "actual_units", "series": ["static_profit", "flexible_profit"], "xAxisLabel": "Actual Units", "yAxisLabel": "Profit ($)", "samples": 24 }
+    }
+  }
+]

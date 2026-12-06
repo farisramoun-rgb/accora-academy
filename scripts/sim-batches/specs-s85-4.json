@@ -1,0 +1,98 @@
+[
+  {
+    "topicId": "cmv0a2hag006m13ik6qo2ii8a",
+    "conceptIndex": 3,
+    "spec": {
+      "kind": "formula",
+      "title": "EVA: NOPAT Minus the Full Cost of Capital",
+      "caption": "EVA equals adjusted NOPAT minus WACC times capital employed. Capitalizing R&D (adding it back less current amortization) and adding back goodwill amortization removes GAAP distortions that would otherwise penalize long-term investment.",
+      "insight": "Unlike RI, which uses accounting income and a simple hurdle, EVA uses NOPAT, WACC and adjustments so cutting valuable R&D no longer boosts the metric, and managers are charged for equity capital too.",
+      "params": [
+        { "name": "reported_nopat", "label": "Reported NOPAT", "min": 0, "max": 2000000, "step": 10000, "default": 100000, "unit": "$" },
+        { "name": "capital_employed", "label": "Capital Employed", "min": 10000, "max": 5000000, "step": 10000, "default": 800000, "unit": "$" },
+        { "name": "wacc_pct", "label": "WACC", "min": 0, "max": 30, "step": 0.5, "default": 12, "unit": "%" },
+        { "name": "rd_capitalized", "label": "R&D Capitalized (added back)", "min": 0, "max": 500000, "step": 1000, "default": 50000, "unit": "$" },
+        { "name": "rd_amortization", "label": "Current-Year R&D Amortization", "min": 0, "max": 500000, "step": 1000, "default": 10000, "unit": "$" },
+        { "name": "goodwill_addback", "label": "Goodwill Amortization Added Back", "min": 0, "max": 500000, "step": 1000, "default": 5000, "unit": "$" }
+      ],
+      "outputs": [
+        { "name": "adjusted_nopat", "label": "Adjusted NOPAT", "formula": "reported_nopat + rd_capitalized - rd_amortization + goodwill_addback", "precision": 0 },
+        { "name": "capital_charge", "label": "Capital Charge (WACC x Capital)", "formula": "capital_employed * wacc_pct / 100", "precision": 0 },
+        { "name": "eva", "label": "Economic Value Added", "formula": "adjusted_nopat - capital_charge", "precision": 0, "emphasis": true }
+      ],
+      "chart": { "sweep": "wacc_pct", "series": ["eva"], "xAxisLabel": "WACC (%)", "yAxisLabel": "EVA ($)" }
+    }
+  },
+  {
+    "topicId": "cmv0a2hag006m13ik6qo2ii8a",
+    "conceptIndex": 4,
+    "spec": {
+      "kind": "formula",
+      "title": "Net Book Value Effect: ROI Rises as Assets Age",
+      "caption": "On a net-book-value base the asset denominator shrinks by depreciation each year. With flat operating income, ROI climbs mechanically, while replacing the old asset with a new one at full cost drops ROI sharply.",
+      "insight": "This averaging artifact can make managers refuse to replace fully depreciated inefficient equipment early in their tenure and slash training or maintenance to protect short-term ROI; gross book value, RI or EVA corrects the incentive.",
+      "params": [
+        { "name": "original_cost", "label": "Original Asset Cost", "min": 100000, "max": 2000000, "step": 10000, "default": 500000, "unit": "$" },
+        { "name": "annual_depreciation", "label": "Annual Depreciation", "min": 10000, "max": 100000, "step": 1000, "default": 50000, "unit": "$/year" },
+        { "name": "year", "label": "Year of Asset Life", "min": 1, "max": 9, "step": 1, "default": 5, "unit": "years" },
+        { "name": "operating_income", "label": "Annual Operating Income (flat)", "min": 0, "max": 1000000, "step": 10000, "default": 80000, "unit": "$" },
+        { "name": "replacement_cost", "label": "Replacement Asset Cost", "min": 100000, "max": 2000000, "step": 10000, "default": 500000, "unit": "$" }
+      ],
+      "outputs": [
+        { "name": "nbv", "label": "Net Book Value in Year", "formula": "max(0, original_cost - annual_depreciation * year)", "precision": 0 },
+        { "name": "roi_on_nbv_pct", "label": "ROI on Net Book Value", "formula": "operating_income / max(1, nbv) * 100", "precision": 1, "emphasis": true },
+        { "name": "roi_if_replaced_pct", "label": "ROI if Replaced at Full Cost", "formula": "operating_income / replacement_cost * 100", "precision": 1 }
+      ],
+      "chart": { "sweep": "year", "series": ["roi_on_nbv_pct"], "xAxisLabel": "Year of Asset Life", "yAxisLabel": "ROI on NBV (%)" }
+    }
+  },
+  {
+    "topicId": "cmv0a2hag006m13ik6qo2ii8a",
+    "conceptIndex": 5,
+    "spec": {
+      "kind": "scenario",
+      "title": "Choosing the Metric: ROI Benchmarking vs EVA",
+      "caption": "ROI compares efficiency as a percentage across divisions, while EVA measures absolute dollar wealth creation after charging all capital. Pick a division case to see where the two rankings disagree.",
+      "insight": "Use ROI for benchmarking operational efficiency among similar divisions and EVA for capital allocation and compensation, because EVA correlates directly with shareholder wealth and discourages rejecting positive-value projects.",
+      "params": [
+        { "name": "nopat", "label": "NOPAT", "min": 0, "max": 2000000, "step": 10000, "default": 240000, "unit": "$" },
+        { "name": "capital", "label": "Capital Employed", "min": 10000, "max": 5000000, "step": 10000, "default": 2000000, "unit": "$" },
+        { "name": "wacc_pct", "label": "WACC", "min": 0, "max": 30, "step": 0.5, "default": 12, "unit": "%" }
+      ],
+      "outputs": [
+        { "name": "roi_pct", "label": "ROI", "formula": "nopat / capital * 100", "precision": 1, "emphasis": true },
+        { "name": "capital_charge", "label": "Capital Charge", "formula": "capital * wacc_pct / 100", "precision": 0 },
+        { "name": "eva", "label": "Economic Value Added", "formula": "nopat - capital_charge", "precision": 0, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Large division, modest return", "description": "Big capital base earns 12% on $2,000,000, exactly the WACC, so EVA is zero despite the large profit dollars.", "changes": [{ "name": "nopat", "value": 240000 }, { "name": "capital", "value": 2000000 }] },
+        { "label": "Small but highly efficient", "description": "A small division earns 20% on only $200,000: ROI looks excellent, though absolute EVA is modest.", "changes": [{ "name": "nopat", "value": 40000 }, { "name": "capital", "value": 200000 }] },
+        { "label": "Profitable but value-destroying", "description": "NOPAT is positive yet below the 12% capital charge, so the division destroys shareholder value.", "changes": [{ "name": "nopat", "value": 100000 }, { "name": "capital", "value": 2000000 }] }
+      ],
+      "chart": { "sweep": "capital", "series": ["eva"], "xAxisLabel": "Capital Employed ($)", "yAxisLabel": "EVA ($)" }
+    }
+  },
+  {
+    "topicId": "cmw9m44p500pqxj9n49aqyiup",
+    "conceptIndex": 0,
+    "spec": {
+      "kind": "formula",
+      "title": "Sharpe, Treynor and Jensen's Alpha",
+      "caption": "Sharpe divides excess return by total risk (standard deviation), Treynor divides it by systematic risk (beta), and Jensen's alpha is actual return minus the CAPM-expected return given beta. Move the fund return, volatility and beta to compare all three.",
+      "insight": "Use Sharpe when the fund is the investor's entire portfolio (total risk), Treynor when it joins a diversified portfolio (systematic risk only), and read alpha directly: positive means the manager added value, negative means value was destroyed.",
+      "params": [
+        { "name": "fund_return_pct", "label": "Fund Return", "min": -20, "max": 40, "step": 0.5, "default": 12, "unit": "%" },
+        { "name": "risk_free_pct", "label": "Risk-Free Rate", "min": 0, "max": 15, "step": 0.25, "default": 3, "unit": "%" },
+        { "name": "std_dev_pct", "label": "Fund Standard Deviation", "min": 1, "max": 50, "step": 1, "default": 10, "unit": "%" },
+        { "name": "beta", "label": "Fund Beta", "min": 0.1, "max": 3, "step": 0.1, "default": 1.2, "unit": "beta" },
+        { "name": "market_return_pct", "label": "Market Return", "min": -20, "max": 40, "step": 0.5, "default": 10, "unit": "%" }
+      ],
+      "outputs": [
+        { "name": "sharpe_ratio", "label": "Sharpe Ratio (total risk)", "formula": "(fund_return_pct - risk_free_pct) / std_dev_pct", "precision": 2, "emphasis": true },
+        { "name": "treynor_ratio", "label": "Treynor Ratio (systematic risk)", "formula": "(fund_return_pct - risk_free_pct) / beta", "precision": 2 },
+        { "name": "jensen_alpha_pct", "label": "Jensen's Alpha (vs CAPM)", "formula": "fund_return_pct - (risk_free_pct + beta * (market_return_pct - risk_free_pct))", "precision": 2, "emphasis": true }
+      ],
+      "chart": { "sweep": "std_dev_pct", "series": ["sharpe_ratio"], "xAxisLabel": "Standard Deviation (%)", "yAxisLabel": "Sharpe Ratio" }
+    }
+  }
+]

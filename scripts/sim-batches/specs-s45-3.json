@@ -1,0 +1,131 @@
+[
+  {
+    "topicId": "cmw9m46p400qaxj9nrkn60wqy",
+    "conceptIndex": 3,
+    "spec": {
+      "kind": "scenario",
+      "title": "Documentation & the Paper Trail",
+      "caption": "Score each element of the written record: concerns put in writing, copies kept, dates/times/participants logged, and actions and responses recorded. The weighted score is the paper trail's strength as evidence and retaliation protection.",
+      "insight": "A verbal-only discussion leaves no record — the supervisor can later deny it happened — while written documentation both evidences the concern and proves good-faith use of the prescribed process.",
+      "params": [
+        { "name": "written_concern", "label": "Concern in Writing (0-100)", "min": 0, "max": 100, "step": 5, "default": 90 },
+        { "name": "copies_kept", "label": "Copies of Communications Kept (0-100)", "min": 0, "max": 100, "step": 5, "default": 80 },
+        { "name": "dates_participants", "label": "Dates, Times & Participants Logged (0-100)", "min": 0, "max": 100, "step": 5, "default": 70 },
+        { "name": "actions_responses", "label": "Actions & Responses Logged (0-100)", "min": 0, "max": 100, "step": 5, "default": 70 }
+      ],
+      "outputs": [
+        { "name": "paper_trail_strength", "label": "Paper Trail Strength (0-100)", "formula": "written_concern * 0.4 + copies_kept * 0.2 + dates_participants * 0.2 + actions_responses * 0.2", "precision": 0, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Verbal only (the trap)", "description": "The concern was raised verbally but never written down; the supervisor later denies the conversation occurred and there is no evidence.", "changes": [{ "name": "written_concern", "value": 0 }, { "name": "copies_kept", "value": 0 }, { "name": "dates_participants", "value": 10 }, { "name": "actions_responses", "value": 0 }] },
+        { "label": "Full written record", "description": "Email memo sent, copies kept, dates and participants logged, and every response documented — evidence and protection both strong.", "changes": [{ "name": "written_concern", "value": 100 }, { "name": "copies_kept", "value": 95 }, { "name": "dates_participants", "value": 95 }, { "name": "actions_responses", "value": 90 }] },
+        { "label": "Partial record", "description": "An email exists but no copies were retained and meetings were never logged, leaving gaps if the issue escalates.", "changes": [{ "name": "written_concern", "value": 70 }, { "name": "copies_kept", "value": 20 }, { "name": "dates_participants", "value": 10 }, { "name": "actions_responses", "value": 30 }] }
+      ],
+      "chart": { "sweep": "written_concern", "series": ["paper_trail_strength"], "xAxisLabel": "Concern in Writing (0-100)", "yAxisLabel": "Paper Trail Strength" }
+    }
+  },
+  {
+    "topicId": "cmw9m46p400qaxj9nrkn60wqy",
+    "conceptIndex": 4,
+    "spec": {
+      "kind": "scenario",
+      "title": "Managerial Levers for an Ethical Culture",
+      "caption": "Combine tone at the top, multiple safe reporting channels, and regular ethics training — and subtract fear of retaliation — to estimate employees' willingness to report concerns.",
+      "insight": "Strong culture is built, not declared: senior behavior sets the tone, formal channels such as anonymous hotlines and direct Audit Committee access make reporting safe, and training keeps expectations understood.",
+      "params": [
+        { "name": "tone_at_top", "label": "Tone at the Top (0-100)", "min": 0, "max": 100, "step": 5, "default": 70 },
+        { "name": "reporting_channels", "label": "Reporting Channels Strength (0-100)", "min": 0, "max": 100, "step": 5, "default": 65 },
+        { "name": "ethics_training", "label": "Ethics Training (0-100)", "min": 0, "max": 100, "step": 5, "default": 60 },
+        { "name": "retaliation_fear", "label": "Fear of Retaliation (0-100)", "min": 0, "max": 100, "step": 5, "default": 30 }
+      ],
+      "outputs": [
+        { "name": "willingness_to_report", "label": "Willingness to Report (0-100)", "formula": "tone_at_top * 0.3 + reporting_channels * 0.3 + ethics_training * 0.2 + (100 - retaliation_fear) * 0.2", "precision": 0, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Strong ethical culture", "description": "Leadership models ethics, multiple channels (including anonymous hotline and direct Audit Committee reporting) exist, training is regular, and retaliation fear is low.", "changes": [{ "name": "tone_at_top", "value": 90 }, { "name": "reporting_channels", "value": 90 }, { "name": "ethics_training", "value": 85 }, { "name": "retaliation_fear", "value": 10 }] },
+        { "label": "Weak tone at the top", "description": "The CEO or CFO engages in unethical conduct, signaling that ethics are optional no matter what the policies say.", "changes": [{ "name": "tone_at_top", "value": 15 }, { "name": "reporting_channels", "value": 50 }, { "name": "ethics_training", "value": 50 }, { "name": "retaliation_fear", "value": 85 }] },
+        { "label": "Training without safety", "description": "Annual training is delivered but employees fear retaliation and channels are a single mailbox to the boss — knowledge without safety does not produce reporting.", "changes": [{ "name": "tone_at_top", "value": 40 }, { "name": "reporting_channels", "value": 20 }, { "name": "ethics_training", "value": 90 }, { "name": "retaliation_fear", "value": 90 }] }
+      ],
+      "chart": { "sweep": "tone_at_top", "series": ["willingness_to_report"], "xAxisLabel": "Tone at the Top (0-100)", "yAxisLabel": "Willingness to Report" }
+    }
+  },
+  {
+    "topicId": "cmw9m45be00pwxj9nek7b0irv",
+    "conceptIndex": 0,
+    "spec": {
+      "kind": "scenario",
+      "title": "Prudent Investor Rule: Fit, Not Isolation",
+      "caption": "An illustrative fit score (100 = stock volatility perfectly matches capacity): capacity blends risk tolerance with investment horizon, and fit is judged against the whole portfolio and the client's objectives.",
+      "insight": "A fiduciary owes loyalty and prudence, and under the Prudent Investor Rule no investment is judged in isolation — a volatile stock imprudent for a retiree's living expenses can be prudent for a 50-year endowment.",
+      "params": [
+        { "name": "time_horizon", "label": "Investment Horizon", "min": 1, "max": 50, "step": 1, "default": 30, "unit": "years" },
+        { "name": "risk_tolerance", "label": "Risk Tolerance (0-100)", "min": 0, "max": 100, "step": 5, "default": 60 },
+        { "name": "stock_volatility", "label": "Stock Volatility (0-100)", "min": 0, "max": 100, "step": 5, "default": 70 }
+      ],
+      "outputs": [
+        { "name": "investor_capacity", "label": "Investor Risk Capacity (illustrative)", "formula": "risk_tolerance * 0.6 + time_horizon * 0.8", "precision": 0 },
+        { "name": "prudence_fit", "label": "Prudence Fit Score (100 = perfect fit)", "formula": "100 - abs(stock_volatility - (risk_tolerance * 0.6 + time_horizon * 0.8))", "precision": 0, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Retiree, volatile tech stock", "description": "Short horizon and low risk tolerance for living-expense money: the same volatile stock scores as an imprudent fit.", "changes": [{ "name": "time_horizon", "value": 3 }, { "name": "risk_tolerance", "value": 20 }, { "name": "stock_volatility", "value": 85 }] },
+        { "label": "University endowment", "description": "A 50-year horizon and higher risk tolerance make the identical volatile stock a prudent portfolio fit.", "changes": [{ "name": "time_horizon", "value": 50 }, { "name": "risk_tolerance", "value": 65 }, { "name": "stock_volatility", "value": 85 }] },
+        { "label": "Balanced investor", "description": "Moderate horizon and tolerance matched to a moderately volatile holding produce a high fit score.", "changes": [{ "name": "time_horizon", "value": 15 }, { "name": "risk_tolerance", "value": 50 }, { "name": "stock_volatility", "value": 45 }] }
+      ],
+      "chart": { "sweep": "stock_volatility", "series": ["prudence_fit"], "xAxisLabel": "Stock Volatility (0-100)", "yAxisLabel": "Prudence Fit Score" }
+    }
+  },
+  {
+    "topicId": "cmw9m45be00pwxj9nek7b0irv",
+    "conceptIndex": 1,
+    "spec": {
+      "kind": "scenario",
+      "title": "Insider Trading & MNPI: Material x Non-Public",
+      "caption": "MNPI strength = materiality scaled by how non-public the information is. Note the traps: an outsider who misappropriates confidential information is guilty, and fully public information (even in an obscure 500-page SEC filing) is not MNPI at all.",
+      "insight": "Trading on material non-public information is insider trading whether you are an employee, a misappropriating outsider, a tipper, or a tippee — but once information is publicly filed, trading on it is legal.",
+      "params": [
+        { "name": "materiality", "label": "Materiality (0-100)", "min": 0, "max": 100, "step": 5, "default": 85 },
+        { "name": "publicness", "label": "How Public the Information Is (0-100)", "min": 0, "max": 100, "step": 5, "default": 10 }
+      ],
+      "outputs": [
+        { "name": "mnpi_strength", "label": "MNPI Strength (0-100)", "formula": "materiality * (100 - publicness) / 100", "precision": 0, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Leaked merger news", "description": "An upcoming merger a reasonable investor would weigh heavily, not yet disseminated: classic MNPI, and trading or tipping on it is illegal.", "changes": [{ "name": "materiality", "value": 95 }, { "name": "publicness", "value": 0 }] },
+        { "label": "Buried in a public SEC filing", "description": "Material but published online in SEC filings yesterday: it is public even if 99% have not read it, so trading on it is legal.", "changes": [{ "name": "materiality", "value": 90 }, { "name": "publicness", "value": 100 }] },
+        { "label": "Misappropriated by outsider", "description": "A consultant or lawyer steals a client's confidential merger information and trades: under misappropriation theory, non-employment is no defense.", "changes": [{ "name": "materiality", "value": 90 }, { "name": "publicness", "value": 5 }] },
+        { "label": "Immaterial public rumor", "description": "Trivial and already public: no reasonable investor would rely on it, so there is no MNPI exposure.", "changes": [{ "name": "materiality", "value": 10 }, { "name": "publicness", "value": 90 }] }
+      ],
+      "chart": { "sweep": "publicness", "series": ["mnpi_strength"], "xAxisLabel": "How Public the Information Is (0-100)", "yAxisLabel": "MNPI Strength" }
+    }
+  },
+  {
+    "topicId": "cmw9m45be00pwxj9nek7b0irv",
+    "conceptIndex": 2,
+    "spec": {
+      "kind": "scenario",
+      "title": "Portfolio Violations: Front-Running, Churning & Soft Dollars",
+      "caption": "Quantify the three abuses: profit from trading ahead of a client order, excess commissions from churning, and soft-dollar spending that does not benefit the client. Ethical soft dollars pay only for research that helps the client.",
+      "insight": "Each violation breaches loyalty: client money must benefit the client — front-running steals the price move, churning manufactures commissions, and soft dollars spent on rent or travel are the client's funds misused.",
+      "params": [
+        { "name": "personal_trade", "label": "Personal Trade Ahead of Client Order", "min": 10000, "max": 1000000, "step": 5000, "default": 100000, "unit": "$" },
+        { "name": "price_move_pct", "label": "Expected Price Move on Client Order", "min": 0, "max": 10, "step": 0.25, "default": 2, "unit": "%" },
+        { "name": "excess_trades", "label": "Excess Trades per Year (Churning)", "min": 0, "max": 500, "step": 10, "default": 200, "unit": "trades" },
+        { "name": "commission_per_trade", "label": "Commission per Trade", "min": 5, "max": 100, "step": 1, "default": 50, "unit": "$" },
+        { "name": "soft_dollar_spend", "label": "Soft-Dollar Spending", "min": 10000, "max": 500000, "step": 5000, "default": 100000, "unit": "$" },
+        { "name": "client_benefit_pct", "label": "Share Benefiting the Client", "min": 0, "max": 100, "step": 5, "default": 80, "unit": "%" }
+      ],
+      "outputs": [
+        { "name": "front_running_profit", "label": "Front-Running Profit (abusive)", "formula": "personal_trade * price_move_pct / 100", "precision": 0, "emphasis": true },
+        { "name": "excess_commissions", "label": "Excess Commissions From Churning", "formula": "excess_trades * commission_per_trade", "precision": 0 },
+        { "name": "non_client_soft_dollars", "label": "Soft Dollars Not Benefiting Client", "formula": "soft_dollar_spend * (100 - client_benefit_pct) / 100", "precision": 0 }
+      ],
+      "scenarios": [
+        { "label": "Front-running", "description": "Manager buys ahead of a massive client order that will move the price, then profits from the jump the client creates.", "changes": [{ "name": "personal_trade", "value": 250000 }, { "name": "price_move_pct", "value": 4 }] },
+        { "label": "Churning", "description": "Excessive trading solely to generate commissions for the broker, at the client's expense.", "changes": [{ "name": "excess_trades", "value": 400 }, { "name": "commission_per_trade", "value": 75 }] },
+        { "label": "Ethical soft dollars", "description": "Commissions pay for equity research that improves decisions for the client: client-benefit share near 100%.", "changes": [{ "name": "client_benefit_pct", "value": 100 }] },
+        { "label": "Unethical soft dollars", "description": "Client commissions pay the manager's office rent or luxury travel: almost none of the spending benefits the client.", "changes": [{ "name": "client_benefit_pct", "value": 0 }] }
+      ],
+      "chart": { "sweep": "price_move_pct", "series": ["front_running_profit"], "xAxisLabel": "Expected Price Move (%)", "yAxisLabel": "Front-Running Profit ($)" }
+    }
+  }
+]

@@ -1,0 +1,82 @@
+[
+  {
+    "topicId": "cmw9m3b2k00i4xj9nvlmc3ubb",
+    "conceptIndex": 0,
+    "spec": {
+      "kind": "scenario",
+      "title": "Three Dividend Theories on $100 of Earnings",
+      "caption": "The same $100 of earnings reaches shareholders very differently depending on payout policy and each investor's tax rates.",
+      "insight": "Modigliani-Miller says payout is irrelevant in a perfect world. Bird-in-the-hand says certain dividends beat uncertain gains, lowering the cost of equity. Tax preference says investors favor low payouts because gains are taxed lighter and later. Clienteles form around whichever policy suits them — and changing policy disrupts them.",
+      "params": [
+        { "name": "payout_pct", "label": "Dividend Payout Ratio", "min": 0, "max": 100, "step": 5, "default": 40, "unit": "%", "description": "Share of the $100 paid out as dividends." },
+        { "name": "div_tax_pct", "label": "Dividend Tax Rate", "min": 0, "max": 50, "step": 1, "default": 30, "unit": "%" },
+        { "name": "cg_tax_pct", "label": "Capital Gains Tax Rate", "min": 0, "max": 50, "step": 1, "default": 15, "unit": "%" }
+      ],
+      "outputs": [
+        { "name": "cash_after_tax", "label": "After-Tax Cash Dividend", "formula": "100 * payout_pct / 100 * (1 - div_tax_pct / 100)", "precision": 1, "emphasis": true },
+        { "name": "retained_in_firm", "label": "Retained in the Firm", "formula": "100 * (1 - payout_pct / 100)", "precision": 1 }
+      ],
+      "scenarios": [
+        { "label": "MM irrelevance", "description": "Equal tax rates: a $40 dividend nets $32 after 20% tax and $60 stays invested — total wealth is policy-neutral.", "changes": [{ "name": "payout_pct", "value": 40 }, { "name": "div_tax_pct", "value": 20 }, { "name": "cg_tax_pct", "value": 20 }] },
+        { "label": "Bird-in-the-hand retiree", "description": "Low dividend tax, high payout: certain cash is worth more than deferred gains.", "changes": [{ "name": "payout_pct", "value": 80 }, { "name": "div_tax_pct", "value": 15 }, { "name": "cg_tax_pct", "value": 15 }] },
+        { "label": "Tax-sensitive clientele", "description": "High dividend tax vs light gains tax: retain almost everything and let value compound.", "changes": [{ "name": "payout_pct", "value": 10 }, { "name": "div_tax_pct", "value": 37 }, { "name": "cg_tax_pct", "value": 15 }] }
+      ],
+      "chart": { "sweep": "payout_pct", "series": ["cash_after_tax", "retained_in_firm"], "xAxisLabel": "Payout Ratio (% of $100)", "yAxisLabel": "Dollars per $100", "samples": 20 }
+    }
+  },
+  {
+    "topicId": "cmw9m3b2k00i4xj9nvlmc3ubb",
+    "conceptIndex": 1,
+    "spec": {
+      "kind": "formula",
+      "title": "Stock Dividends: Small at Market, Large at Par",
+      "caption": "The retained-earnings charge for a stock dividend depends entirely on whether it is under or over the ~25% line.",
+      "insight": "A small stock dividend (<20–25%) capitalizes retained earnings at market value; a large one (>25%) uses par value only. The percentage check is the whole ballgame — using market value on a 30% dividend is the classic fatal error. Cash dividends cut equity and the price falls by the dividend on the ex-date; splits change nothing but share count and par.",
+      "params": [
+        { "name": "shares_outstanding", "label": "Shares Outstanding", "min": 10000, "max": 10000000, "step": 10000, "default": 1000000, "unit": "shares" },
+        { "name": "dividend_pct", "label": "Stock Dividend Size", "min": 1, "max": 100, "step": 1, "default": 10, "unit": "%", "description": "New shares as % of outstanding (<25% small, >25% large)." },
+        { "name": "market_price", "label": "Market Price per Share", "min": 1, "max": 500, "step": 0.5, "default": 50, "unit": "$" },
+        { "name": "par_value", "label": "Par Value per Share", "min": 0.1, "max": 20, "step": 0.1, "default": 1, "unit": "$" }
+      ],
+      "outputs": [
+        { "name": "new_shares", "label": "New Shares Issued", "formula": "shares_outstanding * dividend_pct / 100", "precision": 0 },
+        { "name": "re_at_market", "label": "RE Charge if Small (Market)", "formula": "shares_outstanding * dividend_pct / 100 * market_price", "precision": 0, "emphasis": true },
+        { "name": "re_at_par", "label": "RE Charge if Large (Par)", "formula": "shares_outstanding * dividend_pct / 100 * par_value", "precision": 0, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "10% small dividend", "description": "Under 25%: retained earnings drops by 100,000 shares x $50 market = $5,000,000.", "changes": [{ "name": "dividend_pct", "value": 10 }, { "name": "market_price", "value": 50 }, { "name": "par_value", "value": 1 }] },
+        { "label": "30% large dividend", "description": "Over 25%: retained earnings drops by only 300,000 x $1 par = $300,000, no APIC.", "changes": [{ "name": "dividend_pct", "value": 30 }] },
+        { "label": "2-for-1 split (memo only)", "description": "100% more shares at half par — but no journal entry and equity is unchanged.", "changes": [{ "name": "dividend_pct", "value": 100 }, { "name": "par_value", "value": 0.5 }] }
+      ],
+      "chart": { "sweep": "dividend_pct", "series": ["re_at_market", "re_at_par"], "xAxisLabel": "Stock Dividend Size (%)", "yAxisLabel": "Retained Earnings Charge ($)", "samples": 25 }
+    }
+  },
+  {
+    "topicId": "cmw9m3b2k00i4xj9nvlmc3ubb",
+    "conceptIndex": 2,
+    "spec": {
+      "kind": "scenario",
+      "title": "Signaling, Stickiness, and Buybacks vs Dividends",
+      "caption": "Compare a sticky cash dividend with flexible buybacks — and watch buybacks offset option dilution and lift EPS.",
+      "insight": "Raising a dividend signals confidence; cutting one signals distress and the price crashes. Buybacks are flexible, can signal undervaluation, and offset dilution from employee options — which is why firms pair them with option programs.",
+      "params": [
+        { "name": "shares_outstanding", "label": "Shares Outstanding", "min": 100000, "max": 10000000, "step": 10000, "default": 1000000, "unit": "shares" },
+        { "name": "options_exercised", "label": "New Shares from Options", "min": 0, "max": 500000, "step": 5000, "default": 50000, "unit": "shares" },
+        { "name": "buyback_shares", "label": "Shares Repurchased", "min": 0, "max": 400000, "step": 5000, "default": 60000, "unit": "shares" },
+        { "name": "dividend_per_share", "label": "Cash Dividend per Share", "min": 0, "max": 20, "step": 0.25, "default": 2, "unit": "$" },
+        { "name": "net_income", "label": "Net Income", "min": 100000, "max": 100000000, "step": 100000, "default": 10000000, "unit": "$" }
+      ],
+      "outputs": [
+        { "name": "dividend_cost", "label": "Total Cash Dividend Cost", "formula": "shares_outstanding * dividend_per_share", "precision": 0 },
+        { "name": "shares_after", "label": "Shares After Buyback & Options", "formula": "shares_outstanding - buyback_shares + options_exercised", "precision": 0, "emphasis": true },
+        { "name": "eps_after", "label": "EPS After", "formula": "net_income / max(1, shares_outstanding - buyback_shares + options_exercised)", "precision": 2, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Sticky dividend only", "description": "$2/share dividend costs $2M every year and sets an expectation the market punishes you for breaking.", "changes": [{ "name": "buyback_shares", "value": 0 }, { "name": "options_exercised", "value": 50000 }] },
+        { "label": "Offset the dilution", "description": "Repurchase exactly the 50,000 option shares: share count and EPS hold steady.", "changes": [{ "name": "buyback_shares", "value": 50000 }] },
+        { "label": "Aggressive buyback", "description": "Retire 200,000 shares: EPS rises mechanically — a signal management sees value.", "changes": [{ "name": "buyback_shares", "value": 200000 }] }
+      ],
+      "chart": { "sweep": "buyback_shares", "series": ["eps_after"], "xAxisLabel": "Shares Repurchased", "yAxisLabel": "EPS ($)", "samples": 40 }
+    }
+  }
+]

@@ -1,0 +1,82 @@
+[
+  {
+    "topicId": "cmw9m3qbv00lyxj9n8v1qgdqa",
+    "conceptIndex": 2,
+    "spec": {
+      "kind": "formula",
+      "title": "R Squared: Explained Share Is r Squared, Not r",
+      "caption": "r = 0.90 explains 81% — the 90% answer is the trap. 'Proportion explained' always means R².",
+      "insight": "R² = Explained Variation / Total Variation = 1 − Unexplained/Total, ranging 0 to 1. R² = 0.85 means X explains 85% of Y's variation; 15% is other factors/noise. And R² = r² exactly — square first, then interpret.",
+      "params": [
+        { "name": "total_variation", "label": "Total Variation (SST)", "min": 100, "max": 100000, "step": 10, "default": 1000, "unit": "units" },
+        { "name": "explained_variation", "label": "Explained Variation (SSR)", "min": 0, "max": 100000, "step": 10, "default": 850, "unit": "units" },
+        { "name": "r_input", "label": "Correlation r (for the trap)", "min": -1, "max": 1, "step": 0.05, "default": 0.9, "unit": "r" }
+      ],
+      "outputs": [
+        { "name": "r_squared", "label": "R Squared (Explained Share)", "formula": "explained_variation / max(1, total_variation)", "precision": 2, "emphasis": true },
+        { "name": "unexplained_pct", "label": "Unexplained Share (%)", "formula": "100 - explained_variation / max(1, total_variation) * 100", "precision": 1 },
+        { "name": "r_squared_from_r", "label": "rÂ² from Given r (Trap Check)", "formula": "r_input * r_input", "precision": 2, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Textbook 0.85", "description": "850 of 1,000 explained: R² = 0.85, 15% left to noise and other drivers.", "changes": [{ "name": "explained_variation", "value": 850 }, { "name": "total_variation", "value": 1000 }] },
+        { "label": "The r = 0.90 trap", "description": "r of 0.90 squares to 0.81 — 81% explained, never 90%.", "changes": [{ "name": "r_input", "value": 0.9 }] },
+        { "label": "Weak model", "description": "Only 200 of 1,000 explained: forecasts carry heavy uncertainty.", "changes": [{ "name": "explained_variation", "value": 200 }] }
+      ],
+      "chart": { "sweep": "explained_variation", "series": ["r_squared"], "xAxisLabel": "Explained Variation", "yAxisLabel": "R Squared", "samples": 40 }
+    }
+  },
+  {
+    "topicId": "cmw9m3qbv00lyxj9n8v1qgdqa",
+    "conceptIndex": 3,
+    "spec": {
+      "kind": "scenario",
+      "title": "Four Assumptions: Break One, Doubt the Output",
+      "caption": "Linearity, independence, homoscedasticity, normality — each violation has a signature consequence (illustrative severities).",
+      "insight": "Nonlinearity: systematic over/under-prediction at extremes. Dependence: autocorrelation inflates apparent significance. Heteroscedasticity: standard errors unreliable. Non-normal residuals: intervals and tests unreliable. Know the table cold.",
+      "params": [
+        { "name": "linearity_violation", "label": "Linearity Violation Severity", "min": 0, "max": 100, "step": 5, "default": 20, "description": "Illustrative diagnostic score." },
+        { "name": "independence_violation", "label": "Independence Violation Severity", "min": 0, "max": 100, "step": 5, "default": 10, "description": "Illustrative diagnostic score." },
+        { "name": "heteroscedasticity", "label": "Heteroscedasticity Severity", "min": 0, "max": 100, "step": 5, "default": 30, "description": "Illustrative diagnostic score." },
+        { "name": "nonnormality", "label": "Residual Non-Normality Severity", "min": 0, "max": 100, "step": 5, "default": 15, "description": "Illustrative diagnostic score." }
+      ],
+      "outputs": [
+        { "name": "validity_index", "label": "Model Validity Index (Illustrative)", "formula": "100 - (linearity_violation + independence_violation + heteroscedasticity + nonnormality) / 4", "precision": 1, "emphasis": true },
+        { "name": "worst_violation", "label": "Worst Violation Severity", "formula": "max(linearity_violation, independence_violation, heteroscedasticity, nonnormality)", "precision": 0, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Clean model", "description": "All diagnostics mild: validity holds, predictions usable.", "changes": [{ "name": "linearity_violation", "value": 10 }, { "name": "independence_violation", "value": 5 }, { "name": "heteroscedasticity", "value": 10 }, { "name": "nonnormality", "value": 10 }] },
+        { "label": "Fan-shaped residuals", "description": "Variance explodes with X: standard errors can't be trusted.", "changes": [{ "name": "heteroscedasticity", "value": 85 }] },
+        { "label": "Autocorrelated time series", "description": "Observations depend on each other: significance is inflated illusion.", "changes": [{ "name": "independence_violation", "value": 80 }] }
+      ],
+      "chart": { "sweep": "heteroscedasticity", "series": ["validity_index"], "xAxisLabel": "Heteroscedasticity Severity", "yAxisLabel": "Validity Index (Illustrative)", "samples": 21 }
+    }
+  },
+  {
+    "topicId": "cmw9m3qbv00lyxj9n8v1qgdqa",
+    "conceptIndex": 4,
+    "spec": {
+      "kind": "formula",
+      "title": "Multiple Regression: Hold Others Constant",
+      "caption": "Each b is the effect of its X with all others fixed — and multicollinearity muddies attribution.",
+      "insight": "Y = a + b1X1 + b2X2 + ... : multiple drivers at once. Prefer Adjusted R² over R² because it penalizes irrelevant predictors. When predictors correlate highly (multicollinearity), individual coefficients become unstable even if the model predicts well.",
+      "params": [
+        { "name": "intercept_a", "label": "Intercept a", "min": 0, "max": 1000000, "step": 1000, "default": 20000, "unit": "$" },
+        { "name": "b1", "label": "Coefficient b1 (per unit X1)", "min": -1000, "max": 1000, "step": 0.25, "default": 5, "unit": "$" },
+        { "name": "x1", "label": "X1 Value (e.g., ad spend)", "min": 0, "max": 1000000, "step": 500, "default": 10000, "unit": "units" },
+        { "name": "b2", "label": "Coefficient b2 (per unit X2)", "min": -1000, "max": 1000, "step": 0.25, "default": 2, "unit": "$" },
+        { "name": "x2", "label": "X2 Value (e.g., economy index)", "min": 0, "max": 1000000, "step": 500, "default": 5000, "unit": "units" }
+      ],
+      "outputs": [
+        { "name": "predicted_y", "label": "Predicted Y (a + b1X1 + b2X2)", "formula": "intercept_a + b1 * x1 + b2 * x2", "precision": 0, "emphasis": true },
+        { "name": "contribution_x1", "label": "Contribution of X1", "formula": "b1 * x1", "precision": 0 },
+        { "name": "contribution_x2", "label": "Contribution of X2", "formula": "b2 * x2", "precision": 0 }
+      ],
+      "scenarios": [
+        { "label": "Base drivers", "description": "$20k + $50k ads + $10k economy = $80k predicted Y.", "changes": [{ "name": "x1", "value": 10000 }, { "name": "x2", "value": 5000 }] },
+        { "label": "Advertising surge", "description": "Double X1 to 20,000: predicted Y jumps to $130k, holding X2 constant.", "changes": [{ "name": "x1", "value": 20000 }] },
+        { "label": "Economy stalls", "description": "X2 to zero: Y falls to $70k — each driver priced separately.", "changes": [{ "name": "x2", "value": 0 }] }
+      ],
+      "chart": { "sweep": "x1", "series": ["predicted_y"], "xAxisLabel": "X1 Value", "yAxisLabel": "Predicted Y ($)", "samples": 40 }
+    }
+  }
+]

@@ -1,0 +1,165 @@
+[
+  {
+    "topicId": "cmv0a341i00ce13ikceuxioow",
+    "conceptIndex": 3,
+    "spec": {
+      "kind": "scenario",
+      "title": "Data Governance in M&A - The Cost of Merging Messy Databases",
+      "caption": "Set the acquired customer base, duplicate and missing-field rates, and cleanup throughput. Dirty records drive integration cost and delay.",
+      "insight": "Without governance, an acquisition merges two messy databases into one larger mess, raising cleanup cost, slowing analytics readiness, and increasing privacy-compliance exposure.",
+      "params": [
+        { "name": "customer_records", "label": "Acquired Customer Records", "min": 1000, "max": 5000000, "step": 1000, "default": 100000, "unit": "records" },
+        { "name": "duplicate_rate", "label": "Duplicate Rate", "min": 0, "max": 50, "step": 1, "default": 12, "unit": "%" },
+        { "name": "missing_field_rate", "label": "Missing Required Field Rate", "min": 0, "max": 50, "step": 1, "default": 8, "unit": "%" },
+        { "name": "cleanup_cost_per_record", "label": "Cleanup Cost per Dirty Record", "min": 1, "max": 500, "step": 1, "default": 40, "unit": "$" },
+        { "name": "cleanup_records_per_day", "label": "Cleanup Throughput", "min": 100, "max": 100000, "step": 100, "default": 2000, "unit": "records/day" }
+      ],
+      "outputs": [
+        { "name": "dirty_records", "label": "Records Needing Cleanup", "formula": "customer_records * min(100, duplicate_rate + missing_field_rate) / 100", "precision": 0, "emphasis": true },
+        { "name": "cleanup_cost", "label": "Estimated Cleanup Cost", "formula": "customer_records * min(100, duplicate_rate + missing_field_rate) / 100 * cleanup_cost_per_record", "precision": 0, "emphasis": true },
+        { "name": "cleanup_days", "label": "Cleanup Duration", "formula": "customer_records * min(100, duplicate_rate + missing_field_rate) / 100 / max(1, cleanup_records_per_day)", "precision": 0 }
+      ],
+      "scenarios": [
+        { "label": "Clean acquisition target", "description": "The target has governed master data with few duplicates and complete fields, so integration is quick and analytics can start immediately.", "changes": [{ "name": "customer_records", "value": 50000 }, { "name": "duplicate_rate", "value": 2 }, { "name": "missing_field_rate", "value": 3 }, { "name": "cleanup_cost_per_record", "value": 30 }] },
+        { "label": "Messy acquisition target", "description": "Duplicate customer records and missing region codes require manual reconciliation before the combined reporting package can be trusted.", "changes": [{ "name": "customer_records", "value": 400000 }, { "name": "duplicate_rate", "value": 25 }, { "name": "missing_field_rate", "value": 18 }, { "name": "cleanup_cost_per_record", "value": 60 }] },
+        { "label": "Post-merger duplicate systems", "description": "Both companies keep separate CRM and ERP instances with different definitions, so the merged entity operates two versions of the truth.", "changes": [{ "name": "customer_records", "value": 800000 }, { "name": "duplicate_rate", "value": 35 }, { "name": "missing_field_rate", "value": 10 }, { "name": "cleanup_cost_per_record", "value": 75 }, { "name": "cleanup_records_per_day", "value": 1500 }] }
+      ],
+      "chart": { "sweep": "duplicate_rate", "series": ["dirty_records", "cleanup_cost"], "xAxisLabel": "Duplicate Rate (%)", "yAxisLabel": "Records / Cost", "samples": 20 }
+    }
+  },
+  {
+    "topicId": "cmv0a341i00ce13ikceuxioow",
+    "conceptIndex": 4,
+    "spec": {
+      "kind": "scenario",
+      "title": "When Missing Regional Codes Make a Financial Model Useless",
+      "caption": "Show how completeness and regional coverage shrink the revenue a model can actually explain, and how much model cost lands on each covered revenue dollar.",
+      "insight": "A model can be mathematically perfect yet useless if the underlying data is missing key regional codes; coverage, not model sophistication, determines how much of the business the analysis can support.",
+      "params": [
+        { "name": "revenue_analyzed", "label": "Revenue in Scope", "min": 1000000, "max": 1000000000, "step": 1000000, "default": 200000000, "unit": "$" },
+        { "name": "completeness_pct", "label": "Record Completeness", "min": 0, "max": 100, "step": 5, "default": 80, "unit": "%" },
+        { "name": "regional_coverage_pct", "label": "Regional Code Coverage", "min": 0, "max": 100, "step": 5, "default": 70, "unit": "%" },
+        { "name": "model_cost", "label": "Model Development Cost", "min": 10000, "max": 5000000, "step": 10000, "default": 400000, "unit": "$" }
+      ],
+      "outputs": [
+        { "name": "covered_revenue", "label": "Revenue the Model Can Explain", "formula": "revenue_analyzed * completeness_pct / 100 * regional_coverage_pct / 100", "precision": 0, "emphasis": true },
+        { "name": "uncovered_revenue", "label": "Revenue Outside the Model", "formula": "revenue_analyzed - revenue_analyzed * completeness_pct / 100 * regional_coverage_pct / 100", "precision": 0, "emphasis": true },
+        { "name": "model_cost_per_million", "label": "Model Cost per Covered $1M", "formula": "model_cost / max(0.001, revenue_analyzed * completeness_pct / 100 * regional_coverage_pct / 100 / 1000000)", "precision": 0 }
+      ],
+      "scenarios": [
+        { "label": "Complete governed data", "description": "Records are complete and regional codes are populated, so the model explains the full revenue base and the development cost is spread widely.", "changes": [{ "name": "completeness_pct", "value": 95 }, { "name": "regional_coverage_pct", "value": 95 }] },
+        { "label": "Missing regional codes", "description": "The model is technically sound, but a large share of sales lacks region codes, so a material part of the business cannot be analyzed or acted on.", "changes": [{ "name": "completeness_pct", "value": 90 }, { "name": "regional_coverage_pct", "value": 45 }] },
+        { "label": "Swiss-cheese dataset", "description": "Missing fields and missing regions compound: the expensive model covers less than half of revenue, making its conclusions unreliable for enterprise decisions.", "changes": [{ "name": "completeness_pct", "value": 55 }, { "name": "regional_coverage_pct", "value": 40 }, { "name": "model_cost", "value": 1200000 }] }
+      ],
+      "chart": { "sweep": "completeness_pct", "series": ["covered_revenue", "uncovered_revenue"], "xAxisLabel": "Record Completeness (%)", "yAxisLabel": "Revenue ($)", "samples": 20 }
+    }
+  },
+  {
+    "topicId": "cmv0a341i00ce13ikceuxioow",
+    "conceptIndex": 5,
+    "spec": {
+      "kind": "scenario",
+      "title": "Governance as the Link Between the AIS, Analytics, and Internal Control",
+      "caption": "Rate the reliability of AIS/ERP data, analytics readiness, and internal control coverage. Downstream reliability depends on both the data platform and the controls around it.",
+      "insight": "Data governance connects the AIS and ERP to analytics and internal control: governed data is the prerequisite for trustworthy analysis, and governance policies are themselves a subset of IT and operational controls.",
+      "params": [
+        { "name": "ais_data_quality", "label": "AIS/ERP Data Quality", "min": 0, "max": 100, "step": 5, "default": 75, "unit": "%" },
+        { "name": "analytics_readiness", "label": "Analytics Readiness", "min": 0, "max": 100, "step": 5, "default": 65, "unit": "%" },
+        { "name": "control_coverage", "label": "Internal Control Coverage", "min": 0, "max": 100, "step": 5, "default": 70, "unit": "%" }
+      ],
+      "outputs": [
+        { "name": "downstream_reliability", "label": "Downstream Analytics Reliability", "formula": "min(ais_data_quality, control_coverage) * analytics_readiness / 100", "precision": 0, "emphasis": true },
+        { "name": "weakest_governance_link", "label": "Weakest Governance Link", "formula": "min(ais_data_quality, analytics_readiness, control_coverage)", "precision": 0 },
+        { "name": "average_link_strength", "label": "Average Link Strength", "formula": "(ais_data_quality + analytics_readiness + control_coverage) / 3", "precision": 0 }
+      ],
+      "scenarios": [
+        { "label": "Reliable AIS, weak controls", "description": "The ERP holds clean data, but access controls and change management are weak, so the integrity of that data cannot be assured.", "changes": [{ "name": "ais_data_quality", "value": 90 }, { "name": "analytics_readiness", "value": 80 }, { "name": "control_coverage", "value": 35 }] },
+        { "label": "Strong controls, poor analytics", "description": "Controls are solid and data is reliable, but analysts lack the tools and skills to turn it into insight, so governance value stops at compliance.", "changes": [{ "name": "ais_data_quality", "value": 85 }, { "name": "analytics_readiness", "value": 25 }, { "name": "control_coverage", "value": 90 }] },
+        { "label": "Fully connected governance", "description": "Governed ERP data, analytics capability, and internal controls reinforce one another, producing reliable reporting and decision support.", "changes": [{ "name": "ais_data_quality", "value": 90 }, { "name": "analytics_readiness", "value": 85 }, { "name": "control_coverage", "value": 90 }] }
+      ],
+      "chart": { "sweep": "analytics_readiness", "series": ["downstream_reliability", "weakest_governance_link"], "xAxisLabel": "Analytics Readiness (%)", "yAxisLabel": "Reliability Score (0-100)", "samples": 20 }
+    }
+  },
+  {
+    "topicId": "cmv0a35cv00cq13ikrq07ys5t",
+    "conceptIndex": 0,
+    "spec": {
+      "kind": "scenario",
+      "title": "Cognitive Load - Table Review Time vs. Chart Review Time",
+      "caption": "Compare the minutes an audience spends extracting a trend from a table versus a well-designed chart. Adjust rows, seconds per row, chart review time, and audience size.",
+      "insight": "A table forces each reader to find the trend row by row, while a chart makes it immediately visible; reducing cognitive load shifts audience time from deciphering data to making decisions.",
+      "params": [
+        { "name": "table_rows", "label": "Table Rows", "min": 5, "max": 200, "step": 5, "default": 50, "unit": "rows" },
+        { "name": "seconds_per_row", "label": "Seconds per Row", "min": 1, "max": 60, "step": 1, "default": 6, "unit": "seconds" },
+        { "name": "chart_review_seconds", "label": "Chart Review Time", "min": 5, "max": 600, "step": 5, "default": 60, "unit": "seconds" },
+        { "name": "audience_size", "label": "Audience Size", "min": 1, "max": 50, "step": 1, "default": 5, "unit": "people" }
+      ],
+      "outputs": [
+        { "name": "table_minutes_per_person", "label": "Table Review per Person", "formula": "table_rows * seconds_per_row / 60", "precision": 1, "emphasis": true },
+        { "name": "chart_minutes_per_person", "label": "Chart Review per Person", "formula": "chart_review_seconds / 60", "precision": 1 },
+        { "name": "audience_minutes_saved", "label": "Audience Minutes Saved", "formula": "audience_size * (table_rows * seconds_per_row / 60 - chart_review_seconds / 60)", "precision": 0, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Fifty-row spreadsheet", "description": "The CFO receives a raw table and must scan every row to infer the trend before discussing action.", "changes": [{ "name": "table_rows", "value": 50 }, { "name": "seconds_per_row", "value": 8 }, { "name": "chart_review_seconds", "value": 300 }, { "name": "audience_size", "value": 8 }] },
+        { "label": "Line chart of the trend", "description": "The same data is shown as a line chart, so the direction and inflection points are visible within seconds.", "changes": [{ "name": "table_rows", "value": 50 }, { "name": "seconds_per_row", "value": 6 }, { "name": "chart_review_seconds", "value": 45 }, { "name": "audience_size", "value": 8 }] },
+        { "label": "Executive summary chart", "description": "A single annotated chart highlights the key trend and exception, minimizing the time between seeing the data and deciding what to do.", "changes": [{ "name": "table_rows", "value": 120 }, { "name": "seconds_per_row", "value": 5 }, { "name": "chart_review_seconds", "value": 30 }, { "name": "audience_size", "value": 12 }] }
+      ],
+      "chart": { "sweep": "table_rows", "series": ["table_minutes_per_person", "chart_minutes_per_person"], "xAxisLabel": "Table Rows", "yAxisLabel": "Review Time (minutes)", "samples": 20 }
+    }
+  },
+  {
+    "topicId": "cmv0a35cv00cq13ikrq07ys5t",
+    "conceptIndex": 1,
+    "spec": {
+      "kind": "scenario",
+      "title": "Choosing the Right Chart - Categories, 3D Effects, and Data Ink",
+      "caption": "See how too many categories, 3D distortion, and decorative ink reduce the clarity of a chart. The index is an illustrative teaching scale, not a measured statistic.",
+      "insight": "Match the chart to the question: bars compare categories, lines show trends over time, scatter plots show relationships, and pies show only a few parts of a whole; 3D effects and chartjunk distort proportions and waste attention.",
+      "params": [
+        { "name": "categories", "label": "Number of Categories", "min": 2, "max": 20, "step": 1, "default": 6, "unit": "categories" },
+        { "name": "uses_3d", "label": "3D Effects (0 = No, 1 = Yes)", "min": 0, "max": 1, "step": 1, "default": 0 },
+        { "name": "data_ink_ratio", "label": "Data-Ink Ratio", "min": 20, "max": 100, "step": 5, "default": 80, "unit": "%", "description": "Share of chart ink that represents actual data rather than decoration." },
+        { "name": "chart_match", "label": "Chart Matches the Question (0 = No, 1 = Yes)", "min": 0, "max": 1, "step": 1, "default": 1 }
+      ],
+      "outputs": [
+        { "name": "proportion_readability", "label": "Proportion Readability", "formula": "max(0, 100 - min(80, max(0, categories - 5) * 8 + uses_3d * 20))", "precision": 0, "emphasis": true },
+        { "name": "clarity_score", "label": "Overall Clarity Index", "formula": "max(0, data_ink_ratio * (1 - min(80, max(0, categories - 5) * 8 + uses_3d * 20) / 100) * (1 - 0.25 * (1 - chart_match)))", "precision": 0, "emphasis": true },
+        { "name": "chartjunk_share", "label": "Non-Data Ink Share", "formula": "100 - data_ink_ratio", "precision": 0 }
+      ],
+      "scenarios": [
+        { "label": "3D pie with 12 slices", "description": "A 3D pie with a dozen categories distorts segment proportions and makes adjacent slices nearly impossible to compare accurately.", "changes": [{ "name": "categories", "value": 12 }, { "name": "uses_3d", "value": 1 }, { "name": "data_ink_ratio", "value": 60 }, { "name": "chart_match", "value": 1 }] },
+        { "label": "Bar chart for 12 categories", "description": "A flat bar chart handles many categories better than a pie because lengths are easier to compare than angles and areas.", "changes": [{ "name": "categories", "value": 12 }, { "name": "uses_3d", "value": 0 }, { "name": "data_ink_ratio", "value": 85 }, { "name": "chart_match", "value": 1 }] },
+        { "label": "Line chart for a trend", "description": "A line chart is matched to a time-series question, with minimal decoration so the trend and turning points stand out.", "changes": [{ "name": "categories", "value": 8 }, { "name": "uses_3d", "value": 0 }, { "name": "data_ink_ratio", "value": 90 }, { "name": "chart_match", "value": 1 }] },
+        { "label": "Mismatched chart type", "description": "A pie is used to show a relationship between two variables, so even a clean rendering cannot answer the question the audience is asking.", "changes": [{ "name": "categories", "value": 6 }, { "name": "uses_3d", "value": 0 }, { "name": "data_ink_ratio", "value": 85 }, { "name": "chart_match", "value": 0 }] }
+      ],
+      "chart": { "sweep": "categories", "series": ["proportion_readability", "clarity_score"], "xAxisLabel": "Number of Categories", "yAxisLabel": "Clarity Index (0-100)", "samples": 19 }
+    }
+  },
+  {
+    "topicId": "cmv0a35cv00cq13ikrq07ys5t",
+    "conceptIndex": 2,
+    "spec": {
+      "kind": "scenario",
+      "title": "Dashboard Design - One Screen, KPIs Top Left, Detail Bottom Right",
+      "caption": "Adjust total widgets, KPI count, screen capacity, and the share of KPIs placed top left. See when the dashboard stops being glanceable.",
+      "insight": "An effective dashboard fits on one screen and follows a strict hierarchy: high-level KPIs and summaries top left, supporting detail bottom right, so performance can be monitored at a glance.",
+      "params": [
+        { "name": "total_widgets", "label": "Total Dashboard Widgets", "min": 4, "max": 60, "step": 1, "default": 18, "unit": "widgets" },
+        { "name": "kpi_widgets", "label": "KPI Widgets", "min": 1, "max": 20, "step": 1, "default": 5, "unit": "widgets" },
+        { "name": "screen_slots", "label": "Widgets That Fit on One Screen", "min": 4, "max": 40, "step": 1, "default": 12, "unit": "widgets" },
+        { "name": "kpis_top_left", "label": "KPIs Placed Top Left", "min": 0, "max": 100, "step": 5, "default": 80, "unit": "%" }
+      ],
+      "outputs": [
+        { "name": "dashboard_fit", "label": "Share of Dashboard Visible at Once", "formula": "min(100, screen_slots / max(1, total_widgets) * 100)", "precision": 0, "emphasis": true },
+        { "name": "kpi_share", "label": "KPI Share of Widgets", "formula": "kpi_widgets / max(1, total_widgets) * 100", "precision": 0 },
+        { "name": "glanceability", "label": "Glanceability Index", "formula": "min(100, (kpi_widgets * kpis_top_left / 100) / max(1, screen_slots) * 100)", "precision": 0, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Executive dashboard", "description": "A few high-level KPIs sit top left, with supporting detail kept minimal. The whole view fits on one screen and supports quick decisions.", "changes": [{ "name": "total_widgets", "value": 10 }, { "name": "kpi_widgets", "value": 4 }, { "name": "screen_slots", "value": 12 }, { "name": "kpis_top_left", "value": 90 }] },
+        { "label": "Operational dashboard", "description": "More granular widgets support daily operations, but the most important metrics remain prominent and the layout still fits on one screen.", "changes": [{ "name": "total_widgets", "value": 24 }, { "name": "kpi_widgets", "value": 6 }, { "name": "screen_slots", "value": 24 }, { "name": "kpis_top_left", "value": 70 }] },
+        { "label": "Cluttered report", "description": "Dozens of widgets are packed onto the page with KPIs buried at the bottom, so managers must scroll and hunt for the exceptions that matter.", "changes": [{ "name": "total_widgets", "value": 48 }, { "name": "kpi_widgets", "value": 3 }, { "name": "screen_slots", "value": 12 }, { "name": "kpis_top_left", "value": 20 }] }
+      ],
+      "chart": { "sweep": "total_widgets", "series": ["dashboard_fit", "kpi_share"], "xAxisLabel": "Total Widgets", "yAxisLabel": "Percent", "samples": 20 }
+    }
+  }
+]

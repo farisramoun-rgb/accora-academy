@@ -1,0 +1,155 @@
+[
+  {
+    "topicId": "cmw9m3zoc00oexj9nwmactctv",
+    "conceptIndex": 0,
+    "spec": {
+      "kind": "formula",
+      "title": "Total Risk = Systematic + Unsystematic",
+      "caption": "Market-wide risk (beta) plus firm-specific risk (diversifiable) combine in quadrature.",
+      "insight": "Systematic risk comes from macro forces (rates, inflation, recessions, wars, tax law) hitting everything — measured by beta, impossible to diversify. Unsystematic risk is firm-specific (scandals, recalls, strikes, fires) — the SD portion beta doesn't explain, and diversification kills it.",
+      "params": [
+        { "name": "systematic_sd", "label": "Systematic Risk (Beta-Driven SD)", "min": 0, "max": 60, "step": 0.5, "default": 12, "unit": "%" },
+        { "name": "unsystematic_sd", "label": "Unsystematic Risk (Firm-Specific SD)", "min": 0, "max": 80, "step": 0.5, "default": 16, "unit": "%" }
+      ],
+      "outputs": [
+        { "name": "systematic_component", "label": "Systematic Component", "formula": "systematic_sd", "precision": 1 },
+        { "name": "unsystematic_component", "label": "Unsystematic Component", "formula": "unsystematic_sd", "precision": 1 },
+        { "name": "total_risk_sd", "label": "Total Risk (SD)", "formula": "sqrt(pow(systematic_sd, 2) + pow(unsystematic_sd, 2))", "precision": 2, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Single stock", "description": "12% systematic + 16% firm-specific = 20% total SD.", "changes": [{ "name": "systematic_sd", "value": 12 }, { "name": "unsystematic_sd", "value": 16 }] },
+        { "label": "Diversified portfolio", "description": "Firm risk diversified to 2%: total ≈ systematic alone (12.2%).", "changes": [{ "name": "unsystematic_sd", "value": 2 }] },
+        { "label": "Market turmoil", "description": "Systematic SD spikes to 25%: unavoidable, beta-priced risk.", "changes": [{ "name": "systematic_sd", "value": 25 }] }
+      ],
+      "chart": { "sweep": "unsystematic_sd", "series": ["total_risk_sd"], "xAxisLabel": "Unsystematic SD (%)", "yAxisLabel": "Total Risk SD (%)", "samples": 40 }
+    }
+  },
+  {
+    "topicId": "cmw9m3zoc00oexj9nwmactctv",
+    "conceptIndex": 1,
+    "spec": {
+      "kind": "formula",
+      "title": "Diversification: Unsystematic Risk Falls Away Free",
+      "caption": "Adding stocks crushes firm-specific risk toward zero; systematic risk never blinks.",
+      "insight": "Because unsystematic risk can be eliminated free by diversifying, the market pays no premium for bearing it — only systematic risk earns reward. Trap: for a well-diversified portfolio, required return uses Beta, NOT standard deviation (which measures total risk).",
+      "params": [
+        { "name": "n_stocks", "label": "Stocks in Portfolio", "min": 1, "max": 50, "step": 1, "default": 5, "unit": "stocks" },
+        { "name": "unsys_sd_single", "label": "Single-Stock Unsystematic SD", "min": 1, "max": 60, "step": 1, "default": 18, "unit": "%" },
+        { "name": "sys_sd", "label": "Systematic SD (Unchanged)", "min": 0, "max": 60, "step": 0.5, "default": 12, "unit": "%" }
+      ],
+      "outputs": [
+        { "name": "unsystematic_remaining", "label": "Unsystematic SD Remaining", "formula": "unsys_sd_single / sqrt(max(1, n_stocks))", "precision": 2 },
+        { "name": "portfolio_sd", "label": "Portfolio SD", "formula": "sqrt(pow(sys_sd, 2) + pow(unsys_sd_single / sqrt(max(1, n_stocks)), 2))", "precision": 2, "emphasis": true },
+        { "name": "unsystematic_eliminated_pct", "label": "Unsystematic Risk Eliminated (%)", "formula": "(1 - 1 / sqrt(max(1, n_stocks))) * 100", "precision": 1, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Single stock", "description": "n=1: full 18% firm risk, portfolio SD 21.6%.", "changes": [{ "name": "n_stocks", "value": 1 }] },
+        { "label": "25 stocks", "description": "Unsystematic risk 80% gone; SD ≈ 12.5% hugs the systematic floor.", "changes": [{ "name": "n_stocks", "value": 25 }] },
+        { "label": "50 stocks", "description": "Diminishing returns: extra names barely move total risk.", "changes": [{ "name": "n_stocks", "value": 50 }] }
+      ],
+      "chart": { "sweep": "n_stocks", "series": ["portfolio_sd", "unsystematic_remaining"], "xAxisLabel": "Stocks in Portfolio", "yAxisLabel": "SD (%)", "samples": 40 }
+    }
+  },
+  {
+    "topicId": "cmw9m3zoc00oexj9nwmactctv",
+    "conceptIndex": 2,
+    "spec": {
+      "kind": "formula",
+      "title": "Beta: Sensitivity to the Market",
+      "caption": "Beta 1.5 means a 10% market move becomes 15% — up or down. Negative beta moves the other way.",
+      "insight": "Beta = 1 moves with the market (index fund); >1 aggressive; <1 defensive; 0 uncorrelated (T-bills); <0 inverse (gold in some regimes, inverse ETFs). Beta measures systematic risk only — the price-relevant risk for diversified investors.",
+      "params": [
+        { "name": "beta", "label": "Beta", "min": -1, "max": 3, "step": 0.1, "default": 1.5, "unit": "beta" },
+        { "name": "market_move_pct", "label": "Market Move", "min": -50, "max": 50, "step": 1, "default": 10, "unit": "%" }
+      ],
+      "outputs": [
+        { "name": "asset_move_pct", "label": "Asset Move", "formula": "beta * market_move_pct", "precision": 1, "emphasis": true },
+        { "name": "adverse_case_move_pct", "label": "Adverse-Case Move (Mirror)", "formula": "beta * (0 - abs(market_move_pct))", "precision": 1 },
+        { "name": "excess_vs_market_pct", "label": "Excess vs Market", "formula": "beta * market_move_pct - market_move_pct", "precision": 1, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Index-like (beta=1)", "description": "Market +10%: asset +10%, zero excess.", "changes": [{ "name": "beta", "value": 1 }] },
+        { "label": "Aggressive (beta=1.5)", "description": "Market +10% becomes +15%; a -10% market becomes -15%.", "changes": [{ "name": "beta", "value": 1.5 }] },
+        { "label": "Defensive (beta=0.3)", "description": "Only +3% on a +10% market — and only -3% in a crash.", "changes": [{ "name": "beta", "value": 0.3 }] },
+        { "label": "Inverse asset in a crash", "description": "Beta -0.5 with market -10%: asset +5% — the hedge pays.", "changes": [{ "name": "beta", "value": -0.5 }, { "name": "market_move_pct", "value": -10 }] }
+      ],
+      "chart": { "sweep": "beta", "series": ["asset_move_pct"], "xAxisLabel": "Beta", "yAxisLabel": "Asset Move (%)", "samples": 41 }
+    }
+  },
+  {
+    "topicId": "cmw9m3zoc00oexj9nwmactctv",
+    "conceptIndex": 3,
+    "spec": {
+      "kind": "formula",
+      "title": "CAPM: Pricing Systematic Risk into Required Return",
+      "caption": "Required return = risk-free + beta x (market − risk-free). Mind which premium the exam hands you.",
+      "insight": "CAPM translates beta into required return: time value (rf) plus compensation per unit of systematic risk (beta x market risk premium). Trap: given 'market return 12%, risk-free 4%', MRP = 8% — compute it. Given 'MRP is 8%', do NOT subtract rf again.",
+      "params": [
+        { "name": "risk_free_pct", "label": "Risk-Free Rate", "min": 0, "max": 20, "step": 0.25, "default": 4, "unit": "%" },
+        { "name": "market_return_pct", "label": "Expected Market Return", "min": 0, "max": 40, "step": 0.5, "default": 12, "unit": "%" },
+        { "name": "beta", "label": "Asset Beta", "min": -1, "max": 3, "step": 0.1, "default": 1.5, "unit": "beta" }
+      ],
+      "outputs": [
+        { "name": "market_risk_premium", "label": "Market Risk Premium (Market − Rf)", "formula": "market_return_pct - risk_free_pct", "precision": 2 },
+        { "name": "required_return_pct", "label": "Required Return (CAPM)", "formula": "risk_free_pct + beta * (market_return_pct - risk_free_pct)", "precision": 2, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Textbook build", "description": "Rf 4%, market 12%, beta 1.5: MRP 8%, required return 16%.", "changes": [{ "name": "risk_free_pct", "value": 4 }, { "name": "market_return_pct", "value": 12 }, { "name": "beta", "value": 1.5 }] },
+        { "label": "Defensive stock", "description": "Beta 0.5: required return halves the premium to 8%.", "changes": [{ "name": "beta", "value": 0.5 }] },
+        { "label": "Risk-free asset", "description": "Beta 0: CAPM collapses to the 4% risk-free rate.", "changes": [{ "name": "beta", "value": 0 }] }
+      ],
+      "chart": { "sweep": "beta", "series": ["required_return_pct"], "xAxisLabel": "Beta", "yAxisLabel": "Required Return (%)", "samples": 41 }
+    }
+  },
+  {
+    "topicId": "cmw9m3odj00lgxj9nsfnx5dbo",
+    "conceptIndex": 0,
+    "spec": {
+      "kind": "scenario",
+      "title": "Risk (Known Odds) vs Uncertainty (No Odds)",
+      "caption": "Dice and actuarial tables are risk — priceable and insurable. Unprecedented launches are uncertainty.",
+      "insight": "Knight's distinction: risk has estimable probability distributions (quantify, price, insure); uncertainty has no precedent (novel tech, pandemic impact) and resists pricing. CMA questions often blur the terms but center on quantifiable risk: variance, SD, probabilities.",
+      "params": [
+        { "name": "prob_known_pct", "label": "Exposure with Estimable Probabilities", "min": 0, "max": 100, "step": 5, "default": 80, "unit": "%" },
+        { "name": "insurable_share_pct", "label": "Share That Can Be Insured", "min": 0, "max": 100, "step": 5, "default": 60, "unit": "%", "description": "Illustrative insurability of the exposure." }
+      ],
+      "outputs": [
+        { "name": "quantifiable_share", "label": "Quantifiable (Risk) Share", "formula": "prob_known_pct", "precision": 0, "emphasis": true },
+        { "name": "unquantifiable_share", "label": "Unquantifiable (Uncertainty) Share", "formula": "100 - prob_known_pct", "precision": 0, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Dice and actuarial tables", "description": "100% known odds: pure risk — variance, premiums, expected values all work.", "changes": [{ "name": "prob_known_pct", "value": 100 }, { "name": "insurable_share_pct", "value": 95 }] },
+        { "label": "Novel pandemic shock", "description": "~10% quantifiable at onset: mostly uncertainty — judgment, not formulas.", "changes": [{ "name": "prob_known_pct", "value": 10 }, { "name": "insurable_share_pct", "value": 5 }] },
+        { "label": "Unprecedented technology", "description": "No precedent, no distribution: uncertainty dominates the decision.", "changes": [{ "name": "prob_known_pct", "value": 0 }, { "name": "insurable_share_pct", "value": 0 }] }
+      ],
+      "chart": { "sweep": "prob_known_pct", "series": ["quantifiable_share", "unquantifiable_share"], "xAxisLabel": "Estimable-Probability Share (%)", "yAxisLabel": "Share (%)", "samples": 21 }
+    }
+  },
+  {
+    "topicId": "cmw9m3odj00lgxj9nsfnx5dbo",
+    "conceptIndex": 1,
+    "spec": {
+      "kind": "formula",
+      "title": "Business Risk: Operating Leverage Magnifies Sales Swings",
+      "caption": "DOL = Contribution / EBIT. Fixed costs turn a 10% sales miss into a 30% EBIT miss at DOL 3.",
+      "insight": "Business risk exists at zero debt: uncertainty in generating EBIT, driven by sales/price/input volatility and operating leverage (fixed-vs-variable cost mix). Luxury goods and commodity price-takers run hot; groceries and patented pharma run cooler. DOL quantifies EBIT volatility.",
+      "params": [
+        { "name": "sales_units", "label": "Units Sold", "min": 100, "max": 1000000, "step": 100, "default": 10000, "unit": "units" },
+        { "name": "price", "label": "Price per Unit", "min": 20, "max": 500, "step": 1, "default": 60, "unit": "$" },
+        { "name": "var_cost_unit", "label": "Variable Cost per Unit", "min": 5, "max": 45, "step": 0.5, "default": 30, "unit": "$" },
+        { "name": "fixed_costs", "label": "Fixed Operating Costs", "min": 0, "max": 280000, "step": 5000, "default": 200000, "unit": "$" }
+      ],
+      "outputs": [
+        { "name": "contribution", "label": "Contribution Margin", "formula": "(price - var_cost_unit) * sales_units", "precision": 0 },
+        { "name": "ebit", "label": "EBIT", "formula": "(price - var_cost_unit) * sales_units - fixed_costs", "precision": 0 },
+        { "name": "dol", "label": "Degree of Operating Leverage", "formula": "(price - var_cost_unit) * sales_units / max(1, (price - var_cost_unit) * sales_units - fixed_costs)", "precision": 2, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Base operations", "description": "$300k contribution, $200k fixed: DOL 3.0 — a 10% sales slip cuts EBIT 30%.", "changes": [{ "name": "fixed_costs", "value": 200000 }] },
+        { "label": "Fixed-heavy (luxury/airline)", "description": "$250k fixed: DOL jumps to 6.0 — operating leverage bites.", "changes": [{ "name": "fixed_costs", "value": 250000 }] },
+        { "label": "Stable grocery profile", "description": "$50k fixed: DOL 1.2 — sales swings barely dent EBIT.", "changes": [{ "name": "fixed_costs", "value": 50000 }] }
+      ],
+      "chart": { "sweep": "fixed_costs", "series": ["dol"], "xAxisLabel": "Fixed Operating Costs ($)", "yAxisLabel": "DOL", "samples": 28 }
+    }
+  }
+]

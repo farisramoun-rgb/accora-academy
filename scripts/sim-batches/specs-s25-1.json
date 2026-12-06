@@ -1,0 +1,145 @@
+[
+  {
+    "topicId": "cmv0a2k0q007c13ike1et9uzh",
+    "conceptIndex": 0,
+    "spec": {
+      "kind": "formula",
+      "title": "Cost Behavior: Total Cost vs. Cost per Unit",
+      "caption": "Adjust fixed cost, variable cost per unit, and volume to see how total cost and average cost per unit move in opposite directions.",
+      "insight": "Fixed costs stay constant in total but shrink per unit as volume rises, while variable costs scale with volume yet stay constant per unit. Blending the two is what makes average cost a misleading decision input.",
+      "params": [
+        { "name": "fixed", "label": "Total Fixed Cost", "min": 10000, "max": 500000, "step": 5000, "default": 100000, "unit": "$" },
+        { "name": "vcpu", "label": "Variable Cost per Unit", "min": 1, "max": 200, "step": 1, "default": 20, "unit": "$" },
+        { "name": "volume", "label": "Activity Volume", "min": 100, "max": 100000, "step": 100, "default": 10000, "unit": "units" }
+      ],
+      "outputs": [
+        { "name": "total_cost", "label": "Total Cost", "formula": "fixed + vcpu * volume", "precision": 0, "emphasis": true },
+        { "name": "cost_per_unit", "label": "Average Cost per Unit", "formula": "(fixed + vcpu * volume) / max(volume, 1)", "precision": 2 }
+      ],
+      "chart": { "sweep": "volume", "series": ["total_cost"], "xAxisLabel": "Volume (units)", "yAxisLabel": "Total Cost ($)" }
+    }
+  },
+  {
+    "topicId": "cmv0a2k0q007c13ike1et9uzh",
+    "conceptIndex": 1,
+    "spec": {
+      "kind": "formula",
+      "title": "Variable vs. Fixed Costs per Unit",
+      "caption": "See total cost, fixed cost per unit, and variable cost per unit as activity volume changes.",
+      "insight": "Variable cost per unit stays constant, while fixed cost per unit falls as volume rises. Total fixed cost is the stable number; a fixed cost per unit is not.",
+      "params": [
+        { "name": "volume", "label": "Activity Volume", "min": 100, "max": 50000, "step": 100, "default": 10000, "unit": "units" },
+        { "name": "vcpu", "label": "Variable Cost per Unit", "min": 1, "max": 100, "step": 1, "default": 12, "unit": "$" },
+        { "name": "fixed", "label": "Total Fixed Cost", "min": 10000, "max": 500000, "step": 5000, "default": 120000, "unit": "$" }
+      ],
+      "outputs": [
+        { "name": "total_cost", "label": "Total Cost", "formula": "fixed + vcpu * volume", "precision": 0 },
+        { "name": "fixed_per_unit", "label": "Fixed Cost per Unit", "formula": "fixed / max(volume, 1)", "precision": 2 },
+        { "name": "variable_per_unit", "label": "Variable Cost per Unit", "formula": "vcpu", "precision": 2, "emphasis": true }
+      ],
+      "chart": { "sweep": "volume", "series": ["fixed_per_unit", "variable_per_unit"], "xAxisLabel": "Volume (units)", "yAxisLabel": "Cost per Unit ($)" }
+    }
+  },
+  {
+    "topicId": "cmv0a2k0q007c13ike1et9uzh",
+    "conceptIndex": 2,
+    "spec": {
+      "kind": "formula",
+      "title": "Mixed and Step Costs",
+      "caption": "Compare a smooth mixed cost (fixed plus variable) with a step cost that jumps at each activity threshold.",
+      "insight": "A mixed cost follows Y = a + bX with both a fixed and a variable piece. A step cost stays flat inside each band and jumps when a threshold is crossed; step width determines whether it behaves more like a fixed or a variable cost.",
+      "params": [
+        { "name": "fixed", "label": "Fixed Base Cost", "min": 0, "max": 200000, "step": 5000, "default": 50000, "unit": "$" },
+        { "name": "vcpu", "label": "Variable Cost per Unit", "min": 0, "max": 50, "step": 1, "default": 8, "unit": "$" },
+        { "name": "volume", "label": "Activity Volume", "min": 1000, "max": 100000, "step": 1000, "default": 30000, "unit": "units" },
+        { "name": "step_cost", "label": "Cost per Step", "min": 0, "max": 100000, "step": 5000, "default": 20000, "unit": "$" },
+        { "name": "step_size", "label": "Units per Step", "min": 1000, "max": 20000, "step": 1000, "default": 5000, "unit": "units" }
+      ],
+      "outputs": [
+        { "name": "mixed_total", "label": "Mixed Cost (a + bX)", "formula": "fixed + vcpu * volume", "precision": 0, "emphasis": true },
+        { "name": "step_total", "label": "Step Cost Total", "formula": "fixed + step_cost * ceil(volume / step_size)", "precision": 0 },
+        { "name": "blended_cost", "label": "Mixed Cost per Unit", "formula": "mixed_total / max(volume, 1)", "precision": 2 }
+      ],
+      "chart": { "sweep": "volume", "series": ["mixed_total", "step_total"], "xAxisLabel": "Volume (units)", "yAxisLabel": "Total Cost ($)" }
+    }
+  },
+  {
+    "topicId": "cmv0a2k0q007c13ike1et9uzh",
+    "conceptIndex": 3,
+    "spec": {
+      "kind": "formula",
+      "title": "The Relevant Range and Fixed-Cost Steps",
+      "caption": "Push volume past capacity and watch fixed cost jump to a second block while the cost per unit resets.",
+      "insight": "Inside the relevant range, fixed cost is flat and variable cost per unit is stable. Outside it, fixed costs step up, so standard cost formulas no longer describe the economics.",
+      "params": [
+        { "name": "volume", "label": "Activity Volume", "min": 1000, "max": 100000, "step": 1000, "default": 55000, "unit": "units" },
+        { "name": "capacity", "label": "Capacity per Fixed-Cost Block", "min": 1000, "max": 50000, "step": 1000, "default": 50000, "unit": "units" },
+        { "name": "base_fixed", "label": "Fixed Cost per Block", "min": 10000, "max": 100000, "step": 5000, "default": 50000, "unit": "$" },
+        { "name": "vcpu", "label": "Variable Cost per Unit", "min": 1, "max": 50, "step": 1, "default": 10, "unit": "$" }
+      ],
+      "outputs": [
+        { "name": "fixed_cost", "label": "Total Fixed Cost", "formula": "base_fixed * ceil(volume / capacity)", "precision": 0 },
+        { "name": "total_cost", "label": "Total Cost", "formula": "fixed_cost + vcpu * volume", "precision": 0, "emphasis": true },
+        { "name": "fixed_per_unit", "label": "Fixed Cost per Unit", "formula": "fixed_cost / max(volume, 1)", "precision": 2 }
+      ],
+      "chart": { "sweep": "volume", "series": ["total_cost"], "xAxisLabel": "Volume (units)", "yAxisLabel": "Total Cost ($)" }
+    }
+  },
+  {
+    "topicId": "cmv0a2k0q007c13ike1et9uzh",
+    "conceptIndex": 4,
+    "spec": {
+      "kind": "scenario",
+      "title": "Cost Behavior in Operating Decisions",
+      "caption": "Run the same cost structure through a special order, automation, a downturn, and a price increase.",
+      "insight": "Every operating decision changes volume, price, variable cost, or fixed cost, and therefore contribution, break-even, and risk. Seeing the four levers together prevents treating a cost structure as static.",
+      "params": [
+        { "name": "price", "label": "Selling Price", "min": 20, "max": 200, "step": 5, "default": 60, "unit": "$" },
+        { "name": "vcpu", "label": "Variable Cost per Unit", "min": 5, "max": 100, "step": 1, "default": 25, "unit": "$" },
+        { "name": "fixed", "label": "Total Fixed Cost", "min": 10000, "max": 500000, "step": 10000, "default": 150000, "unit": "$" },
+        { "name": "volume", "label": "Sales Volume", "min": 1000, "max": 50000, "step": 1000, "default": 10000, "unit": "units" }
+      ],
+      "outputs": [
+        { "name": "operating_income", "label": "Operating Income", "formula": "volume * (price - vcpu) - fixed", "precision": 0, "emphasis": true },
+        { "name": "contribution", "label": "Total Contribution Margin", "formula": "volume * (price - vcpu)", "precision": 0 },
+        { "name": "break_even_units", "label": "Break-Even Units", "formula": "fixed / max(price - vcpu, 1)", "precision": 0 }
+      ],
+      "chart": { "sweep": "volume", "series": ["operating_income"], "xAxisLabel": "Volume (units)", "yAxisLabel": "Operating Income ($)" },
+      "scenarios": [
+        { "label": "Base plan", "description": "Current price, variable cost, fixed cost, and volume.", "changes": [{ "name": "price", "value": 60 }, { "name": "vcpu", "value": 25 }, { "name": "fixed", "value": 150000 }, { "name": "volume", "value": 10000 }] },
+        { "label": "Accept a special order", "description": "A large order at a lower price adds volume using idle capacity.", "changes": [{ "name": "price", "value": 45 }, { "name": "volume", "value": 16000 }] },
+        { "label": "Automate the process", "description": "Higher fixed cost and a lower variable cost per unit.", "changes": [{ "name": "vcpu", "value": 15 }, { "name": "fixed", "value": 320000 }, { "name": "volume", "value": 10000 }, { "name": "price", "value": 60 }] },
+        { "label": "Demand downturn", "description": "Volume falls 40% while fixed costs stay in place.", "changes": [{ "name": "volume", "value": 6000 }] },
+        { "label": "Raise price", "description": "Price rises but volume slips slightly.", "changes": [{ "name": "price", "value": 70 }, { "name": "volume", "value": 9000 }] }
+      ]
+    }
+  },
+  {
+    "topicId": "cmv0a2k0q007c13ike1et9uzh",
+    "conceptIndex": 5,
+    "spec": {
+      "kind": "scenario",
+      "title": "Fixed Costs Do Not Scale Down in a Downturn",
+      "caption": "Move volume as a percentage of a 10,000-unit base and watch operating income swing because fixed costs stay put.",
+      "insight": "When volume falls, contribution margin falls dollar for dollar but fixed costs do not, so profit drops faster than sales. Treating fixed costs as variable overstates downside flexibility.",
+      "params": [
+        { "name": "price", "label": "Selling Price", "min": 20, "max": 200, "step": 5, "default": 60, "unit": "$" },
+        { "name": "vcpu", "label": "Variable Cost per Unit", "min": 5, "max": 100, "step": 1, "default": 25, "unit": "$" },
+        { "name": "fixed", "label": "Total Fixed Cost", "min": 10000, "max": 500000, "step": 10000, "default": 150000, "unit": "$" },
+        { "name": "volume_pct", "label": "Volume vs. 10,000-Unit Base", "min": 40, "max": 120, "step": 5, "default": 100, "unit": "%" }
+      ],
+      "outputs": [
+        { "name": "sales_units", "label": "Sales Volume", "formula": "10000 * volume_pct / 100", "precision": 0 },
+        { "name": "contribution", "label": "Total Contribution Margin", "formula": "sales_units * (price - vcpu)", "precision": 0 },
+        { "name": "operating_income", "label": "Operating Income", "formula": "sales_units * (price - vcpu) - fixed", "precision": 0, "emphasis": true }
+      ],
+      "chart": { "sweep": "volume_pct", "series": ["operating_income"], "xAxisLabel": "Volume vs. Base (%)", "yAxisLabel": "Operating Income ($)" },
+      "scenarios": [
+        { "label": "Normal year", "description": "Volume equals the 10,000-unit base.", "changes": [{ "name": "volume_pct", "value": 100 }] },
+        { "label": "Mild downturn", "description": "Volume falls 20% but fixed costs are unchanged.", "changes": [{ "name": "volume_pct", "value": 80 }] },
+        { "label": "Severe downturn", "description": "Volume falls 40% while the factory lease and salaried staff remain.", "changes": [{ "name": "volume_pct", "value": 60 }] },
+        { "label": "Growth year", "description": "Volume rises 20% and contribution scales with it.", "changes": [{ "name": "volume_pct", "value": 120 }] }
+      ]
+    }
+  }
+]

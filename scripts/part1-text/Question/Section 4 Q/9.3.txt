@@ -1,0 +1,207 @@
+﻿Section 1: Value-Added vs. Non-Value-Added Activities
+Q1. What are the three strict criteria for an activity to be considered "value-added"? A) It transforms the product, the customer is willing to pay for it, and it is done right the first time. B) It is required by law, it transforms the product, and it is completed quickly. C) It reduces costs, increases speed, and is approved by management. D) It is performed by a skilled worker, uses raw materials, and passes final inspection. Answer: A
+Explanation: An activity is value-added only when it transforms the product, the customer is willing to pay for that transformation, and the activity is performed correctly the first time.
+Q2. Which of the following is an example of a value-added activity? A) Moving raw materials to the warehouse B) Inspecting finished goods for defects C) Assembling components into the final product D) Storing finished goods until an order is received Answer: C
+Explanation: Assembling components changes the product into its intended final form, and this directly contributes to what the customer is purchasing. Therefore, it is value-added.
+Q3. In a high-end sandwich shop, which of the following is considered a non-value-added activity? A) Grilling the meat B) Chopping fresh vegetables C) Walking across the kitchen to get mayonnaise D) Toasting the bread Answer: C
+Explanation: Walking across the kitchen to retrieve mayonnaise does not transform the sandwich or add something the customer is willing to pay for. It is unnecessary movement and therefore non-value-added.
+Q4. What defines a "Necessary Non-Value-Added" (NNVA) activity? A) It transforms the product but the customer refuses to pay for it. B) It adds no value but is currently required by law, regulation, or technology. C) It is pure waste that can be eliminated immediately without any process changes. D) It is an activity that the customer explicitly requests but the company refuses to do. Answer: B
+Explanation: A Necessary Non-Value-Added activity does not create customer value, but it must currently be performed because of requirements such as laws, regulations, or technology.
+Q5. Which of the following is the best example of a Necessary Non-Value-Added activity? A) Reworking a defective part B) Safety inspections and financial auditing C) Painting the final product D) Waiting for a machine to be repaired Answer: B
+Explanation: Safety inspections and financial auditing do not transform the product, but they may be required for compliance or control purposes. Therefore, they are Necessary Non-Value-Added activities.
+Q6. What is the ultimate lean goal for "Pure Waste" (Muda)? A) Minimize time and cost B) Automate the process C) Eliminate it immediately D) Allocate it to overhead Answer: C
+Explanation: Pure Waste, or Muda, does not create customer value and can be removed without affecting the product's required function. Lean therefore aims to eliminate it.
+Q7. What is the recommended lean action for Necessary Non-Value-Added activities? A) Eliminate them immediately B) Minimize time/cost and automate if possible C) Charge the customer a premium for them D) Outsource them to a cheaper supplier Answer: B
+Explanation: NNVA activities cannot always be eliminated immediately. The lean approach is to minimize their time and cost and automate them where practical.
+Q8. How does lean thinking classify the activity of "inspecting finished goods"? A) Value-Added, because it ensures quality B) Necessary Non-Value-Added, because it is a physical requirement C) Pure Waste, because it does not transform the product D) Non-Value-Added, because the customer doesn't pay for the inspection itself Answer: D (Note: Text explicitly states inspection is Non-Value-Added as it doesn't transform the product).
+Explanation: Inspection checks whether the product is correct, but it does not itself transform the product. Therefore, under the framework used here, inspection is Non-Value-Added.
+Q9. In the Apex Furniture scenario, how is "sanding the wood" classified? A) Pure Waste B) Necessary Non-Value-Added C) Value-Added D) Extra-Processing Answer: C
+Explanation: Sanding changes the wood's surface and contributes directly to the required finished product. Therefore, it satisfies the transformation requirement and is Value-Added.
+Q10. In the Apex Furniture scenario, how is "waiting for the paint to dry" classified? A) Value-Added B) Necessary Non-Value-Added C) Pure Waste (Waiting) D) Overproduction Answer: B
+Explanation: Waiting for paint to dry does not transform the product during the waiting period, but in the scenario it is treated as currently necessary to complete the process. Therefore, it is Necessary Non-Value-Added.
+Q11. Moving tables to a distant warehouse is classified as which type of activity? A) Value-Added B) Necessary Non-Value-Added C) Pure Waste (Transportation) D) Extra-Processing Answer: C
+Explanation: Moving tables from one location to another does not transform them. When the movement is unnecessary or excessive, it is classified as Transportation waste.
+Q12. What mental shortcut should you use on the exam to classify an activity as Value-Added? A) The "Cost Test": Does it save the company money? B) The "Customer Test": Would the customer willingly pay extra for this specific step? C) The "Speed Test": Does it reduce lead time? D) The "Manager Test": Does the plant manager require it? Answer: B
+Explanation: The Customer Test asks whether the customer would willingly pay for the specific activity. If not, the activity should be examined as non-value-added.
+Q13. Rework and scrap are classified under which category? A) Value-Added B) Necessary Non-Value-Added C) Pure Waste (Defects) D) Extra-Processing Answer: C
+Explanation: Rework and scrap result from defects. They consume resources without creating the desired product correctly the first time, so they are Pure Waste under the Defects category.
+Q14. If an activity does not change the form or function of the product, it is automatically: A) Value-Added B) Non-Value-Added C) A traceable fixed cost D) A Kaizen target Answer: B
+Explanation: If an activity does not change the product's form or function, it fails the transformation criterion for value-added work and is therefore Non-Value-Added.
+Q15. Which of the following is NOT one of the three criteria for a value-added activity? A) The customer is willing to pay for it B) It transforms the product C) It is done right the first time D) It is performed by a tenured employee Answer: D
+Explanation: Being performed by a tenured employee has nothing to do with whether an activity creates customer value. The three criteria concern transformation, customer willingness to pay, and doing it right the first time.
+Section 2: Just-in-Time (JIT) Core Concepts
+Q16. What type of production system is Just-in-Time (JIT)? A) Push system B) Pull system C) Batch-and-queue system D) Forecast-driven system Answer: B
+Explanation: JIT is a pull system because production is driven by downstream demand rather than simply pushing products based on forecasts.
+Q17. In a JIT system, what triggers production? A) Forecasted demand B) Actual customer orders C) Machine utilization targets D) Economic order quantities Answer: B
+Explanation: In JIT, actual customer demand pulls production. The system produces or moves items when they are needed rather than producing solely from a forecast.
+Q18. What triggers production in a Traditional manufacturing system? A) Actual customer orders B) Kanban signals C) Forecasted demand D) Downstream pull signals Answer: C
+Explanation: Traditional push manufacturing generally starts production based on forecasted demand, pushing output through the production process.
+Q19. What is the ideal batch size in a JIT system? A) Large batches to absorb setup costs B) Economic Order Quantity (EOQ) C) Small batches (ideally a lot size of one) D) Batches equal to one month's demand Answer: C
+Explanation: JIT aims for very small batches because smaller lots reduce inventory and expose problems more quickly. The ideal is often described as a lot size of one.
+Q20. Why do traditional systems use large batch sizes? A) To minimize inventory carrying costs B) To absorb long setup times and keep machines busy C) To expose hidden production problems D) To facilitate a pull system Answer: B
+Explanation: Traditional systems often use large batches because long setup times make frequent changeovers expensive. Larger batches spread setup costs over more units and keep machines running.
+Q21. What is the primary effect of eliminating inventory buffers in a JIT system? A) It hides machine breakdowns B) It exposes hidden production problems C) It increases inventory carrying costs D) It decreases the need for quality control Answer: B
+Explanation: Removing inventory buffers exposes problems such as machine breakdowns, quality defects, and unreliable processes that inventory previously concealed.
+Q22. In lean terminology, what does excess inventory act like in a river? A) The rocks (problems) B) The water level (hiding the rocks) C) The boat (the product) D) The current (the pull signal) Answer: B
+Explanation: Inventory is compared with water in a river: a high water level hides rocks, just as high inventory hides underlying operational problems.
+Q23. What is "Jidoka"? A) The practice of stopping the line immediately when a defect occurs B) The Japanese term for continuous improvement C) A tool for reducing setup times D) The process of mapping the value stream Answer: A
+Explanation: Jidoka means building quality into the process and stopping production when an abnormality or defect is detected.
+Q24. How does JIT approach quality control compared to traditional systems? A) Inspect at the end of the line B) Build quality in and stop the line if a defect occurs C) Rely on statistical sampling after shipping D) Accept a 5% defect rate as normal Answer: B
+Explanation: JIT emphasizes quality at the source. Rather than allowing defects to move downstream, the process is stopped so the problem can be identified and corrected.
+Q25. What does SMED stand for? A) Standard Manufacturing Efficiency Directive B) Single Minute Exchange of Die C) Systematic Method for Eliminating Defects D) Sequential Manufacturing and Engineering Design Answer: B
+Explanation: SMED stands for Single Minute Exchange of Die.
+Q26. What is the primary purpose of SMED in a lean system? A) To increase batch sizes B) To reduce setup times C) To automate warehouse operations D) To calculate the value-added ratio Answer: B
+Explanation: SMED focuses on reducing setup and changeover time. Shorter setups make small-batch production more practical.
+Q27. In a traditional system, how are setup times generally viewed? A) Long and infrequent B) Rapid and frequent C) Irrelevant to batch sizing D) Eliminated entirely Answer: A
+Explanation: Traditional systems generally tolerate or accept long setup times, which encourages them to use larger and less frequent batches.
+Q28. What is a "Kanban"? A) A type of cellular manufacturing layout B) A signal used in a pull system to trigger production or movement C) A Japanese term for waste D) A financial metric for inventory turnover Answer: B
+Explanation: A Kanban is a visual or other signal in a pull system that authorizes production or movement when downstream demand creates a need.
+Q29. The ultimate goals of JIT include zero inventory, zero defects, and: A) Zero setup time B) Zero employees C) Zero suppliers D) Zero fixed costs Answer: A
+Explanation: The stated JIT goals include zero inventory, zero defects, and zero setup time, representing an ideal of eliminating delays, waste, and quality problems.
+Q30. Which of the following is a characteristic of a Traditional (Push) system? A) Producing only in response to customer orders B) High inventory levels to buffer against uncertainty C) Long-term partnerships with a single supplier D) Empowering workers to stop the production line Answer: B
+Explanation: A traditional push system produces based largely on forecasts and therefore commonly carries higher inventory to protect against uncertainty.
+Section 3: JIT Prerequisites, Risks, and Supply Chain
+Q31. Which of the following is a critical prerequisite for implementing JIT? A) Multiple transactional suppliers B) Total Quality Management (TQM) C) High inventory buffers D) Push production signals Answer: B
+Explanation: Total Quality Management is a key JIT prerequisite because small inventories leave little room to hide quality problems. Reliable quality is essential to continuous flow.
+Q32. How do supplier relationships in JIT differ from traditional systems? A) JIT uses many suppliers to ensure competitive bidding B) JIT focuses on lowest purchase price above all else C) JIT relies on long-term partnerships with a few highly reliable suppliers D) JIT eliminates the need for external suppliers entirely Answer: C
+Explanation: JIT depends on reliable deliveries and consistent quality, so it emphasizes long-term relationships with a smaller number of dependable suppliers rather than choosing suppliers solely on lowest price.
+Q33. What is the primary risk of implementing JIT without first securing reliable suppliers? A) Inventory carrying costs will increase B) Supply chain disruptions will immediately halt production C) Machine utilization will drop D) The value-added ratio will increase Answer: B
+Explanation: With little or no inventory buffer, a late or defective supplier delivery can quickly stop the production line.
+Q34. Why does a purchasing manager's "low-bid" strategy cause JIT to fail? A) It encourages suppliers to cut corners on quality and delivery reliability B) It forces the company to hold excess raw materials C) It increases the cost of capital D) It requires larger warehouse spaces Answer: A
+Explanation: A low-bid strategy can encourage suppliers to focus on price at the expense of quality and delivery reliability. JIT needs dependable suppliers, not simply the cheapest suppliers.
+Q35. What financial benefit is primarily used to justify JIT investments? A) Increase in direct labor costs B) Reduction in inventory carrying costs C) Increase in volume discounts D) Reduction in corporate taxes Answer: B
+Explanation: A major financial benefit of JIT is reducing the amount of money tied up in inventory and therefore reducing inventory carrying costs.
+Q36. Besides freeing up cash, what physical benefit does JIT provide to a factory? A) It frees up valuable factory floor space previously used for storage B) It increases the need for warehouse staff C) It requires larger receiving docks D) It increases the physical footprint of the value stream Answer: A
+Explanation: Less inventory means less space is required for storage, freeing valuable factory floor area for productive activities.
+Q37. Why is JIT NOT simply an "inventory reduction technique"? A) Because it requires a holistic cultural shift, TQM, and reliable partners to function B) Because it actually increases work-in-process inventory C) Because it only applies to service industries D) Because it requires massive batch sizes Answer: A
+Explanation: JIT is broader than inventory reduction. It requires changes in quality management, supplier relationships, employee practices, maintenance, flow, and organizational culture.
+Q38. What role does preventive maintenance play in a JIT environment? A) It is unnecessary because machines are replaced daily B) It is crucial to ensure machines don't break down during small-batch production C) It is replaced by end-of-line inspections D) It is only performed when a machine stops working Answer: B
+Explanation: Small-batch JIT production leaves little buffer when equipment fails. Preventive maintenance reduces the likelihood of breakdowns disrupting continuous flow.
+Q39. Which traditional performance metric actively harms Lean/JIT implementation? A) On-time delivery B) First-pass yield C) Machine utilization (keeping machines running at all costs) D) Throughput Answer: C
+Explanation: Maximizing machine utilization can encourage overproduction and large batches even when there is no customer demand. This conflicts with Lean's focus on flow and demand.
+Q40. In a Lean environment, employee cross-training is essential because: A) It allows the company to fire warehouse staff B) It creates a flexible workforce capable of adapting to continuous flow and problem-solving C) It increases the complexity of the payroll system D) It replaces the need for TQM Answer: B
+Explanation: Cross-training gives employees the flexibility to move between tasks, support continuous flow, and participate in problem-solving when conditions change.
+Q41. If a company implements JIT but experiences frequent production stoppages, what is the most likely root cause? A) The value-added ratio is too high B) Supplier quality is poor or internal machine reliability is low C) The company is using Kaizen costing D) Batch sizes are too small Answer: B
+Explanation: Frequent stoppages after implementing JIT usually indicate that the underlying process is not reliable enough—particularly supplier quality/delivery or machine reliability.
+Q42. What should a company do if JIT implementation causes frequent stoppages due to poor quality? A) Increase inventory buffers immediately B) Halt JIT rollout and invest in TQM and preventive maintenance first C) Fire the purchasing manager D) Switch to a push system permanently Answer: B
+Explanation: If poor quality causes stoppages, the company should address the root causes through TQM and preventive maintenance before aggressively reducing inventory buffers.
+Q43. How does JIT view the "loss of volume discounts" from ordering smaller, more frequent quantities? A) As a fatal flaw that prevents JIT adoption B) As a cost that is often offset by eliminating inventory carrying costs and reducing defects C) As a reason to increase batch sizes back to traditional levels D) As a non-value-added activity Answer: B
+Explanation: Smaller, more frequent deliveries can lose some quantity discounts, but the resulting cost may be offset by lower inventory carrying costs, less obsolescence, and fewer defects.
+Q44. What happens to the cash flow of a company that successfully transitions to JIT? A) Cash is locked up in raw materials B) Cash previously tied up in inventory is unlocked and freed C) Cash flow remains entirely unchanged D) Cash flow decreases due to higher setup costs Answer: B
+Explanation: Successful JIT reduces inventory investment. Cash that was previously tied up in raw materials, WIP, or finished goods becomes available for other uses.
+Q45. Why do traditional accounting systems favor large batch production? A) Because large batches reduce setup costs and absorb overhead, making local efficiency look good B) Because large batches eliminate the need for inspection C) Because large batches increase the value-added ratio D) Because large batches reduce the cost of capital Answer: A
+Explanation: Traditional accounting measures can reward large batches because setup costs are spread over more units and machine utilization appears higher, even when the system creates excess inventory.
+Section 4: Kaizen & Continuous Improvement
+Q46. What is the core philosophy of "Kaizen"? A) Radical, top-down process overhauls B) Continuous, incremental, employee-driven improvement C) Outsourcing non-core activities D) Automating the entire factory floor Answer: B
+Explanation: Kaizen means continuous, incremental improvement rather than a single large transformation. Improvements are made regularly and involve employees who perform the work.
+Q47. Who is expected to participate in Kaizen? A) Only the executive team B) Only the engineering department C) Every single employee, from the CEO to the shop floor worker D) Only external consultants Answer: C
+Explanation: Kaizen is intended to involve everyone in the organization, from senior management to employees working directly in the process.
+Q48. How does Kaizen differ from Business Process Reengineering (BPR)? A) Kaizen is radical and disruptive; BPR is incremental B) Kaizen is small and daily; BPR involves massive, disruptive overhauls C) Kaizen focuses on design; BPR focuses on manufacturing D) Kaizen is for service industries; BPR is for manufacturing Answer: B
+Explanation: Kaizen focuses on small, continuous daily improvements, whereas Business Process Reengineering involves large-scale, fundamental changes to processes.
+Q49. During which phase of the product life cycle is "Kaizen Costing" applied? A) Research & Development B) Design C) Manufacturing D) Disposal Answer: C
+Explanation: Kaizen Costing is applied during the manufacturing phase, after the product has entered production, to continually reduce costs.
+Q50. During which phase of the product life cycle is "Target Costing" applied? A) Design B) Manufacturing C) Marketing D) Customer Service Answer: A
+Explanation: Target Costing is applied during the design stage, before production, so the product can be designed to meet a required target cost and profit.
+Q51. What is a high-frequency CMA exam trap regarding Kaizen and Target Costing? A) Confusing Kaizen (manufacturing phase) with Target Costing (design phase) B) Assuming Kaizen applies to direct materials C) Believing Target Costing is used for continuous improvement D) Confusing Kaizen with Activity-Based Costing Answer: A
+Explanation: A common exam trap is reversing the timing: Target Costing is primarily associated with the design phase, while Kaizen Costing is associated with ongoing manufacturing.
+Q52. What is the basic formula concept for a Kaizen Costing Target? A) Current Actual Cost + Inflation Rate B) Current Actual Cost - (Current Actual Cost × Kaizen Reduction %) C) Target Price - Desired Profit Margin D) Standard Cost + Variance Answer: B
+Explanation: The Kaizen target reduces current actual cost by the required percentage: Current Actual Cost − (Current Actual Cost × Kaizen Reduction %).
+Q53. What cultural shift is required for Kaizen to succeed? A) Shifting from a "blame culture" to a "continuous improvement culture" B) Shifting from a pull system to a push system C) Shifting from team-based pay to individual piece-rate pay D) Shifting from TQM to end-of-line inspection Answer: A
+Explanation: Kaizen requires employees to feel safe identifying problems and proposing improvements. A blame-oriented culture discourages the very participation continuous improvement depends on.
+Q54. If employees are not suggesting Kaizen improvements, what is the most likely managerial explanation? A) The value-added ratio is too high B) The culture is punitive, and workers fear blame for pointing out flaws C) The company is using JIT D) The setup times are too short Answer: B
+Explanation: If workers fear being blamed for exposing problems, they are less likely to suggest improvements. This indicates a punitive culture rather than a continuous-improvement culture.
+Q55. What is the long-term result of small, daily Kaizen improvements? A) They cause massive operational disruptions B) They compound into massive competitive advantages C) They increase inventory carrying costs D) They lead to immediate radical overhauls Answer: B
+Explanation: Each individual improvement may be small, but repeated improvements accumulate over time and can create substantial operational and competitive benefits.
+Q56. Which managerial shortcut correctly pairs the costing method with its use case? A) Need to reduce design costs? Use Kaizen. B) Need to squeeze inefficiency out of daily production? Use Kaizen. C) Need to eliminate inventory buffers? Use Target Costing. D) Need to price a new product? Use Kaizen. Answer: B
+Explanation: Kaizen is the appropriate method when the goal is to remove inefficiency from existing daily production through continuous improvement.
+Q57. Target costing ensures a product can be made profitably before it is launched. Kaizen costing: A) Ensures the product is designed correctly B) Continuously drives down the cost of making an existing product C) Calculates the life-cycle cost of disposal D) Allocates overhead based on activities Answer: B
+Explanation: Target Costing helps make a new product economically feasible before launch. Kaizen Costing then continuously reduces the cost of producing an existing product during manufacturing.
+Q58. An assembly worker suggests moving a tool bin two feet closer to the workstation to save 3 seconds per cycle. This is an example of: A) Business Process Reengineering B) Kaizen C) Target Costing D) Jidoka Answer: B
+Explanation: Moving the tool bin a short distance to save a few seconds is a small, incremental improvement made during work. That is a classic example of Kaizen.
+Q59. A company completely tears down its factory layout and installs a fully automated robotic assembly line over a 6-month shutdown. This is an example of: A) Kaizen B) Business Process Reengineering (BPR) C) JIT D) SMED Answer: B
+Explanation: Completely redesigning the factory and installing a new automated system is a large, disruptive process transformation, which fits Business Process Reengineering.
+Q60. Kaizen costing targets are applied to: A) New product designs B) Existing products during the manufacturing phase C) Corporate administrative expenses D) Research and development budgets Answer: B
+Explanation: Kaizen Costing is applied to existing products during manufacturing, where ongoing improvements are used to reduce production costs.
+Section 5: The 8 Wastes (DOWNTIME)
+Q61. What mnemonic is used to remember the 8 wastes of Lean? A) TIMWOODS B) DOWNTIME C) KAIZEN D) SMED Answer: B
+Explanation: DOWNTIME is the mnemonic used in this question set to remember the eight Lean wastes.
+Q62. In the DOWNTIME acronym, what does the "D" stand for? A) Delay B) Defects C) Downtime D) Delivery Answer: B
+Explanation: The D in DOWNTIME stands for Defects.
+Q63. In the DOWNTIME acronym, what does the "O" stand for? A) Overprocessing B) Overproduction C) Overtime D) Obsolescence Answer: B
+Explanation: The O in DOWNTIME stands for Overproduction.
+Q64. Producing 500 units when the customer only ordered 100 is an example of which waste? A) Overproduction B) Inventory C) Extra-Processing D) Defects Answer: A
+Explanation: Making 500 units when only 100 were ordered creates output before it is needed and can create excess inventory. This is Overproduction waste.
+Q65. In the DOWNTIME acronym, what does the "W" stand for? A) Waste B) Waiting C) Work-in-Process D) Warehousing Answer: B
+Explanation: The W in DOWNTIME stands for Waiting.
+Q66. Idle time for workers because a machine is jammed is an example of: A) Motion B) Waiting C) Non-utilized Talent D) Transportation Answer: B
+Explanation: When a worker cannot work because a machine is jammed, the worker is waiting for the process to resume. This is Waiting waste.
+Q67. In the DOWNTIME acronym, what does the "N" stand for? A) Necessary NVA B) Non-utilized Talent C) Normal Waste D) Network delays Answer: B
+Explanation: The N in DOWNTIME stands for Non-utilized Talent.
+Q68. Failing to ask an experienced assembly worker for ideas on how to reduce setup time is an example of: A) Non-utilized Talent B) Extra-Processing C) Motion D) Defects Answer: A
+Explanation: Ignoring an experienced worker's improvement ideas fails to use available knowledge and skills, so it is Non-utilized Talent.
+Q69. In the DOWNTIME acronym, what does the "T" stand for? A) Time B) Transportation C) Tooling D) Tolerances Answer: B
+Explanation: The T in DOWNTIME stands for Transportation.
+Q70. Moving pallets of raw materials across a large campus from the receiving dock to the warehouse is: A) Motion B) Transportation C) Extra-Processing D) Value-Added Answer: B
+Explanation: Moving materials between locations does not transform them. Excessive movement of materials is classified as Transportation waste.
+Q71. What is the difference between Transportation and Motion in the DOWNTIME model? A) Transportation moves materials; Motion moves people or equipment unnecessarily B) Transportation is value-added; Motion is pure waste C) Transportation is internal; Motion is external D) There is no difference; they are the same waste Answer: A
+Explanation: Transportation concerns unnecessary movement of materials or products, while Motion concerns unnecessary movement by people or equipment.
+Q72. In the DOWNTIME acronym, what does the "I" stand for? A) Inspection B) Inventory C) Idle time D) Inefficiency Answer: B
+Explanation: The I in DOWNTIME stands for Inventory.
+Q73. Excess raw materials, WIP, and finished goods sitting in a warehouse represent which waste? A) Inventory B) Overproduction C) Waiting D) Transportation Answer: A
+Explanation: Excess raw materials, work-in-process, and finished goods are inventory beyond what is needed and therefore represent Inventory waste.
+Q74. In the DOWNTIME acronym, what does the "M" stand for? A) Manufacturing B) Motion C) Management D) Maintenance Answer: B
+Explanation: The M in DOWNTIME stands for Motion.
+Q75. A worker walking back and forth across the floor to fetch tools because the toolbox is poorly placed is an example of: A) Transportation B) Motion C) Waiting D) Extra-Processing Answer: B
+Explanation: The worker is unnecessarily moving back and forth to retrieve tools. Because the movement involves the worker, it is Motion waste rather than Transportation.
+Q76. In the DOWNTIME acronym, what does the "E" stand for? A) Efficiency B) Extra-Processing C) Errors D) Engineering Answer: B
+Explanation: The E in DOWNTIME stands for Extra-Processing.
+Q77. Polishing the inside of a machine part where it will never be seen or interact with the customer is an example of: A) Defects B) Extra-Processing C) Overproduction D) Motion Answer: B
+Explanation: Polishing a hidden surface that provides no required customer or functional benefit is additional work beyond what is necessary, making it Extra-Processing.
+Q78. Which waste is often considered the root cause of many other wastes (like inventory and waiting)? A) Overproduction B) Motion C) Transportation D) Non-utilized Talent Answer: A (Note: Making more than demanded creates excess inventory, which leads to waiting/transportation).
+Explanation: Overproduction creates output before it is needed. That excess output becomes inventory and can create additional waiting, handling, and transportation, which is why it is treated as a root cause of other wastes.
+Q79. Reworking a batch of products because they failed final inspection falls under which DOWNTIME waste? A) Defects B) Extra-Processing C) Overproduction D) Waiting Answer: A
+Explanation: Reworking defective products is directly associated with Defects because the original process failed to produce the required product correctly.
+Q80. Which of the following is NOT one of the 8 wastes in the DOWNTIME acronym? A) Inspection B) Overproduction C) Waiting D) Extra-Processing Answer: A (Inspection is a non-value-added activity, but the specific 'DOWNTIME' waste categories are Defects, Overproduction, Waiting, Non-utilized Talent, Transportation, Inventory, Motion, Extra-processing).
+Explanation: Inspection is not one of the eight DOWNTIME categories. It can be a Non-Value-Added activity, but the specific DOWNTIME list uses Defects, Overproduction, Waiting, Non-utilized Talent, Transportation, Inventory, Motion, and Extra-Processing.
+Section 6: Metrics, Tools, and Calculations
+Q81. What is the formula for the Value-Added Ratio? A) Total Lead Time ÷ Value-Added Time B) Value-Added Time ÷ Total Lead Time C) Non-Value-Added Time ÷ Total Lead Time D) Value-Added Time ÷ Setup Time Answer: B
+Explanation: Value-Added Ratio = Value-Added Time ÷ Total Lead Time. It measures what portion of the total process time actually creates value.
+Q82. A product has a total manufacturing lead time of 10 days. Only 12 hours are spent on actual value-added processing. What is the value-added ratio? A) 5% B) 12% C) 50% D) 88% Answer: A (12 hours / 240 hours = 0.05)
+Explanation: Convert 10 days to hours: 10 × 24 = 240 hours. Value-Added Ratio = 12 ÷ 240 = 0.05 = 5%.
+Q83. What does a Value-Added Ratio of 5% indicate to a CMA? A) The process is highly efficient and lean B) There is a massive amount of non-value-added time (waiting, moving) in the process C) The company should increase its inventory buffers D) The setup times are too short Answer: B
+Explanation: A 5% Value-Added Ratio means only 5% of the lead time is spent on value-added processing. The remaining 95% represents non-value-added time such as waiting and movement.
+Q84. What is the ultimate goal for the Value-Added Ratio? A) As close to 0% as possible B) Exactly 50% C) As close to 100% as possible D) Equal to the Kaizen reduction percentage Answer: C
+Explanation: The objective is to increase the proportion of lead time spent creating customer value, so the ideal Value-Added Ratio is as close to 100% as practical.
+Q85. What is the formula to calculate Inventory Carrying Cost Savings from JIT? A) (Old Inventory + New Inventory) × Carrying Cost % B) (Old Inventory - New Inventory) × Cost of Capital per Unit (or Carrying Cost %) C) Total Lead Time × Value-Added Time D) Setup Time × Batch Size Answer: B
+Explanation: Inventory carrying cost savings = (Old Inventory − New Inventory) × Cost of Capital per Unit, or the applicable carrying-cost rate.
+Q86. Apex Furniture reduces average inventory from 500 tables to 50 tables. Each table is worth $400, and the carrying cost is 15%. What is the annual financial benefit? A) $3,000 B) $27,000 C) $30,000 D) $7,500 Answer: B (450 tables × $400 × 15% = $27,000)
+Explanation: Inventory reduction = 500 − 50 = 450 tables. Value released = 450 × $400 = $180,000. Annual carrying-cost savings = $180,000 × 15% = $27,000.
+Q87. If a company reduces inventory by 1,000 units, and the cost of capital per unit is $20, what is the inventory carrying cost savings? A) $5,000 B) $10,000 C) $20,000 D) $50,000 Answer: C (1,000 × $20 = $20,000)
+Explanation: Inventory carrying-cost savings = 1,000 units × $20 per unit = $20,000.
+Q88. What lean tool is used to group equipment by product family to create continuous flow? A) Cellular Manufacturing B) SMED C) Kanban D) Jidoka Answer: A
+Explanation: Cellular Manufacturing groups equipment and processes by product family so related operations can be arranged to support smoother continuous flow.
+Q89. In the Lean Implementation Flow Framework, what is the first step? A) Establish a Pull System B) Identify Customer Value C) Pursue Perfection D) Create Continuous Flow Answer: B
+Explanation: The first step is to identify what the customer values. Lean improvement should begin by understanding customer value before mapping and redesigning the flow.
+Q90. In the Lean Implementation Flow Framework, what follows "Create Continuous Flow"? A) Identify Customer Value B) Map the Value Stream C) Establish a Pull System (JIT) D) Pursue Perfection (Kaizen) Answer: C
+Explanation: After creating continuous flow, the next step is to establish a pull system (JIT), so production is triggered by actual downstream demand.
+Section 7: Scenarios, Traps, and Managerial Implications
+Q91. What is a common CMA exam trap regarding JIT and warehouse staff? A) Believing JIT requires hiring more warehouse staff B) Believing JIT simply means firing warehouse workers without fixing underlying processes C) Believing warehouse staff are considered value-added D) Believing JIT eliminates the need for cross-training Answer: B
+Explanation: JIT is not simply about firing warehouse workers. It requires redesigning processes, suppliers, quality systems, and flow so inventory can be reduced without creating new problems.
+Q92. A plant manager wants to implement JIT to cut costs, but the CFO insists on maintaining large batches to "keep machines busy." As a CMA, how do you respond? A) Agree with the CFO, as machine utilization is the primary lean metric B) Advise that large batches create excess inventory (waste) and hide defects C) Suggest increasing the batch size to 10,000 units D) Recommend switching to a push system Answer: B
+Explanation: Large batches create excess inventory and can hide defects and process problems. Lean instead focuses on flow, quality, and producing according to demand rather than keeping machines busy at all costs.
+Q93. TechGrow Inc. operates a traditional push system with 60 days of inventory. The CFO is concerned about the "loss of volume discounts" if they switch to JIT daily deliveries. What is the CMA's best response? A) Volume discounts are the most critical factor in lean manufacturing B) The loss of volume discounts is often offset by eliminating carrying costs and reducing obsolescence risk C) JIT requires maintaining 60 days of inventory to secure discounts D) The CFO is correct; JIT should be abandoned Answer: B
+Explanation: The loss of some volume discounts can be outweighed by savings from lower inventory carrying costs and reduced obsolescence. The decision should consider total system cost rather than purchase price alone.
+Q94. In a JIT system, if an assembly worker spots a defect, what should they do? A) Hide it so the line doesn't stop B) Pass it to the next station for rework C) Stop the production line immediately (Jidoka) D) Wait for the end-of-line inspector Answer: C
+Explanation: Under Jidoka, a worker who identifies a defect should stop the line so the problem can be addressed immediately instead of allowing defective work to move to the next stage.
+Q95. How does traditional accounting view stopping the production line for a defect? A) As a feature that prevents bad products B) As a bug that ruins machine utilization and efficiency metrics C) As a necessary step in Kaizen D) As a value-added activity Answer: B
+Explanation: Traditional accounting and performance measures may treat a line stoppage as a loss of utilization or efficiency, even though Lean sees the stoppage as an opportunity to prevent further defects.
+Q96. Why does Lean view stopping the line (Jidoka) as a positive event? A) It gives workers a break B) It forces immediate root-cause analysis so the problem never happens again C) It increases inventory buffers D) It reduces the value-added ratio Answer: B
+Explanation: Stopping the line makes the problem visible and forces investigation of its root cause, helping prevent the same defect from recurring.
+Q97. A company shifts its performance metrics from "machine utilization" to "throughput and on-time delivery." This shift supports: A) Traditional push manufacturing B) Large batch sizing C) Lean/JIT systems D) Increasing inventory carrying costs Answer: C
+Explanation: Throughput and on-time delivery focus more directly on customer demand and flow. These measures are therefore more consistent with Lean/JIT than maximizing machine utilization.
+Q98. If a company implements JIT but does NOT invest in supplier quality audits, what is the most likely outcome? A) Inventory costs will drop to zero immediately B) The production line will halt frequently due to defective or late materials C) The value-added ratio will reach 100% D) Kaizen costing will become unnecessary Answer: B
+Explanation: Without supplier quality audits and reliability, JIT's low inventory leaves little protection against defective or late materials, so production can stop frequently.
+Q99. Which of the following best describes the "Lean Reality" regarding small batch sizes? A) They increase setup costs and destroy profitability B) They require SMED to reduce setup time, but allow defects to be caught immediately C) They are only useful in traditional push systems D) They increase the need for end-of-line inspections Answer: B
+Explanation: Small batches can increase the frequency of setups, so SMED is important for reducing setup time. The benefit is that defects are detected sooner and less defective inventory accumulates.
+Q100. What is the final, ongoing step in the Lean Implementation Flow Framework? A) Map the Value Stream B) Establish a Pull System C) Pursue Perfection (Kaizen) D) Identify Customer Value Answer: C
+Explanation: The Lean Implementation Flow Framework ends with Pursue Perfection (Kaizen), meaning continuous improvement continues after the initial Lean steps have been implemented.

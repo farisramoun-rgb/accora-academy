@@ -1,0 +1,157 @@
+[
+  {
+    "topicId": "cmv0a25lk003k13ik7uyzfbvd",
+    "conceptIndex": 0,
+    "spec": {
+      "kind": "scenario",
+      "title": "Stress-Testing the Approved Plan",
+      "caption": "An approved budget embeds specific assumptions. Change several at once to see how severe the consequences are if those assumptions fail.",
+      "insight": "Sensitivity and scenario analysis replace the illusion of certainty with a tested range: they provide the foundation for contingency planning, liquidity buffers, and the flexibility to survive downside shocks.",
+      "params": [
+        { "name": "units", "label": "Units Sold", "min": 1000, "max": 30000, "step": 500, "default": 10000, "unit": "units" },
+        { "name": "price", "label": "Selling Price", "min": 20, "max": 300, "step": 5, "default": 100, "unit": "$" },
+        { "name": "variable_cost", "label": "Variable Cost per Unit", "min": 5, "max": 200, "step": 1, "default": 60, "unit": "$" },
+        { "name": "fixed_costs", "label": "Fixed Costs", "min": 0, "max": 500000, "step": 10000, "default": 150000, "unit": "$" }
+      ],
+      "outputs": [
+        { "name": "profit", "label": "Operating Profit ($)", "formula": "units * (price - variable_cost) - fixed_costs", "precision": 0, "emphasis": true },
+        { "name": "contribution", "label": "Total Contribution ($)", "formula": "units * (price - variable_cost)", "precision": 0 }
+      ],
+      "scenarios": [
+        { "label": "Base plan as approved", "description": "Normal demand of 10,000 units at $100 with $60 variable cost and $150,000 fixed costs.", "changes": [{ "name": "units", "value": 10000 }, { "name": "price", "value": 100 }, { "name": "variable_cost", "value": 60 }, { "name": "fixed_costs", "value": 150000 }] },
+        { "label": "Downside shock", "description": "Demand falls 20% and cost inflation lifts variable cost 10%, cutting profit sharply versus the approved plan.", "changes": [{ "name": "units", "value": 8000 }, { "name": "variable_cost", "value": 66 }] },
+        { "label": "Upside opportunity", "description": "Demand rises 20% and scale economies trim variable cost by 5%, showing the profit available if the upside materializes.", "changes": [{ "name": "units", "value": 12000 }, { "name": "variable_cost", "value": 57 }] }
+      ],
+      "chart": { "sweep": "units", "series": ["profit"], "xAxisLabel": "Units Sold", "yAxisLabel": "Operating Profit ($)" }
+    }
+  },
+  {
+    "topicId": "cmv0a25lk003k13ik7uyzfbvd",
+    "conceptIndex": 1,
+    "spec": {
+      "kind": "formula",
+      "title": "Sensitivity Analysis: Ranking Key Drivers",
+      "caption": "Move one driver at a time, holding all else constant, and compare the profit impact — the tornado ranking that tells you what to monitor most tightly.",
+      "insight": "With illustrative round numbers, a 10% volume drop hurts profit more than a 5% variable-cost rise, so volume is the key driver. The limitation: sensitivity assumes independence and misses correlated moves such as a price cut lifting volume.",
+      "params": [
+        { "name": "units", "label": "Units Sold", "min": 1000, "max": 30000, "step": 500, "default": 10000, "unit": "units" },
+        { "name": "price", "label": "Selling Price", "min": 20, "max": 300, "step": 5, "default": 100, "unit": "$" },
+        { "name": "variable_cost", "label": "Variable Cost per Unit", "min": 5, "max": 200, "step": 1, "default": 60, "unit": "$" },
+        { "name": "fixed_costs", "label": "Fixed Costs", "min": 0, "max": 500000, "step": 10000, "default": 150000, "unit": "$" }
+      ],
+      "outputs": [
+        { "name": "base_profit", "label": "Base Profit ($)", "formula": "units * (price - variable_cost) - fixed_costs", "precision": 0, "emphasis": true },
+        { "name": "profit_vol_down", "label": "Profit if Volume -10% ($)", "formula": "units * 0.9 * (price - variable_cost) - fixed_costs", "precision": 0 },
+        { "name": "profit_vc_up", "label": "Profit if Variable Cost +5% ($)", "formula": "units * (price - variable_cost * 1.05) - fixed_costs", "precision": 0 }
+      ],
+      "chart": { "sweep": "units", "series": ["base_profit", "profit_vol_down", "profit_vc_up"], "xAxisLabel": "Units Sold", "yAxisLabel": "Profit ($)" }
+    }
+  },
+  {
+    "topicId": "cmv0a25lk003k13ik7uyzfbvd",
+    "conceptIndex": 2,
+    "spec": {
+      "kind": "scenario",
+      "title": "Scenario Analysis: Coherent Futures",
+      "caption": "Change multiple correlated variables together to build plausible futures — recession, base case, and boom — instead of moving one dial at a time.",
+      "insight": "Scenarios give a realistic range of outcomes; weighting them by assigned probabilities yields an expected value for risk-adjusted decisions, and a threatening worst case argues for buffers such as higher cash reserves.",
+      "params": [
+        { "name": "units", "label": "Units Sold", "min": 1000, "max": 30000, "step": 500, "default": 10000, "unit": "units" },
+        { "name": "price", "label": "Selling Price", "min": 20, "max": 300, "step": 5, "default": 100, "unit": "$" },
+        { "name": "variable_cost", "label": "Variable Cost per Unit", "min": 5, "max": 200, "step": 1, "default": 60, "unit": "$" },
+        { "name": "fixed_costs", "label": "Fixed Costs", "min": 0, "max": 500000, "step": 10000, "default": 150000, "unit": "$" }
+      ],
+      "outputs": [
+        { "name": "profit", "label": "Scenario Operating Profit ($)", "formula": "units * (price - variable_cost) - fixed_costs", "precision": 0, "emphasis": true },
+        { "name": "margin_per_unit", "label": "Contribution per Unit ($)", "formula": "price - variable_cost", "precision": 0 }
+      ],
+      "scenarios": [
+        { "label": "Base case", "description": "Normal economy with stable costs: 10,000 units at $100 and $60 variable cost.", "changes": [{ "name": "units", "value": 10000 }, { "name": "price", "value": 100 }, { "name": "variable_cost", "value": 60 }] },
+        { "label": "Worst case: recession", "description": "Demand drops 15% and raw-material inflation raises variable cost 10% at the same time, compressing both volume and margin.", "changes": [{ "name": "units", "value": 8500 }, { "name": "variable_cost", "value": 66 }] },
+        { "label": "Best case: boom", "description": "Demand surges 20% while economies of scale reduce variable cost 5%, lifting both volume and margin together.", "changes": [{ "name": "units", "value": 12000 }, { "name": "variable_cost", "value": 57 }] }
+      ],
+      "chart": { "sweep": "units", "series": ["profit"], "xAxisLabel": "Units Sold", "yAxisLabel": "Operating Profit ($)" }
+    }
+  },
+  {
+    "topicId": "cmv0a25lk003k13ik7uyzfbvd",
+    "conceptIndex": 3,
+    "spec": {
+      "kind": "scenario",
+      "title": "Monte Carlo Simulation: Distribution of Outcomes",
+      "caption": "This widget summarizes a simulation's output distribution rather than running iterations: probability distributions on inputs, sampled thousands of times, produce a distribution of results.",
+      "insight": "Simulation answers questions a single-point forecast cannot, such as the probability that NPV is negative, and handles complex multi-variable interactions better than best/worst-case scenarios. You need its purpose and inputs, not hand-built iterations.",
+      "params": [
+        { "name": "low_outcome", "label": "Low Outcome (e.g. NPV)", "min": -1000000, "max": 1000000, "step": 50000, "default": 0, "unit": "$" },
+        { "name": "base_outcome", "label": "Most Likely Outcome", "min": -1000000, "max": 2000000, "step": 50000, "default": 500000, "unit": "$" },
+        { "name": "high_outcome", "label": "High Outcome", "min": 0, "max": 3000000, "step": 50000, "default": 1500000, "unit": "$" },
+        { "name": "prob_negative", "label": "Probability Outcome < 0 (%)", "min": 0, "max": 100, "step": 1, "default": 20, "unit": "%" }
+      ],
+      "outputs": [
+        { "name": "outcome_range", "label": "High minus Low Outcome ($)", "formula": "high_outcome - low_outcome", "precision": 0, "emphasis": true },
+        { "name": "prob_positive", "label": "Probability Outcome >= 0 (%)", "formula": "100 - prob_negative", "precision": 0, "emphasis": true },
+        { "name": "midpoint", "label": "Low-High Midpoint ($)", "formula": "(high_outcome + low_outcome) / 2", "precision": 0 }
+      ],
+      "scenarios": [
+        { "label": "Tight distribution", "description": "Inputs are well understood, so thousands of iterations cluster near the base case with only a small chance of a negative outcome.", "changes": [{ "name": "low_outcome", "value": 200000 }, { "name": "base_outcome", "value": 500000 }, { "name": "high_outcome", "value": 800000 }, { "name": "prob_negative", "value": 2 }] },
+        { "label": "Wide distribution", "description": "Volatile price, demand, and cost inputs spread the outcome widely, with a substantial probability of a negative result despite a positive base case.", "changes": [{ "name": "low_outcome", "value": -500000 }, { "name": "base_outcome", "value": 500000 }, { "name": "high_outcome", "value": 1500000 }, { "name": "prob_negative", "value": 35 }] },
+        { "label": "Likely negative project", "description": "The distribution centered on a negative outcome signals the project fails in most iterations and needs redesign before approval.", "changes": [{ "name": "low_outcome", "value": -800000 }, { "name": "base_outcome", "value": -100000 }, { "name": "high_outcome", "value": 600000 }, { "name": "prob_negative", "value": 70 }] }
+      ],
+      "chart": { "sweep": "prob_negative", "series": ["prob_positive"], "xAxisLabel": "Probability Outcome < 0 (%)", "yAxisLabel": "Probability Outcome >= 0 (%)" }
+    }
+  },
+  {
+    "topicId": "cmv0a25lk003k13ik7uyzfbvd",
+    "conceptIndex": 4,
+    "spec": {
+      "kind": "scenario",
+      "title": "Variable Correlation in Scenarios",
+      "caption": "Variables move together: a price cut usually lifts volume (negative correlation), while inflation can lift both price and cost (positive correlation). Test which combinations are economically coherent.",
+      "insight": "Beware distractors that combine the highest price with the highest volume while ignoring the demand curve. A coherent worst case might even pair the lowest price with the highest volume if the cut fails to cover margin erosion.",
+      "params": [
+        { "name": "units", "label": "Units Sold", "min": 1000, "max": 30000, "step": 500, "default": 10000, "unit": "units" },
+        { "name": "price", "label": "Selling Price", "min": 20, "max": 300, "step": 5, "default": 100, "unit": "$" },
+        { "name": "variable_cost", "label": "Variable Cost per Unit", "min": 5, "max": 200, "step": 1, "default": 60, "unit": "$" },
+        { "name": "fixed_costs", "label": "Fixed Costs", "min": 0, "max": 500000, "step": 10000, "default": 150000, "unit": "$" }
+      ],
+      "outputs": [
+        { "name": "profit", "label": "Operating Profit ($)", "formula": "units * (price - variable_cost) - fixed_costs", "precision": 0, "emphasis": true },
+        { "name": "revenue", "label": "Revenue ($)", "formula": "units * price", "precision": 0 },
+        { "name": "margin_per_unit", "label": "Contribution per Unit ($)", "formula": "price - variable_cost", "precision": 0 }
+      ],
+      "scenarios": [
+        { "label": "Base case", "description": "10,000 units at $100 with $60 variable cost — the starting point before any correlated move.", "changes": [{ "name": "units", "value": 10000 }, { "name": "price", "value": 100 }, { "name": "variable_cost", "value": 60 }] },
+        { "label": "Price cut lifts volume", "description": "Negative correlation: price falls to $90 but volume rises to 13,000 units; compare the thinner margin against the higher volume.", "changes": [{ "name": "units", "value": 13000 }, { "name": "price", "value": 90 }] },
+        { "label": "Inflation lifts price and cost", "description": "Positive correlation: price rises to $110 while variable cost rises to $66, so margin per unit improves less than the headline price suggests.", "changes": [{ "name": "price", "value": 110 }, { "name": "variable_cost", "value": 66 }] },
+        { "label": "Implausible best case", "description": "Highest price AND highest volume together ignore the demand curve — an incoherent distractor, not a plausible scenario.", "changes": [{ "name": "units", "value": 12000 }, { "name": "price", "value": 110 }] }
+      ],
+      "chart": { "sweep": "price", "series": ["profit"], "xAxisLabel": "Selling Price ($)", "yAxisLabel": "Profit at Current Units ($)" }
+    }
+  },
+  {
+    "topicId": "cmv0a25lk003k13ik7uyzfbvd",
+    "conceptIndex": 5,
+    "spec": {
+      "kind": "scenario",
+      "title": "Covenant Headroom and Contingency Triggers",
+      "caption": "Model worst-case cash flow against the minimum required by a debt covenant, and see whether a pre-planned contingency response restores headroom.",
+      "insight": "Worst-case modeling identifies trigger points: if scenario cash flow breaches a covenant, management can pre-plan cost reductions and liquidity actions, adjust hurdle rates for scenario risk, and use flexible budgets to track behavior at different activity levels.",
+      "params": [
+        { "name": "base_cash_flow", "label": "Base-Case Operating Cash Flow", "min": 0, "max": 1000000, "step": 10000, "default": 400000, "unit": "$" },
+        { "name": "worst_cash_flow", "label": "Worst-Case Operating Cash Flow", "min": -200000, "max": 1000000, "step": 10000, "default": 180000, "unit": "$" },
+        { "name": "covenant_min", "label": "Covenant Minimum Cash Flow", "min": 0, "max": 1000000, "step": 10000, "default": 250000, "unit": "$" },
+        { "name": "contingency_savings", "label": "Contingency Cost Savings Activated", "min": 0, "max": 500000, "step": 10000, "default": 0, "unit": "$" }
+      ],
+      "outputs": [
+        { "name": "base_headroom", "label": "Base-Case Covenant Headroom ($)", "formula": "base_cash_flow - covenant_min", "precision": 0 },
+        { "name": "worst_headroom", "label": "Worst-Case Headroom with Contingency ($)", "formula": "worst_cash_flow + contingency_savings - covenant_min", "precision": 0, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Base case", "description": "Expected cash flow comfortably exceeds the covenant minimum, so no action is triggered.", "changes": [{ "name": "base_cash_flow", "value": 400000 }, { "name": "worst_cash_flow", "value": 180000 }, { "name": "contingency_savings", "value": 0 }] },
+        { "label": "Worst case breaches", "description": "Adverse conditions push cash flow below the covenant minimum (negative headroom) — the trigger point for activating the contingency plan.", "changes": [{ "name": "worst_cash_flow", "value": 180000 }, { "name": "contingency_savings", "value": 0 }] },
+        { "label": "Worst case + contingency", "description": "Pre-planned cost reductions are activated in the worst case, restoring positive covenant headroom without breaching.", "changes": [{ "name": "worst_cash_flow", "value": 180000 }, { "name": "contingency_savings", "value": 120000 }] }
+      ],
+      "chart": { "sweep": "worst_cash_flow", "series": ["worst_headroom"], "xAxisLabel": "Worst-Case Cash Flow ($)", "yAxisLabel": "Covenant Headroom ($)" }
+    }
+  }
+]

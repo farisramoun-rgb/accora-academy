@@ -1,0 +1,135 @@
+[
+  {
+    "topicId": "cmv0a2r6e009213ik375sdyyi",
+    "conceptIndex": 0,
+    "spec": {
+      "kind": "formula",
+      "title": "Two Rules of Relevance: Future and Different",
+      "caption": "Only future cash flows that change with your choice count. Past costs and costs identical under both alternatives are excluded from the incremental net.",
+      "insight": "For a cost or revenue to be relevant it must occur in the future and differ between alternatives. If it happened in the past or is the same either way, it cannot affect the decision.",
+      "params": [
+        { "name": "future_in_diff", "label": "Future Revenue Difference", "min": 0, "max": 500000, "step": 5000, "default": 180000, "unit": "$" },
+        { "name": "future_out_diff", "label": "Future Cost Difference", "min": 1000, "max": 500000, "step": 5000, "default": 120000, "unit": "$" },
+        { "name": "past_cost", "label": "Past Cost (Irrelevant)", "min": 0, "max": 500000, "step": 5000, "default": 90000, "unit": "$" },
+        { "name": "same_both_cost", "label": "Same Under Both (Irrelevant)", "min": 0, "max": 500000, "step": 5000, "default": 70000, "unit": "$" }
+      ],
+      "outputs": [
+        { "name": "incremental_net", "label": "Incremental Net ($)", "formula": "future_in_diff - future_out_diff", "precision": 0, "emphasis": true },
+        { "name": "irrelevant_total", "label": "Irrelevant Total Excluded ($)", "formula": "past_cost + same_both_cost", "precision": 0, "emphasis": true }
+      ],
+      "chart": { "sweep": "future_in_diff", "series": ["incremental_net"], "xAxisLabel": "Future Revenue Difference ($)", "yAxisLabel": "Incremental Net ($)" }
+    }
+  },
+  {
+    "topicId": "cmv0a2r6e009213ik375sdyyi",
+    "conceptIndex": 1,
+    "spec": {
+      "kind": "formula",
+      "title": "Sunk Book Value: The Keep-or-Replace Illusion",
+      "caption": "The old machine's book value is deliberately shown as excluded. Only its disposal value, the new machine cost and operating savings drive the replacement answer.",
+      "insight": "Book value, depreciation and amortisation of existing assets are sunk. In keep-or-replace, ignore book value entirely — only disposal proceeds, the new machine cost and future operating savings matter.",
+      "params": [
+        { "name": "book_value_sunk", "label": "Old Machine Book Value (Sunk)", "min": 0, "max": 500000, "step": 5000, "default": 120000, "unit": "$" },
+        { "name": "disposal_value", "label": "Disposal Value of Old Machine", "min": 0, "max": 200000, "step": 5000, "default": 30000, "unit": "$" },
+        { "name": "new_machine_cost", "label": "New Machine Cost", "min": 10000, "max": 1000000, "step": 5000, "default": 250000, "unit": "$" },
+        { "name": "annual_saving", "label": "Annual Operating Saving", "min": 0, "max": 200000, "step": 5000, "default": 60000, "unit": "$" },
+        { "name": "years", "label": "Years of Saving", "min": 1, "max": 15, "step": 1, "default": 5, "unit": "years" }
+      ],
+      "outputs": [
+        { "name": "relevant_replacement_net", "label": "Relevant Replacement Net ($)", "formula": "disposal_value - new_machine_cost + annual_saving * years", "precision": 0, "emphasis": true },
+        { "name": "sunk_excluded", "label": "Book Value Excluded ($)", "formula": "book_value_sunk", "precision": 0 }
+      ],
+      "chart": { "sweep": "annual_saving", "series": ["relevant_replacement_net"], "xAxisLabel": "Annual Saving ($)", "yAxisLabel": "Replacement Net ($)" }
+    }
+  },
+  {
+    "topicId": "cmv0a2r6e009213ik375sdyyi",
+    "conceptIndex": 2,
+    "spec": {
+      "kind": "formula",
+      "title": "Opportunity Cost: The Hidden Cost of Scarce Hours",
+      "caption": "Every hour used for Product A is an hour denied to Product B. The lost B contribution is the invisible opportunity cost of choosing A.",
+      "insight": "Opportunity cost is never journalised because no cash leaves the business, yet it is decisive: using scarce machine hours for A sacrifices B's contribution, and the exam tests whether you spot that hidden cost.",
+      "params": [
+        { "name": "hours_used_for_a", "label": "Hours Used for Product A", "min": 10, "max": 2000, "step": 10, "default": 400, "unit": "hours" },
+        { "name": "contrib_per_hour_a", "label": "Product A Contribution / Hour", "min": 0, "max": 500, "step": 5, "default": 120, "unit": "$/hr" },
+        { "name": "contrib_per_hour_b", "label": "Product B Contribution / Hour", "min": 0, "max": 500, "step": 5, "default": 90, "unit": "$/hr" }
+      ],
+      "outputs": [
+        { "name": "contribution_a", "label": "Contribution Earned from A ($)", "formula": "hours_used_for_a * contrib_per_hour_a", "precision": 0, "emphasis": true },
+        { "name": "opportunity_cost_b", "label": "Opportunity Cost: Lost B ($)", "formula": "hours_used_for_a * contrib_per_hour_b", "precision": 0, "emphasis": true },
+        { "name": "advantage_a_over_b", "label": "A Advantage over B ($)", "formula": "hours_used_for_a * (contrib_per_hour_a - contrib_per_hour_b)", "precision": 0 }
+      ],
+      "chart": { "sweep": "hours_used_for_a", "series": ["contribution_a", "opportunity_cost_b"], "xAxisLabel": "Hours Used for A", "yAxisLabel": "$" }
+    }
+  },
+  {
+    "topicId": "cmv0a2r6e009213ik375sdyyi",
+    "conceptIndex": 3,
+    "spec": {
+      "kind": "formula",
+      "title": "Special Orders, Make-or-Buy & Replacement in One Lens",
+      "caption": "A special order must cover its incremental variable costs and also beat any regular sales it cannibalises. Change the price and cannibalisation to see when it stops paying.",
+      "insight": "Special orders need price above incremental variable cost after allowing for cannibalised regular contribution; make-or-buy compares avoidable cost with the supplier price; replacement ignores sunk book value and uses operating savings.",
+      "params": [
+        { "name": "units_special", "label": "Special Order Units", "min": 100, "max": 50000, "step": 100, "default": 5000, "unit": "units" },
+        { "name": "special_price", "label": "Special Price per Unit", "min": 1, "max": 200, "step": 1, "default": 28, "unit": "$" },
+        { "name": "variable_cost", "label": "Variable Cost per Unit", "min": 0, "max": 200, "step": 1, "default": 20, "unit": "$" },
+        { "name": "cannibalised_units", "label": "Regular Units Cannibalised", "min": 0, "max": 10000, "step": 100, "default": 500, "unit": "units" },
+        { "name": "regular_contrib", "label": "Regular Contribution per Unit", "min": 0, "max": 200, "step": 1, "default": 25, "unit": "$" }
+      ],
+      "outputs": [
+        { "name": "special_contribution", "label": "Special Order Contribution ($)", "formula": "units_special * (special_price - variable_cost)", "precision": 0, "emphasis": true },
+        { "name": "cannibalisation_cost", "label": "Cannibalisation Cost ($)", "formula": "cannibalised_units * regular_contrib", "precision": 0 },
+        { "name": "net_special_order", "label": "Net Special Order Benefit ($)", "formula": "units_special * (special_price - variable_cost) - cannibalised_units * regular_contrib", "precision": 0, "emphasis": true }
+      ],
+      "chart": { "sweep": "special_price", "series": ["net_special_order"], "xAxisLabel": "Special Price ($)", "yAxisLabel": "Net Benefit ($)" }
+    }
+  },
+  {
+    "topicId": "cmv0a2r6e009213ik375sdyyi",
+    "conceptIndex": 4,
+    "spec": {
+      "kind": "formula",
+      "title": "Fully Allocated Costs Reject Good Orders",
+      "caption": "Compare the correct incremental profit on a special order with the misleading profit after fully allocated fixed costs are loaded onto each unit.",
+      "insight": "Rejecting a profitable special order because it fails to cover fully allocated fixed costs is a classic error: allocated fixed cost does not change with the order, so incremental profit is the right test.",
+      "params": [
+        { "name": "units", "label": "Special Order Units", "min": 100, "max": 50000, "step": 100, "default": 8000, "unit": "units" },
+        { "name": "special_price", "label": "Special Price per Unit", "min": 1, "max": 200, "step": 1, "default": 30, "unit": "$" },
+        { "name": "variable_cost", "label": "Variable Cost per Unit", "min": 0, "max": 200, "step": 1, "default": 22, "unit": "$" },
+        { "name": "allocated_fixed_per_unit", "label": "Allocated Fixed per Unit", "min": 0, "max": 100, "step": 1, "default": 15, "unit": "$", "description": "Fully allocated fixed cost that does not change with this order" }
+      ],
+      "outputs": [
+        { "name": "correct_incremental_profit", "label": "Correct Incremental Profit ($)", "formula": "units * (special_price - variable_cost)", "precision": 0, "emphasis": true },
+        { "name": "apparent_full_cost_profit", "label": "Apparent Full-Cost Profit ($)", "formula": "units * (special_price - variable_cost - allocated_fixed_per_unit)", "precision": 0, "emphasis": true },
+        { "name": "profit_understated_by", "label": "Profit Understated By ($)", "formula": "units * allocated_fixed_per_unit", "precision": 0 }
+      ],
+      "chart": { "sweep": "allocated_fixed_per_unit", "series": ["correct_incremental_profit", "apparent_full_cost_profit"], "xAxisLabel": "Allocated Fixed per Unit ($)", "yAxisLabel": "Profit ($)" }
+    }
+  },
+  {
+    "topicId": "cmv0a2r6e009213ik375sdyyi",
+    "conceptIndex": 5,
+    "spec": {
+      "kind": "scenario",
+      "title": "Relevant Costing Connects to CVP, Constraints & Capital Budgeting",
+      "caption": "Score understanding of contribution margin (CVP), bottleneck constraint analysis and relevant cash flows for NPV/IRR. Readiness is only as strong as the weakest link.",
+      "insight": "Relevant costing relies on contribution margin and cost behaviour from CVP, opportunity cost is the foundation of constraint analysis, and relevant cash flows are the core of capital budgeting NPV and IRR.",
+      "params": [
+        { "name": "cvp_skill", "label": "CVP / Contribution Skill (0-100)", "min": 0, "max": 100, "step": 5, "default": 70 },
+        { "name": "constraint_skill", "label": "Constraint / Opportunity Skill (0-100)", "min": 0, "max": 100, "step": 5, "default": 60 },
+        { "name": "capital_budget_skill", "label": "Capital Budgeting Skill (0-100)", "min": 0, "max": 100, "step": 5, "default": 55 }
+      ],
+      "outputs": [
+        { "name": "readiness_index", "label": "Connected Readiness Index (0-100)", "formula": "cvp_skill * 0.35 + constraint_skill * 0.35 + capital_budget_skill * 0.3", "precision": 0, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Strong CVP, weak constraints", "description": "Contribution maths is solid but scarce-resource opportunity costs are routinely missed at the bottleneck.", "changes": [{ "name": "cvp_skill", "value": 90 }, { "name": "constraint_skill", "value": 35 }, { "name": "capital_budget_skill", "value": 60 }] },
+        { "label": "Balanced and strong", "description": "CVP, constraint analysis and relevant cash flows reinforce each other across topics.", "changes": [{ "name": "cvp_skill", "value": 85 }, { "name": "constraint_skill", "value": 85 }, { "name": "capital_budget_skill", "value": 80 }] },
+        { "label": "Weak foundations", "description": "Cost behaviour is shaky, so relevant-cost, CVP and NPV answers all become unreliable.", "changes": [{ "name": "cvp_skill", "value": 30 }, { "name": "constraint_skill", "value": 35 }, { "name": "capital_budget_skill", "value": 30 }] }
+      ],
+      "chart": { "sweep": "constraint_skill", "series": ["readiness_index"], "xAxisLabel": "Constraint Skill", "yAxisLabel": "Readiness Index" }
+    }
+  }
+]

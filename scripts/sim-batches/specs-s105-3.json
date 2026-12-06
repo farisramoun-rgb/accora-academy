@@ -1,0 +1,138 @@
+[
+  {
+    "topicId": "cmw9m3em900j0xj9ncwi580we",
+    "conceptIndex": 0,
+    "spec": {
+      "kind": "formula",
+      "title": "Net Present Value: Annuity and Perpetuity",
+      "caption": "NPV discounts every future cash flow at rate r and subtracts the initial investment. For equal annual cash flows this widget uses the annuity present-value formula, with the perpetuity value (CF / r) shown alongside.",
+      "insight": "Positive NPV earns more than the required return and creates value; negative destroys it; zero earns exactly the required rate. Independent projects: accept if NPV > 0.",
+      "params": [
+        { "name": "initial_investment", "label": "Initial Investment", "min": 0, "max": 1000000, "step": 5000, "default": 100000, "unit": "$" },
+        { "name": "annual_cf", "label": "Annual Cash Flow", "min": 0, "max": 500000, "step": 1000, "default": 30000, "unit": "$" },
+        { "name": "life_years", "label": "Project Life", "min": 1, "max": 30, "step": 1, "default": 5, "unit": "years" },
+        { "name": "rate_pct", "label": "Discount Rate", "min": 0.5, "max": 40, "step": 0.5, "default": 10, "unit": "%" }
+      ],
+      "outputs": [
+        { "name": "pv_inflows", "label": "PV of Cash Inflows", "formula": "annual_cf * (1 - 1 / pow(1 + rate_pct / 100, life_years)) / (rate_pct / 100)", "precision": 0 },
+        { "name": "npv", "label": "Net Present Value", "formula": "pv_inflows - initial_investment", "precision": 0, "emphasis": true },
+        { "name": "perpetuity_npv", "label": "NPV if Cash Flows Were Perpetual", "formula": "annual_cf / (rate_pct / 100) - initial_investment", "precision": 0 }
+      ],
+      "chart": { "sweep": "rate_pct", "series": ["npv", "perpetuity_npv"], "xAxisLabel": "Discount Rate (%)", "yAxisLabel": "NPV ($)", "samples": 32 }
+    }
+  },
+  {
+    "topicId": "cmw9m3em900j0xj9ncwi580we",
+    "conceptIndex": 1,
+    "spec": {
+      "kind": "formula",
+      "title": "The Discount Rate Must Match Project Risk",
+      "caption": "The same project evaluated three ways: at the company WACC, at a lower rate for a safer-than-average project, and at a higher rate for a riskier one. Only the risk-matched rate gives the right verdict.",
+      "insight": "Using one WACC fits all accepts too many risky projects and rejects too many safe ones. Same-risk projects use WACC; higher risk adds a premium and lower risk subtracts an adjustment.",
+      "params": [
+        { "name": "initial_investment", "label": "Initial Investment", "min": 0, "max": 1000000, "step": 5000, "default": 100000, "unit": "$" },
+        { "name": "annual_cf", "label": "Annual Cash Flow", "min": 0, "max": 500000, "step": 1000, "default": 30000, "unit": "$" },
+        { "name": "life_years", "label": "Project Life", "min": 1, "max": 30, "step": 1, "default": 5, "unit": "years" },
+        { "name": "wacc_pct", "label": "Company WACC (%)", "min": 0.5, "max": 40, "step": 0.5, "default": 10, "unit": "%" },
+        { "name": "low_risk_pct", "label": "Low-Risk Rate (%)", "min": 0.5, "max": 40, "step": 0.5, "default": 8, "unit": "%" },
+        { "name": "high_risk_pct", "label": "High-Risk Rate (%)", "min": 0.5, "max": 60, "step": 0.5, "default": 15, "unit": "%" }
+      ],
+      "outputs": [
+        { "name": "npv_wacc", "label": "NPV at Company WACC", "formula": "annual_cf * (1 - 1 / pow(1 + wacc_pct / 100, life_years)) / (wacc_pct / 100) - initial_investment", "precision": 0 },
+        { "name": "npv_low_risk", "label": "NPV at Low-Risk Rate", "formula": "annual_cf * (1 - 1 / pow(1 + low_risk_pct / 100, life_years)) / (low_risk_pct / 100) - initial_investment", "precision": 0, "emphasis": true },
+        { "name": "npv_high_risk", "label": "NPV at High-Risk Rate", "formula": "annual_cf * (1 - 1 / pow(1 + high_risk_pct / 100, life_years)) / (high_risk_pct / 100) - initial_investment", "precision": 0, "emphasis": true }
+      ],
+      "chart": { "sweep": "wacc_pct", "series": ["npv_wacc", "npv_low_risk", "npv_high_risk"], "xAxisLabel": "Company WACC (%)", "yAxisLabel": "NPV ($)", "samples": 32 }
+    }
+  },
+  {
+    "topicId": "cmw9m3em900j0xj9ncwi580we",
+    "conceptIndex": 2,
+    "spec": {
+      "kind": "formula",
+      "title": "NPV's Reinvestment Rate Assumption",
+      "caption": "Intermediate cash flows reinvested to the end of the project grow at the reinvestment rate. NPV effectively assumes reinvestment at the cost of capital; IRR assumes reinvestment at the IRR itself, often unrealistically high.",
+      "insight": "Reinvesting $100,000 of Year-3 cash flow at WACC is realistic; reinvesting at a 30% IRR usually is not. NPV also measures dollar wealth created directly and NPVs add - IRRs do not.",
+      "params": [
+        { "name": "annual_cf", "label": "Annual Cash Flow", "min": 0, "max": 500000, "step": 1000, "default": 30000, "unit": "$" },
+        { "name": "life_years", "label": "Project Life", "min": 1, "max": 30, "step": 1, "default": 5, "unit": "years" },
+        { "name": "rate_pct", "label": "Cost of Capital (%)", "min": 1, "max": 40, "step": 0.5, "default": 10, "unit": "%" },
+        { "name": "irr_pct", "label": "Assumed IRR (%)", "min": 1, "max": 60, "step": 1, "default": 25, "unit": "%" }
+      ],
+      "outputs": [
+        { "name": "fv_at_cost", "label": "FV Reinvested at Cost of Capital", "formula": "annual_cf * (pow(1 + rate_pct / 100, life_years) - 1) / (rate_pct / 100)", "precision": 0, "emphasis": true },
+        { "name": "fv_at_irr", "label": "FV Reinvested at IRR", "formula": "annual_cf * (pow(1 + irr_pct / 100, life_years) - 1) / (irr_pct / 100)", "precision": 0 },
+        { "name": "overstatement_gap", "label": "IRR Overstatement Gap", "formula": "fv_at_irr - fv_at_cost", "precision": 0, "emphasis": true }
+      ],
+      "chart": { "sweep": "irr_pct", "series": ["fv_at_irr", "fv_at_cost"], "xAxisLabel": "Assumed IRR (%)", "yAxisLabel": "Future Value ($)", "samples": 32 }
+    }
+  },
+  {
+    "topicId": "cmw9m3em900j0xj9ncwi580we",
+    "conceptIndex": 3,
+    "spec": {
+      "kind": "formula",
+      "title": "NPV Profile: NPV Against the Discount Rate",
+      "caption": "The profile plots NPV at every discount rate. At 0% NPV is just undiscounted cash flows minus the investment (its maximum); it falls as the rate rises and crosses zero exactly at the project's IRR.",
+      "insight": "Projects with cash flows concentrated in later years have steeper profiles - extending the life here makes NPV far more sensitive to the rate. The zero-crossing discount rate is the IRR.",
+      "params": [
+        { "name": "initial_investment", "label": "Initial Investment", "min": 0, "max": 1000000, "step": 5000, "default": 100000, "unit": "$" },
+        { "name": "annual_cf", "label": "Annual Cash Flow", "min": 0, "max": 500000, "step": 1000, "default": 30000, "unit": "$" },
+        { "name": "life_years", "label": "Project Life", "min": 1, "max": 30, "step": 1, "default": 5, "unit": "years" },
+        { "name": "rate_pct", "label": "Discount Rate", "min": 0.5, "max": 50, "step": 0.5, "default": 10, "unit": "%" }
+      ],
+      "outputs": [
+        { "name": "npv", "label": "NPV at Chosen Rate", "formula": "annual_cf * (1 - 1 / pow(1 + rate_pct / 100, life_years)) / (rate_pct / 100) - initial_investment", "precision": 0, "emphasis": true },
+        { "name": "pv_inflows", "label": "PV of Cash Inflows", "formula": "annual_cf * (1 - 1 / pow(1 + rate_pct / 100, life_years)) / (rate_pct / 100)", "precision": 0 },
+        { "name": "npv_at_zero", "label": "NPV at 0% (Undiscounted)", "formula": "annual_cf * life_years - initial_investment", "precision": 0 }
+      ],
+      "chart": { "sweep": "rate_pct", "series": ["npv"], "xAxisLabel": "Discount Rate (%)", "yAxisLabel": "NPV ($)", "samples": 40 }
+    }
+  },
+  {
+    "topicId": "cmw9m3em900j0xj9ncwi580we",
+    "conceptIndex": 4,
+    "spec": {
+      "kind": "formula",
+      "title": "NPV Conflicts: Scale and the Crossover Rate",
+      "caption": "Project A is small and short (100k a year for 3 years); Project B is large and long (300k a year for 5 years). Sweep the discount rate to see which NPV wins - their profiles cross at the crossover rate.",
+      "insight": "At low rates B's big late cash flows dominate; at high rates A's early flows win. Size differences can also pit NPV against IRR. For mutually exclusive projects always follow the higher NPV - it maximizes wealth.",
+      "params": [
+        { "name": "rate_pct", "label": "Discount Rate (%)", "min": 0.5, "max": 50, "step": 0.5, "default": 10, "unit": "%" },
+        { "name": "initial_a", "label": "Project A Investment", "min": 0, "max": 1000000, "step": 5000, "default": 200000, "unit": "$" },
+        { "name": "annual_a", "label": "Project A Annual CF (3 yrs)", "min": 0, "max": 500000, "step": 5000, "default": 100000, "unit": "$" },
+        { "name": "initial_b", "label": "Project B Investment", "min": 0, "max": 5000000, "step": 10000, "default": 1000000, "unit": "$" },
+        { "name": "annual_b", "label": "Project B Annual CF (5 yrs)", "min": 0, "max": 1000000, "step": 5000, "default": 300000, "unit": "$" }
+      ],
+      "outputs": [
+        { "name": "npv_a", "label": "Project A NPV", "formula": "annual_a * (1 - 1 / pow(1 + rate_pct / 100, 3)) / (rate_pct / 100) - initial_a", "precision": 0 },
+        { "name": "npv_b", "label": "Project B NPV", "formula": "annual_b * (1 - 1 / pow(1 + rate_pct / 100, 5)) / (rate_pct / 100) - initial_b", "precision": 0 },
+        { "name": "advantage_b", "label": "B's NPV Advantage over A", "formula": "npv_b - npv_a", "precision": 0, "emphasis": true }
+      ],
+      "chart": { "sweep": "rate_pct", "series": ["npv_a", "npv_b"], "xAxisLabel": "Discount Rate (%)", "yAxisLabel": "NPV ($)", "samples": 40 }
+    }
+  },
+  {
+    "topicId": "cmw9m3em900j0xj9ncwi580we",
+    "conceptIndex": 5,
+    "spec": {
+      "kind": "formula",
+      "title": "Unequal Lives: Equivalent Annual Annuity",
+      "caption": "A 6-year project's NPV is naturally bigger than a 3-year project's, so raw NPVs cannot be compared. EAA = NPV / PVIFA(r, n) spreads each NPV over its own life; the higher EAA wins (same ranking as replacement chains).",
+      "insight": "Defaults show the trap: the long project has the larger raw NPV but the short project has the higher EAA, so the short project is more efficient per year. EAA is faster than extending both to a common life.",
+      "params": [
+        { "name": "rate_pct", "label": "Discount Rate (%)", "min": 0.5, "max": 40, "step": 0.5, "default": 10, "unit": "%" },
+        { "name": "npv_short", "label": "Short Project NPV", "min": 0, "max": 1000000, "step": 5000, "default": 50000, "unit": "$" },
+        { "name": "life_short", "label": "Short Project Life", "min": 1, "max": 20, "step": 1, "default": 3, "unit": "years" },
+        { "name": "npv_long", "label": "Long Project NPV", "min": 0, "max": 2000000, "step": 5000, "default": 70000, "unit": "$" },
+        { "name": "life_long", "label": "Long Project Life", "min": 1, "max": 30, "step": 1, "default": 6, "unit": "years" }
+      ],
+      "outputs": [
+        { "name": "eaa_short", "label": "EAA - Short Project", "formula": "npv_short / ((1 - 1 / pow(1 + rate_pct / 100, life_short)) / (rate_pct / 100))", "precision": 0, "emphasis": true },
+        { "name": "eaa_long", "label": "EAA - Long Project", "formula": "npv_long / ((1 - 1 / pow(1 + rate_pct / 100, life_long)) / (rate_pct / 100))", "precision": 0, "emphasis": true },
+        { "name": "eaa_gap", "label": "Short Project EAA Advantage", "formula": "eaa_short - eaa_long", "precision": 0 }
+      ],
+      "chart": { "sweep": "rate_pct", "series": ["eaa_short", "eaa_long"], "xAxisLabel": "Discount Rate (%)", "yAxisLabel": "EAA ($/yr)", "samples": 32 }
+    }
+  }
+]

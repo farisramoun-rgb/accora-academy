@@ -1,0 +1,11 @@
+node_modules
+.next
+.open-next
+.wrangler
+.git
+# Secrets must never enter the image — hosts inject them as env vars instead.
+.env*
+.dev.vars*
+!.dev.vars.example
+coverage
+*.log

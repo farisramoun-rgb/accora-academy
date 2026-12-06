@@ -1,0 +1,182 @@
+[
+  {
+    "topicId": "cmv0a33dz00c813ikh5hfrr1z",
+    "conceptIndex": 0,
+    "spec": {
+      "kind": "scenario",
+      "title": "An AIS Is a System: Six Interdependent Components",
+      "caption": "People, procedures, data, software, infrastructure, and controls — if one fails, the whole system is compromised.",
+      "insight": "An accounting information system collects, stores, manages, and processes financial data through six interdependent components. The weakest component caps the integrity of everything downstream — there is no compensating for untrained people with better software.",
+      "params": [
+        { "name": "people", "label": "People", "min": 0, "max": 100, "step": 5, "default": 70, "description": "Users, operators, and managers (illustrative)." },
+        { "name": "procedures", "label": "Procedures", "min": 0, "max": 100, "step": 5, "default": 70, "description": "Rules for collecting, processing, storing data (illustrative)." },
+        { "name": "data", "label": "Data", "min": 0, "max": 100, "step": 5, "default": 70, "description": "Raw financial and operational facts (illustrative)." },
+        { "name": "software", "label": "Software", "min": 0, "max": 100, "step": 5, "default": 70, "description": "Applications processing the data (illustrative)." },
+        { "name": "infrastructure", "label": "IT Infrastructure", "min": 0, "max": 100, "step": 5, "default": 70, "description": "Hardware, networks, cloud servers (illustrative)." },
+        { "name": "controls", "label": "Internal Controls", "min": 0, "max": 100, "step": 5, "default": 70, "description": "Security and integrity checks (illustrative)." }
+      ],
+      "outputs": [
+        { "name": "system_integrity", "label": "System Integrity (Weakest Link)", "formula": "min(people, procedures, data, software, infrastructure, controls)", "precision": 0, "emphasis": true },
+        { "name": "readiness_average", "label": "Average Readiness", "formula": "(people + procedures + data + software + infrastructure + controls) / 6", "precision": 1 }
+      ],
+      "scenarios": [
+        { "label": "The software-only illusion", "description": "Premium software, untrained people, no controls: integrity capped at 25.", "changes": [{ "name": "people", "value": 30 }, { "name": "controls", "value": 25 }, { "name": "software", "value": 95 }] },
+        { "label": "Balanced system", "description": "All six components developed together.", "changes": [{ "name": "people", "value": 80 }, { "name": "procedures", "value": 80 }, { "name": "data", "value": 80 }, { "name": "software", "value": 85 }, { "name": "infrastructure", "value": 80 }, { "name": "controls", "value": 80 }] },
+        { "label": "Untrained operators", "description": "Everything modern except the humans — integrity falls to 20.", "changes": [{ "name": "people", "value": 20 }] }
+      ],
+      "chart": { "sweep": "controls", "series": ["system_integrity", "readiness_average"], "xAxisLabel": "Internal Controls", "yAxisLabel": "Score (Illustrative)", "samples": 20 }
+    }
+  },
+  {
+    "topicId": "cmv0a33dz00c813ikh5hfrr1z",
+    "conceptIndex": 1,
+    "spec": {
+      "kind": "formula",
+      "title": "Six Components: Why 'Just Software' Fails the Exam",
+      "caption": "Software is one of six. Great software with untrained people and no controls is a failed AIS.",
+      "insight": "Exam trap: describing the AIS as 'the accounting software' misses people, procedures, data, infrastructure, and controls. Report reliability needs both clean data and the controls that keep them clean.",
+      "params": [
+        { "name": "software_quality", "label": "Software Quality", "min": 0, "max": 100, "step": 5, "default": 80 },
+        { "name": "people_training", "label": "People Training", "min": 0, "max": 100, "step": 5, "default": 70 },
+        { "name": "control_strength", "label": "Internal Control Strength", "min": 0, "max": 100, "step": 5, "default": 65 },
+        { "name": "data_quality", "label": "Data Quality", "min": 0, "max": 100, "step": 5, "default": 75 }
+      ],
+      "outputs": [
+        { "name": "ais_effectiveness", "label": "AIS Effectiveness (Weakest Link)", "formula": "min(software_quality, people_training, control_strength, data_quality)", "precision": 0, "emphasis": true },
+        { "name": "report_reliability", "label": "Report Reliability (Illustrative)", "formula": "data_quality * control_strength / 100", "precision": 1, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Software-rich, system-poor", "description": "95-point software, 25-point training and controls: effectiveness stuck at 25.", "changes": [{ "name": "software_quality", "value": 95 }, { "name": "people_training", "value": 25 }, { "name": "control_strength", "value": 20 }] },
+        { "label": "Balanced build", "description": "All four developed together — reliability near 70.", "changes": [{ "name": "software_quality", "value": 85 }, { "name": "people_training", "value": 82 }, { "name": "control_strength", "value": 85 }, { "name": "data_quality", "value": 82 }] },
+        { "label": "Controls rescue (partly)", "description": "Dirty legacy data (35) with strong controls still caps effectiveness at 35.", "changes": [{ "name": "data_quality", "value": 35 }, { "name": "control_strength", "value": 90 }] }
+      ],
+      "chart": { "sweep": "people_training", "series": ["ais_effectiveness", "report_reliability"], "xAxisLabel": "People Training", "yAxisLabel": "Score (Illustrative)", "samples": 20 }
+    }
+  },
+  {
+    "topicId": "cmv0a33dz00c813ikh5hfrr1z",
+    "conceptIndex": 2,
+    "spec": {
+      "kind": "formula",
+      "title": "TPS: Garbage In, Garbage Out",
+      "caption": "The transaction processing layer records every sale, payroll item, and receipt — its errors poison everything above it.",
+      "insight": "A TPS must be reliable, fast, and accurate because the AIS, ERP dashboards, and financial statements all consume its output. A wrong POS price flows up into a misstated statement: the TPS is the critical first line of defense.",
+      "params": [
+        { "name": "daily_transactions", "label": "Daily Transactions", "min": 100, "max": 1000000, "step": 100, "default": 10000, "unit": "txns/day" },
+        { "name": "error_rate_pct", "label": "Capture Error Rate", "min": 0.01, "max": 10, "step": 0.01, "default": 0.5, "unit": "%" },
+        { "name": "cost_per_error", "label": "Correction Cost per Error", "min": 1, "max": 5000, "step": 5, "default": 50, "unit": "$", "description": "Rework, reconciliation, and downstream fix cost." }
+      ],
+      "outputs": [
+        { "name": "errors_per_day", "label": "Erroneous Transactions / Day", "formula": "daily_transactions * error_rate_pct / 100", "precision": 1 },
+        { "name": "daily_correction_cost", "label": "Daily Correction Cost", "formula": "daily_transactions * error_rate_pct / 100 * cost_per_error", "precision": 0, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Accurate TPS", "description": "0.05% errors at $50 each: 5 mistakes a day, $250 to fix.", "changes": [{ "name": "error_rate_pct", "value": 0.05 }, { "name": "cost_per_error", "value": 50 }] },
+        { "label": "Sloppy entry", "description": "2% error rate: 200 bad transactions daily and $10k of rework.", "changes": [{ "name": "error_rate_pct", "value": 2 }] },
+        { "label": "Costly downstream errors", "description": "Half-percent errors, but each corrupts ERP reporting at $500 a pop.", "changes": [{ "name": "error_rate_pct", "value": 0.5 }, { "name": "cost_per_error", "value": 500 }] }
+      ],
+      "chart": { "sweep": "error_rate_pct", "series": ["errors_per_day"], "xAxisLabel": "Capture Error Rate (%)", "yAxisLabel": "Errors per Day", "samples": 40 }
+    }
+  },
+  {
+    "topicId": "cmv0a33dz00c813ikh5hfrr1z",
+    "conceptIndex": 3,
+    "spec": {
+      "kind": "formula",
+      "title": "ERP: Killing the Silos and Duplicate Entry",
+      "caption": "Siloed departmental databases force re-keying; one integrated database updates inventory, manufacturing, and receivables at once.",
+      "insight": "In an ERP, Sales entering an order simultaneously updates Inventory, triggers a Manufacturing work order, and logs the AR entry. Eliminating duplicate entry removes wasted hours and the human errors that ride along with them.",
+      "params": [
+        { "name": "duplicate_entries", "label": "Duplicate Entries per Day", "min": 0, "max": 20000, "step": 50, "default": 2000, "unit": "entries/day" },
+        { "name": "minutes_per_entry", "label": "Minutes per Entry", "min": 0.5, "max": 15, "step": 0.5, "default": 2, "unit": "min" },
+        { "name": "hourly_cost", "label": "Loaded Hourly Cost", "min": 10, "max": 200, "step": 5, "default": 40, "unit": "$/hr" },
+        { "name": "workdays", "label": "Working Days per Year", "min": 200, "max": 365, "step": 5, "default": 250, "unit": "days" }
+      ],
+      "outputs": [
+        { "name": "wasted_hours_day", "label": "Wasted Hours per Day", "formula": "duplicate_entries * minutes_per_entry / 60", "precision": 1 },
+        { "name": "annual_waste_cost", "label": "Annual Cost of Duplicate Entry", "formula": "duplicate_entries * minutes_per_entry / 60 * hourly_cost * workdays", "precision": 0, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Siloed departments", "description": "Every department re-keys the same data: 2,000 entries a day, ~$333k a year wasted.", "changes": [{ "name": "duplicate_entries", "value": 2000 }] },
+        { "label": "Unified ERP", "description": "Single database: only exceptions get entered twice (50/day).", "changes": [{ "name": "duplicate_entries", "value": 50 }] },
+        { "label": "Partial integration", "description": "Finance and sales integrated; operations still on spreadsheets (800/day).", "changes": [{ "name": "duplicate_entries", "value": 800 }] }
+      ],
+      "chart": { "sweep": "duplicate_entries", "series": ["annual_waste_cost"], "xAxisLabel": "Duplicate Entries per Day", "yAxisLabel": "Annual Waste Cost ($)", "samples": 40 }
+    }
+  },
+  {
+    "topicId": "cmv0a33dz00c813ikh5hfrr1z",
+    "conceptIndex": 4,
+    "spec": {
+      "kind": "formula",
+      "title": "ERP Payback: Visibility, Efficiency, Scalability",
+      "caption": "Real-time numbers replace the month-end wait — but only if the data and training are ready.",
+      "insight": "Managers see operational impact instantly instead of at close, automation cuts redundant entry and error, and the platform scales to new lines and acquisitions. The trap: a massive ERP layered on uncleaned legacy data with untrained staff fails catastrophically.",
+      "params": [
+        { "name": "annual_savings", "label": "Annual Process Savings", "min": 0, "max": 5000000, "step": 10000, "default": 300000, "unit": "$/yr" },
+        { "name": "erp_annual_cost", "label": "ERP Annual Run Cost", "min": 0, "max": 3000000, "step": 10000, "default": 200000, "unit": "$/yr", "description": "Licences, support, and internal run team." },
+        { "name": "close_days_before", "label": "Month-End Close (Before)", "min": 5, "max": 30, "step": 1, "default": 10, "unit": "days" },
+        { "name": "close_days_saved", "label": "Days Saved by ERP", "min": 0, "max": 25, "step": 1, "default": 8, "unit": "days" }
+      ],
+      "outputs": [
+        { "name": "net_benefit", "label": "Net Annual Benefit", "formula": "annual_savings - erp_annual_cost", "precision": 0, "emphasis": true },
+        { "name": "close_acceleration_pct", "label": "Close Acceleration (%)", "formula": "close_days_saved / max(1, close_days_before) * 100", "precision": 1, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Healthy implementation", "description": "$300k saved vs $200k run cost; close accelerates 80%.", "changes": [{ "name": "annual_savings", "value": 300000 }, { "name": "erp_annual_cost", "value": 200000 }] },
+        { "label": "Failed rollout", "description": "Dirty legacy data, untrained staff: savings collapse while costs balloon.", "changes": [{ "name": "annual_savings", "value": 50000 }, { "name": "erp_annual_cost", "value": 400000 }] },
+        { "label": "Scale-up dividend", "description": "New product lines ride the same platform: savings double.", "changes": [{ "name": "annual_savings", "value": 600000 }] }
+      ],
+      "chart": { "sweep": "annual_savings", "series": ["net_benefit"], "xAxisLabel": "Annual Process Savings ($)", "yAxisLabel": "Net Annual Benefit ($)", "samples": 40 }
+    }
+  },
+  {
+    "topicId": "cmv0a33dz00c813ikh5hfrr1z",
+    "conceptIndex": 5,
+    "spec": {
+      "kind": "formula",
+      "title": "ERP Failure Risk: Data Cleanup and Training Decide",
+      "caption": "The bridge role of the management accountant starts before go-live: clean data and trained people, or the project fails.",
+      "insight": "Knowing where data flows tells you where controls belong. Implementing an expensive ERP without cleaning legacy data or training staff is the classic multi-million-dollar failure — price both gaps before approving.",
+      "params": [
+        { "name": "implementation_cost", "label": "Implementation Investment", "min": 100000, "max": 20000000, "step": 50000, "default": 2000000, "unit": "$" },
+        { "name": "legacy_data_cleaned_pct", "label": "Legacy Data Cleaned (%)", "min": 0, "max": 100, "step": 5, "default": 30, "unit": "%" },
+        { "name": "staff_trained_pct", "label": "Staff Trained (%)", "min": 0, "max": 100, "step": 5, "default": 40, "unit": "%" }
+      ],
+      "outputs": [
+        { "name": "failure_risk_index", "label": "Failure Risk Index (Illustrative)", "formula": "((100 - legacy_data_cleaned_pct) + (100 - staff_trained_pct)) / 2", "precision": 1 },
+        { "name": "expected_failure_cost", "label": "Expected Failure Cost (Illustrative)", "formula": "implementation_cost * (((100 - legacy_data_cleaned_pct) + (100 - staff_trained_pct)) / 2) / 100", "precision": 0, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Neglected migration", "description": "20% cleaned, 30% trained: expected failure cost $1.5M on a $2M project.", "changes": [{ "name": "legacy_data_cleaned_pct", "value": 20 }, { "name": "staff_trained_pct", "value": 30 }] },
+        { "label": "Prepared rollout", "description": "90% cleaned, 95% trained: failure cost falls to ~$150k.", "changes": [{ "name": "legacy_data_cleaned_pct", "value": 90 }, { "name": "staff_trained_pct", "value": 95 }] },
+        { "label": "Trained but dirty", "description": "Training alone doesn't fix poisoned master data: risk stays high.", "changes": [{ "name": "legacy_data_cleaned_pct", "value": 25 }, { "name": "staff_trained_pct", "value": 95 }] }
+      ],
+      "chart": { "sweep": "legacy_data_cleaned_pct", "series": ["expected_failure_cost"], "xAxisLabel": "Legacy Data Cleaned (%)", "yAxisLabel": "Expected Failure Cost ($, Illustrative)", "samples": 20 }
+    }
+  },
+  {
+    "topicId": "cmv0a33dz00c813ikh5hfrr1z",
+    "conceptIndex": 6,
+    "spec": {
+      "kind": "scenario",
+      "title": "AIS Foundations Feed Controls, Analytics, and Lean",
+      "caption": "Accurate TPS data and embedded controls are prerequisites — predictive analytics on garbage data is fiction.",
+      "insight": "IT general controls and segregation of duties live inside the AIS/ERP (10.2 & 10.6); data analytics (11.3) is impossible on inaccurate transaction data; ERP implementation is often the ultimate lean initiative (9.3), eliminating redundant processes.",
+      "params": [
+        { "name": "data_accuracy_pct", "label": "TPS/AIS Data Accuracy", "min": 0, "max": 100, "step": 5, "default": 70, "unit": "%" },
+        { "name": "control_embedded_pct", "label": "Controls Embedded in AIS/ERP", "min": 0, "max": 100, "step": 5, "default": 75, "unit": "%" }
+      ],
+      "outputs": [
+        { "name": "analytics_ceiling", "label": "Analytics Reliability Ceiling", "formula": "data_accuracy_pct", "precision": 0, "emphasis": true },
+        { "name": "combined_readiness", "label": "Combined Readiness (Weakest Link)", "formula": "min(data_accuracy_pct, control_embedded_pct)", "precision": 0, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Garbage TPS data", "description": "20% accurate data caps analytics at 20, whatever the dashboards look like.", "changes": [{ "name": "data_accuracy_pct", "value": 20 }, { "name": "control_embedded_pct", "value": 80 }] },
+        { "label": "Controlled, accurate flow", "description": "Clean data through embedded controls: analytics can be trusted.", "changes": [{ "name": "data_accuracy_pct", "value": 90 }, { "name": "control_embedded_pct", "value": 90 }] },
+        { "label": "Analytics on sand", "description": "Middling data and weak controls: readiness is the weaker of the two.", "changes": [{ "name": "data_accuracy_pct", "value": 35 }, { "name": "control_embedded_pct", "value": 40 }] }
+      ],
+      "chart": { "sweep": "data_accuracy_pct", "series": ["combined_readiness", "analytics_ceiling"], "xAxisLabel": "Data Accuracy (%)", "yAxisLabel": "Readiness (Illustrative)", "samples": 20 }
+    }
+  }
+]

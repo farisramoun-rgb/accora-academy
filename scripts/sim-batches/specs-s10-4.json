@@ -1,0 +1,144 @@
+[
+ {
+  "topicId": "cmw9m3d7800ioxj9n6syqlmo8",
+  "conceptIndex": 1,
+  "spec": {
+   "kind": "scenario",
+   "title": "Screening vs. Analysis in the Six-Step Process",
+   "caption": "Screening is a quick pass/fail filter; analysis is a full NPV and IRR evaluation. Compare payback against a threshold alongside NPV and the profitability index.",
+   "insight": "A project that fails a basic screening criterion can be rejected early, but a project that passes the screen cannot be rejected on screening criteria alone, because screening is not a substitute for full NPV analysis.",
+   "params": [
+    { "name": "payback_years", "label": "Project Payback", "min": 1, "max": 10, "step": 0.5, "default": 4, "unit": "years" },
+    { "name": "payback_threshold", "label": "Screening Payback Threshold", "min": 1, "max": 8, "step": 0.5, "default": 3, "unit": "years" },
+    { "name": "npv", "label": "Full-Analysis NPV", "min": -2000000, "max": 5000000, "step": 50000, "default": 800000, "unit": "$" },
+    { "name": "investment", "label": "Initial Investment", "min": 100000, "max": 5000000, "step": 50000, "default": 2000000, "unit": "$" }
+   ],
+   "outputs": [
+    { "name": "payback_gap", "label": "Years Inside Threshold", "formula": "payback_threshold - payback_years", "precision": 1 },
+    { "name": "profitability_index", "label": "Profitability Index", "formula": "1 + npv / investment", "precision": 2, "emphasis": true },
+    { "name": "npv_per_year", "label": "NPV per Year of Payback", "formula": "npv / payback_years", "precision": 0 }
+   ],
+   "scenarios": [
+    { "label": "Passes screen, positive NPV", "description": "Payback is inside the threshold and full analysis confirms positive NPV, so the project moves through screening and analysis to selection.", "changes": [{ "name": "payback_years", "value": 2 }, { "name": "npv", "value": 800000 }] },
+    { "label": "Fails payback screen", "description": "The project misses the basic payback criterion, so rejecting it at the screening stage is appropriate. The positive NPV shows the value being forgone if the screen is rigid.", "changes": [{ "name": "payback_years", "value": 6 }, { "name": "npv", "value": 1500000 }] },
+    { "label": "Passes screen, negative NPV", "description": "The quick filter says yes, but detailed analysis shows value destruction. Screening never substitutes for the full evaluation.", "changes": [{ "name": "payback_years", "value": 2.5 }, { "name": "npv", "value": -400000 }] },
+    { "label": "Strategic exception", "description": "A long-payback project with strong strategic value may be escalated as an explicit exception rather than silently waved through screening.", "changes": [{ "name": "payback_years", "value": 8 }, { "name": "payback_threshold", "value": 4 }, { "name": "npv", "value": 2000000 }] }
+   ]
+  }
+ },
+ {
+  "topicId": "cmw9m3d7800ioxj9n6syqlmo8",
+  "conceptIndex": 2,
+  "spec": {
+   "kind": "scenario",
+   "title": "Matching Hurdle Rates to Project Risk",
+   "caption": "Different project types carry different risk. Add a risk premium to the company WACC and see how the hurdle rate changes project NPV.",
+   "insight": "The higher the project's risk category, the higher the discount rate should be; applying one WACC to every project over-invests in risky projects and under-invests in safe ones.",
+   "params": [
+    { "name": "wacc", "label": "Company WACC", "min": 6, "max": 14, "step": 0.5, "default": 10, "unit": "%" },
+    { "name": "risk_premium", "label": "Project Risk Premium", "min": 0, "max": 10, "step": 0.5, "default": 2, "unit": "%" },
+    { "name": "outlay", "label": "Initial Outlay", "min": 100000, "max": 5000000, "step": 50000, "default": 1000000, "unit": "$" },
+    { "name": "annual_cf", "label": "Annual Cash Inflow", "min": 20000, "max": 1000000, "step": 10000, "default": 250000, "unit": "$" },
+    { "name": "years", "label": "Project Life", "min": 5, "max": 20, "step": 1, "default": 10, "unit": "years" }
+   ],
+   "outputs": [
+    { "name": "hurdle_rate", "label": "Risk-Adjusted Hurdle Rate", "formula": "wacc + risk_premium", "precision": 1, "emphasis": true },
+    { "name": "npv_at_hurdle", "label": "NPV at Hurdle Rate", "formula": "annual_cf * (1 - pow(1 + (wacc + risk_premium) / 100, years)) / ((wacc + risk_premium) / 100) - outlay", "precision": 0 },
+    { "name": "pv_inflows", "label": "PV of Inflows at Hurdle", "formula": "annual_cf * (1 - pow(1 + (wacc + risk_premium) / 100, years)) / ((wacc + risk_premium) / 100)", "precision": 0 }
+   ],
+   "scenarios": [
+    { "label": "Replacement (maintenance)", "description": "A routine replacement of worn-out equipment is low risk, so a small premium over WACC is enough to justify it.", "changes": [{ "name": "risk_premium", "value": 1 }] },
+    { "label": "Expansion (existing products)", "description": "Adding capacity for a known product needs demand forecasting and a moderate risk premium.", "changes": [{ "name": "risk_premium", "value": 3 }] },
+    { "label": "Expansion (new market)", "description": "Entering a new geographic market adds substantial uncertainty, so a much higher hurdle rate is warranted.", "changes": [{ "name": "risk_premium", "value": 6 }] },
+    { "label": "Strategic R&D", "description": "Long-horizon strategic initiatives are the hardest to quantify and carry the highest required return, with strategic judgment alongside the numbers.", "changes": [{ "name": "risk_premium", "value": 9 }] }
+   ],
+   "chart": { "sweep": "risk_premium", "series": ["hurdle_rate", "npv_at_hurdle"], "xAxisLabel": "Project Risk Premium (%)", "yAxisLabel": "Hurdle Rate / NPV" }
+  }
+ },
+ {
+  "topicId": "cmw9m3d7800ioxj9n6syqlmo8",
+  "conceptIndex": 3,
+  "spec": {
+   "kind": "formula",
+   "title": "Incremental Cash Flows: Sunk, Opportunity, and Tax Shield",
+   "caption": "Build the project's annual cash flow from revenue, cash costs, and depreciation. Then see why sunk costs drop out while opportunity costs and the depreciation tax shield stay in.",
+   "insight": "Capital budgeting uses incremental cash flows: sunk costs are excluded because they happen either way, opportunity costs are included, and depreciation matters only through the tax shield it creates.",
+   "params": [
+    { "name": "revenue", "label": "Incremental Revenue", "min": 100000, "max": 5000000, "step": 50000, "default": 1000000, "unit": "$" },
+    { "name": "cash_opex", "label": "Cash Operating Costs", "min": 50000, "max": 3000000, "step": 50000, "default": 600000, "unit": "$" },
+    { "name": "depreciation", "label": "Depreciation", "min": 0, "max": 500000, "step": 10000, "default": 200000, "unit": "$" },
+    { "name": "tax_rate", "label": "Tax Rate", "min": 0, "max": 40, "step": 1, "default": 25, "unit": "%" },
+    { "name": "sunk_cost", "label": "Sunk Cost Already Spent", "min": 0, "max": 500000, "step": 10000, "default": 100000, "unit": "$" },
+    { "name": "opportunity_cost", "label": "Annual Opportunity Cost", "min": 0, "max": 300000, "step": 10000, "default": 50000, "unit": "$" }
+   ],
+   "outputs": [
+    { "name": "operating_cf", "label": "After-Tax Operating Cash Flow", "formula": "(revenue - cash_opex - depreciation) * (1 - tax_rate / 100) + depreciation", "precision": 0, "emphasis": true },
+    { "name": "tax_shield", "label": "Depreciation Tax Shield", "formula": "depreciation * tax_rate / 100", "precision": 0 },
+    { "name": "incremental_cf", "label": "Incremental Cash Flow", "formula": "(revenue - cash_opex - depreciation) * (1 - tax_rate / 100) + depreciation - opportunity_cost", "precision": 0 }
+   ],
+   "scenarios": [
+    { "label": "Sunk research is ignored", "description": "Market research already paid for does not belong in the decision. Change the sunk-cost slider and the cash flows do not move.", "changes": [{ "name": "sunk_cost", "value": 400000 }] },
+    { "label": "Opportunity cost is included", "description": "Using a factory that could be rented out forgoes rent, so that forgone cash must be charged against the project.", "changes": [{ "name": "opportunity_cost", "value": 150000 }] },
+    { "label": "Depreciation creates a tax shield", "description": "Depreciation is not a cash outflow, but it reduces taxable income, and the tax saved is a real cash benefit.", "changes": [{ "name": "depreciation", "value": 400000 }, { "name": "tax_rate", "value": 30 }] },
+    { "label": "Clean incremental view", "description": "Revenue, cash costs, the tax shield, and the opportunity cost are all that remain once non-incremental items are stripped out.", "changes": [{ "name": "sunk_cost", "value": 0 }, { "name": "opportunity_cost", "value": 100000 }, { "name": "depreciation", "value": 250000 }] }
+   ],
+   "chart": { "sweep": "revenue", "series": ["operating_cf", "incremental_cf"], "xAxisLabel": "Incremental Revenue ($)", "yAxisLabel": "Annual Cash Flow ($)" }
+  }
+ },
+ {
+  "topicId": "cmw9m3d7800ioxj9n6syqlmo8",
+  "conceptIndex": 4,
+  "spec": {
+   "kind": "scenario",
+   "title": "Independent, Mutually Exclusive, and Capital-Rationed Choices",
+   "caption": "Two projects with different sizes and NPVs. See when to accept both, when to pick the higher NPV, and when a tight budget forces a profitability-index ranking.",
+   "insight": "Accept every positive-NPV project when they are independent and capital is unlimited; for mutually exclusive projects choose the highest NPV; under capital rationing rank by profitability index.",
+   "params": [
+    { "name": "npv_a", "label": "Project A NPV", "min": 0, "max": 3000000, "step": 50000, "default": 1200000, "unit": "$" },
+    { "name": "investment_a", "label": "Project A Investment", "min": 100000, "max": 3000000, "step": 50000, "default": 1000000, "unit": "$" },
+    { "name": "npv_b", "label": "Project B NPV", "min": 0, "max": 3000000, "step": 50000, "default": 900000, "unit": "$" },
+    { "name": "investment_b", "label": "Project B Investment", "min": 100000, "max": 3000000, "step": 50000, "default": 600000, "unit": "$" },
+    { "name": "budget", "label": "Capital Budget", "min": 200000, "max": 5000000, "step": 50000, "default": 1500000, "unit": "$" }
+   ],
+   "outputs": [
+    { "name": "pi_a", "label": "Project A Profitability Index", "formula": "1 + npv_a / investment_a", "precision": 2, "emphasis": true },
+    { "name": "pi_b", "label": "Project B Profitability Index", "formula": "1 + npv_b / investment_b", "precision": 2, "emphasis": true },
+    { "name": "combined_npv", "label": "Combined NPV if Both Accepted", "formula": "npv_a + npv_b", "precision": 0 }
+   ],
+   "scenarios": [
+    { "label": "Independent, capital available", "description": "The projects do not compete and the budget covers both, so every positive-NPV project is accepted and NPV adds up.", "changes": [{ "name": "budget", "value": 5000000 }] },
+    { "label": "Mutually exclusive", "description": "The projects perform the same function, so only one can be chosen. Pick the higher NPV even though B has the higher profitability index.", "changes": [{ "name": "npv_a", "value": 1400000 }, { "name": "investment_a", "value": 1200000 }, { "name": "npv_b", "value": 700000 }, { "name": "investment_b", "value": 500000 }] },
+    { "label": "Capital rationing bites", "description": "The budget only covers the smaller project. Ranking by profitability index puts B first, maximizing NPV per dollar even though A has more total NPV.", "changes": [{ "name": "budget", "value": 800000 }] },
+    { "label": "Neither fits the budget", "description": "When even the smaller outlay exceeds the budget, no positive-NPV project can be funded without relaxing the constraint.", "changes": [{ "name": "budget", "value": 400000 }, { "name": "investment_b", "value": 700000 }] }
+   ]
+  }
+ },
+ {
+  "topicId": "cmw9m3d7800ioxj9n6syqlmo8",
+  "conceptIndex": 5,
+  "spec": {
+   "kind": "scenario",
+   "title": "Capital Rationing: Ranking by Profitability Index",
+   "caption": "A hard capital budget means not every positive-NPV project gets funded. Compare two projects' NPV, cost, and profitability index to choose the combination that maximizes value.",
+   "insight": "Under capital rationing, rank projects by profitability index, the NPV per dollar invested, because raw NPV ignores how much scarce capital each project consumes.",
+   "params": [
+    { "name": "budget", "label": "Capital Budget", "min": 500000, "max": 5000000, "step": 50000, "default": 1500000, "unit": "$" },
+    { "name": "investment_a", "label": "Project A Investment", "min": 200000, "max": 2000000, "step": 50000, "default": 1000000, "unit": "$" },
+    { "name": "npv_a", "label": "Project A NPV", "min": 100000, "max": 1500000, "step": 50000, "default": 500000, "unit": "$" },
+    { "name": "investment_b", "label": "Project B Investment", "min": 200000, "max": 2000000, "step": 50000, "default": 800000, "unit": "$" },
+    { "name": "npv_b", "label": "Project B NPV", "min": 100000, "max": 1500000, "step": 50000, "default": 520000, "unit": "$" }
+   ],
+   "outputs": [
+    { "name": "pi_a", "label": "Project A Profitability Index", "formula": "1 + npv_a / investment_a", "precision": 2, "emphasis": true },
+    { "name": "pi_b", "label": "Project B Profitability Index", "formula": "1 + npv_b / investment_b", "precision": 2, "emphasis": true },
+    { "name": "combined_cost", "label": "Cost of Both Projects", "formula": "investment_a + investment_b", "precision": 0 }
+   ],
+   "scenarios": [
+    { "label": "Budget covers both", "description": "When the budget exceeds the combined cost, both positive-NPV projects are funded and the ranking question disappears.", "changes": [{ "name": "budget", "value": 2000000 }] },
+    { "label": "Only the higher-PI project fits", "description": "The budget covers B but not A. B has the higher profitability index, so it maximizes NPV per scarce dollar even with lower total NPV.", "changes": [{ "name": "budget", "value": 900000 }] },
+    { "label": "Only the larger-NPV project fits", "description": "Here A's higher NPV also comes with a higher index; with room for only one, A wins on both measures.", "changes": [{ "name": "budget", "value": 1100000 }, { "name": "npv_a", "value": 700000 }, { "name": "investment_a", "value": 900000 }] },
+    { "label": "Neither fits", "description": "The budget is below every project's outlay, so capital must be raised or the constraint relaxed before any positive-NPV project can proceed.", "changes": [{ "name": "budget", "value": 500000 }, { "name": "investment_a", "value": 900000 }] }
+   ]
+  }
+ }
+]

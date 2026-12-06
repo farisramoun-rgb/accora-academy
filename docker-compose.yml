@@ -1,0 +1,34 @@
+# Manual VM deployment (e.g. Oracle Always Free ARM + this compose file,
+# or Coolify "Docker Compose" pack). Secrets live in .env.production on the
+# server only (copy the names from .env.production.example).
+services:
+  app:
+    build: .
+    restart: unless-stopped
+    env_file:
+      - .env.production
+    environment:
+      - NODE_ENV=production
+    # Course files are delivered to the server separately (scp/rsync) —
+    # never commit private-resources/ to the public GitHub repo.
+    volumes:
+      - ./private-resources:/app/private-resources:ro
+    expose:
+      - "3000"
+
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - app
+
+volumes:
+  caddy_data:
+  caddy_config:

@@ -1,0 +1,530 @@
+﻿6.2 Probability Concepts & Expected Value
+━━━━━━━━━━━━━━━━━━━━━━
+🟢 Learning Objective
+By the end of this topic, you will be able to:
+Define probability in the context of managerial decision-making, distinguish between objective (historical) and subjective (estimated) probabilities, and explain the difference between decision-making under risk versus decision-making under uncertainty.
+Calculate the Expected Monetary Value (EMV) for each alternative in a decision scenario by multiplying each possible payoff by its probability and summing the results.
+Construct and analyze a multi-stage decision tree, correctly identifying decision nodes (squares), chance nodes (circles), branches, and terminal payoffs, and use backward induction (roll-back) to determine the optimal decision path.
+Calculate the Expected Value of Perfect Information (EVPI) and explain why it represents the maximum amount a decision-maker should pay for additional information before making a decision.
+Recognize high-frequency CMA exam traps involving the confusion of expected value with the most likely outcome, the failure to subtract decision costs from EMV, the misidentification of decision nodes versus chance nodes, and the incorrect application of probability rules in multi-stage trees.
+Duration: 20 minutes | Difficulty: [Hard]
+━━━━━━━━━━━━━━━━━━━━━━
+🟡 Concept Explanation
+What is this topic and why does it matter?
+You already know from Topic 6.1 that risk is the variability of future outcomes when probabilities can be estimated. You know from Topic 4.5 that sensitivity analysis tests how NPV changes when one variable shifts. But sensitivity analysis only answers "What if this one variable changes?" It does not answer the deeper question: "Given all possible outcomes and their likelihoods, what is the best decision?"
+Probability and Expected Value analysis provides the mathematical framework for making optimal decisions under risk. It transforms a complex web of uncertain outcomes into a single, comparable number—the Expected Monetary Value (EMV)—that allows management to rank alternatives and choose the one that maximizes expected wealth.
+💡 Analogy: The Insurance ActuaryThink of an insurance company deciding whether to offer a new policy. They don't know whether you specifically will file a claim. But they know from historical data that out of 10,000 policyholders, approximately 200 will file claims averaging $50,000 each.
+The insurance company doesn't make decisions based on one person's outcome. They make decisions based on the expected value across all possible outcomes, weighted by their probabilities. If the expected payout is $1,000 per policyholder (200/10,000 × $50,000), they will price the premium above $1,000 to ensure profitability.
+Every capital budgeting decision, product launch, and strategic investment works the same way. You don't know exactly what will happen, but you can estimate the probabilities of different scenarios and calculate the weighted-average outcome.
+Deep Dive: Decision-Making Environments
+Environment
+Definition
+Information Available
+Decision Tool
+Certainty
+Only one outcome is possible.
+Complete information.
+Simple comparison.
+Risk
+Multiple outcomes possible, probabilities known or estimable.
+Probability distribution available.
+Expected Value, Decision Trees.
+Uncertainty
+Multiple outcomes possible, probabilities unknown.
+No reliable probability data.
+Maximin, Maximax, Minimax Regret.
+Note: The CMA exam focuses primarily on decision-making under risk, where probabilities are given or can be estimated. True uncertainty (no probabilities) is less commonly tested but may appear in qualitative questions.
+Concept: Expected Monetary Value (EMV)
+The Expected Monetary Value is the probability-weighted average of all possible payoffs for a given decision alternative.
+Formula: EMV = Σ (Probability_i × Payoff_i)
+Where:
+Probability_i = The likelihood of outcome i occurring (must sum to 1.0 across all outcomes)
+Payoff_i = The monetary value (profit, loss, cost, NPV) of outcome i
+Key Insight: EMV is a long-run average, not a guaranteed outcome. If you flip a coin and win $100 on heads or lose $50 on tails, the EMV is (0.5 × $100) + (0.5 × -$50) = $25. You will never actually receive exactly $25 in a single flip. But if you repeated this decision thousands of times, your average outcome would converge to $25.
+🎯 Exam Trap: The "Most Likely Outcome" TrapThe CMA exam will present a scenario where Outcome A has a 60% probability of generating $100,000 and a 40% probability of generating -$200,000. Students instinctively focus on the 60% outcome and say the project will generate $100,000. Wrong. The EMV is (0.6 × $100,000) + (0.4 × -$200,000) = $60,000 - $80,000 = -$20,000. The project has a negative expected value despite the most likely outcome being positive. Always calculate the weighted average.
+Concept: Decision Trees
+A decision tree is a graphical representation of a sequential decision problem under risk. It maps out all possible decisions, chance events, and outcomes in a branching structure.
+Decision Tree Components:
+Symbol
+Name
+Meaning
+■ (Square)
+Decision Node
+A point where the decision-maker chooses an alternative.
+● (Circle)
+Chance Node
+A point where an uncertain event occurs (nature decides).
+→ (Branch)
+Branch
+A path leading from one node to the next.
+Terminal Value
+Payoff
+The final monetary outcome at the end of a branch.
+The Roll-Back (Backward Induction) Method: To solve a decision tree, you work backwards from the terminal payoffs to the initial decision node:
+At each chance node (●), calculate the EMV by multiplying each branch payoff by its probability and summing.
+At each decision node (■), choose the branch with the highest EMV (for profit maximization) or lowest EMV (for cost minimization).
+Prune (eliminate) all branches that are not chosen.
+The EMV at the initial decision node is the optimal expected value.
+Concept: Expected Value of Perfect Information (EVPI)
+EVPI measures the maximum amount a decision-maker should be willing to pay for perfect information about which outcome will occur. It answers the question: "How much would it be worth to know the future with certainty?"
+Formula: EVPI = EMV with Perfect Information - EMV without Perfect Information
+Where:
+EMV with Perfect Information: The weighted average of the best possible decision for each state of nature. (You always choose the optimal alternative for each outcome.)
+EMV without Perfect Information: The EMV of the best alternative chosen before knowing which outcome will occur.
+Key Insight: EVPI is always ≥ 0. Perfect information can never make you worse off. If EVPI is $0, it means the best decision is the same regardless of which outcome occurs, so additional information has no value.
+🎯 Exam Trap: The "EVPI > Cost" TrapThe CMA exam will state that a consultant offers perfect market research for $50,000, and the EVPI is $30,000. Students sometimes say, "Buy the research because it provides information." Wrong. You should only purchase information if its cost is less than the EVPI. If the research costs $50,000 but is only worth $30,000 in improved decision-making, you would lose $20,000 by buying it.
+Concept: Risk Attitude and Utility
+EMV assumes the decision-maker is risk-neutral (indifferent to risk, cares only about the expected value). In reality, decision-makers have different risk attitudes:
+Risk Attitude
+Behavior
+Decision Criterion
+Risk-Neutral
+Cares only about expected value.
+Maximize EMV.
+Risk-Averse
+Prefers certainty; willing to pay to avoid risk.
+May choose a lower-EMV option to reduce variance.
+Risk-Seeking
+Prefers gamble; willing to accept lower EMV for upside.
+May choose a higher-variance option for the chance of a large payoff.
+Note: The CMA exam typically assumes risk-neutrality (maximize EMV) unless the question explicitly states otherwise.
+From a Managerial Decision-Making Perspective:
+Capital Budgeting: EMV is used to evaluate projects with uncertain cash flows (e.g., a new product launch with high, medium, and low demand scenarios).
+Insurance and Risk Transfer: Companies use EMV to determine optimal insurance coverage levels.
+Litigation Decisions: EMV helps decide whether to settle or go to trial based on the probability of winning and the potential damages.
+R&D Investment: Multi-stage decision trees model the sequential nature of research → development → commercialization.
+Information Acquisition: EVPI tells management the maximum budget for market research, feasibility studies, or expert consultations.
+Why the CMA Tests This Foundation: Probability and expected value are the mathematical backbone of decision analysis under risk. A candidate who cannot construct a decision tree or calculate EMV will fail every quantitative decision question in Section 3. The CMA exam tests this concept repeatedly because it requires both mathematical precision and strategic judgment.
+This topic directly connects to:
+Risk Analysis Fundamentals (6.1): Probability quantifies the risk identified in 6.1.
+Simulation & Forecasting (6.3): Monte Carlo simulation generates probability distributions that feed into EMV calculations.
+Sensitivity & Scenario Analysis (4.5): Scenario probabilities are the inputs to EMV.
+Capital Budgeting Framework (4.1): EMV is used to evaluate projects with uncertain cash flows.
+Real Options (4.6): Decision trees model the sequential exercise of real options.
+Regression & Correlation (6.4): Probability theory underpins statistical modeling.
+━━━━━━━━━━━━━━━━━━━━━━
+🔵 Core Framework / Formula / Logic
+Expected Value Formula Matrix
+Concept
+Formula
+Interpretation
+EMV (Expected Monetary Value)
+Σ (P_i × Payoff_i)
+Probability-weighted average payoff.
+EMV with Perfect Info
+Σ (P_i × Best Payoff_i)
+Best decision for each state of nature.
+EVPI
+EMV with Perfect Info - EMV without Perfect Info
+Maximum value of additional information.
+Expected Opportunity Loss (EOL)
+Σ (P_i × Regret_i)
+Expected value of the "missed" payoff.
+Variance
+Σ [P_i × (Payoff_i - EMV)²]
+Measure of risk (dispersion around EMV).
+Standard Deviation
+√Variance
+Dollar risk around the EMV.
+Decision Tree Construction Rules
+Rule
+Description
+Start with a Decision Node (■)
+The tree begins with the decision-maker's choice.
+Branches from Decision Nodes
+Represent the alternatives available to the decision-maker.
+Branches from Chance Nodes (●)
+Represent the possible states of nature (outcomes).
+Probabilities on Chance Branches
+Must sum to 1.0 for each chance node.
+Payoffs at Terminal Nodes
+The monetary outcome at the end of each path.
+Roll Back from Right to Left
+Calculate EMV at chance nodes, choose best at decision nodes.
+Decision Criteria Under Uncertainty (No Probabilities)
+Criterion
+Logic
+Risk Attitude
+Maximax
+Choose the alternative with the highest possible payoff.
+Risk-Seeking (optimist).
+Maximin
+Choose the alternative with the best worst-case payoff.
+Risk-Averse (pessimist).
+Minimax Regret
+Choose the alternative that minimizes the maximum regret.
+Risk-Averse (regret minimizer).
+EMV (Expected Value)
+Choose the alternative with the highest probability-weighted payoff.
+Risk-Neutral.
+Diagnostic Reasoning Table: EMV Patterns
+Observation
+Interpretation
+Action
+EMV is positive but variance is very high.
+High expected return but high risk.
+Evaluate risk tolerance; consider risk mitigation.
+EMV is negative for all alternatives.
+All options destroy value.
+Choose the least negative (or abandon the project).
+EVPI is very high.
+Current information is poor; better data would significantly improve the decision.
+Invest in market research or expert analysis.
+EVPI is zero.
+The best decision is the same regardless of the outcome.
+Additional information has no value; proceed immediately.
+A decision tree has multiple decision nodes.
+Sequential decisions; later decisions depend on earlier outcomes.
+Use backward induction (roll-back) to solve.
+Memory Aid: "P-P-S" (The EMV Recipe)
+Probability: Assign a probability to each outcome (must sum to 1.0).
+Payoff: Identify the monetary value of each outcome.
+Sum: Multiply each P × Payoff and add them up.
+Exam Logic Shortcuts:
+EMV is a weighted average, not the most likely outcome. Always multiply and sum.
+Probabilities must sum to 1.0 at every chance node. If they don't, you've missed an outcome.
+Roll back from right to left. Never solve a decision tree from left to right.
+At decision nodes, choose the best EMV. At chance nodes, calculate the EMV.
+EVPI = EMV with PI - EMV without PI. Always non-negative.
+Only buy information if Cost < EVPI.
+━━━━━━━━━━━━━━━━━━━━━━
+🟣 Worked Example (Very Important)
+Scenario: Apex Manufacturing is deciding whether to launch a new product line. The decision involves two stages:
+Stage 1: Apex must decide whether to conduct market research (cost: $50,000) or launch immediately without research.
+Stage 2 (if research is conducted): The research will indicate either "High Demand" (60% probability) or "Low Demand" (40% probability). Based on the research result, Apex decides whether to launch or abandon.
+Payoffs (NPV of launching, excluding research cost):
+Market Condition
+Probability
+Launch NPV
+Abandon NPV
+High Demand
+60%
+$500,000
+$0
+Low Demand
+40%
+-$200,000
+$0
+Required:
+Calculate the EMV of launching without research.
+Calculate the EMV of launching with research (including the research cost).
+Determine the optimal decision.
+Calculate the EVPI.
+Step-by-Step Solution
+Step 1: EMV of Launching Without Research
+Outcome
+Probability
+Payoff
+P × Payoff
+High Demand
+0.60
+$500,000
+$300,000
+Low Demand
+0.40
+-$200,000
+-$80,000
+EMV (Launch)
+$220,000
+Decision: Launch without research. EMV = $220,000.
+Step 2: EMV of Launching With Research
+First, calculate the EMV at each chance node (after research reveals the market condition):
+If High Demand (60% probability):
+Launch: $500,000
+Abandon: $0
+Best decision: Launch ($500,000 > $0)
+If Low Demand (40% probability):
+Launch: -$200,000
+Abandon: $0
+Best decision: Abandon ($0 > -$200,000)
+EMV with Perfect Information (at the chance node): EMV_PI = (0.60 × $500,000) + (0.40 × $0) = $300,000
+Net EMV of Research Strategy: Net EMV = EMV_PI - Research Cost = $300,000 - $50,000 = $250,000
+Step 3: Optimal Decision
+Alternative
+EMV
+Launch without research
+$220,000
+Research first, then decide
+$250,000
+Optimal Decision
+Research first ($250,000 > $220,000)
+The research adds $30,000 in expected value ($250,000 - $220,000), which exceeds the $50,000 cost... wait, let me re-check.
+Actually: EMV with research = $300,000 (before subtracting research cost). Net EMV = $300,000 - $50,000 = $250,000. EMV without research = $220,000. The research strategy is better by $30,000.
+Step 4: Calculate EVPI
+EMV with Perfect Information = $300,000 (from Step 2)
+EMV without Perfect Information = $220,000 (from Step 1)
+EVPI = $300,000 - $220,000 = $80,000
+Interpretation: The maximum amount Apex should pay for perfect information is $80,000. Since the market research costs only $50,000 (which is less than the EVPI of $80,000), the research is worth purchasing. The net benefit of the research is $80,000 - $50,000 = $30,000.
+🎯 Exam Trap: The "Research Cost" TrapStudents often forget to subtract the research cost from the EMV. The EMV with perfect information ($300,000) is the value before paying for the research. The net value is $300,000 - $50,000 = $250,000. If the research cost were $90,000 (exceeding the EVPI of $80,000), the research would NOT be worth purchasing, and Apex should launch without research.
+✅ Key Takeaway: Decision trees require backward induction. Calculate EMV at chance nodes, choose the best alternative at decision nodes, and always subtract the cost of information from the EMV with perfect information. The EVPI tells you the maximum you should pay for additional information.
+━━━━━━━━━━━━━━━━━━━━━━
+🟣 Worked Example 2: Multi-Stage Decision Tree
+Scenario: TechGrow Inc. is evaluating a new software product. The decision has three stages:
+Stage 1: Decide whether to invest $200,000 in Phase 1 development. Stage 2 (if Phase 1 succeeds): Decide whether to invest $300,000 in Phase 2 development. Stage 3 (if Phase 2 succeeds): Launch the product.
+Probabilities and Payoffs:
+Phase 1 success probability: 70%. Phase 1 failure: 30%.
+Phase 2 success probability (given Phase 1 success): 60%. Phase 2 failure: 40%.
+If launched (Phase 2 success): Revenue = $1,500,000 (probability 50%) or $800,000 (probability 50%).
+If Phase 1 fails: $0 revenue, $200,000 loss (Phase 1 cost).
+If Phase 2 fails: $0 revenue, $500,000 total loss (Phase 1 + Phase 2 costs).
+Required:
+Construct the decision tree.
+Use backward induction to determine the optimal decision.
+Calculate the EMV of the project.
+Step-by-Step Solution
+Step 1: Construct the Decision Tree
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+Step 2: Backward Induction (Roll-Back)
+Terminal Chance Node (Revenue): EMV_Revenue = (0.50 × $1,500,000) + (0.50 × $800,000) = $750,000 + $400,000 = $1,150,000
+Phase 2 Chance Node: EMV_Phase2 = (0.60 × $1,150,000) + (0.40 × $0) = $690,000
+Phase 2 Decision Node:
+Invest Phase 2: $690,000 - $300,000 = $390,000
+Abandon: -$200,000 (sunk Phase 1 cost)
+Best decision: Invest Phase 2 ($390,000 > -$200,000)
+Phase 1 Chance Node: EMV_Phase1 = (0.70 × $390,000) + (0.30 × -$200,000) = $273,000 - $60,000 = $213,000
+Phase 1 Decision Node:
+Invest Phase 1: $213,000 - $200,000 = $13,000
+Do not invest: $0
+Best decision: Invest Phase 1 ($13,000 > $0)
+Step 3: EMV of the Project
+EMV = $13,000
+🎯 Critical Observation: The EMV is positive but very small ($13,000). This means the project is marginally profitable. Management should consider:
+The variance (risk) around this EMV. A small EMV with high variance may not justify the risk.
+Whether the probabilities are reliable. A small change in the Phase 1 success probability could flip the decision.
+Qualitative factors (strategic positioning, learning value, competitive response).
+✅ Key Takeaway: Multi-stage decision trees require careful backward induction. Each decision node is solved by choosing the best alternative, and each chance node is solved by calculating the EMV. The final EMV at the root node determines whether the project should be undertaken.
+━━━━━━━━━━━━━━━━━━━━━━
+🔴 Common Mistakes
+❌ Mistake
+✅ Correction
+Why It Happens
+Confusing EMV with the most likely outcome.
+EMV is a weighted average of ALL outcomes, not just the most probable one.
+Focusing on the highest-probability branch and ignoring the others.
+Forgetting to subtract the cost of information from the EMV.
+Net EMV = EMV with PI - Cost of Information.
+Treating the EMV with PI as the final answer.
+Adding probabilities instead of multiplying.
+EMV = Σ (P × Payoff), not Σ (P + Payoff).
+Arithmetic error under exam pressure.
+Solving the decision tree from left to right.
+Always roll back from right to left (backward induction).
+Intuitive but incorrect approach.
+Probabilities at a chance node do not sum to 1.0.
+Check that all branch probabilities sum to 1.0.
+Missing an outcome or miscalculating a probability.
+Including sunk costs in the decision tree payoffs.
+Only include future incremental costs and revenues.
+Confusing past investments with future cash flows.
+Assuming EVPI can be negative.
+EVPI is always ≥ 0. Perfect information cannot hurt.
+Misunderstanding the definition of EVPI.
+Purchasing information that costs more than the EVPI.
+Only buy information if Cost < EVPI.
+Failing to compare the cost of information to its value.
+━━━━━━━━━━━━━━━━━━━━━━
+🟠 Exam Strategy & Tips
+CMA questions on probability and expected value will test your ability to calculate EMV, construct and solve decision trees, and determine the value of perfect information.
+If you see this phrasing, think this:
+Exam Phrasing
+What It's Really Asking
+Your Answer
+"Calculate the expected monetary value."
+Multiply each payoff by its probability and sum.
+EMV = Σ (P × Payoff).
+"What is the maximum amount to pay for research?"
+Calculate the EVPI.
+EVPI = EMV with PI - EMV without PI.
+"Should the company conduct market research?"
+Compare research cost to EVPI.
+Buy research only if Cost < EVPI.
+"Construct a decision tree."
+Draw decision nodes, chance nodes, branches, and payoffs.
+Use ■ for decisions, ● for chance events.
+"Use backward induction."
+Roll back from terminal payoffs to the root.
+Calculate EMV at chance nodes, choose best at decision nodes.
+"The probabilities are not known."
+Decision under uncertainty.
+Use Maximin, Maximax, or Minimax Regret.
+Computation Shortcuts:
+EMV Shortcut: EMV = Σ (P × Payoff). Always check that probabilities sum to 1.0.
+EVPI Shortcut: EVPI = Σ (P × Best Payoff_i) - Best EMV.
+Decision Tree Shortcut: At chance nodes, calculate EMV. At decision nodes, choose the best EMV.
+Multi-Stage Shortcut: Work backwards. Solve the last stage first, then the second-to-last, and so on.
+Elimination Strategy:
+If an answer choice uses the most likely outcome instead of the weighted average, eliminate it.
+If an answer choice adds probabilities instead of multiplying, eliminate it.
+If an answer choice solves the decision tree from left to right, eliminate it.
+If an answer choice purchases information that costs more than the EVPI, eliminate it.
+Time Management: For EMV questions:
+List all outcomes and their probabilities.
+Multiply each P × Payoff.
+Sum the results.
+Compare alternatives.
+For decision tree questions:
+Draw the tree structure (2-3 minutes).
+Label all probabilities and payoffs.
+Roll back from right to left (3-5 minutes).
+State the optimal decision and EMV.
+Most Students Fail Because They:
+Confuse EMV with the most likely outcome.
+Forget to subtract the cost of information.
+Solve decision trees from left to right instead of right to left.
+Include sunk costs in the payoff calculations.
+Fail to check that probabilities sum to 1.0.
+━━━━━━━━━━━━━━━━━━━━━━
+🧠 Memory Aids & Shortcuts
+The EMV Mantra: "Multiply, then add. That's the expected value, lad."
+The Decision Tree Rule: "Squares are choices. Circles are chances. Roll back from the end."
+The EVPI Rule: "Perfect info is worth the difference. Never pay more than EVPI."
+The Probability Check: "All branches must sum to one. If they don't, you've missed a sun."
+The Risk Attitude Rule: "EMV assumes you're neutral. If you're averse, you'll pay to settle."
+Managerial Shortcut:
+Need to compare uncertain alternatives? Calculate EMV.
+Need to know if research is worth buying? Calculate EVPI and compare to cost.
+Need to model sequential decisions? Draw a decision tree and roll back.
+Need to evaluate risk? Calculate variance and standard deviation around the EMV.
+━━━━━━━━━━━━━━━━━━━━━━
+🟢 Quick Check (Self-Test)
+Q1 (Conceptual): A company is evaluating a project with three possible outcomes: a 30% chance of earning $100,000, a 50% chance of earning $50,000, and a 20% chance of losing $30,000. What is the Expected Monetary Value (EMV)? A) $40,000 B) $49,000 C) $55,000 D) $60,000
+✅ Answer: B Explanation: EMV = (0.30 × $100,000) + (0.50 × $50,000) + (0.20 × -$30,000) = $30,000 + $25,000 - $6,000 = $49,000.
+Q2 (Scenario/Application): Apex Corp is deciding whether to launch a new product. Without market research, the EMV of launching is $200,000. With perfect information, the EMV would be $350,000. A consulting firm offers perfect market research for $100,000. Should Apex purchase the research? A) Yes, because the EMV with perfect information ($350,000) exceeds the research cost ($100,000). B) Yes, because the EVPI ($150,000) exceeds the research cost ($100,000). C) No, because the research cost ($100,000) exceeds the EMV without research ($200,000). D) No, because the EVPI ($150,000) is less than the EMV with perfect information ($350,000).
+✅ Answer: B Explanation: EVPI = EMV with PI - EMV without PI = $350,000 - $200,000 = $150,000. Since the research cost ($100,000) is less than the EVPI ($150,000), the research is worth purchasing. The net benefit is $150,000 - $100,000 = $50,000. Option A is wrong because it compares the EMV with PI to the research cost, not the EVPI.
+Q3 (Managerial Interpretation): In a decision tree, a decision node (■) represents: A) An uncertain event with multiple possible outcomes. B) A point where the decision-maker chooses among alternatives. C) The final monetary payoff of a decision path. D) The probability of a particular outcome occurring.
+✅ Answer: B Explanation: A decision node (■) represents a point where the decision-maker must choose among available alternatives. A chance node (●) represents an uncertain event. Terminal values represent payoffs. Probabilities are placed on the branches of chance nodes.
+Q4 (Scenario/Application): A company faces a decision with two alternatives. Alternative A has a 70% chance of earning $500,000 and a 30% chance of losing $100,000. Alternative B has a 50% chance of earning $400,000 and a 50% chance of earning $100,000. Which alternative should be chosen based on EMV? A) Alternative A, because it has a higher maximum payoff. B) Alternative B, because it has no possibility of loss. C) Alternative A, because its EMV ($320,000) is higher than Alternative B's EMV ($250,000). D) Alternative B, because its EMV ($250,000) is more stable.
+✅ Answer: C Explanation: EMV_A = (0.70 × $500,000) + (0.30 × -$100,000) = $350,000 - $30,000 = $320,000. EMV_B = (0.50 × $400,000) + (0.50 × $100,000) = $200,000 + $50,000 = $250,000. Since $320,000 > $250,000, Alternative A should be chosen based on EMV. Option A is wrong because EMV considers all outcomes, not just the maximum. Option B is wrong because EMV is the criterion, not the absence of loss. Option D is wrong because EMV, not stability, is the decision criterion under risk-neutrality.
+Q5 (Mini-Essay/TBS Style): Apex Corp is evaluating a new product launch. The marketing team estimates three demand scenarios: High (40% probability, NPV = $800,000), Medium (35% probability, NPV = $300,000), and Low (25% probability, NPV = -$400,000). The CFO argues, "The most likely outcome is High Demand at 40%, so we should expect $800,000 in NPV." As the CMA, evaluate the CFO's statement and calculate the correct EMV.
+✅ Model Answer:
+Identify the Flaw: The CFO is confusing the most likely outcome (High Demand at 40%) with the expected value. The EMV is not the most likely outcome; it is the probability-weighted average of all possible outcomes.
+Calculate the Correct EMV: EMV = (0.40 × $800,000) + (0.35 × $300,000) + (0.25 × -$400,000) EMV = $320,000 + $105,000 - $100,000 EMV = $325,000
+Evaluate the CFO's Statement: The CFO's claim of $800,000 is incorrect. The correct EMV is $325,000, which is significantly lower. The 25% probability of a $400,000 loss substantially reduces the expected value.
+Risk Assessment: The variance around the EMV is high. The range of outcomes spans from -$400,000 to $800,000, a spread of $1,200,000. Management should evaluate whether the company's risk tolerance can absorb a $400,000 loss. If the company is risk-averse, it may choose to abandon the project or invest in market research to reduce uncertainty.
+Recommendation: I recommend proceeding with the launch only if the company can tolerate the downside risk. Alternatively, invest in market research to refine the demand estimates before committing. The EMV of $325,000 supports the launch, but the high variance warrants caution.
+━━━━━━━━━━━━━━━━━━━━━━
+🟣 Scenario-Based Application
+Scenario: Apex Pharmaceuticals is evaluating whether to develop a new drug. The decision involves three sequential stages:
+Stage 1: Pre-Clinical Research
+Cost: $5 million
+Probability of success: 60%
+If successful, proceed to Stage 2. If failed, project ends (loss of $5 million).
+Stage 2: Clinical Trials
+Cost: $20 million
+Probability of success: 40%
+If successful, proceed to Stage 3. If failed, project ends (total loss of $25 million).
+Stage 3: Commercialization
+Cost: $50 million
+Revenue scenarios:
+Blockbuster (30% probability): $500 million NPV
+Moderate Success (50% probability): $200 million NPV
+Marginal (20% probability): $50 million NPV
+Required:
+Construct the decision tree.
+Use backward induction to determine the optimal decision at each stage.
+Calculate the EMV of the entire project.
+Recommend whether Apex should proceed.
+Step-by-Step Solution
+Step 1: Decision Tree Structure
+Xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+Xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+Xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+Step 2: Backward Induction
+Stage 3 Chance Node (Revenue): EMV_Revenue = (0.30 × $500M) + (0.50 × $200M) + (0.20 × $50M) EMV_Revenue = $150M + $100M + $10M = $260M
+Stage 3 Decision Node:
+Invest Stage 3: $260M - $50M = $210M
+Abandon: $0
+Best decision: Invest Stage 3 ($210M > $0)
+Stage 2 Chance Node: EMV_Stage2 = (0.40 × $210M) + (0.60 × $0) = $84M
+Stage 2 Decision Node:
+Invest Stage 2: $84M - $20M = $64M
+Abandon: -$5M (sunk Stage 1 cost)
+Best decision: Invest Stage 2 ($64M > -$5M)
+Stage 1 Chance Node: EMV_Stage1 = (0.60 × $64M) + (0.40 × -$5M) = $38.4M - $2M = $36.4M
+Stage 1 Decision Node:
+Invest Stage 1: $36.4M - $5M = $31.4M
+Do not invest: $0
+Best decision: Invest Stage 1 ($31.4M > $0)
+Step 3: EMV of the Entire Project
+EMV = $31.4 million
+Step 4: Recommendation
+The EMV of $31.4 million is positive, suggesting the project should proceed. However, management should consider:
+Variance: The range of outcomes is enormous (from -$25M to $425M). The standard deviation is very high.
+Risk Tolerance: Can Apex absorb a $25M loss if both Stage 1 and Stage 2 fail?
+Strategic Value: Even if the EMV were slightly negative, the project might be worth pursuing for strategic reasons (e.g., building a drug pipeline, attracting talent).
+Real Options: The decision tree already embeds real options (the option to abandon at each stage). This flexibility increases the project's value compared to a "commit everything upfront" approach.
+Diagnostic Table
+Stage
+Decision
+EMV
+Risk Assessment
+Stage 3 (Commercialization)
+Invest
+$210M
+High upside, moderate downside.
+Stage 2 (Clinical Trials)
+Invest
+$64M
+60% chance of total loss at this stage.
+Stage 1 (Pre-Clinical)
+Invest
+$31.4M
+40% chance of losing $5M immediately.
+Overall Project
+Proceed
+$31.4M
+Positive EMV, but high variance.
+Recommended Actions:
+Proceed with Stage 1. The EMV is positive, and the downside is limited to $5 million.
+Establish Go/No-Go Gates. At each stage, require a formal review before committing additional capital. This preserves the real option to abandon.
+Monitor Probabilities. Update the success probabilities as new data becomes available. If the Stage 2 success probability drops below 25%, the EMV may turn negative.
+Evaluate Risk Tolerance. Ensure the Board is comfortable with the $25 million maximum loss (Stage 1 + Stage 2 costs) before proceeding.
+Consider Partnering. Share the Stage 2 and Stage 3 costs with a pharmaceutical partner to reduce downside risk while preserving upside potential.
+━━━━━━━━━━━━━━━━━━━━━━
+🟢 Final Summary Table
+Concept
+Key Point
+Formula / Logic
+Exam Trap
+Expected Monetary Value (EMV)
+Probability-weighted average payoff.
+EMV = Σ (P_i × Payoff_i).
+Confusing EMV with the most likely outcome.
+Decision Tree
+Graphical model of sequential decisions under risk.
+■ = Decision, ● = Chance, → = Branch.
+Solving from left to right instead of right to left.
+Backward Induction
+Roll back from terminal payoffs to the root.
+Calculate EMV at chance nodes, choose best at decision nodes.
+Forgetting to subtract decision costs.
+EVPI
+Maximum value of perfect information.
+EVPI = EMV with PI - EMV without PI.
+Purchasing information that costs more than EVPI.
+Probabilities
+Must sum to 1.0 at every chance node.
+Check all branch probabilities.
+Missing an outcome or miscalculating a probability.
+Risk vs. Uncertainty
+Risk has known probabilities; uncertainty does not.
+Risk → EMV. Uncertainty → Maximin/Maximax.
+Applying EMV when probabilities are unknown.
+Risk Attitude
+EMV assumes risk-neutrality.
+Risk-averse may choose lower EMV for safety.
+Assuming all decision-makers maximize EMV.
+Sunk Costs
+Past costs are irrelevant.
+Exclude from payoff calculations.
+Including Stage 1 costs in Stage 2 decisions.
+Multi-Stage Trees
+Sequential decisions with dependent probabilities.
+Solve the last stage first.
+Treating all stages as independent.
+Variance / Std Dev
+Measures dispersion around EMV.
+Var = Σ [P × (Payoff - EMV)²].
+Ignoring risk and focusing only on EMV.

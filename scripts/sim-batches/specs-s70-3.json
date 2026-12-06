@@ -1,0 +1,103 @@
+[
+  {
+    "topicId": "cmw9m461t00q4xj9n2samcj7c",
+    "conceptIndex": 0,
+    "spec": {
+      "kind": "scenario",
+      "title": "The Four Overarching Principles",
+      "caption": "Honesty, fairness, objectivity, and responsibility form the philosophical foundation beneath every standard.",
+      "insight": "Principles guide the spirit of professional conduct: honesty in communication, fairness without bias, objectivity based on facts rather than pressure, and responsibility for consequences. They are illustrative self-assessments — the exam tests recognition, not scoring.",
+      "params": [
+        { "name": "honesty", "label": "Honesty", "min": 0, "max": 100, "step": 5, "default": 85 },
+        { "name": "fairness", "label": "Fairness", "min": 0, "max": 100, "step": 5, "default": 80 },
+        { "name": "objectivity", "label": "Objectivity", "min": 0, "max": 100, "step": 5, "default": 75 },
+        { "name": "responsibility", "label": "Responsibility", "min": 0, "max": 100, "step": 5, "default": 85 }
+      ],
+      "outputs": [
+        { "name": "foundation_index", "label": "Foundation Index (Illustrative)", "formula": "(honesty + fairness + objectivity + responsibility) / 4", "precision": 1, "emphasis": true },
+        { "name": "weakest_principle", "label": "Weakest Principle", "formula": "min(honesty, fairness, objectivity, responsibility)", "precision": 0, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Balanced professional", "description": "All four principles strong and even.", "changes": [{ "name": "honesty", "value": 85 }, { "name": "fairness", "value": 80 }, { "name": "objectivity", "value": 75 }, { "name": "responsibility", "value": 85 }] },
+        { "label": "Under pressure", "description": "Honest and responsible, but objectivity collapses under management pressure.", "changes": [{ "name": "honesty", "value": 80 }, { "name": "fairness", "value": 70 }, { "name": "objectivity", "value": 25 }, { "name": "responsibility", "value": 75 }] },
+        { "label": "Technically strong, ethically thin", "description": "High average hides fairness and responsibility gaps.", "changes": [{ "name": "honesty", "value": 95 }, { "name": "fairness", "value": 30 }, { "name": "objectivity", "value": 90 }, { "name": "responsibility", "value": 35 }] }
+      ],
+      "chart": { "sweep": "objectivity", "series": ["foundation_index", "weakest_principle"], "xAxisLabel": "Objectivity", "yAxisLabel": "Score (Illustrative)", "samples": 20 }
+    }
+  },
+  {
+    "topicId": "cmw9m461t00q4xj9n2samcj7c",
+    "conceptIndex": 1,
+    "spec": {
+      "kind": "scenario",
+      "title": "The Four Standards: Competence, Confidentiality, Integrity, Credibility",
+      "caption": "Standards are the actionable rules. One failed standard is a violation, whatever the others look like.",
+      "insight": "Competence: maintain expertise and communicate limitations (never valuate derivatives you don't understand). Confidentiality: no unauthorized use — tipping a friend on a merger is the textbook violation. Integrity: mitigate conflicts and avoid discreditable conduct. Credibility: correct misleading information and communicate errors.",
+      "params": [
+        { "name": "competence", "label": "Competence", "min": 0, "max": 100, "step": 5, "default": 80 },
+        { "name": "confidentiality", "label": "Confidentiality", "min": 0, "max": 100, "step": 5, "default": 85 },
+        { "name": "integrity", "label": "Integrity", "min": 0, "max": 100, "step": 5, "default": 82 },
+        { "name": "credibility", "label": "Credibility", "min": 0, "max": 100, "step": 5, "default": 78 }
+      ],
+      "outputs": [
+        { "name": "weakest_standard", "label": "Weakest Standard (Violation Floor)", "formula": "min(competence, confidentiality, integrity, credibility)", "precision": 0, "emphasis": true },
+        { "name": "average_adherence", "label": "Average Adherence", "formula": "(competence + confidentiality + integrity + credibility) / 4", "precision": 1 }
+      ],
+      "scenarios": [
+        { "label": "Beyond competence", "description": "Strong everywhere except competence — the derivative valuation trap caps adherence at 20.", "changes": [{ "name": "competence", "value": 20 }] },
+        { "label": "The merger tip", "description": "Confidentiality collapses: one leak violates the standard outright.", "changes": [{ "name": "confidentiality", "value": 10 }] },
+        { "label": "Aligned professional", "description": "All four standards held consistently high.", "changes": [{ "name": "competence", "value": 90 }, { "name": "confidentiality", "value": 92 }, { "name": "integrity", "value": 90 }, { "name": "credibility", "value": 88 }] }
+      ],
+      "chart": { "sweep": "confidentiality", "series": ["weakest_standard", "average_adherence"], "xAxisLabel": "Confidentiality", "yAxisLabel": "Adherence (Illustrative)", "samples": 20 }
+    }
+  },
+  {
+    "topicId": "cmw9m461t00q4xj9n2samcj7c",
+    "conceptIndex": 2,
+    "spec": {
+      "kind": "scenario",
+      "title": "Conflict Resolution: Exhaust Internal Channels First",
+      "caption": "Supervisor, escalation, audit committee, IMA helpline, resignation — external contact before exhausting these is itself a violation.",
+      "insight": "The prescribed sequence: immediate supervisor (unless involved), next management level, audit committee/board for senior-management issues, the IMA ethics helpline, then consider resignation and inform regulators. Going to the press first breaches confidentiality unless legally required.",
+      "params": [
+        { "name": "channels_attempted", "label": "Internal Channels Exhausted", "min": 0, "max": 5, "step": 1, "default": 0, "unit": "steps", "description": "0 = none yet; 5 = full sequence through the helpline." },
+        { "name": "legal_mandate", "label": "Legally Required to Report", "min": 0, "max": 1, "step": 1, "default": 0, "unit": "0/1", "description": "1 only when law compels external disclosure now." }
+      ],
+      "outputs": [
+        { "name": "premature_penalty", "label": "Premature-External Penalty (Illustrative)", "formula": "max(0, 5 - channels_attempted) * (1 - legal_mandate) * 20", "precision": 0, "emphasis": true },
+        { "name": "sequence_progress", "label": "Sequence Progress (%)", "formula": "channels_attempted / 5 * 100", "precision": 0 }
+      ],
+      "scenarios": [
+        { "label": "Straight to the press", "description": "Massive fraud found, journalist called immediately: maximum penalty — the trap answer.", "changes": [{ "name": "channels_attempted", "value": 0 }, { "name": "legal_mandate", "value": 0 }] },
+        { "label": "Proper escalation", "description": "Supervisor, CFO, and audit committee engaged before any external step.", "changes": [{ "name": "channels_attempted", "value": 4 }] },
+        { "label": "Legal mandate", "description": "Statute compels immediate reporting: external contact is permitted despite no channels attempted.", "changes": [{ "name": "channels_attempted", "value": 0 }, { "name": "legal_mandate", "value": 1 }] }
+      ],
+      "chart": { "sweep": "channels_attempted", "series": ["premature_penalty"], "xAxisLabel": "Internal Channels Exhausted (steps)", "yAxisLabel": "Penalty (Illustrative)", "samples": 8 }
+    }
+  },
+  {
+    "topicId": "cmw9m461t00q4xj9n2samcj7c",
+    "conceptIndex": 3,
+    "spec": {
+      "kind": "scenario",
+      "title": "Principles (Spirit) vs Standards (Letter)",
+      "caption": "Principles are the philosophical foundation; standards are the actionable rules. The exam tests whether you can tell them apart.",
+      "insight": "Honesty, fairness, objectivity, and responsibility are principles — they guide the spirit. Competence, confidentiality, integrity, and credibility are standards — they dictate specific conduct. Knowing every rule while lacking the underlying principles is compliance without ethics.",
+      "params": [
+        { "name": "principles_embodied", "label": "Principles Embodied", "min": 0, "max": 100, "step": 5, "default": 80, "description": "Spirit: honesty, fairness, objectivity, responsibility (illustrative)." },
+        { "name": "standards_knowledge", "label": "Standards Knowledge", "min": 0, "max": 100, "step": 5, "default": 75, "description": "Letter: the four specific standards (illustrative)." }
+      ],
+      "outputs": [
+        { "name": "spirit_score", "label": "Spirit (Principles)", "formula": "principles_embodied", "precision": 0, "emphasis": true },
+        { "name": "letter_score", "label": "Letter (Standards)", "formula": "standards_knowledge", "precision": 0, "emphasis": true },
+        { "name": "spirit_letter_gap", "label": "Spirit - Letter Gap", "formula": "principles_embodied - standards_knowledge", "precision": 0 }
+      ],
+      "scenarios": [
+        { "label": "Rules without spirit", "description": "Memorized every standard, embodies few principles: compliant on paper, unethical in conduct.", "changes": [{ "name": "principles_embodied", "value": 40 }, { "name": "standards_knowledge", "value": 90 }] },
+        { "label": "Spirit without the letter", "description": "Deeply honest and fair, but unversed in the specific standards — good intentions, wrong moves.", "changes": [{ "name": "principles_embodied", "value": 90 }, { "name": "standards_knowledge", "value": 30 }] },
+        { "label": "Aligned", "description": "Principles lived and standards known: the professional the exam describes.", "changes": [{ "name": "principles_embodied", "value": 85 }, { "name": "standards_knowledge", "value": 85 }] }
+      ],
+      "chart": { "sweep": "principles_embodied", "series": ["spirit_score", "letter_score"], "xAxisLabel": "Principles Embodied", "yAxisLabel": "Score (Illustrative)", "samples": 20 }
+    }
+  }
+]

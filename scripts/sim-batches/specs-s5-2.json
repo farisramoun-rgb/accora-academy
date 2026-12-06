@@ -1,0 +1,120 @@
+[
+ {
+  "topicId": "cmv0a23mc003213ikkomtbnou",
+  "conceptIndex": 0,
+  "spec": {
+   "kind": "formula",
+   "title": "The Dual Nature: A Balanced Budget That Starves R&D",
+   "caption": "Set an expense target below expected spending and watch the gap get closed out of the R&D budget. The budget still balances, but long-term capacity does not.",
+   "insight": "A budget is both a technical plan and a behavioral signal. A mathematically balanced expense target can be a behavioral failure if the only way to hit it is to cut essential long-term investment such as R&D.",
+   "params": [
+    { "name": "expense_budget", "label": "Approved Expense Budget", "min": 100000, "max": 2000000, "step": 10000, "default": 500000, "unit": "$" },
+    { "name": "expected_spend", "label": "Expected Actual Spending", "min": 100000, "max": 2500000, "step": 10000, "default": 620000, "unit": "$" },
+    { "name": "rd_budget", "label": "R&D Budget Available to Cut", "min": 0, "max": 500000, "step": 10000, "default": 200000, "unit": "$" }
+   ],
+   "outputs": [
+    { "name": "shortfall", "label": "Gap to Close", "formula": "max(0, expected_spend - expense_budget)", "precision": 0 },
+    { "name": "rd_cut", "label": "R&D Cut Needed to Balance", "formula": "min(rd_budget, shortfall)", "precision": 0, "emphasis": true },
+    { "name": "rd_remaining", "label": "R&D Funding Left", "formula": "rd_budget - rd_cut", "precision": 0 }
+   ],
+   "chart": { "sweep": "expected_spend", "series": ["shortfall", "rd_cut"], "xAxisLabel": "Expected Actual Spending ($)", "yAxisLabel": "Dollars ($)" }
+  }
+ },
+ {
+  "topicId": "cmv0a23mc003213ikkomtbnou",
+  "conceptIndex": 1,
+  "spec": {
+   "kind": "formula",
+   "title": "Budgeting Purpose: Coordinating Sales and Production",
+   "caption": "The production plan must reconcile the sales forecast with beginning and desired ending inventory. This is coordination expressed as arithmetic.",
+   "insight": "One core purpose of budgeting is coordinating activities: production cannot build what sales has not forecast. The required production identity links the sales budget, inventory policy, and manufacturing plan into one consistent set of numbers.",
+   "params": [
+    { "name": "sales_units", "label": "Forecast Sales", "min": 1000, "max": 100000, "step": 500, "default": 10000, "unit": "units" },
+    { "name": "beginning_inventory", "label": "Beginning Finished Goods", "min": 0, "max": 5000, "step": 100, "default": 2000, "unit": "units" },
+    { "name": "ending_inventory", "label": "Target Ending Inventory", "min": 0, "max": 5000, "step": 100, "default": 2500, "unit": "units" }
+   ],
+   "outputs": [
+    { "name": "required_production", "label": "Required Production", "formula": "max(0, sales_units + ending_inventory - beginning_inventory)", "precision": 0, "emphasis": true },
+    { "name": "inventory_change", "label": "Planned Inventory Change", "formula": "ending_inventory - beginning_inventory", "precision": 0 }
+   ],
+   "chart": { "sweep": "sales_units", "series": ["required_production"], "xAxisLabel": "Forecast Sales (units)", "yAxisLabel": "Required Production (units)" }
+  }
+ },
+ {
+  "topicId": "cmv0a23mc003213ikkomtbnou",
+  "conceptIndex": 2,
+  "spec": {
+   "kind": "scenario",
+   "title": "Participative vs. Top-Down: Time and Slack Trade-off",
+   "caption": "Compare how many review rounds each approach takes, how long the budget cycle runs, and how much padding creeps into the approved number.",
+   "insight": "Participative budgeting buys better estimates and buy-in but consumes review time and invites slack, because the managers who prepare the numbers also benefit from cushioning them. Top-down is fast and tight but risks unrealistic targets and demotivation.",
+   "params": [
+    { "name": "rounds", "label": "Review Rounds", "min": 1, "max": 6, "step": 1, "default": 3, "unit": "rounds" },
+    { "name": "weeks_per_round", "label": "Weeks per Review Round", "min": 0.5, "max": 3, "step": 0.5, "default": 1.5, "unit": "weeks" },
+    { "name": "base_budget", "label": "Base Operating Budget", "min": 100000, "max": 5000000, "step": 50000, "default": 1000000, "unit": "$" },
+    { "name": "slack_rate", "label": "Padding Built into Estimates", "min": 0, "max": 15, "step": 0.5, "default": 5, "unit": "%" }
+   ],
+   "outputs": [
+    { "name": "build_weeks", "label": "Budget Build Time", "formula": "rounds * weeks_per_round", "precision": 1, "emphasis": true },
+    { "name": "budget_cushion", "label": "Slack Dollars in Budget", "formula": "base_budget * slack_rate / 100", "precision": 0 },
+    { "name": "approved_budget", "label": "Approved Budget", "formula": "base_budget + budget_cushion", "precision": 0 }
+   ],
+   "scenarios": [
+    { "label": "Top-down imposed", "description": "One fast pass from headquarters with no padding, but frontline managers had no input into the targets.", "changes": [{ "name": "rounds", "value": 1 }, { "name": "weeks_per_round", "value": 0.5 }, { "name": "slack_rate", "value": 0 }] },
+    { "label": "Participative", "description": "Four review rounds with departmental estimates and meaningful padding built in by the preparers.", "changes": [{ "name": "rounds", "value": 4 }, { "name": "weeks_per_round", "value": 2 }, { "name": "slack_rate", "value": 8 }] },
+    { "label": "Participative with challenge", "description": "A zero-based challenge round raises the review count but squeezes most of the padding back out.", "changes": [{ "name": "rounds", "value": 5 }, { "name": "weeks_per_round", "value": 2 }, { "name": "slack_rate", "value": 2 }] }
+   ],
+   "chart": { "sweep": "rounds", "series": ["build_weeks"], "xAxisLabel": "Review Rounds", "yAxisLabel": "Weeks to Build" }
+  }
+ },
+ {
+  "topicId": "cmv0a23mc003213ikkomtbnou",
+  "conceptIndex": 3,
+  "spec": {
+   "kind": "formula",
+   "title": "Budget Slack vs. Forecasting Error",
+   "caption": "Compare a manager's true expectation with the numbers they submit. Positive differences are deliberate cushion; the widget shows how revenue and expense padding add up.",
+   "insight": "Slack is the intentional gap between the budget and the manager's honest expectation: understate revenue or overstate expenses to make the target easier. An honest miss is a forecasting error, not slack, because slack requires intent.",
+   "params": [
+    { "name": "true_revenue", "label": "True Expected Revenue", "min": 500000, "max": 5000000, "step": 50000, "default": 1000000, "unit": "$" },
+    { "name": "budgeted_revenue", "label": "Revenue Submitted in Budget", "min": 500000, "max": 5000000, "step": 50000, "default": 900000, "unit": "$" },
+    { "name": "true_expense", "label": "True Expected Expense", "min": 100000, "max": 3000000, "step": 10000, "default": 130000, "unit": "$" },
+    { "name": "budgeted_expense", "label": "Expense Submitted in Budget", "min": 100000, "max": 3000000, "step": 10000, "default": 150000, "unit": "$" }
+   ],
+   "outputs": [
+    { "name": "revenue_slack", "label": "Revenue Slack", "formula": "true_revenue - budgeted_revenue", "precision": 0 },
+    { "name": "expense_slack", "label": "Expense Slack", "formula": "budgeted_expense - true_expense", "precision": 0 },
+    { "name": "total_slack", "label": "Total Budget Slack", "formula": "revenue_slack + expense_slack", "precision": 0, "emphasis": true }
+   ],
+   "chart": { "sweep": "budgeted_revenue", "series": ["total_slack", "revenue_slack"], "xAxisLabel": "Revenue Submitted in Budget ($)", "yAxisLabel": "Slack ($)" }
+  }
+ },
+ {
+  "topicId": "cmv0a23mc003213ikkomtbnou",
+  "conceptIndex": 4,
+  "spec": {
+   "kind": "scenario",
+   "title": "Year-End Games: Use It or Lose It",
+   "caption": "See how a lapsing budget creates pressure to spend, and how a rollover policy changes the incentive at year end.",
+   "insight": "Tying next year's budget to this year's spending rewards waste: unspent funds become a reason to buy things the department does not need. Rollover policies and evaluations that ignore uncontrollable factors reduce these budgetary games.",
+   "params": [
+    { "name": "annual_budget", "label": "Department Annual Budget", "min": 100000, "max": 2000000, "step": 10000, "default": 500000, "unit": "$" },
+    { "name": "spent_to_date", "label": "Spent to Date", "min": 0, "max": 2000000, "step": 10000, "default": 430000, "unit": "$" },
+    { "name": "proposed_next_budget", "label": "Proposed Next-Year Base", "min": 100000, "max": 2000000, "step": 10000, "default": 500000, "unit": "$" },
+    { "name": "rollover", "label": "Rollover Allowed (0 = no, 1 = yes)", "min": 0, "max": 1, "step": 1, "default": 0 }
+   ],
+   "outputs": [
+    { "name": "unspent", "label": "Unspent Budget at Year End", "formula": "max(0, annual_budget - spent_to_date)", "precision": 0 },
+    { "name": "next_year_budget", "label": "Next-Year Budget after Policy", "formula": "proposed_next_budget + rollover * unspent", "precision": 0 },
+    { "name": "spend_pressure", "label": "Year-End Spending Pressure", "formula": "unspent * (1 - rollover)", "precision": 0, "emphasis": true }
+   ],
+   "scenarios": [
+    { "label": "No rollover, underspend", "description": "Seventy thousand dollars is left, and none of it carries forward, so the department has a clear incentive to spend it before year end.", "changes": [{ "name": "annual_budget", "value": 500000 }, { "name": "spent_to_date", "value": 430000 }, { "name": "proposed_next_budget", "value": 500000 }, { "name": "rollover", "value": 0 }] },
+    { "label": "Rollover allowed", "description": "The same unspent balance carries into next year, so the pressure to manufacture spending disappears.", "changes": [{ "name": "annual_budget", "value": 500000 }, { "name": "spent_to_date", "value": 430000 }, { "name": "proposed_next_budget", "value": 500000 }, { "name": "rollover", "value": 1 }] },
+    { "label": "Overspent budget", "description": "Spending has exceeded the annual budget, so there is nothing left to protect and no year-end spending pressure.", "changes": [{ "name": "annual_budget", "value": 500000 }, { "name": "spent_to_date", "value": 540000 }, { "name": "proposed_next_budget", "value": 500000 }, { "name": "rollover", "value": 0 }] },
+    { "label": "Cut-risk department", "description": "A large unspent balance under a no-rollover rule creates the strongest incentive to spend on low-value items.", "changes": [{ "name": "annual_budget", "value": 800000 }, { "name": "spent_to_date", "value": 560000 }, { "name": "proposed_next_budget", "value": 800000 }, { "name": "rollover", "value": 0 }] }
+   ],
+   "chart": { "sweep": "spent_to_date", "series": ["spend_pressure"], "xAxisLabel": "Spent to Date ($)", "yAxisLabel": "Year-End Spending Pressure ($)" }
+  }
+ }
+]

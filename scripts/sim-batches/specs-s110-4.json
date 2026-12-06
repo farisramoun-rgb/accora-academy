@@ -1,0 +1,130 @@
+[
+  {
+    "topicId": "cmw9m3g0j00jcxj9n5kv0hlkm",
+    "conceptIndex": 0,
+    "spec": {
+      "kind": "formula",
+      "title": "Payback: Fast Cash, Blind Spots",
+      "caption": "Simple payback ignores time value and everything after the cutoff — discounted payback fixes only half of that.",
+      "insight": "Appeal: simple, explainable, rough risk proxy (faster recovery = less exposure). Fatal flaws: $1 in year 3 counts as $1 in year 1, and post-payback flows are invisible — a 3-year project that dies beats a 4-year project that then prints money for 20 years. Discounted payback accounts for TVM (always longer) but still ignores the tail.",
+      "params": [
+        { "name": "initial_investment", "label": "Initial Investment", "min": 10000, "max": 100000000, "step": 10000, "default": 1000000, "unit": "$" },
+        { "name": "annual_cf", "label": "Annual Cash Flow", "min": 1000, "max": 10000000, "step": 5000, "default": 300000, "unit": "$/yr" },
+        { "name": "years", "label": "Project Life", "min": 1, "max": 30, "step": 1, "default": 5, "unit": "years" },
+        { "name": "discount_rate_pct", "label": "Discount Rate (WACC)", "min": 1, "max": 30, "step": 0.5, "default": 10, "unit": "%" }
+      ],
+      "outputs": [
+        { "name": "simple_payback_years", "label": "Simple Payback (years)", "formula": "initial_investment / max(1, annual_cf)", "precision": 2, "emphasis": true },
+        { "name": "pv_of_inflows", "label": "PV of Future Inflows", "formula": "annual_cf * ((1 - pow(1 + discount_rate_pct / 100, -years)) / (discount_rate_pct / 100))", "precision": 0 },
+        { "name": "npv", "label": "NPV (The Real Verdict)", "formula": "-initial_investment + annual_cf * ((1 - pow(1 + discount_rate_pct / 100, -years)) / (discount_rate_pct / 100))", "precision": 0, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Base project", "description": "$1M in, $300k/yr for 5 years: 3.33-yr payback, NPV +$137k.", "changes": [{ "name": "initial_investment", "value": 1000000 }, { "name": "annual_cf", "value": 300000 }, { "name": "years", "value": 5 }] },
+        { "label": "Fast but worthless", "description": "$400k/yr for only 2 years: 2.5-yr payback yet NPV -$306k — reject despite speed.", "changes": [{ "name": "annual_cf", "value": 400000 }, { "name": "years", "value": 2 }] },
+        { "label": "Slow but rich", "description": "$250k/yr for 10 years: 4.0-yr payback, NPV +$536k — payback ranking hides the wealth.", "changes": [{ "name": "annual_cf", "value": 250000 }, { "name": "years", "value": 10 }] }
+      ],
+      "chart": { "sweep": "annual_cf", "series": ["simple_payback_years"], "xAxisLabel": "Annual Cash Flow ($)", "yAxisLabel": "Simple Payback (years)", "samples": 40 }
+    }
+  },
+  {
+    "topicId": "cmw9m3g0j00jcxj9n5kv0hlkm",
+    "conceptIndex": 1,
+    "spec": {
+      "kind": "formula",
+      "title": "Profitability Index: Value per Scarce Dollar",
+      "caption": "PI = PV of inflows / initial outflow. PI > 1 iff NPV > 0 — perfect for capital rationing, dangerous for scale-blind choices.",
+      "insight": "Under capital rationing, rank by PI to maximize value per scarce dollar. But for mutually exclusive projects of different scales, PI misleads: Project A (invest $10k, PI 2.0) creates $10k; Project B (invest $1M, PI 1.1) creates $100k. NPV is still king. And a 1.5-year payback with negative NPV must be rejected — payback screens, NPV decides.",
+      "params": [
+        { "name": "pv_inflows", "label": "PV of Future Cash Inflows", "min": 1000, "max": 100000000, "step": 5000, "default": 1100000, "unit": "$" },
+        { "name": "initial_outflow", "label": "Initial Cash Outflow", "min": 1000, "max": 100000000, "step": 5000, "default": 1000000, "unit": "$" }
+      ],
+      "outputs": [
+        { "name": "profitability_index", "label": "Profitability Index", "formula": "pv_inflows / max(1, initial_outflow)", "precision": 3, "emphasis": true },
+        { "name": "npv", "label": "NPV", "formula": "pv_inflows - initial_outflow", "precision": 0, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Project A (small, efficient)", "description": "$20k PV on $10k in: PI 2.0 but only $10k of wealth created.", "changes": [{ "name": "pv_inflows", "value": 20000 }, { "name": "initial_outflow", "value": 10000 }] },
+        { "label": "Project B (large, lower PI)", "description": "$1.1M PV on $1M in: PI 1.1 yet $100k of wealth — choose B if mutually exclusive.", "changes": [{ "name": "pv_inflows", "value": 1100000 }, { "name": "initial_outflow", "value": 1000000 }] },
+        { "label": "Marginal project", "description": "PI 1.05: positive NPV, but rationing may still bump it for higher-PI rivals.", "changes": [{ "name": "pv_inflows", "value": 105000 }, { "name": "initial_outflow", "value": 100000 }] }
+      ],
+      "chart": { "sweep": "pv_inflows", "series": ["profitability_index"], "xAxisLabel": "PV of Inflows ($)", "yAxisLabel": "PI", "samples": 40 }
+    }
+  },
+  {
+    "topicId": "cmw9m3g0j00jcxj9n5kv0hlkm",
+    "conceptIndex": 2,
+    "spec": {
+      "kind": "scenario",
+      "title": "Screens vs Decisions: Cutoffs, Rationing, Tenure",
+      "caption": "A 2-year payback rule in volatile industries screens risk — and can forfeit six figures of NPV.",
+      "insight": "Volatile sectors (tech, fashion) impose strict payback cutoffs against obsolescence. In downturns, scarce capital goes by PI. Division managers judged on payback favor short-term projects — the CMA must stop screens from systematically rejecting long-lived, high-NPV strategic investments, and remember fast payback with negative NPV still destroys wealth.",
+      "params": [
+        { "name": "required_cutoff_years", "label": "Required Payback Cutoff", "min": 0.5, "max": 15, "step": 0.5, "default": 2, "unit": "years" },
+        { "name": "project_payback_years", "label": "Project Simple Payback", "min": 0.5, "max": 20, "step": 0.25, "default": 4, "unit": "years" },
+        { "name": "project_npv", "label": "Project NPV", "min": -1000000, "max": 10000000, "step": 5000, "default": 250000, "unit": "$" }
+      ],
+      "outputs": [
+        { "name": "screen_gap_years", "label": "Screen Gap (Cutoff − Payback)", "formula": "required_cutoff_years - project_payback_years", "precision": 2, "emphasis": true },
+        { "name": "npv_forfeited_if_screened", "label": "NPV Forfeited by Strict Screen (Illustrative)", "formula": "max(0, project_npv) * min(1, max(0, (project_payback_years - required_cutoff_years) / max(1, project_payback_years)))", "precision": 0, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Strict 2-year tech screen", "description": "4-year payback fails the screen; half the $250k NPV is put at risk by rule.", "changes": [{ "name": "required_cutoff_years", "value": 2 }, { "name": "project_payback_years", "value": 4 }, { "name": "project_npv", "value": 250000 }] },
+        { "label": "Strategic horizon", "description": "5-year cutoff: the same project passes with room to spare.", "changes": [{ "name": "required_cutoff_years", "value": 5 }] },
+        { "label": "Fast wealth-destroyer", "description": "1-year payback passes any screen — but NPV is -$50k. Screens don't decide; NPV does.", "changes": [{ "name": "project_payback_years", "value": 1 }, { "name": "project_npv", "value": -50000 }] }
+      ],
+      "chart": { "sweep": "required_cutoff_years", "series": ["screen_gap_years"], "xAxisLabel": "Required Payback Cutoff (years)", "yAxisLabel": "Screen Gap (years)", "samples": 30 }
+    }
+  },
+  {
+    "topicId": "cmw9m40ap00okxj9nz3wtaifj",
+    "conceptIndex": 0,
+    "spec": {
+      "kind": "formula",
+      "title": "Portfolio Return: Pure Weighted Average",
+      "caption": "Returns add linearly — 60% at 10% plus 40% at 5% is exactly 8%, no magic either way.",
+      "insight": "Expected portfolio return is the weighted average of asset expected returns. There are no diversification benefits or penalties for returns — the entire diversification story lives in risk, next.",
+      "params": [
+        { "name": "w_stock", "label": "Weight in Stock", "min": 0, "max": 100, "step": 5, "default": 60, "unit": "%" },
+        { "name": "ret_stock", "label": "Stock Expected Return", "min": -20, "max": 60, "step": 0.5, "default": 10, "unit": "%" },
+        { "name": "ret_bond", "label": "Bond Expected Return", "min": -20, "max": 60, "step": 0.5, "default": 5, "unit": "%" }
+      ],
+      "outputs": [
+        { "name": "bond_weight", "label": "Weight in Bond", "formula": "100 - w_stock", "precision": 0 },
+        { "name": "portfolio_return", "label": "Portfolio Expected Return", "formula": "w_stock / 100 * ret_stock + (1 - w_stock / 100) * ret_bond", "precision": 2, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Textbook 60/40", "description": "60% x 10% + 40% x 5% = 8.0% exactly.", "changes": [{ "name": "w_stock", "value": 60 }, { "name": "ret_stock", "value": 10 }, { "name": "ret_bond", "value": 5 }] },
+        { "label": "All stock", "description": "100% equity: portfolio return equals the stock's 10%.", "changes": [{ "name": "w_stock", "value": 100 }] },
+        { "label": "All bonds", "description": "0% stock: the bond's 5% carries the whole portfolio.", "changes": [{ "name": "w_stock", "value": 0 }] }
+      ],
+      "chart": { "sweep": "w_stock", "series": ["portfolio_return"], "xAxisLabel": "Weight in Stock (%)", "yAxisLabel": "Portfolio Return (%)", "samples": 21 }
+    }
+  },
+  {
+    "topicId": "cmw9m40ap00okxj9nz3wtaifj",
+    "conceptIndex": 1,
+    "spec": {
+      "kind": "formula",
+      "title": "Portfolio Risk: The Correlation Discount",
+      "caption": "Risk is non-linear: unless correlation is +1, portfolio SD beats the weighted average of SDs.",
+      "insight": "At rho = +1 assets move in lockstep (zero benefit, risk = weighted average). At rho = 0 independent movers give a moderate discount. At rho = -1 opposite movers maximize the benefit — with the right weights, risk can fall to (near) zero.",
+      "params": [
+        { "name": "w_stock", "label": "Weight in Stock", "min": 0, "max": 100, "step": 5, "default": 50, "unit": "%" },
+        { "name": "sd_stock", "label": "Stock Std Deviation", "min": 1, "max": 100, "step": 1, "default": 20, "unit": "%" },
+        { "name": "sd_bond", "label": "Bond Std Deviation", "min": 1, "max": 100, "step": 1, "default": 8, "unit": "%" },
+        { "name": "corr", "label": "Correlation (rho)", "min": -1, "max": 1, "step": 0.1, "default": 0, "unit": "rho" }
+      ],
+      "outputs": [
+        { "name": "portfolio_sd", "label": "Portfolio Std Deviation", "formula": "sqrt(max(0, pow(w_stock / 100 * sd_stock, 2) + pow((1 - w_stock / 100) * sd_bond, 2) + 2 * w_stock / 100 * (1 - w_stock / 100) * sd_stock * sd_bond * corr))", "precision": 2, "emphasis": true },
+        { "name": "weighted_avg_sd", "label": "Weighted Average SD (No Benefit)", "formula": "w_stock / 100 * sd_stock + (1 - w_stock / 100) * sd_bond", "precision": 2 },
+        { "name": "diversification_discount", "label": "Diversification Discount", "formula": "w_stock / 100 * sd_stock + (1 - w_stock / 100) * sd_bond - portfolio_sd", "precision": 2, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Independent movers (rho=0)", "description": "50/50 at 20%/8% SD: portfolio SD ~10.8% vs 14% naive average.", "changes": [{ "name": "corr", "value": 0 }] },
+        { "label": "Lockstep (rho=+1)", "description": "Perfect positive correlation: SD equals the 14% average — zero benefit.", "changes": [{ "name": "corr", "value": 1 }] },
+        { "label": "Near-zero hedge (rho=-1)", "description": "30% stock at rho=-1: SD collapses to ~0.4% — opposite movers cancel.", "changes": [{ "name": "w_stock", "value": 30 }, { "name": "corr", "value": -1 }] }
+      ],
+      "chart": { "sweep": "corr", "series": ["portfolio_sd", "weighted_avg_sd"], "xAxisLabel": "Correlation (rho)", "yAxisLabel": "Std Deviation (%)", "samples": 21 }
+    }
+  }
+]

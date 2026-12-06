@@ -1,0 +1,20 @@
+{
+ "totalTopicsWithPending": 1,
+ "totalPending": 220,
+ "topicOffset": 110,
+ "topicLimit": 5,
+ "topics": [
+  {
+   "topicId": "cmv0a2f7t006213ik64mxogsa",
+   "topicTitle": "Overhead Variances",
+   "certification": "CMA",
+   "items": [
+    {
+     "conceptIndex": 4,
+     "conceptLabel": "Fixed Overhead Volume Variance",
+     "context": "Concept: \"Fixed Overhead Volume Variance\"\nContent:\nMeasures the difference between the budgeted fixed overhead and the fixed overhead applied to production. This variance isolates the financial impact of capacity utilization. It reveals whether the company produced more or less than the denominator level (budgeted capacity) used to set the POR.\nFormula:\n\nBudgeted FOH – Applied FOH (Standard Hours Allowed × Standard FOH Rate)\n\nInterpretation:\n\nFavorable: Actual production > Denominator capacity. The company over-absorbed fixed costs into inventory.\n\nUnfavorable: Actual production < Denominator capacity. The company under-absorbed fixed costs, leaving a portion as a period expense.\n\nManagerial Action Trigger (Unfavorable): 🚨 Review sales demand forecasts, assess market share losses, evaluate production scheduling constraints, and analyze whether the denominator capacity level was set unrealistically high.\n\nManagerial Action Trigger (Favorable): ⚠️ Warning: A favorable volume variance might indicate intentional overproduction to hide fixed costs in inventory and artificially inflate current-period net income. Verify that production aligns with actual sales orders."
+    }
+   ]
+  }
+ ]
+}

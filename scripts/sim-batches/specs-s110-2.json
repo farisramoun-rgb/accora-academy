@@ -1,0 +1,157 @@
+[
+  {
+    "topicId": "cmv0a2oz2008i13ik8gzluvdp",
+    "conceptIndex": 4,
+    "spec": {
+      "kind": "formula",
+      "title": "Fair Shares: Complex Jobs Must Carry Their Support Cost",
+      "caption": "Direct allocation under-charges support-hungry work by $240k here — pricing and inventory both inherit the lie.",
+      "insight": "Accurate allocation assigns heavy support consumers (complex custom parts burning IT and maintenance) their fair share. Transparent methods also let production managers push back on unnecessary support requests, and keep performance evaluation legitimate.",
+      "params": [
+        { "name": "total_support_cost", "label": "Total Service Department Costs", "min": 10000, "max": 50000000, "step": 10000, "default": 800000, "unit": "$" },
+        { "name": "complex_true_share_pct", "label": "Complex Jobs' True Support Share", "min": 0, "max": 100, "step": 5, "default": 60, "unit": "%" },
+        { "name": "direct_method_share_pct", "label": "Share Direct Method Assigns", "min": 0, "max": 100, "step": 5, "default": 30, "unit": "%" }
+      ],
+      "outputs": [
+        { "name": "fair_complex_cost", "label": "Fair Support Cost (True Share)", "formula": "total_support_cost * complex_true_share_pct / 100", "precision": 0, "emphasis": true },
+        { "name": "direct_complex_cost", "label": "Direct-Method Complex Cost", "formula": "total_support_cost * direct_method_share_pct / 100", "precision": 0 },
+        { "name": "underallocation_gap", "label": "Underallocation Gap", "formula": "total_support_cost * complex_true_share_pct / 100 - total_support_cost * direct_method_share_pct / 100", "precision": 0, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Support-hungry work", "description": "Complex jobs truly consume 60% but direct assigns 30%: $240k mispricing pool.", "changes": [{ "name": "complex_true_share_pct", "value": 60 }, { "name": "direct_method_share_pct", "value": 30 }] },
+        { "label": "Direct method accurate", "description": "Shares coincide: no distortion, no unfairness.", "changes": [{ "name": "direct_method_share_pct", "value": 60 }] },
+        { "label": "Extreme complexity", "description": "True share 85% vs direct 30%: $440k of cost hides in simple jobs.", "changes": [{ "name": "complex_true_share_pct", "value": 85 }] }
+      ],
+      "chart": { "sweep": "complex_true_share_pct", "series": ["fair_complex_cost", "direct_complex_cost"], "xAxisLabel": "Complex Jobs' True Support Share (%)", "yAxisLabel": "Allocated Cost ($)", "samples": 21 }
+    }
+  },
+  {
+    "topicId": "cmv0a2oz2008i13ik8gzluvdp",
+    "conceptIndex": 5,
+    "spec": {
+      "kind": "scenario",
+      "title": "The Automated-Factory Trap: Direct Method Distorts",
+      "caption": "Maintenance and IT serving each other heavily makes direct allocation underprice complex work by $70/unit.",
+      "insight": "Cost systems must reflect economic reality. In a highly automated factory where Maintenance and IT heavily support each other, the direct method creates massive distortions and poor pricing decisions — exactly when support costs are largest.",
+      "params": [
+        { "name": "support_total", "label": "Total Support Department Costs", "min": 10000, "max": 100000000, "step": 10000, "default": 2000000, "unit": "$" },
+        { "name": "complex_true_pct", "label": "Complex Products' True Share", "min": 0, "max": 100, "step": 5, "default": 70, "unit": "%" },
+        { "name": "direct_share_pct", "label": "Share Direct Method Sees", "min": 0, "max": 100, "step": 5, "default": 35, "unit": "%" },
+        { "name": "complex_units", "label": "Complex Units per Year", "min": 100, "max": 1000000, "step": 100, "default": 10000, "unit": "units" }
+      ],
+      "outputs": [
+        { "name": "true_cost_per_unit", "label": "True Support Cost / Complex Unit", "formula": "support_total * complex_true_pct / 100 / max(1, complex_units)", "precision": 0, "emphasis": true },
+        { "name": "direct_cost_per_unit", "label": "Direct-Method Cost / Unit", "formula": "support_total * direct_share_pct / 100 / max(1, complex_units)", "precision": 0 },
+        { "name": "underpricing_per_unit", "label": "Underpricing per Unit", "formula": "support_total * complex_true_pct / 100 / max(1, complex_units) - support_total * direct_share_pct / 100 / max(1, complex_units)", "precision": 0, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Automated mutual support", "description": "True 70% vs direct 35%: every complex unit underpriced by $70.", "changes": [{ "name": "complex_true_pct", "value": 70 }, { "name": "direct_share_pct", "value": 35 }] },
+        { "label": "Mild distortion", "description": "50% true vs 45% direct: only $10/unit misstated.", "changes": [{ "name": "complex_true_pct", "value": 50 }, { "name": "direct_share_pct", "value": 45 }] },
+        { "label": "Direct gets it right", "description": "Shares align: no underpricing.", "changes": [{ "name": "direct_share_pct", "value": 70 }] }
+      ],
+      "chart": { "sweep": "complex_true_pct", "series": ["true_cost_per_unit", "direct_cost_per_unit"], "xAxisLabel": "Complex Products' True Share (%)", "yAxisLabel": "Support Cost per Unit ($)", "samples": 21 }
+    }
+  },
+  {
+    "topicId": "cmv0a2oz2008i13ik8gzluvdp",
+    "conceptIndex": 6,
+    "spec": {
+      "kind": "scenario",
+      "title": "Connections: ABC Pools, Variances, Transfer Pricing",
+      "caption": "ABC often allocates support via reciprocal math; the results then flow into budgets, variances, and inter-division prices.",
+      "insight": "Activity-based costing (7.6) frequently uses the reciprocal method to push support costs into activity pools accurately. Allocated service costs become part of production overhead budgets and drive spending variances (5.4). Transfer pricing (6.3) uses identical logic for shared corporate costs between divisions.",
+      "params": [
+        { "name": "support_total", "label": "Total Support Costs", "min": 10000, "max": 50000000, "step": 10000, "default": 800000, "unit": "$" },
+        { "name": "reciprocal_allocated", "label": "Allocated via Reciprocal to ABC Pools", "min": 0, "max": 50000000, "step": 10000, "default": 560000, "unit": "$" }
+      ],
+      "outputs": [
+        { "name": "abc_coverage_pct", "label": "Reciprocal/ABC Coverage", "formula": "reciprocal_allocated / max(1, support_total) * 100", "precision": 1, "emphasis": true },
+        { "name": "remainder_cost", "label": "Remainder (Direct/Plant-Wide)", "formula": "support_total - reciprocal_allocated", "precision": 0, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Mostly reciprocal ABC", "description": "70% of support costs reach activity pools with mutual flows recognized.", "changes": [{ "name": "reciprocal_allocated", "value": 560000 }] },
+        { "label": "Fully reciprocal", "description": "Every support dollar allocated with two-way recognition.", "changes": [{ "name": "reciprocal_allocated", "value": 800000 }] },
+        { "label": "Direct only", "description": "No reciprocal step: pools inherit direct-method distortions downstream.", "changes": [{ "name": "reciprocal_allocated", "value": 0 }] }
+      ],
+      "chart": { "sweep": "reciprocal_allocated", "series": ["abc_coverage_pct"], "xAxisLabel": "Allocated via Reciprocal ($)", "yAxisLabel": "Coverage (%)", "samples": 40 }
+    }
+  },
+  {
+    "topicId": "cmv0a2f7t006213ik64mxogsa",
+    "conceptIndex": 0,
+    "spec": {
+      "kind": "formula",
+      "title": "The Efficiency Trap: VOH Efficiency = Labor Efficiency x Rate",
+      "caption": "Slow workers make VOH efficiency unfavorable even when electricity use per hour is perfectly normal.",
+      "insight": "Overhead variances derive from applied overhead (Standard Hours Allowed x POR), not actuals. VOH efficiency measures use of the allocation base (DLH), not variable resources: it equals the labor efficiency variance scaled by the VOH rate — the efficiency trap.",
+      "params": [
+        { "name": "actual_hours", "label": "Actual Hours Worked", "min": 100, "max": 100000, "step": 100, "default": 11000, "unit": "hours" },
+        { "name": "std_hours_allowed", "label": "Standard Hours Allowed", "min": 100, "max": 100000, "step": 100, "default": 10000, "unit": "hours" },
+        { "name": "voh_rate", "label": "Variable OH Rate", "min": 0.5, "max": 100, "step": 0.25, "default": 6, "unit": "$/hr" },
+        { "name": "dl_rate", "label": "Direct Labor Rate", "min": 5, "max": 100, "step": 0.25, "default": 20, "unit": "$/hr" }
+      ],
+      "outputs": [
+        { "name": "voh_efficiency_var", "label": "VOH Efficiency Variance (+ = U)", "formula": "(actual_hours - std_hours_allowed) * voh_rate", "precision": 0, "emphasis": true },
+        { "name": "labor_efficiency_var", "label": "Labor Efficiency Variance (+ = U)", "formula": "(actual_hours - std_hours_allowed) * dl_rate", "precision": 0 },
+        { "name": "applied_voh", "label": "Applied VOH (Std Hours x Rate)", "formula": "std_hours_allowed * voh_rate", "precision": 0, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Slow hands, normal power", "description": "1,000 excess hours: VOH efficiency +$6k U and labor efficiency +$20k U — same hours, two variances.", "changes": [{ "name": "actual_hours", "value": 11000 }, { "name": "std_hours_allowed", "value": 10000 }] },
+        { "label": "Fast crew", "description": "9000 actual vs 10000 allowed: both variances flip favorable together.", "changes": [{ "name": "actual_hours", "value": 9000 }] },
+        { "label": "On standard", "description": "Hours exactly as allowed: zero efficiency variance in both.", "changes": [{ "name": "actual_hours", "value": 10000 }] }
+      ],
+      "chart": { "sweep": "actual_hours", "series": ["voh_efficiency_var"], "xAxisLabel": "Actual Hours", "yAxisLabel": "VOH Efficiency ($, + = U)", "samples": 40 }
+    }
+  },
+  {
+    "topicId": "cmv0a2f7t006213ik64mxogsa",
+    "conceptIndex": 1,
+    "spec": {
+      "kind": "formula",
+      "title": "VOH Spending Variance: Actual vs Budgeted at Actual Hours",
+      "caption": "Price and consumption of indirect resources — the purchasing/usage story, not the clock story.",
+      "insight": "Spending variance = Actual VOH − (Actual Hours × Standard VOH Rate). Causes: indirect-material prices, utility rates, idle machines burning power, wasted supplies. Unfavorable triggers price reviews, meter audits, supervisor overtime checks, and idle-machine hunts.",
+      "params": [
+        { "name": "actual_voh", "label": "Actual Variable Overhead", "min": 1000, "max": 10000000, "step": 1000, "default": 70000, "unit": "$" },
+        { "name": "actual_hours", "label": "Actual Hours Worked", "min": 100, "max": 100000, "step": 100, "default": 11000, "unit": "hours" },
+        { "name": "voh_rate", "label": "Standard VOH Rate", "min": 0.5, "max": 100, "step": 0.25, "default": 6, "unit": "$/hr" }
+      ],
+      "outputs": [
+        { "name": "spending_variance", "label": "VOH Spending Variance (+ = U)", "formula": "actual_voh - actual_hours * voh_rate", "precision": 0, "emphasis": true },
+        { "name": "budgeted_at_actual_hours", "label": "Budgeted at Actual Hours", "formula": "actual_hours * voh_rate", "precision": 0 }
+      ],
+      "scenarios": [
+        { "label": "Utility rate hike", "description": "$75k actual vs $66k budgeted at actual hours: $9k unfavorable.", "changes": [{ "name": "actual_voh", "value": 75000 }, { "name": "actual_hours", "value": 11000 }] },
+        { "label": "Idle machines burning power", "description": "Fewer hours worked (10,500) but machines ran anyway: spending still unfavorable.", "changes": [{ "name": "actual_voh", "value": 68000 }, { "name": "actual_hours", "value": 10500 }] },
+        { "label": "Exactly on plan", "description": "Actual equals budgeted at actual hours: zero spending variance.", "changes": [{ "name": "actual_voh", "value": 66000 }, { "name": "actual_hours", "value": 11000 }] }
+      ],
+      "chart": { "sweep": "actual_voh", "series": ["spending_variance"], "xAxisLabel": "Actual VOH ($)", "yAxisLabel": "Spending Variance ($, + = U)", "samples": 40 }
+    }
+  },
+  {
+    "topicId": "cmv0a2f7t006213ik64mxogsa",
+    "conceptIndex": 2,
+    "spec": {
+      "kind": "formula",
+      "title": "VOH Efficiency Variance: Pure Allocation-Base Story",
+      "caption": "(Actual Hours − Standard Hours Allowed) x Rate — driven entirely by how the base was used.",
+      "insight": "Budgeted-at-actual-hours minus applied. Every cause of labor inefficiency (breakdowns, training gaps, substandard materials causing rework) lands here too. Fix the bottleneck: scheduling, training, material quality.",
+      "params": [
+        { "name": "actual_hours", "label": "Actual Hours Worked", "min": 100, "max": 100000, "step": 100, "default": 11500, "unit": "hours" },
+        { "name": "std_hours_allowed", "label": "Standard Hours Allowed", "min": 100, "max": 100000, "step": 100, "default": 10000, "unit": "hours" },
+        { "name": "voh_rate", "label": "Standard VOH Rate", "min": 0.5, "max": 100, "step": 0.25, "default": 6, "unit": "$/hr" }
+      ],
+      "outputs": [
+        { "name": "efficiency_variance", "label": "VOH Efficiency Variance (+ = U)", "formula": "(actual_hours - std_hours_allowed) * voh_rate", "precision": 0, "emphasis": true },
+        { "name": "budgeted_at_actual", "label": "Budgeted at Actual Hours", "formula": "actual_hours * voh_rate", "precision": 0 },
+        { "name": "applied_voh", "label": "Applied VOH", "formula": "std_hours_allowed * voh_rate", "precision": 0 }
+      ],
+      "scenarios": [
+        { "label": "Labor inefficiency", "description": "1,500 excess hours at $6: $9k unfavorable efficiency.", "changes": [{ "name": "actual_hours", "value": 11500 }] },
+        { "label": "On standard", "description": "Hours match the allowance: zero efficiency variance.", "changes": [{ "name": "actual_hours", "value": 10000 }] },
+        { "label": "Fast crew", "description": "9,500 hours vs 10,000 allowed: $3k favorable.", "changes": [{ "name": "actual_hours", "value": 9500 }] }
+      ],
+      "chart": { "sweep": "actual_hours", "series": ["efficiency_variance"], "xAxisLabel": "Actual Hours", "yAxisLabel": "VOH Efficiency ($, + = U)", "samples": 40 }
+    }
+  }
+]

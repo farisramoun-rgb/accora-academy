@@ -1,0 +1,137 @@
+[
+  {
+    "topicId": "cmv0a1zdd002013ikosq1darr",
+    "conceptIndex": 6,
+    "spec": {
+      "kind": "scenario",
+      "title": "Why CMA Tests Reporting Quality",
+      "caption": "Management accountants are gatekeepers: weigh earnings pressure against internal controls and a commitment to transparency.",
+      "insight": "Rationalizing aggressive accounting as 'within the rules' erodes stakeholder trust and long-term value. Gatekeepers balance strategy with ethical obligations and controls.",
+      "params": [
+        { "name": "earnings_pressure", "label": "Earnings Pressure (0-100)", "min": 0, "max": 100, "step": 5, "default": 60 },
+        { "name": "control_strength", "label": "Internal Control Strength (0-100)", "min": 0, "max": 100, "step": 5, "default": 60 },
+        { "name": "transparency_commitment", "label": "Transparency Commitment (0-100)", "min": 0, "max": 100, "step": 5, "default": 60 }
+      ],
+      "outputs": [
+        { "name": "trust_erosion_risk", "label": "Trust Erosion Risk", "formula": "earnings_pressure * 0.5 + (100 - control_strength) * 0.3 + (100 - transparency_commitment) * 0.2", "precision": 0, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "'Within the rules' trap", "description": "Aggressive choices are defended as technically allowed while trust and long-term value erode.", "changes": [{ "name": "earnings_pressure", "value": 85 }, { "name": "control_strength", "value": 35 }, { "name": "transparency_commitment", "value": 30 }] },
+        { "label": "Strong gatekeeper", "description": "Controls prevent manipulation and leadership is advised on disclosure strategy.", "changes": [{ "name": "earnings_pressure", "value": 75 }, { "name": "control_strength", "value": 90 }, { "name": "transparency_commitment", "value": 90 }] },
+        { "label": "Calm period, weak controls", "description": "Low pressure masks weak controls that fail when pressure arrives.", "changes": [{ "name": "earnings_pressure", "value": 25 }, { "name": "control_strength", "value": 30 }, { "name": "transparency_commitment", "value": 40 }] }
+      ],
+      "chart": { "sweep": "earnings_pressure", "series": ["trust_erosion_risk"], "xAxisLabel": "Earnings Pressure", "yAxisLabel": "Trust Erosion Risk" }
+    }
+  },
+  {
+    "topicId": "cmv0a1zdd002013ikosq1darr",
+    "conceptIndex": 7,
+    "spec": {
+      "kind": "formula",
+      "title": "Real-World Reporting Dilemmas",
+      "caption": "Use the concept's illustrative amounts: a $2M maintenance deferral and a $10-50M lawsuit range. Adjust them to see the stakes.",
+      "insight": "Deferring expense to hit a $0.01/share beat raises matching, disclosure and trust questions, while a wide lawsuit range demands quantified, assumption-based disclosure.",
+      "params": [
+        { "name": "expense_deferred", "label": "Maintenance Expense Deferred", "min": 0, "max": 5000000, "step": 100000, "default": 2000000, "unit": "$" },
+        { "name": "lawsuit_low", "label": "Lawsuit Loss Low End", "min": 0, "max": 80000000, "step": 1000000, "default": 10000000, "unit": "$" },
+        { "name": "lawsuit_high", "label": "Lawsuit Loss High End", "min": 1000000, "max": 100000000, "step": 1000000, "default": 50000000, "unit": "$" }
+      ],
+      "outputs": [
+        { "name": "earnings_inflation", "label": "Current Earnings Inflation", "formula": "expense_deferred", "precision": 0, "emphasis": true },
+        { "name": "lawsuit_midpoint", "label": "Lawsuit Range Midpoint", "formula": "(lawsuit_low + lawsuit_high) / 2", "precision": 0 },
+        { "name": "range_width", "label": "Lawsuit Range Width", "formula": "lawsuit_high - lawsuit_low", "precision": 0 }
+      ],
+      "chart": { "sweep": "expense_deferred", "series": ["earnings_inflation"], "xAxisLabel": "Expense Deferred ($)", "yAxisLabel": "Earnings Inflation ($)" }
+    }
+  },
+  {
+    "topicId": "cmw9m344c00gcxj9nq9da5bgo",
+    "conceptIndex": 0,
+    "spec": {
+      "kind": "scenario",
+      "title": "Reporting vs Interpretation Ethics",
+      "caption": "Every number can be GAAP-compliant while the presentation misleads. Contrast compliance with transparency and whether adjustments are truly non-recurring.",
+      "insight": "Cherry-picked months, truncated axes, buried contingencies and recurring 'one-time' adjustments violate Credibility even if each number is technically correct.",
+      "params": [
+        { "name": "gaap_compliance", "label": "GAAP Compliance of Numbers (0-100)", "min": 0, "max": 100, "step": 5, "default": 90 },
+        { "name": "presentation_transparency", "label": "Presentation Transparency (0-100)", "min": 0, "max": 100, "step": 5, "default": 50 },
+        { "name": "adjustment_validity", "label": "Adjustments Truly Non-Recurring (0-100)", "min": 0, "max": 100, "step": 5, "default": 50 }
+      ],
+      "outputs": [
+        { "name": "credibility_risk", "label": "Credibility Risk", "formula": "(100 - gaap_compliance) * 0.2 + (100 - presentation_transparency) * 0.5 + (100 - adjustment_validity) * 0.3", "precision": 0, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Misleading investor deck", "description": "All numbers are GAAP-compliant, but context is omitted, axes truncated and a one-time gain highlighted.", "changes": [{ "name": "gaap_compliance", "value": 100 }, { "name": "presentation_transparency", "value": 15 }, { "name": "adjustment_validity", "value": 40 }] },
+        { "label": "Restructuring every year", "description": "'Restructuring costs' are adjusted out five years running — a normal cost stripped from 'core earnings'.", "changes": [{ "name": "gaap_compliance", "value": 90 }, { "name": "presentation_transparency", "value": 45 }, { "name": "adjustment_validity", "value": 10 }] },
+        { "label": "Transparent deck", "description": "Full context, honest axes and only genuinely non-recurring adjustments, clearly reconciled.", "changes": [{ "name": "gaap_compliance", "value": 95 }, { "name": "presentation_transparency", "value": 90 }, { "name": "adjustment_validity", "value": 90 }] },
+        { "label": "Buried contingency", "description": "A massive lawsuit contingency is buried in footnote 14 on page 82.", "changes": [{ "name": "gaap_compliance", "value": 85 }, { "name": "presentation_transparency", "value": 20 }, { "name": "adjustment_validity", "value": 70 }] }
+      ],
+      "chart": { "sweep": "presentation_transparency", "series": ["credibility_risk"], "xAxisLabel": "Presentation Transparency", "yAxisLabel": "Credibility Risk" }
+    }
+  },
+  {
+    "topicId": "cmv0a1r7k000613ikwqfv36te",
+    "conceptIndex": 0,
+    "spec": {
+      "kind": "formula",
+      "title": "Accounting Cycle & Adjusting Entries",
+      "caption": "Adjusting entries convert prepaids to expense, accrue unpaid costs and allocate depreciation so statements reflect the period's economic activity.",
+      "insight": "Prepaid expenses become expenses as consumed, accrued liabilities recognize costs incurred but unpaid, and depreciation allocates asset cost over useful life.",
+      "params": [
+        { "name": "prepaid_start", "label": "Prepaid Expense at Start", "min": 0, "max": 100000, "step": 1000, "default": 12000, "unit": "$" },
+        { "name": "consumed_amount", "label": "Prepaid Consumed This Period", "min": 0, "max": 100000, "step": 1000, "default": 8000, "unit": "$" },
+        { "name": "accrued_amount", "label": "Accrued Liabilities Incurred", "min": 0, "max": 100000, "step": 1000, "default": 5000, "unit": "$" },
+        { "name": "depreciation_amount", "label": "Depreciation for Period", "min": 0, "max": 100000, "step": 1000, "default": 3000, "unit": "$" }
+      ],
+      "outputs": [
+        { "name": "prepaid_ending", "label": "Prepaid Expense Ending Balance", "formula": "max(prepaid_start - consumed_amount, 0)", "precision": 0, "emphasis": true },
+        { "name": "total_adjusting_expense", "label": "Total Adjusting Expense", "formula": "consumed_amount + accrued_amount + depreciation_amount", "precision": 0, "emphasis": true }
+      ],
+      "chart": { "sweep": "consumed_amount", "series": ["total_adjusting_expense", "prepaid_ending"], "xAxisLabel": "Prepaid Consumed ($)", "yAxisLabel": "Amount ($)" }
+    }
+  },
+  {
+    "topicId": "cmv0a1r7k000613ikwqfv36te",
+    "conceptIndex": 1,
+    "spec": {
+      "kind": "formula",
+      "title": "Accrual vs Cash Basis Accounting",
+      "caption": "Services delivered in December but paid in January: accrual recognizes revenue when earned, cash basis only when cash arrives.",
+      "insight": "Accrual net income differs from operating cash flow by timing. Recognizing when earned/incurred, not when cash moves, is the accrual foundation.",
+      "params": [
+        { "name": "revenue_earned", "label": "Revenue Earned in Period", "min": 0, "max": 1000000, "step": 10000, "default": 120000, "unit": "$" },
+        { "name": "expenses_incurred", "label": "Expenses Incurred in Period", "min": 0, "max": 1000000, "step": 10000, "default": 70000, "unit": "$" },
+        { "name": "expenses_paid_cash", "label": "Expenses Paid in Cash", "min": 0, "max": 1000000, "step": 10000, "default": 50000, "unit": "$" },
+        { "name": "cash_collected_pct", "label": "Earned Revenue Collected in Period (%)", "min": 0, "max": 100, "step": 5, "default": 0, "unit": "%" }
+      ],
+      "outputs": [
+        { "name": "accrual_income", "label": "Accrual Net Income", "formula": "revenue_earned - expenses_incurred", "precision": 0, "emphasis": true },
+        { "name": "cash_income", "label": "Cash-Basis Income", "formula": "revenue_earned * cash_collected_pct / 100 - expenses_paid_cash", "precision": 0, "emphasis": true },
+        { "name": "timing_difference", "label": "Accrual Minus Cash Income", "formula": "accrual_income - cash_income", "precision": 0 }
+      ],
+      "chart": { "sweep": "cash_collected_pct", "series": ["accrual_income", "cash_income"], "xAxisLabel": "Collected in Period (%)", "yAxisLabel": "Income ($)" }
+    }
+  },
+  {
+    "topicId": "cmv0a1r7k000613ikwqfv36te",
+    "conceptIndex": 2,
+    "spec": {
+      "kind": "formula",
+      "title": "Statement Articulation",
+      "caption": "Net income flows to retained earnings, cash changes reconcile balance-sheet cash, and OCI flows through equity bypassing the income statement.",
+      "insight": "The four statements articulate: ending retained earnings = beginning + net income - dividends, while comprehensive income (net income + OCI) drives total equity change.",
+      "params": [
+        { "name": "beginning_retained", "label": "Beginning Retained Earnings", "min": 0, "max": 5000000, "step": 10000, "default": 1000000, "unit": "$" },
+        { "name": "net_income", "label": "Net Income", "min": -500000, "max": 5000000, "step": 10000, "default": 400000, "unit": "$" },
+        { "name": "dividends", "label": "Dividends Declared", "min": 0, "max": 1000000, "step": 10000, "default": 100000, "unit": "$" },
+        { "name": "oci_amount", "label": "Other Comprehensive Income", "min": -1000000, "max": 1000000, "step": 10000, "default": -50000, "unit": "$" }
+      ],
+      "outputs": [
+        { "name": "ending_retained", "label": "Ending Retained Earnings", "formula": "beginning_retained + net_income - dividends", "precision": 0, "emphasis": true },
+        { "name": "comprehensive_income", "label": "Comprehensive Income", "formula": "net_income + oci_amount", "precision": 0 },
+        { "name": "total_equity_change", "label": "Total Equity Change", "formula": "net_income + oci_amount - dividends", "precision": 0 }
+      ],
+      "chart": { "sweep": "net_income", "series": ["ending_retained", "comprehensive_income"], "xAxisLabel": "Net Income ($)", "yAxisLabel": "Amount ($)" }
+    }
+  }
+]

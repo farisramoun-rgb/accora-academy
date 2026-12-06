@@ -1,0 +1,122 @@
+[
+  {
+    "topicId": "cmv0a1ujl000u13ikvkidc5gw",
+    "conceptIndex": 0,
+    "spec": {
+      "kind": "scenario",
+      "title": "Why Cost Flow Choice Matters",
+      "caption": "Cost flow is a convention for allocating historical costs, but it changes COGS under inflation or deflation. Pick a price case to see how the FIFO-LIFO gap flows into taxable income and cash tax.",
+      "insight": "In inflation LIFO accelerates higher recent costs into COGS, deferring tax and improving near-term liquidity but suppressing gross margin and ending inventory; in deflation the direction reverses.",
+      "params": [
+        { "name": "old_qty", "label": "First Layer Quantity", "min": 10, "max": 1000, "step": 10, "default": 100, "unit": "units" },
+        { "name": "old_cost", "label": "First Layer Unit Cost", "min": 1, "max": 100, "step": 1, "default": 10, "unit": "$/unit" },
+        { "name": "new_qty", "label": "Second Layer Quantity", "min": 10, "max": 1000, "step": 10, "default": 100, "unit": "units" },
+        { "name": "new_cost", "label": "Second Layer Unit Cost", "min": 1, "max": 100, "step": 1, "default": 12, "unit": "$/unit" },
+        { "name": "units_sold", "label": "Units Sold", "min": 0, "max": 200, "step": 10, "default": 150, "unit": "units" },
+        { "name": "tax_rate_pct", "label": "Tax Rate", "min": 0, "max": 40, "step": 1, "default": 25, "unit": "%" }
+      ],
+      "outputs": [
+        { "name": "fifo_cogs", "label": "FIFO COGS", "formula": "min(units_sold, old_qty) * old_cost + max(0, units_sold - old_qty) * new_cost", "precision": 0 },
+        { "name": "lifo_cogs", "label": "LIFO COGS", "formula": "min(units_sold, new_qty) * new_cost + max(0, units_sold - new_qty) * old_cost", "precision": 0 },
+        { "name": "tax_deferred_lifo", "label": "Tax Deferred by LIFO vs FIFO", "formula": "(lifo_cogs - fifo_cogs) * tax_rate_pct / 100", "precision": 0, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Inflation", "description": "Newer layer costs more ($12 vs $10): LIFO puts higher costs in COGS, lowers taxable income and defers tax.", "changes": [{ "name": "old_cost", "value": 10 }, { "name": "new_cost", "value": 12 }] },
+        { "label": "Stable prices", "description": "Both layers cost the same, so FIFO and LIFO give identical COGS and no tax difference.", "changes": [{ "name": "old_cost", "value": 10 }, { "name": "new_cost", "value": 10 }] },
+        { "label": "Deflation", "description": "Newer layer is cheaper ($8 vs $10): FIFO now has the higher COGS, so LIFO no longer defers tax.", "changes": [{ "name": "old_cost", "value": 10 }, { "name": "new_cost", "value": 8 }] }
+      ],
+      "chart": { "sweep": "units_sold", "series": ["fifo_cogs", "lifo_cogs"], "xAxisLabel": "Units Sold", "yAxisLabel": "COGS ($)" }
+    }
+  },
+  {
+    "topicId": "cmv0a1ujl000u13ikvkidc5gw",
+    "conceptIndex": 1,
+    "spec": {
+      "kind": "formula",
+      "title": "FIFO: Oldest Costs to COGS First",
+      "caption": "FIFO moves the oldest layer costs into COGS first, leaving the newest costs in ending inventory. With 100 units at $10 and 100 at $12, selling 150 units gives COGS of $1,600 and ending inventory of $600.",
+      "insight": "In inflation FIFO produces lower COGS, higher gross profit and higher ending inventory, but also higher taxable income and tax payments; it closely matches physical flow for perishable goods.",
+      "params": [
+        { "name": "old_qty", "label": "First Layer Quantity", "min": 10, "max": 1000, "step": 10, "default": 100, "unit": "units" },
+        { "name": "old_cost", "label": "First Layer Unit Cost", "min": 1, "max": 100, "step": 1, "default": 10, "unit": "$/unit" },
+        { "name": "new_qty", "label": "Second Layer Quantity", "min": 10, "max": 1000, "step": 10, "default": 100, "unit": "units" },
+        { "name": "new_cost", "label": "Second Layer Unit Cost", "min": 1, "max": 100, "step": 1, "default": 12, "unit": "$/unit" },
+        { "name": "units_sold", "label": "Units Sold", "min": 0, "max": 200, "step": 10, "default": 150, "unit": "units" },
+        { "name": "selling_price", "label": "Selling Price per Unit", "min": 1, "max": 200, "step": 1, "default": 15, "unit": "$/unit" }
+      ],
+      "outputs": [
+        { "name": "fifo_cogs", "label": "FIFO COGS", "formula": "min(units_sold, old_qty) * old_cost + max(0, units_sold - old_qty) * new_cost", "precision": 0, "emphasis": true },
+        { "name": "ending_inventory", "label": "FIFO Ending Inventory", "formula": "old_qty * old_cost + new_qty * new_cost - fifo_cogs", "precision": 0 },
+        { "name": "gross_profit", "label": "Gross Profit", "formula": "units_sold * selling_price - fifo_cogs", "precision": 0, "emphasis": true }
+      ],
+      "chart": { "sweep": "units_sold", "series": ["fifo_cogs"], "xAxisLabel": "Units Sold", "yAxisLabel": "COGS ($)" }
+    }
+  },
+  {
+    "topicId": "cmv0a1ujl000u13ikvkidc5gw",
+    "conceptIndex": 2,
+    "spec": {
+      "kind": "formula",
+      "title": "LIFO: Newest Costs to COGS First",
+      "caption": "LIFO moves the newest layer costs into COGS first, leaving the oldest costs in ending inventory. With the same 100 at $10 and 100 at $12, selling 150 units gives COGS of $1,700 and ending inventory of $500.",
+      "insight": "In inflation LIFO gives higher COGS, lower gross profit and tax, and lower ending inventory; the FIFO-minus-LIFO inventory gap is the LIFO reserve, and LIFO is prohibited under IFRS but requires conformity for U.S. tax and book reporting.",
+      "params": [
+        { "name": "old_qty", "label": "First Layer Quantity", "min": 10, "max": 1000, "step": 10, "default": 100, "unit": "units" },
+        { "name": "old_cost", "label": "First Layer Unit Cost", "min": 1, "max": 100, "step": 1, "default": 10, "unit": "$/unit" },
+        { "name": "new_qty", "label": "Second Layer Quantity", "min": 10, "max": 1000, "step": 10, "default": 100, "unit": "units" },
+        { "name": "new_cost", "label": "Second Layer Unit Cost", "min": 1, "max": 100, "step": 1, "default": 12, "unit": "$/unit" },
+        { "name": "units_sold", "label": "Units Sold", "min": 0, "max": 200, "step": 10, "default": 150, "unit": "units" }
+      ],
+      "outputs": [
+        { "name": "lifo_cogs", "label": "LIFO COGS", "formula": "min(units_sold, new_qty) * new_cost + max(0, units_sold - new_qty) * old_cost", "precision": 0, "emphasis": true },
+        { "name": "ending_inventory", "label": "LIFO Ending Inventory", "formula": "old_qty * old_cost + new_qty * new_cost - lifo_cogs", "precision": 0 },
+        { "name": "lifo_reserve", "label": "LIFO Reserve (FIFO Inv - LIFO Inv)", "formula": "lifo_cogs - (min(units_sold, old_qty) * old_cost + max(0, units_sold - old_qty) * new_cost)", "precision": 0, "emphasis": true }
+      ],
+      "chart": { "sweep": "units_sold", "series": ["lifo_cogs"], "xAxisLabel": "Units Sold", "yAxisLabel": "COGS ($)" }
+    }
+  },
+  {
+    "topicId": "cmv0a1ujl000u13ikvkidc5gw",
+    "conceptIndex": 3,
+    "spec": {
+      "kind": "formula",
+      "title": "Weighted Average Cost",
+      "caption": "Weighted average divides total goods-available cost by total units and applies that single cost to both COGS and ending inventory. With $2,200 for 200 units the average is $11, so selling 150 units gives COGS of $1,650.",
+      "insight": "WAC smooths price volatility and lands between FIFO and LIFO during inflation, making it common in process costing for commodities and fuels where tracking individual layers is impractical.",
+      "params": [
+        { "name": "old_qty", "label": "First Layer Quantity", "min": 10, "max": 1000, "step": 10, "default": 100, "unit": "units" },
+        { "name": "old_cost", "label": "First Layer Unit Cost", "min": 1, "max": 100, "step": 1, "default": 10, "unit": "$/unit" },
+        { "name": "new_qty", "label": "Second Layer Quantity", "min": 10, "max": 1000, "step": 10, "default": 100, "unit": "units" },
+        { "name": "new_cost", "label": "Second Layer Unit Cost", "min": 1, "max": 100, "step": 1, "default": 12, "unit": "$/unit" },
+        { "name": "units_sold", "label": "Units Sold", "min": 0, "max": 200, "step": 10, "default": 150, "unit": "units" }
+      ],
+      "outputs": [
+        { "name": "avg_cost", "label": "Weighted Average Cost per Unit", "formula": "(old_qty * old_cost + new_qty * new_cost) / (old_qty + new_qty)", "precision": 2, "emphasis": true },
+        { "name": "wac_cogs", "label": "WAC COGS", "formula": "units_sold * avg_cost", "precision": 0 },
+        { "name": "ending_inventory", "label": "WAC Ending Inventory", "formula": "old_qty * old_cost + new_qty * new_cost - wac_cogs", "precision": 0 }
+      ],
+      "chart": { "sweep": "units_sold", "series": ["wac_cogs"], "xAxisLabel": "Units Sold", "yAxisLabel": "COGS ($)" }
+    }
+  },
+  {
+    "topicId": "cmv0a1ujl000u13ikvkidc5gw",
+    "conceptIndex": 4,
+    "spec": {
+      "kind": "formula",
+      "title": "Inventory Errors: Two-Period Self-Correction",
+      "caption": "Because COGS equals beginning inventory plus purchases minus ending inventory, overstating Year 1 ending inventory understates Year 1 COGS and overstates income. In Year 2 that overstated beginning inventory reverses the error.",
+      "insight": "Each year's income statement stays misstated in opposite directions, but retained earnings and the balance sheet are correct again by the end of Year 2 because Year 1 ending inventory becomes Year 2 beginning inventory.",
+      "params": [
+        { "name": "error_amount", "label": "Year 1 Ending Inventory Error", "min": -50000, "max": 50000, "step": 1000, "default": 10000, "unit": "$", "description": "Positive overstates ending inventory; negative understates it." },
+        { "name": "correct_ending_y1", "label": "Correct Year 1 Ending Inventory", "min": 0, "max": 1000000, "step": 10000, "default": 100000, "unit": "$" },
+        { "name": "purchases_y1", "label": "Year 1 Purchases", "min": 0, "max": 2000000, "step": 10000, "default": 500000, "unit": "$" }
+      ],
+      "outputs": [
+        { "name": "y1_income_error", "label": "Year 1 Net Income Error", "formula": "error_amount", "precision": 0, "emphasis": true },
+        { "name": "y2_income_error", "label": "Year 2 Net Income Error", "formula": "-y1_income_error", "precision": 0, "emphasis": true },
+        { "name": "re_error_end_y2", "label": "Retained Earnings Error, End of Year 2", "formula": "y1_income_error + y2_income_error", "precision": 0 }
+      ],
+      "chart": { "sweep": "error_amount", "series": ["y1_income_error", "y2_income_error"], "xAxisLabel": "Year 1 Ending Inventory Error ($)", "yAxisLabel": "Net Income Error ($)" }
+    }
+  }
+]

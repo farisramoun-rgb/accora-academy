@@ -1,0 +1,110 @@
+[
+  {
+    "topicId": "cmv0a2f7t006213ik64mxogsa",
+    "conceptIndex": 3,
+    "spec": {
+      "kind": "formula",
+      "title": "Fixed Overhead Spending Variance: Pure Price Control",
+      "caption": "Actual FOH − Budgeted FOH. Volume never enters — this is contracts, taxes, and salaries.",
+      "insight": "Because fixed costs don't flex with volume in the relevant range, this variance is strictly expenditure control: property taxes, insurance, rent, unbudgeted depreciation, salaried management pay. Audit facility contracts and capital additions when it bites.",
+      "params": [
+        { "name": "actual_foh", "label": "Actual Fixed Overhead", "min": 10000, "max": 50000000, "step": 5000, "default": 850000, "unit": "$" },
+        { "name": "budgeted_foh", "label": "Budgeted Fixed Overhead", "min": 10000, "max": 50000000, "step": 5000, "default": 800000, "unit": "$" }
+      ],
+      "outputs": [
+        { "name": "spending_variance", "label": "FOH Spending Variance (+ = U)", "formula": "actual_foh - budgeted_foh", "precision": 0, "emphasis": true },
+        { "name": "pct_over_budget", "label": "% Over Budget", "formula": "(actual_foh - budgeted_foh) / max(1, budgeted_foh) * 100", "precision": 2, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Tax and insurance hike", "description": "$850k actual vs $800k budget: $50k (6.25%) unfavorable.", "changes": [{ "name": "actual_foh", "value": 850000 }] },
+        { "label": "On budget", "description": "Actual equals static budget: zero variance at any volume.", "changes": [{ "name": "actual_foh", "value": 800000 }] },
+        { "label": "Discretionary savings", "description": "Deferred training/maintenance cuts $40k — favorable, watch service risk.", "changes": [{ "name": "actual_foh", "value": 760000 }] }
+      ],
+      "chart": { "sweep": "actual_foh", "series": ["spending_variance"], "xAxisLabel": "Actual Fixed Overhead ($)", "yAxisLabel": "Spending Variance ($, + = U)", "samples": 40 }
+    }
+  },
+  {
+    "topicId": "cmv0a2f7t006213ik64mxogsa",
+    "conceptIndex": 4,
+    "spec": {
+      "kind": "formula",
+      "title": "Fixed Overhead Volume Variance: The Capacity Story",
+      "caption": "Budgeted vs applied FOH — a favorable number can mean profitable absorption or stuffed inventory.",
+      "insight": "Budgeted FOH − Applied FOH (Std Hours x FOH Rate). Unfavorable = produced below denominator capacity (under-absorbed). Favorable = over-absorbed — check it isn't intentional overproduction hiding fixed costs in inventory to inflate income.",
+      "params": [
+        { "name": "budgeted_foh", "label": "Budgeted Fixed Overhead", "min": 10000, "max": 50000000, "step": 10000, "default": 800000, "unit": "$" },
+        { "name": "foh_rate", "label": "Fixed OH Rate (POR)", "min": 0.5, "max": 200, "step": 0.25, "default": 16, "unit": "$/hr" },
+        { "name": "std_hours_allowed", "label": "Standard Hours Allowed (Actual Output)", "min": 1000, "max": 500000, "step": 500, "default": 45000, "unit": "hours" },
+        { "name": "denominator_hours", "label": "Denominator Capacity Hours", "min": 1000, "max": 500000, "step": 500, "default": 50000, "unit": "hours" }
+      ],
+      "outputs": [
+        { "name": "applied_foh", "label": "Applied Fixed Overhead", "formula": "std_hours_allowed * foh_rate", "precision": 0 },
+        { "name": "volume_variance", "label": "Volume Variance (+ = U, - = F)", "formula": "budgeted_foh - std_hours_allowed * foh_rate", "precision": 0, "emphasis": true },
+        { "name": "utilization_pct", "label": "Capacity Utilization", "formula": "std_hours_allowed / max(1, denominator_hours) * 100", "precision": 1, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Under-production", "description": "45,000 hrs at 90% utilization: $80k under-absorbed hits the period.", "changes": [{ "name": "std_hours_allowed", "value": 45000 }] },
+        { "label": "Over-production (warning)", "description": "55,000 hrs: $80k favorable — verify units actually sold before celebrating.", "changes": [{ "name": "std_hours_allowed", "value": 55000 }] },
+        { "label": "Exactly at denominator", "description": "50,000 hrs: applied equals budgeted, zero volume variance.", "changes": [{ "name": "std_hours_allowed", "value": 50000 }] }
+      ],
+      "chart": { "sweep": "std_hours_allowed", "series": ["applied_foh"], "xAxisLabel": "Standard Hours Allowed", "yAxisLabel": "Applied Fixed Overhead ($)", "samples": 40 }
+    }
+  },
+  {
+    "topicId": "cmv0a2f7t006213ik64mxogsa",
+    "conceptIndex": 5,
+    "spec": {
+      "kind": "formula",
+      "title": "4-Way Analysis: Who Owns Which Slice",
+      "caption": "Total = VOH Spending + VOH Efficiency + FOH Spending + FOH Volume — four owners, four fixes.",
+      "insight": "Total OH variance = Actual − Applied. The 4-way split assigns: purchasing/prices (VOH spending), production-floor time (VOH efficiency), executive fixed-cost negotiation (FOH spending), and strategic capacity/sales planning (FOH volume). Responsibility accounting at its most granular.",
+      "params": [
+        { "name": "actual_voh", "label": "Actual Variable Overhead", "min": 1000, "max": 10000000, "step": 1000, "default": 70000, "unit": "$" },
+        { "name": "actual_foh", "label": "Actual Fixed Overhead", "min": 1000, "max": 10000000, "step": 1000, "default": 180000, "unit": "$" },
+        { "name": "actual_hours", "label": "Actual Hours", "min": 100, "max": 500000, "step": 100, "default": 11000, "unit": "hours" },
+        { "name": "std_hours_allowed", "label": "Standard Hours Allowed", "min": 100, "max": 500000, "step": 100, "default": 10000, "unit": "hours" },
+        { "name": "voh_rate", "label": "Variable OH Rate", "min": 0.5, "max": 100, "step": 0.25, "default": 6, "unit": "$/hr" },
+        { "name": "foh_rate", "label": "Fixed OH Rate", "min": 0.5, "max": 100, "step": 0.25, "default": 16, "unit": "$/hr" }
+      ],
+      "outputs": [
+        { "name": "variable_side_variance", "label": "Variable Side (Spending + Efficiency)", "formula": "actual_voh - actual_hours * voh_rate + (actual_hours - std_hours_allowed) * voh_rate", "precision": 0, "emphasis": true },
+        { "name": "fixed_side_variance", "label": "Fixed Side (Spending + Volume)", "formula": "actual_foh - std_hours_allowed * foh_rate", "precision": 0, "emphasis": true },
+        { "name": "total_variance", "label": "Total OH Variance (+ = U)", "formula": "variable_side_variance + fixed_side_variance", "precision": 0 }
+      ],
+      "scenarios": [
+        { "label": "Base period", "description": "Variable side $10k U (4k spend + 6k efficiency); fixed side $20k U (4k spend + 16k volume).", "changes": [{ "name": "actual_voh", "value": 70000 }, { "name": "actual_foh", "value": 180000 }] },
+        { "label": "Overproduction flip", "description": "Std hours 12,000: applied exceeds actual — total turns $14k favorable, volume-driven. Skepticism required.", "changes": [{ "name": "std_hours_allowed", "value": 12000 }] },
+        { "label": "Fixed-spending spike", "description": "Actual FOH $220k: fixed side jumps to $60k — executive negotiation variance.", "changes": [{ "name": "actual_foh", "value": 220000 }] }
+      ],
+      "chart": { "sweep": "std_hours_allowed", "series": ["total_variance"], "xAxisLabel": "Standard Hours Allowed", "yAxisLabel": "Total Variance ($, + = U)", "samples": 40 }
+    }
+  },
+  {
+    "topicId": "cmv0a2f7t006213ik64mxogsa",
+    "conceptIndex": 6,
+    "spec": {
+      "kind": "formula",
+      "title": "The Overproduction Trap: Income Hidden in Inventory",
+      "caption": "Producing 20% more than sales parks $40k of fixed cost on the balance sheet instead of the P&L.",
+      "insight": "Under absorption costing, fixed OH attaches to units produced. Overproducing manufactures a favorable FOH volume variance and defers fixed costs into ending inventory, inflating net income — earnings management. Monitor FOH volume variance alongside inventory turnover; accurate standards keep cost-plus pricing honest.",
+      "params": [
+        { "name": "budgeted_foh", "label": "Budgeted Fixed Overhead", "min": 10000, "max": 50000000, "step": 10000, "default": 800000, "unit": "$" },
+        { "name": "foh_rate", "label": "Fixed OH Rate", "min": 0.5, "max": 200, "step": 0.25, "default": 16, "unit": "$/hr" },
+        { "name": "std_hours_allowed", "label": "Standard Hours Allowed (Production)", "min": 1000, "max": 500000, "step": 500, "default": 60000, "unit": "hours" },
+        { "name": "denominator_hours", "label": "Denominator Capacity Hours", "min": 1000, "max": 500000, "step": 500, "default": 50000, "unit": "hours" },
+        { "name": "unsold_pct", "label": "Unsold Share of Overproduction", "min": 0, "max": 100, "step": 5, "default": 25, "unit": "%", "description": "Portion of the favorable variance sitting in ending inventory (illustrative)." }
+      ],
+      "outputs": [
+        { "name": "applied_foh", "label": "Applied Fixed Overhead", "formula": "std_hours_allowed * foh_rate", "precision": 0 },
+        { "name": "favorable_volume_amount", "label": "Favorable Volume Variance Amount", "formula": "std_hours_allowed * foh_rate - budgeted_foh", "precision": 0, "emphasis": true },
+        { "name": "hidden_in_inventory", "label": "Fixed Cost Hidden in Ending Inventory", "formula": "(std_hours_allowed * foh_rate - budgeted_foh) * unsold_pct / 100", "precision": 0, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "20% overproduction", "description": "60k hrs vs 50k denominator: $160k favorable, $40k parked in unsold stock.", "changes": [{ "name": "std_hours_allowed", "value": 60000 }, { "name": "unsold_pct", "value": 25 }] },
+        { "label": "Matched production", "description": "Produce to denominator: no favorable variance to hide behind.", "changes": [{ "name": "std_hours_allowed", "value": 50000 }] },
+        { "label": "Massive overproduction", "description": "75k hours, 40% unsold: $160k of fixed cost deferred — turnover ratio will scream.", "changes": [{ "name": "std_hours_allowed", "value": 75000 }, { "name": "unsold_pct", "value": 40 }] }
+      ],
+      "chart": { "sweep": "std_hours_allowed", "series": ["favorable_volume_amount"], "xAxisLabel": "Standard Hours Allowed (Production)", "yAxisLabel": "Favorable Volume Amount ($)", "samples": 40 }
+    }
+  }
+]

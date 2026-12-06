@@ -1,0 +1,147 @@
+[
+  {
+    "topicId": "cmw9m3t2600moxj9n5vtc6d14",
+    "conceptIndex": 0,
+    "spec": {
+      "kind": "scenario",
+      "title": "Four Domains of Business Risk",
+      "caption": "Vary exposure in each domain and see how the largest single-domain risk and the average exposure change. Each domain has different drivers, owners, and mitigations.",
+      "insight": "Strategic, operational, financial, and compliance risks are distinct: a failure in one domain (ignoring digital photography, or a ransomware outage) is not fixed by controls aimed at another, so each needs its own mitigation.",
+      "params": [
+        { "name": "strategic_exposure", "label": "Strategic Exposure (0-100)", "min": 0, "max": 100, "step": 5, "default": 50 },
+        { "name": "operational_exposure", "label": "Operational Exposure (0-100)", "min": 0, "max": 100, "step": 5, "default": 50 },
+        { "name": "financial_exposure", "label": "Financial Exposure (0-100)", "min": 0, "max": 100, "step": 5, "default": 50 },
+        { "name": "compliance_exposure", "label": "Compliance Exposure (0-100)", "min": 0, "max": 100, "step": 5, "default": 50 }
+      ],
+      "outputs": [
+        { "name": "highest_domain_exposure", "label": "Highest Domain Exposure", "formula": "max(strategic_exposure, operational_exposure, financial_exposure, compliance_exposure)", "precision": 0, "emphasis": true },
+        { "name": "average_exposure", "label": "Average Exposure", "formula": "(strategic_exposure + operational_exposure + financial_exposure + compliance_exposure) / 4", "precision": 1 }
+      ],
+      "scenarios": [
+        { "label": "Strategic disruption", "description": "Consumer preferences shift or disruptive technology strands the business model — the Blockbuster/Kodak pattern. Mitigation: scenario planning, market research, R&D investment.", "changes": [{ "name": "strategic_exposure", "value": 90 }, { "name": "operational_exposure", "value": 40 }, { "name": "financial_exposure", "value": 50 }, { "name": "compliance_exposure", "value": 30 }] },
+        { "label": "Operational execution failure", "description": "Ransomware locks the servers, a key supplier goes bankrupt, or inventory is embezzled. Mitigation: SOPs, segregation of duties, business continuity and disaster recovery.", "changes": [{ "name": "strategic_exposure", "value": 30 }, { "name": "operational_exposure", "value": 95 }, { "name": "financial_exposure", "value": 45 }, { "name": "compliance_exposure", "value": 40 }] },
+        { "label": "Financial market shock", "description": "Interest rates spike on variable-rate debt or a major customer defaults on a receivable. Mitigation: derivatives, cash buffers, and diversifying the customer base.", "changes": [{ "name": "strategic_exposure", "value": 35 }, { "name": "operational_exposure", "value": 30 }, { "name": "financial_exposure", "value": 95 }, { "name": "compliance_exposure", "value": 25 }] },
+        { "label": "Balanced, moderate exposure", "description": "No single domain dominates, yet mitigation must still be assigned domain by domain rather than treated as one generic risk budget.", "changes": [{ "name": "strategic_exposure", "value": 45 }, { "name": "operational_exposure", "value": 50 }, { "name": "financial_exposure", "value": 45 }, { "name": "compliance_exposure", "value": 40 }] }
+      ],
+      "chart": { "sweep": "strategic_exposure", "series": ["highest_domain_exposure", "average_exposure"], "xAxisLabel": "Strategic Exposure", "yAxisLabel": "Exposure Score" }
+    }
+  },
+  {
+    "topicId": "cmw9m3t2600moxj9n5vtc6d14",
+    "conceptIndex": 1,
+    "spec": {
+      "kind": "scenario",
+      "title": "Mapping Business Risk to Owners, Audit, and Disclosure",
+      "caption": "Vary how completely risks are mapped to owners, covered by internal audit, and described in filings such as 10-K Item 1A, and see the governance follow-through score.",
+      "insight": "Mapping each risk to an owner, testing all four pillars in the audit plan, and disclosing material risks turns a risk list into managed risk — unmapped domains are the ones nobody mitigates.",
+      "params": [
+        { "name": "ownership_clarity", "label": "Ownership Clarity (0-100)", "min": 0, "max": 100, "step": 5, "default": 60 },
+        { "name": "audit_coverage", "label": "Audit Coverage of Four Pillars (0-100)", "min": 0, "max": 100, "step": 5, "default": 55 },
+        { "name": "disclosure_quality", "label": "Disclosure Quality (0-100)", "min": 0, "max": 100, "step": 5, "default": 50 }
+      ],
+      "outputs": [
+        { "name": "governance_follow_through", "label": "Governance Follow-Through Score", "formula": "(ownership_clarity + audit_coverage + disclosure_quality) / 3", "precision": 0, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Mapped, audited, disclosed", "description": "Each domain has a named owner (CFO financial, COO operational, General Counsel compliance, CEO/Board strategic), internal audit tests all four pillars, and material risks are disclosed by category.", "changes": [{ "name": "ownership_clarity", "value": 90 }, { "name": "audit_coverage", "value": 85 }, { "name": "disclosure_quality", "value": 80 }] },
+        { "label": "Risk list without owners", "description": "Risks are listed but not assigned, so mitigation resources cannot be allocated and accountability is diffuse.", "changes": [{ "name": "ownership_clarity", "value": 25 }, { "name": "audit_coverage", "value": 40 }, { "name": "disclosure_quality", "value": 30 }] },
+        { "label": "Audit-heavy, disclosure-light", "description": "Internal audit tests the pillars, but material risks are poorly described in public filings organized by risk category.", "changes": [{ "name": "ownership_clarity", "value": 70 }, { "name": "audit_coverage", "value": 90 }, { "name": "disclosure_quality", "value": 25 }] }
+      ],
+      "chart": { "sweep": "ownership_clarity", "series": ["governance_follow_through"], "xAxisLabel": "Ownership Clarity", "yAxisLabel": "Follow-Through Score" }
+    }
+  },
+  {
+    "topicId": "cmv0a2t95009m13iknde7u5s8",
+    "conceptIndex": 0,
+    "spec": {
+      "kind": "formula",
+      "title": "Porter's Value Chain: Primary vs. Support Activities",
+      "caption": "Split total activity cost between primary activities that create, sell, and deliver the product and support activities that enable them, and compare both with the customer value created.",
+      "insight": "Value-chain analysis asks which activities create the most customer value and which can be streamlined to cut cost without hurting that value — support activities matter insofar as they enable the primary ones.",
+      "params": [
+        { "name": "primary_cost", "label": "Primary Activities Cost", "min": 10, "max": 500, "step": 10, "default": 200, "unit": "$k" },
+        { "name": "support_cost", "label": "Support Activities Cost", "min": 0, "max": 500, "step": 10, "default": 120, "unit": "$k" },
+        { "name": "customer_value", "label": "Customer Value Created", "min": 50, "max": 1000, "step": 10, "default": 600, "unit": "$k" }
+      ],
+      "outputs": [
+        { "name": "total_activity_cost", "label": "Total Activity Cost", "formula": "primary_cost + support_cost", "precision": 0, "emphasis": true },
+        { "name": "primary_share_pct", "label": "Primary Activities Share", "formula": "primary_cost / max(primary_cost + support_cost, 1) * 100", "precision": 1, "unit": "%" },
+        { "name": "value_to_cost_ratio", "label": "Customer Value / Activity Cost", "formula": "customer_value / max(primary_cost + support_cost, 1)", "precision": 2 }
+      ],
+      "chart": { "sweep": "primary_cost", "series": ["total_activity_cost"], "xAxisLabel": "Primary Activities Cost ($k)", "yAxisLabel": "Total Activity Cost ($k)" }
+    }
+  },
+  {
+    "topicId": "cmv0a2t95009m13iknde7u5s8",
+    "conceptIndex": 1,
+    "spec": {
+      "kind": "formula",
+      "title": "Life-Cycle Costing: Costs Locked In During Design",
+      "caption": "Add up every cost over the product's whole life — R&D and design, production, marketing and distribution, customer service, and disposal — rather than production cost alone.",
+      "insight": "Up to 80% to 90% of a product's life-cycle costs are locked in during R&D and design even though they are incurred later: 50 custom screws chosen in design permanently lock in assembly and inventory cost.",
+      "params": [
+        { "name": "rd_design_cost", "label": "R&D & Design Cost", "min": 0, "max": 10000, "step": 100, "default": 2000, "unit": "$k" },
+        { "name": "production_cost", "label": "Production Cost", "min": 0, "max": 10000, "step": 100, "default": 3000, "unit": "$k" },
+        { "name": "marketing_distribution_cost", "label": "Marketing & Distribution", "min": 0, "max": 10000, "step": 100, "default": 1000, "unit": "$k" },
+        { "name": "customer_service_cost", "label": "Customer Service Cost", "min": 0, "max": 10000, "step": 100, "default": 800, "unit": "$k" },
+        { "name": "disposal_cost", "label": "Disposal Cost", "min": 0, "max": 10000, "step": 100, "default": 200, "unit": "$k" }
+      ],
+      "outputs": [
+        { "name": "total_lifecycle_cost", "label": "Total Life-Cycle Cost", "formula": "rd_design_cost + production_cost + marketing_distribution_cost + customer_service_cost + disposal_cost", "precision": 0, "emphasis": true },
+        { "name": "rd_design_share_pct", "label": "R&D & Design Share of Total", "formula": "rd_design_cost / max(total_lifecycle_cost, 1) * 100", "precision": 1, "unit": "%" },
+        { "name": "production_share_pct", "label": "Production Share of Total", "formula": "production_cost / max(total_lifecycle_cost, 1) * 100", "precision": 1, "unit": "%" }
+      ],
+      "chart": { "sweep": "rd_design_cost", "series": ["rd_design_share_pct"], "xAxisLabel": "R&D & Design Cost ($k)", "yAxisLabel": "R&D & Design Share (%)" }
+    }
+  },
+  {
+    "topicId": "cmv0a2t95009m13iknde7u5s8",
+    "conceptIndex": 2,
+    "spec": {
+      "kind": "formula",
+      "title": "Pricing From Full Life-Cycle Cost, Not Production Cost Alone",
+      "caption": "Build the full per-unit cost — production plus R&D, marketing, service, and disposal per unit — then gross up for the target margin, and compare with a production-only price.",
+      "insight": "A profitable long-term price must recover R&D and post-sale service and disposal costs too; pricing off production cost alone systematically under-recovers costs locked in upstream and downstream.",
+      "params": [
+        { "name": "production_cost_per_unit", "label": "Production Cost per Unit", "min": 1, "max": 500, "step": 1, "default": 80, "unit": "$" },
+        { "name": "rd_per_unit", "label": "R&D Amortized per Unit", "min": 0, "max": 200, "step": 1, "default": 20, "unit": "$" },
+        { "name": "marketing_per_unit", "label": "Marketing per Unit", "min": 0, "max": 100, "step": 1, "default": 10, "unit": "$" },
+        { "name": "service_per_unit", "label": "Customer Service per Unit", "min": 0, "max": 100, "step": 1, "default": 8, "unit": "$" },
+        { "name": "disposal_per_unit", "label": "Disposal per Unit", "min": 0, "max": 50, "step": 1, "default": 2, "unit": "$" },
+        { "name": "target_margin_pct", "label": "Target Margin on Price", "min": 0, "max": 80, "step": 1, "default": 25, "unit": "%" }
+      ],
+      "outputs": [
+        { "name": "full_cost_per_unit", "label": "Full Life-Cycle Cost per Unit", "formula": "production_cost_per_unit + rd_per_unit + marketing_per_unit + service_per_unit + disposal_per_unit", "precision": 1, "emphasis": true },
+        { "name": "required_price", "label": "Price for Target Margin", "formula": "full_cost_per_unit / (1 - target_margin_pct / 100)", "precision": 1, "emphasis": true },
+        { "name": "production_only_price", "label": "Production-Cost-Only Price", "formula": "production_cost_per_unit / (1 - target_margin_pct / 100)", "precision": 1 }
+      ],
+      "chart": { "sweep": "target_margin_pct", "series": ["required_price", "production_only_price"], "xAxisLabel": "Target Margin (%)", "yAxisLabel": "Price per Unit ($)" }
+    }
+  },
+  {
+    "topicId": "cmv0a2t95009m13iknde7u5s8",
+    "conceptIndex": 3,
+    "spec": {
+      "kind": "scenario",
+      "title": "Short-Term Cuts to R&D and Quality: The Deferred Bill",
+      "caption": "Cutting design/quality spending lifts this quarter's profit, but the context illustrates that $1 of design can avoid $10 of production defects and $50 of warranty claims later. Vary the cut and see the deferred cost at risk.",
+      "insight": "Slashing R&D or quality control to hit a quarterly target trades a small immediate saving for potentially far larger warranty costs and brand damage years later — the short-term thinking life-cycle costing exists to prevent.",
+      "params": [
+        { "name": "baseline_design_quality_budget", "label": "Design & Quality Budget", "min": 100, "max": 2000, "step": 50, "default": 500, "unit": "$k" },
+        { "name": "budget_cut_pct", "label": "Budget Cut to Hit Quarter", "min": 0, "max": 80, "step": 5, "default": 20, "unit": "%" },
+        { "name": "deferred_cost_multiple", "label": "Deferred Cost per $1 Cut", "min": 1, "max": 60, "step": 1, "default": 10, "unit": "x", "description": "Illustration from the context: $1 of design can avoid $10 in production defects and $50 in warranty claims." }
+      ],
+      "outputs": [
+        { "name": "immediate_saving", "label": "Immediate Saving This Quarter", "formula": "baseline_design_quality_budget * budget_cut_pct / 100", "precision": 0 },
+        { "name": "deferred_cost_at_risk", "label": "Deferred Cost at Risk", "formula": "immediate_saving * deferred_cost_multiple", "precision": 0, "emphasis": true },
+        { "name": "deferred_minus_saving", "label": "Deferred Cost Minus Immediate Saving", "formula": "deferred_cost_at_risk - immediate_saving", "precision": 0 }
+      ],
+      "scenarios": [
+        { "label": "Protect design and quality", "description": "No cut is taken to hit the quarter, so the saving booked now and the deferred cost put at risk are both zero.", "changes": [{ "name": "budget_cut_pct", "value": 0 }, { "name": "deferred_cost_multiple", "value": 10 }] },
+        { "label": "Slash to hit the quarter", "description": "A 60% cut books a quick saving, but each dollar cut puts the slider's multiple of deferred production/warranty cost at risk.", "changes": [{ "name": "baseline_design_quality_budget", "value": 500 }, { "name": "budget_cut_pct", "value": 60 }, { "name": "deferred_cost_multiple", "value": 10 }] },
+        { "label": "Warranty illustration bites", "description": "Setting the multiple to the context's $50 warranty illustration shows how expensive the same cut becomes if deferred warranty claims dominate.", "changes": [{ "name": "baseline_design_quality_budget", "value": 500 }, { "name": "budget_cut_pct", "value": 40 }, { "name": "deferred_cost_multiple", "value": 50 }] }
+      ],
+      "chart": { "sweep": "budget_cut_pct", "series": ["immediate_saving", "deferred_cost_at_risk"], "xAxisLabel": "Budget Cut (%)", "yAxisLabel": "$k" }
+    }
+  }
+]

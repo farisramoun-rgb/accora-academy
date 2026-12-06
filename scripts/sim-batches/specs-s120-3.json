@@ -1,0 +1,128 @@
+[
+  {
+    "topicId": "cmw9m3hd400joxj9nmwstsd3x",
+    "conceptIndex": 3,
+    "spec": {
+      "kind": "formula",
+      "title": "Allocating Capital to Flexibility, Not Just Cash Flows",
+      "caption": "Abandonment floors the downside; expansion captures upside first — frame both for the board.",
+      "insight": "Real options steer capital toward strategic flexibility, make risky projects acceptable by capping losses, and let firms seize growth before cautious rivals. The CMA's board job: explain expanded NPV so negative-traditional-NPV projects are neither auto-rejected nor auto-approved.",
+      "params": [
+        { "name": "traditional_npv", "label": "Traditional NPV", "min": -100000000, "max": 100000000, "step": 100000, "default": -10000000, "unit": "$" },
+        { "name": "option_value", "label": "Total Option Value (Net)", "min": 0, "max": 200000000, "step": 100000, "default": 35000000, "unit": "$" }
+      ],
+      "outputs": [
+        { "name": "expanded_npv", "label": "Expanded NPV", "formula": "traditional_npv + option_value", "precision": 0, "emphasis": true },
+        { "name": "value_uplift_pct", "label": "Option Uplift vs |Traditional NPV|", "formula": "option_value / max(1, abs(traditional_npv)) * 100", "precision": 1, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Board pitch case", "description": "-$10M traditional plus $35M of options: +$25M expanded — explainable, approvable.", "changes": [{ "name": "traditional_npv", "value": -10000000 }, { "name": "option_value", "value": 35000000 }] },
+        { "label": "Downside-protected bet", "description": "Abandonment-heavy options: modest uplift, mostly insurance.", "changes": [{ "name": "traditional_npv", "value": -20000000 }, { "name": "option_value", "value": 25000000 }] },
+        { "label": "Mechanical rejection zone", "description": "No options: expanded NPV is just the negative traditional NPV.", "changes": [{ "name": "option_value", "value": 0 }] }
+      ],
+      "chart": { "sweep": "option_value", "series": ["expanded_npv"], "xAxisLabel": "Net Option Value ($)", "yAxisLabel": "Expanded NPV ($)", "samples": 40 }
+    }
+  },
+  {
+    "topicId": "cmw9m3hd400joxj9nmwstsd3x",
+    "conceptIndex": 4,
+    "spec": {
+      "kind": "scenario",
+      "title": "Between the Extremes: Reject-Mechanically vs Accept-Anything-'Strategic'",
+      "caption": "Honest option math accepts some negative-NPV projects; hype inflates others by $40M here.",
+      "insight": "Capital budgeting is not purely mechanical: blanket rejection misses strategically valuable investments, while accepting every 'strategic' label wastes capital. The expanded-NPV framework — with creation costs netted and claims challenged — is the disciplined middle path the exam tests.",
+      "params": [
+        { "name": "traditional_npv", "label": "Traditional NPV", "min": -100000000, "max": 100000000, "step": 100000, "default": -8000000, "unit": "$" },
+        { "name": "legit_option_value", "label": "Defensible Option Value (Net)", "min": 0, "max": 200000000, "step": 100000, "default": 20000000, "unit": "$" },
+        { "name": "exaggerated_claim", "label": "Management's 'Strategic' Claim", "min": 0, "max": 200000000, "step": 100000, "default": 60000000, "unit": "$" },
+        { "name": "creation_cost", "label": "Option Creation Cost", "min": 0, "max": 100000000, "step": 100000, "default": 5000000, "unit": "$" }
+      ],
+      "outputs": [
+        { "name": "expanded_honest", "label": "Expanded NPV (Honest Options)", "formula": "traditional_npv + legit_option_value - creation_cost", "precision": 0, "emphasis": true },
+        { "name": "expanded_hyped", "label": "Expanded NPV (Hyped Claim)", "formula": "traditional_npv + exaggerated_claim - creation_cost", "precision": 0 },
+        { "name": "overstatement_gap", "label": "Overstatement Gap", "formula": "exaggerated_claim - legit_option_value", "precision": 0, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Defensible case", "description": "-$8M + $20M - $5M = +$7M honest expanded NPV — accept on merit.", "changes": [{ "name": "traditional_npv", "value": -8000000 }, { "name": "legit_option_value", "value": 20000000 }] },
+        { "label": "Hype inflation", "description": "Claiming $60M instead of $20M overstates value by $40M — challenge it.", "changes": [{ "name": "exaggerated_claim", "value": 60000000 }] },
+        { "label": "Disciplined claim", "description": "Claim equals defensible value: gap zero, no earnings-management smell.", "changes": [{ "name": "exaggerated_claim", "value": 20000000 }] }
+      ],
+      "chart": { "sweep": "exaggerated_claim", "series": ["expanded_hyped"], "xAxisLabel": "Management's Strategic Claim ($)", "yAxisLabel": "Hyped Expanded NPV ($)", "samples": 40 }
+    }
+  },
+  {
+    "topicId": "cmw9m3hd400joxj9nmwstsd3x",
+    "conceptIndex": 5,
+    "spec": {
+      "kind": "scenario",
+      "title": "Connections: NPV Roots, Sensitivity Wings, Decision Trees",
+      "caption": "Options live where sensitivity analysis finds uncertainty — valued with trees and expected values.",
+      "insight": "Traditional NPV (4.2) is the starting point; sensitivity/scenario analysis (4.5) reveals the uncertainty that makes options valuable; decision trees and expected value (6.1–6.2) are the valuation tools; the capital budgeting framework (4.1) houses the logic, and strategic alignment (6.6) disciplines it (option value scaled illustratively with uncertainty).",
+      "params": [
+        { "name": "npv_base", "label": "Traditional NPV (Base Case)", "min": -100000000, "max": 100000000, "step": 100000, "default": 10000000, "unit": "$" },
+        { "name": "uncertainty_pct", "label": "Outcome Uncertainty (Sensitivity Swing)", "min": 0, "max": 100, "step": 5, "default": 80, "unit": "%" },
+        { "name": "option_value_at_50", "label": "Option Value at 50% Uncertainty", "min": 0, "max": 200000000, "step": 100000, "default": 20000000, "unit": "$" }
+      ],
+      "outputs": [
+        { "name": "option_value_scaled", "label": "Option Value at Current Uncertainty (Illustrative)", "formula": "option_value_at_50 * uncertainty_pct / 50", "precision": 0, "emphasis": true },
+        { "name": "expanded_npv", "label": "Expanded NPV", "formula": "npv_base + option_value_at_50 * uncertainty_pct / 50", "precision": 0, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "High uncertainty", "description": "80% swing: option worth $32M illustrative — expanded NPV $42M.", "changes": [{ "name": "uncertainty_pct", "value": 80 }] },
+        { "label": "Low uncertainty", "description": "10% swing: option nearly irrelevant; plain NPV $14M decides.", "changes": [{ "name": "uncertainty_pct", "value": 10 }] },
+        { "label": "Certainty limit", "description": "Zero uncertainty: no optionality to price — traditional NPV stands alone.", "changes": [{ "name": "uncertainty_pct", "value": 0 }] }
+      ],
+      "chart": { "sweep": "uncertainty_pct", "series": ["expanded_npv"], "xAxisLabel": "Outcome Uncertainty (%)", "yAxisLabel": "Expanded NPV ($)", "samples": 21 }
+    }
+  },
+  {
+    "topicId": "cmw9m3qbv00lyxj9n8v1qgdqa",
+    "conceptIndex": 0,
+    "spec": {
+      "kind": "formula",
+      "title": "Correlation r: Strength, Direction, No Causation",
+      "caption": "r from -1 to +1, unitless, linear-only — and r squared is the explained share, not r itself.",
+      "insight": "Bands: 0.7–0.9 strong, 0.4–0.6 moderate, 0.1–0.3 weak (and mirrors negative). r measures linear association only — a strong curve can still give r = 0 — and never causation (ice-cream sales vs drownings both follow hot weather). Correct exam language: 'associated with', never 'causes'.",
+      "params": [
+        { "name": "r_value", "label": "Correlation Coefficient (r)", "min": -1, "max": 1, "step": 0.05, "default": 0.65, "unit": "r" }
+      ],
+      "outputs": [
+        { "name": "r_squared_preview", "label": "r Squared (Explained Share)", "formula": "r_value * r_value", "precision": 2 },
+        { "name": "strength_index", "label": "Strength |r| x 100", "formula": "abs(r_value) * 100", "precision": 0, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Strong positive", "description": "r = 0.85: strong — and explains 72% of variance, not 85%.", "changes": [{ "name": "r_value", "value": 0.85 }] },
+        { "label": "Weak positive", "description": "r = 0.2: barely-there linear association.", "changes": [{ "name": "r_value", "value": 0.2 }] },
+        { "label": "Moderate negative", "description": "r = -0.5: variables move oppositely, moderately.", "changes": [{ "name": "r_value", "value": -0.5 }] },
+        { "label": "No linear link", "description": "r = 0: possibly a strong curve hiding — linear measure only.", "changes": [{ "name": "r_value", "value": 0 }] }
+      ],
+      "chart": { "sweep": "r_value", "series": ["r_squared_preview"], "xAxisLabel": "Correlation (r)", "yAxisLabel": "r Squared", "samples": 41 }
+    }
+  },
+  {
+    "topicId": "cmw9m3qbv00lyxj9n8v1qgdqa",
+    "conceptIndex": 1,
+    "spec": {
+      "kind": "formula",
+      "title": "Simple Regression: Y = a + bX Splits Fixed from Variable",
+      "caption": "Intercept estimates fixed cost; slope estimates variable cost per unit (activity).",
+      "insight": "OLS minimizes squared residuals. Slope b = [nΣXY − (ΣX)(ΣY)] / [nΣX² − (ΣX)²]; intercept a = Ȳ − bX̄. In cost work: a = fixed cost, b = variable rate. Residuals (actual − predicted) drive variance investigation.",
+      "params": [
+        { "name": "intercept_a", "label": "Intercept a (Fixed Cost)", "min": 0, "max": 1000000, "step": 1000, "default": 50000, "unit": "$" },
+        { "name": "slope_b", "label": "Slope b (Variable per Unit)", "min": 0, "max": 1000, "step": 0.25, "default": 8, "unit": "$/unit" },
+        { "name": "activity_x", "label": "Activity Level X", "min": 0, "max": 1000000, "step": 500, "default": 10000, "unit": "units" },
+        { "name": "actual_total_cost", "label": "Actual Total Cost (at X)", "min": 0, "max": 10000000, "step": 1000, "default": 135000, "unit": "$" }
+      ],
+      "outputs": [
+        { "name": "predicted_cost", "label": "Predicted Cost (a + bX)", "formula": "intercept_a + slope_b * activity_x", "precision": 0, "emphasis": true },
+        { "name": "residual", "label": "Residual (Actual − Predicted)", "formula": "actual_total_cost - (intercept_a + slope_b * activity_x)", "precision": 0, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Base fit", "description": "$50k fixed + $8 x 10,000 = $130k predicted; actual $135k leaves a $5k residual.", "changes": [{ "name": "intercept_a", "value": 50000 }, { "name": "slope_b", "value": 8 }, { "name": "activity_x", "value": 10000 }, { "name": "actual_total_cost", "value": 135000 }] },
+        { "label": "Higher volume", "description": "15,000 units: predicted cost rises to $170k along the same line.", "changes": [{ "name": "activity_x", "value": 15000 }] },
+        { "label": "Deviation to investigate", "description": "Actual $160k vs $130k predicted: a $30k residual demands explanation.", "changes": [{ "name": "actual_total_cost", "value": 160000 }] }
+      ],
+      "chart": { "sweep": "activity_x", "series": ["predicted_cost"], "xAxisLabel": "Activity X (units)", "yAxisLabel": "Predicted Cost ($)", "samples": 40 }
+    }
+  }
+]

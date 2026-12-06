@@ -1,0 +1,103 @@
+[
+  {
+    "topicId": "cmv0a317h00bo13ik1slnefhh",
+    "conceptIndex": 5,
+    "spec": {
+      "kind": "scenario",
+      "title": "Deficiency Risk Across COSO, Audit, and Fraud",
+      "caption": "See how monitoring, segregation of duties, and audit independence combine into residual deficiency risk.",
+      "insight": "Control deficiencies are not isolated. Weak monitoring, poor segregation, and a compromised audit function reinforce one another and expand the opportunity leg of the fraud triangle.",
+      "params": [
+        { "name": "monitoring_strength", "label": "Ongoing Monitoring Strength", "min": 0, "max": 100, "step": 5, "default": 55, "unit": "score" },
+        { "name": "segregation_score", "label": "Segregation of Duties", "min": 0, "max": 100, "step": 5, "default": 50, "unit": "score" },
+        { "name": "audit_independence", "label": "Internal Audit Independence", "min": 0, "max": 100, "step": 5, "default": 60, "unit": "score" }
+      ],
+      "outputs": [
+        { "name": "deficiency_risk", "label": "Residual Deficiency Risk", "formula": "100 - (monitoring_strength * 0.4 + segregation_score * 0.4 + audit_independence * 0.2)", "precision": 1, "emphasis": true },
+        { "name": "fraud_opportunity", "label": "Fraud Opportunity", "formula": "100 - segregation_score", "precision": 1 }
+      ],
+      "scenarios": [
+        { "label": "Strong monitoring and segregation", "description": "Monitoring is active, duties are separated, and internal audit reports independently. Residual deficiency risk is low across all three COSO-linked layers.", "changes": [{ "name": "monitoring_strength", "value": 90 }, { "name": "segregation_score", "value": 90 }, { "name": "audit_independence", "value": 90 }] },
+        { "label": "Compromised segregation", "description": "Monitoring looks adequate, but one employee controls both recording and custody. Fraud opportunity rises sharply even if the audit function is independent.", "changes": [{ "name": "monitoring_strength", "value": 60 }, { "name": "segregation_score", "value": 20 }, { "name": "audit_independence", "value": 70 }] },
+        { "label": "Audit committee captured", "description": "Monitoring and segregation are mediocre, and internal audit lacks independence. The function that should report deficiencies is itself compromised.", "changes": [{ "name": "monitoring_strength", "value": 40 }, { "name": "segregation_score", "value": 40 }, { "name": "audit_independence", "value": 10 }] }
+      ],
+      "chart": { "sweep": "segregation_score", "series": ["deficiency_risk", "fraud_opportunity"], "xAxisLabel": "Segregation of Duties Score", "yAxisLabel": "Risk Score" }
+    }
+  },
+  {
+    "topicId": "cmw9m47d800qgxj9nkozjrcz2",
+    "conceptIndex": 0,
+    "spec": {
+      "kind": "scenario",
+      "title": "Tone at the Top vs. the Code of Conduct",
+      "caption": "Leadership actions and incentive structure outweigh the length of a written ethics code.",
+      "insight": "A code of conduct is cosmetic if leaders override controls and pay is tied purely to short-term results. You get the behavior you reward.",
+      "params": [
+        { "name": "leadership_actions", "label": "Leadership Ethical Actions", "min": 0, "max": 100, "step": 5, "default": 60, "unit": "score" },
+        { "name": "code_pages", "label": "Code of Conduct Length", "min": 1, "max": 100, "step": 1, "default": 50, "unit": "pages" },
+        { "name": "short_term_incentive", "label": "Short-Term Pay Weight", "min": 0, "max": 100, "step": 5, "default": 60, "unit": "%" },
+        { "name": "ethics_training_hours", "label": "Annual Ethics Training", "min": 0, "max": 40, "step": 1, "default": 8, "unit": "hours" }
+      ],
+      "outputs": [
+        { "name": "culture_score", "label": "Ethical Culture Score", "formula": "max(0, min(100, leadership_actions * 0.6 + ethics_training_hours * 0.75 + min(code_pages, 10) - short_term_incentive * 0.3))", "precision": 1, "emphasis": true },
+        { "name": "manipulation_incentive", "label": "Earnings Manipulation Incentive", "formula": "short_term_incentive * 0.8 + (100 - leadership_actions) * 0.2", "precision": 1 }
+      ],
+      "scenarios": [
+        { "label": "Beautiful code, toxic actions", "description": "A 50-page code sits on the shelf, but leaders override controls and 90% of pay is short-term. The written policy cannot offset the lived culture.", "changes": [{ "name": "leadership_actions", "value": 20 }, { "name": "code_pages", "value": 50 }, { "name": "short_term_incentive", "value": 90 }, { "name": "ethics_training_hours", "value": 5 }] },
+        { "label": "Long-term oriented pay", "description": "Leadership models ethical behavior, training is regular, and only 20% of pay is short-term. The culture score is strong even with a shorter code.", "changes": [{ "name": "leadership_actions", "value": 90 }, { "name": "code_pages", "value": 20 }, { "name": "short_term_incentive", "value": 20 }, { "name": "ethics_training_hours", "value": 20 }] },
+        { "label": "Controls overridden by the CEO", "description": "The CEO routinely overrides internal controls and promotes managers who get results by any means. Employees learn the real rules from behavior, not from training.", "changes": [{ "name": "leadership_actions", "value": 30 }, { "name": "code_pages", "value": 80 }, { "name": "short_term_incentive", "value": 70 }, { "name": "ethics_training_hours", "value": 10 }] }
+      ],
+      "chart": { "sweep": "leadership_actions", "series": ["culture_score"], "xAxisLabel": "Leadership Ethical Actions", "yAxisLabel": "Ethical Culture Score" }
+    }
+  },
+  {
+    "topicId": "cmw9m47d800qgxj9nkozjrcz2",
+    "conceptIndex": 1,
+    "spec": {
+      "kind": "scenario",
+      "title": "Audit Committee Independence and Authority",
+      "caption": "Independence, financial expertise, and a direct reporting line determine whether the audit committee can oversee management.",
+      "insight": "The audit committee, not the CEO or CFO, must hire, compensate, and oversee the external auditor and run the whistleblower channel. Independence without authority is not enough.",
+      "params": [
+        { "name": "independent_percent", "label": "Independent Committee Members", "min": 0, "max": 100, "step": 5, "default": 80, "unit": "%" },
+        { "name": "financial_experts", "label": "Financial Experts on Committee", "min": 0, "max": 5, "step": 1, "default": 1, "unit": "people" },
+        { "name": "reports_to_audit_committee", "label": "External Auditor Reports to Committee (0/1)", "min": 0, "max": 1, "step": 1, "default": 1 }
+      ],
+      "outputs": [
+        { "name": "committee_strength", "label": "Audit Committee Strength", "formula": "independent_percent * 0.5 + min(financial_experts, 1) * 25 + reports_to_audit_committee * 25", "precision": 1, "emphasis": true },
+        { "name": "independence_gap", "label": "Independence Gap", "formula": "100 - independent_percent", "precision": 0 }
+      ],
+      "scenarios": [
+        { "label": "SOX-aligned committee", "description": "All members are independent, at least one is a financial expert, and the external auditor reports directly to the committee. This is the strong case.", "changes": [{ "name": "independent_percent", "value": 100 }, { "name": "financial_experts", "value": 1 }, { "name": "reports_to_audit_committee", "value": 1 }] },
+        { "label": "CEO controls the auditor", "description": "The committee is mostly independent, but the external auditor reports to management. A CFO could then suppress an unfavorable audit finding.", "changes": [{ "name": "independent_percent", "value": 60 }, { "name": "financial_experts", "value": 1 }, { "name": "reports_to_audit_committee", "value": 0 }] },
+        { "label": "No financial expert", "description": "Members are independent and the reporting line is right, but nobody on the committee can rigorously challenge complex accounting judgments.", "changes": [{ "name": "independent_percent", "value": 80 }, { "name": "financial_experts", "value": 0 }, { "name": "reports_to_audit_committee", "value": 1 }] }
+      ],
+      "chart": { "sweep": "independent_percent", "series": ["committee_strength"], "xAxisLabel": "Independent Committee Members (%)", "yAxisLabel": "Committee Strength" }
+    }
+  },
+  {
+    "topicId": "cmw9m47d800qgxj9nkozjrcz2",
+    "conceptIndex": 2,
+    "spec": {
+      "kind": "scenario",
+      "title": "Structural Indicators of Governance Quality",
+      "caption": "CEO/chair duality, board independence, and the audit reporting line shift oversight strength.",
+      "insight": "Separating the CEO and chair roles and giving the chief audit executive a functional line to the audit committee prevents the CEO from overseeing himself.",
+      "params": [
+        { "name": "ceo_is_chairman", "label": "CEO Also Serves as Chairman (0/1)", "min": 0, "max": 1, "step": 1, "default": 1 },
+        { "name": "independent_directors_percent", "label": "Independent Directors", "min": 0, "max": 100, "step": 5, "default": 60, "unit": "%" },
+        { "name": "cae_reports_to_audit", "label": "CAE Reports to Audit Committee (0/1)", "min": 0, "max": 1, "step": 1, "default": 1 }
+      ],
+      "outputs": [
+        { "name": "governance_index", "label": "Structural Governance Index", "formula": "independent_directors_percent * 0.5 + (1 - ceo_is_chairman) * 25 + cae_reports_to_audit * 25", "precision": 1, "emphasis": true },
+        { "name": "independence_gap", "label": "Board Independence Gap", "formula": "100 - independent_directors_percent", "precision": 0 }
+      ],
+      "scenarios": [
+        { "label": "Separated roles, strong board", "description": "The CEO and chair roles are separate, 90% of directors are independent, and the CAE reports functionally to the audit committee.", "changes": [{ "name": "ceo_is_chairman", "value": 0 }, { "name": "independent_directors_percent", "value": 90 }, { "name": "cae_reports_to_audit", "value": 1 }] },
+        { "label": "Dual CEO/chair", "description": "The CEO also chairs the board, so the person being overseen leads the oversight body. Even a 70% independent board is weakened.", "changes": [{ "name": "ceo_is_chairman", "value": 1 }, { "name": "independent_directors_percent", "value": 70 }, { "name": "cae_reports_to_audit", "value": 1 }] },
+        { "label": "CAE reports to the CFO", "description": "Roles are separate and the board is 80% independent, but internal audit reports administratively and functionally to the CFO, compromising its objectivity.", "changes": [{ "name": "ceo_is_chairman", "value": 0 }, { "name": "independent_directors_percent", "value": 80 }, { "name": "cae_reports_to_audit", "value": 0 }] }
+      ],
+      "chart": { "sweep": "independent_directors_percent", "series": ["governance_index"], "xAxisLabel": "Independent Directors (%)", "yAxisLabel": "Governance Index" }
+    }
+  }
+]

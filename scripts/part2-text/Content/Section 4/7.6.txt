@@ -1,0 +1,285 @@
+﻿7.6 Interest Rate Risk
+━━━━━━━━━━━━━━━━━━━━━━
+🟢 Learning Objective
+By the end of this topic, you will be able to:
+Define Interest Rate Risk and distinguish between its two primary manifestations: Cash Flow Risk (associated with floating/variable-rate instruments) and Fair Value Risk (associated with fixed-rate instruments).
+Analyze the impact of interest rate fluctuations on a company's Net Interest Margin (NIM) and evaluate the dangers of asset-liability duration mismatches (borrowing short to lend long).
+Evaluate and apply interest rate hedging instruments, specifically Interest Rate Swaps, Caps, Floors, and Collars, to alter a company's risk profile without refinancing underlying debt.
+Understand the concept of Duration as a measure of price sensitivity to interest rate changes, and apply it to immunize investment portfolios.
+Recognize high-frequency CMA exam traps involving the false assumption that fixed-rate debt carries no interest rate risk, the confusion between cash flow and fair value hedges, and the misapplication of swap mechanics.
+Duration: 18 minutes | Difficulty: [Medium]
+━━━━━━━━━━━━━━━━━━━━━━
+🟡 Concept Explanation
+What is this topic and why does it matter?
+In Topic 7.5, we managed the risk of foreign currencies. Now we tackle the cost of capital itself: the interest rate. Interest rates are the gravitational force of the financial universe. When central banks raise or lower rates, it impacts a company’s borrowing costs, the value of its investment portfolio, the discount rate used for capital budgeting (WACC), and the pension obligations on its balance sheet.
+Interest Rate Risk is the risk that fluctuations in market rates will adversely affect a company's cash flows, earnings, or the economic value of its assets and liabilities. For the CMA, managing this risk is about aligning the company's debt structure with its macroeconomic outlook and its operational cash flow stability.
+💡 Analogy: The Mortgage DilemmaThink of corporate debt like buying a house.
+Fixed-Rate Mortgage: You lock in a 5% rate for 30 years. Your monthly payment never changes. You have perfect cash flow certainty. But if market rates drop to 3% next year, you are stuck paying 5%. Your mortgage is now "underwater" in fair value terms compared to new buyers. This is Fair Value Risk.
+Adjustable-Rate Mortgage (ARM / Floating): Your rate is tied to the market (e.g., SOFR + 2%). If market rates drop to 3%, your payment shrinks. Great! But if the central bank fights inflation and hikes rates to 8%, your payment skyrockets, potentially bankrupting you. This is Cash Flow Risk.
+Deep Dive: The Two Faces of Interest Rate Risk
+1. Cash Flow Risk (Floating / Variable Rate Exposure) When a company issues floating-rate debt (e.g., tied to SOFR or Prime), the interest expense resets periodically.
+The Risk: If market rates rise, the company's interest expense increases, directly reducing Net Income and draining operating cash flows.
+Who hates it? Companies with tight, predictable margins and low cash reserves. A sudden rate hike can trigger debt covenant violations or liquidity crises.
+2. Fair Value Risk (Fixed Rate Exposure) When a company issues fixed-rate debt or holds fixed-rate investments (like Treasury bonds), the cash flows are locked. However, the market value of those instruments fluctuates inversely with market interest rates.
+The Risk: If market rates rise, the fair value of the company's fixed-rate assets falls. Conversely, if a company is locked into high-rate fixed debt and market rates fall, the fair value of that liability increases (the company is overpaying relative to the market).
+Who hates it? Banks and financial institutions that must mark their investment portfolios to market, as well as companies looking to refinance or sell assets.
+Concept: The Yield Curve & Asset-Liability Mismatch
+The most dangerous interest rate risk occurs when a company's assets and liabilities react differently to rate changes. This is classic in banking: Borrowing Short (Floating) and Lending Long (Fixed).
+A bank takes in customer deposits (short-term, floating rate) and issues 30-year fixed-rate mortgages (long-term, fixed rate).
+Normal Yield Curve: Short-term rates are lower than long-term rates. The bank earns a healthy Net Interest Margin (NIM).
+Inverted Yield Curve / Rapid Hikes: Short-term rates spike above long-term rates. The bank's cost of funds (deposits) skyrockets, but its income (mortgages) is locked. The NIM turns negative, leading to insolvency (e.g., the 2023 collapse of Silicon Valley Bank).
+Concept: Hedging Instruments
+Companies do not need to refinance millions in debt to change their risk profile. They use derivatives to "swap" or cap their exposure.
+Interest Rate Swap: A contract to exchange fixed interest payments for floating interest payments (or vice versa) with a counterparty.
+Pay-Fixed, Receive-Floating: Used by companies with floating-rate debt who fear rates will rise. The floating receipts from the swap cancel out the floating debt payments, leaving the company paying a fixed rate.
+Interest Rate Cap: Buying an option that pays the company if the floating reference rate rises above a certain strike price. (Protects against rising rates while allowing benefit if rates fall).
+Interest Rate Floor: Buying an option that pays if the floating rate falls below a certain strike price. (Used by investors holding floating-rate assets who fear rates will drop).
+Interest Rate Collar: Buying a Cap and simultaneously selling a Floor. The premium earned from selling the floor offsets the cost of buying the cap, creating a "collar" or band within which the interest rate will fluctuate.
+🎯 Exam Trap: The "Fixed Debt is Safe" TrapThe CMA exam will state a company has 100% fixed-rate debt and ask if it is exposed to interest rate risk. Students often say "No." Wrong. Fixed-rate debt eliminates cash flow risk, but it exposes the company to fair value risk and opportunity cost risk. If rates drop, the company is stuck paying above-market rates and cannot easily refinance without paying costly "make-whole" premiums.
+✅ Insight: Duration is the Ultimate Sensitivity Metric Duration measures the sensitivity of an asset or liability's price to a change in interest rates.
+Rule: The longer the duration, the more sensitive the price is to rate changes.
+Formula Concept: % Change in Price ≈ -Duration × % Change in Yield.
+If a bond portfolio has a duration of 5 years, a 1% increase in interest rates will cause the portfolio's value to drop by approximately 5%.
+━━━━━━━━━━━━━━━━━━━━━━
+🔵 Core Framework / Formula / Logic
+Interest Rate Risk Profile Matrix
+Debt Type
+Primary Risk
+If Market Rates RISE...
+If Market Rates FALL...
+Best Hedging Tool if Fearful
+Floating / Variable
+Cash Flow Risk
+Interest expense increases (hurts cash flow).
+Interest expense decreases (benefits cash flow).
+Pay-Fixed Swap or buy an Interest Rate Cap.
+Fixed
+Fair Value Risk
+Fair value of debt decreases (good for liability, bad for assets).
+Fair value of debt increases (bad for liability, good for assets).
+Receive-Floating Swap (if wanting to unlock fair value).
+Derivative Hedging Matrix
+Instrument
+Mechanism
+Cost / Premium
+Best Use Case
+Interest Rate Swap
+Exchange fixed for floating cash flows.
+Usually zero upfront cost (at-market).
+Completely converting floating debt to fixed (or vice versa).
+Interest Rate Cap
+Pays buyer if reference rate > Strike Rate.
+Requires upfront premium payment.
+Protecting floating debt from spikes, while keeping upside if rates fall.
+Interest Rate Floor
+Pays buyer if reference rate < Strike Rate.
+Requires upfront premium payment.
+Protecting floating-rate investments from yield drops.
+Collar
+Buy a Cap + Sell a Floor.
+Low or zero net cost (premiums offset).
+Capping the maximum rate while giving up the benefit of a severe rate drop.
+Duration & Price Sensitivity Logic
+Inverse Relationship: Bond prices and interest rates move in opposite directions.
+Duration Rule: Higher Duration = Higher Volatility.
+Zero-coupon bonds have the highest duration (most sensitive) because all cash flows are at the very end.
+High-coupon bonds have lower duration (less sensitive) because you get cash back faster.
+Diagnostic Reasoning Table: Interest Rate Patterns
+Observation / Scenario
+Risk Identified
+Required Action / Strategy
+Company has $500M in SOFR+2% debt; Fed is hiking rates.
+Cash Flow Risk (Rising interest expense).
+Enter a Pay-Fixed, Receive-Floating Swap to lock in the rate.
+Bank funds 10-year fixed mortgages using 30-day customer deposits.
+Asset-Liability Mismatch (Yield Curve Risk).
+Shorten asset duration (issue adjustable mortgages) or lengthen liability duration (issue long-term bonds).
+Company holds long-term Treasury bonds; market rates just spiked 2%.
+Fair Value Risk (Portfolio value drops).
+If held to maturity, ignore the paper loss. If liquidity is needed, the company must sell at a loss.
+CFO wants to hedge floating debt but refuses to pay upfront option premiums.
+Cost constraint on hedging.
+Use an Interest Rate Collar (Buy Cap, Sell Floor) to finance the hedge.
+Memory Aid: "Swap Shoes, Keep Pants"
+An Interest Rate Swap is like putting on different shoes without changing your pants. You don't refinance the underlying debt (the pants); you just overlay a derivative contract (the shoes) to change how the interest is paid.
+━━━━━━━━━━━━━━━━━━━━━━
+🟣 Worked Example / Mini-Essay (TBS Style)
+Scenario: Apex Manufacturing has $100 million in outstanding floating-rate debt tied to SOFR + 2.0%. The current SOFR rate is 3.0%, making the total interest rate 5.0%. The CFO is terrified that the central bank will raise rates by another 2.0% over the next year, which would push the company's interest rate to 7.0% and wipe out its net profit margin. However, the company's credit rating has recently been downgraded, making it impossible to simply refinance the debt into a new fixed-rate bond.
+A bank offers Apex an Interest Rate Swap: Apex will pay the bank a fixed rate of 4.5%, and the bank will pay Apex the floating SOFR rate. (Assume the +2.0% spread on the original debt remains unchanged).
+Required:
+Explain how this swap alters Apex's risk profile.
+Calculate Apex's effective total interest rate after the swap if SOFR rises to 5.0%.
+Calculate Apex's effective total interest rate after the swap if SOFR falls to 1.0%.
+Evaluate the trade-off the CFO has made by using a swap instead of an Interest Rate Cap.
+✅ Model Answer:
+Alteration of Risk Profile: Apex currently has Cash Flow Risk due to its floating-rate debt. By entering a Pay-Fixed, Receive-Floating swap, Apex synthetically converts its floating debt into fixed debt. The floating payments Apex receives from the bank will perfectly offset the floating SOFR portion of its debt payments to the original lenders, leaving Apex to pay only the fixed rate to the bank.
+Effective Rate if SOFR Rises to 5.0%:
+Payment to original lenders: SOFR (5.0%) + Spread (2.0%) = 7.0%
+Receipt from Swap Bank: + SOFR (5.0%)
+Payment to Swap Bank: - Fixed (4.5%)
+Net Effective Rate: 7.0% + 5.0% - 4.5% = 7.5%... Wait, let's trace the cash flows properly.
+Correction: Apex pays Lenders (SOFR + 2%). Apex receives from Bank (SOFR). Apex pays Bank (4.5%).
+Net Cash Flow = -(SOFR + 2%) + SOFR - 4.5% = -6.5%.
+Result: The effective rate is locked at 6.5% (The 4.5% fixed swap rate + the 2.0% original lender spread). Without the swap, Apex would be paying 7.0% (5.0% + 2.0%). The swap saved the company 0.5%.
+Effective Rate if SOFR Falls to 1.0%:
+Payment to original lenders: SOFR (1.0%) + Spread (2.0%) = 3.0%
+Receipt from Swap Bank: + SOFR (1.0%)
+Payment to Swap Bank: - Fixed (4.5%)
+Net Effective Rate: -3.0% + 1.0% - 4.5% = -6.5%.
+Result: The rate is still locked at 6.5%. Without the swap, Apex would have enjoyed a rate of 3.0%. The swap prevented Apex from benefiting from the rate drop.
+Trade-off (Swap vs. Cap): By using a Swap, Apex eliminated all cash flow risk, but it also eliminated the upside of falling interest rates (as seen in step 3). If Apex had bought an Interest Rate Cap instead, it would have paid an upfront premium, but if SOFR fell to 1.0%, the cap would expire worthless, and Apex would enjoy the low 3.0% market rate. The CFO traded upside potential for absolute certainty without requiring an upfront premium.
+━━━━━━━━━━━━━━━━━━━━━━
+🔴 Common Mistakes
+❌ Mistake
+✅ Correction
+Why It Happens
+Believing fixed-rate debt has no interest rate risk.
+Fixed debt eliminates cash flow risk but creates fair value and opportunity risk.
+Confusing "predictable cash flows" with "zero risk."
+Thinking an Interest Rate Swap refinances the underlying debt.
+A swap is an off-balance-sheet derivative overlay. The original debt remains intact.
+Misunderstanding the mechanics of derivatives vs. traditional lending.
+Confusing the buyer and seller of an Interest Rate Cap.
+The buyer of a cap is protected against rising rates (they receive cash if rates go up).
+Confusing caps/floors with standard options terminology.
+Assuming Duration means "Time to Maturity."
+Duration is a measure of price sensitivity, weighted by the timing of all cash flows.
+Oversimplifying a complex fixed-income concept.
+Ignoring the "+ Spread" in swap calculations.
+The swap only replaces the reference rate (SOFR/LIBOR), not the credit spread added by the lender.
+Forgetting that the original lender still demands their credit risk premium.
+━━━━━━━━━━━━━━━━━━━━━━
+🟠 Exam Strategy & Tips
+CMA questions on interest rate risk will test your ability to identify the type of risk, select the correct derivative hedge, and calculate effective interest rates post-hedge.
+If you see this phrasing, think this:
+Exam Phrasing
+What It's Really Asking
+Your Answer
+"Company has variable-rate debt and fears rising rates."
+Identify the risk and hedge.
+Cash Flow Risk. Hedge with a Pay-Fixed Swap or Cap.
+"Company holds long-term fixed-rate bonds and fears rising rates."
+Identify the risk.
+Fair Value Risk. The bond portfolio will lose market value.
+"Borrowing short-term to fund long-term fixed assets."
+Identify the structural risk.
+Asset-Liability Mismatch (Yield Curve Risk).
+"Wants to limit maximum interest expense but retain benefit of falling rates."
+Identify the instrument.
+Interest Rate Cap (requires paying a premium).
+"Wants to hedge without paying an upfront premium."
+Identify the instrument.
+Interest Rate Swap or Collar.
+Computation Shortcuts:
+Effective Rate with a Pay-Fixed Swap: Fixed Swap Rate + Original Lender's Credit Spread. (The floating reference rate cancels out entirely).
+Price Sensitivity: % Change in Bond Price ≈ -Duration × Change in Yield. (If duration is 6 and rates rise 1%, price drops ~6%).
+Elimination Strategy:
+If a company has floating debt and fears rising rates, eliminate any answer suggesting they "Sell a Cap" or "Enter a Receive-Fixed Swap." They need to Pay fixed.
+If an answer choice claims fixed-rate debt is completely immune to interest rate risk, eliminate it.
+If a scenario requires hedging but the CFO refuses to pay upfront cash, eliminate "Interest Rate Cap" or "Floor" (unless paired in a zero-cost collar).
+━━━━━━━━━━━━━━━━━━━━━━
+🧠 Memory Aids & Shortcuts
+The Risk Rule: "Floating = Cash Flow Risk (fear rising rates). Fixed = Fair Value Risk (fear falling rates/opportunity cost)."
+The Swap Rule: "Pay-Fixed to lock in debt. Receive-Fixed to lock in investments."
+The Cap/Floor Rule: "A Cap puts a ceiling on my debt cost. A Floor puts a floor under my investment yield."
+The Duration Rule: "Longer duration = wilder price swings."
+Managerial Shortcut:
+Rates expected to rise? Lock it in (Pay-Fixed Swap).
+Rates expected to fall? Stay floating (Receive-Fixed Swap or do nothing).
+Want protection but love the upside? Buy a Cap.
+Want protection but have no budget for premiums? Use a Collar.
+━━━━━━━━━━━━━━━━━━━━━━
+🟢 Quick Check (Self-Test)
+Q1 (Conceptual): A company has issued $50 million in 10-year fixed-rate bonds at 6%. Two years later, market interest rates for similar debt drop to 4%. Which of the following best describes the company's exposure? A) The company faces cash flow risk because its interest payments will increase. B) The company faces fair value risk; the fair value of its liability has increased, representing an economic loss relative to current market rates. C) The company faces no risk because the cash flows are fixed. D) The company should enter a pay-fixed swap to mitigate this risk.
+✅ Answer: B Explanation: Fixed-rate debt eliminates cash flow risk, but it exposes the company to fair value risk. When market rates drop to 4%, the company is stuck paying 6%. If the company were to buy back its debt in the open market, it would have to pay a premium (the fair value of the liability has increased). Option A is wrong because fixed payments don't change. Option C is wrong because fair value risk exists. Option D is wrong because a pay-fixed swap is used to hedge floating debt, not fixed debt.
+Q2 (Scenario/Application): Apex Logistics has $200 million in floating-rate debt tied to SOFR + 1.5%. The CFO expects interest rates to rise significantly over the next two years but wants to retain the ability to benefit if rates unexpectedly fall. The CFO also has a strict mandate not to pay any upfront cash premiums for derivatives. Which of the following is the most appropriate hedging strategy? A) Enter into a Pay-Fixed, Receive-Floating interest rate swap. B) Purchase an Interest Rate Cap. C) Enter into an Interest Rate Collar (Buy a Cap, Sell a Floor). D) Refinance the floating debt into 10-year fixed-rate bonds.
+✅ Answer: C Explanation: The CFO wants protection against rising rates (needs a Cap) but wants to retain the benefit of falling rates (which a Swap would eliminate). However, the CFO cannot pay an upfront premium (which a standalone Cap requires). An Interest Rate Collar solves this: the company buys a Cap (protection) and simultaneously sells a Floor (giving up some downside benefit) to generate a premium that offsets the cost of the Cap, resulting in a zero-cost hedge. Option A eliminates the upside. Option B requires an upfront premium. Option D is a refinancing, not a derivative overlay, and incurs massive transaction costs.
+Q3 (Managerial Interpretation): A regional bank funds its operations primarily through short-term customer savings accounts (which pay a floating interest rate) and invests those funds in 30-year fixed-rate residential mortgages. If the central bank rapidly increases short-term interest rates, what is the most likely impact on the bank? A) The bank's Net Interest Margin (NIM) will expand significantly. B) The bank's Net Interest Margin (NIM) will compress or turn negative, threatening profitability. C) The fair value of the bank's mortgage portfolio will increase. D) The bank's cash flow risk will decrease.
+✅ Answer: B Explanation: This is a classic asset-liability duration mismatch (borrowing short/floating, lending long/fixed). When short-term rates rise, the bank's cost of funds (interest paid to depositors) increases immediately. However, the income from the 30-year fixed mortgages remains locked. This squeezes or eliminates the Net Interest Margin (NIM), potentially leading to severe financial distress.
+Q4 (Scenario/Application): A corporate treasury portfolio holds $10 million in long-term zero-coupon Treasury bonds with a duration of 12 years. If market interest rates increase by 0.50% (50 basis points), what is the approximate expected change in the portfolio's value? A) Decrease by 6.0% B) Increase by 6.0% C) Decrease by 12.0% D) Decrease by 0.5%
+✅ Answer: A Explanation: The approximate percentage change in a bond's price is calculated as: -Duration × Change in Yield. % Change ≈ -12 × (+0.50%) = -6.0%. Because interest rates and bond prices move inversely, an increase in rates results in a decrease in the portfolio's value. Zero-coupon bonds have the highest duration for a given maturity, making them highly sensitive to rate changes.
+Q5 (Mini-Essay/TBS Style): Apex Corp has $50 million in floating-rate debt (SOFR + 2%). The CFO enters into a $50 million Pay-Fixed (5%), Receive-Floating (SOFR) interest rate swap. Three months later, SOFR drops from 4% to 2%. The CFO complains to the Board: "The swap is losing us money! We are paying the bank 5% while the market rate is only 2%. We should terminate the swap immediately." As the CMA, evaluate the CFO's complaint.
+✅ Model Answer:
+Identify the Flaw: The CFO is evaluating the swap in isolation rather than evaluating the combined position of the debt and the swap. The purpose of the swap was not to generate trading profits, but to synthetically convert floating-rate debt into fixed-rate debt to eliminate cash flow risk.
+Analyze the Combined Position:
+Before the rate drop, Apex's effective rate was 5% (Swap) + 2% (Spread) = 7%.
+After the rate drop to 2%, Apex's effective rate is still 5% (Swap) + 2% (Spread) = 7%.
+If Apex had not entered the swap, their rate would have dropped to 4% (2% SOFR + 2% Spread).
+Evaluate the Trade-off: The CFO is experiencing "buyer's remorse" because market rates fell. By locking in a fixed rate, Apex gave up the upside of falling rates in exchange for the protection against rising rates. The swap is functioning exactly as designed; it is an insurance policy that Apex didn't need to claim because the "house didn't burn down" (rates didn't rise).
+Recommendation: Do not terminate the swap based on short-term rate movements. Terminating the swap would likely require paying a breakage fee to the bank (since the swap is currently out-of-the-money for Apex). The Board should remind the CFO that the goal of the hedge was cash flow stability, not speculative profit.
+━━━━━━━━━━━━━━━━━━━━━━
+🟣 Scenario-Based Application
+Scenario: Apex Airlines is highly capital intensive. It has a massive fleet of aircraft financed through a mix of debt.
+Debt Tranche A: $500M Fixed-rate bonds at 4%, maturing in 10 years.
+Debt Tranche B: $500M Floating-rate bank loan at SOFR + 1.5%, maturing in 3 years.
+Current Macro Environment: Inflation is surging. The central bank has signaled it will aggressively raise rates over the next 18 months. The yield curve is currently flat but expected to invert.
+The Board is concerned about the company's liquidity and interest coverage ratios.
+Managerial Analysis & Decision Impact:
+Step 1: Evaluate Current Risk Profile
+Tranche A (Fixed): $500M at 4%. This is excellent. In a rising rate environment, this debt is "cheap." The company faces no cash flow risk here. However, the fair value of this debt will drop on the balance sheet (which is irrelevant unless they try to refinance or buy it back).
+Tranche B (Floating): $500M at SOFR + 1.5%. This is a massive Cash Flow Risk. If SOFR rises from 2% to 6%, the interest rate jumps from 3.5% to 7.5%. On $500M, that is an additional $20 million in annual interest expense, which could wipe out the airline's net income and breach debt covenants.
+Step 2: Formulate a Hedging Strategy The CFO must neutralize the cash flow risk on Tranche B without triggering a refinancing (which would be incredibly expensive given the company's current leverage and rising rates).
+Action: Execute a Pay-Fixed, Receive-Floating Interest Rate Swap on the $500M Tranche B debt.
+Mechanics: Apex agrees to pay a fixed rate (e.g., 4.5%) to a dealer bank and receives SOFR.
+Result: The SOFR received from the swap cancels the SOFR paid to the bank. Apex is left paying the 4.5% fixed swap rate + the 1.5% original loan spread = 6.0% fixed effective rate.
+Benefit: Apex has capped its maximum interest exposure on Tranche B at 6.0%, protecting its liquidity and interest coverage ratios from the central bank's rate hikes.
+Step 3: Address the Yield Curve / Mismatch Risk Airlines generate long-term, fixed-price cash flows (e.g., tickets sold in advance, long-term cargo contracts) but are about to be saddled with short-term floating liabilities if they don't hedge. By swapping the floating debt to fixed, Apex aligns its liability duration with its asset/revenue duration, immunizing itself against the impending yield curve inversion.
+Diagnostic Table
+Debt Tranche
+Current Type
+Risk in Rising Rate Environment
+Recommended Action
+Tranche A ($500M)
+Fixed (4%)
+None (Cash flow is locked). Fair value drops, but irrelevant.
+Hold. Enjoy the below-market rate.
+Tranche B ($500M)
+Floating (SOFR+1.5%)
+Severe Cash Flow Risk. Interest expense will spike.
+Hedge. Enter Pay-Fixed Swap to lock the rate.
+Recommended Actions:
+Execute the Swap: Immediately lock in the floating-rate exposure on Tranche B via a Pay-Fixed swap to protect the Income Statement and cash flows.
+Monitor Covenants: Ensure that the swap is designated as a "Cash Flow Hedge" for accounting purposes so that mark-to-market volatility on the swap derivative goes to OCI, not Net Income, protecting the company's EPS and debt covenant calculations.
+Future Refinancing: When Tranche B matures in 3 years, if rates have stabilized, refinance the debt into long-term fixed-rate bonds to eliminate the need for ongoing derivative overlays.
+━━━━━━━━━━━━━━━━━━━━━━
+🟢 Final Summary Table
+Concept
+Key Point
+Formula / Logic
+Exam Trap
+Cash Flow Risk
+Risk that interest expense will change.
+Associated with Floating/Variable rate debt.
+Thinking fixed-rate debt has cash flow risk.
+Fair Value Risk
+Risk that the market value of debt/assets will change.
+Associated with Fixed rate instruments. Inverse to rates.
+Ignoring fair value risk on fixed-rate portfolios.
+Interest Rate Swap
+Exchange fixed for floating cash flows.
+Overlay derivative; does not refinance the underlying debt.
+Thinking a swap pays off the original loan.
+Pay-Fixed Swap
+Used to hedge floating-rate debt.
+Converts floating debt to synthetic fixed debt.
+Confusing with Receive-Fixed (which hedges fixed assets).
+Interest Rate Cap
+Option that pays if rates rise above a strike.
+Protects floating debt; requires upfront premium.
+Thinking caps are free or used for fixed-rate debt.
+Interest Rate Collar
+Buy a Cap + Sell a Floor.
+Creates a zero-cost band of interest rate protection.
+Forgetting that selling the floor limits the upside of falling rates.
+Duration
+Sensitivity of price to interest rate changes.
+% ΔPrice ≈ -Duration × ΔYield.
+Confusing duration with simple "time to maturity."
+Asset-Liability Mismatch
+Borrowing short/floating to lend long/fixed.
+Destroys Net Interest Margin (NIM) if short-term rates rise.
+Assuming banks are immune to rate hikes because they hold long-term assets.
+Hedge Accounting
+Matching derivative gains/losses with the hedged item.
+Cash Flow Hedges go to OCI; Fair Value Hedges go to Net Income.
+Putting all derivative mark-to-market gains directly into Net Income.

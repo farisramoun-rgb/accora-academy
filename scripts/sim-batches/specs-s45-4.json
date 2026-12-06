@@ -1,0 +1,128 @@
+[
+  {
+    "topicId": "cmw9m49e600qyxj9nzvwsngrh",
+    "conceptIndex": 0,
+    "spec": {
+      "kind": "scenario",
+      "title": "Tone at the Top vs. Mood in the Middle",
+      "caption": "Employees experience ethics mainly through middle management, so the illustrative experienced-ethics score weights Mood in the Middle far more heavily than Tone at the Top. Middle managers are the true gatekeepers of ethical culture.",
+      "insight": "If the CEO preaches ethics but a regional manager says 'fudge the numbers to hit quota or you're fired,' Mood in the Middle overrides Tone at the Top in what frontline employees actually experience.",
+      "params": [
+        { "name": "tone_at_top", "label": "Tone at the Top (Board/C-suite) (0-100)", "min": 0, "max": 100, "step": 5, "default": 70 },
+        { "name": "mood_middle", "label": "Mood in the Middle (Middle Mgmt) (0-100)", "min": 0, "max": 100, "step": 5, "default": 50 }
+      ],
+      "outputs": [
+        { "name": "experienced_ethics", "label": "Ethics Experienced by Frontline (illustrative)", "formula": "mood_middle * 0.7 + tone_at_top * 0.3", "precision": 0, "emphasis": true },
+        { "name": "tone_reality_gap", "label": "Tone Minus Mood Gap", "formula": "tone_at_top - mood_middle", "precision": 0 }
+      ],
+      "scenarios": [
+        { "label": "Preaches ethics, fudges below", "description": "CEO champions ethics while the regional sales manager pressures the team to fudge numbers to hit quota — the middle mood wins.", "changes": [{ "name": "tone_at_top", "value": 90 }, { "name": "mood_middle", "value": 15 }] },
+        { "label": "Both strong", "description": "Board/C-suite tone and middle-management reality reinforce each other, producing the strongest experienced culture.", "changes": [{ "name": "tone_at_top", "value": 90 }, { "name": "mood_middle", "value": 90 }] },
+        { "label": "Bridge middle managers", "description": "Middle managers who model ethics buffer a weak top, keeping frontline experience healthier than the tone alone would suggest.", "changes": [{ "name": "tone_at_top", "value": 25 }, { "name": "mood_middle", "value": 85 }] },
+        { "label": "Both weak", "description": "Weak tone at the top compounds a toxic middle mood, and ethical behavior has no credible sponsor anywhere.", "changes": [{ "name": "tone_at_top", "value": 20 }, { "name": "mood_middle", "value": 20 }] }
+      ],
+      "chart": { "sweep": "mood_middle", "series": ["experienced_ethics"], "xAxisLabel": "Mood in the Middle (0-100)", "yAxisLabel": "Ethics Experienced by Frontline" }
+    }
+  },
+  {
+    "topicId": "cmw9m49e600qyxj9nzvwsngrh",
+    "conceptIndex": 1,
+    "spec": {
+      "kind": "scenario",
+      "title": "Ethical Fading: Obedience, Groupthink & Framing",
+      "caption": "Raise obedience pressure, groupthink, and purely financial framing while lowering safety to dissent, and watch ethical-fading risk climb — decisions stop looking like moral choices and start looking like math.",
+      "insight": "Obedience diffuses responsibility ('just following orders'), groupthink silences dissenters, and framing a choice purely in financial terms makes its ethical dimension fade from view.",
+      "params": [
+        { "name": "obedience_pressure", "label": "Obedience to Authority Pressure (0-100)", "min": 0, "max": 100, "step": 5, "default": 40 },
+        { "name": "groupthink_pressure", "label": "Groupthink / Conformity Pressure (0-100)", "min": 0, "max": 100, "step": 5, "default": 40 },
+        { "name": "financial_framing", "label": "Purely Financial Framing (0-100)", "min": 0, "max": 100, "step": 5, "default": 50 },
+        { "name": "dissent_safety", "label": "Safety to Dissent (0-100)", "min": 0, "max": 100, "step": 5, "default": 60 }
+      ],
+      "outputs": [
+        { "name": "ethical_fading_risk", "label": "Ethical Fading Risk (0-100, illustrative)", "formula": "obedience_pressure * 0.25 + groupthink_pressure * 0.25 + financial_framing * 0.3 + (100 - dissent_safety) * 0.2", "precision": 0, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "'Just following orders'", "description": "A superior requests an unethical action and the subordinate complies, diffusing personal responsibility onto the boss.", "changes": [{ "name": "obedience_pressure", "value": 95 }, { "name": "financial_framing", "value": 40 }, { "name": "dissent_safety", "value": 20 }] },
+        { "label": "Groupthink silences the CMA", "description": "The CMA flags a compliance risk but is silenced as 'not a team player,' and the group converges on a dysfunctional decision.", "changes": [{ "name": "groupthink_pressure", "value": 95 }, { "name": "dissent_safety", "value": 10 }] },
+        { "label": "'Optimize our tax burden'", "description": "The question is framed purely financially, so the ethical question — is this evasion? — fades and the decision becomes a math problem.", "changes": [{ "name": "financial_framing", "value": 100 }, { "name": "obedience_pressure", "value": 30 }, { "name": "groupthink_pressure", "value": 30 }] },
+        { "label": "Safe to dissent", "description": "High dissent safety keeps the ethical dimension visible even under pressure, counteracting fading.", "changes": [{ "name": "obedience_pressure", "value": 40 }, { "name": "groupthink_pressure", "value": 40 }, { "name": "financial_framing", "value": 50 }, { "name": "dissent_safety", "value": 95 }] }
+      ],
+      "chart": { "sweep": "financial_framing", "series": ["ethical_fading_risk"], "xAxisLabel": "Purely Financial Framing (0-100)", "yAxisLabel": "Ethical Fading Risk" }
+    }
+  },
+  {
+    "topicId": "cmw9m49e600qyxj9nzvwsngrh",
+    "conceptIndex": 2,
+    "spec": {
+      "kind": "scenario",
+      "title": "Psychological Safety vs. Compliance on Paper",
+      "caption": "Contrast the compliance artifacts (code manual, hotline) with psychological safety and fear of retaliation. Speaking-up likelihood is driven mainly by safety, not by the manual.",
+      "insight": "A whistleblower hotline is useless if the culture punishes the messenger; ethical leaders actively solicit bad news and reward people who surface risks, which is safety — not compliance paperwork.",
+      "params": [
+        { "name": "code_manual", "label": "Code of Conduct Strength (0-100)", "min": 0, "max": 100, "step": 5, "default": 80 },
+        { "name": "hotline_strength", "label": "Anonymous Hotline Strength (0-100)", "min": 0, "max": 100, "step": 5, "default": 80 },
+        { "name": "psych_safety", "label": "Psychological Safety (0-100)", "min": 0, "max": 100, "step": 5, "default": 50 },
+        { "name": "retaliation_fear", "label": "Fear of Retaliation (0-100)", "min": 0, "max": 100, "step": 5, "default": 50 }
+      ],
+      "outputs": [
+        { "name": "compliance_on_paper", "label": "Compliance on Paper (0-100)", "formula": "code_manual * 0.5 + hotline_strength * 0.5", "precision": 0 },
+        { "name": "speaking_up", "label": "Likelihood of Speaking Up (0-100)", "formula": "psych_safety * 0.6 + (100 - retaliation_fear) * 0.4", "precision": 0, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Hotline, punished messenger", "description": "A 50-page Code and a hotline exist (compliance on paper is high) but the culture punishes whoever uses them.", "changes": [{ "name": "code_manual", "value": 95 }, { "name": "hotline_strength", "value": 95 }, { "name": "psych_safety", "value": 10 }, { "name": "retaliation_fear", "value": 90 }] },
+        { "label": "Leaders solicit bad news", "description": "Employees feel safe to speak up, admit mistakes, and challenge the status quo; risk-spotters are rewarded.", "changes": [{ "name": "psych_safety", "value": 95 }, { "name": "retaliation_fear", "value": 10 }] },
+        { "label": "Compliance minimum only", "description": "The bare minimum — a manual and a hotline — with middling safety produces middling speaking-up behavior.", "changes": [{ "name": "code_manual", "value": 60 }, { "name": "hotline_strength", "value": 60 }, { "name": "psych_safety", "value": 45 }, { "name": "retaliation_fear", "value": 50 }] }
+      ],
+      "chart": { "sweep": "psych_safety", "series": ["speaking_up", "compliance_on_paper"], "xAxisLabel": "Psychological Safety (0-100)", "yAxisLabel": "Score (0-100)" }
+    }
+  },
+  {
+    "topicId": "cmw9m49e600qyxj9nzvwsngrh",
+    "conceptIndex": 3,
+    "spec": {
+      "kind": "scenario",
+      "title": "CSR: Shareholder Primacy vs. Stakeholder Theory",
+      "caption": "Set profit focus beside stakeholder balance and going beyond legal minimums. Under stakeholder theory and modern ESG, leaders weigh shareholders, employees, customers, suppliers, community, and environment together.",
+      "insight": "Shareholder primacy says maximize profit within the rules, while stakeholder theory demands balancing all affected parties — and because ethics goes beyond legality, a legal loophole that harms the community can still be unethical.",
+      "params": [
+        { "name": "profit_primacy", "label": "Shareholder Profit Primacy (0-100)", "min": 0, "max": 100, "step": 5, "default": 50 },
+        { "name": "stakeholder_balance", "label": "Stakeholder Balance (0-100)", "min": 0, "max": 100, "step": 5, "default": 50 },
+        { "name": "beyond_legal_min", "label": "Going Beyond Legal Minimum (0-100)", "min": 0, "max": 100, "step": 5, "default": 50 }
+      ],
+      "outputs": [
+        { "name": "stakeholder_leadership", "label": "Stakeholder-Oriented Leadership (illustrative)", "formula": "stakeholder_balance * 0.6 + beyond_legal_min * 0.4", "precision": 0, "emphasis": true },
+        { "name": "profit_only_risk", "label": "Profit-Only Narrowness Risk", "formula": "profit_primacy * (100 - beyond_legal_min) / 100", "precision": 0 }
+      ],
+      "scenarios": [
+        { "label": "Friedman shareholder primacy", "description": "The only responsibility is to increase profits within the rules of the game — legal minimum met, other stakeholders secondary.", "changes": [{ "name": "profit_primacy", "value": 95 }, { "name": "stakeholder_balance", "value": 15 }, { "name": "beyond_legal_min", "value": 10 }] },
+        { "label": "Freeman stakeholder / ESG", "description": "Interests of shareholders, employees, customers, suppliers, community, and environment are balanced, the foundation of modern ESG.", "changes": [{ "name": "profit_primacy", "value": 40 }, { "name": "stakeholder_balance", "value": 95 }, { "name": "beyond_legal_min", "value": 85 }] },
+        { "label": "Legal but harmful loophole", "description": "Strictly legal and compliant, yet it harms the community or exploits a loophole. Legal does not settle the ethical question.", "changes": [{ "name": "profit_primacy", "value": 85 }, { "name": "stakeholder_balance", "value": 20 }, { "name": "beyond_legal_min", "value": 0 }] }
+      ],
+      "chart": { "sweep": "stakeholder_balance", "series": ["stakeholder_leadership"], "xAxisLabel": "Stakeholder Balance (0-100)", "yAxisLabel": "Stakeholder-Oriented Leadership" }
+    }
+  },
+  {
+    "topicId": "cmv0a31z200bu13ik4syny7rq",
+    "conceptIndex": 0,
+    "spec": {
+      "kind": "scenario",
+      "title": "Tone at the Top: Foundation of the Control Environment",
+      "caption": "Tone is not breakroom posters — it is how leaders react to bad news, how they resource compliance, and whether they hold high performers accountable. Blend those three signals into an illustrative tone-strength score.",
+      "insight": "Tone at the top is the foundation of the COSO Control Environment, revealed when bad news arrives, when resources are allocated, and when a star performer breaks the rules.",
+      "params": [
+        { "name": "reaction_bad_news", "label": "Leader Reaction to Bad News (0-100)", "min": 0, "max": 100, "step": 5, "default": 60, "description": "100 = solicits and acts on bad news; 0 = shoots the messenger" },
+        { "name": "compliance_resourcing", "label": "Resources Allocated to Compliance (0-100)", "min": 0, "max": 100, "step": 5, "default": 60 },
+        { "name": "accountability_stars", "label": "Holding High Performers Accountable (0-100)", "min": 0, "max": 100, "step": 5, "default": 60 }
+      ],
+      "outputs": [
+        { "name": "tone_strength", "label": "Tone at the Top Strength (illustrative)", "formula": "reaction_bad_news * 0.4 + compliance_resourcing * 0.3 + accountability_stars * 0.3", "precision": 0, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Leaders walk the talk", "description": "Bad news is welcomed, compliance is funded, and even top executives are held accountable for breaches.", "changes": [{ "name": "reaction_bad_news", "value": 95 }, { "name": "compliance_resourcing", "value": 90 }, { "name": "accountability_stars", "value": 95 }] },
+        { "label": "Inspirational posters only", "description": "Ethics slogans on the wall while leaders punish messengers, starve compliance of resources, and exempt stars.", "changes": [{ "name": "reaction_bad_news", "value": 15 }, { "name": "compliance_resourcing", "value": 15 }, { "name": "accountability_stars", "value": 10 }] },
+        { "label": "High performer exempt", "description": "Mostly sound tone, but the top revenue producer is never held accountable — everyone learns the rules are optional for stars.", "changes": [{ "name": "reaction_bad_news", "value": 80 }, { "name": "compliance_resourcing", "value": 75 }, { "name": "accountability_stars", "value": 0 }] }
+      ],
+      "chart": { "sweep": "reaction_bad_news", "series": ["tone_strength"], "xAxisLabel": "Leader Reaction to Bad News (0-100)", "yAxisLabel": "Tone Strength" }
+    }
+  }
+]

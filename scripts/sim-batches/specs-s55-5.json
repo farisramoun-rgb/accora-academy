@@ -1,0 +1,117 @@
+[
+  {
+    "topicId": "cmv0a1xat001i13ik8qjiqkt2",
+    "conceptIndex": 4,
+    "spec": {
+      "kind": "formula",
+      "title": "Related-Party Sales Below Market",
+      "caption": "Inventory sold to the CEO's private company below market depresses revenue and margin. Quantify the shortfall versus market-price revenue.",
+      "insight": "Related-party terms may not be arm's length. Disclose relationship, description, amounts and terms — even if individually immaterial but material in context.",
+      "params": [
+        { "name": "market_price", "label": "Market Price per Unit", "min": 1, "max": 1000, "step": 1, "default": 100, "unit": "$" },
+        { "name": "related_price", "label": "Related-Party Price per Unit", "min": 0, "max": 1000, "step": 1, "default": 70, "unit": "$" },
+        { "name": "units_sold", "label": "Units Sold to Related Party", "min": 0, "max": 20000, "step": 100, "default": 5000, "unit": "units" }
+      ],
+      "outputs": [
+        { "name": "market_revenue", "label": "Revenue at Market Price", "formula": "market_price * units_sold", "precision": 0, "emphasis": true },
+        { "name": "related_revenue", "label": "Revenue at Related Price", "formula": "related_price * units_sold", "precision": 0 },
+        { "name": "revenue_shortfall", "label": "Revenue Shortfall", "formula": "market_revenue - related_revenue", "precision": 0, "emphasis": true }
+      ],
+      "chart": { "sweep": "units_sold", "series": ["market_revenue", "related_revenue", "revenue_shortfall"], "xAxisLabel": "Units Sold", "yAxisLabel": "Revenue ($)" }
+    }
+  },
+  {
+    "topicId": "cmv0a1xat001i13ik8qjiqkt2",
+    "conceptIndex": 5,
+    "spec": {
+      "kind": "scenario",
+      "title": "Disclosure Quality & Managerial Impact",
+      "caption": "Transparent, covenant-complete disclosure lowers lender and investor risk; opaque disclosure invites scrutiny and higher financing costs.",
+      "insight": "Incomplete disclosure of contingencies or subsequent events can trigger technical defaults and erode trust, while documenting judgments improves board oversight.",
+      "params": [
+        { "name": "transparency", "label": "Transparency (0-100)", "min": 0, "max": 100, "step": 5, "default": 60 },
+        { "name": "covenant_disclosure", "label": "Covenant-Relevant Disclosure (0-100)", "min": 0, "max": 100, "step": 5, "default": 55 },
+        { "name": "estimation_documentation", "label": "Estimation Documentation (0-100)", "min": 0, "max": 100, "step": 5, "default": 55 }
+      ],
+      "outputs": [
+        { "name": "lender_trust_risk", "label": "Lender & Investor Trust Risk", "formula": "100 - transparency * 0.4 - covenant_disclosure * 0.35 - estimation_documentation * 0.25", "precision": 0, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Opaque disclosure", "description": "Contingent liabilities and related-party items are omitted; lenders lose confidence.", "changes": [{ "name": "transparency", "value": 25 }, { "name": "covenant_disclosure", "value": 20 }, { "name": "estimation_documentation", "value": 30 }] },
+        { "label": "Transparent & timely", "description": "Timely disclosure reduces information asymmetry and perceived risk, lowering cost of capital.", "changes": [{ "name": "transparency", "value": 90 }, { "name": "covenant_disclosure", "value": 90 }, { "name": "estimation_documentation", "value": 85 }] },
+        { "label": "Covenant gap", "description": "Narrative is clear but a required contingent-liability disclosure is missing, risking a technical default.", "changes": [{ "name": "transparency", "value": 70 }, { "name": "covenant_disclosure", "value": 25 }, { "name": "estimation_documentation", "value": 60 }] }
+      ],
+      "chart": { "sweep": "transparency", "series": ["lender_trust_risk"], "xAxisLabel": "Transparency", "yAxisLabel": "Trust Risk" }
+    }
+  },
+  {
+    "topicId": "cmv0a1xat001i13ik8qjiqkt2",
+    "conceptIndex": 6,
+    "spec": {
+      "kind": "scenario",
+      "title": "IFRS vs U.S. GAAP Disclosure Differences",
+      "caption": "Weight a possible lawsuit loss by its probability and by any disclosure gap, then apply the framework: IFRS probable means over 50%; U.S. GAAP accrues if probable and estimable.",
+      "insight": "IFRS emphasizes key future assumptions and authorization-for-issuance cutoff; U.S. GAAP uses issuance date and more granular related-party pay disclosure. Always note which framework applies.",
+      "params": [
+        { "name": "loss_probability_pct", "label": "Loss Probability (%)", "min": 0, "max": 100, "step": 1, "default": 60, "unit": "%" },
+        { "name": "loss_amount", "label": "Potential Loss Amount", "min": 0, "max": 10000000, "step": 10000, "default": 1000000, "unit": "$" },
+        { "name": "disclosure_completeness", "label": "Disclosure Completeness (0-100)", "min": 0, "max": 100, "step": 5, "default": 60 }
+      ],
+      "outputs": [
+        { "name": "probability_weighted_loss", "label": "Probability-Weighted Loss", "formula": "loss_amount * loss_probability_pct / 100", "precision": 0, "emphasis": true },
+        { "name": "undisclosed_exposure", "label": "Undisclosed Exposure", "formula": "loss_amount * loss_probability_pct / 100 * (100 - disclosure_completeness) / 100", "precision": 0 }
+      ],
+      "scenarios": [
+        { "label": "U.S. GAAP probable & estimable", "description": "Probable and estimable loss: accrue and disclose the range; disclosure is complete.", "changes": [{ "name": "loss_probability_pct", "value": 80 }, { "name": "loss_amount", "value": 1000000 }, { "name": "disclosure_completeness", "value": 90 }] },
+        { "label": "IFRS possible, not probable", "description": "At 30% the loss is possible but not probable under IFRS: disclose without accruing the best estimate.", "changes": [{ "name": "loss_probability_pct", "value": 30 }, { "name": "loss_amount", "value": 1000000 }, { "name": "disclosure_completeness", "value": 85 }] },
+        { "label": "Opaque possible loss", "description": "A possible loss is barely disclosed, leaving most weighted exposure undisclosed.", "changes": [{ "name": "loss_probability_pct", "value": 45 }, { "name": "loss_amount", "value": 2000000 }, { "name": "disclosure_completeness", "value": 20 }] }
+      ],
+      "chart": { "sweep": "loss_probability_pct", "series": ["probability_weighted_loss", "undisclosed_exposure"], "xAxisLabel": "Loss Probability (%)", "yAxisLabel": "Exposure ($)" }
+    }
+  },
+  {
+    "topicId": "cmv0a1xat001i13ik8qjiqkt2",
+    "conceptIndex": 7,
+    "spec": {
+      "kind": "scenario",
+      "title": "Why CMA Tests Disclosure Discipline",
+      "caption": "Material information buried in obscure footnotes erodes trust. Weigh item materiality and stakeholder scrutiny against disclosure prominence.",
+      "insight": "Burying material items to avoid scrutiny invites regulatory action. Complete, accurate, strategically communicated disclosures protect stakeholder trust.",
+      "params": [
+        { "name": "item_materiality", "label": "Item Materiality (0-100)", "min": 0, "max": 100, "step": 5, "default": 70 },
+        { "name": "disclosure_prominence", "label": "Disclosure Prominence (0-100)", "min": 0, "max": 100, "step": 5, "default": 40 },
+        { "name": "stakeholder_scrutiny", "label": "Stakeholder Scrutiny (0-100)", "min": 0, "max": 100, "step": 5, "default": 60 }
+      ],
+      "outputs": [
+        { "name": "trust_erosion_risk", "label": "Trust Erosion Risk", "formula": "item_materiality * 0.4 + (100 - disclosure_prominence) * 0.4 + stakeholder_scrutiny * 0.2", "precision": 0, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Buried in footnote 14", "description": "A material contingency is hidden on page 82 to avoid scrutiny.", "changes": [{ "name": "item_materiality", "value": 90 }, { "name": "disclosure_prominence", "value": 10 }, { "name": "stakeholder_scrutiny", "value": 80 }] },
+        { "label": "Prominent clear disclosure", "description": "Nature, range and assessment are presented clearly where users will find them.", "changes": [{ "name": "item_materiality", "value": 90 }, { "name": "disclosure_prominence", "value": 90 }, { "name": "stakeholder_scrutiny", "value": 80 }] },
+        { "label": "Immaterial boilerplate", "description": "Low-materiality standard language is obscure but inconsequential.", "changes": [{ "name": "item_materiality", "value": 15 }, { "name": "disclosure_prominence", "value": 30 }, { "name": "stakeholder_scrutiny", "value": 40 }] }
+      ],
+      "chart": { "sweep": "disclosure_prominence", "series": ["trust_erosion_risk"], "xAxisLabel": "Disclosure Prominence", "yAxisLabel": "Trust Erosion Risk" }
+    }
+  },
+  {
+    "topicId": "cmv0a1xat001i13ik8qjiqkt2",
+    "conceptIndex": 8,
+    "spec": {
+      "kind": "formula",
+      "title": "Litigation Disclosure in Practice",
+      "caption": "Work the $10-50M lawsuit illustration: disclose nature, range and assessment, judge any post-year-end settlement, and weight the midpoint by probability.",
+      "insight": "Proactive disclosure of range, assumptions and sensitivity — without admitting liability — mitigates volatility and maintains lender confidence during uncertainty.",
+      "params": [
+        { "name": "loss_low", "label": "Loss Range Low End", "min": 0, "max": 80000000, "step": 1000000, "default": 10000000, "unit": "$" },
+        { "name": "loss_high", "label": "Loss Range High End", "min": 1000000, "max": 100000000, "step": 1000000, "default": 50000000, "unit": "$" },
+        { "name": "loss_probability_pct", "label": "Loss Probability (%)", "min": 0, "max": 100, "step": 1, "default": 60, "unit": "%" }
+      ],
+      "outputs": [
+        { "name": "range_midpoint", "label": "Range Midpoint", "formula": "(loss_low + loss_high) / 2", "precision": 0, "emphasis": true },
+        { "name": "range_width", "label": "Range Width (Uncertainty)", "formula": "loss_high - loss_low", "precision": 0 },
+        { "name": "weighted_midpoint", "label": "Probability-Weighted Midpoint", "formula": "(loss_low + loss_high) / 2 * loss_probability_pct / 100", "precision": 0, "emphasis": true }
+      ],
+      "chart": { "sweep": "loss_high", "series": ["range_midpoint", "weighted_midpoint"], "xAxisLabel": "High End ($)", "yAxisLabel": "Amount ($)" }
+    }
+  }
+]

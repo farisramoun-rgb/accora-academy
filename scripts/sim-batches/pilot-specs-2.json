@@ -1,0 +1,93 @@
+[
+  {
+    "topicId": "cmv0a1tuc000o13ikl8layc0a",
+    "conceptIndex": 5,
+    "spec": {
+      "kind": "formula",
+      "title": "PPE - Depreciation, Carrying Amount, and Impairment",
+      "caption": "Straight-line depreciation builds accumulated depreciation over the years, and a recoverable amount below carrying value triggers an impairment write-down.",
+      "insight": "Carrying amount is cost less accumulated depreciation, but it can never exceed the asset's recoverable amount once an impairment test is triggered.",
+      "params": [
+        { "name": "cost", "label": "Equipment Cost", "min": 50000, "max": 1000000, "step": 1000, "default": 50000, "unit": "$" },
+        { "name": "salvage", "label": "Salvage Value", "min": 0, "max": 40000, "step": 1000, "default": 5000, "unit": "$" },
+        { "name": "life", "label": "Useful Life", "min": 1, "max": 20, "step": 1, "default": 10, "unit": "years" },
+        { "name": "years_used", "label": "Years in Service", "min": 0, "max": 20, "step": 1, "default": 3, "unit": "years" },
+        { "name": "recoverable", "label": "Recoverable Amount", "min": 0, "max": 1000000, "step": 1000, "default": 40000, "unit": "$" }
+      ],
+      "outputs": [
+        { "name": "annual_dep", "label": "Straight-Line Depreciation per Year", "formula": "(cost - salvage) / life", "precision": 0, "emphasis": true },
+        { "name": "carrying_before", "label": "Carrying Amount Before Impairment", "formula": "cost - (cost - salvage) / life * years_used", "precision": 0, "emphasis": true },
+        { "name": "carrying_after", "label": "Carrying Amount After Impairment Test", "formula": "min(cost - (cost - salvage) / life * years_used, recoverable)", "precision": 0, "emphasis": true }
+      ],
+      "chart": { "sweep": "years_used", "series": ["carrying_before", "carrying_after"], "xAxisLabel": "Years in Service", "yAxisLabel": "Carrying Amount ($)", "samples": 21 }
+    }
+  },
+  {
+    "topicId": "cmv0a1tuc000o13ikl8layc0a",
+    "conceptIndex": 6,
+    "spec": {
+      "kind": "formula",
+      "title": "Intangibles - Amortizing a Finite-Lived Patent",
+      "caption": "A patent with a finite useful life is amortized straight-line from cost down to zero. An indefinite-lived asset such as a renewable trademark would instead be held at cost and tested annually for impairment.",
+      "insight": "Finite-lived intangibles are amortized over their useful life, while indefinite-lived intangibles are never amortized - they are only written down when an annual impairment test fails.",
+      "params": [
+        { "name": "cost", "label": "Acquisition Cost", "min": 1000, "max": 1000000, "step": 1000, "default": 120000, "unit": "$" },
+        { "name": "life", "label": "Useful (Legal) Life", "min": 1, "max": 40, "step": 1, "default": 10, "unit": "years" },
+        { "name": "years_elapsed", "label": "Years Since Acquisition", "min": 0, "max": 40, "step": 1, "default": 0, "unit": "years" }
+      ],
+      "outputs": [
+        { "name": "annual_amort", "label": "Annual Amortization", "formula": "cost / life", "precision": 0, "emphasis": true },
+        { "name": "accumulated", "label": "Accumulated Amortization", "formula": "min(cost, cost / life * years_elapsed)", "precision": 0 },
+        { "name": "carrying", "label": "Carrying Amount", "formula": "cost - min(cost, cost / life * years_elapsed)", "precision": 0, "emphasis": true }
+      ],
+      "chart": { "sweep": "years_elapsed", "series": ["carrying"], "xAxisLabel": "Years Since Acquisition", "yAxisLabel": "Carrying Amount ($)", "samples": 21 }
+    }
+  },
+  {
+    "topicId": "cmv0a1tuc000o13ikl8layc0a",
+    "conceptIndex": 7,
+    "spec": {
+      "kind": "formula",
+      "title": "Impairment - Two-Step U.S. GAAP vs. One-Step IFRS",
+      "caption": "Sweep undiscounted cash flows to see the U.S. GAAP recoverability test switch the impairment loss on or off, while the IFRS loss depends only on the recoverable amount (the higher of fair value and value in use).",
+      "insight": "U.S. GAAP first asks whether undiscounted cash flows cover carrying amount, then measures the loss at fair value; IFRS skips the gate and writes down to the recoverable amount in one step.",
+      "params": [
+        { "name": "carrying", "label": "Carrying Amount", "min": 100000, "max": 5000000, "step": 10000, "default": 1000000, "unit": "$" },
+        { "name": "undiscounted_cf", "label": "Undiscounted Future Cash Flows", "min": 0, "max": 5000000, "step": 10000, "default": 700000, "unit": "$" },
+        { "name": "fair_value", "label": "Fair Value Less Costs to Sell", "min": 0, "max": 5000000, "step": 10000, "default": 650000, "unit": "$" },
+        { "name": "value_in_use", "label": "Value in Use", "min": 0, "max": 5000000, "step": 10000, "default": 680000, "unit": "$" }
+      ],
+      "outputs": [
+        { "name": "recoverable", "label": "IFRS Recoverable Amount", "formula": "max(fair_value, value_in_use)", "precision": 0 },
+        { "name": "gaap_loss", "label": "U.S. GAAP Impairment Loss", "formula": "min(1, max(0, (carrying - undiscounted_cf) / max(1, carrying * 0.001))) * max(0, carrying - fair_value)", "precision": 0, "emphasis": true },
+        { "name": "ifrs_loss", "label": "IFRS Impairment Loss", "formula": "max(0, carrying - max(fair_value, value_in_use))", "precision": 0, "emphasis": true }
+      ],
+      "chart": { "sweep": "undiscounted_cf", "series": ["gaap_loss", "ifrs_loss"], "xAxisLabel": "Undiscounted Cash Flows ($)", "yAxisLabel": "Impairment Loss ($)", "samples": 24 }
+    }
+  },
+  {
+    "topicId": "cmv0a1tuc000o13ikl8layc0a",
+    "conceptIndex": 8,
+    "spec": {
+      "kind": "scenario",
+      "title": "Asset Measurement and Managerial Performance Metrics",
+      "caption": "The same operating income and sales produce very different ROI and asset turnover depending on whether the asset base is overstated, accurate, or written down.",
+      "insight": "Asset measurement choices flow straight into ROI and asset turnover: overstating the asset base dilutes returns and can make good investments look bad, while understating it inflates performance.",
+      "params": [
+        { "name": "operating_income", "label": "Operating Income", "min": 0, "max": 2000000, "step": 10000, "default": 200000, "unit": "$" },
+        { "name": "recorded_assets", "label": "Recorded Asset Base", "min": 100000, "max": 10000000, "step": 100000, "default": 2000000, "unit": "$" },
+        { "name": "sales", "label": "Sales Revenue", "min": 0, "max": 10000000, "step": 100000, "default": 2500000, "unit": "$" }
+      ],
+      "outputs": [
+        { "name": "roi", "label": "Return on Investment (ROI)", "formula": "operating_income / max(1, recorded_assets) * 100", "precision": 1, "emphasis": true },
+        { "name": "asset_turnover", "label": "Asset Turnover", "formula": "sales / max(1, recorded_assets)", "precision": 2, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Overstated assets", "description": "Depreciation has been too low, so the asset base sits above economic value. The same income now yields a lower ROI and turnover, making capital investment and the manager look weaker than reality.", "changes": [{ "name": "recorded_assets", "value": 3000000 }] },
+        { "label": "Accurate measurement", "description": "Assets reflect service potential and market conditions. ROI and turnover fairly represent how efficiently the capital base is being used.", "changes": [{ "name": "recorded_assets", "value": 2000000 }] },
+        { "label": "Written down / conservative", "description": "An impairment or aggressive write-down shrinks the asset base. ROI and turnover jump even though operating performance has not improved, flattering the manager and distorting incentives.", "changes": [{ "name": "recorded_assets", "value": 1500000 }] }
+      ],
+      "chart": { "sweep": "recorded_assets", "series": ["roi", "asset_turnover"], "xAxisLabel": "Recorded Asset Base ($)", "yAxisLabel": "Metric Value" }
+    }
+  }
+]

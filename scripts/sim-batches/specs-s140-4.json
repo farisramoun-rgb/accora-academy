@@ -1,0 +1,130 @@
+[
+  {
+    "topicId": "cmw9m3pnz00lsxj9nsr4n7qzs",
+    "conceptIndex": 2,
+    "spec": {
+      "kind": "formula",
+      "title": "Pick the Distribution: Triangular vs Uniform vs Normal",
+      "caption": "Same endpoints, different means: triangular (min/mode/max) $11.0M vs uniform $11.5M here.",
+      "insight": "Normal: bell curve for sales/demand/returns with rich history. Uniform: only min/max known, all values equally likely. Triangular: expert judgment with min/most-likely/max. Lognormal: skewed, never negative (prices, costs). Discrete: scenario values with probabilities. Match shape to knowledge.",
+      "params": [
+        { "name": "min_value", "label": "Minimum Value", "min": 0, "max": 100000000, "step": 100000, "default": 8000000, "unit": "$" },
+        { "name": "most_likely", "label": "Most Likely Value", "min": 0, "max": 100000000, "step": 100000, "default": 10000000, "unit": "$" },
+        { "name": "max_value", "label": "Maximum Value", "min": 0, "max": 200000000, "step": 100000, "default": 15000000, "unit": "$" },
+        { "name": "expert_judgment_pct", "label": "Expert-Judgment Reliance", "min": 0, "max": 100, "step": 5, "default": 90, "unit": "%", "description": "How much the estimate leans on judgment vs data (illustrative)." }
+      ],
+      "outputs": [
+        { "name": "triangular_mean", "label": "Triangular Mean (Min+Mode+Max)/3", "formula": "(min_value + most_likely + max_value) / 3", "precision": 0, "emphasis": true },
+        { "name": "uniform_mean", "label": "Uniform Mean (Min+Max)/2", "formula": "(min_value + max_value) / 2", "precision": 0 },
+        { "name": "estimator_gap", "label": "Estimator Gap (Triangular − Uniform)", "formula": "(min_value + most_likely + max_value) / 3 - (min_value + max_value) / 2", "precision": 0, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Expert-judgment range", "description": "Limited data: triangular centered on the $10M mode gives $11.0M mean.", "changes": [{ "name": "min_value", "value": 8000000 }, { "name": "most_likely", "value": 10000000 }, { "name": "max_value", "value": 15000000 }, { "name": "expert_judgment_pct", "value": 90 }] },
+        { "label": "Mode near the top", "description": "Most-likely $14M pulls the triangular mean to $12.3M vs uniform $11.5M.", "changes": [{ "name": "most_likely", "value": 14000000 }] },
+        { "label": "Data-rich history", "description": "Low judgment reliance: skip triangular — fit a normal to actuals instead.", "changes": [{ "name": "expert_judgment_pct", "value": 10 }] }
+      ],
+      "chart": { "sweep": "most_likely", "series": ["triangular_mean", "uniform_mean"], "xAxisLabel": "Most Likely Value ($)", "yAxisLabel": "Distribution Mean ($)", "samples": 40 }
+    }
+  },
+  {
+    "topicId": "cmw9m3pnz00lsxj9nsr4n7qzs",
+    "conceptIndex": 3,
+    "spec": {
+      "kind": "formula",
+      "title": "Read the Output: Percentiles, Loss Odds, No Single NPV",
+      "caption": "5th percentile -$1M means 5% of trials land below -$1M — simulation has no single answer.",
+      "insight": "Outputs: histogram (frequency by NPV range), ogive (cumulative probability), mean/SD, percentiles, P(NPV<0). The single-answer illusion: any choice giving one deterministic NPV from a simulation is wrong by construction. Garbage distributions in, garbage distributions out.",
+      "params": [
+        { "name": "mean_npv", "label": "Mean NPV (Simulation)", "min": -10000000, "max": 100000000, "step": 50000, "default": 4200000, "unit": "$" },
+        { "name": "sd_npv", "label": "SD of NPV Outcomes", "min": 0, "max": 50000000, "step": 50000, "default": 3750000, "unit": "$" },
+        { "name": "prob_loss_pct", "label": "P(NPV < 0) from Trials", "min": 0, "max": 100, "step": 1, "default": 18, "unit": "%" }
+      ],
+      "outputs": [
+        { "name": "downside_2sd", "label": "Downside Bound (Mean − 2SD)", "formula": "mean_npv - 2 * sd_npv", "precision": 0, "emphasis": true },
+        { "name": "safety_sigmas", "label": "Mean in SD Units (Safety)", "formula": "mean_npv / max(1, sd_npv)", "precision": 2, "emphasis": true },
+        { "name": "prob_of_loss_pct", "label": "Probability of Loss (Trials)", "formula": "prob_loss_pct", "precision": 0 }
+      ],
+      "scenarios": [
+        { "label": "Textbook output", "description": "Mean $4.2M, SD $3.75M, 18% loss trials: 5th percentile around -$1M to -$2M.", "changes": [{ "name": "mean_npv", "value": 4200000 }, { "name": "sd_npv", "value": 3750000 }, { "name": "prob_loss_pct", "value": 18 }] },
+        { "label": "Safe project", "description": "Mean $6M, SD $1M, no losing trials: downside bound still +$4M.", "changes": [{ "name": "mean_npv", "value": 6000000 }, { "name": "sd_npv", "value": 1000000 }, { "name": "prob_loss_pct", "value": 0 }] },
+        { "label": "Coin-flip project", "description": "Mean $1M, SD $4M, 40% losing trials: the mean alone would mislead badly.", "changes": [{ "name": "mean_npv", "value": 1000000 }, { "name": "sd_npv", "value": 4000000 }, { "name": "prob_loss_pct", "value": 40 }] }
+      ],
+      "chart": { "sweep": "sd_npv", "series": ["downside_2sd"], "xAxisLabel": "SD of NPV ($)", "yAxisLabel": "Downside Bound ($)", "samples": 40 }
+    }
+  },
+  {
+    "topicId": "cmw9m3pnz00lsxj9nsr4n7qzs",
+    "conceptIndex": 4,
+    "spec": {
+      "kind": "formula",
+      "title": "Simulation at Work: Downside Before You Commit",
+      "caption": "18% losing trials put ~$900k of a $5M investment at expected risk before approval.",
+      "insight": "Reveal P(NPV<0) before committing capital; build probabilistic budgets (ranges, not best estimates); model supplier disruptions and demand spikes through inventory and cash flow; stress-test prices against volume/profit uncertainty.",
+      "params": [
+        { "name": "prob_negative_pct", "label": "P(NPV < 0) from Simulation", "min": 0, "max": 100, "step": 1, "default": 18, "unit": "%" },
+        { "name": "investment_at_risk", "label": "Investment at Risk", "min": 100000, "max": 100000000, "step": 10000, "default": 5000000, "unit": "$" },
+        { "name": "disruption_prob_pct", "label": "Annual Supply-Disruption Probability", "min": 0, "max": 100, "step": 1, "default": 10, "unit": "%" },
+        { "name": "disruption_cost", "label": "Cost per Disruption Event", "min": 0, "max": 10000000, "step": 10000, "default": 800000, "unit": "$" }
+      ],
+      "outputs": [
+        { "name": "expected_disruption_cost", "label": "Expected Annual Disruption Cost", "formula": "disruption_prob_pct / 100 * disruption_cost", "precision": 0, "emphasis": true },
+        { "name": "capital_at_risk_expected", "label": "Expected Capital at Risk (Illustrative)", "formula": "prob_negative_pct / 100 * investment_at_risk", "precision": 0, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Base risk profile", "description": "18% losing trials on $5M: ~$900k expected capital at risk; disruptions $80k/yr expected.", "changes": [{ "name": "prob_negative_pct", "value": 18 }, { "name": "disruption_prob_pct", "value": 10 }] },
+        { "label": "Supply shock season", "description": "Disruption odds triple to 30%: expected cost $240k/yr — buffer stock decision.", "changes": [{ "name": "disruption_prob_pct", "value": 30 }] },
+        { "label": "Safe project", "description": "2% loss trials: expected capital at risk falls to $100k.", "changes": [{ "name": "prob_negative_pct", "value": 2 }] }
+      ],
+      "chart": { "sweep": "prob_negative_pct", "series": ["capital_at_risk_expected"], "xAxisLabel": "P(NPV < 0) (%)", "yAxisLabel": "Expected Capital at Risk ($)", "samples": 21 }
+    }
+  },
+  {
+    "topicId": "cmw9m3pnz00lsxj9nsr4n7qzs",
+    "conceptIndex": 5,
+    "spec": {
+      "kind": "scenario",
+      "title": "Simulation or Sensitivity? Read the Question's Fingerprints",
+      "caption": "Thousands of simultaneous random draws = simulation. One dial moved = sensitivity. Single NPV answer = trap.",
+      "insight": "The exam tests process knowledge, output interpretation, and method discrimination. Confusing simulation with sensitivity, or expecting one deterministic output from thousands of trials, fails every simulation question.",
+      "params": [
+        { "name": "trials_run", "label": "Trials Run", "min": 1, "max": 100000, "step": 1, "default": 10000, "unit": "trials" },
+        { "name": "vars_simultaneous", "label": "Variables Varying Together", "min": 1, "max": 12, "step": 1, "default": 6, "unit": "variables" }
+      ],
+      "outputs": [
+        { "name": "simulation_evidence_index", "label": "Simulation Evidence (Illustrative)", "formula": "min(100, trials_run / 100) * min(1, vars_simultaneous / 2)", "precision": 1, "emphasis": true },
+        { "name": "sensitivity_signature", "label": "Sensitivity Signature (Illustrative)", "formula": "100 - min(100, trials_run / 100) * min(1, vars_simultaneous / 2)", "precision": 1, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Monte Carlo fingerprints", "description": "10,000 trials, 6 variables drawn together: unmistakable simulation.", "changes": [{ "name": "trials_run", "value": 10000 }, { "name": "vars_simultaneous", "value": 6 }] },
+        { "label": "One-at-a-time study", "description": "1 trial logic, single variable moved: sensitivity analysis.", "changes": [{ "name": "trials_run", "value": 1 }, { "name": "vars_simultaneous", "value": 1 }] },
+        { "label": "Few trials, many vars", "description": "50 trials, 8 variables: simulation-shaped but underpowered — widen the trials.", "changes": [{ "name": "trials_run", "value": 50 }, { "name": "vars_simultaneous", "value": 8 }] }
+      ],
+      "chart": { "sweep": "trials_run", "series": ["simulation_evidence_index"], "xAxisLabel": "Trials Run", "yAxisLabel": "Simulation Evidence (Illustrative)", "samples": 40 }
+    }
+  },
+  {
+    "topicId": "cmw9m3pnz00lsxj9nsr4n7qzs",
+    "conceptIndex": 6,
+    "spec": {
+      "kind": "scenario",
+      "title": "Simulation Connections: Distributions In, Risk Quantified",
+      "caption": "Fit x coverage caps reliability; ignored input correlation is the silent distortion (illustrative indexes).",
+      "insight": "Probability distributions feed simulation (6.2); simulation extends sensitivity/scenario by varying everything at once (4.5); input correlation (6.4) is a critical parameter — drawing correlated inputs independently understates joint tails; simulation quantifies the risk framed in 6.1 for the 4.1 framework.",
+      "params": [
+        { "name": "fit_r2_pct", "label": "Input Model Fit (R²)", "min": 0, "max": 100, "step": 1, "default": 85, "unit": "%" },
+        { "name": "input_correlation_pct", "label": "True Input Correlation", "min": 0, "max": 100, "step": 5, "default": 60, "unit": "%", "description": "How correlated inputs really move together (illustrative)." },
+        { "name": "risk_coverage_pct", "label": "Risk Coverage in Model", "min": 0, "max": 100, "step": 5, "default": 90, "unit": "%" }
+      ],
+      "outputs": [
+        { "name": "simulation_value_index", "label": "Simulation Value Index (Illustrative)", "formula": "fit_r2_pct * risk_coverage_pct / 100", "precision": 1, "emphasis": true },
+        { "name": "ignored_correlation_risk", "label": "Ignored-Correlation Risk (Illustrative)", "formula": "input_correlation_pct * 0.2", "precision": 1, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Strong, joint-aware model", "description": "R² 85 with 90% coverage: value index 76.5 — tails still need correlation care.", "changes": [{ "name": "fit_r2_pct", "value": 85 }, { "name": "risk_coverage_pct", "value": 90 }] },
+        { "label": "Independence fiction", "description": "Inputs truly move together (90%) but drawn independently: joint tails understated.", "changes": [{ "name": "input_correlation_pct", "value": 90 }] },
+        { "label": "Weak fit", "description": "R² 40: value index craters regardless of coverage — fix distributions first.", "changes": [{ "name": "fit_r2_pct", "value": 40 }] }
+      ],
+      "chart": { "sweep": "input_correlation_pct", "series": ["ignored_correlation_risk"], "xAxisLabel": "True Input Correlation (%)", "yAxisLabel": "Ignored-Correlation Risk (Illustrative)", "samples": 21 }
+    }
+  }
+]

@@ -1,0 +1,143 @@
+[
+  {
+    "topicId": "cmv0a2a9n004s13iki8f60747",
+    "conceptIndex": 0,
+    "spec": {
+      "kind": "formula",
+      "title": "Accrual Profit vs. Cash Movement",
+      "caption": "Adjust accrual revenue for uncollected credit sales and add back depreciation to see why accrual profit and cash flow diverge in the cash budget.",
+      "insight": "The cash budget reverses accrual timing: revenue counts only when collected, and non-cash charges like depreciation never consume cash. A profitable accrual period can still leave a cash shortfall.",
+      "params": [
+        { "name": "revenue", "label": "Accrual Revenue", "min": 100000, "max": 2000000, "step": 10000, "default": 800000, "unit": "$" },
+        { "name": "cash_sales_pct", "label": "Share of Sales Collected at Sale", "min": 0, "max": 100, "step": 5, "default": 30, "unit": "%" },
+        { "name": "current_collect_pct", "label": "Credit Sales Collected This Period", "min": 0, "max": 100, "step": 5, "default": 60, "unit": "%" },
+        { "name": "cash_opex", "label": "Cash Operating Costs", "min": 50000, "max": 1500000, "step": 10000, "default": 300000, "unit": "$" },
+        { "name": "depreciation", "label": "Depreciation Expense", "min": 0, "max": 300000, "step": 5000, "default": 50000, "unit": "$" }
+      ],
+      "outputs": [
+        { "name": "accrual_profit", "label": "Accrual Operating Profit", "formula": "revenue - cash_opex - depreciation", "precision": 0 },
+        { "name": "cash_receipts", "label": "Cash Collected from Sales", "formula": "revenue * cash_sales_pct / 100 + revenue * (1 - cash_sales_pct / 100) * current_collect_pct / 100", "precision": 0, "emphasis": true },
+        { "name": "cash_flow", "label": "Operating Cash Flow", "formula": "cash_receipts - cash_opex", "precision": 0, "emphasis": true }
+      ],
+      "chart": {
+        "sweep": "current_collect_pct",
+        "series": ["cash_receipts", "cash_flow"],
+        "xAxisLabel": "Credit Sales Collected This Period (%)",
+        "yAxisLabel": "Cash ($)"
+      }
+    }
+  },
+  {
+    "topicId": "cmv0a2a9n004s13iki8f60747",
+    "conceptIndex": 1,
+    "spec": {
+      "kind": "formula",
+      "title": "Cash Collections and the Beginning AR Trap",
+      "caption": "Build period collections from cash sales plus current and prior credit sales, and see how much cash disappears if beginning receivables are forgotten.",
+      "insight": "Total collections must include cash sales, the collected portion of current credit sales, and collections of prior-period receivables. Omitting beginning AR understates cash and can trigger unnecessary borrowing.",
+      "params": [
+        { "name": "cash_sales", "label": "Cash Sales This Period", "min": 0, "max": 500000, "step": 10000, "default": 120000, "unit": "$" },
+        { "name": "current_credit_sales", "label": "Current Credit Sales", "min": 0, "max": 1000000, "step": 10000, "default": 300000, "unit": "$" },
+        { "name": "current_collect_pct", "label": "Current Credit Collected This Period", "min": 0, "max": 100, "step": 5, "default": 70, "unit": "%" },
+        { "name": "prior_credit_sales", "label": "Prior-Period Credit Sales (Beginning AR)", "min": 0, "max": 800000, "step": 10000, "default": 150000, "unit": "$" },
+        { "name": "prior_collect_pct", "label": "Prior Credit Collected This Period", "min": 0, "max": 100, "step": 5, "default": 30, "unit": "%" }
+      ],
+      "outputs": [
+        { "name": "total_collections", "label": "Total Cash Collections", "formula": "cash_sales + current_credit_sales * current_collect_pct / 100 + prior_credit_sales * prior_collect_pct / 100", "precision": 0, "emphasis": true },
+        { "name": "ending_ar", "label": "Uncollected Current Receivables", "formula": "current_credit_sales * (1 - current_collect_pct / 100)", "precision": 0 },
+        { "name": "collections_without_beginning_ar", "label": "Collections If Beginning AR Is Missed", "formula": "cash_sales + current_credit_sales * current_collect_pct / 100", "precision": 0 }
+      ],
+      "chart": {
+        "sweep": "current_collect_pct",
+        "series": ["total_collections"],
+        "xAxisLabel": "Current Credit Collected This Period (%)",
+        "yAxisLabel": "Collections ($)"
+      }
+    }
+  },
+  {
+    "topicId": "cmv0a2a9n004s13iki8f60747",
+    "conceptIndex": 2,
+    "spec": {
+      "kind": "formula",
+      "title": "Cash Disbursements: Excluding Non-Cash Expenses",
+      "caption": "Aggregate the operating cash outflows and strip depreciation and other non-cash charges out of the overhead and selling budgets.",
+      "insight": "Depreciation and similar non-cash charges reduce accrual expense but never leave the bank account. Deducting them from cash disbursements artificially depresses the preliminary cash balance and distorts borrowing decisions.",
+      "params": [
+        { "name": "materials_purchases", "label": "Materials and Purchases Paid", "min": 0, "max": 800000, "step": 10000, "default": 250000, "unit": "$" },
+        { "name": "labor_cost", "label": "Direct Labor Paid", "min": 0, "max": 600000, "step": 10000, "default": 180000, "unit": "$" },
+        { "name": "moh_budget", "label": "Manufacturing Overhead Budget", "min": 0, "max": 400000, "step": 5000, "default": 120000, "unit": "$" },
+        { "name": "depreciation", "label": "Depreciation Inside Overhead", "min": 0, "max": 200000, "step": 5000, "default": 30000, "unit": "$" },
+        { "name": "sa_budget", "label": "Selling & Administrative Budget", "min": 0, "max": 500000, "step": 5000, "default": 150000, "unit": "$" },
+        { "name": "sa_noncash", "label": "Non-Cash Charges Inside S&A", "min": 0, "max": 100000, "step": 5000, "default": 20000, "unit": "$" }
+      ],
+      "outputs": [
+        { "name": "cash_disbursements", "label": "Total Cash Disbursements", "formula": "materials_purchases + labor_cost + max(moh_budget - depreciation, 0) + max(sa_budget - sa_noncash, 0)", "precision": 0, "emphasis": true },
+        { "name": "noncash_excluded", "label": "Non-Cash Charges Excluded", "formula": "depreciation + min(sa_noncash, sa_budget)", "precision": 0 },
+        { "name": "accrual_operating_cost", "label": "Accrual Operating Cost", "formula": "materials_purchases + labor_cost + moh_budget + sa_budget", "precision": 0 }
+      ],
+      "chart": {
+        "sweep": "depreciation",
+        "series": ["cash_disbursements", "noncash_excluded"],
+        "xAxisLabel": "Depreciation Inside Overhead ($)",
+        "yAxisLabel": "Amount ($)"
+      }
+    }
+  },
+  {
+    "topicId": "cmv0a2a9n004s13iki8f60747",
+    "conceptIndex": 3,
+    "spec": {
+      "kind": "formula",
+      "title": "Borrowing in Increments to Meet the Minimum Cash",
+      "caption": "Compare the preliminary cash balance with the minimum policy balance, round borrowing up to the required increment, and see the interest consequence.",
+      "insight": "A shortfall cannot be covered with an arbitrary amount: borrowing is rounded up to the nearest permitted increment. The extra proceeds sit as idle cash, while interest accrues on the full note.",
+      "params": [
+        { "name": "prelim_cash", "label": "Preliminary Cash Balance", "min": 0, "max": 500000, "step": 5000, "default": 45000, "unit": "$" },
+        { "name": "min_cash", "label": "Minimum Required Cash", "min": 10000, "max": 300000, "step": 5000, "default": 60000, "unit": "$" },
+        { "name": "increment", "label": "Borrowing Increment", "min": 1000, "max": 50000, "step": 1000, "default": 5000, "unit": "$" },
+        { "name": "interest_rate", "label": "Annual Interest Rate", "min": 0, "max": 25, "step": 0.5, "default": 8, "unit": "%" },
+        { "name": "existing_debt", "label": "Existing Short-Term Debt", "min": 0, "max": 500000, "step": 5000, "default": 0, "unit": "$" }
+      ],
+      "outputs": [
+        { "name": "shortfall", "label": "Cash Shortfall Before Financing", "formula": "max(min_cash - prelim_cash, 0)", "precision": 0 },
+        { "name": "borrowing", "label": "Required Borrowing (Rounded Up)", "formula": "ceil(max(min_cash - prelim_cash, 0) / increment) * increment", "precision": 0, "emphasis": true },
+        { "name": "ending_cash", "label": "Ending Cash After Borrowing", "formula": "prelim_cash + ceil(max(min_cash - prelim_cash, 0) / increment) * increment", "precision": 0, "emphasis": true }
+      ],
+      "chart": {
+        "sweep": "prelim_cash",
+        "series": ["borrowing", "ending_cash"],
+        "xAxisLabel": "Preliminary Cash Balance ($)",
+        "yAxisLabel": "Cash ($)"
+      }
+    }
+  },
+  {
+    "topicId": "cmv0a2a9n004s13iki8f60747",
+    "conceptIndex": 4,
+    "spec": {
+      "kind": "formula",
+      "title": "The Cash Budget Rollforward",
+      "caption": "Follow the sequence from beginning cash through collections and disbursements to the preliminary balance, then add financing to reach the required ending balance.",
+      "insight": "The rollforward is mechanical: beginning cash plus collections minus disbursements gives the preliminary balance, and financing closes any gap to the minimum. The ending cash figure feeds the budgeted balance sheet, while outstanding borrowing becomes short-term notes payable.",
+      "params": [
+        { "name": "beginning_cash", "label": "Beginning Cash Balance", "min": 0, "max": 300000, "step": 5000, "default": 50000, "unit": "$" },
+        { "name": "collections", "label": "Total Cash Collections", "min": 0, "max": 1500000, "step": 10000, "default": 420000, "unit": "$" },
+        { "name": "disbursements", "label": "Total Cash Disbursements", "min": 0, "max": 1500000, "step": 10000, "default": 455000, "unit": "$" },
+        { "name": "min_cash", "label": "Minimum Required Cash", "min": 10000, "max": 300000, "step": 5000, "default": 60000, "unit": "$" },
+        { "name": "increment", "label": "Borrowing Increment", "min": 1000, "max": 50000, "step": 1000, "default": 5000, "unit": "$" }
+      ],
+      "outputs": [
+        { "name": "preliminary_cash", "label": "Preliminary Cash Balance", "formula": "beginning_cash + collections - disbursements", "precision": 0, "emphasis": true },
+        { "name": "borrowing", "label": "Borrowing Required", "formula": "ceil(max(min_cash - (beginning_cash + collections - disbursements), 0) / increment) * increment", "precision": 0 },
+        { "name": "ending_cash", "label": "Ending Cash Balance", "formula": "beginning_cash + collections - disbursements + ceil(max(min_cash - (beginning_cash + collections - disbursements), 0) / increment) * increment", "precision": 0, "emphasis": true }
+      ],
+      "chart": {
+        "sweep": "disbursements",
+        "series": ["preliminary_cash", "ending_cash"],
+        "xAxisLabel": "Total Cash Disbursements ($)",
+        "yAxisLabel": "Cash ($)"
+      }
+    }
+  }
+]

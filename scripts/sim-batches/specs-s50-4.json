@@ -1,0 +1,117 @@
+[
+  {
+    "topicId": "cmv0a1t2u000i13ikpwkyh48s",
+    "conceptIndex": 5,
+    "spec": {
+      "kind": "formula",
+      "title": "Accrued Liabilities: Leading Indicator or Cash Pressure?",
+      "caption": "Accrued wages and utilities add to current liabilities and pull down the current ratio. The same rise can signal higher production activity or delayed payments under cash strain, so investigate the cause.",
+      "insight": "Rising accruals lower the current ratio, but that is not necessarily negative if they support revenue-generating activity. Accruals are estimates requiring judgment, so CMAs test the root cause, not just record the entry.",
+      "params": [
+        { "name": "current_assets", "label": "Current Assets", "min": 50000, "max": 1000000, "step": 10000, "default": 200000, "unit": "$" },
+        { "name": "base_current_liab", "label": "Base Current Liabilities", "min": 10000, "max": 800000, "step": 10000, "default": 100000, "unit": "$" },
+        { "name": "accrued_wages", "label": "Accrued Wages", "min": 0, "max": 200000, "step": 5000, "default": 15000, "unit": "$" },
+        { "name": "accrued_utilities", "label": "Accrued Utilities", "min": 0, "max": 100000, "step": 1000, "default": 5000, "unit": "$" }
+      ],
+      "outputs": [
+        { "name": "total_current_liab", "label": "Total Current Liabilities", "formula": "base_current_liab + accrued_wages + accrued_utilities", "precision": 0, "emphasis": true },
+        { "name": "current_ratio", "label": "Current Ratio", "formula": "current_assets / total_current_liab", "precision": 2, "emphasis": true },
+        { "name": "accrual_share_pct", "label": "Accruals Share of Current Liabilities", "formula": "(accrued_wages + accrued_utilities) / total_current_liab * 100", "precision": 1 }
+      ],
+      "chart": { "sweep": "accrued_wages", "series": ["current_ratio"], "xAxisLabel": "Accrued Wages ($)", "yAxisLabel": "Current Ratio" }
+    }
+  },
+  {
+    "topicId": "cmv0a1t2u000i13ikpwkyh48s",
+    "conceptIndex": 6,
+    "spec": {
+      "kind": "formula",
+      "title": "Depreciation as Cost Allocation, Not Valuation",
+      "caption": "A $100,000 machine with $10,000 salvage over 10 years: compare straight-line expense with units-of-production expense at this year's output level.",
+      "insight": "Depreciation allocates cost over useful life to match asset use with the revenues it helps generate; it is not valuation and it is non-cash, so it reduces net income but not cash flow. Method choice should follow the benefit pattern.",
+      "params": [
+        { "name": "asset_cost", "label": "Asset Cost", "min": 10000, "max": 500000, "step": 5000, "default": 100000, "unit": "$" },
+        { "name": "salvage_value", "label": "Salvage Value", "min": 0, "max": 50000, "step": 1000, "default": 10000, "unit": "$" },
+        { "name": "useful_life", "label": "Useful Life", "min": 1, "max": 20, "step": 1, "default": 10, "unit": "years" },
+        { "name": "lifetime_units", "label": "Lifetime Production", "min": 10000, "max": 200000, "step": 1000, "default": 50000, "unit": "units" },
+        { "name": "year_units", "label": "Production This Year", "min": 0, "max": 50000, "step": 500, "default": 5000, "unit": "units" }
+      ],
+      "outputs": [
+        { "name": "sl_expense", "label": "Straight-Line Annual Expense", "formula": "(asset_cost - salvage_value) / useful_life", "precision": 0, "emphasis": true },
+        { "name": "uop_expense", "label": "Units-of-Production Expense", "formula": "(asset_cost - salvage_value) * year_units / lifetime_units", "precision": 0, "emphasis": true },
+        { "name": "book_after_1yr_sl", "label": "Book Value After Year 1 (SL)", "formula": "asset_cost - sl_expense", "precision": 0 }
+      ],
+      "chart": { "sweep": "useful_life", "series": ["sl_expense", "uop_expense"], "xAxisLabel": "Useful Life (years)", "yAxisLabel": "Annual Expense ($)" }
+    }
+  },
+  {
+    "topicId": "cmv0a1t2u000i13ikpwkyh48s",
+    "conceptIndex": 7,
+    "spec": {
+      "kind": "scenario",
+      "title": "Expense Timing Drives Managerial Decisions",
+      "caption": "One accrual gap viewed through four decisions: performance evaluation, budgeting, pricing and cash-flow forecasting. Amounts are illustrative round numbers.",
+      "insight": "Wrong-period expense recognition distorts KPIs and bonuses, cash-based budgets understate costs, multi-period costs must enter lifecycle pricing, and high accruals warn of upcoming cash outflows that must be reconciled to operating cash flow.",
+      "params": [
+        { "name": "accrued_expense", "label": "Expense Accrued This Period", "min": 0, "max": 200000, "step": 5000, "default": 30000, "unit": "$" },
+        { "name": "cash_paid", "label": "Cash Paid This Period", "min": 0, "max": 200000, "step": 5000, "default": 0, "unit": "$" },
+        { "name": "matched_revenue", "label": "Revenue Matched This Period (illustrative)", "min": 10000, "max": 1000000, "step": 10000, "default": 150000, "unit": "$" }
+      ],
+      "outputs": [
+        { "name": "accrual_gap", "label": "Accrual-Cash Gap (Upcoming Outflow)", "formula": "accrued_expense - cash_paid", "precision": 0, "emphasis": true },
+        { "name": "matched_profit", "label": "Profit After Matched Expense", "formula": "matched_revenue - accrued_expense", "precision": 0, "emphasis": true },
+        { "name": "cash_based_profit", "label": "Profit on a Cash-Expense View", "formula": "matched_revenue - cash_paid", "precision": 0 }
+      ],
+      "scenarios": [
+        { "label": "Deferred maintenance flatters KPIs", "description": "Maintenance is not accrued, so the plant looks efficient and bonuses rise, until machine failures reveal the true cost.", "changes": [{ "name": "accrued_expense", "value": 0 }, { "name": "cash_paid", "value": 30000 }, { "name": "matched_revenue", "value": 150000 }] },
+        { "label": "Correct accrual for performance", "description": "Accrue the $30,000 maintenance cost in the period of the benefit, so departmental KPIs and variance analysis reflect real activity.", "changes": [{ "name": "accrued_expense", "value": 30000 }, { "name": "cash_paid", "value": 0 }] },
+        { "label": "Budgeting and cash-flow warning", "description": "A large accrual with no cash paid signals an upcoming outflow; flexible budgets and cash forecasts must incorporate the accrual pattern.", "changes": [{ "name": "accrued_expense", "value": 80000 }, { "name": "cash_paid", "value": 10000 }] },
+        { "label": "Lifecycle pricing", "description": "Costs spread over multiple periods (warranty, implementation) belong in price now, or the product looks profitable while losing money over its life.", "changes": [{ "name": "accrued_expense", "value": 50000 }, { "name": "cash_paid", "value": 20000 }, { "name": "matched_revenue", "value": 150000 }] }
+      ],
+      "chart": { "sweep": "accrued_expense", "series": ["matched_profit", "cash_based_profit"], "xAxisLabel": "Accrued Expense ($)", "yAxisLabel": "Profit ($)" }
+    }
+  },
+  {
+    "topicId": "cmv0a1t2u000i13ikpwkyh48s",
+    "conceptIndex": 8,
+    "spec": {
+      "kind": "formula",
+      "title": "Expense Recognition Decision Framework: Insurance Example",
+      "caption": "Walk the five steps on a $24,000 policy covering October 1 to September 30. Move Months Elapsed to see expense recognized to date and the prepaid balance remaining.",
+      "insight": "Identify the event, find when the benefit is consumed, match monthly ($2,000), record the adjusting entry (debit expense, credit prepaid), and document the rationale. Always ask: when is the benefit received and how is it consumed?",
+      "params": [
+        { "name": "premium", "label": "Annual Insurance Premium", "min": 1200, "max": 240000, "step": 1200, "default": 24000, "unit": "$" },
+        { "name": "coverage_months", "label": "Coverage Period", "min": 1, "max": 24, "step": 1, "default": 12, "unit": "months" },
+        { "name": "months_elapsed", "label": "Months Elapsed", "min": 0, "max": 24, "step": 1, "default": 3, "unit": "months" }
+      ],
+      "outputs": [
+        { "name": "monthly_expense", "label": "Monthly Insurance Expense", "formula": "premium / coverage_months", "precision": 0, "emphasis": true },
+        { "name": "expense_to_date", "label": "Expense Recognized to Date", "formula": "monthly_expense * months_elapsed", "precision": 0, "emphasis": true },
+        { "name": "prepaid_remaining", "label": "Prepaid Insurance Remaining", "formula": "premium - expense_to_date", "precision": 0 }
+      ],
+      "chart": { "sweep": "months_elapsed", "series": ["expense_to_date", "prepaid_remaining"], "xAxisLabel": "Months Elapsed", "yAxisLabel": "$" }
+    }
+  },
+  {
+    "topicId": "cmv0a1t2u000i13ikpwkyh48s",
+    "conceptIndex": 9,
+    "spec": {
+      "kind": "formula",
+      "title": "Estimation and Judgment in Accruals: Warranty Rates",
+      "caption": "Estimate warranty expense at a % of sales, then compare it with the claims rate that actually emerges. A falling claims rate after quality improves means the old estimate overstates expense.",
+      "insight": "Estimates like a 2%-of-sales warranty accrual must rest on historical claims and be reviewed regularly: keeping a stale rate after quality improves overstates expense, and sudden unjustified rate changes are a red flag.",
+      "params": [
+        { "name": "sales_amt", "label": "Sales", "min": 50000, "max": 5000000, "step": 50000, "default": 500000, "unit": "$" },
+        { "name": "estimated_rate_pct", "label": "Estimated Warranty Rate", "min": 1, "max": 10, "step": 1, "default": 2, "unit": "%" },
+        { "name": "actual_rate_pct", "label": "Actual Claims Rate", "min": 1, "max": 10, "step": 1, "default": 1, "unit": "%" },
+        { "name": "opening_accrual", "label": "Opening Warranty Accrual", "min": 0, "max": 100000, "step": 1000, "default": 8000, "unit": "$" }
+      ],
+      "outputs": [
+        { "name": "warranty_expense", "label": "Warranty Expense Accrued", "formula": "sales_amt * estimated_rate_pct / 100", "precision": 0, "emphasis": true },
+        { "name": "actual_claims", "label": "Actual Claims Cost", "formula": "sales_amt * actual_rate_pct / 100", "precision": 0 },
+        { "name": "excess_accrual", "label": "Excess Accrual vs Actual Claims", "formula": "warranty_expense - actual_claims", "precision": 0, "emphasis": true }
+      ],
+      "chart": { "sweep": "estimated_rate_pct", "series": ["warranty_expense", "actual_claims"], "xAxisLabel": "Estimated Warranty Rate (%)", "yAxisLabel": "$" }
+    }
+  }
+]

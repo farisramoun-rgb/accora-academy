@@ -1,0 +1,137 @@
+[
+  {
+    "topicId": "cmv0a2ru2009813ik97vse0u2",
+    "conceptIndex": 0,
+    "spec": {
+      "kind": "formula",
+      "title": "The Bottleneck Sets Factory Output",
+      "caption": "Compare the output gained from one more unit of hourly capacity at the bottleneck versus at a non-bottleneck resource.",
+      "insight": "System output is capped by the bottleneck. Once a non-bottleneck is no longer binding, an hour saved there adds nothing, while an hour gained at the bottleneck adds salable output.",
+      "params": [
+        { "name": "bottleneck_rate", "label": "Bottleneck Rate", "min": 1, "max": 100, "step": 1, "default": 30, "unit": "units/hr" },
+        { "name": "nonbottleneck_rate", "label": "Non-Bottleneck Rate", "min": 1, "max": 150, "step": 1, "default": 45, "unit": "units/hr" },
+        { "name": "hours", "label": "Operating Hours", "min": 1, "max": 24, "step": 1, "default": 8, "unit": "hours" },
+        { "name": "demand", "label": "Customer Demand", "min": 1, "max": 1000, "step": 10, "default": 200, "unit": "units" }
+      ],
+      "outputs": [
+        { "name": "system_output", "label": "System Output", "formula": "min(bottleneck_rate * hours, nonbottleneck_rate * hours, demand)", "precision": 0, "emphasis": true },
+        { "name": "gain_from_bottleneck", "label": "Gain from +1 Bottleneck Unit/hr", "formula": "min((bottleneck_rate + 1) * hours, nonbottleneck_rate * hours, demand) - min(bottleneck_rate * hours, nonbottleneck_rate * hours, demand)", "precision": 0 },
+        { "name": "gain_from_nonbottleneck", "label": "Gain from +1 Non-Bottleneck Unit/hr", "formula": "min(bottleneck_rate * hours, (nonbottleneck_rate + 1) * hours, demand) - min(bottleneck_rate * hours, nonbottleneck_rate * hours, demand)", "precision": 0 }
+      ],
+      "chart": { "sweep": "bottleneck_rate", "series": ["system_output"], "xAxisLabel": "Bottleneck Rate (units/hr)", "yAxisLabel": "System Output (units)" }
+    }
+  },
+  {
+    "topicId": "cmv0a2ru2009813ik97vse0u2",
+    "conceptIndex": 1,
+    "spec": {
+      "kind": "formula",
+      "title": "Throughput Contribution vs. Traditional Contribution Margin",
+      "caption": "Theory of Constraints contribution subtracts only direct materials; traditional contribution margin also subtracts direct labor.",
+      "insight": "Throughput contribution exceeds traditional contribution margin by the direct labor treated as fixed in the short run, which is why TOC decisions concentrate on materials and bottleneck hours.",
+      "params": [
+        { "name": "price", "label": "Selling Price", "min": 10, "max": 500, "step": 5, "default": 100, "unit": "$/unit" },
+        { "name": "materials", "label": "Direct Materials", "min": 0, "max": 400, "step": 5, "default": 30, "unit": "$/unit" },
+        { "name": "labor", "label": "Direct Labor", "min": 0, "max": 300, "step": 5, "default": 20, "unit": "$/unit" },
+        { "name": "units", "label": "Units Produced", "min": 1, "max": 5000, "step": 10, "default": 1000, "unit": "units" }
+      ],
+      "outputs": [
+        { "name": "throughput_per_unit", "label": "Throughput Contribution per Unit", "formula": "price - materials", "precision": 2, "emphasis": true },
+        { "name": "traditional_cm_per_unit", "label": "Traditional CM per Unit", "formula": "price - materials - labor", "precision": 2 },
+        { "name": "total_throughput", "label": "Total Throughput Contribution", "formula": "(price - materials) * units", "precision": 0 }
+      ],
+      "chart": { "sweep": "units", "series": ["total_throughput"], "xAxisLabel": "Units Produced", "yAxisLabel": "Throughput Contribution ($)" }
+    }
+  },
+  {
+    "topicId": "cmv0a2ru2009813ik97vse0u2",
+    "conceptIndex": 2,
+    "spec": {
+      "kind": "formula",
+      "title": "Contribution Margin per Bottleneck Hour",
+      "caption": "Two products compete for the same constrained machine; compare CM per unit with CM per bottleneck hour.",
+      "insight": "The product with the highest contribution margin per bottleneck hour wins, even when its unit contribution margin is lower. Highest unit CM is a dangerous instinct.",
+      "params": [
+        { "name": "cm_a", "label": "Product A CM per Unit", "min": 5, "max": 200, "step": 5, "default": 50, "unit": "$/unit" },
+        { "name": "hours_a", "label": "Product A Bottleneck Hours", "min": 1, "max": 20, "step": 1, "default": 5, "unit": "hr/unit" },
+        { "name": "cm_b", "label": "Product B CM per Unit", "min": 5, "max": 200, "step": 5, "default": 30, "unit": "$/unit" },
+        { "name": "hours_b", "label": "Product B Bottleneck Hours", "min": 1, "max": 20, "step": 1, "default": 1, "unit": "hr/unit" },
+        { "name": "bottleneck_hours", "label": "Available Bottleneck Hours", "min": 10, "max": 1000, "step": 10, "default": 100, "unit": "hours" }
+      ],
+      "outputs": [
+        { "name": "cm_per_hour_a", "label": "Product A CM per Bottleneck Hour", "formula": "cm_a / hours_a", "precision": 2, "emphasis": true },
+        { "name": "cm_per_hour_b", "label": "Product B CM per Bottleneck Hour", "formula": "cm_b / hours_b", "precision": 2, "emphasis": true },
+        { "name": "best_total_cm", "label": "Best Total CM from Bottleneck Hours", "formula": "max(cm_a / hours_a, cm_b / hours_b) * bottleneck_hours", "precision": 0 }
+      ],
+      "chart": { "sweep": "bottleneck_hours", "series": ["best_total_cm"], "xAxisLabel": "Bottleneck Hours Available", "yAxisLabel": "Best Total CM ($)" }
+    }
+  },
+  {
+    "topicId": "cmv0a2ru2009813ik97vse0u2",
+    "conceptIndex": 3,
+    "spec": {
+      "kind": "formula",
+      "title": "When to Outsource the Bottleneck",
+      "caption": "Compare the throughput contribution earned per bottleneck hour with the premium an outside supplier charges.",
+      "insight": "Outsourcing a bottleneck operation creates profit whenever the premium per hour is below the throughput contribution that hour earns. The comparison is lost throughput, not average product cost.",
+      "params": [
+        { "name": "throughput_per_hour", "label": "Throughput Contribution per Bottleneck Hour", "min": 10, "max": 500, "step": 10, "default": 120, "unit": "$/hr" },
+        { "name": "outsource_premium", "label": "Outsource Premium per Hour", "min": 0, "max": 400, "step": 5, "default": 80, "unit": "$/hr" },
+        { "name": "hours", "label": "Hours Outsourced", "min": 1, "max": 200, "step": 1, "default": 20, "unit": "hours" }
+      ],
+      "outputs": [
+        { "name": "net_gain_per_hour", "label": "Net Gain per Hour", "formula": "throughput_per_hour - outsource_premium", "precision": 2, "emphasis": true },
+        { "name": "total_gain", "label": "Total Gain from Outsourcing", "formula": "(throughput_per_hour - outsource_premium) * hours", "precision": 0 },
+        { "name": "break_even_premium", "label": "Break-Even Premium per Hour", "formula": "throughput_per_hour", "precision": 2 }
+      ],
+      "chart": { "sweep": "outsource_premium", "series": ["total_gain"], "xAxisLabel": "Outsource Premium ($/hr)", "yAxisLabel": "Total Gain ($)" }
+    }
+  },
+  {
+    "topicId": "cmv0a2ru2009813ik97vse0u2",
+    "conceptIndex": 4,
+    "spec": {
+      "kind": "formula",
+      "title": "Utilization Incentives and Excess WIP",
+      "caption": "Running a non-bottleneck flat out when the bottleneck cannot absorb the output builds work-in-process inventory.",
+      "insight": "Rewarding every machine for 100% utilization ties up cash in inventory the bottleneck cannot convert. Only output at the bottleneck becomes salable throughput.",
+      "params": [
+        { "name": "upstream_rate", "label": "Upstream Non-Bottleneck Rate", "min": 1, "max": 200, "step": 1, "default": 60, "unit": "units/hr" },
+        { "name": "bottleneck_rate", "label": "Bottleneck Rate", "min": 1, "max": 200, "step": 1, "default": 40, "unit": "units/hr" },
+        { "name": "hours", "label": "Operating Hours", "min": 1, "max": 24, "step": 1, "default": 8, "unit": "hours" },
+        { "name": "demand", "label": "Customer Demand", "min": 1, "max": 2000, "step": 10, "default": 300, "unit": "units" },
+        { "name": "carrying_cost", "label": "Inventory Carrying Cost", "min": 1, "max": 100, "step": 1, "default": 20, "unit": "$/unit" }
+      ],
+      "outputs": [
+        { "name": "sellable_output", "label": "Salable Output", "formula": "min(bottleneck_rate * hours, demand)", "precision": 0, "emphasis": true },
+        { "name": "wip_buildup", "label": "WIP Buildup", "formula": "max(0, upstream_rate * hours - min(bottleneck_rate * hours, demand))", "precision": 0 },
+        { "name": "cash_tied_up", "label": "Cash Tied Up in WIP", "formula": "max(0, upstream_rate * hours - min(bottleneck_rate * hours, demand)) * carrying_cost", "precision": 0 }
+      ],
+      "chart": { "sweep": "upstream_rate", "series": ["wip_buildup"], "xAxisLabel": "Upstream Rate (units/hr)", "yAxisLabel": "WIP Buildup (units)" }
+    }
+  },
+  {
+    "topicId": "cmv0a2ru2009813ik97vse0u2",
+    "conceptIndex": 5,
+    "spec": {
+      "kind": "formula",
+      "title": "CVP Profit Under a Bottleneck",
+      "caption": "CVP predicts profit from demand; a physical bottleneck caps the units actually available to sell.",
+      "insight": "CVP assumes volume rises with demand. Once the bottleneck binds, contribution and profit flatten, which is the link between CVP, relevant costing, and supply-chain optimization.",
+      "params": [
+        { "name": "price", "label": "Selling Price", "min": 10, "max": 500, "step": 5, "default": 100, "unit": "$/unit" },
+        { "name": "variable_cost", "label": "Variable Cost per Unit", "min": 0, "max": 400, "step": 5, "default": 60, "unit": "$/unit" },
+        { "name": "demand", "label": "Customer Demand", "min": 10, "max": 2000, "step": 10, "default": 500, "unit": "units" },
+        { "name": "bottleneck_rate", "label": "Bottleneck Rate", "min": 1, "max": 200, "step": 1, "default": 50, "unit": "units/hr" },
+        { "name": "hours", "label": "Operating Hours", "min": 1, "max": 24, "step": 1, "default": 8, "unit": "hours" },
+        { "name": "fixed_costs", "label": "Fixed Costs", "min": 0, "max": 100000, "step": 1000, "default": 20000, "unit": "$" }
+      ],
+      "outputs": [
+        { "name": "constrained_units", "label": "Units Actually Produced", "formula": "min(demand, bottleneck_rate * hours)", "precision": 0, "emphasis": true },
+        { "name": "constrained_profit", "label": "Profit with Bottleneck", "formula": "(price - variable_cost) * min(demand, bottleneck_rate * hours) - fixed_costs", "precision": 0, "emphasis": true },
+        { "name": "unconstrained_profit", "label": "CVP Profit Assuming Demand Is Met", "formula": "(price - variable_cost) * demand - fixed_costs", "precision": 0 }
+      ],
+      "chart": { "sweep": "demand", "series": ["constrained_profit", "unconstrained_profit"], "xAxisLabel": "Customer Demand (units)", "yAxisLabel": "Profit ($)" }
+    }
+  }
+]

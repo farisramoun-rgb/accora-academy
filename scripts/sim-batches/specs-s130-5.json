@@ -1,0 +1,81 @@
+[
+  {
+    "topicId": "cmv0a26cw003s13ikrogt7bkj",
+    "conceptIndex": 3,
+    "spec": {
+      "kind": "formula",
+      "title": "Seasonality: Average Quarter x Seasonal Index",
+      "caption": "Q4 index 1.20 means 20% above the average quarter; quarterly indices always sum to 4.0.",
+      "insight": "Flat annual forecasts misalign capacity. Multiply the average periodic forecast by the index — or the annual total by the index's share (index/4). Retail peaks Q4, landscaping Q2. Monthly indices sum to 12.0.",
+      "params": [
+        { "name": "annual_forecast", "label": "Annual Sales Forecast", "min": 10000, "max": 500000000, "step": 10000, "default": 1200000, "unit": "$" },
+        { "name": "seasonal_index", "label": "Quarter Seasonal Index", "min": 0.2, "max": 3, "step": 0.05, "default": 1.2, "unit": "index" }
+      ],
+      "outputs": [
+        { "name": "avg_quarter", "label": "Average Quarter Forecast", "formula": "annual_forecast / 4", "precision": 0 },
+        { "name": "quarter_forecast", "label": "This Quarter's Forecast", "formula": "annual_forecast / 4 * seasonal_index", "precision": 0, "emphasis": true },
+        { "name": "quarter_share_pct", "label": "Share of Annual Sales (%)", "formula": "seasonal_index / 4 * 100", "precision": 1, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Retail Q4 peak", "description": "Index 1.20: Q4 expects $360k (30% of the year) vs $300k average.", "changes": [{ "name": "seasonal_index", "value": 1.2 }] },
+        { "label": "Flat business", "description": "Index 1.00: every quarter sits at the $300k average.", "changes": [{ "name": "seasonal_index", "value": 1 }] },
+        { "label": "Extreme peak", "description": "Index 1.60: Q4 demands $480k — capacity planning cannot use the average.", "changes": [{ "name": "seasonal_index", "value": 1.6 }] }
+      ],
+      "chart": { "sweep": "seasonal_index", "series": ["quarter_forecast"], "xAxisLabel": "Seasonal Index", "yAxisLabel": "Quarter Forecast ($)", "samples": 29 }
+    }
+  },
+  {
+    "topicId": "cmv0a26cw003s13ikrogt7bkj",
+    "conceptIndex": 4,
+    "spec": {
+      "kind": "formula",
+      "title": "Cash Collections: Never Forget Beginning AR",
+      "caption": "Month-1 cash = beginning receivables collected + this month's pattern share. Omit AR and you're $80k short.",
+      "insight": "Translate accrual sales to cash via: cash/credit split, collection pattern (e.g., 60% month of sale, 30% next month, 10% uncollectible), and beginning AR collected in period 1 — forgetting beginning AR is the #1 tested trap in this topic.",
+      "params": [
+        { "name": "beginning_ar", "label": "Beginning Accounts Receivable", "min": 0, "max": 5000000, "step": 1000, "default": 80000, "unit": "$" },
+        { "name": "monthly_credit_sales", "label": "Monthly Credit Sales", "min": 1000, "max": 10000000, "step": 1000, "default": 200000, "unit": "$" },
+        { "name": "pct_month_of_sale", "label": "Collected in Month of Sale", "min": 0, "max": 100, "step": 5, "default": 60, "unit": "%" },
+        { "name": "pct_uncollectible", "label": "Uncollectible Share", "min": 0, "max": 50, "step": 1, "default": 10, "unit": "%" }
+      ],
+      "outputs": [
+        { "name": "month1_collections", "label": "Month-1 Cash Collections", "formula": "beginning_ar + monthly_credit_sales * pct_month_of_sale / 100", "precision": 0, "emphasis": true },
+        { "name": "next_month_due", "label": "Due Next Month (Pattern Tail)", "formula": "monthly_credit_sales * (100 - pct_month_of_sale - pct_uncollectible) / 100", "precision": 0 },
+        { "name": "uncollectible_writeoff", "label": "Uncollectible Write-Off", "formula": "monthly_credit_sales * pct_uncollectible / 100", "precision": 0, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Standard 60/30/10 pattern", "description": "Month 1: $80k opening AR + $120k current = $200k cash; $20k never arrives.", "changes": [{ "name": "pct_month_of_sale", "value": 60 }, { "name": "pct_uncollectible", "value": 10 }] },
+        { "label": "Slow payers (40/40/20)", "description": "Month-1 collections drop to $160k; $40k written off.", "changes": [{ "name": "pct_month_of_sale", "value": 40 }, { "name": "pct_uncollectible", "value": 20 }] },
+        { "label": "Cash-heavy terms", "description": "90% collected in month of sale: $260k lands in month 1.", "changes": [{ "name": "pct_month_of_sale", "value": 90 }, { "name": "pct_uncollectible", "value": 5 }] }
+      ],
+      "chart": { "sweep": "pct_month_of_sale", "series": ["month1_collections"], "xAxisLabel": "Collected in Month of Sale (%)", "yAxisLabel": "Month-1 Collections ($)", "samples": 21 }
+    }
+  },
+  {
+    "topicId": "cmv0a26cw003s13ikrogt7bkj",
+    "conceptIndex": 5,
+    "spec": {
+      "kind": "formula",
+      "title": "Seasonal Capacity: Overtime Flex vs Build-and-Idle",
+      "caption": "Peaks force a choice: flexible premium labor now, or permanent capacity idle most of the year.",
+      "insight": "Build excess capacity (expensive, responsive) or flex with overtime/subcontracting at peaks (variable cost, quality risk). Units give procurement lead time for long-lead materials. The collections map predicts slow-month shortfalls — arrange the credit line before you need it.",
+      "params": [
+        { "name": "base_labor_cost_peak_month", "label": "Base Labor Cost per Peak Month", "min": 1000, "max": 1000000, "step": 1000, "default": 40000, "unit": "$" },
+        { "name": "ot_premium_pct", "label": "Overtime Premium", "min": 0, "max": 150, "step": 5, "default": 50, "unit": "%" },
+        { "name": "peak_months", "label": "Peak Months per Year", "min": 1, "max": 12, "step": 1, "default": 3, "unit": "months" },
+        { "name": "build_capacity_cost", "label": "Annual Cost of Built Excess Capacity", "min": 10000, "max": 5000000, "step": 10000, "default": 500000, "unit": "$/yr" }
+      ],
+      "outputs": [
+        { "name": "overtime_option_cost", "label": "Overtime Flex Option Cost /yr", "formula": "peak_months * base_labor_cost_peak_month * ot_premium_pct / 100", "precision": 0, "emphasis": true },
+        { "name": "build_option_cost", "label": "Build Capacity Option Cost /yr", "formula": "build_capacity_cost", "precision": 0 },
+        { "name": "flex_saving", "label": "Flex Saving vs Building (+ = Flex Wins)", "formula": "build_capacity_cost - peak_months * base_labor_cost_peak_month * ot_premium_pct / 100", "precision": 0, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Short seasonal peak", "description": "3 peak months: $60k overtime premium vs $500k of built capacity — flex wins easily.", "changes": [{ "name": "peak_months", "value": 3 }, { "name": "build_capacity_cost", "value": 500000 }] },
+        { "label": "Long peak season", "description": "9 peak months: premium grows to $180k — still cheaper, quality risk aside.", "changes": [{ "name": "peak_months", "value": 9 }] },
+        { "label": "Cheap build, long peak", "description": "12 peak months at $100k build cost: owning capacity finally wins.", "changes": [{ "name": "peak_months", "value": 12 }, { "name": "build_capacity_cost", "value": 100000 }] }
+      ],
+      "chart": { "sweep": "peak_months", "series": ["overtime_option_cost"], "xAxisLabel": "Peak Months per Year", "yAxisLabel": "Overtime Option Cost ($)", "samples": 12 }
+    }
+  }
+]

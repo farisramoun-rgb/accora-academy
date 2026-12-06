@@ -1,0 +1,119 @@
+[
+  {
+    "topicId": "cmv0a2d49005k13ikhtpc0c5x",
+    "conceptIndex": 5,
+    "spec": {
+      "kind": "scenario",
+      "title": "Behavioral Implications, Kaizen Standards & Slack",
+      "caption": "Kaizen standards tighten a little each quarter to drive continuous improvement. Padding a standard with slack instead guarantees easy favorable variances.",
+      "insight": "Investigate only material or unusual variances and use them to fix processes, not punish people; loose slack standards and gaming violate competence and credibility.",
+      "params": [
+        { "name": "current_std_hours", "label": "Current Standard Hours per Unit", "min": 0.5, "max": 3, "step": 0.05, "default": 1.2, "unit": "hrs/unit" },
+        { "name": "kaizen_pct", "label": "Kaizen Tightening per Quarter", "min": 0, "max": 10, "step": 0.5, "default": 2, "unit": "%" },
+        { "name": "quarters", "label": "Quarters of Tightening", "min": 1, "max": 12, "step": 1, "default": 4, "unit": "qtrs" },
+        { "name": "slack_pct", "label": "Budgetary Slack Padding", "min": 0, "max": 20, "step": 1, "default": 5, "unit": "%" }
+      ],
+      "outputs": [
+        { "name": "kaizen_std_hours", "label": "Kaizen Standard After Period", "formula": "current_std_hours * pow(1 - kaizen_pct / 100, quarters)", "precision": 3, "emphasis": true },
+        { "name": "hours_saved_per_unit", "label": "Hours Saved vs. Current Standard", "formula": "current_std_hours - kaizen_std_hours", "precision": 3 },
+        { "name": "padded_std_hours", "label": "Slack-Padded Standard", "formula": "current_std_hours * (1 + slack_pct / 100)", "precision": 3 }
+      ],
+      "scenarios": [
+        { "label": "Kaizen continuous improvement", "description": "The standard labor hours fall 2% per quarter for eight quarters, forcing process improvement rather than one-off heroics.", "changes": [{ "name": "kaizen_pct", "value": 2 }, { "name": "quarters", "value": 8 }, { "name": "slack_pct", "value": 0 }] },
+        { "label": "Budgetary slack", "description": "A manager pads the standard by 15% so favorable variances and a bonus are almost guaranteed, hiding real performance.", "changes": [{ "name": "kaizen_pct", "value": 0 }, { "name": "quarters", "value": 4 }, { "name": "slack_pct", "value": 15 }] },
+        { "label": "Punish every variance", "description": "Investigating every minor variance breeds resentment and gaming such as delaying maintenance, causing long-term breakdowns.", "changes": [{ "name": "kaizen_pct", "value": 0 }, { "name": "quarters", "value": 1 }, { "name": "slack_pct", "value": 0 }] }
+      ],
+      "chart": { "sweep": "quarters", "series": ["kaizen_std_hours"], "xAxisLabel": "Quarters", "yAxisLabel": "Standard Hours per Unit" }
+    }
+  },
+  {
+    "topicId": "cmv0a2d49005k13ikhtpc0c5x",
+    "conceptIndex": 6,
+    "spec": {
+      "kind": "formula",
+      "title": "Standard Costs for Pricing and Special Orders",
+      "caption": "Use the full standard cost as the cost-plus pricing baseline, but judge a special order on price versus variable standard cost.",
+      "insight": "Standard costs give a reliable baseline for cost-plus pricing; a persistent unfavorable price variance also signals outdated standards or a sourcing strategy to renegotiate.",
+      "params": [
+        { "name": "var_std_cost", "label": "Variable Standard Cost per Unit", "min": 10, "max": 100, "step": 1, "default": 30, "unit": "$" },
+        { "name": "fixed_std_cost", "label": "Fixed MOH Standard per Unit", "min": 0, "max": 30, "step": 1, "default": 10, "unit": "$" },
+        { "name": "markup_pct", "label": "Cost-Plus Markup", "min": 0, "max": 100, "step": 5, "default": 50, "unit": "%" },
+        { "name": "special_price", "label": "Special-Order Price per Unit", "min": 20, "max": 100, "step": 1, "default": 38, "unit": "$" },
+        { "name": "special_units", "label": "Special-Order Units", "min": 100, "max": 5000, "step": 100, "default": 1000, "unit": "units" }
+      ],
+      "outputs": [
+        { "name": "total_std_cost", "label": "Total Standard Cost per Unit", "formula": "var_std_cost + fixed_std_cost", "precision": 0, "emphasis": true },
+        { "name": "cost_plus_price", "label": "Cost-Plus Price per Unit", "formula": "total_std_cost * (1 + markup_pct / 100)", "precision": 0 },
+        { "name": "special_contribution", "label": "Special-Order Contribution", "formula": "(special_price - var_std_cost) * special_units", "precision": 0, "emphasis": true }
+      ],
+      "chart": { "sweep": "special_price", "series": ["special_contribution"], "xAxisLabel": "Special-Order Price ($/unit)", "yAxisLabel": "Contribution ($)" }
+    }
+  },
+  {
+    "topicId": "cmv0a1xzu001o13ikol897qd1",
+    "conceptIndex": 0,
+    "spec": {
+      "kind": "formula",
+      "title": "Three-Activity Framework & Cash Flow Logic",
+      "caption": "Sort each cash flow by economic nature: operations with customers, investing in long-term assets, and financing with capital providers.",
+      "insight": "Mixing sections distorts performance assessment; under U.S. GAAP interest paid is operating and dividends paid are financing — classification errors are the top exam trap.",
+      "params": [
+        { "name": "customer_collections", "label": "Collections from Customers", "min": 0, "max": 1000, "step": 10, "default": 800, "unit": "$K" },
+        { "name": "interest_paid", "label": "Interest Paid (Operating, GAAP)", "min": 0, "max": 200, "step": 5, "default": 30, "unit": "$K" },
+        { "name": "equipment_sale", "label": "Equipment Sale Proceeds", "min": 0, "max": 500, "step": 10, "default": 50, "unit": "$K" },
+        { "name": "capex_spend", "label": "Capital Expenditures", "min": 0, "max": 500, "step": 10, "default": 100, "unit": "$K" },
+        { "name": "bond_issuance", "label": "Bond Issuance Proceeds", "min": 0, "max": 1000, "step": 10, "default": 200, "unit": "$K" },
+        { "name": "dividends_paid", "label": "Dividends Paid (Financing, GAAP)", "min": 0, "max": 300, "step": 5, "default": 40, "unit": "$K" }
+      ],
+      "outputs": [
+        { "name": "cfo", "label": "Operating Cash Flow (CFO)", "formula": "customer_collections - interest_paid", "precision": 0, "emphasis": true },
+        { "name": "cfi", "label": "Investing Cash Flow (CFI)", "formula": "equipment_sale - capex_spend", "precision": 0 },
+        { "name": "cff", "label": "Financing Cash Flow (CFF)", "formula": "bond_issuance - dividends_paid", "precision": 0 }
+      ],
+      "chart": { "sweep": "customer_collections", "series": ["cfo"], "xAxisLabel": "Customer Collections ($K)", "yAxisLabel": "CFO ($K)" }
+    }
+  },
+  {
+    "topicId": "cmv0a1xzu001o13ikol897qd1",
+    "conceptIndex": 1,
+    "spec": {
+      "kind": "formula",
+      "title": "Indirect Method & Working Capital (CLAD)",
+      "caption": "Start from net income, add back non-cash expenses, remove non-operating gains, then apply working-capital changes: CLAD — current liabilities add, current assets deduct.",
+      "insight": "An increase in a current asset uses cash (subtract) and an increase in a current liability preserves cash (add); gains are removed because the cash belongs in investing.",
+      "params": [
+        { "name": "net_income", "label": "Net Income", "min": -500, "max": 500, "step": 5, "default": 100, "unit": "$K" },
+        { "name": "depreciation", "label": "Depreciation (Non-Cash Add-Back)", "min": 0, "max": 100, "step": 5, "default": 20, "unit": "$K" },
+        { "name": "gain_on_sale", "label": "Gain on Equipment Sale (Subtract)", "min": 0, "max": 50, "step": 1, "default": 5, "unit": "$K" },
+        { "name": "ar_increase", "label": "Increase in Accounts Receivable", "min": -50, "max": 100, "step": 1, "default": 15, "unit": "$K" },
+        { "name": "ap_increase", "label": "Increase in Accounts Payable", "min": -50, "max": 100, "step": 1, "default": 10, "unit": "$K" }
+      ],
+      "outputs": [
+        { "name": "wc_adjustment", "label": "Working-Capital Adjustment", "formula": "ap_increase - ar_increase", "precision": 0 },
+        { "name": "cfo_indirect", "label": "Cash Flow from Operations", "formula": "net_income + depreciation - gain_on_sale + ap_increase - ar_increase", "precision": 0, "emphasis": true }
+      ],
+      "chart": { "sweep": "ar_increase", "series": ["cfo_indirect"], "xAxisLabel": "Increase in Receivables ($K)", "yAxisLabel": "CFO ($K)" }
+    }
+  },
+  {
+    "topicId": "cmv0a1xzu001o13ikol897qd1",
+    "conceptIndex": 2,
+    "spec": {
+      "kind": "formula",
+      "title": "Free Cash Flow & Cash Flow Quality",
+      "caption": "Free cash flow is operating cash flow minus capital expenditures — the discretionary cash left for dividends, debt reduction, or buybacks.",
+      "insight": "Positive FCF funds returns without external financing; negative FCF requires external capital or asset sales, though growth-phase CapEx can make it temporarily negative.",
+      "params": [
+        { "name": "cfo_amount", "label": "Cash Flow from Operations", "min": -100, "max": 500, "step": 10, "default": 150, "unit": "$M" },
+        { "name": "capex_amount", "label": "Capital Expenditures", "min": 0, "max": 300, "step": 10, "default": 90, "unit": "$M" },
+        { "name": "dividends_amount", "label": "Dividends Planned", "min": 0, "max": 200, "step": 10, "default": 30, "unit": "$M" },
+        { "name": "debt_repay_amount", "label": "Debt Repayment Planned", "min": 0, "max": 200, "step": 10, "default": 20, "unit": "$M" }
+      ],
+      "outputs": [
+        { "name": "free_cash_flow", "label": "Free Cash Flow (CFO - CapEx)", "formula": "cfo_amount - capex_amount", "precision": 0, "emphasis": true },
+        { "name": "after_returns_debt", "label": "After Dividends & Debt Repayment", "formula": "free_cash_flow - dividends_amount - debt_repay_amount", "precision": 0 }
+      ],
+      "chart": { "sweep": "capex_amount", "series": ["free_cash_flow"], "xAxisLabel": "Capital Expenditures ($M)", "yAxisLabel": "Free Cash Flow ($M)" }
+    }
+  }
+]

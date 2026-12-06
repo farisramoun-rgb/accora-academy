@@ -1,0 +1,469 @@
+﻿2.5 Stock Valuation Models
+━━━━━━━━━━━━━━━━━━━━━━
+🟢 Learning Objective
+By the end of this topic, you will be able to:
+Apply the Dividend Discount Model (DDM) in its zero-growth, constant-growth (Gordon Growth Model), and multi-stage variants to determine the intrinsic value of common stock.
+Calculate the sustainable growth rate using the retention ratio and Return on Equity (ROE), and evaluate the reasonableness of management's growth assumptions.
+Value preferred stock as a perpetuity and distinguish its valuation mechanics from common stock valuation.
+Analyze the sensitivity of stock valuation to changes in the required rate of return (r), the growth rate (g), and the dividend payout policy.
+Recognize high-frequency CMA exam traps involving the confusion of D₀ with D₁ in the Gordon Growth Model, the misapplication of the model when g ≥ r, and the failure to discount the terminal value back to present value in multi-stage models.
+Duration: 22 minutes | Difficulty: [Hard]
+━━━━━━━━━━━━━━━━━━━━━━
+🟡 Concept Explanation
+What is this topic and why does it matter?
+You already know from Topic 2.4 that a bond's value is the present value of its future cash flows (coupon annuity plus par value lump sum). You also know from Topic 2.3 that the Time Value of Money is the engine behind all valuation.
+Stock valuation applies the exact same principle, but with a critical twist: a stock's cash flows are uncertain, potentially growing, and theoretically infinite (because a corporation has no fixed maturity date). This makes stock valuation fundamentally more complex—and more subjective—than bond valuation.
+The core question is deceptively simple: What is a share of stock worth today? The answer is always the same: the present value of all future cash flows the stock will generate for its owner. For common stock, those cash flows are dividends (and ultimately the sale price, which itself depends on future dividends).
+💡 Analogy: The Rental PropertyThink of a share of stock like a rental property. The property generates annual rent (dividends). If the rent is fixed forever at $10,000 per year, the property's value is simply the rent divided by your required return.
+But what if the rent grows by 3% every year? The property becomes more valuable because the income stream is increasing. What if the rent grows at 10% for the first five years (because the neighborhood is booming), then settles into a steady 3% growth rate? Now you need a more complex model.
+And here's the key insight: you would never pay infinite money for this property, even though the rent grows forever. Why? Because the discount rate (your required return) is always higher than the growth rate. The discounting effect eventually overwhelms the growth effect, and the present value converges to a finite number.
+Deep Dive: The Dividend Discount Model (DDM)
+The Dividend Discount Model states that the intrinsic value of a share of stock equals the present value of all expected future dividends. There are three primary variants:
+1. Zero-Growth DDM (Perpetuity) The simplest case. The company pays a constant dividend forever with no growth. This is identical to a perpetuity (Topic 2.3) and is most commonly used for preferred stock.
+Formula: P₀ = D / r
+Where:
+P₀ = Current intrinsic value of the stock
+D = Constant annual dividend
+r = Required rate of return (cost of equity)
+2. Constant-Growth DDM (Gordon Growth Model) The most widely tested variant. The company's dividend grows at a constant rate (g) forever.
+Formula: P₀ = D₁ / (r - g)
+Where:
+D₁ = Dividend expected at the end of Year 1 (next year's dividend)
+r = Required rate of return
+g = Constant growth rate of dividends
+Critical Constraint: r must be greater than g. If g ≥ r, the formula produces a negative or infinite value, which is economically meaningless.
+🎯 Exam Trap: The "D₀ vs. D₁" IllusionThe CMA exam will say "The company just paid a dividend of $2.00" and then ask you to value the stock using the Gordon Growth Model. Your instinct will be to plug $2.00 directly into the formula. Wrong. The formula requires D₁ (next year's dividend), not D₀ (the dividend just paid). You must calculate D₁ = D₀ × (1 + g). If D₀ = $2.00 and g = 5%, then D₁ = $2.00 × 1.05 = $2.10.
+3. Multi-Stage DDM Used when a company is expected to grow at a high rate for a finite period (e.g., 5 years) before settling into a lower, sustainable growth rate. This is the most realistic model for young, fast-growing companies.
+Formula: P₀ = PV of dividends during high-growth phase + PV of terminal value at the end of high-growth phase
+Step 1: Calculate dividends for each year of the high-growth phase. Step 2: Discount each dividend back to present. Step 3: Calculate the terminal value at the end of the high-growth phase using the Gordon Growth Model. Step 4: Discount the terminal value back to present. Step 5: Sum all present values.
+Concept: The Sustainable Growth Rate
+The growth rate (g) in the Gordon Growth Model is not arbitrary. It is constrained by the company's ability to reinvest earnings.
+Formula: g = Retention Ratio × ROE
+Where:
+Retention Ratio = 1 - Dividend Payout Ratio
+ROE = Return on Equity
+This formula tells you the maximum rate at which a company can grow its dividends (and earnings) without raising external capital. If management projects a growth rate higher than the sustainable growth rate, they must plan to issue new equity or take on additional debt.
+✅ Insight: The Growth-Rate CeilingIn the long run, no company can grow faster than the overall economy. If a company's growth rate exceeds GDP growth indefinitely, it would eventually become larger than the entire economy—which is impossible. This is why multi-stage models are used: high growth eventually converges to a sustainable, economy-level rate.
+Concept: Preferred Stock Valuation
+Preferred stock is a hybrid security that behaves like a perpetuity. It pays a fixed dividend (like a bond's coupon) but has no maturity date (like common stock). Its valuation is identical to the zero-growth DDM.
+Formula: P₀ = Dₚ / r
+Where Dₚ is the fixed preferred dividend.
+Key distinction: Preferred dividends are typically stated as a percentage of par value (e.g., "8% preferred stock with $100 par" pays $8 per year).
+From a Managerial Decision-Making Perspective:
+Equity Issuance: When a company issues new shares, it must price them at or above intrinsic value to avoid diluting existing shareholders.
+Dividend Policy: The growth rate assumption in the DDM directly links to the company's retention ratio. Paying more dividends means less reinvestment and lower growth.
+Stock Buybacks: If the market price is below the DDM intrinsic value, management should consider buying back shares (Topic 3.4).
+M&A Valuation: Acquirers use DDM (and other models) to determine a fair price for a target company's equity.
+Why the CMA Tests This Foundation:
+Management accountants must understand how equity markets value their company's stock. A common real-world trap is a CFO who announces a dividend increase without realizing that the market interprets this as a signal that the company has run out of positive-NPV investment opportunities, causing the stock price to drop rather than rise.
+This topic directly connects to:
+Time Value of Money (2.3): The DDM is a direct application of perpetuity and annuity present value calculations.
+Bond Valuation (2.4): Both use discounted cash flow; bonds have fixed coupons, stocks have growing dividends.
+Cost of Capital (3.1): The required return (r) in the DDM is the cost of equity, often estimated using CAPM (Topic 3.1).
+Dividend Policy (3.4): The payout ratio determines the retention ratio, which drives the growth rate.
+CAPM & Beta (8.4): The required return (r) in the DDM is often calculated using the CAPM formula.
+Market Efficiency (8.5): In a semi-strong efficient market, the stock price already reflects all public information, making DDM-based "bargain hunting" difficult.
+━━━━━━━━━━━━━━━━━━━━━━
+🔵 Core Framework / Formula / Logic
+Stock Valuation Models Matrix
+Model
+Formula
+When to Use
+Key Assumption
+Zero-Growth DDM
+P₀ = D / r
+Preferred stock; mature companies with no growth.
+Dividend is constant forever.
+Gordon Growth Model
+P₀ = D₁ / (r - g)
+Mature companies with stable, predictable dividend growth.
+Constant growth rate g forever; r > g.
+Multi-Stage DDM
+PV of high-growth dividends + PV of terminal value
+Young or rapidly growing companies transitioning to stability.
+High growth for N years, then stable growth.
+Preferred Stock
+P₀ = Dₚ / r
+Valuing preferred shares.
+Fixed dividend, no maturity (perpetuity).
+Gordon Growth Model: Variable Definitions
+Variable
+Definition
+How to Calculate / Identify
+P₀
+Intrinsic value of the stock today.
+This is what you solve for.
+D₀
+Most recently paid dividend (today's dividend).
+Given in the problem. "Just paid" = D₀.
+D₁
+Next year's expected dividend.
+D₁ = D₀ × (1 + g). Never skip this step.
+r
+Required rate of return (cost of equity).
+Given, or calculated via CAPM: r = rᶠ + β(rₘ - rᶠ).
+g
+Constant dividend growth rate.
+Given, or calculated as Retention Ratio × ROE.
+Sustainable Growth Rate Framework
+Component
+Formula
+Interpretation
+Dividend Payout Ratio
+Dividends / Net Income
+Percentage of earnings paid out as dividends.
+Retention Ratio (b)
+1 - Payout Ratio
+Percentage of earnings reinvested in the business.
+ROE
+Net Income / Shareholders' Equity
+Return generated on equity capital.
+Sustainable Growth Rate (g)
+b × ROE
+Maximum growth rate without external financing.
+Example: If payout ratio = 40%, then retention ratio = 60%. If ROE = 15%, then g = 0.60 × 0.15 = 9%.
+Multi-Stage DDM Step-by-Step Framework
+Step
+Action
+Formula
+1
+Calculate dividends for each high-growth year.
+Dₜ = D₀ × (1 + g_high)^t
+2
+Discount each high-growth dividend to present.
+PVₜ = Dₜ / (1 + r)^t
+3
+Calculate terminal value at end of high-growth phase.
+TV = D_N+1 / (r - g_stable)
+4
+Discount terminal value to present.
+PV_TV = TV / (1 + r)^N
+5
+Sum all present values.
+P₀ = Σ PVₜ + PV_TV
+Critical Note on Step 3: D_N+1 is the dividend in the first year of stable growth, calculated as D_N × (1 + g_stable), where D_N is the last dividend of the high-growth phase.
+Diagnostic Reasoning Table: Stock Valuation Patterns
+Observation
+Interpretation
+Action/Implication
+P₀ calculated by DDM is much higher than market price.
+Stock may be undervalued by the market.
+Potential buying opportunity (if assumptions are correct).
+P₀ calculated by DDM is much lower than market price.
+Stock may be overvalued.
+Consider selling or not buying.
+Sustainable growth rate (g) < projected growth rate.
+Company cannot sustain the projected growth without external financing.
+Re-evaluate assumptions; growth is unrealistic.
+r ≤ g in the Gordon Growth Model.
+Model is invalid.
+Cannot use constant-growth DDM; use multi-stage or other model.
+Dividend payout ratio increases while growth rate declines.
+Company is returning cash rather than reinvesting.
+Signals maturity or lack of positive-NPV projects.
+Preferred stock price drops when interest rates rise.
+Preferred stock behaves like a bond (fixed payments).
+Inverse rate relationship applies to preferred stock.
+Memory Aid: "D-R-G" (The Gordon Triangle)
+Dividend: Use D₁ (next year), not D₀ (this year).
+Return: The required return (r) must exceed g.
+Growth: g = Retention × ROE. Cannot exceed r forever.
+Exam Logic Shortcuts:
+If the problem says "just paid a dividend of $X," that is D₀. You must calculate D₁ = D₀ × (1+g).
+If the problem says "expected dividend next year is $X," that is D₁. Use it directly.
+If g ≥ r, the Gordon Growth Model is invalid. The answer is "cannot be determined" or the problem is testing whether you recognize the constraint.
+Preferred stock valuation is always D / r (a perpetuity). No growth rate is involved.
+In multi-stage DDM, the terminal value is calculated at the end of the high-growth phase, then discounted back to today.
+━━━━━━━━━━━━━━━━━━━━━━
+🟣 Worked Example (Very Important)
+Scenario: Apex Technology Inc. is a publicly traded company with the following data:
+Most recently paid dividend (D₀): $3.00
+Expected dividend growth rate for the next 3 years (high-growth phase): 20%
+Long-term sustainable growth rate after Year 3: 5%
+Required rate of return (r): 12%
+Shares outstanding: 10 million
+Current market price: $78.00
+Required:
+Calculate the dividends for Years 1, 2, 3, and 4.
+Calculate the present value of the high-growth dividends (Years 1-3).
+Calculate the terminal value at the end of Year 3.
+Calculate the intrinsic value per share using the multi-stage DDM.
+Advise whether the stock is overvalued or undervalued.
+Step-by-Step Solution
+Step 1: Calculate Dividends
+D₀ = $3.00 (given)
+D₁ = $3.00 × (1.20) = $3.60
+D₂ = $3.60 × (1.20) = $4.32
+D₃ = $4.32 × (1.20) = $5.184
+D₄ = $5.184 × (1.05) = $5.443 (first year of stable 5% growth)
+Step 2: Present Value of High-Growth Dividends (Years 1-3)
+PV(D₁) = $3.60 / (1.12)^1 = $3.60 / 1.12 = $3.214
+PV(D₂) = $4.32 / (1.12)^2 = $4.32 / 1.2544 = $3.444
+PV(D₃) = $5.184 / (1.12)^3 = $5.184 / 1.4049 = $3.690
+Sum of PV of high-growth dividends = $3.214 + $3.444 + $3.690 = $10.348
+Step 3: Terminal Value at End of Year 3 Using the Gordon Growth Model at the end of Year 3: TV₃ = D₄ / (r - g_stable) = $5.443 / (0.12 - 0.05) = $5.443 / 0.07 = $77.757
+Step 4: Discount Terminal Value to Present PV(TV₃) = $77.757 / (1.12)^3 = $77.757 / 1.4049 = $55.348
+Step 5: Intrinsic Value per Share P₀ = Sum of PV of dividends + PV of terminal value P₀ = $10.348 + $55.348 = $65.70
+Step 6: Investment Decision
+Intrinsic Value (DDM): $65.70
+Market Price: $78.00
+Market Price > Intrinsic Value → The stock is overvalued by $12.30 per share (approximately 19%).
+Recommendation: The stock is trading above its intrinsic value based on the multi-stage DDM. An investor should not buy at the current price, or should consider selling if they already hold the stock.
+🎯 Exam Trap: The "Terminal Value Timing" TrapA common error is to forget to discount the terminal value back to present. Students calculate TV₃ = $77.757 and add it directly to the PV of dividends. Wrong. The terminal value exists at the end of Year 3, so it must be discounted back 3 years: PV(TV₃) = $77.757 / (1.12)^3. Always ask: "When does this cash flow occur?" and discount accordingly.
+🎯 Exam Trap: The "D₄ Calculation" TrapAnother common error is to calculate D₄ using the high-growth rate (20%) instead of the stable growth rate (5%). D₄ is the first dividend of the stable-growth phase, so it must use g_stable: D₄ = D₃ × (1 + g_stable) = $5.184 × 1.05 = $5.443.
+✅ Key Takeaway: Multi-stage DDM requires careful tracking of which growth rate applies to which year, and meticulous discounting of every cash flow back to today. The terminal value typically represents 70-85% of the total stock value, so errors in its calculation have a massive impact.
+━━━━━━━━━━━━━━━━━━━━━━
+🔴 Common Mistakes
+❌ Mistake
+✅ Correction
+Why It Happens
+Using D₀ (just-paid dividend) directly in the Gordon Growth Model.
+Calculate D₁ = D₀ × (1 + g) first. The formula requires next year's dividend.
+Confusing "just paid" with "next year's expected dividend."
+Applying the Gordon Growth Model when g ≥ r.
+The model is invalid when g ≥ r. Use multi-stage DDM or state that value cannot be determined.
+Forgetting the critical constraint that r must exceed g.
+Forgetting to discount the terminal value in multi-stage DDM.
+TV occurs at the end of the high-growth phase. Discount it back: PV = TV / (1+r)^N.
+Treating the terminal value as if it exists today.
+Using the high-growth rate to calculate D_N+1 (first stable-growth dividend).
+D_N+1 = D_N × (1 + g_stable), not (1 + g_high).
+Confusing the transition point between growth phases.
+Valuing preferred stock with the Gordon Growth Model.
+Preferred stock has no growth. Use P₀ = Dₚ / r (zero-growth perpetuity).
+Assuming all stocks have growing dividends.
+Confusing the sustainable growth rate with the historical growth rate.
+Sustainable g = Retention Ratio × ROE. Historical growth may not be sustainable.
+Assuming past performance guarantees future growth.
+━━━━━━━━━━━━━━━━━━━━━━
+🟠 Exam Strategy & Tips
+CMA questions on stock valuation will test your ability to calculate intrinsic value using various DDM variants, determine sustainable growth rates, and make investment decisions based on the comparison of intrinsic value to market price.
+If you see this phrasing, think this:
+Exam Phrasing
+What It's Really Asking
+Your Answer
+"Just paid a dividend of $X"
+D₀ is given. Calculate D₁.
+D₁ = D₀ × (1 + g). Then use Gordon Growth Model.
+"Expected dividend next year is $X"
+D₁ is given directly.
+Plug D₁ directly into P₀ = D₁ / (r - g).
+"Grows at X% for N years, then Y% forever"
+Multi-stage DDM.
+Calculate high-growth dividends, terminal value, discount everything.
+"Preferred stock with X% dividend on $Y par"
+Preferred stock valuation.
+Dₚ = X% × Y. Then P₀ = Dₚ / r. No growth.
+"Retention ratio" or "plowback ratio"
+Calculate sustainable growth rate.
+g = Retention Ratio × ROE.
+"Dividend payout ratio"
+Calculate retention ratio.
+Retention = 1 - Payout Ratio. Then g = Retention × ROE.
+"Intrinsic value exceeds market price"
+Stock is undervalued.
+Buy recommendation.
+"Market price exceeds intrinsic value"
+Stock is overvalued.
+Sell / Do not buy recommendation.
+Computation Shortcuts:
+The D₁ Rule: If the problem says "just paid," multiply by (1+g) before using the formula. If it says "expected next year," use directly.
+The Gordon Check: Before calculating, verify r > g. If not, the model fails.
+The Terminal Value Shortcut: TV = D_N × (1 + g_stable) / (r - g_stable). Then discount by (1+r)^N.
+The Preferred Stock Shortcut: Preferred = Perpetuity. P₀ = D / r. No growth, no maturity.
+Elimination Strategy:
+If an answer choice uses D₀ in the Gordon Growth Model numerator instead of D₁, eliminate it.
+If the problem gives g = 10% and r = 8%, and an answer choice produces a positive stock price using the Gordon Growth Model, eliminate it. The model is invalid.
+If a multi-stage DDM answer does not discount the terminal value back to present, eliminate it.
+If a preferred stock valuation includes a growth rate, eliminate it.
+Time Management: Multi-stage DDM problems are calculation-intensive. Set up a timeline immediately:
+Year 0    Year 1    Year 2    Year 3    Year 4+
+|             |                |         |              |
+D₀          D₁              D₂       D₃         D₄ → TV
+Calculate dividends left to right. Discount right to left. This prevents timing errors.
+Most Students Fail Because They:
+Use D₀ instead of D₁ in the Gordon Growth Model.
+Forget to discount the terminal value in multi-stage problems.
+Apply the wrong growth rate at the transition point (using high-growth rate for D_N+1).
+Forget the r > g constraint and produce nonsensical answers.
+Confuse preferred stock (no growth) with common stock (growth).
+━━━━━━━━━━━━━━━━━━━━━━
+🧠 Memory Aids & Shortcuts
+The Gordon Mantra: "Price equals Next Year's Dividend over (r minus g)."
+The D₁ Rule: "Just Paid = Multiply by (1+g). Expected = Use Directly."
+The Constraint Rule: "r must beat g, or the model is dead."
+The Preferred Rule: "Preferred = Perpetuity. No growth. Just D over r."
+The Sustainable Growth Formula: "g = Keep × Earn." (Retention Ratio × ROE).
+The Terminal Value Rule: "Calculate at the end, discount to the start."
+Managerial Shortcut:
+Need to value a mature, stable dividend payer? Gordon Growth Model.
+Need to value a fast-growing tech company? Multi-Stage DDM.
+Need to value preferred stock? Perpetuity: D/r.
+Need to estimate growth rate? Retention × ROE.
+Stock price < DDM value? Undervalued → Buy.
+Stock price > DDM value? Overvalued → Sell.
+━━━━━━━━━━━━━━━━━━━━━━
+🟢 Quick Check (Self-Test)
+Q1 (Conceptual): A company's stock is expected to pay a dividend of $4.00 next year. Dividends are expected to grow at 6% per year indefinitely. If the required rate of return is 14%, what is the intrinsic value of the stock? A) $28.57 B) $50.00 C) $66.67 D) $100.00
+✅ Answer: B Explanation: This is a Gordon Growth Model problem. D₁ = $4.00 (given as "next year"), r = 14%, g = 6%. P₀ = D₁ / (r - g) = $4.00 / (0.14 - 0.06) = $4.00 / 0.08 = $50.00. Note: Since the problem says "expected to pay next year," this is already D₁. No need to multiply by (1+g).
+Q2 (Scenario/Application): A company just paid a dividend of $2.50 (D₀). The dividend is expected to grow at 4% per year. The required return is 12%. What is the stock's intrinsic value? A) $31.25 B) $32.50 C) $33.80 D) $35.00
+✅ Answer: B Explanation: The problem says "just paid," so D₀ = $2.50. We must calculate D₁ first. D₁ = $2.50 × (1.04) = $2.60. P₀ = $2.60 / (0.12 - 0.04) = $2.60 / 0.08 = $32.50. Trap: If you used D₀ = $2.50 directly, you would get $2.50 / 0.08 = $31.25 (Answer A), which is incorrect.
+Q3 (Managerial Interpretation): A company has a dividend payout ratio of 30% and an ROE of 18%. What is the maximum sustainable growth rate for this company's dividends? A) 5.4% B) 12.6% C) 18.0% D) 30.0%
+✅ Answer: B Explanation: Sustainable Growth Rate = Retention Ratio × ROE. Retention Ratio = 1 - Payout Ratio = 1 - 0.30 = 0.70 (70%). g = 0.70 × 0.18 = 0.126 = 12.6%. This means the company can sustain 12.6% dividend growth without raising external capital. Any projected growth above 12.6% would require new equity issuance or additional debt.
+Q4 (Scenario/Application): A 7% preferred stock has a par value of $100. If the required rate of return is 9%, what is the intrinsic value of the preferred stock? A) $70.00 B) $77.78 C) $100.00 D) $128.57
+✅ Answer: B Explanation: Preferred stock is valued as a perpetuity (zero-growth DDM). Annual dividend = 7% × $100 = $7.00. P₀ = D / r = $7.00 / 0.09 = $77.78. The preferred stock trades at a discount to par because its 7% dividend is below the 9% required return.
+Q5 (Mini-Essay/TBS Style): TechGrow Inc. just paid a dividend of $2.00 (D₀). Analysts expect dividends to grow at 25% per year for the next 2 years, then settle into a permanent 5% growth rate. The required return is 15%. The current market price is $35.00. Calculate the intrinsic value and advise whether to buy.
+✅ Model Answer:
+Calculate Dividends:
+D₁ = $2.00 × 1.25 = $2.50
+D₂ = $2.50 × 1.25 = $3.125
+D₃ = $3.125 × 1.05 = $3.281 (first stable-growth dividend)
+PV of High-Growth Dividends:
+PV(D₁) = $2.50 / 1.15 = $2.174
+PV(D₂) = $3.125 / 1.3225 = $2.363
+Terminal Value at End of Year 2:
+TV₂ = D₃ / (r - g) = $3.281 / (0.15 - 0.05) = $3.281 / 0.10 = $32.813
+PV of Terminal Value:
+PV(TV₂) = $32.813 / 1.3225 = $24.811
+Intrinsic Value:
+P₀ = $2.174 + $2.363 + $24.811 = $29.35
+Investment Decision:
+Intrinsic Value ($29.35) < Market Price ($35.00).
+The stock is overvalued by $5.65 (approximately 16%).
+Recommendation: Do not buy. Wait for the price to fall below $29.35 before purchasing.
+━━━━━━━━━━━━━━━━━━━━━━
+🟣 Scenario-Based Application
+Scenario: Apex Manufacturing is evaluating whether its stock is fairly valued. The CFO has gathered the following data:
+Most recent dividend (D₀): $4.00
+Current ROE: 16%
+Dividend payout ratio: 45%
+Required rate of return (from CAPM): 13%
+Current market price: $68.00
+The Board is considering two strategic options:
+Option A: Maintain the current 45% payout ratio and stable growth.
+Option B: Reduce the payout ratio to 25% to fund a major R&D expansion, which is expected to boost ROE to 20% for the foreseeable future.
+The Board wants to know the intrinsic value of the stock under each option and which option maximizes shareholder wealth.
+Managerial Analysis & Decision Impact:
+Step 1: Option A – Current Policy (45% payout, ROE = 16%)
+Retention Ratio = 1 - 0.45 = 0.55
+Sustainable Growth Rate: g = 0.55 × 0.16 = 0.088 = 8.8%
+D₁ = $4.00 × 1.088 = $4.352
+P₀ = $4.352 / (0.13 - 0.088) = $4.352 / 0.042 = $103.62
+Step 2: Option B – Reduced Payout (25% payout, ROE = 20%)
+Retention Ratio = 1 - 0.25 = 0.75
+Sustainable Growth Rate: g = 0.75 × 0.20 = 0.15 = 15%
+Critical Check: g (15%) > r (13%). The Gordon Growth Model is invalid because g ≥ r. The company cannot grow at 15% forever with a required return of only 13%. This is economically impossible in perpetuity.
+Resolution: Use a multi-stage DDM. Assume the 15% growth lasts for 5 years, then settles to a long-term rate of 5%.
+D₁ = $4.00 × 1.15 = $4.60
+D₂ = $4.60 × 1.15 = $5.29
+D₃ = $5.29 × 1.15 = $6.084
+D₄ = $6.084 × 1.15 = $6.996
+D₅ = $6.996 × 1.15 = $8.046
+D₆ = $8.046 × 1.05 = $8.448 (first stable-growth year)
+PV of Years 1-5 dividends:
+PV(D₁) = $4.60 / 1.13 = $4.071
+PV(D₂) = $5.29 / 1.2769 = $4.143
+PV(D₃) = $6.084 / 1.4429 = $4.217
+PV(D₄) = $6.996 / 1.6305 = $4.291
+PV(D₅) = $8.046 / 1.8424 = $4.367
+Sum = $21.089
+Terminal Value at End of Year 5: TV₅ = $8.448 / (0.13 - 0.05) = $8.448 / 0.08 = $105.60
+PV of Terminal Value: PV(TV₅) = $105.60 / 1.8424 = $57.316
+Intrinsic Value (Option B): P₀ = $21.089 + $57.316 = $78.41
+Step 3: Comparison and Recommendation
+Metric
+Option A (Maintain)
+Option B (Reduce Payout, Boost ROE)
+Payout Ratio
+45%
+25%
+ROE
+16%
+20%
+Growth Rate (g)
+8.8%
+15% for 5 years, then 5%
+Intrinsic Value
+$103.62
+$78.41
+Market Price
+$68.00
+$68.00
+Undervalued by
+$35.62 (52%)
+$10.41 (15%)
+Analysis: Under Option A, the stock is dramatically undervalued ($103.62 vs. $68.00). Under Option B, the stock is still undervalued but by a much smaller margin ($78.41 vs. $68.00).
+However, Option A's valuation assumes 8.8% growth forever, which is aggressive. If the true long-term growth rate is lower (e.g., 5%), Option A's value drops to: P₀ = $4.00 × 1.05 / (0.13 - 0.05) = $4.20 / 0.08 = $52.50 (below market price → overvalued).
+Diagnostic Table
+Scenario Variable
+Option A
+Option B
+Key Insight
+Dividend per share
+Higher ($4.00+)
+Lower ($4.00 initially, but growing faster)
+Option B sacrifices current dividends for future growth.
+Growth rate
+8.8% constant
+15% → 5% (multi-stage)
+Option B's high growth is temporary.
+Model validity
+Gordon Growth valid (g < r)
+Gordon Growth invalid; must use multi-stage
+Option B requires more complex analysis.
+Risk profile
+Lower (stable)
+Higher (R&D may not deliver 20% ROE)
+Option B has more execution risk.
+Recommended Actions:
+Validate the ROE Assumption: The 20% ROE in Option B is contingent on the R&D expansion succeeding. The CMA should perform sensitivity analysis: what is the intrinsic value if ROE only reaches 17% or 18%?
+Assess Market Expectations: The market price of $68.00 suggests the market expects growth somewhere between Options A and B. The Board should communicate its strategy clearly to align market expectations with reality.
+Consider a Hybrid Approach: Reduce the payout ratio to 35% (not 25%) to fund moderate R&D while maintaining a reasonable dividend. This balances growth investment with shareholder income expectations.
+Monitor the Sustainable Growth Constraint: If the company's actual growth exceeds the sustainable growth rate, it will need external financing. The Board should plan for potential equity issuance or debt if the R&D strategy succeeds.
+This integrated analysis ensures that Apex Manufacturing makes its dividend policy decision based on rigorous present-value economics, not just on the desire to "invest in growth" or "reward shareholders" without understanding the trade-offs.
+━━━━━━━━━━━━━━━━━━━━━━
+🟢 Final Summary Table
+Concept
+Key Point
+Formula / Logic
+Exam Trap
+Zero-Growth DDM
+Constant dividend forever. Perpetuity.
+P₀ = D / r
+Adding a growth rate when there is none.
+Gordon Growth Model
+Constant dividend growth forever.
+P₀ = D₁ / (r - g)
+Using D₀ instead of D₁. Forgetting r > g constraint.
+Multi-Stage DDM
+High growth for N years, then stable.
+PV of dividends + PV of terminal value.
+Forgetting to discount terminal value. Using wrong growth rate at transition.
+Preferred Stock
+Fixed dividend, no maturity. Perpetuity.
+P₀ = Dₚ / r
+Applying growth rate to preferred stock.
+Sustainable Growth Rate
+Maximum growth without external financing.
+g = Retention Ratio × ROE
+Confusing historical growth with sustainable growth.
+D₀ vs. D₁
+D₀ = just paid. D₁ = next year.
+D₁ = D₀ × (1 + g)
+Plugging D₀ directly into Gordon Growth Model.
+r > g Constraint
+Required return must exceed growth rate.
+If g ≥ r, model is invalid.
+Producing a negative or infinite stock price.
+Terminal Value
+Value of all dividends beyond the high-growth phase.
+TV = D_N+1 / (r - g_stable). Discount back N years.
+Forgetting to discount TV back to present.
+Payout vs. Retention
+Higher payout = lower growth.
+Retention = 1 - Payout. g = Retention × ROE.
+Assuming higher dividends always mean higher stock value.
+Stock Valuation Decision
+Compare intrinsic value to market price.
+Intrinsic > Market = Undervalued (Buy). Intrinsic < Market = Overvalued (Sell).
+Forgetting to make the investment recommendation after calculating value.

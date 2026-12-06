@@ -1,0 +1,108 @@
+[
+  {
+    "topicId": "cmw9m3ybc00o0xj9nc1vlu4fd",
+    "conceptIndex": 2,
+    "spec": {
+      "kind": "scenario",
+      "title": "Prevention vs. Detection: Culture and Hotlines Beat Audits",
+      "caption": "Prevention stops fraud before it happens (tone at the top plus segregation of duties are the strongest preventive controls); detection finds it afterward, and tips/hotlines are by far the top detection channel. The context notes tips account for over 40% of detections while external audits find under 5%.",
+      "insight": "The audit illusion assumes external auditors catch most fraud - they detect under 5%. Prevention through an ethical tone at the top and segregation of duties, backed by whistleblower hotlines, is far more powerful than relying on the annual audit.",
+      "params": [
+        { "name": "tone_top", "label": "Tone at the Top (0-100)", "min": 0, "max": 100, "step": 5, "default": 60 },
+        { "name": "segregation", "label": "Segregation of Duties (0-100)", "min": 0, "max": 100, "step": 5, "default": 60 },
+        { "name": "hotline", "label": "Tips / Hotline Channel (0-100)", "min": 0, "max": 100, "step": 5, "default": 50 }
+      ],
+      "outputs": [
+        { "name": "prevention_score", "label": "Prevention Score (Tone + Segregation)", "formula": "tone_top * 0.5 + segregation * 0.5", "precision": 0, "emphasis": true },
+        { "name": "residual_risk", "label": "Residual Fraud Risk After Prevention", "formula": "100 - (tone_top * 0.5 + segregation * 0.5)", "precision": 0, "emphasis": true },
+        { "name": "detection_score", "label": "Detection Strength via Hotline", "formula": "hotline", "precision": 0 }
+      ],
+      "scenarios": [
+        { "label": "Strong prevention culture", "description": "Leadership champions ethics and duties are strictly segregated, so most fraud is prevented before it starts.", "changes": [{ "name": "tone_top", "value": 95 }, { "name": "segregation", "value": 90 }, { "name": "hotline", "value": 60 }] },
+        { "label": "Weak prevention, strong hotline", "description": "Culture and segregation are poor, but a trusted whistleblower hotline means fraud that does occur is likely to be reported - the #1 detection method.", "changes": [{ "name": "tone_top", "value": 30 }, { "name": "segregation", "value": 25 }, { "name": "hotline", "value": 95 }] },
+        { "label": "Relies on external audit only", "description": "Weak prevention and no hotline, leaving detection to the external audit - which the context notes detects under 5% of frauds.", "changes": [{ "name": "tone_top", "value": 35 }, { "name": "segregation", "value": 40 }, { "name": "hotline", "value": 20 }] }
+      ],
+      "chart": { "sweep": "tone_top", "series": ["prevention_score", "residual_risk"], "xAxisLabel": "Tone at the Top", "yAxisLabel": "Score" }
+    }
+  },
+  {
+    "topicId": "cmw9m3ybc00o0xj9nc1vlu4fd",
+    "conceptIndex": 3,
+    "spec": {
+      "kind": "scenario",
+      "title": "IMA Ethical Pillars: Competence, Confidentiality, Integrity, Credibility",
+      "caption": "The IMA Statement of Ethical Professional Practice rests on four pillars. Score each one: the overall ethical risk uses the average pillar, while the weakest-pillar gap shows how a single failing pillar creates exposure even when the others are strong.",
+      "insight": "CMAs are bound by the IMA pillars - competence, confidentiality, integrity and credibility - and management must foster the ethical environment that supports them. A high average cannot compensate for a collapsed pillar such as integrity.",
+      "params": [
+        { "name": "competence", "label": "Competence (0-100)", "min": 0, "max": 100, "step": 5, "default": 70 },
+        { "name": "confidentiality", "label": "Confidentiality (0-100)", "min": 0, "max": 100, "step": 5, "default": 70 },
+        { "name": "integrity", "label": "Integrity (0-100)", "min": 0, "max": 100, "step": 5, "default": 70 },
+        { "name": "credibility", "label": "Credibility (0-100)", "min": 0, "max": 100, "step": 5, "default": 70 }
+      ],
+      "outputs": [
+        { "name": "pillar_average", "label": "Average Pillar Score", "formula": "(competence + confidentiality + integrity + credibility) / 4", "precision": 0, "emphasis": true },
+        { "name": "overall_ethical_risk", "label": "Overall Ethical Risk (100 - Average)", "formula": "100 - (competence + confidentiality + integrity + credibility) / 4", "precision": 0, "emphasis": true },
+        { "name": "weakest_pillar_gap", "label": "Weakest-Pillar Gap", "formula": "100 - min(competence, confidentiality, integrity, credibility)", "precision": 0 }
+      ],
+      "scenarios": [
+        { "label": "Strong on all four pillars", "description": "Knowledge maintained, information kept secure, conflicts mitigated, and reporting accurate, transparent and timely.", "changes": [{ "name": "competence", "value": 90 }, { "name": "confidentiality", "value": 85 }, { "name": "integrity", "value": 90 }, { "name": "credibility", "value": 85 }] },
+        { "label": "Capable but integrity lapses", "description": "Highly competent and credible reporting, but confidentiality and integrity fail - the weakest-pillar gap exposes the ethical risk the average hides.", "changes": [{ "name": "competence", "value": 95 }, { "name": "confidentiality", "value": 30 }, { "name": "integrity", "value": 25 }, { "name": "credibility", "value": 90 }] },
+        { "label": "Mediocre on every pillar", "description": "No pillar collapses outright, yet a middling average leaves a substantial overall ethical risk.", "changes": [{ "name": "competence", "value": 55 }, { "name": "confidentiality", "value": 55 }, { "name": "integrity", "value": 55 }, { "name": "credibility", "value": 55 }] }
+      ],
+      "chart": { "sweep": "integrity", "series": ["overall_ethical_risk", "weakest_pillar_gap"], "xAxisLabel": "Integrity Score", "yAxisLabel": "Ethical Risk / Gap" }
+    }
+  },
+  {
+    "topicId": "cmw9m3wa100nixj9nls8vodbk",
+    "conceptIndex": 0,
+    "spec": {
+      "kind": "formula",
+      "title": "Four Pillars of Derivatives: Forwards, Futures, Options, Swaps",
+      "caption": "Forwards are customized OTC obligations with high counterparty risk; futures are standardized exchange contracts settled daily with a clearinghouse guarantee; swaps exchange a series of future cash flows. This widget isolates the option pillar: sweep the price move to compare unhedged cost, a forward's saving versus spot, and an option's net saving after its upfront premium.",
+      "insight": "An option buyer pays a premium for a right, not an obligation: downside is limited to the premium while a favorable move still pays off, whereas a forward locks in both gains and losses. The writer takes the opposite, obligatory side of that asymmetry.",
+      "params": [
+        { "name": "exposure_amount", "label": "Exposure Amount", "min": 10000, "max": 5000000, "step": 10000, "default": 1000000, "unit": "$" },
+        { "name": "price_move_pct", "label": "Price Move vs. Today (%)", "min": -60, "max": 100, "step": 1, "default": 30, "unit": "%" },
+        { "name": "premium_pct", "label": "Option Premium (% of Exposure)", "min": 0, "max": 20, "step": 0.5, "default": 4, "unit": "%" }
+      ],
+      "outputs": [
+        { "name": "unhedged_extra_cost", "label": "Unhedged Extra Cost if Price Rises", "formula": "exposure_amount * max(price_move_pct, 0) / 100", "precision": 0, "emphasis": true },
+        { "name": "forward_saving", "label": "Forward Saving vs. Buying at Spot", "formula": "exposure_amount * price_move_pct / 100", "precision": 0, "emphasis": true },
+        { "name": "option_net_saving", "label": "Option Net Saving After Premium", "formula": "exposure_amount * max(price_move_pct, 0) / 100 - exposure_amount * premium_pct / 100", "precision": 0, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Price rises 30%", "description": "The forward locks in the full saving versus spot. The option also pays off, less its upfront premium - and the buyer was never obliged to exercise.", "changes": [{ "name": "price_move_pct", "value": 30 }, { "name": "premium_pct", "value": 4 }] },
+        { "label": "Price falls 30%", "description": "The forward holder is locked in above the fallen spot price (negative saving, forgone upside/downside benefit), while the option holder simply loses the premium paid.", "changes": [{ "name": "price_move_pct", "value": -30 }, { "name": "premium_pct", "value": 4 }] },
+        { "label": "Price rises only 2%", "description": "A small rise pays less than the 4% premium, so the option's net saving is negative ex post - the cost of insurance when the feared move barely happens.", "changes": [{ "name": "price_move_pct", "value": 2 }, { "name": "premium_pct", "value": 4 }] }
+      ],
+      "chart": { "sweep": "price_move_pct", "series": ["unhedged_extra_cost", "forward_saving", "option_net_saving"], "xAxisLabel": "Price Move (%)", "yAxisLabel": "Amount ($)" }
+    }
+  },
+  {
+    "topicId": "cmw9m3wa100nixj9nls8vodbk",
+    "conceptIndex": 1,
+    "spec": {
+      "kind": "scenario",
+      "title": "Hedging Choice: Pay for Insurance or Lock In for Free?",
+      "caption": "Forwards and futures lock in a price at zero upfront cost but surrender favorable moves; options cost a premium upfront yet let you participate if the market moves your way. If the hedge is highly effective and documented, a cash-flow hedge defers gains/losses in OCI instead of hitting Net Income immediately.",
+      "insight": "Management's decision is cost versus certainty: lock in free and give up upside, or pay a premium for insurance. Effective cash-flow hedge accounting deferred in OCI reduces earnings volatility compared with immediate recognition in Net Income.",
+      "params": [
+        { "name": "exposure_amount", "label": "Exposure Amount", "min": 10000, "max": 5000000, "step": 10000, "default": 1000000, "unit": "$" },
+        { "name": "adverse_move_pct", "label": "Adverse Price Move (%)", "min": -50, "max": 100, "step": 1, "default": 25, "unit": "%" },
+        { "name": "premium_pct", "label": "Option Premium (% of Exposure)", "min": 0, "max": 20, "step": 0.5, "default": 5, "unit": "%" },
+        { "name": "effectiveness_pct", "label": "Hedge Effectiveness (%)", "min": 0, "max": 100, "step": 5, "default": 95, "unit": "%" }
+      ],
+      "outputs": [
+        { "name": "option_net_cost", "label": "Option Net Cost After Payoff", "formula": "exposure_amount * premium_pct / 100 - exposure_amount * max(adverse_move_pct, 0) / 100", "precision": 0, "emphasis": true },
+        { "name": "forward_lock_saving", "label": "Forward Lock Saving vs. Spot", "formula": "exposure_amount * adverse_move_pct / 100", "precision": 0, "emphasis": true },
+        { "name": "oci_deferred", "label": "Hedge Gain Deferred in OCI", "formula": "exposure_amount * adverse_move_pct / 100 * effectiveness_pct / 100", "precision": 0 }
+      ],
+      "scenarios": [
+        { "label": "Large adverse move, effective hedge", "description": "Price rises 40%: the free forward lock saves the full move and 95% of the hedge gain is deferred in OCI, sparing Net Income the volatility.", "changes": [{ "name": "adverse_move_pct", "value": 40 }, { "name": "premium_pct", "value": 5 }, { "name": "effectiveness_pct", "value": 95 }] },
+        { "label": "Small adverse move", "description": "Price rises only 2%: the 5% option premium exceeds the payoff ex post, while the forward lock still protects the budget at no upfront cost.", "changes": [{ "name": "adverse_move_pct", "value": 2 }, { "name": "premium_pct", "value": 5 }, { "name": "effectiveness_pct", "value": 95 }] },
+        { "label": "Weakly effective hedge", "description": "At 30% effectiveness only a minority of the hedge gain qualifies for OCI deferral; the rest flows into Net Income, leaving earnings more volatile.", "changes": [{ "name": "adverse_move_pct", "value": 40 }, { "name": "premium_pct", "value": 5 }, { "name": "effectiveness_pct", "value": 30 }] }
+      ],
+      "chart": { "sweep": "adverse_move_pct", "series": ["forward_lock_saving", "oci_deferred", "option_net_cost"], "xAxisLabel": "Adverse Price Move (%)", "yAxisLabel": "Amount ($)" }
+    }
+  }
+]

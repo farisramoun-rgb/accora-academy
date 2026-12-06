@@ -1,0 +1,73 @@
+[
+  {
+    "topicId": "cmv0a1tuc000o13ikl8layc0a",
+    "conceptIndex": 9,
+    "spec": {
+      "kind": "formula",
+      "title": "IFRS vs. U.S. GAAP - Inventory Valuation Side by Side",
+      "caption": "The same inventory is measured on both frameworks: IFRS uses the lower of cost or NRV, while U.S. GAAP uses replacement cost bounded by the NRV ceiling and the NRV-less-profit floor.",
+      "insight": "Identical facts can produce different inventory balances: IFRS writes down to NRV, whereas U.S. GAAP may write down further to replacement cost when it sits below NRV.",
+      "params": [
+        { "name": "cost", "label": "Inventory Cost", "min": 1000, "max": 500000, "step": 1000, "default": 100000, "unit": "$" },
+        { "name": "nrv", "label": "Net Realizable Value", "min": 0, "max": 500000, "step": 1000, "default": 90000, "unit": "$" },
+        { "name": "replacement_cost", "label": "Replacement Cost", "min": 0, "max": 500000, "step": 1000, "default": 85000, "unit": "$" },
+        { "name": "normal_profit", "label": "Normal Profit Margin", "min": 0, "max": 100000, "step": 1000, "default": 10000, "unit": "$" }
+      ],
+      "outputs": [
+        { "name": "ifrs_carrying", "label": "IFRS Carrying Amount (Lower of Cost or NRV)", "formula": "min(cost, nrv)", "precision": 0, "emphasis": true },
+        { "name": "gaap_carrying", "label": "U.S. GAAP Carrying Amount (Lower of Cost or Market)", "formula": "min(cost, min(max(replacement_cost, nrv - normal_profit), nrv))", "precision": 0, "emphasis": true },
+        { "name": "difference", "label": "IFRS Minus U.S. GAAP Carrying Amount", "formula": "min(cost, nrv) - min(cost, min(max(replacement_cost, nrv - normal_profit), nrv))", "precision": 0 }
+      ],
+      "chart": { "sweep": "replacement_cost", "series": ["ifrs_carrying", "gaap_carrying"], "xAxisLabel": "Replacement Cost ($)", "yAxisLabel": "Reported Inventory ($)", "samples": 24 }
+    }
+  },
+  {
+    "topicId": "cmv0a1tuc000o13ikl8layc0a",
+    "conceptIndex": 10,
+    "spec": {
+      "kind": "scenario",
+      "title": "Why the CMA Tests This - The Cost of Delaying Impairment",
+      "caption": "Compare reporting the required write-down on time against deferring it. The deferral leaves assets and equity overstated by the amount of the unrecognized loss.",
+      "insight": "Delaying an impairment to protect current earnings leaves assets and equity overstated, erodes stakeholder trust, and can invite regulatory scrutiny - which is why the CMA exam stresses economic reality over convenient numbers.",
+      "params": [
+        { "name": "carrying_amount", "label": "Carrying Amount", "min": 100000, "max": 10000000, "step": 100000, "default": 1000000, "unit": "$" },
+        { "name": "recoverable_amount", "label": "Recoverable Amount", "min": 0, "max": 10000000, "step": 100000, "default": 600000, "unit": "$" },
+        { "name": "delay_periods", "label": "Reporting Periods Deferred", "min": 0, "max": 4, "step": 1, "default": 0, "unit": "periods" }
+      ],
+      "outputs": [
+        { "name": "required_write_down", "label": "Required Write-Down", "formula": "max(0, carrying_amount - recoverable_amount)", "precision": 0 },
+        { "name": "reported_overstatement", "label": "Assets/Equity Still Overstated", "formula": "max(0, carrying_amount - recoverable_amount) * min(1, max(0, delay_periods))", "precision": 0, "emphasis": true },
+        { "name": "distortion_pct", "label": "Overstatement as % of Carrying Amount", "formula": "max(0, carrying_amount - recoverable_amount) * min(1, max(0, delay_periods)) / max(1, carrying_amount) * 100", "precision": 1 }
+      ],
+      "scenarios": [
+        { "label": "Recognized on time", "description": "Management records the full write-down in the period the trigger appears. Earnings take the hit immediately, but assets and equity stay aligned with economic reality and stakeholders see a clean balance sheet.", "changes": [{ "name": "delay_periods", "value": 0 }] },
+        { "label": "Deferred one period", "description": "The write-down is pushed into next year to protect the current period. Reported assets and equity remain overstated until the loss is finally booked, and the following period absorbs a double hit.", "changes": [{ "name": "delay_periods", "value": 1 }] },
+        { "label": "Repeatedly deferred", "description": "Impairment is postponed across several reporting periods. The cumulative overstatement grows, leverage and covenant ratios look better than they are, and the eventual catch-up damages credibility with lenders and regulators.", "changes": [{ "name": "delay_periods", "value": 4 }] },
+        { "label": "Conditions improve before testing", "description": "Recoverable amount rises to near carrying amount, so little or no write-down is required. Timely testing avoids an unnecessary charge while still documenting the analysis.", "changes": [{ "name": "delay_periods", "value": 0 }, { "name": "recoverable_amount", "value": 950000 }] }
+      ],
+      "chart": { "sweep": "delay_periods", "series": ["reported_overstatement", "required_write_down"], "xAxisLabel": "Reporting Periods Deferred", "yAxisLabel": "Amount ($)", "samples": 9 }
+    }
+  },
+  {
+    "topicId": "cmv0a1tuc000o13ikl8layc0a",
+    "conceptIndex": 11,
+    "spec": {
+      "kind": "formula",
+      "title": "Real-World Implications - Equipment Replacement and Asset Carrying Amount",
+      "caption": "Compare the ROI of keeping existing equipment with the ROI of a replacement. As the old asset's carrying amount falls, its ROI rises and replacement looks less attractive.",
+      "insight": "An overstated carrying amount makes the existing asset's ROI look weak and replacement look attractive; an impairment or write-down raises old-asset ROI and can reverse that decision, so measurement and capital budgeting must be read together.",
+      "params": [
+        { "name": "old_carrying", "label": "Old Equipment Carrying Amount", "min": 10000, "max": 2000000, "step": 10000, "default": 400000, "unit": "$" },
+        { "name": "old_income", "label": "Annual Income from Old Equipment", "min": 0, "max": 500000, "step": 5000, "default": 60000, "unit": "$" },
+        { "name": "new_cost", "label": "New Equipment Cost", "min": 10000, "max": 3000000, "step": 10000, "default": 500000, "unit": "$" },
+        { "name": "new_income", "label": "Annual Income from New Equipment", "min": 0, "max": 800000, "step": 5000, "default": 110000, "unit": "$" }
+      ],
+      "outputs": [
+        { "name": "roi_old", "label": "ROI on Old Equipment", "formula": "old_income / max(1, old_carrying) * 100", "precision": 1, "emphasis": true },
+        { "name": "roi_new", "label": "ROI on New Equipment", "formula": "new_income / max(1, new_cost) * 100", "precision": 1, "emphasis": true },
+        { "name": "roi_gain", "label": "ROI Advantage of Replacement", "formula": "new_income / max(1, new_cost) * 100 - old_income / max(1, old_carrying) * 100", "precision": 1 }
+      ],
+      "chart": { "sweep": "old_carrying", "series": ["roi_old", "roi_new"], "xAxisLabel": "Old Equipment Carrying Amount ($)", "yAxisLabel": "ROI (%)" }
+    }
+  }
+]

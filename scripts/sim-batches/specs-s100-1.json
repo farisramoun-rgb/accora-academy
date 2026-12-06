@@ -1,0 +1,110 @@
+[
+  {
+    "topicId": "cmv0a1v7s001013ikgno135ta",
+    "conceptIndex": 0,
+    "spec": {
+      "kind": "formula",
+      "title": "Capitalize or Expense? The Three Criteria",
+      "caption": "Future benefit, measurable cost, life beyond one year — meet them and you capitalize; maintain capacity and you expense.",
+      "insight": "Costs extending life, raising capacity, or improving efficiency are capitalized and depreciated; repairs merely maintaining capacity are expensed now. Misclassification distorts earnings, violates matching, and invites audit adjustments.",
+      "params": [
+        { "name": "expenditure", "label": "Expenditure Amount", "min": 1000, "max": 5000000, "step": 1000, "default": 500000, "unit": "$" },
+        { "name": "salvage_value", "label": "Residual Value", "min": 0, "max": 1000000, "step": 5000, "default": 50000, "unit": "$" },
+        { "name": "useful_life_years", "label": "Added Useful Life", "min": 1, "max": 40, "step": 1, "default": 10, "unit": "years" }
+      ],
+      "outputs": [
+        { "name": "if_capitalized_yr1", "label": "Year-1 Hit if Capitalized (Depreciation)", "formula": "(expenditure - salvage_value) / useful_life_years", "precision": 0, "emphasis": true },
+        { "name": "if_expensed_yr1", "label": "Year-1 Hit if Expensed", "formula": "expenditure", "precision": 0, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Major overhaul", "description": "$500k extends life 10 years: capitalize, $45k hit in year 1.", "changes": [{ "name": "expenditure", "value": 500000 }, { "name": "useful_life_years", "value": 10 }] },
+        { "label": "Routine repair", "description": "$30k maintenance that only restores capacity: expensed in full now.", "changes": [{ "name": "expenditure", "value": 30000 }] },
+        { "label": "Capacity upgrade", "description": "$800k raising output with 15-year life: $50k/yr depreciation.", "changes": [{ "name": "expenditure", "value": 800000 }, { "name": "useful_life_years", "value": 15 }] }
+      ],
+      "chart": { "sweep": "useful_life_years", "series": ["if_capitalized_yr1"], "xAxisLabel": "Added Useful Life (years)", "yAxisLabel": "Annual Depreciation ($)", "samples": 40 }
+    }
+  },
+  {
+    "topicId": "cmv0a1v7s001013ikgno135ta",
+    "conceptIndex": 1,
+    "spec": {
+      "kind": "formula",
+      "title": "Match the Method to Benefit Consumption",
+      "caption": "Mileage-driven truck: units-of-production. Stable building: straight-line. Fast-obsolescing server: accelerated.",
+      "insight": "Depreciation allocates cost minus residual over life — it does not measure market value or replacement cost. Match method to how benefits are consumed. Depreciation is non-cash: it cuts net income but adds back to operating cash flow. Partial-year and method-switch questions are exam favorites.",
+      "params": [
+        { "name": "cost", "label": "Asset Cost", "min": 1000, "max": 5000000, "step": 1000, "default": 120000, "unit": "$" },
+        { "name": "salvage", "label": "Residual Value", "min": 0, "max": 1000000, "step": 1000, "default": 20000, "unit": "$" },
+        { "name": "life_years", "label": "Useful Life", "min": 1, "max": 40, "step": 1, "default": 5, "unit": "years" },
+        { "name": "total_units", "label": "Total Lifetime Units (miles)", "min": 1000, "max": 10000000, "step": 1000, "default": 100000, "unit": "miles" },
+        { "name": "units_this_year", "label": "Units This Year", "min": 0, "max": 1000000, "step": 100, "default": 25000, "unit": "miles" }
+      ],
+      "outputs": [
+        { "name": "straight_line", "label": "Straight-Line / Year", "formula": "(cost - salvage) / life_years", "precision": 0 },
+        { "name": "units_of_production", "label": "Units-of-Production (This Year)", "formula": "(cost - salvage) / max(1, total_units) * units_this_year", "precision": 0, "emphasis": true },
+        { "name": "ddb_year1", "label": "Double-Declining Year 1", "formula": "min(cost * 2 / life_years, cost - salvage)", "precision": 0, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Delivery truck", "description": "Wear follows mileage: 25,000 of 100,000 miles → $25k UOP vs $20k SL.", "changes": [{ "name": "cost", "value": 120000 }, { "name": "salvage", "value": 20000 }, { "name": "life_years", "value": 5 }, { "name": "units_this_year", "value": 25000 }] },
+        { "label": "Factory building", "description": "30-year stable capacity: straight-line chosen, $3,333/yr on $120k.", "changes": [{ "name": "life_years", "value": 30 }, { "name": "units_this_year", "value": 3333 }] },
+        { "label": "Server hardware", "description": "Value evaporates fast: DDB year 1 hits $48k on the same bases.", "changes": [{ "name": "life_years", "value": 5 }] }
+      ],
+      "chart": { "sweep": "life_years", "series": ["straight_line", "ddb_year1"], "xAxisLabel": "Useful Life (years)", "yAxisLabel": "Annual Depreciation ($)", "samples": 40 }
+    }
+  },
+  {
+    "topicId": "cmv0a1v7s001013ikgno135ta",
+    "conceptIndex": 2,
+    "spec": {
+      "kind": "formula",
+      "title": "Depletion Base and Patent Amortization",
+      "caption": "Mines deplete by extraction (base includes restoration); finite patents amortize straight at $50k/yr here.",
+      "insight": "Depletion base = acquisition + exploration/development + estimated restoration − salvage: ($10M + $4M... modeled here as $12M land+development) + $1M restoration = $13M, $26/ton over 500,000 tons. Finite intangibles amortize (usually SL); residual reassessment and finite-vs-indefinite classification are tested. IFRS allows pattern changes; GAAP is stricter.",
+      "params": [
+        { "name": "land_and_development", "label": "Land + Development Costs", "min": 100000, "max": 100000000, "step": 100000, "default": 12000000, "unit": "$" },
+        { "name": "restoration_costs", "label": "Estimated Restoration Costs", "min": 0, "max": 50000000, "step": 100000, "default": 1000000, "unit": "$" },
+        { "name": "total_units", "label": "Total Resource Units", "min": 1000, "max": 100000000, "step": 1000, "default": 500000, "unit": "tons" },
+        { "name": "units_extracted", "label": "Units Extracted This Period", "min": 0, "max": 10000000, "step": 1000, "default": 50000, "unit": "tons" },
+        { "name": "patent_cost", "label": "Patent Cost", "min": 10000, "max": 10000000, "step": 10000, "default": 500000, "unit": "$" },
+        { "name": "patent_life", "label": "Patent Legal Life", "min": 1, "max": 40, "step": 1, "default": 10, "unit": "years" }
+      ],
+      "outputs": [
+        { "name": "depletion_base", "label": "Depletion Base", "formula": "land_and_development + restoration_costs", "precision": 0, "emphasis": true },
+        { "name": "depletion_expense", "label": "Depletion Expense This Period", "formula": "(land_and_development + restoration_costs) / max(1, total_units) * units_extracted", "precision": 0, "emphasis": true },
+        { "name": "amortization_expense", "label": "Patent Amortization / Year", "formula": "patent_cost / patent_life", "precision": 0 }
+      ],
+      "scenarios": [
+        { "label": "Textbook mine", "description": "$13M base over 500k tons at $26; 50k tons extracted = $1.3M expense.", "changes": [{ "name": "land_and_development", "value": 12000000 }, { "name": "restoration_costs", "value": 1000000 }, { "name": "units_extracted", "value": 50000 }] },
+        { "label": "High extraction year", "description": "120,000 tons out: depletion expense jumps to $3.12M.", "changes": [{ "name": "units_extracted", "value": 120000 }] },
+        { "label": "Shorter patent life", "description": "5-year patent: amortization doubles to $100k/yr.", "changes": [{ "name": "patent_life", "value": 5 }] }
+      ],
+      "chart": { "sweep": "units_extracted", "series": ["depletion_expense"], "xAxisLabel": "Units Extracted (tons)", "yAxisLabel": "Depletion Expense ($)", "samples": 40 }
+    }
+  },
+  {
+    "topicId": "cmv0a1v7s001013ikgno135ta",
+    "conceptIndex": 3,
+    "spec": {
+      "kind": "formula",
+      "title": "Disposal: Proceeds Minus Carrying Amount",
+      "caption": "Gain/loss = proceeds − (cost − accumulated depreciation). Forget the partial year and the answer flips.",
+      "insight": "Derecognize on sale, retirement, exchange, or impairment. Gains/losses hit income (typically ordinary). Traps: forgetting to remove accumulated depreciation, misclassifying, ignoring partial-year depreciation in the sale year, and trade-in commercial-substance rules.",
+      "params": [
+        { "name": "cost", "label": "Original Cost", "min": 1000, "max": 10000000, "step": 1000, "default": 100000, "unit": "$" },
+        { "name": "accumulated_depreciation", "label": "Accumulated Depreciation", "min": 0, "max": 10000000, "step": 1000, "default": 70000, "unit": "$" },
+        { "name": "proceeds", "label": "Sale Proceeds", "min": 0, "max": 10000000, "step": 1000, "default": 35000, "unit": "$" },
+        { "name": "partial_year_depr", "label": "Partial-Year Depreciation (Sale Year)", "min": 0, "max": 1000000, "step": 500, "default": 0, "unit": "$" }
+      ],
+      "outputs": [
+        { "name": "carrying_amount", "label": "Carrying Amount at Disposal", "formula": "cost - accumulated_depreciation - partial_year_depr", "precision": 0, "emphasis": true },
+        { "name": "gain_loss", "label": "Gain / (Loss) on Disposal", "formula": "proceeds - (cost - accumulated_depreciation - partial_year_depr)", "precision": 0, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Textbook gain", "description": "$100k cost, $70k accumulated, sold $35k: +$5k gain.", "changes": [{ "name": "cost", "value": 100000 }, { "name": "accumulated_depreciation", "value": 70000 }, { "name": "proceeds", "value": 35000 }, { "name": "partial_year_depr", "value": 0 }] },
+        { "label": "Sold at a loss", "description": "$25k proceeds against $30k carrying: -$5k loss.", "changes": [{ "name": "proceeds", "value": 25000 }] },
+        { "label": "Partial-year trap", "description": "Add $5k sale-year depreciation: carrying $25k, gain becomes +$10k.", "changes": [{ "name": "proceeds", "value": 35000 }, { "name": "partial_year_depr", "value": 5000 }] }
+      ],
+      "chart": { "sweep": "proceeds", "series": ["gain_loss"], "xAxisLabel": "Sale Proceeds ($)", "yAxisLabel": "Gain / (Loss) ($)", "samples": 40 }
+    }
+  }
+]

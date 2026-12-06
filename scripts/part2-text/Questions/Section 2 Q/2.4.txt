@@ -1,0 +1,211 @@
+﻿Topic 2.4: Risk and Return — 100 MCQs
+Section 1: Core Risk and Return Concepts
+Q1. In finance, “risk” is best defined as:A) The possibility of earning a high returnB) The variability or uncertainty of actual returns from expected returnsC) The guaranteed loss on an investmentD) The interest rate on debt
+Answer: BExplanation: Risk is the uncertainty or variability of returns around the expected return.
+Q2. Which of the following best describes “return”?A) The cost of capitalB) The compensation investors require for giving up money todayC) The amount of debt used by a companyD) The standard deviation of cash flows
+Answer: BExplanation: Return compensates investors for time value of money and risk.
+Q3. Which investment would generally require the highest expected return?A) Treasury billB) Investment-grade corporate bondC) Common stock of a risky startupD) Bank savings account
+Answer: CExplanation: Higher risk requires higher expected return.
+Q4. The risk-return tradeoff states that:A) Higher risk generally requires higher expected returnB) Higher risk always guarantees higher actual returnC) Lower risk always produces higher returnD) Risk is irrelevant to investors
+Answer: AExplanation: Investors demand compensation for bearing additional risk.
+Q5. A risk-averse investor will prefer:A) Higher risk for the same returnB) Lower return for the same riskC) Higher return for the same riskD) Investments with no expected return
+Answer: CExplanation: Risk-averse investors prefer more return for the same risk or less risk for the same return.
+Q6. The expected return of an investment is:A) The highest possible returnB) The weighted average of possible returnsC) The guaranteed returnD) The standard deviation of returns
+Answer: BExplanation: Expected return is calculated using probabilities as weights.
+Q7. If an investment has a 40% chance of returning 10% and a 60% chance of returning 20%, its expected return is:A) 10%B) 14%C) 16%D) 20%
+Answer: CExplanation: Expected return = 0.40(10%) + 0.60(20%) = 4% + 12% = 16%.
+Q8. Which measure captures total risk of a single asset?A) BetaB) Standard deviationC) Risk-free rateD) Market risk premium
+Answer: BExplanation: Standard deviation measures total variability of returns.
+Q9. Standard deviation measures:A) Expected return onlyB) Variability around the expected returnC) Systematic risk onlyD) Tax risk only
+Answer: BExplanation: Standard deviation measures how spread out returns are from the expected return.
+Q10. Variance is:A) The square root of standard deviationB) The square of standard deviationC) Equal to expected returnD) Equal to beta
+Answer: BExplanation: Standard deviation is the square root of variance.
+Section 2: Standard Deviation, Variance, and Coefficient of Variation
+Q11. If an investment has a standard deviation of 12%, its variance is:A) 1.44%B) 12%C) 144%D) 0.12%
+Answer: AExplanation: Variance = 0.12² = 0.0144 = 1.44%.
+Q12. Which project is riskier in absolute terms?Project A: SD = 10%Project B: SD = 18%A) Project AB) Project BC) Both equalD) Cannot determine
+Answer: BExplanation: Higher standard deviation means greater total risk.
+Q13. The coefficient of variation is calculated as:A) Expected return / Standard deviationB) Standard deviation / Expected returnC) Beta / Expected returnD) Risk-free rate / Beta
+Answer: BExplanation: CV = Standard deviation ÷ Expected return.
+Q14. The coefficient of variation measures:A) Total returnB) Risk per unit of returnC) Market risk onlyD) Diversification benefit
+Answer: BExplanation: CV standardizes risk relative to expected return.
+Q15. Project A has expected return of 10% and SD of 5%. Project B has expected return of 20% and SD of 8%. Which has the lower relative risk?A) Project AB) Project BC) Both equalD) Cannot determine
+Answer: BExplanation: CV A = 5/10 = 0.50. CV B = 8/20 = 0.40. Lower CV means lower risk per unit of return.
+Q16. When comparing investments of different sizes or expected returns, the best relative risk measure is:A) VarianceB) Standard deviationC) Coefficient of variationD) Risk-free rate
+Answer: CExplanation: CV compares risk per unit of expected return.
+Q17. An investment has expected return of $100,000 and standard deviation of $25,000. Its coefficient of variation is:A) 0.25B) 0.40C) 2.50D) 4.00
+Answer: AExplanation: CV = $25,000 / $100,000 = 0.25.
+Q18. A lower coefficient of variation indicates:A) More risk per unit of returnB) Less risk per unit of returnC) Higher betaD) Higher unsystematic risk
+Answer: BExplanation: Lower CV is preferable when comparing relative risk.
+Q19. Which investment is preferable for a risk-averse investor if expected returns are equal?A) Higher standard deviationB) Lower standard deviationC) Higher varianceD) Higher beta always
+Answer: BExplanation: If returns are equal, lower risk is preferred.
+Q20. Which investment is preferable if standard deviations are equal?A) Lower expected returnB) Higher expected returnC) Lower liquidityD) Higher tax burden
+Answer: BExplanation: If risk is equal, investors prefer higher return.
+Section 3: Portfolio Expected Return and Portfolio Risk
+Q21. Portfolio expected return is calculated as:A) Simple average of asset returns onlyB) Weighted average of individual asset expected returnsC) Highest asset returnD) Lowest asset return
+Answer: BExplanation: Portfolio expected return uses portfolio weights.
+Q22. A portfolio has 30% in Stock A returning 8% and 70% in Stock B returning 12%. Expected portfolio return is:A) 8.0%B) 10.0%C) 10.8%D) 12.0%
+Answer: CExplanation: Return = 0.30(8%) + 0.70(12%) = 2.4% + 8.4% = 10.8%.
+Q23. Portfolio risk is generally:A) Always equal to the weighted average of individual standard deviationsB) Usually less than the weighted average of individual standard deviations due to diversificationC) Always greater than individual asset riskD) Equal to beta
+Answer: BExplanation: Diversification reduces portfolio risk when assets are not perfectly positively correlated.
+Q24. The diversification benefit depends heavily on:A) Tax ratesB) Correlation among asset returnsC) Dividend payout ratioD) Par value of stock
+Answer: BExplanation: Lower correlation creates stronger diversification benefits.
+Q25. Perfect positive correlation is represented by:A) -1.0B) 0C) +0.5D) +1.0
+Answer: DExplanation: +1.0 means two assets move exactly together.
+Q26. Perfect negative correlation is represented by:A) -1.0B) 0C) +0.5D) +1.0
+Answer: AExplanation: -1.0 means assets move exactly opposite each other.
+Q27. If two securities have a correlation of +1.0, diversification benefits are:A) MaximumB) NoneC) NegativeD) Infinite
+Answer: BExplanation: Perfectly positive correlation means no risk reduction from diversification.
+Q28. The greatest diversification benefit occurs when correlation is:A) +1.0B) +0.8C) 0D) -1.0
+Answer: DExplanation: Perfect negative correlation provides maximum diversification benefit.
+Q29. If two assets have correlation less than +1.0, portfolio risk will be:A) Equal to weighted average standard deviationB) Less than weighted average standard deviationC) Always zeroD) Always higher than individual risks
+Answer: BExplanation: Any correlation below +1.0 creates some diversification benefit.
+Q30. Correlation measures:A) The expected return of an assetB) The degree to which asset returns move togetherC) The market risk premiumD) The risk-free rate
+Answer: BExplanation: Correlation shows co-movement between asset returns.
+Section 4: Systematic and Unsystematic Risk
+Q31. Systematic risk is also called:A) Diversifiable riskB) Company-specific riskC) Market riskD) Unique risk
+Answer: CExplanation: Systematic risk affects the overall market.
+Q32. Which of the following is an example of systematic risk?A) A factory fire at one companyB) A CEO resignationC) Inflation shockD) Product recall by one firm
+Answer: CExplanation: Inflation affects the broad market and cannot be diversified away.
+Q33. Unsystematic risk is also called:A) Market riskB) Non-diversifiable riskC) Company-specific riskD) Interest rate risk
+Answer: CExplanation: Unsystematic risk is unique to a company or industry.
+Q34. Which is an example of unsystematic risk?A) Global recessionB) Interest rate increaseC) Lawsuit against one companyD) Economy-wide inflation
+Answer: CExplanation: A lawsuit against one company is firm-specific and diversifiable.
+Q35. Diversification primarily eliminates:A) Systematic riskB) Market riskC) Unsystematic riskD) Inflation risk
+Answer: CExplanation: Holding many securities reduces company-specific risk.
+Q36. Diversification cannot eliminate:A) Product recall riskB) Firm-specific management riskC) Systematic riskD) Supplier-specific risk
+Answer: CExplanation: Market-wide risks remain even in diversified portfolios.
+Q37. A fully diversified investor should be rewarded only for bearing:A) Total riskB) Unsystematic riskC) Systematic riskD) Accounting risk
+Answer: CExplanation: Investors can diversify away unsystematic risk, so markets compensate only systematic risk.
+Q38. Which measure captures systematic risk?A) Standard deviationB) VarianceC) BetaD) Coefficient of variation
+Answer: CExplanation: Beta measures sensitivity to market movements.
+Q39. Which measure captures total risk?A) BetaB) Standard deviationC) Risk-free rateD) Market risk premium
+Answer: BExplanation: Standard deviation includes both systematic and unsystematic risk.
+Q40. A well-diversified portfolio still has risk because:A) Diversification increases unsystematic riskB) Systematic risk remainsC) Beta becomes zeroD) Expected return becomes negative
+Answer: BExplanation: Market-wide risks cannot be eliminated by diversification.
+Section 5: Beta and Market Risk
+Q41. Beta measures:A) Total riskB) Firm-specific riskC) Sensitivity of an asset’s return to market movementsD) Liquidity risk only
+Answer: CExplanation: Beta measures systematic risk relative to the market.
+Q42. The market portfolio has a beta of:A) 0B) 0.5C) 1.0D) 2.0
+Answer: CExplanation: By definition, market beta equals 1.0.
+Q43. A stock with beta of 1.5 is:A) Less volatile than the marketB) More sensitive to market movements than the marketC) Risk-freeD) Unrelated to market returns
+Answer: BExplanation: Beta above 1 means greater systematic risk than the market.
+Q44. A stock with beta of 0.7 is expected to:A) Move more than the marketB) Move less than the marketC) Have no riskD) Have no expected return
+Answer: BExplanation: Beta below 1 means lower market sensitivity.
+Q45. If the market rises by 10%, a stock with beta 1.2 is expected to rise by approximately:A) 8%B) 10%C) 12%D) 20%
+Answer: CExplanation: Expected movement = 1.2 × 10% = 12%.
+Q46. If the market falls by 8%, a stock with beta 0.5 is expected to fall by approximately:A) 2%B) 4%C) 8%D) 16%
+Answer: BExplanation: Expected movement = 0.5 × 8% = 4%.
+Q47. A beta of zero means:A) The asset has no total riskB) The asset has no systematic riskC) The asset has infinite riskD) The asset moves twice the market
+Answer: BExplanation: Beta zero means no sensitivity to market movements, though other risks may exist.
+Q48. A negative beta means:A) The asset moves opposite the marketB) The asset has no riskC) The asset always loses moneyD) The asset has no expected return
+Answer: AExplanation: Negative beta assets tend to move inversely with the market.
+Q49. Portfolio beta is calculated as:A) Simple average betaB) Weighted average of individual asset betasC) Highest beta in the portfolioD) Lowest beta in the portfolio
+Answer: BExplanation: Portfolio beta uses asset weights.
+Q50. A portfolio has 40% in beta 1.2 stock and 60% in beta 0.8 stock. Portfolio beta is:A) 0.80B) 0.96C) 1.00D) 1.20
+Answer: BExplanation: Beta = 0.40(1.2) + 0.60(0.8) = 0.48 + 0.48 = 0.96.
+Section 6: CAPM
+Q51. CAPM stands for:A) Corporate Accounting Pricing ModelB) Capital Asset Pricing ModelC) Current Asset Profit ModelD) Capital Allocation Portfolio Method
+Answer: BExplanation: CAPM estimates required return based on systematic risk.
+Q52. The CAPM formula is:A) Required return = Risk-free rate + Beta × Market risk premiumB) Required return = Beta + Risk-free rateC) Required return = Market return - Risk-free rateD) Required return = Dividend / Price
+Answer: AExplanation: CAPM: Re = Rf + β(Rm − Rf).
+Q53. In CAPM, the market risk premium equals:A) Rf − RmB) Rm − RfC) Beta × RfD) Rm + Rf
+Answer: BExplanation: Market risk premium = expected market return minus risk-free rate.
+Q54. If Rf = 3%, Rm = 10%, and beta = 1.0, required return is:A) 3%B) 7%C) 10%D) 13%
+Answer: CExplanation: Required return = 3% + 1(10% − 3%) = 10%.
+Q55. If Rf = 4%, Rm = 12%, and beta = 1.5, required return is:A) 8%B) 12%C) 16%D) 18%
+Answer: CExplanation: Required return = 4% + 1.5(8%) = 16%.
+Q56. If Rf = 2%, market risk premium = 6%, and beta = 0.8, required return is:A) 4.8%B) 6.0%C) 6.8%D) 8.0%
+Answer: CExplanation: Required return = 2% + 0.8(6%) = 6.8%.
+Q57. In CAPM, investors are compensated for:A) Total riskB) Unsystematic riskC) Systematic riskD) Accounting risk
+Answer: CExplanation: CAPM assumes unsystematic risk is diversified away.
+Q58. If beta increases while Rf and market risk premium remain constant, required return:A) DecreasesB) IncreasesC) Remains unchangedD) Becomes zero
+Answer: BExplanation: Higher beta means higher systematic risk and higher required return.
+Q59. If the risk-free rate increases while beta and market risk premium remain constant, required return:A) IncreasesB) DecreasesC) Remains unchangedD) Becomes negative
+Answer: AExplanation: Rf is directly added in CAPM.
+Q60. If the market risk premium increases while beta is positive, required return:A) DecreasesB) IncreasesC) Remains unchangedD) Equals beta
+Answer: BExplanation: Higher market risk premium increases compensation required for systematic risk.
+Section 7: Security Market Line and Alpha
+Q61. The Security Market Line, or SML, plots required return against:A) Standard deviationB) BetaC) Earnings per shareD) Dividend yield
+Answer: BExplanation: SML shows CAPM-required return for each beta level.
+Q62. The y-intercept of the SML is:A) Market returnB) BetaC) Risk-free rateD) Standard deviation
+Answer: CExplanation: At beta = 0, required return equals the risk-free rate.
+Q63. The slope of the SML is:A) Risk-free rateB) Market risk premiumC) BetaD) Inflation rate only
+Answer: BExplanation: SML slope = Rm − Rf.
+Q64. A security plotting above the SML is:A) OvervaluedB) UndervaluedC) Fairly valuedD) Risk-free
+Answer: BExplanation: Above the SML means actual/expected return exceeds required return; the security is undervalued.
+Q65. A security plotting below the SML is:A) UndervaluedB) OvervaluedC) Fairly pricedD) Risk-free
+Answer: BExplanation: Below the SML means expected return is too low for its risk.
+Q66. If expected return equals CAPM required return, the security is:A) OvervaluedB) UndervaluedC) Fairly valuedD) Arbitrage-free only if beta is zero
+Answer: CExplanation: Fair value means expected return equals required return.
+Q67. Alpha is calculated as:A) Actual/expected return − CAPM required returnB) Beta − market returnC) Risk-free rate − required returnD) Standard deviation ÷ return
+Answer: AExplanation: Alpha measures excess return after adjusting for systematic risk.
+Q68. Positive alpha indicates:A) Overpriced assetB) Underpriced asset or superior risk-adjusted returnC) Zero riskD) Lower than required return
+Answer: BExplanation: Positive alpha means return exceeds CAPM-required return.
+Q69. Negative alpha indicates:A) Underpriced assetB) Overpriced asset or poor risk-adjusted returnC) No riskD) Beta is zero
+Answer: BExplanation: Negative alpha means the asset underperforms relative to its risk.
+Q70. A stock has expected return of 14%. CAPM required return is 11%. Alpha is:A) -3%B) 0%C) 3%D) 25%
+Answer: CExplanation: Alpha = 14% − 11% = +3%.
+Section 8: Capital Market Line, Efficient Frontier, and Diversification
+Q71. The efficient frontier represents portfolios that:A) Have the lowest return for a given riskB) Offer the highest expected return for a given level of riskC) Are always risk-freeD) Contain only bonds
+Answer: BExplanation: Efficient portfolios maximize return for a given risk or minimize risk for a given return.
+Q72. A portfolio is inefficient if:A) Another portfolio offers higher return for the same riskB) It contains multiple assetsC) It includes bondsD) Its beta equals 1
+Answer: AExplanation: Inefficient portfolios are dominated by better risk-return combinations.
+Q73. The Capital Market Line, or CML, plots expected return against:A) BetaB) Standard deviationC) Book valueD) Dividend payout
+Answer: BExplanation: CML uses total risk, measured by standard deviation.
+Q74. The SML uses beta, while the CML uses:A) AlphaB) Standard deviationC) Dividend yieldD) EPS growth
+Answer: BExplanation: SML = systematic risk. CML = total portfolio risk.
+Q75. The market portfolio is:A) A portfolio of only Treasury billsB) A fully diversified portfolio containing all risky assets in market-value proportionsC) A portfolio of one stockD) A portfolio with beta zero
+Answer: BExplanation: The market portfolio represents all risky assets held in proportion to market value.
+Q76. Combining a risk-free asset with the market portfolio creates portfolios on the:A) Security Market LineB) Capital Market LineC) Yield curveD) Payback line
+Answer: BExplanation: The CML shows combinations of risk-free asset and market portfolio.
+Q77. A conservative investor on the CML would likely:A) Borrow to invest more than 100% in the market portfolioB) Invest partly in the risk-free asset and partly in the market portfolioC) Invest only in the highest beta stockD) Avoid diversification
+Answer: BExplanation: Conservative investors combine the risk-free asset with the market portfolio to reduce total risk.
+Q78. An aggressive investor on the CML may:A) Lend at the risk-free rate onlyB) Borrow at the risk-free rate to invest more than 100% in the market portfolioC) Hold only Treasury billsD) Eliminate all systematic risk
+Answer: BExplanation: Borrowing to leverage the market portfolio increases expected return and risk.
+Q79. The main benefit of diversification is:A) Eliminating all riskB) Reducing unsystematic riskC) Increasing taxesD) Guaranteeing higher returns
+Answer: BExplanation: Diversification reduces firm-specific risk but not market risk.
+Q80. As the number of securities in a portfolio increases, unsystematic risk generally:A) IncreasesB) DecreasesC) Remains unchangedD) Becomes systematic risk
+Answer: BExplanation: More securities reduce company-specific risk.
+Section 9: Risk-Adjusted Discount Rates and Corporate Decisions
+Q81. A project riskier than the firm’s average operations should be discounted at:A) The risk-free rateB) A rate lower than WACCC) A rate higher than WACCD) Zero percent
+Answer: CExplanation: Higher project risk requires a higher hurdle rate.
+Q82. A project less risky than the firm’s average operations should be discounted at:A) A rate lower than company WACCB) A rate higher than company WACCC) The highest possible rateD) The market return only
+Answer: AExplanation: Lower risk projects deserve a lower risk-adjusted discount rate.
+Q83. Using the firm-wide WACC for all projects can cause:A) Acceptance of too many low-risk projectsB) Rejection of too many high-risk projects onlyC) Acceptance of risky projects and rejection of safe projects incorrectlyD) No decision errors
+Answer: CExplanation: Firm-wide WACC misprices projects whose risk differs from the company average.
+Q84. If a company’s WACC is 9%, but a project’s CAPM-based required return is 13%, the project should be evaluated using:A) 9%B) 11% averageC) 13%D) 0%
+Answer: CExplanation: Use the project-specific risk-adjusted required return.
+Q85. Which risk matters most when setting a project discount rate for diversified shareholders?A) Stand-alone total riskB) Systematic riskC) Accounting riskD) Sunk cost risk
+Answer: BExplanation: Diversified shareholders price systematic risk.
+Q86. A firm entering a completely new industry should estimate project beta by:A) Using the firm’s current beta automaticallyB) Looking at comparable companies in that industryC) Using zero betaD) Using the risk-free rate
+Answer: BExplanation: Pure-play comparables help estimate risk for new lines of business.
+Q87. The pure-play method estimates project risk by using:A) The beta of the company’s existing operationsB) Betas of firms operating primarily in the project’s industryC) Treasury bond yields onlyD) Historical EPS growth
+Answer: BExplanation: Comparable firms provide beta estimates for project-specific risk.
+Q88. A risky project with IRR of 11% and risk-adjusted required return of 14% should be:A) AcceptedB) RejectedC) Accepted if accounting profit is positiveD) Accepted if payback is short
+Answer: BExplanation: IRR below required return means the project destroys value.
+Q89. A low-risk project with IRR of 8% and risk-adjusted required return of 6% should be:A) AcceptedB) RejectedC) IgnoredD) Accepted only if beta is above 1
+Answer: AExplanation: IRR exceeds required return, so the project adds value.
+Q90. The main purpose of risk-adjusted discount rates is to:A) Eliminate project riskB) Match required return to the risk of cash flowsC) Maximize accounting incomeD) Avoid using NPV
+Answer: BExplanation: Risk-adjusted rates ensure cash flows are discounted appropriately.
+Section 10: Exam Traps and Integrated Scenarios
+Q91. A manager chooses a project because it has the highest expected return, ignoring risk. What is the flaw?A) Expected return is irrelevantB) Risk-adjusted return must be consideredC) High return guarantees wealth creationD) Beta cannot be calculated
+Answer: BExplanation: Return alone is insufficient; risk must be incorporated.
+Q92. A stock has a high standard deviation but low beta. For a diversified investor, the most relevant risk measure is:A) Standard deviationB) BetaC) VarianceD) Coefficient of variation only
+Answer: BExplanation: Diversified investors focus on systematic risk, measured by beta.
+Q93. A non-diversified investor holding only one stock should care about:A) Beta onlyB) Total risk, including unsystematic riskC) Risk-free rate onlyD) Market risk premium only
+Answer: BExplanation: If not diversified, the investor bears both systematic and unsystematic risk.
+Q94. Which statement is correct?A) Diversification eliminates systematic riskB) Diversification eliminates unsystematic riskC) Beta measures total riskD) Standard deviation measures only market risk
+Answer: BExplanation: Diversification reduces firm-specific risk.
+Q95. If a stock’s expected return is 9% and CAPM required return is 12%, the stock is:A) UndervaluedB) OvervaluedC) Fairly valuedD) Risk-free
+Answer: BExplanation: Expected return is too low for the risk; price is too high.
+Q96. If a stock’s expected return is 15% and CAPM required return is 11%, the stock is:A) OvervaluedB) UndervaluedC) Fairly valuedD) Riskless
+Answer: BExplanation: Expected return exceeds required return, suggesting undervaluation.
+Q97. A company evaluates a risky expansion using its low corporate WACC. What is the likely result?A) NPV is understatedB) NPV is overstatedC) Risk is fully capturedD) The project is automatically rejected
+Answer: BExplanation: Using too low a discount rate overstates PV and NPV.
+Q98. A project has stable government-backed cash flows, but the company applies its high corporate WACC. What is the likely result?A) NPV is overstatedB) NPV is understatedC) Risk is ignoredD) Return becomes zero
+Answer: BExplanation: Using too high a discount rate understates PV and may wrongly reject a safe project.
+Q99. Which pairing is correct?A) Standard deviation = systematic risk; beta = total riskB) Beta = systematic risk; standard deviation = total riskC) Beta = unsystematic risk; CV = market riskD) Variance = expected return; beta = inflation
+Answer: BExplanation: Beta measures systematic risk; standard deviation measures total risk.
+Q100. The ultimate managerial purpose of risk and return analysis is to:A) Maximize accounting net incomeB) Select investments that create value after adjusting for riskC) Avoid all risky investmentsD) Use the same discount rate for every project
+Answer: BExplanation: Financial managers should accept investments that generate returns exceeding risk-adjusted required returns.

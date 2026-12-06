@@ -1,0 +1,162 @@
+[
+  {
+    "topicId": "cmv0a28yk004g13ik88okmmg1",
+    "conceptIndex": 0,
+    "spec": {
+      "kind": "formula",
+      "title": "MOH's Dual Nature: Split Before You Budget",
+      "caption": "Variable overhead flexes with volume; fixed overhead holds steady — the split drives flexible budgets and leverage.",
+      "insight": "Unlike materials and labor, MOH is a mixed pool. Bifurcating variable (volume-driven) from fixed (constant in the relevant range) is essential for flexible budgeting, variance analysis, and understanding operating leverage.",
+      "params": [
+        { "name": "fixed_moh", "label": "Total Fixed MOH", "min": 10000, "max": 50000000, "step": 10000, "default": 500000, "unit": "$" },
+        { "name": "variable_rate", "label": "Variable MOH Rate", "min": 0.5, "max": 200, "step": 0.5, "default": 12, "unit": "$/DLH" },
+        { "name": "budget_dlh", "label": "Budgeted Direct Labor Hours", "min": 1000, "max": 500000, "step": 500, "default": 40000, "unit": "DLH" }
+      ],
+      "outputs": [
+        { "name": "variable_at_budget", "label": "Variable MOH at Budget", "formula": "variable_rate * budget_dlh", "precision": 0 },
+        { "name": "total_at_budget", "label": "Total MOH at Budget", "formula": "fixed_moh + variable_rate * budget_dlh", "precision": 0, "emphasis": true },
+        { "name": "fixed_per_dlh", "label": "Fixed MOH per DLH", "formula": "fixed_moh / max(1, budget_dlh)", "precision": 2, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Budget volume", "description": "40,000 DLH: $480k variable + $500k fixed = $980k total.", "changes": [{ "name": "budget_dlh", "value": 40000 }] },
+        { "label": "Volume drop", "description": "25,000 DLH: variable flexes down, fixed stands — total falls less than proportionally.", "changes": [{ "name": "budget_dlh", "value": 25000 }] },
+        { "label": "Volume surge", "description": "60,000 DLH: variable dominates; fixed per hour dilutes to $8.33.", "changes": [{ "name": "budget_dlh", "value": 60000 }] }
+      ],
+      "chart": { "sweep": "budget_dlh", "series": ["total_at_budget", "variable_at_budget"], "xAxisLabel": "Budgeted DLH", "yAxisLabel": "MOH ($)", "samples": 40 }
+    }
+  },
+  {
+    "topicId": "cmv0a28yk004g13ik88okmmg1",
+    "conceptIndex": 1,
+    "spec": {
+      "kind": "formula",
+      "title": "Variable MOH: Activity x Standard Rate (Flex It)",
+      "caption": "10,000 MH x $5 = $50,000 budgeted; at 8,000 MH the flexed budget is $40,000 — pick the right driver.",
+      "insight": "Variable MOH moves in direct proportion to its driver (DLH, MH, or units — match the base to the labor/production budgets; machine hours beat labor hours in automated plants). Budget = budgeted activity from the Production Budget x standard rate.",
+      "params": [
+        { "name": "budget_mh", "label": "Budgeted Machine Hours", "min": 100, "max": 1000000, "step": 100, "default": 10000, "unit": "MH" },
+        { "name": "var_rate_mh", "label": "Standard Variable Rate", "min": 0.5, "max": 200, "step": 0.25, "default": 5, "unit": "$/MH", "description": "Indirect materials, power, etc." },
+        { "name": "flex_mh", "label": "Actual / Flexed Activity", "min": 100, "max": 1000000, "step": 100, "default": 8000, "unit": "MH" }
+      ],
+      "outputs": [
+        { "name": "budgeted_vmoh", "label": "Budgeted Variable MOH", "formula": "budget_mh * var_rate_mh", "precision": 0, "emphasis": true },
+        { "name": "flexed_vmoh", "label": "Flexed Variable MOH (at Actual Activity)", "formula": "flex_mh * var_rate_mh", "precision": 0, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Textbook case", "description": "10,000 MH at $5 = $50,000 budgeted variable MOH.", "changes": [{ "name": "budget_mh", "value": 10000 }, { "name": "var_rate_mh", "value": 5 }] },
+        { "label": "Production drop", "description": "Activity falls to 8,000 MH: flexed budget drops to $40,000 automatically.", "changes": [{ "name": "flex_mh", "value": 8000 }] },
+        { "label": "Rate increase", "description": "Power-cost inflation lifts the rate to $6.50/MH: budget becomes $65,000.", "changes": [{ "name": "var_rate_mh", "value": 6.5 }] }
+      ],
+      "chart": { "sweep": "budget_mh", "series": ["budgeted_vmoh"], "xAxisLabel": "Budgeted Machine Hours", "yAxisLabel": "Variable MOH ($)", "samples": 40 }
+    }
+  },
+  {
+    "topicId": "cmv0a28yk004g13ik88okmmg1",
+    "conceptIndex": 2,
+    "spec": {
+      "kind": "formula",
+      "title": "Fixed MOH: Same Total, Moving Per-Unit Cost",
+      "caption": "90% vs 100% capacity: the fixed total never changes — only the per-unit absorption does.",
+      "insight": "Committed fixed costs (depreciation, property taxes) are hard to change; discretionary fixed costs (training, maintenance) are adjustable short-term. The trap: treating fixed MOH as variable. Total stays constant within the relevant range; per-unit fixed cost swings with volume.",
+      "params": [
+        { "name": "fixed_moh", "label": "Total Fixed MOH Budget", "min": 10000, "max": 50000000, "step": 10000, "default": 800000, "unit": "$" },
+        { "name": "capacity_pct", "label": "Capacity Utilization", "min": 10, "max": 100, "step": 5, "default": 90, "unit": "%" },
+        { "name": "units_at_100pct", "label": "Units at 100% Capacity", "min": 100, "max": 1000000, "step": 100, "default": 10000, "unit": "units" }
+      ],
+      "outputs": [
+        { "name": "total_fixed_budget", "label": "Total Fixed MOH (Any Volume in Range)", "formula": "fixed_moh", "precision": 0, "emphasis": true },
+        { "name": "fixed_per_unit_now", "label": "Fixed MOH per Unit at This Capacity", "formula": "fixed_moh / max(1, units_at_100pct * capacity_pct / 100)", "precision": 2, "emphasis": true },
+        { "name": "fixed_per_unit_100", "label": "Fixed per Unit at 100%", "formula": "fixed_moh / max(1, units_at_100pct)", "precision": 2 }
+      ],
+      "scenarios": [
+        { "label": "90% capacity", "description": "$800k total unchanged; per-unit rises to $88.89 vs $80 at full tilt.", "changes": [{ "name": "capacity_pct", "value": 90 }] },
+        { "label": "Full capacity", "description": "At 100% the total is still $800k — per-unit minimum $80.", "changes": [{ "name": "capacity_pct", "value": 100 }] },
+        { "label": "Deep slack", "description": "60% utilization: same $800k spread over 6,000 units = $133.33 each.", "changes": [{ "name": "capacity_pct", "value": 60 }] }
+      ],
+      "chart": { "sweep": "capacity_pct", "series": ["fixed_per_unit_now"], "xAxisLabel": "Capacity Utilization (%)", "yAxisLabel": "Fixed MOH per Unit ($)", "samples": 19 }
+    }
+  },
+  {
+    "topicId": "cmv0a28yk004g13ik88okmmg1",
+    "conceptIndex": 3,
+    "spec": {
+      "kind": "formula",
+      "title": "POR: The Denominator Is the Decision",
+      "caption": "Budgeted MOH over budgeted activity — a low denominator inflates unit costs and cost-plus prices.",
+      "insight": "POR = Budgeted Total MOH / Budgeted Activity. The denominator must be expected/budgeted activity — never theoretical maximum. Normal vs practical capacity choices swing unit costs, COGS, and pricing competitiveness; a higher POR inflates COGS when inventory is stable.",
+      "params": [
+        { "name": "budgeted_vmoh", "label": "Budgeted Variable MOH", "min": 10000, "max": 20000000, "step": 10000, "default": 480000, "unit": "$" },
+        { "name": "budgeted_fmoh", "label": "Budgeted Fixed MOH", "min": 10000, "max": 20000000, "step": 10000, "default": 800000, "unit": "$" },
+        { "name": "budget_dlh", "label": "Budgeted Activity (Denominator)", "min": 1000, "max": 500000, "step": 500, "default": 40000, "unit": "DLH" },
+        { "name": "normal_capacity_dlh", "label": "Normal Capacity Activity", "min": 1000, "max": 500000, "step": 500, "default": 45000, "unit": "DLH" },
+        { "name": "dlh_per_unit", "label": "DLH per Finished Unit", "min": 0.25, "max": 20, "step": 0.25, "default": 2, "unit": "DLH" }
+      ],
+      "outputs": [
+        { "name": "por_budgeted", "label": "POR (Budgeted Denominator)", "formula": "(budgeted_vmoh + budgeted_fmoh) / max(1, budget_dlh)", "precision": 2, "emphasis": true },
+        { "name": "por_normal", "label": "POR (Normal Capacity Denominator)", "formula": "(budgeted_vmoh + budgeted_fmoh) / max(1, normal_capacity_dlh)", "precision": 2 },
+        { "name": "oh_per_unit", "label": "OH per Unit at Budgeted POR", "formula": "(budgeted_vmoh + budgeted_fmoh) / max(1, budget_dlh) * dlh_per_unit", "precision": 2, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Base budget", "description": "$1.28M over 40,000 DLH = $32/DLH; $64 of overhead per unit.", "changes": [{ "name": "budget_dlh", "value": 40000 }] },
+        { "label": "Low-volume denominator", "description": "Budget only 30,000 DLH: POR inflates to $42.67 and prices look uncompetitive.", "changes": [{ "name": "budget_dlh", "value": 30000 }] },
+        { "label": "Practical capacity", "description": "Denominator at 60,000 DLH: POR falls to $21.33 — leaner unit costs, idle capacity exposed separately.", "changes": [{ "name": "budget_dlh", "value": 60000 }] }
+      ],
+      "chart": { "sweep": "budget_dlh", "series": ["por_budgeted", "por_normal"], "xAxisLabel": "Budgeted Activity (DLH)", "yAxisLabel": "POR ($/DLH)", "samples": 40 }
+    }
+  },
+  {
+    "topicId": "cmv0a28yk004g13ik88okmmg1",
+    "conceptIndex": 4,
+    "spec": {
+      "kind": "formula",
+      "title": "Cash MOH Disbursements: Strip Out Depreciation",
+      "caption": "Total MOH − depreciation ± payables change = cash out the door. Forget depreciation and financing goes wrong.",
+      "insight": "Cash MOH = Total Budgeted MOH − Depreciation + Beginning MOH Payables − Ending MOH Payables. Depreciation is inside the budget but never leaves the bank — exam scenarios plant it to overstate cash needs.",
+      "params": [
+        { "name": "total_moh_budget", "label": "Total Budgeted MOH", "min": 10000, "max": 50000000, "step": 10000, "default": 1280000, "unit": "$" },
+        { "name": "depreciation_in_moh", "label": "Depreciation Inside MOH (Non-Cash)", "min": 0, "max": 10000000, "step": 5000, "default": 200000, "unit": "$" },
+        { "name": "beginning_payables", "label": "Beginning MOH Payables", "min": 0, "max": 2000000, "step": 5000, "default": 50000, "unit": "$" },
+        { "name": "ending_payables", "label": "Ending MOH Payables", "min": 0, "max": 2000000, "step": 5000, "default": 80000, "unit": "$" }
+      ],
+      "outputs": [
+        { "name": "cash_disbursements", "label": "Cash MOH Disbursements", "formula": "total_moh_budget - depreciation_in_moh + beginning_payables - ending_payables", "precision": 0, "emphasis": true },
+        { "name": "non_cash_portion", "label": "Non-Cash Portion (Depreciation)", "formula": "depreciation_in_moh", "precision": 0 }
+      ],
+      "scenarios": [
+        { "label": "Base budget", "description": "$1.28M − $200k depreciation + $50k − $80k = $1.05M cash.", "changes": [{ "name": "depreciation_in_moh", "value": 200000 }, { "name": "beginning_payables", "value": 50000 }, { "name": "ending_payables", "value": 80000 }] },
+        { "label": "Depreciation-heavy plant", "description": "$500k of the budget never touches cash: disbursements drop to $750k.", "changes": [{ "name": "depreciation_in_moh", "value": 500000 }] },
+        { "label": "Payables build", "description": "Ending payables of $200k defer $120k more cash to next period.", "changes": [{ "name": "ending_payables", "value": 200000 }] }
+      ],
+      "chart": { "sweep": "depreciation_in_moh", "series": ["cash_disbursements"], "xAxisLabel": "Depreciation Inside MOH ($)", "yAxisLabel": "Cash Disbursements ($)", "samples": 40 }
+    }
+  },
+  {
+    "topicId": "cmv0a28yk004g13ik88okmmg1",
+    "conceptIndex": 5,
+    "spec": {
+      "kind": "formula",
+      "title": "Automation Swaps Variable for Fixed (and Leverage Rises)",
+      "caption": "Robots cut labor and variable overhead but pile on fixed depreciation — volume swings now hurt more.",
+      "insight": "Automation decreases VMOH and direct labor while drastically increasing fixed MOH (robot depreciation), raising operating leverage: profits swing harder with volume. Pricing caution: an inefficient POR denominator inflates cost-plus prices. Accountability split: department heads own variable efficiency; upper management owns fixed capacity decisions.",
+      "params": [
+        { "name": "fixed_before", "label": "Fixed MOH Before Automation", "min": 10000, "max": 20000000, "step": 10000, "default": 800000, "unit": "$" },
+        { "name": "fixed_after", "label": "Fixed MOH After Automation", "min": 10000, "max": 30000000, "step": 10000, "default": 1400000, "unit": "$" },
+        { "name": "vmoh_before", "label": "Variable MOH Before", "min": 0, "max": 10000000, "step": 10000, "default": 480000, "unit": "$" },
+        { "name": "vmoh_after", "label": "Variable MOH After", "min": 0, "max": 10000000, "step": 10000, "default": 150000, "unit": "$" },
+        { "name": "dl_before", "label": "Direct Labor Cost Before", "min": 0, "max": 10000000, "step": 10000, "default": 800000, "unit": "$" },
+        { "name": "dl_after", "label": "Direct Labor Cost After", "min": 0, "max": 10000000, "step": 10000, "default": 200000, "unit": "$" }
+      ],
+      "outputs": [
+        { "name": "total_before", "label": "Total Cost Before", "formula": "fixed_before + vmoh_before + dl_before", "precision": 0 },
+        { "name": "total_after", "label": "Total Cost After Automation", "formula": "fixed_after + vmoh_after + dl_after", "precision": 0, "emphasis": true },
+        { "name": "annual_saving", "label": "Annual Saving (at Budget Volume)", "formula": "(fixed_before + vmoh_before + dl_before) - (fixed_after + vmoh_after + dl_after)", "precision": 0, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Base automation", "description": "Fixed +$600k, variable + labor -$930k: net saving $330k/yr at budget volume.", "changes": [{ "name": "fixed_after", "value": 1400000 }] },
+        { "label": "Lite automation", "description": "Fixed rises only to $1.1M: saving grows to $630k — less leverage risk.", "changes": [{ "name": "fixed_after", "value": 1100000 }] },
+        { "label": "Robot-heavy plant", "description": "Fixed at $2M: saving shrinks to $270k and volume dips sting harder.", "changes": [{ "name": "fixed_after", "value": 2000000 }] }
+      ],
+      "chart": { "sweep": "fixed_after", "series": ["total_after", "total_before"], "xAxisLabel": "Fixed MOH After Automation ($)", "yAxisLabel": "Total Cost ($)", "samples": 40 }
+    }
+  }
+]

@@ -1,0 +1,28 @@
+name = "accora-academy"
+main = ".open-next/worker.js"
+compatibility_date = "2025-12-01"
+compatibility_flags = ["nodejs_compat"]
+
+[assets]
+directory = ".open-next/assets"
+binding = "ASSETS"
+
+[observability]
+enabled = true
+
+# Topic resource files (private-resources/ locally) live here in production,
+# keyed by the same relative path stored on Attachment.url (cma-part-1/<slug>.docx).
+# Upload with: node scripts/upload-r2-resources.mjs
+[[r2_buckets]]
+binding = "RESOURCES"
+bucket_name = "accora-resources"
+
+# Custom domains — deploying attaches these hostnames to the Worker (and creates
+# the DNS records), replacing the current Spaceship parking-page records.
+[[routes]]
+pattern = "accoraacademy.com"
+custom_domain = true
+
+[[routes]]
+pattern = "www.accoraacademy.com"
+custom_domain = true

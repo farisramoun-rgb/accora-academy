@@ -1,0 +1,142 @@
+[
+  {
+    "topicId": "cmv0a2k0q007c13ike1et9uzh",
+    "conceptIndex": 6,
+    "spec": {
+      "kind": "formula",
+      "title": "New Product Line: Cost Structure and Capacity",
+      "caption": "Add a product line and see contribution, fixed costs, and expansion steps interact as volume grows.",
+      "insight": "A new line is worth adding only if its contribution covers the added fixed costs. Volume beyond capacity adds another fixed-cost step, which can erase the gain even as sales keep rising.",
+      "params": [
+        { "name": "units", "label": "Planned Volume", "min": 1000, "max": 50000, "step": 1000, "default": 12000, "unit": "units" },
+        { "name": "price", "label": "Selling Price", "min": 20, "max": 200, "step": 5, "default": 75, "unit": "$" },
+        { "name": "vcpu", "label": "Variable Cost per Unit", "min": 5, "max": 100, "step": 1, "default": 30, "unit": "$" },
+        { "name": "added_fixed", "label": "Added Fixed Cost", "min": 10000, "max": 500000, "step": 10000, "default": 200000, "unit": "$" },
+        { "name": "capacity", "label": "Capacity per Fixed-Cost Block", "min": 1000, "max": 50000, "step": 1000, "default": 15000, "unit": "units" },
+        { "name": "expansion_cost", "label": "Cost of Each Expansion", "min": 10000, "max": 300000, "step": 10000, "default": 100000, "unit": "$" }
+      ],
+      "outputs": [
+        { "name": "contribution", "label": "Total Contribution Margin", "formula": "units * (price - vcpu)", "precision": 0 },
+        { "name": "total_fixed", "label": "Total Fixed Cost Including Expansions", "formula": "added_fixed + expansion_cost * max(0, ceil(units / capacity) - 1)", "precision": 0 },
+        { "name": "profit", "label": "Product-Line Profit", "formula": "units * (price - vcpu) - total_fixed", "precision": 0, "emphasis": true }
+      ],
+      "chart": { "sweep": "units", "series": ["profit"], "xAxisLabel": "Volume (units)", "yAxisLabel": "Profit ($)" }
+    }
+  },
+  {
+    "topicId": "cmv0a2ko7007i13ikdwud4k48",
+    "conceptIndex": 0,
+    "spec": {
+      "kind": "formula",
+      "title": "Why a Blended Average Cost Misleads",
+      "caption": "Compare a naive average-cost forecast with the true fixed-plus-variable cost at a new volume.",
+      "insight": "Dividing total cost by current units embeds fixed cost in the average. When volume changes, that average no longer represents the incremental cost, so the forecast is wrong in both directions.",
+      "params": [
+        { "name": "fixed", "label": "Total Fixed Cost", "min": 10000, "max": 500000, "step": 5000, "default": 200000, "unit": "$" },
+        { "name": "vcpu", "label": "Variable Cost per Unit", "min": 1, "max": 100, "step": 1, "default": 15, "unit": "$" },
+        { "name": "current_units", "label": "Current Volume", "min": 1000, "max": 50000, "step": 1000, "default": 10000, "unit": "units" },
+        { "name": "forecast_units", "label": "Forecast Volume", "min": 500, "max": 60000, "step": 500, "default": 20000, "unit": "units" }
+      ],
+      "outputs": [
+        { "name": "average_cost", "label": "Blended Average Cost per Unit", "formula": "(fixed + vcpu * current_units) / max(current_units, 1)", "precision": 2 },
+        { "name": "naive_forecast", "label": "Naive Average-Cost Forecast", "formula": "average_cost * forecast_units", "precision": 0 },
+        { "name": "true_forecast", "label": "True Fixed-plus-Variable Cost", "formula": "fixed + vcpu * forecast_units", "precision": 0, "emphasis": true }
+      ],
+      "chart": { "sweep": "forecast_units", "series": ["naive_forecast", "true_forecast"], "xAxisLabel": "Forecast Volume (units)", "yAxisLabel": "Forecast Cost ($)" }
+    }
+  },
+  {
+    "topicId": "cmv0a2ko7007i13ikdwud4k48",
+    "conceptIndex": 1,
+    "spec": {
+      "kind": "formula",
+      "title": "The High-Low Method",
+      "caption": "Pick the highest and lowest activity points to separate a mixed cost into variable and fixed components.",
+      "insight": "High-low uses only two points, so the variable rate is the cost difference divided by the activity difference. Always select points by activity level, never by the highest or lowest cost.",
+      "params": [
+        { "name": "low_units", "label": "Low-Activity Units", "min": 100, "max": 900, "step": 50, "default": 400, "unit": "units" },
+        { "name": "high_units", "label": "High-Activity Units", "min": 1000, "max": 10000, "step": 100, "default": 2000, "unit": "units" },
+        { "name": "low_cost", "label": "Cost at Low Activity", "min": 10000, "max": 100000, "step": 5000, "default": 40000, "unit": "$" },
+        { "name": "high_cost", "label": "Cost at High Activity", "min": 20000, "max": 300000, "step": 5000, "default": 80000, "unit": "$" },
+        { "name": "forecast_units", "label": "Forecast Activity", "min": 500, "max": 12000, "step": 500, "default": 3000, "unit": "units" }
+      ],
+      "outputs": [
+        { "name": "variable_rate", "label": "Variable Rate per Unit", "formula": "(high_cost - low_cost) / (high_units - low_units)", "precision": 2 },
+        { "name": "fixed_cost", "label": "Estimated Fixed Cost", "formula": "high_cost - variable_rate * high_units", "precision": 0 },
+        { "name": "forecast_cost", "label": "Forecast Total Cost", "formula": "fixed_cost + variable_rate * forecast_units", "precision": 0, "emphasis": true }
+      ],
+      "chart": { "sweep": "forecast_units", "series": ["forecast_cost"], "xAxisLabel": "Forecast Activity (units)", "yAxisLabel": "Forecast Cost ($)" }
+    }
+  },
+  {
+    "topicId": "cmv0a2ko7007i13ikdwud4k48",
+    "conceptIndex": 2,
+    "spec": {
+      "kind": "formula",
+      "title": "Reading a Least-Squares Regression Report",
+      "caption": "Set the intercept, X-variable coefficient, and activity level to see the cost line the regression estimates.",
+      "insight": "In a regression report, the intercept estimates total fixed cost and the X-variable coefficient estimates variable cost per unit. Regression uses all observations, not just the two extreme points high-low relies on.",
+      "params": [
+        { "name": "intercept", "label": "Intercept (Fixed Cost)", "min": 0, "max": 300000, "step": 5000, "default": 120000, "unit": "$" },
+        { "name": "coefficient", "label": "X-Variable Coefficient", "min": 1, "max": 100, "step": 1, "default": 18, "unit": "$/unit" },
+        { "name": "activity", "label": "Activity Level", "min": 0, "max": 50000, "step": 1000, "default": 15000, "unit": "units" }
+      ],
+      "outputs": [
+        { "name": "predicted_cost", "label": "Predicted Total Cost", "formula": "intercept + coefficient * activity", "precision": 0, "emphasis": true },
+        { "name": "fixed_share", "label": "Fixed Share of Predicted Cost", "formula": "intercept / max(predicted_cost, 1) * 100", "precision": 1 },
+        { "name": "variable_share", "label": "Variable Share of Predicted Cost", "formula": "100 - fixed_share", "precision": 1 }
+      ],
+      "chart": { "sweep": "activity", "series": ["predicted_cost"], "xAxisLabel": "Activity (units)", "yAxisLabel": "Predicted Cost ($)" }
+    }
+  },
+  {
+    "topicId": "cmv0a2ko7007i13ikdwud4k48",
+    "conceptIndex": 3,
+    "spec": {
+      "kind": "formula",
+      "title": "R-Squared and Standard Error",
+      "caption": "See how explained variation and the approximate prediction band respond to fit quality and standard error.",
+      "insight": "R-squared is the share of cost variation explained by activity; the standard error is the typical distance from the line. A high R-squared with a large standard error still leaves wide prediction uncertainty.",
+      "params": [
+        { "name": "r_squared", "label": "R-Squared", "min": 0, "max": 100, "step": 1, "default": 90, "unit": "%" },
+        { "name": "total_variation", "label": "Total Cost Variation", "min": 10000, "max": 1000000, "step": 10000, "default": 200000, "unit": "$" },
+        { "name": "standard_error", "label": "Standard Error of Estimate", "min": 0, "max": 50000, "step": 1000, "default": 8000, "unit": "$" }
+      ],
+      "outputs": [
+        { "name": "explained_variation", "label": "Explained Variation", "formula": "r_squared / 100 * total_variation", "precision": 0, "emphasis": true },
+        { "name": "unexplained_variation", "label": "Unexplained Variation", "formula": "total_variation - explained_variation", "precision": 0 },
+        { "name": "prediction_band", "label": "Approx. 95% Prediction Band (±2 SE)", "formula": "2 * standard_error", "precision": 0 }
+      ],
+      "chart": { "sweep": "r_squared", "series": ["explained_variation", "unexplained_variation"], "xAxisLabel": "R-Squared (%)", "yAxisLabel": "Variation in Cost ($)" }
+    }
+  },
+  {
+    "topicId": "cmv0a2ko7007i13ikdwud4k48",
+    "conceptIndex": 4,
+    "spec": {
+      "kind": "scenario",
+      "title": "Choosing High-Low, Regression, or a Scattergraph",
+      "caption": "Change the two high-low points and the regression estimate to see how a single outlier distorts a quick two-point estimate.",
+      "insight": "High-low is fast but fragile: one abnormal month at either extreme changes the whole variable rate. A scattergraph exposes outliers, and regression uses all observations to smooth them.",
+      "params": [
+        { "name": "low_units", "label": "Low-Activity Units", "min": 100, "max": 900, "step": 50, "default": 400, "unit": "units" },
+        { "name": "high_units", "label": "High-Activity Units", "min": 1000, "max": 10000, "step": 100, "default": 2000, "unit": "units" },
+        { "name": "low_cost", "label": "Cost at Low Activity", "min": 10000, "max": 100000, "step": 5000, "default": 40000, "unit": "$" },
+        { "name": "high_cost", "label": "Cost at High Activity", "min": 20000, "max": 300000, "step": 5000, "default": 80000, "unit": "$" },
+        { "name": "regression_rate", "label": "Regression Variable Rate", "min": 1, "max": 100, "step": 1, "default": 18, "unit": "$/unit" }
+      ],
+      "outputs": [
+        { "name": "high_low_rate", "label": "High-Low Variable Rate", "formula": "(high_cost - low_cost) / (high_units - low_units)", "precision": 2, "emphasis": true },
+        { "name": "rate_gap", "label": "High-Low Minus Regression Rate", "formula": "high_low_rate - regression_rate", "precision": 2 },
+        { "name": "rate_error_pct", "label": "Rate Error vs. Regression", "formula": "abs(high_low_rate - regression_rate) / max(regression_rate, 1) * 100", "precision": 1 }
+      ],
+      "chart": { "sweep": "high_cost", "series": ["high_low_rate"], "xAxisLabel": "Cost at High Activity ($)", "yAxisLabel": "Variable Rate ($/unit)" },
+      "scenarios": [
+        { "label": "Clean two-point estimate", "description": "Both extreme months look normal, so high-low and regression roughly agree.", "changes": [{ "name": "low_units", "value": 400 }, { "name": "high_units", "value": 2000 }, { "name": "low_cost", "value": 40000 }, { "name": "high_cost", "value": 80000 }, { "name": "regression_rate", "value": 18 }] },
+        { "label": "Fuel spike inflates the high month", "description": "The highest-activity month carries a one-time fuel surcharge, so high-low overstates the variable rate.", "changes": [{ "name": "high_cost", "value": 120000 }, { "name": "regression_rate", "value": 18 }] },
+        { "label": "Abnormal low month", "description": "A shutdown month has unusually low cost, which also distorts the two-point slope.", "changes": [{ "name": "low_cost", "value": 20000 }, { "name": "regression_rate", "value": 18 }] },
+        { "label": "Scattergraph catches both outliers", "description": "Plotting all months reveals both abnormal points, so the regression estimate is the safer basis for the budget.", "changes": [{ "name": "low_cost", "value": 20000 }, { "name": "high_cost", "value": 120000 }, { "name": "regression_rate", "value": 18 }] }
+      ]
+    }
+  }
+]

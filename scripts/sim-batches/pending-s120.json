@@ -1,0 +1,20 @@
+{
+ "totalTopicsWithPending": 1,
+ "totalPending": 190,
+ "topicOffset": 120,
+ "topicLimit": 5,
+ "topics": [
+  {
+   "topicId": "cmw9m3hd400joxj9nmwstsd3x",
+   "topicTitle": "Real Options & Strategic Investments",
+   "certification": "CMA",
+   "items": [
+    {
+     "conceptIndex": 5,
+     "conceptLabel": "This topic directly connects to",
+     "context": "Concept: \"This topic directly connects to\"\nContent:\nNPV (4.2): Traditional NPV is the starting point for expanded NPV.\n\nSensitivity & Scenario Analysis (4.5): Real options are most valuable when sensitivity analysis reveals high uncertainty.\n\nRisk Analysis (6.1-6.2): Decision trees and expected value are the primary tools for valuing real options.\n\nCapital Budgeting Framework (4.1): Real options are a key consideration in strategic investment analysis.\n\nStrategic Decision Frameworks (6.6): Strategic investments must align with long-term corporate strategy."
+    }
+   ]
+  }
+ ]
+}

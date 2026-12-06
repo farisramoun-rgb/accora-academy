@@ -1,0 +1,482 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@plugin "@tailwindcss/typography";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-geist-mono);
+  --font-heading: var(--font-sans);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.145 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.145 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0 0);
+  --primary: oklch(0.511 0.262 276.966);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.962 0.018 272.314);
+  --secondary-foreground: oklch(0.359 0.144 278.697);
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.556 0 0);
+  --accent: oklch(0.930 0.034 272.788);
+  --accent-foreground: oklch(0.359 0.144 278.697);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: oklch(0.922 0 0);
+  --input: oklch(0.922 0 0);
+  --ring: oklch(0.585 0.233 277.117);
+  --chart-1: oklch(0.511 0.262 276.966);
+  --chart-2: oklch(0.606 0.250 292.717);
+  --chart-3: oklch(0.627 0.265 303.9);
+  --chart-4: oklch(0.667 0.295 322.15);
+  --chart-5: oklch(0.673 0.182 276.935);
+  --radius: 0.625rem;
+  --sidebar: oklch(0.985 0 0);
+  --sidebar-foreground: oklch(0.145 0 0);
+  --sidebar-primary: oklch(0.511 0.262 276.966);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.930 0.034 272.788);
+  --sidebar-accent-foreground: oklch(0.359 0.144 278.697);
+  --sidebar-border: oklch(0.922 0 0);
+  --sidebar-ring: oklch(0.585 0.233 277.117);
+}
+
+.dark {
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.205 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.205 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.673 0.182 276.935);
+  --primary-foreground: oklch(0.145 0 0);
+  --secondary: oklch(0.269 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+  --accent: oklch(0.359 0.144 278.697);
+  --accent-foreground: oklch(0.930 0.034 272.788);
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.585 0.233 277.117);
+  --chart-1: oklch(0.673 0.182 276.935);
+  --chart-2: oklch(0.606 0.250 292.717);
+  --chart-3: oklch(0.627 0.265 303.9);
+  --chart-4: oklch(0.667 0.295 322.15);
+  --chart-5: oklch(0.785 0.115 274.713);
+  --sidebar: oklch(0.205 0 0);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.673 0.182 276.935);
+  --sidebar-primary-foreground: oklch(0.145 0 0);
+  --sidebar-accent: oklch(0.359 0.144 278.697);
+  --sidebar-accent-foreground: oklch(0.930 0.034 272.788);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.585 0.233 277.117);
+}
+
+/* Ocean Theme */
+.ocean {
+  --background: oklch(0.95 0.05 200);
+  --foreground: oklch(0.15 0.05 200);
+  --card: oklch(0.98 0.02 200);
+  --card-foreground: oklch(0.15 0.05 200);
+  --popover: oklch(0.98 0.02 200);
+  --popover-foreground: oklch(0.15 0.05 200);
+  --primary: oklch(0.42 0.19 220);
+  --primary-foreground: oklch(0.98 0.02 200);
+  --secondary: oklch(0.85 0.05 200);
+  --secondary-foreground: oklch(0.15 0.05 200);
+  --muted: oklch(0.85 0.05 200);
+  --muted-foreground: oklch(0.45 0.1 200);
+  --accent: oklch(0.55 0.22 195);
+  --accent-foreground: oklch(0.15 0.05 200);
+  --destructive: oklch(0.58 0.25 27);
+  --border: oklch(0.9 0.02 200);
+  --input: oklch(0.9 0.02 200);
+  --ring: oklch(0.5 0.2 210);
+  --chart-1: oklch(0.42 0.19 220);
+  --chart-2: oklch(0.55 0.22 195);
+  --chart-3: oklch(0.5 0.2 200);
+  --chart-4: oklch(0.65 0.08 200);
+  --chart-5: oklch(0.75 0.05 200);
+  --sidebar: oklch(0.98 0.02 200);
+  --sidebar-foreground: oklch(0.15 0.05 200);
+  --sidebar-primary: oklch(0.42 0.19 220);
+  --sidebar-primary-foreground: oklch(0.98 0.02 200);
+  --sidebar-accent: oklch(0.55 0.22 195);
+  --sidebar-accent-foreground: oklch(0.15 0.05 200);
+  --sidebar-border: oklch(0.9 0.02 200);
+  --sidebar-ring: oklch(0.5 0.2 210);
+}
+
+/* Forest Theme */
+.forest {
+  --background: oklch(0.93 0.04 140);
+  --foreground: oklch(0.15 0.02 140);
+  --card: oklch(0.96 0.03 140);
+  --card-foreground: oklch(0.15 0.02 140);
+  --popover: oklch(0.96 0.03 140);
+  --popover-foreground: oklch(0.15 0.02 140);
+  --primary: oklch(0.38 0.15 145);
+  --primary-foreground: oklch(0.96 0.03 140);
+  --secondary: oklch(0.68 0.12 140);
+  --secondary-foreground: oklch(0.15 0.02 140);
+  --muted: oklch(0.83 0.04 140);
+  --muted-foreground: oklch(0.42 0.08 140);
+  --accent: oklch(0.55 0.18 95);
+  --accent-foreground: oklch(0.15 0.02 140);
+  --destructive: oklch(0.58 0.25 27);
+  --border: oklch(0.88 0.03 140);
+  --input: oklch(0.88 0.03 140);
+  --ring: oklch(0.45 0.15 145);
+  --chart-1: oklch(0.38 0.15 145);
+  --chart-2: oklch(0.55 0.18 95);
+  --chart-3: oklch(0.52 0.1 140);
+  --chart-4: oklch(0.62 0.08 140);
+  --chart-5: oklch(0.72 0.05 140);
+  --sidebar: oklch(0.96 0.03 140);
+  --sidebar-foreground: oklch(0.15 0.02 140);
+  --sidebar-primary: oklch(0.38 0.15 145);
+  --sidebar-primary-foreground: oklch(0.96 0.03 140);
+  --sidebar-accent: oklch(0.55 0.18 95);
+  --sidebar-accent-foreground: oklch(0.15 0.02 140);
+  --sidebar-border: oklch(0.88 0.03 140);
+  --sidebar-ring: oklch(0.45 0.15 145);
+}
+
+/* Sunset Theme */
+.sunset {
+  --background: oklch(0.94 0.06 40);
+  --foreground: oklch(0.15 0.03 40);
+  --card: oklch(0.97 0.03 40);
+  --card-foreground: oklch(0.15 0.03 40);
+  --popover: oklch(0.97 0.03 40);
+  --popover-foreground: oklch(0.15 0.03 40);
+  --primary: oklch(0.52 0.22 35);
+  --primary-foreground: oklch(0.97 0.03 40);
+  --secondary: oklch(0.72 0.18 50);
+  --secondary-foreground: oklch(0.15 0.03 40);
+  --muted: oklch(0.84 0.06 40);
+  --muted-foreground: oklch(0.44 0.09 40);
+  --accent: oklch(0.58 0.24 20);
+  --accent-foreground: oklch(0.97 0.03 40);
+  --destructive: oklch(0.58 0.25 27);
+  --border: oklch(0.89 0.03 40);
+  --input: oklch(0.89 0.03 40);
+  --ring: oklch(0.5 0.2 30);
+  --chart-1: oklch(0.52 0.22 35);
+  --chart-2: oklch(0.58 0.24 20);
+  --chart-3: oklch(0.64 0.15 35);
+  --chart-4: oklch(0.72 0.1 45);
+  --chart-5: oklch(0.80 0.08 55);
+  --sidebar: oklch(0.97 0.03 40);
+  --sidebar-foreground: oklch(0.15 0.03 40);
+  --sidebar-primary: oklch(0.52 0.22 35);
+  --sidebar-primary-foreground: oklch(0.97 0.03 40);
+  --sidebar-accent: oklch(0.58 0.24 20);
+  --sidebar-accent-foreground: oklch(0.97 0.03 40);
+  --sidebar-border: oklch(0.89 0.03 40);
+  --sidebar-ring: oklch(0.5 0.2 30);
+}
+
+/* Midnight Theme */
+.midnight {
+  --background: oklch(0.08 0.01 270);
+  --foreground: oklch(0.95 0.02 270);
+  --card: oklch(0.12 0.01 270);
+  --card-foreground: oklch(0.95 0.02 270);
+  --popover: oklch(0.12 0.01 270);
+  --popover-foreground: oklch(0.95 0.02 270);
+  --primary: oklch(0.673 0.182 276.935);
+  --primary-foreground: oklch(0.12 0.01 270);
+  --secondary: oklch(0.25 0.08 270);
+  --secondary-foreground: oklch(0.95 0.02 270);
+  --muted: oklch(0.2 0.02 270);
+  --muted-foreground: oklch(0.65 0.1 270);
+  --accent: oklch(0.606 0.250 292.717);
+  --accent-foreground: oklch(0.95 0.02 270);
+  --destructive: oklch(0.7 0.2 25);
+  --border: oklch(0.15 0.01 270);
+  --input: oklch(0.15 0.01 270);
+  --ring: oklch(0.585 0.233 277.117);
+  --chart-1: oklch(0.673 0.182 276.935);
+  --chart-2: oklch(0.606 0.250 292.717);
+  --chart-3: oklch(0.627 0.265 303.9);
+  --chart-4: oklch(0.667 0.295 322.15);
+  --chart-5: oklch(0.785 0.115 274.713);
+  --sidebar: oklch(0.12 0.01 270);
+  --sidebar-foreground: oklch(0.95 0.02 270);
+  --sidebar-primary: oklch(0.673 0.182 276.935);
+  --sidebar-primary-foreground: oklch(0.12 0.01 270);
+  --sidebar-accent: oklch(0.606 0.250 292.717);
+  --sidebar-accent-foreground: oklch(0.95 0.02 270);
+  --sidebar-border: oklch(0.15 0.01 270);
+  --sidebar-ring: oklch(0.585 0.233 277.117);
+}
+
+/*
+ * Per-theme fonts. Deliberately a separate rule set (not folded into the theme blocks above)
+ * and using an `html.<theme>` selector rather than bare `.<theme>` — Light's --font-sans is
+ * defined by Inter's next/font `.variable` class, which also lives on <html>. Next.js/React 19
+ * loads that font stylesheet and this one (globals.css) as separate chunks with matching
+ * `data-precedence`, so plain class-selector specificity ties between them aren't reliably
+ * broken by document order. Adding the `html` element selector gives these rules unconditionally
+ * higher specificity (0,1,1 vs 0,1,0), so the theme's font always wins regardless of chunk order.
+ */
+html.dark {
+  --font-sans: var(--font-dark);
+}
+html.ocean {
+  --font-sans: var(--font-ocean);
+}
+html.forest {
+  --font-sans: var(--font-forest);
+}
+html.sunset {
+  --font-sans: var(--font-sunset);
+}
+html.midnight {
+  --font-sans: var(--font-midnight);
+}
+
+/*
+ * Neural Noir — fixed marketing-page identity (not user-toggleable, same idea as a premium
+ * product's marketing site having its own brand skin separate from the app's theme system).
+ * Reuses the existing violet primary from the .dark/.midnight themes rather than introducing
+ * a new accent color.
+ */
+.neural-noir {
+  --background: oklch(0.06 0 0);
+  --foreground: oklch(0.97 0 0);
+  --card: oklch(1 0 0 / 3%);
+  --card-foreground: oklch(0.97 0 0);
+  --popover: oklch(0.1 0 0);
+  --popover-foreground: oklch(0.97 0 0);
+  --primary: oklch(0.673 0.182 276.935);
+  --primary-foreground: oklch(0.145 0 0);
+  --secondary: oklch(1 0 0 / 6%);
+  --secondary-foreground: oklch(0.97 0 0);
+  --muted: oklch(1 0 0 / 5%);
+  --muted-foreground: oklch(0.708 0 0);
+  --accent: oklch(0.673 0.182 276.935 / 15%);
+  --accent-foreground: oklch(0.85 0.1 276.935);
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 10%);
+  --ring: oklch(0.673 0.182 276.935);
+
+  background-image: radial-gradient(circle, oklch(1 0 0 / 8%) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/*
+ * Midnight previously looked identical to Dark here — .neural-noir above flattened both
+ * dark-family themes to one fixed near-black. This gives Midnight its own deeper, blue-violet
+ * tinted background and a slightly brighter/denser starfield dot-grid (matching its star icon
+ * in the theme switcher), while keeping the rest of the Neural Noir treatment (glass cards,
+ * primary color, Playfair headlines) shared with Dark. Descendant selector (not a compound
+ * class) because next-themes puts the theme class on <html> while .neural-noir is applied to a
+ * div further down in MarketingShell — they're never on the same element.
+ */
+.midnight .neural-noir {
+  --background: oklch(0.04 0.015 270);
+  --card: oklch(1 0 0 / 4%);
+  --popover: oklch(0.07 0.015 270);
+  --border: oklch(1 0 0 / 8%);
+  --input: oklch(1 0 0 / 8%);
+
+  background-image: radial-gradient(circle, oklch(1 0 0 / 12%) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+.neural-noir [data-slot="card"] {
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-radius: 1.75rem;
+}
+
+.neural-noir .font-display {
+  font-family: var(--font-playfair), Georgia, serif;
+  font-style: italic;
+}
+
+@keyframes pulsing-branch {
+  0%,
+  100% {
+    opacity: 0.4;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+.neural-noir .node-line {
+  animation: pulsing-branch 3s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .neural-noir .node-line {
+    animation: none;
+    opacity: 0.55;
+  }
+}
+
+/*
+ * Font-size preference (Settings > Appearance). Scales the whole app because Tailwind's text
+ * utilities are rem-based, and rem is relative to the root (html) font-size — so this one
+ * declaration cascades everywhere rather than needing a per-component pass. Unlayered, like the
+ * theme rules above, so it isn't subject to Tailwind's own utility layer ordering.
+ */
+html[data-font-size="sm"] {
+  font-size: 15px;
+}
+html[data-font-size="lg"] {
+  font-size: 18px;
+}
+
+/*
+ * Density preference (Settings > Appearance). Deliberately scoped to the dashboard shell and
+ * the Card primitive's own spacing token (--card-spacing, see components/ui/card.tsx) rather
+ * than a page-by-page pass across every component — a real, verifiable effect on the two things
+ * nearly every dashboard screen is built from, without touching layouts we can't visually QA
+ * here one by one.
+ */
+html.density-compact [data-slot="card"] {
+  --card-spacing: 1rem;
+}
+html.density-compact [data-slot="dashboard-main"] {
+  padding: 0.75rem;
+}
+@media (min-width: 1024px) {
+  html.density-compact [data-slot="dashboard-main"] {
+    padding: 1rem;
+  }
+}
+
+/*
+ * Wires the typography plugin's (.prose) color palette to this app's own theme tokens instead
+ * of its default neutral grays, so markdown-rendered content (Concept Explanation body,
+ * Framework notes, blog posts, AI chat replies) — including table borders and header row —
+ * recolors correctly across all 6 themes. Both the light and *-invert variable sets point at
+ * the same tokens because --foreground/--border/etc. already flip per active theme (the
+ * :root/.dark/.ocean/... blocks above), so no separate hardcoded dark values are needed here.
+ * Unlayered (like the rules above) so it wins over the plugin's own layered .prose rule.
+ */
+.prose {
+  --tw-prose-body: var(--foreground);
+  --tw-prose-headings: var(--foreground);
+  --tw-prose-lead: var(--muted-foreground);
+  --tw-prose-links: var(--primary);
+  --tw-prose-bold: var(--foreground);
+  --tw-prose-counters: var(--muted-foreground);
+  --tw-prose-bullets: var(--border);
+  --tw-prose-hr: var(--border);
+  --tw-prose-quotes: var(--foreground);
+  --tw-prose-quote-borders: var(--border);
+  --tw-prose-captions: var(--muted-foreground);
+  --tw-prose-kbd: var(--foreground);
+  --tw-prose-kbd-shadows: var(--border);
+  --tw-prose-code: var(--foreground);
+  --tw-prose-pre-code: var(--card-foreground);
+  --tw-prose-pre-bg: var(--muted);
+  --tw-prose-th-borders: var(--border);
+  --tw-prose-td-borders: var(--border);
+
+  --tw-prose-invert-body: var(--foreground);
+  --tw-prose-invert-headings: var(--foreground);
+  --tw-prose-invert-lead: var(--muted-foreground);
+  --tw-prose-invert-links: var(--primary);
+  --tw-prose-invert-bold: var(--foreground);
+  --tw-prose-invert-counters: var(--muted-foreground);
+  --tw-prose-invert-bullets: var(--border);
+  --tw-prose-invert-hr: var(--border);
+  --tw-prose-invert-quotes: var(--foreground);
+  --tw-prose-invert-quote-borders: var(--border);
+  --tw-prose-invert-captions: var(--muted-foreground);
+  --tw-prose-invert-kbd: var(--foreground);
+  --tw-prose-invert-kbd-shadows: var(--border);
+  --tw-prose-invert-code: var(--foreground);
+  --tw-prose-invert-pre-code: var(--card-foreground);
+  --tw-prose-invert-pre-bg: var(--muted);
+  --tw-prose-invert-th-borders: var(--border);
+  --tw-prose-invert-td-borders: var(--border);
+}
+.prose thead {
+  /* A primary-tinted wash (matching the bg-primary/10 accent chips used elsewhere, e.g.
+   * SectionHeader's icon chip) instead of a neutral gray, so the header row visibly reflects
+   * the active theme's own color rather than looking the same in every theme. */
+  background-color: color-mix(in oklch, var(--primary) 12%, transparent);
+}
+.prose th {
+  text-align: center;
+  /* The plugin only pads the bottom of header cells by default (0.571429em), leaving the text
+   * sitting high in the row — top padding a bit larger than the bottom nudges it down. */
+  padding-top: 0.9em;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+    /* Clip (not hidden) so a wide child can never create a window-level horizontal
+       scrollbar — which in turn makes a phantom vertical window scrollbar appear
+       alongside the dashboard's own internal scroll areas. `clip` doesn't create a
+       scroll container, so sticky positioning keeps working. */
+    overflow-x: clip;
+  }
+  /* Dashboard shell pages own their internal scroll areas (main + panels), so the
+     window itself must never scroll: body's overflow propagates to the viewport, and
+     nested scrollable overflow otherwise inflates the document height and renders a
+     phantom window scrollbar. Scoped to dashboard pages via the main landmark;
+     marketing/auth pages (no dashboard-main) keep normal window scrolling. */
+  body:has([data-slot="dashboard-main"]) {
+    overflow-y: hidden;
+  }
+  html {
+    @apply font-sans;
+  }
+}

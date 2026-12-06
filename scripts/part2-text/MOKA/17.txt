@@ -1,0 +1,185 @@
+﻿MOKA CMA PART 2 — FINAL SIMULATION (Edition 17: Advanced & Randomized)
+Total Time: 4 Hours (Section 1: 3 Hours | Section 2: 1 Hour)Instructions: Do not look at the Answer Key until you have completed both sections. Topics are strictly randomized.
+SECTION 1: Multiple-Choice Questions (100 Questions)
+Target Pace: 1.8 minutes per question.
+1.The Fixed Asset Turnover ratio is calculated as: A) Total Assets / Net Sales B) Net Sales / Net Fixed Assets C) Net Fixed Assets / Total Liabilities D) Net Income / Net Fixed Assets.
+2. Return on Invested Capital (ROIC) differs from ROA because ROIC: A) Uses total assets in the denominator B) Uses only interest-bearing debt and equity in the denominator C) Ignores taxes D) Uses net income instead of NOPAT.
+3. A company's interest coverage ratio is 3.5x. This means: A) The company can cover its interest payments 3.5 times with its operating income B) The company's debt is 3.5 times its equity C) The company's interest expense is 3.5% of sales D) The company has 3.5 years of cash to pay interest.
+4. According to the IMA Statement, if a management accountant discovers that a colleague is using company resources for personal gain, the accountant should first: A) Report to the external auditors B) Follow the organization's established policies for reporting ethical violations C) Confront the colleague publicly D) Ignore it if the amount is immaterial.
+5. A "dual-class share structure" is a corporate governance mechanism that: A) Allows all shareholders equal voting rights B) Gives certain shareholders (typically founders) disproportionate voting power C) Requires a supermajority for all decisions D) Eliminates the board of directors.
+6. An activist investor typically seeks to: A) Passively hold shares for long-term growth B) Influence corporate strategy, governance, or capital allocation to unlock shareholder value C) Merge the company with a competitor D) Take the company private.
+7. In a probability-weighted NPV analysis, if a project has a 70% chance of generating an NPV of $5M and a 30% chance of generating an NPV of -$2M, the expected NPV is: A) $3.5M B) $2.9M C) $1.5M D) $4.1M.
+8. A seasonal cash budget differs from an annual cash budget because it: A) Ignores cash disbursements B) Projects cash flows on a monthly or quarterly basis to identify seasonal peaks and troughs C) Uses only historical data D) Assumes constant cash flows throughout the year.
+9. The "receivables aging schedule" is used to: A) Calculate the cost of goods sold B) Estimate the allowance for doubtful accounts based on the age of outstanding receivables C) Determine the optimal credit policy D) Calculate the cash conversion cycle.
+10. In futures trading, the "initial margin" is: A) The maximum loss a trader can incur B) The deposit required to open a futures position C) The daily settlement amount D) The commission paid to the broker.
+11. If a futures trader's account balance falls below the "maintenance margin," the trader must: A) Close the position immediately B) Deposit additional funds to restore the account to the initial margin level C) Pay a penalty to the exchange D) Wait for the price to recover.
+12. A "put-call parity" relationship states that: A) Put and call premiums are always equal B) The price of a European call plus the present value of the strike price equals the price of a European put plus the underlying asset price C) Puts are always more expensive than calls D) Calls are always more expensive than puts.
+13. The "Greeks" in options pricing measure: A) The probability of exercise B) The sensitivity of the option price to various factors (delta, gamma, theta, vega) C) The intrinsic value of the option D) The time to expiration only.
+14. "Delta" in options pricing measures: A) The sensitivity of the option price to changes in volatility B) The sensitivity of the option price to changes in the underlying asset price C) The rate of time decay D) The sensitivity to interest rate changes.
+15. A "delta-neutral" portfolio is one that: A) Has zero exposure to changes in the underlying asset price B) Has zero exposure to volatility C) Has zero time decay D) Has zero gamma.
+16. The "Vega" of an option measures sensitivity to changes in: A) The underlying asset price B) The risk-free rate C) Implied volatility D) Time to expiration.
+17. "Theta" in options pricing represents: A) The sensitivity to the underlying price B) The rate of time decay of the option premium C) The sensitivity to volatility D) The sensitivity to interest rates.
+18. A "covered call" strategy involves: A) Buying a call and selling a put B) Owning the underlying stock and selling a call option against it C) Buying two calls D) Selling a naked put.
+19. A "protective put" strategy involves: A) Owning the underlying stock and buying a put option to limit downside risk B) Selling a put and buying a call C) Buying a straddle D) Selling a strangle.
+20. The "intrinsic value" of a call option is: A) Max(0, Strike Price - Stock Price) B) Max(0, Stock Price - Strike Price) C) The option premium minus time value D) Always equal to the option premium.
+21. If a call option has a strike price of $50 and the stock is trading at $55, the intrinsic value is: A) $0 B) $5 C) $50 D) $55.
+22. A "naked put" is a put option that is: A) Covered by owning the underlying stock B) Written without owning the underlying stock or having cash to cover the obligation C) Part of a straddle D) Exercised early.
+23. The "time value" of an option is calculated as: A) Intrinsic value - Premium B) Premium - Intrinsic value C) Strike price - Stock price D) Premium + Intrinsic value.
+24. As an option approaches expiration, its time value: A) Increases B) Decreases C) Remains constant D) Becomes negative.
+25. An "American option" differs from a "European option" because an American option: A) Can only be exercised at expiration B) Can be exercised at any time before expiration C) Is traded only in the US D) Has no time value.
+26. The "risk-neutral valuation" approach to pricing options assumes that: A) Investors are risk-averse B) Investors are indifferent to risk, and all assets earn the risk-free rate C) The market is inefficient D) Volatility is zero.
+27. The Black-Scholes model is used to price: A) American options B) European options C) Futures contracts D) Forward contracts.
+28. In the Black-Scholes model, an increase in the volatility of the underlying asset will: A) Decrease the value of both calls and puts B) Increase the value of both calls and puts C) Increase calls but decrease puts D) Decrease calls but increase puts.
+29. A "bull call spread" involves: A) Buying a call at a lower strike and selling a call at a higher strike B) Buying a put at a lower strike and selling a put at a higher strike C) Buying two calls D) Selling two calls.
+30. A "bear put spread" involves: A) Buying a put at a higher strike and selling a put at a lower strike B) Buying a call at a higher strike and selling a call at a lower strike C) Buying two puts D) Selling two puts.
+31. The "maximum profit" of a bull call spread is: A) Unlimited B) The difference between the two strike prices minus the net premium paid C) The net premium paid D) The higher strike price.
+32. The "maximum loss" of a bull call spread is: A) Unlimited B) The difference between the two strike prices C) The net premium paid D) The lower strike price.
+33. A "butterfly spread" using calls involves: A) Buying one call at a low strike, selling two calls at a middle strike, and buying one call at a high strike B) Buying two calls and selling one put C) Buying a straddle and selling a strangle D) Buying three calls.
+34. The "maximum profit" of a long butterfly spread occurs when: A) The stock price is at the lowest strike at expiration B) The stock price is at the highest strike at expiration C) The stock price is at the middle strike at expiration D) The stock price is far above all strikes.
+35. An "iron condor" is a combination of: A) A bull call spread and a bear put spread B) A bull put spread and a bear call spread C) Two straddles D) Two strangles.
+36. The "maximum profit" of an iron condor is: A) Unlimited B) The net premium received C) The difference between the strikes D) The margin requirement.
+37. A "calendar spread" (time spread) involves: A) Buying and selling options with different strike prices but the same expiration B) Buying and selling options with the same strike price but different expirations C) Buying a call and a put D) Selling a straddle.
+38. The "implied volatility" of an option is: A) The historical volatility of the underlying asset B) The volatility that, when input into an option pricing model, produces the current market price of the option C) Always equal to the realized volatility D) The standard deviation of the option's returns.
+39. A "volatility smile" refers to the observation that: A) Implied volatility is the same for all strike prices B) Implied volatility is higher for deep in-the-money and deep out-of-the-money options compared to at-the-money options C) Implied volatility decreases as expiration approaches D) Implied volatility is always lower than historical volatility.
+40. "Gamma" in options pricing measures: A) The rate of change of delta with respect to the underlying price B) The rate of change of the option price with respect to time C) The sensitivity to volatility D) The sensitivity to interest rates.
+41. A "gamma-neutral" portfolio is one that: A) Has zero delta B) Has zero second-order sensitivity to the underlying price C) Has zero vega D) Has zero theta.
+42. "Rho" in options pricing measures sensitivity to changes in: A) The underlying asset price B) Volatility C) The risk-free interest rate D) Time to expiration.
+43. A "synthetic long stock" position can be created by: A) Buying a call and selling a put at the same strike B) Buying a put and selling a call C) Buying two calls D) Selling two puts.
+44. A "synthetic short stock" position can be created by: A) Buying a call and selling a put B) Selling a call and buying a put at the same strike C) Buying two puts D) Selling two calls.
+45. "Put-call parity" for European options on a non-dividend-paying stock is expressed as: A) C + PV(K) = P + S B) C + S = P + PV(K) C) C - P = S + PV(K) D) C + P = S - PV(K).
+46. If put-call parity is violated, an arbitrageur can: A) Do nothing B) Earn a risk-free profit by simultaneously buying the underpriced side and selling the overpriced side C) Only profit if the stock price increases D) Only profit if volatility increases.
+47. The "cost of carry" model for futures pricing states that the futures price equals: A) The spot price plus the cost of carrying the asset to expiration B) The spot price minus the cost of carrying C) The expected future spot price D) The strike price of a related option.
+48. For a commodity with high storage costs, the futures price will typically be: A) Lower than the spot price B) Higher than the spot price (contango) C) Equal to the spot price D) Unrelated to the spot price.
+49. "Normal backwardation" occurs when: A) The futures price is above the expected future spot price B) The futures price is below the expected future spot price C) The futures price equals the spot price D) The market is in contango.
+50. A "cash-and-carry arbitrage" involves: A) Buying the futures contract and selling the spot asset B) Buying the spot asset and selling the futures contract when the futures price is too high C) Buying both the spot and futures D) Selling both the spot and futures.
+51. The "convenience yield" is most relevant for: A) Financial futures B) Commodity futures C) Currency futures D) Interest rate futures.
+52. A "reverse cash-and-carry arbitrage" involves: A) Buying the spot and selling the futures B) Short-selling the spot asset and buying the futures when the futures price is too low C) Buying both D) Selling both.
+53. "Delivery options" in a futures contract give the: A) Buyer the choice of delivery location B) Seller the choice of which deliverable grade, location, or timing to use C) Exchange the right to cancel the contract D) Clearinghouse the right to set the price.
+54. The "cheapest-to-deliver" (CTD) bond in a Treasury futures contract is the bond that: A) Has the highest coupon B) Has the longest maturity C) Minimizes the seller's cost of fulfilling the delivery obligation D) Has the highest yield.
+55. A "conversion factor" in Treasury futures is used to: A) Convert the futures price to a spot price B) Adjust the invoice price for differences in coupon and maturity among deliverable bonds C) Calculate the margin requirement D) Determine the daily settlement price.
+56. The "invoice price" in a Treasury futures delivery is calculated as: A) Futures price × Conversion factor + Accrued interest B) Futures price + Conversion factor C) Spot price × Conversion factor D) Futures price - Accrued interest.
+57. A "Eurodollar futures" contract is based on: A) The EUR/USD exchange rate B) The 3-month LIBOR (or SOFR) interest rate C) European stock indices D) Euro-denominated bonds.
+58. A "duration-based hedge" using futures aims to: A) Eliminate all interest rate risk B) Match the duration of the futures position to the duration of the portfolio being hedged C) Speculate on interest rate movements D) Lock in a specific yield.
+59. The "hedge ratio" for a duration-based hedge is calculated as: A) Portfolio Value / Futures Price B) (Portfolio Duration × Portfolio Value) / (Futures Duration × Futures Price) C) Portfolio Value × Futures Duration D) Futures Price / Portfolio Value.
+60. A "stack hedge" involves: A) Using multiple futures contracts with different expirations B) Concentrating the hedge in the nearest-maturity futures contract C) Using options instead of futures D) Hedging only a portion of the exposure.
+61. A "strip hedge" involves: A) Using a single futures contract B) Using a series of futures contracts with sequential expirations to match the cash flow schedule C) Using options D) Hedging only the principal.
+62. "Basis risk" in hedging refers to: A) The risk that the futures price will not move in perfect correlation with the spot price of the hedged asset B) The risk of default by the counterparty C) The risk of margin calls D) The risk of early exercise.
+63. "Cross-hedging" occurs when: A) The hedged asset and the futures underlying asset are identical B) The hedged asset and the futures underlying asset are different but correlated C) The hedge is perfectly effective D) No futures contract exists for the asset.
+64. The "optimal hedge ratio" minimizes: A) The cost of the hedge B) The variance of the hedged portfolio's returns C) The basis risk D) The margin requirement.
+65. A "rolling hedge" involves: A) Using a single long-dated futures contract B) Repeatedly entering and exiting short-dated futures contracts as they expire C) Using options D) Hedging only once.
+66. "Contango" in a futures market means: A) Futures prices are below spot prices B) Futures prices are above spot prices C) Futures prices equal spot prices D) The market is illiquid.
+67. "Backwardation" in a futures market means: A) Futures prices are above spot prices B) Futures prices are below spot prices C) Futures prices equal spot prices D) The market is closed.
+68. A "spread trade" in futures involves: A) Taking a position in a single futures contract B) Simultaneously buying and selling related futures contracts to profit from the price difference C) Hedging a physical position D) Exercising an option.
+69. An "inter-delivery spread" involves: A) Buying and selling futures on different commodities B) Buying and selling futures on the same commodity with different delivery months C) Buying and selling futures on different exchanges D) Buying futures and selling options.
+70. An "inter-commodity spread" involves: A) Buying and selling futures on the same commodity B) Buying and selling futures on different but related commodities C) Buying and selling options D) Hedging a physical position.
+71. The "daily settlement" (mark-to-market) process in futures ensures that: A) Gains and losses are realized only at expiration B) Gains and losses are credited or debited to margin accounts daily C) The futures price equals the spot price D) No margin calls occur.
+72. "Open interest" in a futures market refers to: A) The total volume traded in a day B) The total number of outstanding (unexpired) contracts C) The number of contracts exercised D) The margin requirement.
+73. A "block trade" in futures is: A) A small retail trade B) A large, privately negotiated trade that is subsequently reported to the exchange C) A trade executed during the opening auction D) A trade that is immediately cancelled.
+74. The "tick size" in a futures contract is: A) The minimum price increment B) The maximum daily price move C) The margin requirement D) The contract size.
+75. "Circuit breakers" in futures markets are designed to: A) Increase trading volume B) Halt trading temporarily during extreme price movements to prevent panic C) Guarantee profits D) Eliminate volatility.
+76. A "spread order" in futures allows a trader to: A) Execute two legs of a spread simultaneously at a specified price difference B) Place a limit order on a single contract C) Hedge a physical position D) Exercise an option. 77. The "delivery month" in a futures contract specifies: A) The month the contract was issued B) The month in which the underlying asset must be delivered (or the contract cash-settled) C) The month the margin is due D) The month the option expires.
+78. "Cash settlement" in a futures contract means: A) The physical asset is delivered B) The contract is settled by a cash payment based on the difference between the final settlement price and the contract price C) The contract is cancelled D) The margin is returned.
+79. A "physically settled" futures contract requires: A) Cash payment only B) Actual delivery of the underlying asset C) Early exercise D) Option exercise.
+80. The "clearinghouse" in a futures market serves as: A) The buyer to every seller and the seller to every buyer, guaranteeing performance B) A regulator C) A broker D) A speculator.
+81. "Initial margin" in futures is typically: A) 100% of the contract value B) A small percentage (e.g., 3-10%) of the contract value C) Equal to the daily settlement amount D) Zero.
+82. A "margin call" occurs when: A) The account balance exceeds the initial margin B) The account balance falls below the maintenance margin C) The futures price increases D) The contract expires.
+83. The "variation margin" is: A) The initial deposit B) The additional funds required to restore the margin account after a margin call C) The commission D) The settlement price.
+84. "Leverage" in futures trading arises because: A) The trader must pay the full contract value upfront B) The trader only needs to post a small fraction of the contract value as margin C) Futures are risk-free D) Futures have no expiration.
+85. The "notional value" of a futures contract is: A) The margin requirement B) The contract size multiplied by the futures price C) The daily settlement amount D) The commission.
+86. A "short hedge" involves: A) Buying futures to protect against price increases B) Selling futures to protect against price decreases C) Buying options D) Selling options.
+87. A "long hedge" involves: A) Selling futures to protect against price decreases B) Buying futures to protect against price increases C) Buying puts D) Selling calls.
+88. The "basis" in hedging is defined as: A) Spot price - Futures price B) Futures price - Spot price C) The margin requirement D) The contract size.
+89. "Basis strengthening" occurs when: A) The basis becomes more positive (or less negative) B) The basis becomes more negative C) The spot price falls D) The futures price rises.
+90. "Basis weakening" occurs when: A) The basis becomes more positive B) The basis becomes more negative (or less positive) C) The spot price rises D) The futures price falls.
+91. A "perfect hedge" eliminates all risk when: A) The basis remains constant B) The basis changes unpredictably C) The futures price is volatile D) The spot price is stable.
+92. "Over-hedging" occurs when: A) The futures position is smaller than the exposure B) The futures position is larger than the exposure C) The hedge is perfectly matched D) No hedge is used.
+93. "Under-hedging" occurs when: A) The futures position is larger than the exposure B) The futures position is smaller than the exposure C) The hedge is perfectly matched D) The basis is zero.
+94. A "tailing the hedge" adjustment accounts for: A) The daily settlement of futures gains and losses B) The cost of carry C) The convenience yield D) The delivery option.
+95. The "minimum variance hedge ratio" is estimated using: A) The correlation between spot and futures price changes B) The average spot price C) The futures price D) The margin requirement.
+96. "Stack-and-roll" hedging involves: A) Using a single long-dated contract B) Stacking the hedge in the nearest contract and rolling it forward as it expires C) Using options D) Hedging only the interest rate risk.
+97. "Strip hedging" is preferred over "stack hedging" when: A) The yield curve is flat B) The cash flows to be hedged occur at multiple future dates C) The exposure is short-term D) The basis risk is zero.
+98. The "duration gap" of a financial institution measures: A) The difference between the duration of assets and the duration of liabilities B) The difference between the coupon rate and the yield C) The time to maturity D) The credit spread.
+99. A "key rate duration" measures sensitivity to: A) A parallel shift in the yield curve B) A change in a specific point on the yield curve C) Changes in credit spreads D) Changes in volatility.
+100. "Convexity" in bond pricing measures: A) The first derivative of price with respect to yield B) The second derivative of price with respect to yield, capturing the curvature of the price-yield relationship C) The duration D) The yield to maturity.
+SECTION 2: Case-Based Questions (4 Scenarios, 1 Hour)
+Case 1: Titan Industries (FSA & Corporate Governance)
+Titan Industries is a publicly traded manufacturing company. The following data is available:
+Net Sales: $200,000,000
+Net Income: $18,000,000
+Total Assets: $150,000,000
+Net Fixed Assets: $80,000,000
+Interest-Bearing Debt: $50,000,000
+Total Equity: $70,000,000
+EBIT: $28,000,000
+Interest Expense: $4,000,000
+Tax Rate: 25%
+The company has a dual-class share structure: Class A (1 vote per share, held by public) and Class B (10 votes per share, held by the founding family, who own 15% of economic equity but 65% of voting power).
+CBQ 1. Calculate Titan's Fixed Asset Turnover and Return on Invested Capital (ROIC).
+CBQ 2. Calculate Titan's Interest Coverage Ratio and explain what it indicates about the company's financial health.
+CBQ 3. Identify two potential corporate governance concerns associated with Titan's dual-class share structure.
+CBQ 4. If an activist investor acquires a significant stake in Class A shares and demands board representation, what two defensive mechanisms could Titan's board deploy to resist the activist?
+Case 2: Pinnacle Aerospace (Decision Analysis & Probability-Weighted NPV)
+Pinnacle Aerospace is evaluating a new satellite project. The initial investment is $20,000,000. The project has three possible outcomes over its 5-year life:
+Scenario A (High Demand): 40% probability, annual cash inflow of $8,000,000.
+Scenario B (Moderate Demand): 35% probability, annual cash inflow of $5,000,000.
+Scenario C (Low Demand): 25% probability, annual cash inflow of $2,000,000. The company's WACC is 11%. (Use PVIFA 11%, 5 years = 3.6959).
+CBQ 5. Calculate the NPV for each scenario (A, B, and C).
+CBQ 6. Calculate the probability-weighted (expected) NPV of the project.
+CBQ 7. Should Pinnacle accept the project based on the expected NPV? Justify your answer.
+CBQ 8. If Pinnacle has the "option to abandon" the project after Year 2 if Scenario C materializes (recovering $10,000,000 in salvage value), how would this real option affect the project's overall attractiveness?
+Case 3: Global Grain Traders (Risk Management & Futures Hedging)
+Global Grain Traders expects to sell 500,000 bushels of wheat in 3 months. The current spot price is $7.00/bushel. To hedge against price declines, the company sells 100 wheat futures contracts (5,000 bushels each) at $7.20/bushel. The initial margin is $3,000 per contract, and the maintenance margin is $2,200 per contract.
+At the end of Month 1, the futures price settles at $7.35/bushel.
+At the end of Month 3, the futures price is $6.80/bushel, and the spot price is $6.75/bushel. The company closes its futures position and sells the wheat in the spot market.
+CBQ 9. Calculate the total initial margin deposit required for the 100 contracts.
+CBQ 10. Calculate the margin account balance per contract at the end of Month 1. Is there a margin call?
+CBQ 11. Calculate the total gain or loss on the futures position when it is closed at the end of Month 3.
+CBQ 12. Calculate the effective selling price per bushel for the wheat (spot sale + futures gain/loss). How does this compare to the original spot price of $7.00?
+Case 4: Meridian Health Systems (Seasonal Cash Budget & Ethics)
+Meridian Health Systems is preparing a seasonal cash budget for Q1. The company experiences significant seasonality due to flu season.
+Beginning cash balance (Jan 1): $500,000.
+Expected cash collections: Jan $2,000,000; Feb $3,500,000; Mar $2,500,000.
+Expected cash disbursements: Jan $1,800,000; Feb $2,800,000; Mar $2,200,000.
+Minimum cash balance required: $400,000.
+Borrowing available in increments of $100,000 at 1% monthly interest. Simultaneously, the CFO discovers that the VP of Operations has been backdating purchase orders to shift expenses from Q4 to Q1, artificially inflating last year's year-end profit to trigger executive bonuses.
+CBQ 13. Calculate the expected ending cash balance for January and February before any financing activities.
+CBQ 14. Determine if Meridian needs to borrow in January or February, and if so, how much.
+CBQ 15. According to the IMA Statement, which specific ethical standards is the VP of Operations violating by backdating purchase orders?
+CBQ 16. Outline the CFO's ethical obligations under the IMA guidelines for resolving this conflict, including the escalation process.
+📂 DELIVERABLES: Answer Key & Explanations
+Section 1: Compact Answer Key (1-100)
+1.B 2.B 3.A 4.B 5.B 6.B 7.B 8.B 9.B 10.B 11.B 12.B 13.B 14.B 15.A 16.C 17.B 18.B 19.A 20.B 21.B 22.B 23.B 24.B 25.B 26.B 27.B 28.B 29.A 30.A 31.B 32.C 33.A 34.C 35.B 36.B 37.B 38.B 39.B 40.A 41.B 42.C 43.A 44.B 45.A 46.B 47.A 48.B 49.B 50.B 51.B 52.B 53.B 54.C 55.B 56.A 57.B 58.B 59.B 60.B 61.B 62.A 63.B 64.B 65.B 66.B 67.B 68.B 69.B 70.B 71.B 72.B 73.B 74.A 75.B 76.A 77.B 78.B 79.B 80.A 81.B 82.B 83.B 84.B 85.B 86.B 87.B 88.A 89.A 90.B 91.A 92.B 93.B 94.A 95.A 96.B 97.B 98.A 99.B 100.B
+Section 2: Case-Based Solutions & Explanations
+Case 1: Titan Industries
+CBQ 1: Fixed Asset Turnover = Net Sales / Net Fixed Assets = $200M / $80M = 2.5x. ROIC = NOPAT / Invested Capital. NOPAT = EBIT(1-t) = $28M × 0.75 = $21M. Invested Capital = Debt + Equity = $50M + $70M = $120M. ROIC = $21M / $120M = 17.5%.
+CBQ 2: Interest Coverage = EBIT / Interest = $28M / $4M = 7.0x. This indicates strong financial health, as the company generates 7 times the operating income needed to cover its interest obligations, suggesting low default risk.
+CBQ 3: Two governance concerns: (1) Disproportionate voting power allows the founding family to control board elections and major decisions despite owning only 15% of economic equity, potentially overriding the interests of public shareholders. (2) Entrenchment risk — the family may resist value-enhancing changes (e.g., M&A, dividend increases) that would benefit all shareholders but reduce their control.
+CBQ 4: Two defensive mechanisms: (1) Staggered board — only a fraction of directors are elected each year, making it impossible for the activist to gain board control in a single proxy fight. (2) Poison pill (shareholder rights plan) — allows existing shareholders (other than the activist) to buy additional shares at a steep discount if the activist crosses a ownership threshold, diluting the activist's stake.
+Case 2: Pinnacle Aerospace
+CBQ 5:
+Scenario A NPV = ($8M × 3.6959) - $20M = $29,567,200 - $20M = $9,567,200.
+Scenario B NPV = ($5M × 3.6959) - $20M = $18,479,500 - $20M = -$1,520,500.
+Scenario C NPV = ($2M × 3.6959) - $20M = $7,391,800 - $20M = -$12,608,200.
+CBQ 6: Expected NPV = (0.40 × $9,567,200) + (0.35 × -$1,520,500) + (0.25 × -$12,608,200) = $3,826,880 - $532,175 - $3,152,050 = $142,655.
+CBQ 7: Yes, Pinnacle should accept the project. The expected NPV is positive ($142,655), indicating that on a probability-weighted basis, the project creates shareholder value.
+CBQ 8: The option to abandon adds significant value. If Scenario C materializes, Pinnacle can exit after Year 2 and recover $10M in salvage, rather than continuing to generate only $2M/year for 3 more years (PV ≈ $4.9M). This limits the downside loss in the worst-case scenario, effectively increasing the expected NPV and making the project more attractive than the base analysis suggests.
+Case 3: Global Grain Traders
+CBQ 9: Total Initial Margin = 100 contracts × $3,000 = $300,000.
+CBQ 10: Price change = $7.35 - $7.20 = +$0.15/bushel (adverse for a short position). Loss per contract = 5,000 × $0.15 = $750. Balance per contract = $3,000 - $750 = $2,250. Since $2,250 > $2,200 maintenance margin, No margin call (barely above the threshold).
+CBQ 11: Total price change from entry to close = $7.20 - $6.80 = +$0.40/bushel (favorable for short). Total gain = 500,000 bushels × $0.40 = $200,000 gain.
+CBQ 12: Spot sale revenue = 500,000 × $6.75 = $3,375,000. Futures gain = $200,000. Total effective revenue = $3,575,000. Effective price = $3,575,000 / 500,000 = $7.15/bushel. This is $0.15 higher than the original spot price of $7.00, demonstrating the hedge's effectiveness in locking in a price close to the original futures price (the $0.05 difference from $7.20 is due to basis change).
+Case 4: Meridian Health Systems
+CBQ 13:
+Jan Ending Cash (before financing) = $500,000 + $2,000,000 - $1,800,000 = $700,000.
+Feb Ending Cash (before financing) = $700,000 + $3,500,000 - $2,800,000 = $1,400,000.
+CBQ 14: Both January ($700,000) and February ($1,400,000) ending balances exceed the $400,000 minimum. No borrowing is needed in either month.
+CBQ 15: The VP of Operations is violating Integrity (engaging in conduct that prejudices ethical duties and subverts the legitimate objectives of the organization) and Credibility (failing to communicate information fairly and objectively, and deliberately misrepresenting the timing of expenses to manipulate financial results).
+CBQ 16: The CFO should: (1) Discuss the issue with the VP of Operations and demand the entries be corrected. (2) If the VP refuses, escalate to the next higher level (e.g., CEO, Audit Committee, or Board of Directors). (3) Consult an IMA ethics counselor or legal counsel if needed. (4) Ensure the prior period financials are restated to correct the misstatement. The CFO must not ignore the issue or participate in the manipulation, even under pressure.
+Essential Formula Sheet (For This Simulation)
+Fixed Asset Turnover = Net Sales / Net Fixed Assets
+ROIC = NOPAT / (Interest-Bearing Debt + Equity)
+Interest Coverage = EBIT / Interest Expense
+Expected NPV = Σ (Probability × Scenario NPV)
+Futures Gain/Loss (Short) = (Entry Price - Exit Price) × Contract Size × Number of Contracts
+Effective Hedged Price = Spot Sale Price + (Futures Gain/Loss per unit)
+Margin Call = Occurs when Account Balance < Maintenance Margin

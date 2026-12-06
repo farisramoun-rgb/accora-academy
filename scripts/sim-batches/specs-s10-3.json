@@ -1,0 +1,142 @@
+[
+ {
+  "topicId": "cmv0a2slf009g13ik9cptkodu",
+  "conceptIndex": 1,
+  "spec": {
+   "kind": "formula",
+   "title": "Cost of Unused Capacity and the Death Spiral",
+   "caption": "Plan production below practical capacity and the unpriced overhead shows up as unused-capacity cost. Price off the master-budget rate and watch unit cost climb as volume falls.",
+   "insight": "Unused-capacity cost equals idle units times the practical-capacity rate; pricing off the master-budget rate makes unit cost rise when demand falls, which can feed the death spiral.",
+   "params": [
+    { "name": "practical_units", "label": "Practical Capacity", "min": 20000, "max": 100000, "step": 1000, "default": 60000, "unit": "units" },
+    { "name": "planned_units", "label": "Planned Production", "min": 10000, "max": 90000, "step": 1000, "default": 40000, "unit": "units" },
+    { "name": "fixed_overhead", "label": "Fixed Overhead", "min": 200000, "max": 2000000, "step": 10000, "default": 800000, "unit": "$" },
+    { "name": "variable_cost", "label": "Variable Cost per Unit", "min": 5, "max": 50, "step": 1, "default": 20, "unit": "$" },
+    { "name": "price_markup", "label": "Markup on Absorption Cost", "min": 0, "max": 40, "step": 5, "default": 20, "unit": "%" }
+   ],
+   "outputs": [
+    { "name": "unused_cost", "label": "Cost of Unused Capacity", "formula": "max(practical_units - planned_units, 0) * (fixed_overhead / practical_units)", "precision": 0, "emphasis": true },
+    { "name": "rate_planned", "label": "Overhead Rate at Planned Volume", "formula": "fixed_overhead / planned_units", "precision": 2 },
+    { "name": "price", "label": "Price from Absorption Cost", "formula": "variable_cost + (fixed_overhead / planned_units) * (1 + price_markup / 100)", "precision": 2 }
+   ],
+   "scenarios": [
+    { "label": "Demand falls, rate rises", "description": "Planned volume drops well below practical capacity, so the same fixed overhead is spread over fewer units and the absorption-based price jumps.", "changes": [{ "name": "planned_units", "value": 25000 }] },
+    { "label": "Plan at practical capacity", "description": "Planning at practical capacity aligns the overhead rate with what the plant can realistically produce, and unused-capacity cost disappears.", "changes": [{ "name": "planned_units", "value": 60000 }] },
+    { "label": "Overproduce to absorb overhead", "description": "Producing above planned demand lowers the apparent unit cost, but the extra units only build inventory and consume cash.", "changes": [{ "name": "planned_units", "value": 85000 }] }
+   ],
+   "chart": { "sweep": "planned_units", "series": ["price", "rate_planned"], "xAxisLabel": "Planned Production (units)", "yAxisLabel": "$ per Unit" }
+  }
+ },
+ {
+  "topicId": "cmv0a2slf009g13ik9cptkodu",
+  "conceptIndex": 2,
+  "spec": {
+   "kind": "scenario",
+   "title": "Capacity Choices: Pricing, Performance, and Strategy",
+   "caption": "Producing more than demand spreads fixed overhead over extra units, flattering unit cost while inventory absorbs the cash. Compare producing to demand, overproducing, and underproducing.",
+   "insight": "Practical-capacity thinking protects long-run pricing and stops managers from lowering unit cost artificially by overproducing inventory nobody has ordered.",
+   "params": [
+    { "name": "actual_units", "label": "Units Produced", "min": 10000, "max": 100000, "step": 1000, "default": 50000, "unit": "units" },
+    { "name": "demand_units", "label": "Units Demanded and Sold", "min": 10000, "max": 80000, "step": 1000, "default": 40000, "unit": "units" },
+    { "name": "fixed_overhead", "label": "Fixed Overhead", "min": 300000, "max": 1500000, "step": 10000, "default": 900000, "unit": "$" },
+    { "name": "variable_cost", "label": "Variable Cost per Unit", "min": 10, "max": 40, "step": 1, "default": 20, "unit": "$" }
+   ],
+   "outputs": [
+    { "name": "unit_cost", "label": "Absorption Unit Cost", "formula": "variable_cost + fixed_overhead / actual_units", "precision": 2, "emphasis": true },
+    { "name": "inventory_units", "label": "Inventory Build (units)", "formula": "actual_units - demand_units", "precision": 0 },
+    { "name": "inventory_value", "label": "Cash Tied Up in Inventory", "formula": "max(actual_units - demand_units, 0) * (variable_cost + fixed_overhead / actual_units)", "precision": 0 }
+   ],
+   "scenarios": [
+    { "label": "Produce to demand", "description": "Output matches what customers bought, so no inventory builds and unit cost reflects the genuine volume.", "changes": [{ "name": "actual_units", "value": 40000 }, { "name": "demand_units", "value": 40000 }] },
+    { "label": "Overproduce to flatter unit cost", "description": "Extra units absorb fixed overhead and lower reported unit cost, but 30,000 unsold units tie up cash in the warehouse.", "changes": [{ "name": "actual_units", "value": 70000 }, { "name": "demand_units", "value": 40000 }] },
+    { "label": "Severe overproduction", "description": "Pushing output far beyond demand minimizes apparent unit cost while inventory balloons, exactly the behavior practical-capacity evaluation is meant to stop.", "changes": [{ "name": "actual_units", "value": 95000 }, { "name": "demand_units", "value": 40000 }] },
+    { "label": "Underproduce", "description": "Output falls below demand, leaving fixed overhead underabsorbed and the true unit cost higher than planned.", "changes": [{ "name": "actual_units", "value": 25000 }, { "name": "demand_units", "value": 40000 }] }
+   ],
+   "chart": { "sweep": "actual_units", "series": ["unit_cost"], "xAxisLabel": "Units Produced", "yAxisLabel": "Absorption Unit Cost ($)" }
+  }
+ },
+ {
+  "topicId": "cmv0a2slf009g13ik9cptkodu",
+  "conceptIndex": 3,
+  "spec": {
+   "kind": "formula",
+   "title": "Absorption Costing and the Year-End Inventory Trap",
+   "caption": "Compare absorption and variable operating income when production differs from sales. The gap is fixed overhead deferred into inventory.",
+   "insight": "Under absorption costing, building inventory raises reported income purely by deferring fixed overhead, even though no extra cash comes in; that is the trap the CMA tests.",
+   "params": [
+    { "name": "produced_units", "label": "Units Produced", "min": 20000, "max": 100000, "step": 1000, "default": 60000, "unit": "units" },
+    { "name": "sold_units", "label": "Units Sold", "min": 20000, "max": 100000, "step": 1000, "default": 40000, "unit": "units" },
+    { "name": "fixed_overhead", "label": "Fixed Overhead", "min": 300000, "max": 1500000, "step": 10000, "default": 900000, "unit": "$" },
+    { "name": "variable_cost", "label": "Variable Cost per Unit", "min": 10, "max": 40, "step": 1, "default": 20, "unit": "$" },
+    { "name": "price", "label": "Selling Price per Unit", "min": 40, "max": 120, "step": 1, "default": 60, "unit": "$" }
+   ],
+   "outputs": [
+    { "name": "absorption_income", "label": "Absorption Operating Income", "formula": "sold_units * price - sold_units * variable_cost - sold_units * (fixed_overhead / produced_units)", "precision": 0, "emphasis": true },
+    { "name": "variable_income", "label": "Variable Costing Operating Income", "formula": "sold_units * (price - variable_cost) - fixed_overhead", "precision": 0 },
+    { "name": "income_gap", "label": "Absorption minus Variable Income", "formula": "fixed_overhead * (produced_units - sold_units) / produced_units", "precision": 0 }
+   ],
+   "scenarios": [
+    { "label": "Produce equals sales", "description": "With no inventory change, absorption and variable income agree because all fixed overhead flows through cost of goods sold.", "changes": [{ "name": "produced_units", "value": 40000 }, { "name": "sold_units", "value": 40000 }] },
+    { "label": "Build inventory", "description": "Producing 20,000 more units than were sold defers part of fixed overhead into ending inventory and lifts absorption income.", "changes": [{ "name": "produced_units", "value": 60000 }, { "name": "sold_units", "value": 40000 }] },
+    { "label": "Heavy year-end buildup", "description": "A large production overhang flatters absorption profit while cash is trapped in unsold stock, the classic year-end absorption trap.", "changes": [{ "name": "produced_units", "value": 95000 }, { "name": "sold_units", "value": 30000 }] },
+    { "label": "Sell down inventory", "description": "Selling more than is produced releases previously deferred fixed overhead, so absorption income falls below variable income.", "changes": [{ "name": "produced_units", "value": 30000 }, { "name": "sold_units", "value": 60000 }] }
+   ],
+   "chart": { "sweep": "produced_units", "series": ["absorption_income", "variable_income"], "xAxisLabel": "Units Produced", "yAxisLabel": "Operating Income ($)" }
+  }
+ },
+ {
+  "topicId": "cmv0a2slf009g13ik9cptkodu",
+  "conceptIndex": 4,
+  "spec": {
+   "kind": "scenario",
+   "title": "Capacity Choice, Volume Variance, and the Bottleneck",
+   "caption": "The capacity level you choose sets the denominator for fixed overhead. See the production volume variance that appears when actual volume diverges from the chosen budget.",
+   "insight": "The production volume variance is actual minus budgeted volume times the fixed rate, so choosing practical capacity makes idle capacity visible and points attention at the bottleneck.",
+   "params": [
+    { "name": "budget_units", "label": "Budgeted Capacity (Practical)", "min": 20000, "max": 90000, "step": 1000, "default": 60000, "unit": "units" },
+    { "name": "actual_units", "label": "Actual Production", "min": 10000, "max": 90000, "step": 1000, "default": 45000, "unit": "units" },
+    { "name": "fixed_rate", "label": "Standard Fixed Overhead Rate", "min": 5, "max": 30, "step": 1, "default": 12, "unit": "$" }
+   ],
+   "outputs": [
+    { "name": "volume_variance", "label": "Production Volume Variance", "formula": "(actual_units - budget_units) * fixed_rate", "precision": 0, "emphasis": true },
+    { "name": "idle_units", "label": "Idle Capacity (units)", "formula": "max(budget_units - actual_units, 0)", "precision": 0 },
+    { "name": "applied_overhead", "label": "Fixed Overhead Applied", "formula": "actual_units * fixed_rate", "precision": 0 }
+   ],
+   "scenarios": [
+    { "label": "Operate at practical capacity", "description": "Actual output matches the practical-capacity budget, so the volume variance is zero and no idle-capacity cost is hidden.", "changes": [{ "name": "actual_units", "value": 60000 }] },
+    { "label": "Demand shortfall", "description": "The plant runs 15,000 units below practical capacity, producing an unfavorable volume variance that flags unused capacity.", "changes": [{ "name": "actual_units", "value": 45000 }] },
+    { "label": "Overtime above practical", "description": "Output exceeds the practical budget through overtime, giving a favorable volume variance but likely extra cost and quality risk elsewhere.", "changes": [{ "name": "actual_units", "value": 75000 }] },
+    { "label": "Downsizing decision", "description": "Sustained low volume turns half the facility idle; the variance quantifies the case for downsizing or finding new demand.", "changes": [{ "name": "actual_units", "value": 30000 }] }
+   ],
+   "chart": { "sweep": "actual_units", "series": ["volume_variance", "applied_overhead"], "xAxisLabel": "Actual Production (units)", "yAxisLabel": "$" }
+  }
+ },
+ {
+  "topicId": "cmw9m3d7800ioxj9n6syqlmo8",
+  "conceptIndex": 0,
+  "spec": {
+   "kind": "scenario",
+   "title": "Why Capital Budgeting Needs Discounted Cash Flow",
+   "caption": "Capital projects are large, hard to reverse, and long-lived. Compare NPV and payback across project sizes and horizons to see why timing matters.",
+   "insight": "Scale, irreversibility, and long time horizons make the time value of money central: a project that looks acceptable on payback can still destroy value once cash flows are discounted.",
+   "params": [
+    { "name": "initial_outlay", "label": "Initial Outlay", "min": 100000, "max": 10000000, "step": 50000, "default": 2000000, "unit": "$" },
+    { "name": "annual_cf", "label": "Annual Cash Inflow", "min": 20000, "max": 2000000, "step": 10000, "default": 450000, "unit": "$" },
+    { "name": "years", "label": "Project Life", "min": 3, "max": 20, "step": 1, "default": 8, "unit": "years" },
+    { "name": "discount_rate", "label": "Discount Rate", "min": 4, "max": 20, "step": 0.5, "default": 10, "unit": "%" }
+   ],
+   "outputs": [
+    { "name": "npv", "label": "Net Present Value", "formula": "annual_cf * (1 - pow(1 + discount_rate / 100, years)) / (discount_rate / 100) - initial_outlay", "precision": 0, "emphasis": true },
+    { "name": "payback_years", "label": "Simple Payback", "formula": "initial_outlay / annual_cf", "precision": 1 },
+    { "name": "pv_inflows", "label": "PV of Cash Inflows", "formula": "annual_cf * (1 - pow(1 + discount_rate / 100, years)) / (discount_rate / 100)", "precision": 0 }
+   ],
+   "scenarios": [
+    { "label": "Routine equipment replacement", "description": "A modest, easily justified replacement with a short life. Small scale keeps the decision simple even though discounting still applies.", "changes": [{ "name": "initial_outlay", "value": 200000 }, { "name": "annual_cf", "value": 70000 }, { "name": "years", "value": 5 }, { "name": "discount_rate", "value": 10 }] },
+    { "label": "New plant", "description": "A multi-million dollar facility with a 15-year horizon. Irreversibility and scale make forecast quality and discounting critical.", "changes": [{ "name": "initial_outlay", "value": 5000000 }, { "name": "annual_cf", "value": 900000 }, { "name": "years", "value": 15 }, { "name": "discount_rate", "value": 10 }] },
+    { "label": "Long-horizon strategic R&D", "description": "Returns arrive late and uncertainly, so a higher discount rate heavily penalizes distant cash flows.", "changes": [{ "name": "initial_outlay", "value": 2000000 }, { "name": "annual_cf", "value": 300000 }, { "name": "years", "value": 20 }, { "name": "discount_rate", "value": 15 }] },
+    { "label": "Small quick win", "description": "A short payback project that returns cash quickly, so discounting changes the answer only modestly.", "changes": [{ "name": "initial_outlay", "value": 150000 }, { "name": "annual_cf", "value": 60000 }, { "name": "years", "value": 4 }, { "name": "discount_rate", "value": 8 }] }
+   ],
+   "chart": { "sweep": "years", "series": ["npv", "pv_inflows"], "xAxisLabel": "Project Life (years)", "yAxisLabel": "$" }
+  }
+ }
+]

@@ -1,0 +1,58 @@
+[
+  {
+    "topicId": "cmw9m3nlm00l8xj9nuhew8uzk",
+    "conceptIndex": 1,
+    "spec": {
+      "kind": "formula",
+      "title": "The Whale Curve: Cumulative Customer Profitability",
+      "caption": "Ranked by profit, customers split into tiers: the top creates most of the profit, the middle roughly breaks even, and the tail destroys value.",
+      "insight": "The top ~20% of customers typically generate 150–200% of total profit while the bottom ~20% destroy much of it. Volume alone says nothing — a high-volume 'VIP' can be net-negative once cost-to-serve is counted, and common corporate overhead should never be allocated into this analysis.",
+      "params": [
+        { "name": "total_profit", "label": "Total Company Profit", "min": 1, "max": 1000, "step": 1, "default": 10, "unit": "$M", "description": "Net profit from all customers combined." },
+        { "name": "top_pct", "label": "Top 20% Profit Share", "min": 50, "max": 250, "step": 5, "default": 175, "unit": "%", "description": "Profit created by the most profitable fifth of customers, as % of total." },
+        { "name": "bottom_pct", "label": "Bottom 20% Profit Destroyed", "min": 0, "max": 150, "step": 5, "default": 75, "unit": "%", "description": "% of total profit wiped out by the least profitable fifth (shown as a negative)." }
+      ],
+      "outputs": [
+        { "name": "top_profit", "label": "Top Tier Profit", "formula": "total_profit * top_pct / 100", "precision": 1, "emphasis": true },
+        { "name": "bottom_result", "label": "Bottom Tier Result", "formula": "-total_profit * bottom_pct / 100", "precision": 1, "emphasis": true },
+        { "name": "middle_profit", "label": "Middle Tier Profit", "formula": "total_profit - top_profit - bottom_result", "precision": 1 }
+      ],
+      "scenarios": [
+        { "label": "Classic whale", "description": "Top fifth creates 175% of profit, bottom fifth destroys 75%, middle breaks even.", "changes": [{ "name": "top_pct", "value": 175 }, { "name": "bottom_pct", "value": 75 }] },
+        { "label": "Strong head, leaky tail", "description": "Top tier at 200% but the tail destroys 100% — the middle still only breaks even.", "changes": [{ "name": "top_pct", "value": 200 }, { "name": "bottom_pct", "value": 100 }] },
+        { "label": "Smaller whale", "description": "Top tier at 140% with a mildly negative tail; the middle carries real profit.", "changes": [{ "name": "top_pct", "value": 140 }, { "name": "bottom_pct", "value": 20 }] }
+      ],
+      "chart": { "sweep": "top_pct", "series": ["top_profit", "middle_profit"], "xAxisLabel": "Top 20% Profit Share (%)", "yAxisLabel": "Profit ($M)", "samples": 40 }
+    }
+  },
+  {
+    "topicId": "cmw9m3nlm00l8xj9nuhew8uzk",
+    "conceptIndex": 2,
+    "spec": {
+      "kind": "formula",
+      "title": "Fixing an Unprofitable Customer: Four Levers",
+      "caption": "Model one value-destroying customer and test the managerial responses: surcharges, process redesign, and walking away.",
+      "insight": "An unprofitable customer is a management problem, not only a pricing one. Surcharges test price tolerance, process changes cut cost-to-serve, and firing the customer beats subsidizing them indefinitely.",
+      "params": [
+        { "name": "annual_revenue", "label": "Annual Revenue from Customer", "min": 10000, "max": 5000000, "step": 10000, "default": 500000, "unit": "$" },
+        { "name": "gross_margin_pct", "label": "Gross Margin", "min": 1, "max": 80, "step": 1, "default": 30, "unit": "%", "description": "Gross margin % on this customer's sales." },
+        { "name": "cost_to_serve", "label": "Annual Cost-to-Serve", "min": 0, "max": 1000000, "step": 5000, "default": 200000, "unit": "$", "description": "Order processing, support, returns and other traceable customer costs." },
+        { "name": "surcharge_pct", "label": "Price Surcharge", "min": 0, "max": 100, "step": 5, "default": 0, "unit": "%", "description": "Price increase applied (e.g. small-order surcharges)." },
+        { "name": "volume_loss_pct", "label": "Volume Lost", "min": 0, "max": 100, "step": 5, "default": 0, "unit": "%", "description": "Share of volume lost to the price/process change (100% = customer leaves)." },
+        { "name": "cts_reduction_pct", "label": "Cost-to-Serve Reduction", "min": 0, "max": 90, "step": 5, "default": 0, "unit": "%", "description": "Service-cost savings from process redesign (e.g. weekly bulk orders)." }
+      ],
+      "outputs": [
+        { "name": "current_net", "label": "Current Net Profit", "formula": "annual_revenue * gross_margin_pct / 100 - cost_to_serve", "precision": 0, "emphasis": true },
+        { "name": "adjusted_net", "label": "Adjusted Net Profit", "formula": "annual_revenue * (1 + surcharge_pct / 100) * (1 - volume_loss_pct / 100) * gross_margin_pct / 100 - cost_to_serve * (1 - volume_loss_pct / 100) * (1 - cts_reduction_pct / 100)", "precision": 0, "emphasis": true },
+        { "name": "improvement", "label": "Improvement vs Today", "formula": "adjusted_net - current_net", "precision": 0 }
+      ],
+      "scenarios": [
+        { "label": "Status quo", "description": "Do nothing: healthy 30% gross margin but $200k of service cost leaves the account underwater.", "changes": [{ "name": "surcharge_pct", "value": 0 }, { "name": "volume_loss_pct", "value": 0 }, { "name": "cts_reduction_pct", "value": 0 }] },
+        { "label": "Add surcharges", "description": "+20% price, lose 10% of volume — better, but still negative.", "changes": [{ "name": "surcharge_pct", "value": 20 }, { "name": "volume_loss_pct", "value": 10 }] },
+        { "label": "Redesign the process", "description": "Switch to weekly bulk orders: lose 10% volume but cut service cost 40% — the account turns profitable.", "changes": [{ "name": "volume_loss_pct", "value": 10 }, { "name": "cts_reduction_pct", "value": 40 }] },
+        { "label": "Fire the customer", "description": "Raise prices until they leave: a zero-profit customer beats a loss-making one.", "changes": [{ "name": "surcharge_pct", "value": 40 }, { "name": "volume_loss_pct", "value": 100 }] }
+      ],
+      "chart": { "sweep": "surcharge_pct", "series": ["current_net", "adjusted_net"], "xAxisLabel": "Price Surcharge (%)", "yAxisLabel": "Annual Net Profit ($)", "samples": 20 }
+    }
+  }
+]

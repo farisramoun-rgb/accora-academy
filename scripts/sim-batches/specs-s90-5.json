@@ -1,0 +1,158 @@
+[
+  {
+    "topicId": "cmv0a2tws009s13ik3wvi74c9",
+    "conceptIndex": 0,
+    "spec": {
+      "kind": "formula",
+      "title": "Value-Added Ratio: Where the Lead Time Really Goes",
+      "caption": "Waiting, rework, and movement are non-value-added minutes hiding inside every unit's lead time.",
+      "insight": "Value-added must change form/function, be something the customer pays for, and be done right first time. Everything else is non-value-added — necessary for now (compliance, safety inspections) or pure waste (waiting, rework, excess movement) that lean aims to eliminate.",
+      "params": [
+        { "name": "va_minutes", "label": "Value-Added Minutes per Unit", "min": 1, "max": 480, "step": 1, "default": 30, "unit": "min" },
+        { "name": "nva_minutes", "label": "Non-Value-Added Minutes per Unit", "min": 0, "max": 480, "step": 1, "default": 45, "unit": "min", "description": "Waiting, rework, transport, queues." },
+        { "name": "labor_rate", "label": "Labor Rate", "min": 5, "max": 200, "step": 0.5, "default": 25, "unit": "$/hr" }
+      ],
+      "outputs": [
+        { "name": "total_lead_min", "label": "Total Lead Time (min/unit)", "formula": "va_minutes + nva_minutes", "precision": 0 },
+        { "name": "va_ratio_pct", "label": "Value-Added Ratio", "formula": "va_minutes / max(1, va_minutes + nva_minutes) * 100", "precision": 1, "emphasis": true },
+        { "name": "waste_labor_cost", "label": "Wasted Labor Cost per Unit", "formula": "nva_minutes / 60 * labor_rate", "precision": 2, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Waste-heavy flow", "description": "30 VA minutes buried in 90 NVA minutes: only 25% of lead time adds value.", "changes": [{ "name": "va_minutes", "value": 30 }, { "name": "nva_minutes", "value": 90 }] },
+        { "label": "Lean flow", "description": "NVA cut to 5 minutes: value-added ratio jumps to ~86%.", "changes": [{ "name": "nva_minutes", "value": 5 }] },
+        { "label": "Necessary NVA remains", "description": "10 minutes of compliance inspection stays — necessary for now, still tracked.", "changes": [{ "name": "nva_minutes", "value": 10 }] }
+      ],
+      "chart": { "sweep": "nva_minutes", "series": ["va_ratio_pct"], "xAxisLabel": "Non-Value-Added Minutes", "yAxisLabel": "Value-Added Ratio (%)", "samples": 40 }
+    }
+  },
+  {
+    "topicId": "cmv0a2tws009s13ik3wvi74c9",
+    "conceptIndex": 1,
+    "spec": {
+      "kind": "formula",
+      "title": "JIT Pull: Inventory Down, Problems Up (Visibly)",
+      "caption": "Produce only on demand, in exact quantity and time — inventory investment and holding cost collapse.",
+      "insight": "JIT targets zero inventory, zero defects, zero setup — and exposes hidden breakdowns and quality problems inventory used to hide. It is not 'just inventory': it needs TQM, reliable suppliers, and a cross-trained workforce, or stoppages follow immediately.",
+      "params": [
+        { "name": "avg_inventory_units", "label": "Average Inventory Carried", "min": 0, "max": 200000, "step": 100, "default": 1500, "unit": "units" },
+        { "name": "unit_cost", "label": "Unit Cost", "min": 1, "max": 10000, "step": 1, "default": 50, "unit": "$" },
+        { "name": "holding_cost_pct", "label": "Annual Holding Cost", "min": 5, "max": 60, "step": 1, "default": 25, "unit": "%", "description": "Storage, insurance, obsolescence as % of inventory value." }
+      ],
+      "outputs": [
+        { "name": "inventory_investment", "label": "Cash Tied in Inventory", "formula": "avg_inventory_units * unit_cost", "precision": 0, "emphasis": true },
+        { "name": "annual_holding_cost", "label": "Annual Holding Cost", "formula": "avg_inventory_units * unit_cost * holding_cost_pct / 100", "precision": 0, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "JIT buffer stock", "description": "1,500 units of buffer: $75k tied up, ~$19k/yr holding cost.", "changes": [{ "name": "avg_inventory_units", "value": 1500 }] },
+        { "label": "Traditional stockpile", "description": "30,000 units bought ahead: $1.5M tied up and $375k/yr to hold it.", "changes": [{ "name": "avg_inventory_units", "value": 30000 }] },
+        { "label": "Zero-buffer fanaticism", "description": "200 units: cheapest to carry, first to stop when a truck is late.", "changes": [{ "name": "avg_inventory_units", "value": 200 }] }
+      ],
+      "chart": { "sweep": "avg_inventory_units", "series": ["inventory_investment", "annual_holding_cost"], "xAxisLabel": "Average Inventory (units)", "yAxisLabel": "Dollars ($)", "samples": 40 }
+    }
+  },
+  {
+    "topicId": "cmv0a2tws009s13ik3wvi74c9",
+    "conceptIndex": 2,
+    "spec": {
+      "kind": "formula",
+      "title": "Kaizen Costing: Small Gains, Compounded Monthly",
+      "caption": "Every employee improves daily in the manufacturing phase — unlike target costing (design) or BPR (big-bang).",
+      "insight": "Kaizen is incremental, employee-driven improvement that compounds: 1% monthly cost reduction becomes ~11% in a year. It differs from Business Process Reengineering (massive disruption) and from Target Costing, which happens at design time to ensure the product can be made profitably at all.",
+      "params": [
+        { "name": "monthly_improvement_pct", "label": "Monthly Cost Improvement", "min": 0, "max": 10, "step": 0.25, "default": 1, "unit": "%/mo" },
+        { "name": "months", "label": "Months of Kaizen", "min": 1, "max": 36, "step": 1, "default": 12, "unit": "months" },
+        { "name": "initial_unit_cost", "label": "Starting Unit Cost", "min": 1, "max": 10000, "step": 1, "default": 100, "unit": "$" }
+      ],
+      "outputs": [
+        { "name": "cost_after_kaizen", "label": "Unit Cost After Kaizen", "formula": "initial_unit_cost * pow(1 - monthly_improvement_pct / 100, months)", "precision": 2, "emphasis": true },
+        { "name": "savings_per_unit", "label": "Savings per Unit", "formula": "initial_unit_cost - initial_unit_cost * pow(1 - monthly_improvement_pct / 100, months)", "precision": 2, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Steady Kaizen", "description": "1% monthly for a year: $100 becomes ~$88.60.", "changes": [{ "name": "monthly_improvement_pct", "value": 1 }, { "name": "months", "value": 12 }] },
+        { "label": "Aggressive program", "description": "2% monthly: ~$78.50 after a year.", "changes": [{ "name": "monthly_improvement_pct", "value": 2 }] },
+        { "label": "Three-year compounding", "description": "Sustained 1% monthly for 36 months: cost roughly halves the starting point's edge.", "changes": [{ "name": "months", "value": 36 }] }
+      ],
+      "chart": { "sweep": "months", "series": ["cost_after_kaizen"], "xAxisLabel": "Months of Kaizen", "yAxisLabel": "Unit Cost ($)", "samples": 24 }
+    }
+  },
+  {
+    "topicId": "cmv0a2tws009s13ik3wvi74c9",
+    "conceptIndex": 3,
+    "spec": {
+      "kind": "formula",
+      "title": "Lean Payoffs: Waste, Quality, and Freed Cash",
+      "caption": "Root-cause removal beats budget cuts — and released inventory becomes cash and floor space.",
+      "insight": "Lean permanently lowers the cost structure by attacking waste causes. Small batches with Jidoka (stop-the-line) catch defects immediately, preventing massive recalls. Eliminating excess inventory frees floor space and unlocks cash trapped in raw materials and WIP.",
+      "params": [
+        { "name": "inventory_before", "label": "Inventory Before Lean", "min": 10000, "max": 50000000, "step": 10000, "default": 2000000, "unit": "$" },
+        { "name": "inventory_after", "label": "Inventory After Lean", "min": 0, "max": 50000000, "step": 10000, "default": 800000, "unit": "$" },
+        { "name": "holding_cost_pct", "label": "Annual Holding Cost %", "min": 5, "max": 60, "step": 1, "default": 20, "unit": "%" },
+        { "name": "defects_before", "label": "Defects per Year (Before)", "min": 0, "max": 100000, "step": 10, "default": 5000, "unit": "defects" },
+        { "name": "defects_after", "label": "Defects per Year (After Jidoka)", "min": 0, "max": 100000, "step": 10, "default": 500, "unit": "defects" },
+        { "name": "cost_per_defect", "label": "Cost per Defect", "min": 1, "max": 10000, "step": 5, "default": 200, "unit": "$" }
+      ],
+      "outputs": [
+        { "name": "cash_freed", "label": "Cash Freed from Inventory", "formula": "inventory_before - inventory_after", "precision": 0, "emphasis": true },
+        { "name": "holding_saving", "label": "Annual Holding-Cost Saving", "formula": "(inventory_before - inventory_after) * holding_cost_pct / 100", "precision": 0 },
+        { "name": "defect_saving", "label": "Annual Defect-Cost Saving", "formula": "(defects_before - defects_after) * cost_per_defect", "precision": 0, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Full lean conversion", "description": "$1.2M freed, $240k/yr holding saved, defects cut 90%: $900k/yr saved.", "changes": [{ "name": "inventory_before", "value": 2000000 }, { "name": "inventory_after", "value": 800000 }, { "name": "defects_after", "value": 500 }] },
+        { "label": "Partial lean", "description": "Inventory only down to $1.4M: freed cash halves.", "changes": [{ "name": "inventory_after", "value": 1400000 }] },
+        { "label": "Quality first", "description": "Jidoka cuts defects from 5,000 to 500 before touching inventory.", "changes": [{ "name": "inventory_after", "value": 2000000 }] }
+      ],
+      "chart": { "sweep": "inventory_after", "series": ["cash_freed"], "xAxisLabel": "Inventory After Lean ($)", "yAxisLabel": "Cash Freed ($)", "samples": 40 }
+    }
+  },
+  {
+    "topicId": "cmv0a2tws009s13ik3wvi74c9",
+    "conceptIndex": 4,
+    "spec": {
+      "kind": "scenario",
+      "title": "JIT Without Supplier Quality Is a Stoppage Waiting to Happen",
+      "caption": "Cutting inventory before qualifying suppliers trades holding cost for catastrophic line stops.",
+      "insight": "The classic trap: implement JIT to cut inventory costs but skip supplier quality investment, and one delayed shipment halts production. Management accountants champion operational excellence — the savings must survive the reliability math.",
+      "params": [
+        { "name": "shipments_per_year", "label": "Deliveries per Year", "min": 12, "max": 1000, "step": 1, "default": 250, "unit": "shipments" },
+        { "name": "delay_probability_pct", "label": "Late-Delivery Probability", "min": 0.5, "max": 40, "step": 0.5, "default": 8, "unit": "%" },
+        { "name": "stoppage_hours", "label": "Line Stoppage per Late Delivery", "min": 0.5, "max": 48, "step": 0.5, "default": 6, "unit": "hours" },
+        { "name": "hourly_loss", "label": "Loss per Stoppage Hour", "min": 1000, "max": 1000000, "step": 1000, "default": 50000, "unit": "$" }
+      ],
+      "outputs": [
+        { "name": "expected_stop_hours", "label": "Expected Stoppage Hours / Year", "formula": "shipments_per_year * delay_probability_pct / 100 * stoppage_hours", "precision": 1 },
+        { "name": "expected_annual_loss", "label": "Expected Annual Stoppage Loss", "formula": "shipments_per_year * delay_probability_pct / 100 * stoppage_hours * hourly_loss", "precision": 0, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Unqualified supplier", "description": "250 deliveries, 8% late, 6-hour stops: $600k/yr expected loss.", "changes": [{ "name": "delay_probability_pct", "value": 8 }, { "name": "stoppage_hours", "value": 6 }] },
+        { "label": "Qualified supplier", "description": "1% late rate after quality investment: expected loss falls to $75k.", "changes": [{ "name": "delay_probability_pct", "value": 1 }] },
+        { "label": "Single-source fragility", "description": "15% late with 12-hour stoppages: $2.25M/yr — JIT never survives this.", "changes": [{ "name": "delay_probability_pct", "value": 15 }, { "name": "stoppage_hours", "value": 12 }] }
+      ],
+      "chart": { "sweep": "delay_probability_pct", "series": ["expected_annual_loss"], "xAxisLabel": "Late-Delivery Probability (%)", "yAxisLabel": "Expected Annual Loss ($)", "samples": 40 }
+    }
+  },
+  {
+    "topicId": "cmv0a2tws009s13ik3wvi74c9",
+    "conceptIndex": 5,
+    "spec": {
+      "kind": "scenario",
+      "title": "Lean Connects to Value Chain, Quality Costs, and Constraints",
+      "caption": "Eliminate non-value-added activity chain-wide (9.2), fund prevention over failure (9.5), smooth the bottleneck flow (8.4).",
+      "insight": "Value chain & life-cycle costing (9.2) targets NVA across the entire chain. Quality cost management (9.5): JIT leans on prevention costs to avoid the external failure costs of shipped defects. Theory of constraints (8.4): lean smooths material flow to and from the bottleneck.",
+      "params": [
+        { "name": "chain_nva_eliminated_pct", "label": "Chain NVA Eliminated", "min": 0, "max": 100, "step": 5, "default": 40, "unit": "%", "description": "Non-value-added activity removed across the value chain (illustrative)." },
+        { "name": "prevention_focus", "label": "Prevention-over-Failure Focus", "min": 0, "max": 100, "step": 5, "default": 70, "description": "Quality spending shifted to prevention (illustrative)." },
+        { "name": "bottleneck_smoothness", "label": "Bottleneck Flow Smoothness", "min": 0, "max": 100, "step": 5, "default": 60, "description": "Flow stability around the constraint (illustrative)." }
+      ],
+      "outputs": [
+        { "name": "lean_maturity", "label": "Lean Maturity Index (Illustrative)", "formula": "(chain_nva_eliminated_pct + prevention_focus + bottleneck_smoothness) / 3", "precision": 1, "emphasis": true },
+        { "name": "weakest_link", "label": "Weakest Link", "formula": "min(chain_nva_eliminated_pct, prevention_focus, bottleneck_smoothness)", "precision": 0, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Plant-only lean", "description": "Factory NVA attacked, suppliers and quality spend untouched: chain link lags.", "changes": [{ "name": "chain_nva_eliminated_pct", "value": 25 }, { "name": "prevention_focus", "value": 50 }, { "name": "bottleneck_smoothness", "value": 75 }] },
+        { "label": "End-to-end lean", "description": "Whole chain, prevention-first quality, smooth constraint flow.", "changes": [{ "name": "chain_nva_eliminated_pct", "value": 85 }, { "name": "prevention_focus", "value": 90 }, { "name": "bottleneck_smoothness", "value": 85 }] },
+        { "label": "Quality-led", "description": "Prevention spending leads; chain waste elimination follows.", "changes": [{ "name": "chain_nva_eliminated_pct", "value": 50 }, { "name": "prevention_focus", "value": 95 }, { "name": "bottleneck_smoothness", "value": 60 }] }
+      ],
+      "chart": { "sweep": "prevention_focus", "series": ["lean_maturity", "weakest_link"], "xAxisLabel": "Prevention-over-Failure Focus", "yAxisLabel": "Index (Illustrative)", "samples": 20 }
+    }
+  }
+]

@@ -1,0 +1,131 @@
+[
+  {
+    "topicId": "cmv0a227s002o13iku9859ymi",
+    "conceptIndex": 0,
+    "spec": {
+      "kind": "formula",
+      "title": "The Three Pillars: Governance Is the Foundation",
+      "caption": "Score Environmental, Social, and Governance separately — then watch what weak governance does to the whole picture.",
+      "insight": "Governance is the foundation of ESG: without board oversight and controls, environmental and social claims cannot be trusted, however strong the E and S scores look. Weak governance invalidates the other two pillars.",
+      "params": [
+        { "name": "e_score", "label": "Environmental Score", "min": 0, "max": 100, "step": 5, "default": 70 },
+        { "name": "s_score", "label": "Social Score", "min": 0, "max": 100, "step": 5, "default": 65 },
+        { "name": "g_score", "label": "Governance Score", "min": 0, "max": 100, "step": 5, "default": 75 }
+      ],
+      "outputs": [
+        { "name": "composite", "label": "Composite ESG Index (Illustrative)", "formula": "0.3 * e_score + 0.3 * s_score + 0.4 * g_score", "precision": 1, "emphasis": true },
+        { "name": "weakest_pillar", "label": "Weakest Pillar", "formula": "min(e_score, s_score, g_score)", "precision": 0, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Balanced and governed", "description": "Strong across all three pillars with governance leading.", "changes": [{ "name": "e_score", "value": 70 }, { "name": "s_score", "value": 65 }, { "name": "g_score", "value": 75 }] },
+        { "label": "Green claims, weak governance", "description": "Glossy E and S scores but no oversight — the weakest pillar exposes the risk.", "changes": [{ "name": "e_score", "value": 90 }, { "name": "s_score", "value": 80 }, { "name": "g_score", "value": 30 }] },
+        { "label": "Governance first", "description": "Fix the board and controls first; E and S follow under credible oversight.", "changes": [{ "name": "e_score", "value": 50 }, { "name": "s_score", "value": 55 }, { "name": "g_score", "value": 90 }] }
+      ],
+      "chart": { "sweep": "g_score", "series": ["composite", "weakest_pillar"], "xAxisLabel": "Governance Score", "yAxisLabel": "Index / Score", "samples": 20 }
+    }
+  },
+  {
+    "topicId": "cmv0a227s002o13iku9859ymi",
+    "conceptIndex": 1,
+    "spec": {
+      "kind": "formula",
+      "title": "GHG Scopes: You Burn It, You Buy It, Everyone Else",
+      "caption": "Classify emissions by scope and see why Scope 3 usually dominates the footprint.",
+      "insight": "Scope 1 = you burn it (owned sources); Scope 2 = you buy the energy (purchased electricity/steam); Scope 3 = everyone else in your value chain. Scope 3 is typically the largest and hardest to measure.",
+      "params": [
+        { "name": "scope1", "label": "Scope 1: Direct Emissions", "min": 0, "max": 100000, "step": 500, "default": 20000, "unit": "tCO2e", "description": "Fuel burned in owned vehicles and on-site processes." },
+        { "name": "scope2", "label": "Scope 2: Purchased Energy", "min": 0, "max": 100000, "step": 500, "default": 15000, "unit": "tCO2e", "description": "Emissions from purchased electricity, steam, heating, cooling." },
+        { "name": "scope3", "label": "Scope 3: Value Chain", "min": 0, "max": 500000, "step": 1000, "default": 120000, "unit": "tCO2e", "description": "Suppliers, travel, product use, and disposal." }
+      ],
+      "outputs": [
+        { "name": "total_emissions", "label": "Total Footprint", "formula": "scope1 + scope2 + scope3", "precision": 0, "emphasis": true },
+        { "name": "scope3_share", "label": "Scope 3 Share of Total", "formula": "scope3 / max(1, scope1 + scope2 + scope3) * 100", "precision": 1, "emphasis": true },
+        { "name": "direct_energy", "label": "Scope 1 + 2 (Operational)", "formula": "scope1 + scope2", "precision": 0 }
+      ],
+      "scenarios": [
+        { "label": "Heavy manufacturer", "description": "On-site furnaces and fleets: Scope 1 is material next to a large value chain.", "changes": [{ "name": "scope1", "value": 60000 }, { "name": "scope2", "value": 30000 }, { "name": "scope3", "value": 90000 }] },
+        { "label": "Services firm", "description": "Small offices, huge supplier and travel footprint: Scope 3 dominates.", "changes": [{ "name": "scope1", "value": 2000 }, { "name": "scope2", "value": 3000 }, { "name": "scope3", "value": 80000 }] },
+        { "label": "Vertically integrated", "description": "Owns most of its chain: Scopes 1 and 2 carry most of the footprint.", "changes": [{ "name": "scope1", "value": 50000 }, { "name": "scope2", "value": 40000 }, { "name": "scope3", "value": 30000 }] }
+      ],
+      "chart": { "sweep": "scope3", "series": ["total_emissions", "direct_energy"], "xAxisLabel": "Scope 3 Emissions (tCO2e)", "yAxisLabel": "tCO2e", "samples": 40 }
+    }
+  },
+  {
+    "topicId": "cmv0a227s002o13iku9859ymi",
+    "conceptIndex": 2,
+    "spec": {
+      "kind": "scenario",
+      "title": "Matching Framework to Audience: GRI vs ISSB",
+      "caption": "Investor-focused financial materiality points to ISSB/SASB; broad impact materiality points to GRI; climate-specific asks point to TCFD (now inside ISSB).",
+      "insight": "GRI serves broad stakeholders on impact materiality. SASB (now in ISSB) is industry-specific and financial-materiality focused for investors and lenders. TCFD organizes climate risk into Governance, Strategy, Risk Management, and Metrics & Targets. ISSB's IFRS S1 and S2 set the global investor baseline. The exam question's audience words decide the answer.",
+      "params": [
+        { "name": "investor_focus", "label": "Investor / Financial Focus", "min": 0, "max": 100, "step": 5, "default": 70, "unit": "%", "description": "How much the disclosure serves investors and lenders." },
+        { "name": "impact_focus", "label": "Broad Impact Focus", "min": 0, "max": 100, "step": 5, "default": 30, "unit": "%", "description": "How much it serves communities, NGOs, employees." },
+        { "name": "climate_specificity", "label": "Climate-Specific Ask", "min": 0, "max": 100, "step": 5, "default": 60, "unit": "%", "description": "How climate-only the requested disclosure is." }
+      ],
+      "outputs": [
+        { "name": "issb_fit", "label": "ISSB/SASB Fit (Illustrative)", "formula": "investor_focus", "precision": 0, "emphasis": true },
+        { "name": "gri_fit", "label": "GRI Fit (Illustrative)", "formula": "impact_focus", "precision": 0, "emphasis": true },
+        { "name": "tcfd_fit", "label": "TCFD Fit (Illustrative)", "formula": "climate_specificity * investor_focus / 100", "precision": 1 }
+      ],
+      "scenarios": [
+        { "label": "Investor baseline (ISSB)", "description": "Lenders ask for financially material sustainability risks: IFRS S1/S2 territory.", "changes": [{ "name": "investor_focus", "value": 90 }, { "name": "impact_focus", "value": 20 }, { "name": "climate_specificity", "value": 50 }] },
+        { "label": "Community impact report (GRI)", "description": "NGOs and employees want the company's impact on the world, not just on its finances.", "changes": [{ "name": "investor_focus", "value": 20 }, { "name": "impact_focus", "value": 95 }, { "name": "climate_specificity", "value": 30 }] },
+        { "label": "Climate-risk deep dive (TCFD)", "description": "Climate governance, strategy, risk management, and metrics — the four TCFD pillars.", "changes": [{ "name": "investor_focus", "value": 80 }, { "name": "impact_focus", "value": 30 }, { "name": "climate_specificity", "value": 95 }] }
+      ],
+      "chart": { "sweep": "investor_focus", "series": ["issb_fit", "tcfd_fit"], "xAxisLabel": "Investor Focus (%)", "yAxisLabel": "Fit Score (Illustrative)", "samples": 20 }
+    }
+  },
+  {
+    "topicId": "cmv0a227s002o13iku9859ymi",
+    "conceptIndex": 3,
+    "spec": {
+      "kind": "formula",
+      "title": "Greenwashing Exposure: Claims vs Assurance",
+      "caption": "Unverified environmental claims are the exposure; data controls decide how much risk remains.",
+      "insight": "Greenwashing is conveying a false or misleading impression of environmental performance. CMAs must put ESG data under the same internal controls as financial data, and assurance is moving from limited toward reasonable — unverified claims are where legal and reputational risk lives.",
+      "params": [
+        { "name": "green_claims_pct", "label": "Products with Green Claims", "min": 0, "max": 100, "step": 5, "default": 60, "unit": "%" },
+        { "name": "verified_pct", "label": "Claims Externally Verified", "min": 0, "max": 100, "step": 5, "default": 40, "unit": "%", "description": "Share of claims covered by assurance." },
+        { "name": "control_maturity", "label": "Data Control Maturity", "min": 0, "max": 100, "step": 5, "default": 55, "unit": "%", "description": "Strength of internal controls over ESG data (illustrative)." }
+      ],
+      "outputs": [
+        { "name": "unverified_pct", "label": "Unverified Green Claims", "formula": "green_claims_pct * (100 - verified_pct) / 100", "precision": 1, "emphasis": true },
+        { "name": "residual_risk", "label": "Residual Greenwash Risk (Illustrative)", "formula": "green_claims_pct * (100 - verified_pct) / 100 * (1 - control_maturity / 100)", "precision": 1, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Assured leader", "description": "Most claims verified under strong data controls: residual risk is small.", "changes": [{ "name": "green_claims_pct", "value": 70 }, { "name": "verified_pct", "value": 95 }, { "name": "control_maturity", "value": 90 }] },
+        { "label": "Marketing-led", "description": "80% of products carry green claims, only 20% verified, controls weak — maximum exposure.", "changes": [{ "name": "green_claims_pct", "value": 80 }, { "name": "verified_pct", "value": 20 }, { "name": "control_maturity", "value": 30 }] },
+        { "label": "Limited assurance", "description": "Partial verification with middling controls: the typical early-stage reporter.", "changes": [{ "name": "green_claims_pct", "value": 60 }, { "name": "verified_pct", "value": 60 }, { "name": "control_maturity", "value": 60 }] }
+      ],
+      "chart": { "sweep": "verified_pct", "series": ["unverified_pct", "residual_risk"], "xAxisLabel": "Claims Externally Verified (%)", "yAxisLabel": "% of Products (Illustrative)", "samples": 20 }
+    }
+  },
+  {
+    "topicId": "cmv0a227s002o13iku9859ymi",
+    "conceptIndex": 4,
+    "spec": {
+      "kind": "formula",
+      "title": "ESG in the P&L: Cheaper Debt vs Carbon Costs",
+      "caption": "Strong ESG can lower borrowing costs through green and sustainability-linked debt, while carbon taxes add a cost line — model both.",
+      "insight": "ESG feeds decisions directly: lower perceived risk cuts interest rates, carbon taxes and physical risks hit ERM, bonuses tied to ESG KPIs align incentives, and Scope 3 work forces supplier collaboration. Price both sides before claiming ESG 'pays'.",
+      "params": [
+        { "name": "debt_amount", "label": "Debt Outstanding", "min": 1000000, "max": 100000000, "step": 1000000, "default": 20000000, "unit": "$" },
+        { "name": "rate_discount_bps", "label": "ESG Rate Discount", "min": 0, "max": 200, "step": 5, "default": 40, "unit": "bps", "description": "Interest saving from green/sustainability-linked borrowing (100 bps = 1%)." },
+        { "name": "emissions_tonnes", "label": "Taxable Emissions", "min": 0, "max": 200000, "step": 1000, "default": 50000, "unit": "tCO2e" },
+        { "name": "carbon_tax", "label": "Carbon Tax", "min": 0, "max": 200, "step": 5, "default": 50, "unit": "$/t" }
+      ],
+      "outputs": [
+        { "name": "interest_saving", "label": "Annual Interest Saving", "formula": "debt_amount * rate_discount_bps / 10000", "precision": 0, "emphasis": true },
+        { "name": "carbon_cost", "label": "Annual Carbon Tax Cost", "formula": "emissions_tonnes * carbon_tax", "precision": 0 },
+        { "name": "net_esg_value", "label": "Net Annual ESG Effect", "formula": "debt_amount * rate_discount_bps / 10000 - emissions_tonnes * carbon_tax", "precision": 0, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Green financing wins", "description": "40 bps discount on $20M debt saves $80k/yr against a modest carbon bill.", "changes": [{ "name": "rate_discount_bps", "value": 40 }, { "name": "carbon_tax", "value": 50 }] },
+        { "label": "Carbon tax shock", "description": "Tax doubles to $100/t: the cost line swamps the financing benefit.", "changes": [{ "name": "carbon_tax", "value": 100 }] },
+        { "label": "No ESG discount", "description": "Without credible ESG credentials there is no rate benefit — only the carbon cost remains.", "changes": [{ "name": "rate_discount_bps", "value": 0 }] }
+      ],
+      "chart": { "sweep": "rate_discount_bps", "series": ["interest_saving", "carbon_cost"], "xAxisLabel": "ESG Rate Discount (bps)", "yAxisLabel": "Annual Dollars ($)", "samples": 40 }
+    }
+  }
+]

@@ -1,0 +1,178 @@
+[
+  {
+    "topicId": "cmv0a2z8m00b613ik613cniag",
+    "conceptIndex": 0,
+    "spec": {
+      "kind": "formula",
+      "title": "ITGCs Are the Foundation: No Foundation, No Reliance",
+      "caption": "Application controls sit on top of IT general controls — auditors verify the foundation before trusting any module.",
+      "insight": "ITGCs cover data-center operations, system software, access security, and development; application controls (like AP three-way match) live inside single modules. Weak ITGCs cap the assurance any application control can provide — a perfect three-way match means little if anyone can change the master file.",
+      "params": [
+        { "name": "itgc_strength", "label": "ITGC Strength", "min": 0, "max": 100, "step": 5, "default": 70, "description": "Infrastructure-level controls (illustrative score)." },
+        { "name": "app_strength", "label": "Application Control Strength", "min": 0, "max": 100, "step": 5, "default": 80, "description": "Module-level controls such as automated matching (illustrative)." }
+      ],
+      "outputs": [
+        { "name": "effective_assurance", "label": "Effective Assurance (Illustrative)", "formula": "itgc_strength * app_strength / 100", "precision": 1, "emphasis": true },
+        { "name": "weakest_link", "label": "Weakest Link", "formula": "min(itgc_strength, app_strength)", "precision": 0, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Strong foundation", "description": "Solid ITGCs let strong application controls actually deliver assurance.", "changes": [{ "name": "itgc_strength", "value": 90 }, { "name": "app_strength", "value": 90 }] },
+        { "label": "Gold controls on sand", "description": "95-point application controls over 30-point ITGCs: effective assurance collapses.", "changes": [{ "name": "itgc_strength", "value": 30 }, { "name": "app_strength", "value": 95 }] },
+        { "label": "Weak application", "description": "Strong infrastructure cannot rescue a module that never matches invoices.", "changes": [{ "name": "itgc_strength", "value": 90 }, { "name": "app_strength", "value": 40 }] }
+      ],
+      "chart": { "sweep": "itgc_strength", "series": ["effective_assurance", "weakest_link"], "xAxisLabel": "ITGC Strength", "yAxisLabel": "Assurance (Illustrative)", "samples": 20 }
+    }
+  },
+  {
+    "topicId": "cmv0a2z8m00b613ik613cniag",
+    "conceptIndex": 1,
+    "spec": {
+      "kind": "formula",
+      "title": "Least Privilege and the Developer-in-Production Trap",
+      "caption": "Grant the minimum access each job needs — and never let developers touch production.",
+      "insight": "The golden rule is least privilege: minimum access for the job, logical (passwords, firewalls) and physical (badges, biometrics). A developer pushing code straight to production to 'fix a bug quickly' is a massive ITGC failure — a separate operations team migrates tested code.",
+      "params": [
+        { "name": "total_users", "label": "Total System Users", "min": 10, "max": 10000, "step": 10, "default": 500, "unit": "people" },
+        { "name": "overprivileged_users", "label": "Users with Excess Access", "min": 0, "max": 5000, "step": 10, "default": 100, "unit": "people" },
+        { "name": "devs_in_prod", "label": "Developers with Production Access", "min": 0, "max": 100, "step": 1, "default": 3, "unit": "people" }
+      ],
+      "outputs": [
+        { "name": "overprivilege_rate", "label": "Over-Privileged Share of Users", "formula": "overprivileged_users / max(1, total_users) * 100", "precision": 1, "emphasis": true },
+        { "name": "segregation_violations", "label": "Prod-Access Violations", "formula": "devs_in_prod", "precision": 0, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Least privilege enforced", "description": "Tight provisioning, zero developer production access.", "changes": [{ "name": "overprivileged_users", "value": 10 }, { "name": "devs_in_prod", "value": 0 }] },
+        { "label": "The quick-fix illusion", "description": "Three developers can push straight to production — the exam's red-flag scenario.", "changes": [{ "name": "overprivileged_users", "value": 100 }, { "name": "devs_in_prod", "value": 3 }] },
+        { "label": "Access creep", "description": "Years of role changes pile up excess rights on 40% of users.", "changes": [{ "name": "overprivileged_users", "value": 200 }, { "name": "devs_in_prod", "value": 8 }] }
+      ],
+      "chart": { "sweep": "overprivileged_users", "series": ["overprivilege_rate"], "xAxisLabel": "Users with Excess Access", "yAxisLabel": "Over-Privileged Share (%)", "samples": 40 }
+    }
+  },
+  {
+    "topicId": "cmv0a2z8m00b613ik613cniag",
+    "conceptIndex": 2,
+    "spec": {
+      "kind": "formula",
+      "title": "Backups: Strategy or Hope?",
+      "caption": "Frequency sets the maximum data-loss window; untested backups protect nothing.",
+      "insight": "A backup strategy means encrypted, offsite (geographically separated from the primary data center), and regularly tested for restorability. Untested backups are a hope strategy — the exam tests whether you spot the missing restore test.",
+      "params": [
+        { "name": "backups_per_day", "label": "Backups per Day", "min": 0.25, "max": 48, "step": 0.25, "default": 1, "unit": "per day" },
+        { "name": "tested_pct", "label": "Backups Restore-Tested", "min": 0, "max": 100, "step": 5, "default": 25, "unit": "%", "description": "Share of backups actually tested for restorability." }
+      ],
+      "outputs": [
+        { "name": "max_data_loss_hours", "label": "Maximum Data-Loss Window", "formula": "24 / backups_per_day", "precision": 1, "emphasis": true },
+        { "name": "untested_pct", "label": "Untested Backup Share", "formula": "100 - tested_pct", "precision": 0, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Nightly and untested", "description": "One backup a day, never restore-tested: up to 24 hours of data at risk.", "changes": [{ "name": "backups_per_day", "value": 1 }, { "name": "tested_pct", "value": 0 }] },
+        { "label": "Hourly and tested", "description": "24 backups a day, all restore-tested: worst-case loss window is one hour.", "changes": [{ "name": "backups_per_day", "value": 24 }, { "name": "tested_pct", "value": 100 }] },
+        { "label": "Weekly to a local drive", "description": "Same building, rarely tested — a regional disaster takes primary and backup together.", "changes": [{ "name": "backups_per_day", "value": 0.25 }, { "name": "tested_pct", "value": 10 }] }
+      ],
+      "chart": { "sweep": "backups_per_day", "series": ["max_data_loss_hours"], "xAxisLabel": "Backups per Day", "yAxisLabel": "Max Data-Loss Window (hours)", "samples": 40 }
+    }
+  },
+  {
+    "topicId": "cmv0a2z8m00b613ik613cniag",
+    "conceptIndex": 3,
+    "spec": {
+      "kind": "formula",
+      "title": "RTO (Time) vs RPO (Data): DR and BCP Tolerances",
+      "caption": "RTO asks how long you can be offline; RPO asks how much data you can lose. Exceed either tolerance and the plan fails.",
+      "insight": "Disaster recovery restores IT systems and data; business continuity keeps the whole business — HR, supply chain, facilities — running. The rule: your backup interval must be at or under the RPO (an RPO of 4 hours means backing up at least every 4 hours).",
+      "params": [
+        { "name": "rpo_hours", "label": "RPO: Tolerable Data Loss", "min": 1, "max": 72, "step": 1, "default": 4, "unit": "hours" },
+        { "name": "backup_interval", "label": "Actual Backup Interval", "min": 1, "max": 72, "step": 1, "default": 24, "unit": "hours" },
+        { "name": "rto_hours", "label": "RTO: Tolerable Downtime", "min": 1, "max": 72, "step": 1, "default": 4, "unit": "hours" },
+        { "name": "restore_time", "label": "Actual Restore Time", "min": 1, "max": 72, "step": 1, "default": 2, "unit": "hours" }
+      ],
+      "outputs": [
+        { "name": "rpo_excess", "label": "RPO Breach (hours over tolerance)", "formula": "max(0, backup_interval - rpo_hours)", "precision": 0, "emphasis": true },
+        { "name": "rto_excess", "label": "RTO Breach (hours over tolerance)", "formula": "max(0, restore_time - rto_hours)", "precision": 0, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Compliant plan", "description": "4-hour backups meet a 4-hour RPO; restore in 2 hours beats the RTO.", "changes": [{ "name": "backup_interval", "value": 4 }, { "name": "restore_time", "value": 2 }] },
+        { "label": "Under-backed", "description": "Nightly backups against a 4-hour RPO — 20 hours of excess data-loss exposure.", "changes": [{ "name": "backup_interval", "value": 24 }] },
+        { "label": "Slow restore", "description": "Data is safe but systems take 12 hours to return against a 4-hour RTO.", "changes": [{ "name": "backup_interval", "value": 4 }, { "name": "restore_time", "value": 12 }] }
+      ],
+      "chart": { "sweep": "backup_interval", "series": ["rpo_excess"], "xAxisLabel": "Backup Interval (hours)", "yAxisLabel": "RPO Breach (hours)", "samples": 40 }
+    }
+  },
+  {
+    "topicId": "cmv0a2z8m00b613ik613cniag",
+    "conceptIndex": 4,
+    "spec": {
+      "kind": "formula",
+      "title": "Hot Site Economics: Cost vs Downtime Risk",
+      "caption": "A hot site is expensive; weigh its annual cost against the expected loss from outages it prevents.",
+      "insight": "Strong ITGCs prevent breaches, ransomware, and shutdowns — and materially weak ITGCs can draw a qualified opinion or make auditors walk away. Management must balance hot-site cost against the financial impact of downtime, not buy insurance blindly.",
+      "params": [
+        { "name": "hourly_downtime_cost", "label": "Downtime Cost per Hour", "min": 1000, "max": 500000, "step": 1000, "default": 50000, "unit": "$" },
+        { "name": "hours_saved", "label": "Downtime Hours Avoided by Hot Site", "min": 1, "max": 200, "step": 1, "default": 44, "unit": "hours", "description": "Restore time cut (e.g. 48h rebuild vs 4h failover)." },
+        { "name": "outage_probability_pct", "label": "Annual Major-Outage Probability", "min": 1, "max": 100, "step": 1, "default": 10, "unit": "%" },
+        { "name": "hot_site_cost", "label": "Annual Hot Site Cost", "min": 10000, "max": 5000000, "step": 10000, "default": 500000, "unit": "$" }
+      ],
+      "outputs": [
+        { "name": "expected_avoided_loss", "label": "Expected Avoided Loss (per year)", "formula": "outage_probability_pct / 100 * hours_saved * hourly_downtime_cost", "precision": 0, "emphasis": true },
+        { "name": "net_benefit", "label": "Net Benefit of Hot Site", "formula": "outage_probability_pct / 100 * hours_saved * hourly_downtime_cost - hot_site_cost", "precision": 0, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Low-risk firm", "description": "10% outage odds: $220k expected saving vs $500k site cost — hard to justify.", "changes": [{ "name": "outage_probability_pct", "value": 10 }, { "name": "hot_site_cost", "value": 500000 }] },
+        { "label": "High-risk firm", "description": "40% annual odds (storm-exposed data center): the same site now pays for itself.", "changes": [{ "name": "outage_probability_pct", "value": 40 }] },
+        { "label": "Warm site compromise", "description": "A cheaper warm site at $100k/yr turns the base case positive.", "changes": [{ "name": "hot_site_cost", "value": 100000 }] }
+      ],
+      "chart": { "sweep": "outage_probability_pct", "series": ["expected_avoided_loss", "net_benefit"], "xAxisLabel": "Annual Outage Probability (%)", "yAxisLabel": "Dollars per Year ($)", "samples": 40 }
+    }
+  },
+  {
+    "topicId": "cmv0a2z8m00b613ik613cniag",
+    "conceptIndex": 5,
+    "spec": {
+      "kind": "formula",
+      "title": "The Cost of Skipping ITGCs: Cowboy Deploys",
+      "caption": "Letting developers push straight to production trades saved process for failed changes and outage revenue loss.",
+      "insight": "The classic trap: saving money by letting developers deploy directly to production ends in a crash that halts revenue. Change control through a separate operations team is precisely what ITGCs exist to enforce.",
+      "params": [
+        { "name": "direct_deploys", "label": "Direct-to-Production Deploys / Month", "min": 1, "max": 200, "step": 1, "default": 20, "unit": "deploys" },
+        { "name": "failure_rate_pct", "label": "Change Failure Rate", "min": 0.5, "max": 50, "step": 0.5, "default": 5, "unit": "%" },
+        { "name": "outage_hours", "label": "Average Outage per Failure", "min": 0.5, "max": 24, "step": 0.5, "default": 3, "unit": "hours" },
+        { "name": "hourly_revenue_loss", "label": "Revenue Lost per Outage Hour", "min": 1000, "max": 1000000, "step": 5000, "default": 100000, "unit": "$" }
+      ],
+      "outputs": [
+        { "name": "expected_incidents", "label": "Failed Deploys per Month", "formula": "direct_deploys * failure_rate_pct / 100", "precision": 1 },
+        { "name": "revenue_at_risk", "label": "Revenue at Risk per Month", "formula": "direct_deploys * failure_rate_pct / 100 * outage_hours * hourly_revenue_loss", "precision": 0, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Cowboy deploys", "description": "20 untested pushes a month at a 5% failure rate: one outage and $300k of revenue exposure monthly.", "changes": [{ "name": "direct_deploys", "value": 20 }, { "name": "failure_rate_pct", "value": 5 }] },
+        { "label": "Controlled pipeline", "description": "Tested releases via operations: 2 deploys at a 1% failure rate — risk nearly vanishes.", "changes": [{ "name": "direct_deploys", "value": 2 }, { "name": "failure_rate_pct", "value": 1 }] },
+        { "label": "High-velocity chaos", "description": "100 direct deploys a month: five failures and seven figures at risk.", "changes": [{ "name": "direct_deploys", "value": 100 }] }
+      ],
+      "chart": { "sweep": "direct_deploys", "series": ["revenue_at_risk"], "xAxisLabel": "Direct Deploys per Month", "yAxisLabel": "Revenue at Risk ($)", "samples": 40 }
+    }
+  },
+  {
+    "topicId": "cmv0a2z8m00b613ik613cniag",
+    "conceptIndex": 6,
+    "spec": {
+      "kind": "scenario",
+      "title": "ITGCs Connect to Segregation, Controls, and ERM",
+      "caption": "IT general controls are control activities themselves, enforce duty segregation, and feed enterprise risk management.",
+      "insight": "IT environments need logical segregation between developers, operators, and end users (10.5). ITGCs are the primary control activities safeguarding digital assets and reporting reliability (10.2), and cyber/IT failures belong in the ERM framework as top-tier risks (10.4).",
+      "params": [
+        { "name": "sod_strength", "label": "Segregation of Duties (Dev/Ops/Users)", "min": 0, "max": 100, "step": 5, "default": 70 },
+        { "name": "control_strength", "label": "Control Activities Strength", "min": 0, "max": 100, "step": 5, "default": 75 },
+        { "name": "erm_integration", "label": "ERM Integration", "min": 0, "max": 100, "step": 5, "default": 60, "description": "How fully IT/cyber risk sits inside enterprise risk management." }
+      ],
+      "outputs": [
+        { "name": "itgc_effectiveness", "label": "Overall ITGC Effectiveness (Illustrative)", "formula": "(sod_strength + control_strength + erm_integration) / 3", "precision": 1, "emphasis": true },
+        { "name": "erm_coverage", "label": "Risk Coverage Floor (Illustrative)", "formula": "min(control_strength, erm_integration)", "precision": 0, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Siloed IT", "description": "Decent controls, but IT risk never reaches the ERM register.", "changes": [{ "name": "sod_strength", "value": 65 }, { "name": "control_strength", "value": 70 }, { "name": "erm_integration", "value": 20 }] },
+        { "label": "Integrated", "description": "Segregation, controls, and ERM all reinforce each other.", "changes": [{ "name": "sod_strength", "value": 85 }, { "name": "control_strength", "value": 85 }, { "name": "erm_integration", "value": 85 }] },
+        { "label": "Controls without ERM", "description": "Strong day-to-day controls that leadership never sees as enterprise risk.", "changes": [{ "name": "sod_strength", "value": 80 }, { "name": "control_strength", "value": 85 }, { "name": "erm_integration", "value": 35 }] }
+      ],
+      "chart": { "sweep": "erm_integration", "series": ["itgc_effectiveness", "erm_coverage"], "xAxisLabel": "ERM Integration", "yAxisLabel": "Score (Illustrative)", "samples": 20 }
+    }
+  }
+]

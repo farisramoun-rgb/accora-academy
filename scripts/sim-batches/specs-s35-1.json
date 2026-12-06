@@ -1,0 +1,106 @@
+[
+  {
+    "topicId": "cmw9m43gd00pexj9nj84e8cmf",
+    "conceptIndex": 0,
+    "spec": {
+      "kind": "formula",
+      "title": "Option Buyers vs Writers: Payoffs and Breakevens",
+      "caption": "Move the stock price, strike, and premium to see long call and long put payoffs net of premium.",
+      "insight": "The buyer pays the premium for a right and risks only that premium; the writer collects it and takes on the obligation. Long call breakeven = strike + premium; long put breakeven = strike - premium. The premium is gone forever if the option expires unexercised — it is never refunded.",
+      "params": [
+        { "name": "stock_price", "label": "Stock Price", "min": 10, "max": 500, "step": 1, "default": 100, "unit": "$" },
+        { "name": "strike", "label": "Strike Price", "min": 10, "max": 500, "step": 1, "default": 100, "unit": "$" },
+        { "name": "premium", "label": "Premium per Share", "min": 0.25, "max": 50, "step": 0.25, "default": 5, "unit": "$", "description": "Paid upfront by the buyer; kept by the writer either way." }
+      ],
+      "outputs": [
+        { "name": "long_call_net", "label": "Long Call Net Profit", "formula": "max(0, stock_price - strike) - premium", "precision": 2, "emphasis": true },
+        { "name": "long_put_net", "label": "Long Put Net Profit", "formula": "max(0, strike - stock_price) - premium", "precision": 2, "emphasis": true },
+        { "name": "call_breakeven", "label": "Long Call Breakeven", "formula": "strike + premium", "precision": 2 }
+      ],
+      "scenarios": [
+        { "label": "At-the-money", "description": "Stock at strike: both options are worth only their premium; exercising gains nothing.", "changes": [{ "name": "stock_price", "value": 100 }, { "name": "strike", "value": 100 }, { "name": "premium", "value": 5 }] },
+        { "label": "Call in-the-money", "description": "Stock rises to $120: the long call nets $15 per share after premium.", "changes": [{ "name": "stock_price", "value": 120 }] },
+        { "label": "Put in-the-money", "description": "Stock falls to $80: the long put nets $15 per share after premium.", "changes": [{ "name": "stock_price", "value": 80 }] },
+        { "label": "Expensive premium", "description": "A $15 premium at-the-money: both buyers start $15 underwater.", "changes": [{ "name": "premium", "value": 15 }] }
+      ],
+      "chart": { "sweep": "stock_price", "series": ["long_call_net", "long_put_net"], "xAxisLabel": "Stock Price ($)", "yAxisLabel": "Net Profit per Share ($)", "samples": 40 }
+    }
+  },
+  {
+    "topicId": "cmw9m43gd00pexj9nj84e8cmf",
+    "conceptIndex": 1,
+    "spec": {
+      "kind": "formula",
+      "title": "Intrinsic Value vs Time Value",
+      "caption": "An option's premium splits into intrinsic value (exercisable now) and time value (the remaining 'hope').",
+      "insight": "Intrinsic value can never be negative: call = max(0, S - K), put = max(0, K - S). Everything else in the premium is time value, which rises with time to expiry and volatility and decays to zero at expiration.",
+      "params": [
+        { "name": "stock_price", "label": "Stock Price", "min": 10, "max": 500, "step": 1, "default": 100, "unit": "$" },
+        { "name": "strike", "label": "Strike Price", "min": 10, "max": 500, "step": 1, "default": 100, "unit": "$" },
+        { "name": "premium", "label": "Call Premium", "min": 0.25, "max": 100, "step": 0.25, "default": 8, "unit": "$" }
+      ],
+      "outputs": [
+        { "name": "call_intrinsic", "label": "Call Intrinsic Value", "formula": "max(0, stock_price - strike)", "precision": 2, "emphasis": true },
+        { "name": "call_time_value", "label": "Call Time Value", "formula": "max(0, premium - max(0, stock_price - strike))", "precision": 2, "emphasis": true },
+        { "name": "put_intrinsic", "label": "Put Intrinsic Value", "formula": "max(0, strike - stock_price)", "precision": 2 }
+      ],
+      "scenarios": [
+        { "label": "At-the-money", "description": "S = K: intrinsic value is zero; the entire premium is time value.", "changes": [{ "name": "stock_price", "value": 100 }, { "name": "strike", "value": 100 }, { "name": "premium", "value": 8 }] },
+        { "label": "Deep in-the-money call", "description": "S = $130 vs $100 strike: $30 intrinsic, only $5 of time value left in a $35 premium.", "changes": [{ "name": "stock_price", "value": 130 }, { "name": "premium", "value": 35 }] },
+        { "label": "Out-of-the-money call", "description": "S = $80: zero intrinsic value — the $4 premium is 100% time value.", "changes": [{ "name": "stock_price", "value": 80 }, { "name": "premium", "value": 4 }] }
+      ],
+      "chart": { "sweep": "stock_price", "series": ["call_intrinsic", "call_time_value"], "xAxisLabel": "Stock Price ($)", "yAxisLabel": "Value per Share ($)", "samples": 40 }
+    }
+  },
+  {
+    "topicId": "cmw9m43gd00pexj9nj84e8cmf",
+    "conceptIndex": 2,
+    "spec": {
+      "kind": "formula",
+      "title": "Moneyness: ITM, ATM, OTM",
+      "caption": "Sweep the stock price through the strike to see where calls and puts gain intrinsic value.",
+      "insight": "In-the-money means positive intrinsic value; at-the-money is S = K with zero intrinsic value; out-of-the-money options are pure time value. The gap (S - K) flips sign at the strike — calls are ITM above it, puts below it.",
+      "params": [
+        { "name": "stock_price", "label": "Stock Price", "min": 10, "max": 500, "step": 1, "default": 100, "unit": "$" },
+        { "name": "strike", "label": "Strike Price", "min": 10, "max": 500, "step": 1, "default": 100, "unit": "$" }
+      ],
+      "outputs": [
+        { "name": "call_intrinsic", "label": "Call Intrinsic Value", "formula": "max(0, stock_price - strike)", "precision": 2, "emphasis": true },
+        { "name": "put_intrinsic", "label": "Put Intrinsic Value", "formula": "max(0, strike - stock_price)", "precision": 2, "emphasis": true },
+        { "name": "moneyness_gap", "label": "S - K Gap", "formula": "stock_price - strike", "precision": 2 }
+      ],
+      "scenarios": [
+        { "label": "Call ITM / Put OTM", "description": "Stock $20 above strike: the call has $20 intrinsic value, the put has none.", "changes": [{ "name": "stock_price", "value": 120 }, { "name": "strike", "value": 100 }] },
+        { "label": "At-the-money", "description": "S = K exactly: both options have zero intrinsic value.", "changes": [{ "name": "stock_price", "value": 100 }] },
+        { "label": "Put ITM / Call OTM", "description": "Stock $20 below strike: the put is ITM, the call is pure time value.", "changes": [{ "name": "stock_price", "value": 80 }] }
+      ],
+      "chart": { "sweep": "stock_price", "series": ["call_intrinsic", "put_intrinsic"], "xAxisLabel": "Stock Price ($)", "yAxisLabel": "Intrinsic Value ($)", "samples": 40 }
+    }
+  },
+  {
+    "topicId": "cmw9m43gd00pexj9nj84e8cmf",
+    "conceptIndex": 3,
+    "spec": {
+      "kind": "formula",
+      "title": "Futures Margin: Collateral, Not a Down Payment",
+      "caption": "Post a small margin on a big contract and watch how quickly ordinary price moves consume it.",
+      "insight": "Margin is a good-faith deposit, not a down payment: you are exposed to 100% of the contract's price movement. With 10% margin, a 10% adverse move wipes out your deposit — and daily mark-to-market can trigger a margin call long before expiry.",
+      "params": [
+        { "name": "contract_value", "label": "Contract Value", "min": 10000, "max": 5000000, "step": 5000, "default": 250000, "unit": "$" },
+        { "name": "margin_pct", "label": "Initial Margin", "min": 2, "max": 50, "step": 1, "default": 10, "unit": "%", "description": "Collateral posted with the exchange." },
+        { "name": "price_move_pct", "label": "Price Move", "min": -20, "max": 20, "step": 0.5, "default": 2, "unit": "%", "description": "Move in the underlying price; negative = adverse for a long." }
+      ],
+      "outputs": [
+        { "name": "margin_posted", "label": "Margin Posted", "formula": "contract_value * margin_pct / 100", "precision": 0 },
+        { "name": "gain_loss", "label": "Gain / (Loss)", "formula": "contract_value * price_move_pct / 100", "precision": 0, "emphasis": true },
+        { "name": "move_as_pct_of_margin", "label": "Move as % of Margin", "formula": "gain_loss / max(1, margin_posted) * 100", "precision": 1, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "2% favorable move", "description": "A small 2% rise earns 20% on the posted margin — leverage cuts both ways.", "changes": [{ "name": "price_move_pct", "value": 2 }] },
+        { "label": "5% adverse move", "description": "A 5% drop loses half the margin deposit.", "changes": [{ "name": "price_move_pct", "value": -5 }] },
+        { "label": "10% adverse move", "description": "A 10% drop wipes out the entire 10% margin — the classic exam trap.", "changes": [{ "name": "price_move_pct", "value": -10 }] }
+      ],
+      "chart": { "sweep": "price_move_pct", "series": ["gain_loss", "margin_posted"], "xAxisLabel": "Price Move (%)", "yAxisLabel": "Dollars ($)", "samples": 40 }
+    }
+  }
+]

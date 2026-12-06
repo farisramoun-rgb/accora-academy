@@ -1,0 +1,138 @@
+[
+  {
+    "topicId": "cmw9m40ap00okxj9nz3wtaifj",
+    "conceptIndex": 2,
+    "spec": {
+      "kind": "formula",
+      "title": "Covariance vs Correlation: Same Story, Different Units",
+      "caption": "Covariance 45.5 means nothing alone — divide by the two SDs and rho = 0.15 tells the story.",
+      "insight": "Covariance measures direction in unstandardized units (hard to interpret); correlation standardizes it to [-1, +1] via rho = Cov / (sigma_x x sigma_y), equivalently Cov = rho x sigma_x x sigma_y. Same relationship — correlation is the readable scale.",
+      "params": [
+        { "name": "sd_x", "label": "Std Dev of Asset X", "min": 1, "max": 100, "step": 1, "default": 20, "unit": "%" },
+        { "name": "sd_y", "label": "Std Dev of Asset Y", "min": 1, "max": 100, "step": 1, "default": 15, "unit": "%" },
+        { "name": "covariance_input", "label": "Covariance (Given)", "min": -1000, "max": 1000, "step": 0.5, "default": 45.5, "unit": "%^2" },
+        { "name": "correlation_input", "label": "Correlation (Given)", "min": -1, "max": 1, "step": 0.05, "default": 0.15, "unit": "rho" }
+      ],
+      "outputs": [
+        { "name": "implied_correlation", "label": "Implied Correlation from Covariance", "formula": "covariance_input / max(1, sd_x * sd_y)", "precision": 3, "emphasis": true },
+        { "name": "implied_covariance", "label": "Implied Covariance from Correlation", "formula": "correlation_input * sd_x * sd_y", "precision": 1, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Textbook numbers", "description": "Cov 45.5 with SDs 20/15: rho = 45.5/300 ≈ 0.15 — mild positive link.", "changes": [{ "name": "covariance_input", "value": 45.5 }, { "name": "correlation_input", "value": 0.15 }] },
+        { "label": "Perfect lockstep", "description": "rho = 1.0 implies covariance 300 — the maximum for these volatilities.", "changes": [{ "name": "correlation_input", "value": 1 }] },
+        { "label": "Opposite movers", "description": "rho = -0.5: covariance -150, the diversifier's signature.", "changes": [{ "name": "correlation_input", "value": -0.5 }] }
+      ],
+      "chart": { "sweep": "correlation_input", "series": ["implied_covariance"], "xAxisLabel": "Correlation (rho)", "yAxisLabel": "Implied Covariance (%^2)", "samples": 41 }
+    }
+  },
+  {
+    "topicId": "cmw9m40ap00okxj9nz3wtaifj",
+    "conceptIndex": 3,
+    "spec": {
+      "kind": "formula",
+      "title": "Efficient Frontier: Best Return per Unit of Risk",
+      "caption": "The upper-left boundary dominates everything below it — and 50/50 SD is never simply 20%.",
+      "insight": "Every risky-asset combination plots somewhere; the frontier is the upper-left edge (max return per risk). Below it = dominated. Traps: averaging two 20% SDs does NOT give 20% unless rho = +1; and 30 correlated tech stocks is not diversification — unsystematic risk dies, sector systematic risk remains. True diversification needs low/negative correlations (tech + utilities + real estate).",
+      "params": [
+        { "name": "w_stock", "label": "Weight in Stock", "min": 0, "max": 100, "step": 5, "default": 50, "unit": "%" },
+        { "name": "ret_stock", "label": "Stock Expected Return", "min": -20, "max": 60, "step": 0.5, "default": 12, "unit": "%" },
+        { "name": "ret_bond", "label": "Bond Expected Return", "min": -20, "max": 60, "step": 0.5, "default": 5, "unit": "%" },
+        { "name": "sd_stock", "label": "Stock Std Deviation", "min": 1, "max": 100, "step": 1, "default": 20, "unit": "%" },
+        { "name": "sd_bond", "label": "Bond Std Deviation", "min": 1, "max": 100, "step": 1, "default": 8, "unit": "%" },
+        { "name": "corr", "label": "Correlation (rho)", "min": -1, "max": 1, "step": 0.1, "default": 0.2, "unit": "rho" }
+      ],
+      "outputs": [
+        { "name": "portfolio_return", "label": "Portfolio Return", "formula": "w_stock / 100 * ret_stock + (1 - w_stock / 100) * ret_bond", "precision": 2, "emphasis": true },
+        { "name": "portfolio_sd", "label": "Portfolio Std Deviation", "formula": "sqrt(max(0, pow(w_stock / 100 * sd_stock, 2) + pow((1 - w_stock / 100) * sd_bond, 2) + 2 * w_stock / 100 * (1 - w_stock / 100) * sd_stock * sd_bond * corr))", "precision": 2, "emphasis": true },
+        { "name": "diversification_discount", "label": "Frontier Lift vs Naive Average SD", "formula": "w_stock / 100 * sd_stock + (1 - w_stock / 100) * sd_bond - portfolio_sd", "precision": 2 }
+      ],
+      "scenarios": [
+        { "label": "50/50 frontier point", "description": "8.5% return at ~11.5% SD — well above the naive 14% average-risk line.", "changes": [{ "name": "w_stock", "value": 50 }, { "name": "corr", "value": 0.2 }] },
+        { "label": "All-stock endpoint", "description": "100% stock: 12% return, full 20% SD — frontier's risky end.", "changes": [{ "name": "w_stock", "value": 100 }] },
+        { "label": "Dominated mix (rho=0.9)", "description": "High correlation kills the discount: SD ~13.7% for the same 8.5% return.", "changes": [{ "name": "w_stock", "value": 50 }, { "name": "corr", "value": 0.9 }] }
+      ],
+      "chart": { "sweep": "w_stock", "series": ["portfolio_return", "portfolio_sd"], "xAxisLabel": "Weight in Stock (%)", "yAxisLabel": "% (Return / SD)", "samples": 21 }
+    }
+  },
+  {
+    "topicId": "cmw9m3k3u00kexj9nfch8tsfn",
+    "conceptIndex": 0,
+    "spec": {
+      "kind": "formula",
+      "title": "Cost-Plus vs Target Costing: Two Directions, One Price",
+      "caption": "Cost-plus builds price up from cost; target costing backs allowable cost out of the market price.",
+      "insight": "Markup on cost: Price = Cost x (1 + Markup%). Markup on selling price: Price = Cost / (1 − Markup%) — the two traps differ! Cost-plus suits custom orders, government contracts, market power. Target costing (Market Price − Desired Profit) suits competitive/commodity markets and new products, forcing value engineering when cost exceeds target.",
+      "params": [
+        { "name": "total_cost", "label": "Total Unit Cost", "min": 1, "max": 100000, "step": 1, "default": 80, "unit": "$" },
+        { "name": "markup_on_cost_pct", "label": "Markup on Cost", "min": 0, "max": 300, "step": 1, "default": 25, "unit": "%" },
+        { "name": "markup_on_price_pct", "label": "Markup on Selling Price", "min": 0, "max": 90, "step": 1, "default": 20, "unit": "%" },
+        { "name": "market_price", "label": "Competitive Market Price", "min": 1, "max": 100000, "step": 1, "default": 95, "unit": "$" },
+        { "name": "desired_profit", "label": "Desired Profit per Unit", "min": 0, "max": 100000, "step": 1, "default": 15, "unit": "$" }
+      ],
+      "outputs": [
+        { "name": "price_on_cost", "label": "Price (Markup on Cost)", "formula": "total_cost * (1 + markup_on_cost_pct / 100)", "precision": 2, "emphasis": true },
+        { "name": "price_on_price", "label": "Price (Markup on Selling Price)", "formula": "total_cost / (1 - markup_on_price_pct / 100)", "precision": 2, "emphasis": true },
+        { "name": "target_cost", "label": "Target Cost (Market − Profit)", "formula": "market_price - desired_profit", "precision": 2 }
+      ],
+      "scenarios": [
+        { "label": "Two formulas, one price", "description": "80 cost: 25% on cost and 20% on price both land at $100 — different %s, same price.", "changes": [{ "name": "total_cost", "value": 80 }, { "name": "markup_on_cost_pct", "value": 25 }, { "name": "markup_on_price_pct", "value": 20 }] },
+        { "label": "Market squeezes target", "description": "Market falls to $85: target cost $70 is below current $80 — value engineering required.", "changes": [{ "name": "market_price", "value": 85 }] },
+        { "label": "Premium niche pricing", "description": "50% markup on cost for a unique product: $120 price.", "changes": [{ "name": "markup_on_cost_pct", "value": 50 }] }
+      ],
+      "chart": { "sweep": "markup_on_price_pct", "series": ["price_on_price"], "xAxisLabel": "Markup on Selling Price (%)", "yAxisLabel": "Price ($)", "samples": 40 }
+    }
+  },
+  {
+    "topicId": "cmw9m3k3u00kexj9nfch8tsfn",
+    "conceptIndex": 1,
+    "spec": {
+      "kind": "formula",
+      "title": "Elasticity: The Reality Check on Price Moves",
+      "caption": "Ed = %ΔQuantity / %ΔPrice (read the absolute value): above 1, cuts grow revenue; below 1, hikes do.",
+      "insight": "Elastic (|Ed| > 1): a 10% cut lifts quantity >10% — lowering price increases total revenue. Inelastic (|Ed| < 1; medicine, gasoline): raising price increases revenue. Unit elastic: revenue unchanged. Elasticity is the ultimate reality check on any pricing strategy.",
+      "params": [
+        { "name": "price_change_pct", "label": "Price Change", "min": -90, "max": 90, "step": 1, "default": 10, "unit": "%" },
+        { "name": "qty_change_pct", "label": "Quantity Change", "min": -90, "max": 200, "step": 1, "default": -25, "unit": "%" }
+      ],
+      "outputs": [
+        { "name": "elasticity_abs", "label": "|Elasticity| (Ed)", "formula": "abs(qty_change_pct) / max(1, abs(price_change_pct))", "precision": 2, "emphasis": true },
+        { "name": "revenue_change_pct", "label": "Revenue Change (%)", "formula": "((1 + price_change_pct / 100) * (1 + qty_change_pct / 100) - 1) * 100", "precision": 1, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Elastic demand", "description": "Price -10%, quantity +25%: Ed 2.5 and revenue +12.5% — cutting pays.", "changes": [{ "name": "price_change_pct", "value": -10 }, { "name": "qty_change_pct", "value": 25 }] },
+        { "label": "Inelastic necessity", "description": "Price +10%, quantity -3%: Ed 0.3 and revenue +6.7% — raising pays.", "changes": [{ "name": "price_change_pct", "value": 10 }, { "name": "qty_change_pct", "value": -3 }] },
+        { "label": "Unit elastic", "description": "+10% / -10%: Ed exactly 1, revenue essentially unchanged (-1% rounding).", "changes": [{ "name": "price_change_pct", "value": 10 }, { "name": "qty_change_pct", "value": -10 }] }
+      ],
+      "chart": { "sweep": "price_change_pct", "series": ["elasticity_abs"], "xAxisLabel": "Price Change (%)", "yAxisLabel": "|Elasticity|", "samples": 37 }
+    }
+  },
+  {
+    "topicId": "cmw9m3k3u00kexj9nfch8tsfn",
+    "conceptIndex": 2,
+    "spec": {
+      "kind": "formula",
+      "title": "Skim vs Penetration: When Does Each Win?",
+      "caption": "Skim the insensitive early adopters, or flood the market cheap — the segment sizes decide.",
+      "insight": "Market skimming: high launch price harvesting early adopters, then lowering (new iPhones). Penetration pricing: low launch price to grab share and deter rivals, raise later or live on volume (streaming services). Going-rate pricing matches competitors in oligopolies/commodities (gasoline).",
+      "params": [
+        { "name": "premium_price", "label": "Skim (Premium) Launch Price", "min": 1, "max": 100000, "step": 1, "default": 1000, "unit": "$" },
+        { "name": "penetration_price", "label": "Penetration Launch Price", "min": 1, "max": 100000, "step": 1, "default": 600, "unit": "$" },
+        { "name": "unit_cost", "label": "Unit Cost", "min": 0, "max": 100000, "step": 1, "default": 400, "unit": "$" },
+        { "name": "early_units", "label": "Early-Adopter Units", "min": 0, "max": 10000000, "step": 100, "default": 10000, "unit": "units" },
+        { "name": "mass_units", "label": "Mass-Market Units", "min": 0, "max": 10000000, "step": 100, "default": 50000, "unit": "units" },
+        { "name": "later_price", "label": "Skim Price After Drop", "min": 1, "max": 100000, "step": 1, "default": 650, "unit": "$" }
+      ],
+      "outputs": [
+        { "name": "skim_contribution", "label": "Skimming Contribution", "formula": "early_units * (premium_price - unit_cost) + mass_units * (later_price - unit_cost)", "precision": 0, "emphasis": true },
+        { "name": "penetration_contribution", "label": "Penetration Contribution", "formula": "(early_units + mass_units) * (penetration_price - unit_cost)", "precision": 0, "emphasis": true },
+        { "name": "skim_advantage", "label": "Skim Advantage (+ = Skim Wins)", "formula": "early_units * (premium_price - unit_cost) + mass_units * (later_price - unit_cost) - (early_units + mass_units) * (penetration_price - unit_cost)", "precision": 0 }
+      ],
+      "scenarios": [
+        { "label": "iPhone-style skim", "description": "10k early adopters at $1,000: skimming contributes $16M vs $12M penetration.", "changes": [{ "name": "premium_price", "value": 1000 }, { "name": "early_units", "value": 10000 }, { "name": "later_price", "value": 700 }] },
+        { "label": "Streaming penetration", "description": "Tiny premium segment, huge mass market: penetration wins $15.6M vs $13.7M.", "changes": [{ "name": "premium_price", "value": 1000 }, { "name": "penetration_price", "value": 700 }, { "name": "early_units", "value": 2000 }, { "name": "later_price", "value": 650 }] },
+        { "label": "Going-rate commodity", "description": "Premium ≈ penetration: strategies converge — the market sets the price.", "changes": [{ "name": "premium_price", "value": 620 }, { "name": "penetration_price", "value": 600 }, { "name": "later_price", "value": 610 }] }
+      ],
+      "chart": { "sweep": "premium_price", "series": ["skim_contribution", "penetration_contribution"], "xAxisLabel": "Premium Launch Price ($)", "yAxisLabel": "Contribution ($)", "samples": 40 }
+    }
+  }
+]

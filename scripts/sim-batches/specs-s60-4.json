@@ -1,0 +1,132 @@
+[
+  {
+    "topicId": "cmv0a24a0003813ik1heh9b09",
+    "conceptIndex": 5,
+    "spec": {
+      "kind": "scenario",
+      "title": "Forecast Errors: Inventory, Cash Flow, and Budgets",
+      "caption": "Forecast error is shown as forecast minus actual demand. Over-forecasting creates excess units that incur holding costs and risk obsolescence; under-forecasting creates shortages that lose contribution on stockouts. A flawed forecast also drives the cash budget and can make static budget variances meaningless.",
+      "insight": "Over-forecasting leads to excess inventory, holding costs, and obsolescence, while under-forecasting leads to stockouts and lost sales. Because the sales forecast drives the cash budget, an overly optimistic forecast can trigger unnecessary borrowing or premature capital spending.",
+      "params": [
+        { "name": "forecast_units", "label": "Forecast Units", "min": 1000, "max": 30000, "step": 500, "default": 12000, "unit": "units" },
+        { "name": "actual_demand_units", "label": "Actual Demand", "min": 1000, "max": 30000, "step": 500, "default": 10000, "unit": "units" },
+        { "name": "holding_cost_per_unit", "label": "Holding Cost per Excess Unit", "min": 0, "max": 50, "step": 0.5, "default": 5, "unit": "$/unit" },
+        { "name": "lost_contribution_per_unit", "label": "Lost Contribution per Stockout Unit", "min": 0, "max": 100, "step": 1, "default": 20, "unit": "$/unit" }
+      ],
+      "outputs": [
+        { "name": "excess_holding_cost", "label": "Cost of Excess Inventory Held ($)", "formula": "max(0, forecast_units - actual_demand_units) * holding_cost_per_unit", "precision": 0, "emphasis": true },
+        { "name": "stockout_lost_contribution", "label": "Lost Contribution from Stockouts ($)", "formula": "max(0, actual_demand_units - forecast_units) * lost_contribution_per_unit", "precision": 0, "emphasis": true },
+        { "name": "forecast_error_units", "label": "Forecast Error: Forecast - Demand (units)", "formula": "forecast_units - actual_demand_units", "precision": 0 }
+      ],
+      "scenarios": [
+        { "label": "Over-forecast", "description": "Forecast 12,000 against demand of 10,000: 2,000 excess units incur holding costs and obsolescence risk.", "changes": [{ "name": "forecast_units", "value": 12000 }, { "name": "actual_demand_units", "value": 10000 }] },
+        { "label": "Under-forecast", "description": "Forecast 8,000 against demand of 10,000: 2,000 units short, so contribution is lost on stockouts.", "changes": [{ "name": "forecast_units", "value": 8000 }, { "name": "actual_demand_units", "value": 10000 }] },
+        { "label": "Accurate forecast", "description": "Forecast matches demand of 10,000: no excess holding cost and no stockout loss.", "changes": [{ "name": "forecast_units", "value": 10000 }, { "name": "actual_demand_units", "value": 10000 }] }
+      ],
+      "chart": { "sweep": "forecast_units", "series": ["excess_holding_cost", "stockout_lost_contribution"], "xAxisLabel": "Forecast Units", "yAxisLabel": "Cost ($)", "samples": 24 }
+    }
+  },
+  {
+    "topicId": "cmv0a32mn00c013ikt7qryiwa",
+    "conceptIndex": 0,
+    "spec": {
+      "kind": "scenario",
+      "title": "FCPA: The Two Pillars and the Local Custom Illusion",
+      "caption": "The indexes are illustrative risk scores, not legal determinations. Overall risk is the higher of the two pillar risks, so accurate books cannot cure an improper payment and a clean payment purpose cannot cure hidden books.",
+      "insight": "Pillar 1 bans offering or paying anything of value to a foreign official to influence an official act, secure an improper advantage, or win or retain business. Pillar 2 requires accurate detailed records and internal accounting controls so bribes cannot hide in slush funds or fake consulting fees; local custom is never a defence.",
+      "params": [
+        { "name": "official_involvement", "label": "Foreign Official Involved (0-100)", "min": 0, "max": 100, "step": 5, "default": 100 },
+        { "name": "improper_purpose", "label": "Purpose: Influence Act / Win Business (0-100)", "min": 0, "max": 100, "step": 5, "default": 90 },
+        { "name": "accurate_recording", "label": "Books Accurately Recorded (0-100)", "min": 0, "max": 100, "step": 5, "default": 10 }
+      ],
+      "outputs": [
+        { "name": "anti_bribery_risk", "label": "Anti-Bribery Pillar Risk (index)", "formula": "official_involvement * improper_purpose / 100", "precision": 0, "emphasis": true },
+        { "name": "books_records_risk", "label": "Books and Records Pillar Risk (index)", "formula": "100 - accurate_recording", "precision": 0, "emphasis": true },
+        { "name": "overall_risk", "label": "Higher of the Two Pillar Risks (index)", "formula": "max(anti_bribery_risk, books_records_risk)", "precision": 0 }
+      ],
+      "scenarios": [
+        { "label": "Consulting fee for a permit", "description": "A foreign official expects a consulting fee to approve a permit and local culture calls this normal. It is described with a vague invoice. Local custom is never a defence under the FCPA, which applies to US companies everywhere.", "changes": [{ "name": "official_involvement", "value": 100 }, { "name": "improper_purpose", "value": 90 }, { "name": "accurate_recording", "value": 10 }] },
+        { "label": "Accurate books, improper payment", "description": "The payment is recorded perfectly, but it is still made to a foreign official to win business, so the anti-bribery pillar risk stays high.", "changes": [{ "name": "official_involvement", "value": 95 }, { "name": "improper_purpose", "value": 95 }, { "name": "accurate_recording", "value": 95 }] },
+        { "label": "Transparent ordinary vendor payment", "description": "A payment to a private vendor for legitimate services, fully and accurately recorded, with no foreign official or improper purpose.", "changes": [{ "name": "official_involvement", "value": 0 }, { "name": "improper_purpose", "value": 0 }, { "name": "accurate_recording", "value": 95 }] }
+      ],
+      "chart": { "sweep": "improper_purpose", "series": ["anti_bribery_risk", "books_records_risk"], "xAxisLabel": "Improper Purpose (0-100)", "yAxisLabel": "Risk (index)", "samples": 20 }
+    }
+  },
+  {
+    "topicId": "cmv0a32mn00c013ikt7qryiwa",
+    "conceptIndex": 1,
+    "spec": {
+      "kind": "scenario",
+      "title": "Facilitating (Grease) Payments: The Routine Test",
+      "caption": "The fit score is illustrative. The exception fits only when the action is routine and non-discretionary and the payment is small, and even then it must still be accurately recorded in the books.",
+      "insight": "Facilitating payments are a narrow exception for small payments to low-level officials to expedite a routine, non-discretionary action such as stamping a form you are legally entitled to. If the official can say no or choose between you and a competitor, the action is not routine and the exception fails.",
+      "params": [
+        { "name": "discretion_score", "label": "Official Discretion to Say No (0-100)", "min": 0, "max": 100, "step": 5, "default": 5 },
+        { "name": "routine_score", "label": "Routine Action (0-100)", "min": 0, "max": 100, "step": 5, "default": 95 },
+        { "name": "payment_size_score", "label": "Payment Size (0-100)", "min": 0, "max": 100, "step": 5, "default": 10 },
+        { "name": "accurate_recording", "label": "Accurately Recorded (0-100)", "min": 0, "max": 100, "step": 5, "default": 90 }
+      ],
+      "outputs": [
+        { "name": "exception_fit", "label": "Illustrative Exception Fit (index)", "formula": "routine_score * 0.6 + (100 - discretion_score) * 0.3 - payment_size_score * 0.2", "precision": 0, "emphasis": true },
+        { "name": "non_routine_risk", "label": "Illustrative Non-Routine Risk (index)", "formula": "discretion_score * 0.7 + (100 - routine_score) * 0.3", "precision": 0, "emphasis": true },
+        { "name": "recording_gap", "label": "Recording Gap (index)", "formula": "100 - accurate_recording", "precision": 0 }
+      ],
+      "scenarios": [
+        { "label": "Visa processing stamp", "description": "A small payment to expedite processing a visa you are entitled to: routine, non-discretionary, and accurately recorded.", "changes": [{ "name": "discretion_score", "value": 5 }, { "name": "routine_score", "value": 95 }, { "name": "payment_size_score", "value": 10 }, { "name": "accurate_recording", "value": 90 }] },
+        { "label": "Customs clearance you are owed", "description": "Clearing goods through customs as a legal entitlement, not a favour: the official is just stamping the form.", "changes": [{ "name": "discretion_score", "value": 10 }, { "name": "routine_score", "value": 90 }, { "name": "payment_size_score", "value": 15 }, { "name": "accurate_recording", "value": 90 }] },
+        { "label": "Official chooses between firms", "description": "The official can grant the permit to you or a competitor and can say no. That discretion means it is not routine, so the exception does not fit.", "changes": [{ "name": "discretion_score", "value": 95 }, { "name": "routine_score", "value": 20 }, { "name": "payment_size_score", "value": 60 }, { "name": "accurate_recording", "value": 40 }] }
+      ],
+      "chart": { "sweep": "discretion_score", "series": ["exception_fit", "non_routine_risk"], "xAxisLabel": "Official Discretion (0-100)", "yAxisLabel": "Index", "samples": 20 }
+    }
+  },
+  {
+    "topicId": "cmv0a32mn00c013ikt7qryiwa",
+    "conceptIndex": 2,
+    "spec": {
+      "kind": "scenario",
+      "title": "Who Is a Foreign Official?",
+      "caption": "The index is an illustrative classification aid, not a legal determination; the FCPA definition controls. It rises with either government ownership/control or a governmental or public international organisation role.",
+      "insight": "Foreign official is defined broadly: any officer or employee of a foreign government, department, or agency, any public international organisation, and employees of state-owned or state-controlled enterprises. If the government owns 51% of a company, its employees are foreign officials.",
+      "params": [
+        { "name": "government_ownership_pct", "label": "Government Ownership/Control (%)", "min": 0, "max": 100, "step": 1, "default": 80, "unit": "%" },
+        { "name": "public_role_score", "label": "Government/Public Intl Role (0-100)", "min": 0, "max": 100, "step": 5, "default": 100 }
+      ],
+      "outputs": [
+        { "name": "foreign_official_index", "label": "Foreign Official Classification Index (0-100)", "formula": "max(government_ownership_pct, public_role_score)", "precision": 0, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "State-owned airline employee", "description": "The government owns 80% of the national airline, a state-owned enterprise, so its employees count as foreign officials.", "changes": [{ "name": "government_ownership_pct", "value": 80 }, { "name": "public_role_score", "value": 70 }] },
+        { "label": "Foreign ministry official", "description": "An officer of a foreign government department is squarely within the broad definition.", "changes": [{ "name": "government_ownership_pct", "value": 100 }, { "name": "public_role_score", "value": 100 }] },
+        { "label": "Public international organisation staff", "description": "Ownership is irrelevant: employees of a public international organisation are also foreign officials.", "changes": [{ "name": "government_ownership_pct", "value": 0 }, { "name": "public_role_score", "value": 100 }] },
+        { "label": "Ordinary private company employee", "description": "No government ownership or control and no public role, so the classification index is low.", "changes": [{ "name": "government_ownership_pct", "value": 0 }, { "name": "public_role_score", "value": 10 }] }
+      ],
+      "chart": { "sweep": "government_ownership_pct", "series": ["foreign_official_index"], "xAxisLabel": "Government Ownership (%)", "yAxisLabel": "Classification Index", "samples": 20 }
+    }
+  },
+  {
+    "topicId": "cmv0a32mn00c013ikt7qryiwa",
+    "conceptIndex": 3,
+    "spec": {
+      "kind": "scenario",
+      "title": "FCPA Risk: Third Parties, Acquisitions, and Tone at the Top",
+      "caption": "The index is an illustrative weighted risk ordering. Lower oversight, weaker due diligence, or a weaker tone at the top each raise overall risk, because liability can arrive through agents and acquired companies.",
+      "insight": "You are legally liable if your agent bribes an official on your behalf, and rigorous FCPA due diligence is essential in acquisitions because you inherit the target's bribery liability. Management must explicitly communicate that the company will lose business before it will break the FCPA.",
+      "params": [
+        { "name": "third_party_oversight", "label": "Third-Party Oversight (0-100)", "min": 0, "max": 100, "step": 5, "default": 20 },
+        { "name": "due_diligence", "label": "Acquisition Due Diligence (0-100)", "min": 0, "max": 100, "step": 5, "default": 20 },
+        { "name": "tone_at_top", "label": "Tone at the Top (0-100)", "min": 0, "max": 100, "step": 5, "default": 30 }
+      ],
+      "outputs": [
+        { "name": "third_party_risk", "label": "Third-Party Risk (index)", "formula": "100 - third_party_oversight", "precision": 0, "emphasis": true },
+        { "name": "inherited_acquisition_risk", "label": "Inherited Acquisition Risk (index)", "formula": "100 - due_diligence", "precision": 0, "emphasis": true },
+        { "name": "overall_risk_index", "label": "Overall FCPA Risk (illustrative index)", "formula": "(100 - third_party_oversight) * 0.4 + (100 - due_diligence) * 0.4 + (100 - tone_at_top) * 0.2", "precision": 0 }
+      ],
+      "scenarios": [
+        { "label": "Unsupervised agent/distributor", "description": "An agent or joint venture partner operates with little oversight. Most FCPA violations occur through third parties, and the company is liable for bribes paid on its behalf.", "changes": [{ "name": "third_party_oversight", "value": 10 }, { "name": "due_diligence", "value": 60 }, { "name": "tone_at_top", "value": 50 }] },
+        { "label": "Acquisition without FCPA diligence", "description": "A foreign target is acquired without rigorous FCPA due diligence, so any history of bribery in the target becomes the acquirer's legal liability.", "changes": [{ "name": "third_party_oversight", "value": 60 }, { "name": "due_diligence", "value": 10 }, { "name": "tone_at_top", "value": 50 }] },
+        { "label": "Strong oversight, diligence, and tone", "description": "Third parties are monitored, acquisition diligence is thorough, and leadership states clearly that business will be lost before the FCPA is broken.", "changes": [{ "name": "third_party_oversight", "value": 90 }, { "name": "due_diligence", "value": 90 }, { "name": "tone_at_top", "value": 95 }] }
+      ],
+      "chart": { "sweep": "third_party_oversight", "series": ["overall_risk_index"], "xAxisLabel": "Third-Party Oversight (0-100)", "yAxisLabel": "Overall Risk (index)", "samples": 20 }
+    }
+  }
+]

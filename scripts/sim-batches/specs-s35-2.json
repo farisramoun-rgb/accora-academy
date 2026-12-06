@@ -1,0 +1,164 @@
+[
+  {
+    "topicId": "cmv0a28b2004a13ikpr12pta4",
+    "conceptIndex": 0,
+    "spec": {
+      "kind": "formula",
+      "title": "Chase vs Level Workforce: Staffing the Seasonal Swing",
+      "caption": "Production needs swing seasonally but people need steady paychecks. Size the steady workforce and see the overtime-vs-idle trade-off.",
+      "insight": "The chase strategy matches headcount to demand but pays overtime premiums and churns staff; the level strategy keeps a steady workforce and absorbs slack as idle time or inventory. Neither is free — the budget must price the chosen tension.",
+      "params": [
+        { "name": "peak_hours", "label": "Peak-Quarter Hours Required", "min": 1000, "max": 100000, "step": 500, "default": 12000, "unit": "hours" },
+        { "name": "trough_hours", "label": "Trough-Quarter Hours Required", "min": 1000, "max": 100000, "step": 500, "default": 8000, "unit": "hours" },
+        { "name": "steady_capacity", "label": "Steady Workforce Capacity", "min": 1000, "max": 100000, "step": 500, "default": 10000, "unit": "hours", "description": "Straight-time hours the permanent workforce can supply." },
+        { "name": "wage_rate", "label": "Hourly Wage Rate", "min": 5, "max": 100, "step": 0.5, "default": 20, "unit": "$/hr" },
+        { "name": "ot_premium_pct", "label": "Overtime Premium", "min": 0, "max": 100, "step": 5, "default": 50, "unit": "%", "description": "Extra over straight time (time-and-a-half = 50%)." }
+      ],
+      "outputs": [
+        { "name": "overtime_hours", "label": "Peak Overtime Hours", "formula": "max(0, peak_hours - steady_capacity)", "precision": 0, "emphasis": true },
+        { "name": "ot_premium_cost", "label": "Peak Overtime Premium Cost", "formula": "max(0, peak_hours - steady_capacity) * wage_rate * ot_premium_pct / 100", "precision": 0, "emphasis": true },
+        { "name": "idle_cost", "label": "Trough Idle Labor Cost", "formula": "max(0, steady_capacity - trough_hours) * wage_rate", "precision": 0 }
+      ],
+      "scenarios": [
+        { "label": "Chase strategy", "description": "Staff to the trough: no idle time, but every peak hour above trough is overtime.", "changes": [{ "name": "steady_capacity", "value": 8000 }] },
+        { "label": "Level strategy", "description": "Staff to the peak: zero overtime, but trough quarters carry paid idle hours.", "changes": [{ "name": "steady_capacity", "value": 12000 }] },
+        { "label": "Hybrid", "description": "Staff midway: some overtime at peak, some idle at trough.", "changes": [{ "name": "steady_capacity", "value": 10000 }] }
+      ],
+      "chart": { "sweep": "steady_capacity", "series": ["ot_premium_cost", "idle_cost"], "xAxisLabel": "Steady Workforce Capacity (hours)", "yAxisLabel": "Cost ($)", "samples": 40 }
+    }
+  },
+  {
+    "topicId": "cmv0a28b2004a13ikpr12pta4",
+    "conceptIndex": 1,
+    "spec": {
+      "kind": "formula",
+      "title": "The Labor Budget Equation: Hours x Rate",
+      "caption": "Direct labor cost = units produced x standard hours per unit x wage rate. Only direct-touch labor belongs here.",
+      "insight": "Standard hours exclude breaks and idle time, and only workers physically making the product enter this budget — supervisors and material handlers belong in manufacturing overhead. Unit labor cost is driven by hours-per-unit and the rate, not by volume.",
+      "params": [
+        { "name": "units_produced", "label": "Units to Produce", "min": 100, "max": 100000, "step": 100, "default": 10000, "unit": "units" },
+        { "name": "std_hours_per_unit", "label": "Standard Hours per Unit", "min": 0.1, "max": 10, "step": 0.1, "default": 2, "unit": "hrs", "description": "Time a trained worker needs per unit under normal conditions." },
+        { "name": "wage_rate", "label": "Wage Rate", "min": 5, "max": 100, "step": 0.5, "default": 20, "unit": "$/hr", "description": "Expected cost per direct labor hour (weighted average if skills mix)." }
+      ],
+      "outputs": [
+        { "name": "total_hours", "label": "Total Direct Labor Hours", "formula": "units_produced * std_hours_per_unit", "precision": 0 },
+        { "name": "total_labor_cost", "label": "Total Direct Labor Cost", "formula": "units_produced * std_hours_per_unit * wage_rate", "precision": 0, "emphasis": true },
+        { "name": "labor_cost_per_unit", "label": "Labor Cost per Unit", "formula": "std_hours_per_unit * wage_rate", "precision": 2 }
+      ],
+      "scenarios": [
+        { "label": "Base budget", "description": "10,000 units at 2.0 standard hours and $20/hr.", "changes": [{ "name": "units_produced", "value": 10000 }, { "name": "std_hours_per_unit", "value": 2 }, { "name": "wage_rate", "value": 20 }] },
+        { "label": "Wage increase", "description": "A $2/hr raise lifts unit labor cost 10% at any volume.", "changes": [{ "name": "wage_rate", "value": 22 }] },
+        { "label": "Efficiency gain", "description": "Process improvement cuts standard hours to 1.6 — unit cost falls even if wages rise.", "changes": [{ "name": "std_hours_per_unit", "value": 1.6 }] }
+      ],
+      "chart": { "sweep": "units_produced", "series": ["total_labor_cost"], "xAxisLabel": "Units Produced", "yAxisLabel": "Total Labor Cost ($)", "samples": 40 }
+    }
+  },
+  {
+    "topicId": "cmv0a28b2004a13ikpr12pta4",
+    "conceptIndex": 2,
+    "spec": {
+      "kind": "formula",
+      "title": "FTE Staffing: Hours Divided by Capacity",
+      "caption": "Convert budgeted hours into full-time equivalents and expose any capacity shortfall.",
+      "insight": "FTE required = total budgeted hours / available hours per FTE. When required hours exceed current straight-time capacity, the gap must be covered by overtime, temps, or outsourcing — a budget that assumes massive headcount swings is operationally inefficient.",
+      "params": [
+        { "name": "total_hours", "label": "Total Budgeted Hours", "min": 1000, "max": 100000, "step": 500, "default": 20000, "unit": "hours" },
+        { "name": "hours_per_fte", "label": "Available Hours per FTE", "min": 100, "max": 600, "step": 10, "default": 480, "unit": "hours", "description": "Productive straight-time hours one worker supplies per period." },
+        { "name": "current_fte", "label": "Current Workforce (FTE)", "min": 1, "max": 200, "step": 1, "default": 35, "unit": "people" }
+      ],
+      "outputs": [
+        { "name": "fte_required", "label": "FTE Required", "formula": "total_hours / hours_per_fte", "precision": 1, "emphasis": true },
+        { "name": "current_capacity", "label": "Current Straight-Time Capacity", "formula": "current_fte * hours_per_fte", "precision": 0 },
+        { "name": "shortfall_hours", "label": "Capacity Shortfall", "formula": "max(0, total_hours - current_fte * hours_per_fte)", "precision": 0, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Understaffed", "description": "35 FTEs supply 16,800 hours against a 20,000-hour budget — overtime or temps must cover 3,200 hours.", "changes": [{ "name": "current_fte", "value": 35 }] },
+        { "label": "Balanced", "description": "42 FTEs supply 20,160 hours — the budget fits straight-time capacity.", "changes": [{ "name": "current_fte", "value": 42 }] },
+        { "label": "Level buffer", "description": "45 FTEs keep slack for rush orders, at the cost of idle time in slow periods.", "changes": [{ "name": "current_fte", "value": 45 }] }
+      ],
+      "chart": { "sweep": "total_hours", "series": ["current_capacity", "shortfall_hours"], "xAxisLabel": "Total Budgeted Hours", "yAxisLabel": "Hours", "samples": 40 }
+    }
+  },
+  {
+    "topicId": "cmv0a28b2004a13ikpr12pta4",
+    "conceptIndex": 3,
+    "spec": {
+      "kind": "formula",
+      "title": "Overtime Premiums and Guaranteed Hours",
+      "caption": "Separate the regular wage (direct labor) from the overtime premium (overhead) and price union guarantee idle time.",
+      "insight": "At time-and-a-half, the extra 0.5x is the overtime premium — charged to manufacturing overhead as a scheduling inefficiency (unless worked for a specific rush job). Guaranteed minimum hours make labor a fixed cost: production drops may not save cash at all.",
+      "params": [
+        { "name": "actual_hours", "label": "Actual Hours Worked", "min": 1000, "max": 100000, "step": 500, "default": 19000, "unit": "hours" },
+        { "name": "ot_hours", "label": "Overtime Hours", "min": 0, "max": 20000, "step": 100, "default": 500, "unit": "hours" },
+        { "name": "wage_rate", "label": "Regular Wage Rate", "min": 5, "max": 100, "step": 0.5, "default": 20, "unit": "$/hr" },
+        { "name": "workers", "label": "Guaranteed Workers", "min": 1, "max": 500, "step": 1, "default": 40, "unit": "people" },
+        { "name": "guaranteed_hours", "label": "Guaranteed Hours per Worker", "min": 100, "max": 600, "step": 10, "default": 480, "unit": "hours", "description": "Minimum paid hours per period under the union contract." }
+      ],
+      "outputs": [
+        { "name": "dl_charge", "label": "Direct Labor Charge (Regular Rate)", "formula": "actual_hours * wage_rate", "precision": 0, "emphasis": true },
+        { "name": "ot_premium_oh", "label": "Overtime Premium to Overhead", "formula": "ot_hours * wage_rate * 0.5", "precision": 0, "emphasis": true },
+        { "name": "guaranteed_idle_cost", "label": "Guaranteed Idle Pay", "formula": "max(0, workers * guaranteed_hours - actual_hours) * wage_rate", "precision": 0 }
+      ],
+      "scenarios": [
+        { "label": "Normal quarter", "description": "Near-full utilization with modest overtime.", "changes": [{ "name": "actual_hours", "value": 19000 }, { "name": "ot_hours", "value": 500 }] },
+        { "label": "Slow quarter", "description": "Work falls to 15,000 hours but guarantees still require pay for 19,200 — idle pay is unavoidable.", "changes": [{ "name": "actual_hours", "value": 15000 }, { "name": "ot_hours", "value": 0 }] },
+        { "label": "Rush quarter", "description": "Heavy overtime: the premium portion grows and lands in overhead.", "changes": [{ "name": "actual_hours", "value": 20000 }, { "name": "ot_hours", "value": 1500 }] }
+      ],
+      "chart": { "sweep": "ot_hours", "series": ["ot_premium_oh"], "xAxisLabel": "Overtime Hours", "yAxisLabel": "Premium to Overhead ($)", "samples": 40 }
+    }
+  },
+  {
+    "topicId": "cmv0a28b2004a13ikpr12pta4",
+    "conceptIndex": 4,
+    "spec": {
+      "kind": "formula",
+      "title": "Labor Budgets Feed Overhead and Cash",
+      "caption": "Budgeted hours drive variable overhead, while payroll timing splits labor cost between cash outflows and accrued wages.",
+      "insight": "Direct labor hours are often the overhead allocation base, and payroll taxes, benefits, and premiums flow into overhead. In the cash budget, late-period wages become accrued wages payable — profitable firms still fail on payroll timing.",
+      "params": [
+        { "name": "quarterly_labor_cost", "label": "Quarterly Labor Cost", "min": 10000, "max": 5000000, "step": 10000, "default": 500000, "unit": "$" },
+        { "name": "pct_paid_in_period", "label": "Paid Within the Period", "min": 50, "max": 100, "step": 1, "default": 75, "unit": "%", "description": "Share of the quarter's wages actually paid by quarter-end." },
+        { "name": "dlh", "label": "Direct Labor Hours", "min": 1000, "max": 100000, "step": 500, "default": 25000, "unit": "hours" },
+        { "name": "var_oh_rate", "label": "Variable Overhead Rate", "min": 1, "max": 50, "step": 0.5, "default": 8, "unit": "$/DLH" }
+      ],
+      "outputs": [
+        { "name": "cash_paid", "label": "Cash Paid This Period", "formula": "quarterly_labor_cost * pct_paid_in_period / 100", "precision": 0, "emphasis": true },
+        { "name": "accrued_wages", "label": "Accrued Wages Payable", "formula": "quarterly_labor_cost - quarterly_labor_cost * pct_paid_in_period / 100", "precision": 0 },
+        { "name": "variable_oh", "label": "Budgeted Variable Overhead", "formula": "dlh * var_oh_rate", "precision": 0, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Bi-weekly payroll", "description": "Most wages land in-period; only the final days accrue.", "changes": [{ "name": "pct_paid_in_period", "value": 92 }] },
+        { "label": "Monthly payroll", "description": "A full month of wages sits in accrued liabilities at quarter-end.", "changes": [{ "name": "pct_paid_in_period", "value": 67 }] },
+        { "label": "All paid in period", "description": "No accrual: the entire labor cost is a same-period cash outflow.", "changes": [{ "name": "pct_paid_in_period", "value": 100 }] }
+      ],
+      "chart": { "sweep": "pct_paid_in_period", "series": ["cash_paid", "accrued_wages"], "xAxisLabel": "Paid Within Period (%)", "yAxisLabel": "Dollars ($)", "samples": 25 }
+    }
+  },
+  {
+    "topicId": "cmv0a28b2004a13ikpr12pta4",
+    "conceptIndex": 5,
+    "spec": {
+      "kind": "formula",
+      "title": "Automation NPV: When Labor Budgets Justify Robots",
+      "caption": "Rising or rigid labor costs feed a capital-budgeting case: discount the annual savings against the automation investment.",
+      "insight": "The labor budget quantifies the prize: if annual savings discounted at the hurdle rate exceed the automation cost, NPV turns positive. The same budgeted hours become the standard for efficiency variances, and true burdened labor cost protects pricing decisions.",
+      "params": [
+        { "name": "automation_cost", "label": "Automation Investment", "min": 10000, "max": 5000000, "step": 10000, "default": 500000, "unit": "$" },
+        { "name": "annual_savings", "label": "Annual Labor Savings", "min": 10000, "max": 2000000, "step": 5000, "default": 150000, "unit": "$/yr" },
+        { "name": "discount_rate_pct", "label": "Discount Rate", "min": 1, "max": 20, "step": 0.5, "default": 10, "unit": "%" },
+        { "name": "years", "label": "Equipment Life", "min": 1, "max": 15, "step": 1, "default": 7, "unit": "years" }
+      ],
+      "outputs": [
+        { "name": "pv_savings", "label": "PV of Labor Savings", "formula": "annual_savings * ((1 - pow(1 + discount_rate_pct / 100, -years)) / (discount_rate_pct / 100))", "precision": 0 },
+        { "name": "npv", "label": "Automation NPV", "formula": "annual_savings * ((1 - pow(1 + discount_rate_pct / 100, -years)) / (discount_rate_pct / 100)) - automation_cost", "precision": 0, "emphasis": true },
+        { "name": "payback", "label": "Simple Payback", "formula": "automation_cost / annual_savings", "precision": 1, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Base case", "description": "$500k investment, $150k annual savings over 7 years at 10% — NPV clearly positive.", "changes": [{ "name": "automation_cost", "value": 500000 }, { "name": "annual_savings", "value": 150000 }, { "name": "discount_rate_pct", "value": 10 }, { "name": "years", "value": 7 }] },
+        { "label": "Savings shortfall", "description": "Savings disappoint at $90k/yr — NPV turns negative despite a short payback headline.", "changes": [{ "name": "annual_savings", "value": 90000 }] },
+        { "label": "Cheaper capital", "description": "At a 6% hurdle rate the same project is worth far more.", "changes": [{ "name": "discount_rate_pct", "value": 6 }] }
+      ],
+      "chart": { "sweep": "years", "series": ["npv"], "xAxisLabel": "Equipment Life (years)", "yAxisLabel": "NPV ($)", "samples": 15 }
+    }
+  }
+]

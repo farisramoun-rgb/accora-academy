@@ -1,0 +1,26 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(cp \"C:\\\\Users\\\\Repair\\\\AppData\\\\Local\\\\Temp\\\\claude\\\\f--New-folder--3-\\\\bd2bffdd-af25-4a8a-8977-332f6ad4f8b1\\\\scratchpad\\\\seed-editor.ts\" \"/f/New folder \\(3\\)/my-app/tmp-seed-editor.ts\")",
+      "Bash(DATABASE_URL=\"postgresql://neondb_owner:npg_dZObEk76mrKF@ep-summer-wildflower-av3vh0dn.c-11.us-east-1.aws.neon.tech/neondb?sslmode=require\" pnpm tsx tmp-seed-editor.ts)",
+      "Bash(rm \"/f/New folder \\(3\\)/my-app/tmp-seed-editor.ts\")",
+      "Bash(curl -s -b /tmp/editorcookies.txt -A Mozilla/5.0 -X POST http://localhost:3000/api/admin/topics/cmrnzdm0m000gou6fomx5xuuk/versions/cmro4t73600045iq8n9nyk91f/restore)",
+      "Bash(curl -s -b /tmp/editorcookies.txt -A \"Mozilla/5.0\" \"http://localhost:3000/api/study/overview?cert=cpa\")",
+      "Bash(curl -s -b /tmp/editorcookies.txt -A Mozilla/5.0 -X POST http://localhost:3000/api/admin/topics/reorder -H 'Content-Type: application/json' -d '{\"topicIds\":[\"cmrnzdm0m000fou6f8k0wryad\",\"cmrnzdm0m000eou6fx1z47pz8\",\"cmrnzdm0m000gou6fomx5xuuk\",\"cmro4t57800015iq86t7ij0cn\"]}')",
+      "Bash(curl -s -b /tmp/editorcookies.txt -A Mozilla/5.0 -X POST http://localhost:3000/api/admin/topics/reorder -H 'Content-Type: application/json' -d '{\"topicIds\":[\"cmrnzdm0m000eou6fx1z47pz8\",\"cmrnzdm0m000gou6fomx5xuuk\",\"cmrnzdm0m000fou6f8k0wryad\"]}')",
+      "Bash(curl -s -b /tmp/editorcookies.txt -A \"Mozilla/5.0\" -X DELETE \"http://localhost:3000/api/admin/topics/cmro4t57800015iq86t7ij0cn\")",
+      "Bash(curl -s -b /tmp/examcookies.txt -A \"Mozilla/5.0\" -o /dev/null -w \"%{http_code} -> \" -L http://localhost:3000/admin/topics)",
+      "Bash(curl -s -b /tmp/examcookies.txt -A \"Mozilla/5.0\" -o /dev/null -w \"%{http_code}\\\\n\" -X POST http://localhost:3000/api/admin/topics -H \"Content-Type: application/json\" -d '{}')",
+      "Bash(curl -s -b /tmp/examcookies.txt -A \"Mozilla/5.0\" -o /dev/null -w \"%{http_code}\\\\n\" \"http://localhost:3000/study/cmrnzdltc0009ou6fnv2mt656/cmrnzdm0m000gou6fomx5xuuk\")",
+      "Bash(DATABASE_URL=\"postgresql://neondb_owner:npg_dZObEk76mrKF@ep-summer-wildflower-av3vh0dn.c-11.us-east-1.aws.neon.tech/neondb?sslmode=require\" pnpm prisma migrate dev --name question_bank)",
+      "Bash(taskkill //PID 12928 //F)",
+      "Bash(mkdir -p \"/f/New folder \\(3\\)/my-app/app/api/admin/questions/[id]\" \"/f/New folder \\(3\\)/my-app/app/api/admin/questions/bulk-import\")",
+      "Bash(curl -s -b /tmp/editorcookies.txt -A Mozilla/5.0 -X PATCH http://localhost:3000/api/admin/questions/cmro5i82h0001hzzigdc3ne7r -H 'Content-Type: application/json' -d '{\"difficulty\":\"HARD\"}')",
+      "Bash(node -e 'console.log\\(JSON.stringify\\(process.argv[1]\\)\\)' 'topicSlug,difficulty,question,option1,option2,option3,option4,correctAnswer,explanation *)",
+      "Bash(curl -s -b /tmp/editorcookies.txt -A Mozilla/5.0 -X POST http://localhost:3000/api/admin/questions/bulk-import -H 'Content-Type: application/json' -d '{\"csv\":__CMDSUB_OUTPUT__}')"
+    ],
+    "additionalDirectories": [
+      "F:\\New folder (3)\\my-app\\app\\api\\admin\\questions"
+    ]
+  }
+}

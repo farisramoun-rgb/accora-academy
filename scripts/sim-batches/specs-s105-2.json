@@ -1,0 +1,144 @@
+[
+  {
+    "topicId": "cmv0a2ds7005q13ik077r2qlm",
+    "conceptIndex": 0,
+    "spec": {
+      "kind": "formula",
+      "title": "Isolating the Total Material Variance",
+      "caption": "A single total material variance hides its cause. Splitting it into a price part and a usage part separates purchasing (what was paid) from production (how much was consumed).",
+      "insight": "Isolating variances enables fair responsibility evaluation: if total cost is $10,000 over standard, the split shows whether purchasing overpaid or production wasted material - or both.",
+      "params": [
+        { "name": "actual_price", "label": "Actual Price per Unit", "min": 0.1, "max": 50, "step": 0.1, "default": 6, "unit": "$" },
+        { "name": "std_price", "label": "Standard Price per Unit", "min": 0.1, "max": 50, "step": 0.1, "default": 5, "unit": "$" },
+        { "name": "actual_qty", "label": "Actual Quantity Used", "min": 0, "max": 50000, "step": 100, "default": 11000, "unit": "units" },
+        { "name": "std_qty_allowed", "label": "Standard Qty Allowed", "min": 0, "max": 50000, "step": 100, "default": 10000, "unit": "units", "description": "Standard quantity for the actual output achieved." }
+      ],
+      "outputs": [
+        { "name": "price_var", "label": "Material Price Variance", "formula": "(actual_price - std_price) * actual_qty", "precision": 0, "emphasis": true },
+        { "name": "qty_var", "label": "Material Quantity Variance", "formula": "(actual_qty - std_qty_allowed) * std_price", "precision": 0, "emphasis": true },
+        { "name": "total_var", "label": "Total Material Variance", "formula": "price_var + qty_var", "precision": 0 }
+      ],
+      "chart": { "sweep": "actual_price", "series": ["price_var", "total_var"], "xAxisLabel": "Actual Price ($)", "yAxisLabel": "Variance ($)", "samples": 24 }
+    }
+  },
+  {
+    "topicId": "cmv0a2ds7005q13ik077r2qlm",
+    "conceptIndex": 1,
+    "spec": {
+      "kind": "formula",
+      "title": "Direct Material Price Variance (MPV)",
+      "caption": "MPV = (Actual Price - Standard Price) x Actual Quantity PURCHASED. Materials enter inventory at standard cost, so purchasing is judged on everything it bought, not only what production used.",
+      "insight": "Positive (unfavorable) means paying above standard - inflation, missed quantity discounts, rush premiums or poor negotiation. Negative (favorable) can also signal low-quality buying that backfires later in production.",
+      "params": [
+        { "name": "actual_price", "label": "Actual Price per Unit", "min": 0.1, "max": 50, "step": 0.1, "default": 6, "unit": "$" },
+        { "name": "std_price", "label": "Standard Price per Unit", "min": 0.1, "max": 50, "step": 0.1, "default": 5.5, "unit": "$" },
+        { "name": "qty_purchased", "label": "Actual Quantity Purchased", "min": 0, "max": 50000, "step": 100, "default": 12000, "unit": "units" }
+      ],
+      "outputs": [
+        { "name": "mpv", "label": "Material Price Variance", "formula": "(actual_price - std_price) * qty_purchased", "precision": 0, "emphasis": true },
+        { "name": "cost_at_actual", "label": "Cost at Actual Price", "formula": "actual_price * qty_purchased", "precision": 0 },
+        { "name": "cost_at_std", "label": "Cost at Standard Price", "formula": "std_price * qty_purchased", "precision": 0 }
+      ],
+      "chart": { "sweep": "actual_price", "series": ["mpv"], "xAxisLabel": "Actual Price ($)", "yAxisLabel": "MPV ($)", "samples": 24 }
+    }
+  },
+  {
+    "topicId": "cmv0a2ds7005q13ik077r2qlm",
+    "conceptIndex": 2,
+    "spec": {
+      "kind": "formula",
+      "title": "Direct Material Quantity (Usage) Variance",
+      "caption": "MQV = (Actual Quantity Used - Standard Quantity Allowed) x Standard Price. The standard quantity allowed is flexed to actual output: actual units produced x standard quantity per unit.",
+      "insight": "Production owns this variance: unfavorable means waste, scrap or over-consumption from poor training, calibration or supervision; favorable may mean skill - or a loose standard hiding slack. Never base it on budgeted volume.",
+      "params": [
+        { "name": "std_price", "label": "Standard Price per Unit", "min": 0.1, "max": 50, "step": 0.1, "default": 5, "unit": "$" },
+        { "name": "qty_used", "label": "Actual Quantity Used", "min": 0, "max": 50000, "step": 100, "default": 11500, "unit": "units" },
+        { "name": "units_produced", "label": "Actual Units Produced", "min": 0, "max": 50000, "step": 100, "default": 10000, "unit": "units" },
+        { "name": "std_qty_per_unit", "label": "Standard Qty per Unit", "min": 0.1, "max": 10, "step": 0.1, "default": 1, "unit": "units" }
+      ],
+      "outputs": [
+        { "name": "std_qty_allowed", "label": "Standard Qty Allowed", "formula": "units_produced * std_qty_per_unit", "precision": 0, "emphasis": true },
+        { "name": "mqv", "label": "Material Quantity Variance", "formula": "(qty_used - std_qty_allowed) * std_price", "precision": 0, "emphasis": true },
+        { "name": "waste_units", "label": "Excess Units Used (Waste)", "formula": "qty_used - std_qty_allowed", "precision": 0 }
+      ],
+      "chart": { "sweep": "qty_used", "series": ["mqv"], "xAxisLabel": "Quantity Used (units)", "yAxisLabel": "MQV ($)", "samples": 24 }
+    }
+  },
+  {
+    "topicId": "cmv0a2ds7005q13ik077r2qlm",
+    "conceptIndex": 3,
+    "spec": {
+      "kind": "scenario",
+      "title": "Responsibility Analysis and the Quality Trade-Off",
+      "caption": "A simplified link: lower material quality raises the scrap quantity production must use, while cheap buying lowers the price paid. Watch a favorable price variance get swallowed by an unfavorable quantity variance.",
+      "insight": "Judging managers in silos invites sub-optimization. If a favorable MPV arrives with an unfavorable MQV, investigate material quality and align purchasing incentives with overall yield, not purchase price alone.",
+      "params": [
+        { "name": "quality", "label": "Material Quality (0-100)", "min": 0, "max": 100, "step": 5, "default": 60 },
+        { "name": "discount_pct", "label": "Price Discount vs Standard (%)", "min": 0, "max": 50, "step": 1, "default": 15, "unit": "%" },
+        { "name": "std_price", "label": "Standard Price per Unit", "min": 1, "max": 50, "step": 0.5, "default": 10, "unit": "$" },
+        { "name": "std_qty", "label": "Standard Quantity", "min": 100, "max": 50000, "step": 100, "default": 10000, "unit": "units" }
+      ],
+      "outputs": [
+        { "name": "mpv", "label": "Material Price Variance", "formula": "(std_price * (1 - discount_pct / 100) - std_price) * (std_qty * (1 + (100 - quality) / 100))", "precision": 0 },
+        { "name": "mqv", "label": "Material Quantity Variance", "formula": "(std_qty * (1 + (100 - quality) / 100) - std_qty) * std_price", "precision": 0, "emphasis": true },
+        { "name": "combined_var", "label": "Combined Material Variance", "formula": "mpv + mqv", "precision": 0, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Cheap low-grade material", "description": "Purchasing wins a 25% discount from a new supplier, but poor quality jams machines and doubles scrap. The company loses overall despite the favorable MPV.", "changes": [{ "name": "quality", "value": 20 }, { "name": "discount_pct", "value": 25 }] },
+        { "label": "Balanced quality", "description": "Good material at a modest 5% discount: quality holds, scrap stays near standard and both variances stay small.", "changes": [{ "name": "quality", "value": 90 }, { "name": "discount_pct", "value": 5 }] },
+        { "label": "Premium reliable material", "description": "No discount, top quality: MPV is zero and MQV is near zero, giving the cleanest production run.", "changes": [{ "name": "quality", "value": 98 }, { "name": "discount_pct", "value": 0 }] }
+      ],
+      "chart": { "sweep": "quality", "series": ["mqv", "combined_var"], "xAxisLabel": "Material Quality", "yAxisLabel": "Variance ($)", "samples": 24 }
+    }
+  },
+  {
+    "topicId": "cmv0a2ds7005q13ik077r2qlm",
+    "conceptIndex": 4,
+    "spec": {
+      "kind": "formula",
+      "title": "Timing of Variance Recognition",
+      "caption": "Price variance is recognized at purchase, when material enters the warehouse; quantity variance is recognized at usage, when material hits the production floor. Purchased-but-unused stock carries at standard cost.",
+      "insight": "Bought in Month 1, used in Month 2 means MPV in Month 1 and MQV in Month 2. Production cannot be evaluated on materials it has not touched yet - never mix the timing.",
+      "params": [
+        { "name": "purchased_qty", "label": "Qty Purchased (Month 1)", "min": 0, "max": 50000, "step": 100, "default": 12000, "unit": "units" },
+        { "name": "used_qty_m2", "label": "Qty Used (Month 2)", "min": 0, "max": 50000, "step": 100, "default": 10000, "unit": "units" },
+        { "name": "actual_price", "label": "Actual Price per Unit", "min": 0.1, "max": 50, "step": 0.1, "default": 6, "unit": "$" },
+        { "name": "std_price", "label": "Standard Price per Unit", "min": 0.1, "max": 50, "step": 0.1, "default": 5, "unit": "$" },
+        { "name": "std_qty_allowed", "label": "Standard Qty Allowed (Month 2)", "min": 0, "max": 50000, "step": 100, "default": 9800, "unit": "units" }
+      ],
+      "outputs": [
+        { "name": "mpv_month1", "label": "MPV Recognized Month 1", "formula": "(actual_price - std_price) * purchased_qty", "precision": 0, "emphasis": true },
+        { "name": "mqv_month2", "label": "MQV Recognized Month 2", "formula": "(used_qty_m2 - std_qty_allowed) * std_price", "precision": 0, "emphasis": true },
+        { "name": "unused_at_std", "label": "Unused Stock Carried at Std", "formula": "(purchased_qty - used_qty_m2) * std_price", "precision": 0 }
+      ],
+      "chart": { "sweep": "purchased_qty", "series": ["mpv_month1"], "xAxisLabel": "Qty Purchased M1 (units)", "yAxisLabel": "MPV Month 1 ($)", "samples": 24 }
+    }
+  },
+  {
+    "topicId": "cmv0a2ds7005q13ik077r2qlm",
+    "conceptIndex": 5,
+    "spec": {
+      "kind": "scenario",
+      "title": "Managerial Response to Persistent Variances",
+      "caption": "Persistent variance patterns point to different fixes: a price-only pattern suggests market shift or renegotiation, a rising usage pattern suggests the cheap supplier is destroying value, and variances vanishing after a reset warns the standard itself was stale.",
+      "insight": "Renegotiate or switch suppliers for persistent price gaps, distrust cheap material that inflates usage, revise standards that stay one-sided for periods, and if costs are permanently above standard, raise prices or margins will absorb it.",
+      "params": [
+        { "name": "std_price", "label": "Standard Price per Unit", "min": 0.1, "max": 50, "step": 0.1, "default": 5, "unit": "$" },
+        { "name": "actual_price", "label": "Actual Price per Unit", "min": 0.1, "max": 50, "step": 0.1, "default": 7, "unit": "$" },
+        { "name": "actual_qty", "label": "Actual Quantity Used", "min": 0, "max": 50000, "step": 100, "default": 11000, "unit": "units" },
+        { "name": "std_qty_allowed", "label": "Standard Qty Allowed", "min": 100, "max": 50000, "step": 100, "default": 10000, "unit": "units" }
+      ],
+      "outputs": [
+        { "name": "mpv", "label": "Material Price Variance", "formula": "(actual_price - std_price) * actual_qty", "precision": 0 },
+        { "name": "mqv", "label": "Material Quantity Variance", "formula": "(actual_qty - std_qty_allowed) * std_price", "precision": 0 },
+        { "name": "total_var", "label": "Total Material Variance", "formula": "mpv + mqv", "precision": 0, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Permanent market shift", "description": "Prices stay above the old standard while usage is near standard. Revise the standard or pass costs to customers; chasing the old price is futile.", "changes": [{ "name": "std_price", "value": 5 }, { "name": "actual_price", "value": 7 }, { "name": "actual_qty", "value": 10100 }, { "name": "std_qty_allowed", "value": 10000 }] },
+        { "label": "Cheap supplier, heavy waste", "description": "Price looks favorable but usage balloons past the standard. The supplier is destroying value through scrap - switch or renegotiate on quality.", "changes": [{ "name": "std_price", "value": 5 }, { "name": "actual_price", "value": 4.2 }, { "name": "actual_qty", "value": 14500 }, { "name": "std_qty_allowed", "value": 10000 }] },
+        { "label": "Standards revised", "description": "Standards reset to current market price and current achievable usage. Variances go quiet - useful only if the new standard is a genuine engineering benchmark, not slack.", "changes": [{ "name": "std_price", "value": 7 }, { "name": "actual_price", "value": 7 }, { "name": "actual_qty", "value": 11000 }, { "name": "std_qty_allowed", "value": 11000 }] }
+      ],
+      "chart": { "sweep": "actual_price", "series": ["mpv", "total_var"], "xAxisLabel": "Actual Price ($)", "yAxisLabel": "Variance ($)", "samples": 24 }
+    }
+  }
+]

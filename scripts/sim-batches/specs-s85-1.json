@@ -1,0 +1,144 @@
+[
+  {
+    "topicId": "cmw9m3i1500juxj9nxnuxwh06",
+    "conceptIndex": 0,
+    "spec": {
+      "kind": "formula",
+      "title": "Exchange Rates: Direct vs Indirect Quotes",
+      "caption": "From the U.S. perspective the direct quote is USD per one euro, while the indirect quote is the reciprocal euros per dollar. Enter a starting and ending direct quote to see the USD cost of a euro amount and whether the euro appreciated.",
+      "insight": "If the direct quote rises, for example from $1.10 to $1.20 per euro, the euro has appreciated because each euro now costs more dollars; the indirect quote moves in the opposite direction as its reciprocal.",
+      "params": [
+        { "name": "initial_quote", "label": "Initial Direct Quote", "min": 0.5, "max": 2, "step": 0.01, "default": 1.1, "unit": "USD/EUR" },
+        { "name": "direct_quote", "label": "Ending Direct Quote", "min": 0.5, "max": 2, "step": 0.01, "default": 1.2, "unit": "USD/EUR" },
+        { "name": "amount_eur", "label": "Amount in Euros", "min": 1000, "max": 1000000, "step": 1000, "default": 100000, "unit": "EUR" }
+      ],
+      "outputs": [
+        { "name": "usd_cost", "label": "USD Cost of Euro Amount", "formula": "direct_quote * amount_eur", "precision": 0, "emphasis": true },
+        { "name": "indirect_quote", "label": "Indirect Quote (EUR per USD)", "formula": "1 / direct_quote", "precision": 4 },
+        { "name": "eur_change_pct", "label": "Euro Change in Direct Quote", "formula": "(direct_quote - initial_quote) / initial_quote * 100", "precision": 2, "emphasis": true }
+      ],
+      "chart": { "sweep": "direct_quote", "series": ["usd_cost"], "xAxisLabel": "Direct Quote (USD/EUR)", "yAxisLabel": "USD Cost ($)" }
+    }
+  },
+  {
+    "topicId": "cmw9m3i1500juxj9nxnuxwh06",
+    "conceptIndex": 1,
+    "spec": {
+      "kind": "formula",
+      "title": "The Three Types of FX Exposure",
+      "caption": "One exchange-rate move hits three different exposures: a contracted foreign-currency receivable (transaction), foreign net assets translated for consolidation (translation), and export sales lost when a strong dollar hurts competitiveness (economic).",
+      "insight": "Transaction exposure is near-term and contractual, translation exposure changes reported values, and economic exposure affects long-term competitive cash flows, so each needs a different mitigation such as forwards, balance-sheet hedging, or diversifying production.",
+      "params": [
+        { "name": "receivable_eur", "label": "Foreign-Currency Receivable", "min": 0, "max": 1000000, "step": 1000, "default": 100000, "unit": "EUR" },
+        { "name": "spot_rate", "label": "Spot Rate", "min": 0.5, "max": 2, "step": 0.01, "default": 1.2, "unit": "USD/EUR" },
+        { "name": "fx_drop_pct", "label": "Foreign Currency Drop vs USD", "min": 0, "max": 50, "step": 1, "default": 5, "unit": "%" },
+        { "name": "foreign_net_assets_eur", "label": "Foreign Net Assets", "min": 0, "max": 5000000, "step": 10000, "default": 500000, "unit": "EUR" },
+        { "name": "export_sales_usd", "label": "Annual Export Sales", "min": 0, "max": 5000000, "step": 10000, "default": 1000000, "unit": "$" },
+        { "name": "export_drop_pct", "label": "Export Sales Drop from Strong USD", "min": 0, "max": 50, "step": 1, "default": 10, "unit": "%" }
+      ],
+      "outputs": [
+        { "name": "transaction_loss", "label": "Transaction Exposure Loss", "formula": "receivable_eur * spot_rate * fx_drop_pct / 100", "precision": 0, "emphasis": true },
+        { "name": "translation_loss", "label": "Translation Exposure Loss", "formula": "foreign_net_assets_eur * spot_rate * fx_drop_pct / 100", "precision": 0 },
+        { "name": "economic_loss", "label": "Economic (Export Sales) Loss", "formula": "export_sales_usd * export_drop_pct / 100", "precision": 0 }
+      ],
+      "chart": { "sweep": "fx_drop_pct", "series": ["transaction_loss", "translation_loss"], "xAxisLabel": "Foreign Currency Drop (%)", "yAxisLabel": "Exposure Loss ($)" }
+    }
+  },
+  {
+    "topicId": "cmw9m3i1500juxj9nxnuxwh06",
+    "conceptIndex": 2,
+    "spec": {
+      "kind": "formula",
+      "title": "International Capital Budgeting Adjustments",
+      "caption": "A foreign project's cash flow must be translated at the expected future rate, reduced for blocked funds and withholding tax, and discounted at domestic WACC plus a country risk premium before it reaches the parent.",
+      "insight": "A weakening foreign currency means fewer dollars when cash is repatriated, while withholding taxes, blocked funds and a higher country-risk discount rate further reduce the parent-company NPV.",
+      "params": [
+        { "name": "foreign_cashflow_eur", "label": "Foreign Cash Flow", "min": 0, "max": 2000000, "step": 10000, "default": 200000, "unit": "EUR" },
+        { "name": "spot_rate", "label": "Expected Future Spot Rate", "min": 0.5, "max": 2, "step": 0.01, "default": 1.08, "unit": "USD/EUR" },
+        { "name": "withholding_tax_pct", "label": "Withholding Tax on Repatriation", "min": 0, "max": 40, "step": 1, "default": 10, "unit": "%" },
+        { "name": "blocked_pct", "label": "Blocked Funds Share", "min": 0, "max": 80, "step": 1, "default": 0, "unit": "%" },
+        { "name": "domestic_wacc_pct", "label": "Domestic WACC", "min": 1, "max": 30, "step": 0.5, "default": 10, "unit": "%" },
+        { "name": "country_risk_pct", "label": "Country Risk Premium", "min": 0, "max": 20, "step": 0.5, "default": 3, "unit": "%" }
+      ],
+      "outputs": [
+        { "name": "repatriated_usd", "label": "USD Received by Parent", "formula": "foreign_cashflow_eur * (1 - blocked_pct / 100) * (1 - withholding_tax_pct / 100) * spot_rate", "precision": 0, "emphasis": true },
+        { "name": "foreign_discount_rate", "label": "Foreign Discount Rate (WACC+CRP)", "formula": "domestic_wacc_pct + country_risk_pct", "precision": 1, "emphasis": true }
+      ],
+      "chart": { "sweep": "spot_rate", "series": ["repatriated_usd"], "xAxisLabel": "Spot Rate (USD/EUR)", "yAxisLabel": "USD Received ($)" }
+    }
+  },
+  {
+    "topicId": "cmw9m3i1500juxj9nxnuxwh06",
+    "conceptIndex": 3,
+    "spec": {
+      "kind": "scenario",
+      "title": "Parent vs Subsidiary Perspective on Foreign Projects",
+      "caption": "The same foreign cash flow looks different from the subsidiary's seat and the parent's seat. Pick a case to see how withholding tax, blocked funds, a weakening currency and country risk change what the parent actually receives and the rate it applies.",
+      "insight": "A project can look positive locally yet be unattractive to the parent after withholding taxes, blocked funds and currency depreciation, so the parent-perspective cash flows and a risk-adjusted discount rate must drive the decision.",
+      "params": [
+        { "name": "foreign_cashflow_eur", "label": "Foreign Cash Flow", "min": 0, "max": 2000000, "step": 10000, "default": 200000, "unit": "EUR" },
+        { "name": "spot_rate", "label": "Expected Spot Rate", "min": 0.5, "max": 2, "step": 0.01, "default": 1.2, "unit": "USD/EUR" },
+        { "name": "withholding_tax_pct", "label": "Withholding Tax", "min": 0, "max": 40, "step": 1, "default": 0, "unit": "%" },
+        { "name": "blocked_pct", "label": "Blocked Funds Share", "min": 0, "max": 80, "step": 1, "default": 0, "unit": "%" },
+        { "name": "domestic_wacc_pct", "label": "Domestic WACC", "min": 1, "max": 30, "step": 0.5, "default": 10, "unit": "%" },
+        { "name": "country_risk_pct", "label": "Country Risk Premium", "min": 0, "max": 20, "step": 0.5, "default": 0, "unit": "%" }
+      ],
+      "outputs": [
+        { "name": "repatriated_usd", "label": "USD Received by Parent", "formula": "foreign_cashflow_eur * (1 - blocked_pct / 100) * (1 - withholding_tax_pct / 100) * spot_rate", "precision": 0, "emphasis": true },
+        { "name": "foreign_discount_rate", "label": "Foreign Discount Rate (WACC+CRP)", "formula": "domestic_wacc_pct + country_risk_pct", "precision": 1 }
+      ],
+      "scenarios": [
+        { "label": "Clean repatriation", "description": "No withholding tax, no blocked funds and no country risk premium: the parent receives the full translated amount.", "changes": [{ "name": "spot_rate", "value": 1.2 }, { "name": "withholding_tax_pct", "value": 0 }, { "name": "blocked_pct", "value": 0 }, { "name": "country_risk_pct", "value": 0 }] },
+        { "label": "Weakening-currency trap", "description": "The euro weakens, withholding tax applies and country risk raises the discount rate, so the parent receives far fewer dollars per euro of profit.", "changes": [{ "name": "spot_rate", "value": 1.05 }, { "name": "withholding_tax_pct", "value": 15 }, { "name": "blocked_pct", "value": 0 }, { "name": "country_risk_pct", "value": 4 }] },
+        { "label": "Blocked funds and controls", "description": "Capital controls block part of the profit from repatriation, so that share must be excluded from the parent's cash flows.", "changes": [{ "name": "spot_rate", "value": 1.15 }, { "name": "withholding_tax_pct", "value": 10 }, { "name": "blocked_pct", "value": 40 }, { "name": "country_risk_pct", "value": 6 }] }
+      ],
+      "chart": { "sweep": "spot_rate", "series": ["repatriated_usd"], "xAxisLabel": "Expected Spot Rate (USD/EUR)", "yAxisLabel": "USD Received ($)" }
+    }
+  },
+  {
+    "topicId": "cmw9m30vo00fixj9nn95j3x96",
+    "conceptIndex": 1,
+    "spec": {
+      "kind": "formula",
+      "title": "Asset Impairment: U.S. GAAP Two-Step vs IFRS One-Step",
+      "caption": "U.S. GAAP first tests recoverability using undiscounted future cash flows, then measures any loss against fair value. IFRS compares carrying amount in one step with the higher of fair value less costs to sell and value in use.",
+      "insight": "The discounted-cash-flow trap: U.S. GAAP Step 1 strictly uses undiscounted cash flows, so an asset is not impaired unless carrying amount exceeds them, even if fair value is lower; IFRS instead uses the recoverable amount directly.",
+      "params": [
+        { "name": "carrying_amount", "label": "Carrying Amount (Book Value)", "min": 10000, "max": 1000000, "step": 10000, "default": 200000, "unit": "$" },
+        { "name": "undiscounted_cf", "label": "Undiscounted Future Cash Flows", "min": 0, "max": 1000000, "step": 10000, "default": 180000, "unit": "$" },
+        { "name": "fair_value", "label": "Fair Value", "min": 0, "max": 1000000, "step": 10000, "default": 150000, "unit": "$" },
+        { "name": "costs_to_sell", "label": "Costs to Sell", "min": 0, "max": 100000, "step": 1000, "default": 5000, "unit": "$" },
+        { "name": "value_in_use", "label": "Value in Use (PV of Cash Flows)", "min": 0, "max": 1000000, "step": 10000, "default": 170000, "unit": "$" }
+      ],
+      "outputs": [
+        { "name": "gaap_step1_excess", "label": "GAAP Step 1: Carrying minus Undiscounted CF", "formula": "carrying_amount - undiscounted_cf", "precision": 0, "emphasis": true },
+        { "name": "gaap_loss_if_triggered", "label": "GAAP Loss if Step 1 Triggered", "formula": "carrying_amount - fair_value", "precision": 0 },
+        { "name": "ifrs_loss", "label": "IFRS Impairment Loss", "formula": "max(0, carrying_amount - max(fair_value - costs_to_sell, value_in_use))", "precision": 0, "emphasis": true }
+      ],
+      "chart": { "sweep": "carrying_amount", "series": ["gaap_loss_if_triggered", "ifrs_loss"], "xAxisLabel": "Carrying Amount ($)", "yAxisLabel": "Loss ($)" }
+    }
+  },
+  {
+    "topicId": "cmw9m30vo00fixj9nn95j3x96",
+    "conceptIndex": 2,
+    "spec": {
+      "kind": "formula",
+      "title": "Impairment and LIFO: Tax, Earnings and Covenants",
+      "caption": "A write-down reduces equity and income, which can push a debt-to-equity covenant upward, while LIFO defers tax in inflation but lowers reported earnings. Adjust the write-down and the LIFO/FIFO taxable difference to see both pressures.",
+      "insight": "Management weighs LIFO's cash-tax benefit against lower reported earnings, and must disclose impairments promptly even though the loss cuts equity and income and can trigger debt-covenant violations.",
+      "params": [
+        { "name": "equity_before", "label": "Equity Before Write-Down", "min": 100000, "max": 5000000, "step": 10000, "default": 1000000, "unit": "$" },
+        { "name": "debt", "label": "Total Debt", "min": 0, "max": 5000000, "step": 10000, "default": 1000000, "unit": "$" },
+        { "name": "write_down", "label": "Impairment / Inventory Write-Down", "min": 0, "max": 2000000, "step": 10000, "default": 200000, "unit": "$" },
+        { "name": "lifo_taxable_reduction", "label": "LIFO Reduction in Taxable Income", "min": 0, "max": 1000000, "step": 10000, "default": 100000, "unit": "$" },
+        { "name": "tax_rate_pct", "label": "Tax Rate", "min": 0, "max": 40, "step": 1, "default": 25, "unit": "%" }
+      ],
+      "outputs": [
+        { "name": "equity_after", "label": "Equity After Write-Down", "formula": "equity_before - write_down", "precision": 0 },
+        { "name": "debt_to_equity_after", "label": "Debt-to-Equity After Write-Down", "formula": "debt / max(1, equity_before - write_down)", "precision": 2, "emphasis": true },
+        { "name": "lifo_tax_deferred", "label": "Tax Deferred by LIFO (vs FIFO)", "formula": "lifo_taxable_reduction * tax_rate_pct / 100", "precision": 0, "emphasis": true }
+      ],
+      "chart": { "sweep": "write_down", "series": ["debt_to_equity_after"], "xAxisLabel": "Write-Down ($)", "yAxisLabel": "Debt-to-Equity (x)" }
+    }
+  }
+]

@@ -1,0 +1,119 @@
+[
+  {
+    "topicId": "cmw9m3mxb00l2xj9n6f60dn1i",
+    "conceptIndex": 0,
+    "spec": {
+      "kind": "formula",
+      "title": "Joint Products, Split-Off, and Sunk Joint Costs",
+      "caption": "At the split-off point joint products become separately identifiable. Allocated joint cost is shown only to prove it cancels: it is identical under selling now or processing further.",
+      "insight": "Joint costs incurred up to split-off are sunk and always irrelevant to the sell-or-process-further decision. Only sales value at split-off, revenue after further processing, and incremental processing cost matter.",
+      "params": [
+        { "name": "revenue_split", "label": "Revenue at Split-Off (per batch)", "min": 100, "max": 10000, "step": 100, "default": 2000, "unit": "$" },
+        { "name": "revenue_after", "label": "Revenue After Processing (per batch)", "min": 100, "max": 15000, "step": 100, "default": 3500, "unit": "$" },
+        { "name": "incremental_cost", "label": "Further Processing Cost", "min": 0, "max": 10000, "step": 100, "default": 1000, "unit": "$" },
+        { "name": "joint_allocated", "label": "Allocated Joint Cost (sunk)", "min": 0, "max": 10000, "step": 100, "default": 2500, "unit": "$" }
+      ],
+      "outputs": [
+        { "name": "sell_value", "label": "Value if Sold at Split-Off ($)", "formula": "revenue_split", "precision": 0 },
+        { "name": "process_value", "label": "Value if Processed Further ($)", "formula": "revenue_after - incremental_cost", "precision": 0 },
+        { "name": "incremental_gain", "label": "Gain from Processing Further ($)", "formula": "process_value - sell_value", "precision": 0, "emphasis": true }
+      ],
+      "chart": { "sweep": "revenue_after", "series": ["sell_value", "process_value"], "xAxisLabel": "Revenue After Processing ($)", "yAxisLabel": "Relevant Value ($)" }
+    }
+  },
+  {
+    "topicId": "cmw9m3mxb00l2xj9n6f60dn1i",
+    "conceptIndex": 1,
+    "spec": {
+      "kind": "formula",
+      "title": "Sell-or-Process-Further Decision Rule",
+      "caption": "Process further only when revenue after processing minus incremental cost exceeds revenue at split-off — equivalently, when incremental revenue exceeds incremental cost.",
+      "insight": "Subtracting allocated joint cost to compute a product 'profit' is the classic trap: joint costs cancel under both alternatives, so including them can reverse the correct decision.",
+      "params": [
+        { "name": "revenue_split", "label": "Revenue at Split-Off", "min": 100, "max": 10000, "step": 100, "default": 2000, "unit": "$" },
+        { "name": "revenue_after", "label": "Revenue After Processing", "min": 100, "max": 15000, "step": 100, "default": 3200, "unit": "$" },
+        { "name": "incremental_cost", "label": "Incremental Processing Cost", "min": 0, "max": 10000, "step": 100, "default": 1500, "unit": "$" }
+      ],
+      "outputs": [
+        { "name": "incremental_revenue", "label": "Incremental Revenue ($)", "formula": "revenue_after - revenue_split", "precision": 0 },
+        { "name": "process_advantage", "label": "Process-Further Advantage ($)", "formula": "incremental_revenue - incremental_cost", "precision": 0, "emphasis": true },
+        { "name": "breakeven_revenue_after", "label": "Breakeven Revenue After ($)", "formula": "revenue_split + incremental_cost", "precision": 0 }
+      ],
+      "chart": { "sweep": "incremental_cost", "series": ["process_advantage"], "xAxisLabel": "Incremental Processing Cost ($)", "yAxisLabel": "Advantage ($)" }
+    }
+  },
+  {
+    "topicId": "cmw9m3mxb00l2xj9n6f60dn1i",
+    "conceptIndex": 2,
+    "spec": {
+      "kind": "formula",
+      "title": "Product Line Optimization at Split-Off",
+      "caption": "In a multi-product setting, process each product only if its own incremental revenue beats its incremental cost; selective processing maximizes total contribution.",
+      "insight": "Do not process everything or sell everything by habit. Optimizing product by product — and checking capacity and pricing implications — directs further-processing effort where incremental return is positive.",
+      "params": [
+        { "name": "incr_rev_a", "label": "Product A Incremental Revenue", "min": 0, "max": 10000, "step": 100, "default": 3000, "unit": "$" },
+        { "name": "incr_cost_a", "label": "Product A Incremental Cost", "min": 0, "max": 10000, "step": 100, "default": 1800, "unit": "$" },
+        { "name": "incr_rev_b", "label": "Product B Incremental Revenue", "min": 0, "max": 10000, "step": 100, "default": 1200, "unit": "$" },
+        { "name": "incr_cost_b", "label": "Product B Incremental Cost", "min": 0, "max": 10000, "step": 100, "default": 2000, "unit": "$" }
+      ],
+      "outputs": [
+        { "name": "net_a", "label": "Product A Net Incremental Gain ($)", "formula": "incr_rev_a - incr_cost_a", "precision": 0, "emphasis": true },
+        { "name": "net_b", "label": "Product B Net Incremental Gain ($)", "formula": "incr_rev_b - incr_cost_b", "precision": 0, "emphasis": true },
+        { "name": "selective_total", "label": "Total Gain from Selective Processing ($)", "formula": "max(incr_rev_a - incr_cost_a, 0) + max(incr_rev_b - incr_cost_b, 0)", "precision": 0, "emphasis": true }
+      ],
+      "chart": { "sweep": "incr_rev_a", "series": ["net_a", "selective_total"], "xAxisLabel": "Product A Incremental Revenue ($)", "yAxisLabel": "Gain ($)" }
+    }
+  },
+  {
+    "topicId": "cmw9m3mxb00l2xj9n6f60dn1i",
+    "conceptIndex": 3,
+    "spec": {
+      "kind": "scenario",
+      "title": "Why the CMA Tests Sunk Joint Costs",
+      "caption": "See how the allocated-joint-cost illusion can make a worthwhile product look unprofitable, while the incremental view gives the right instruction on every case.",
+      "insight": "This topic tests the sunk-cost mindset shift from financial accounting, where joint costs must be allocated for reporting, to decision analysis, where sunk costs are ignored and only incremental amounts count.",
+      "params": [
+        { "name": "revenue_split", "label": "Revenue at Split-Off", "min": 100, "max": 10000, "step": 100, "default": 2000, "unit": "$" },
+        { "name": "revenue_after", "label": "Revenue After Processing", "min": 100, "max": 15000, "step": 100, "default": 4000, "unit": "$" },
+        { "name": "incremental_cost", "label": "Incremental Processing Cost", "min": 0, "max": 10000, "step": 100, "default": 1200, "unit": "$" },
+        { "name": "joint_allocated", "label": "Allocated Joint Cost (sunk)", "min": 0, "max": 10000, "step": 100, "default": 3000, "unit": "$" }
+      ],
+      "outputs": [
+        { "name": "reported_process", "label": "Reported Profit if Processed (incl. joint) ($)", "formula": "revenue_after - incremental_cost - joint_allocated", "precision": 0 },
+        { "name": "reported_split", "label": "Reported Profit at Split-Off (incl. joint) ($)", "formula": "revenue_split - joint_allocated", "precision": 0 },
+        { "name": "incremental_gain", "label": "True Incremental Gain from Processing ($)", "formula": "(revenue_after - incremental_cost) - revenue_split", "precision": 0, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "The exam trap", "description": "Allocated joint cost makes processing look like a loss in total-profit terms, yet incremental revenue far exceeds incremental cost, so processing further is correct.", "changes": [{ "name": "revenue_after", "value": 4000 }, { "name": "incremental_cost", "value": 1200 }, { "name": "joint_allocated", "value": 3000 }] },
+        { "label": "Correctly sell at split-off", "description": "Further processing adds less revenue than it costs, so the positive incremental gain becomes negative and the product should be sold at split-off.", "changes": [{ "name": "revenue_after", "value": 2600 }, { "name": "incremental_cost", "value": 1200 }, { "name": "joint_allocated", "value": 3000 }] },
+        { "label": "No joint allocation noise", "description": "With a small allocated joint cost the reported profits look healthy either way, but the decision still rests entirely on the same incremental gain.", "changes": [{ "name": "revenue_after", "value": 4000 }, { "name": "incremental_cost", "value": 1200 }, { "name": "joint_allocated", "value": 500 }] }
+      ],
+      "chart": { "sweep": "revenue_after", "series": ["reported_process", "incremental_gain"], "xAxisLabel": "Revenue After Processing ($)", "yAxisLabel": "$" }
+    }
+  },
+  {
+    "topicId": "cmw9m3mxb00l2xj9n6f60dn1i",
+    "conceptIndex": 4,
+    "spec": {
+      "kind": "scenario",
+      "title": "Incremental Analysis Across Decision Types",
+      "caption": "The same relevant-cost logic — incremental revenue versus incremental cost, ignoring sunk amounts — governs sell-or-process, make-or-buy, special orders, and product mix choices.",
+      "insight": "Across relevant-cost, make-or-buy, special-order, product-mix, and marginal analyses, the winning approach is identical: isolate the amounts that change between alternatives and ignore sunk costs; joint-cost allocation is for reporting, not decisions.",
+      "params": [
+        { "name": "incremental_revenue", "label": "Incremental Revenue / Benefit", "min": 0, "max": 20000, "step": 100, "default": 5000, "unit": "$" },
+        { "name": "incremental_cost", "label": "Incremental (Relevant) Cost", "min": 100, "max": 20000, "step": 100, "default": 3200, "unit": "$" },
+        { "name": "sunk_cost", "label": "Sunk Cost (irrelevant)", "min": 0, "max": 20000, "step": 100, "default": 4000, "unit": "$" }
+      ],
+      "outputs": [
+        { "name": "net_incremental", "label": "Net Incremental Benefit ($)", "formula": "incremental_revenue - incremental_cost", "precision": 0, "emphasis": true },
+        { "name": "benefit_cost_ratio", "label": "Benefit per $ of Incremental Cost", "formula": "incremental_revenue / incremental_cost", "precision": 2 }
+      ],
+      "scenarios": [
+        { "label": "Sell or process further", "description": "Process further only if the extra revenue from the finished product exceeds the further-processing cost; the joint cost already spent is sunk.", "changes": [{ "name": "incremental_revenue", "value": 5000 }, { "name": "incremental_cost", "value": 3200 }, { "name": "sunk_cost", "value": 4000 }] },
+        { "label": "Special order", "description": "Accept the order if its incremental revenue exceeds its incremental variable and setup costs, even though it sits below full-absorption profit.", "changes": [{ "name": "incremental_revenue", "value": 4200 }, { "name": "incremental_cost", "value": 4500 }, { "name": "sunk_cost", "value": 4000 }] },
+        { "label": "Make or buy", "description": "Buy only if the avoided relevant manufacturing cost exceeds the purchase price; fixed costs that continue either way are sunk for this decision.", "changes": [{ "name": "incremental_revenue", "value": 6000 }, { "name": "incremental_cost", "value": 5200 }, { "name": "sunk_cost", "value": 4000 }] }
+      ],
+      "chart": { "sweep": "incremental_revenue", "series": ["net_incremental"], "xAxisLabel": "Incremental Revenue / Benefit ($)", "yAxisLabel": "Net Incremental Benefit ($)" }
+    }
+  }
+]

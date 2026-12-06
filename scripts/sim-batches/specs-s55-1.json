@@ -1,0 +1,146 @@
+[
+  {
+    "topicId": "cmv0a1zdd002013ikosq1darr",
+    "conceptIndex": 0,
+    "spec": {
+      "kind": "scenario",
+      "title": "Financial Reporting Quality Spectrum",
+      "caption": "Score transparency, consistency and ethical grounding to place reporting on the high-quality to low-quality continuum described in the concept.",
+      "insight": "High quality is transparent, conservative, consistent and ethically grounded; low quality is opaque, aggressive and managed to meet targets. The CMA task is to locate a company on this spectrum.",
+      "params": [
+        { "name": "transparency", "label": "Transparency (0-100)", "min": 0, "max": 100, "step": 5, "default": 65 },
+        { "name": "consistency", "label": "Consistency (0-100)", "min": 0, "max": 100, "step": 5, "default": 60 },
+        { "name": "ethical_grounding", "label": "Ethical Grounding (0-100)", "min": 0, "max": 100, "step": 5, "default": 60 }
+      ],
+      "outputs": [
+        { "name": "quality_score", "label": "Reporting Quality Score", "formula": "transparency * 0.4 + consistency * 0.3 + ethical_grounding * 0.3", "precision": 0, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "High quality", "description": "Transparent, conservative, consistent disclosures that reflect sustainable performance and material risks.", "changes": [{ "name": "transparency", "value": 90 }, { "name": "consistency", "value": 90 }, { "name": "ethical_grounding", "value": 90 }] },
+        { "label": "Low quality", "description": "Opaque, aggressive reporting that manages earnings to targets and obscures material risks.", "changes": [{ "name": "transparency", "value": 25 }, { "name": "consistency", "value": 20 }, { "name": "ethical_grounding", "value": 20 }] },
+        { "label": "Mixed signals", "description": "Detailed footnotes but inconsistent policies and earnings managed to meet benchmarks.", "changes": [{ "name": "transparency", "value": 60 }, { "name": "consistency", "value": 35 }, { "name": "ethical_grounding", "value": 40 }] }
+      ],
+      "chart": { "sweep": "transparency", "series": ["quality_score"], "xAxisLabel": "Transparency", "yAxisLabel": "Quality Score" }
+    }
+  },
+  {
+    "topicId": "cmv0a1zdd002013ikosq1darr",
+    "conceptIndex": 1,
+    "spec": {
+      "kind": "scenario",
+      "title": "Aggressive Accounting & Earnings Management",
+      "caption": "Add amounts pulled forward, capitalized or released from reserves to see how reported income is inflated above the underlying result.",
+      "insight": "Cookie-jar releases, channel stuffing, early revenue and expense capitalization may sit within aggressive GAAP interpretations, but they erode earnings quality and invite scrutiny.",
+      "params": [
+        { "name": "base_income", "label": "Income Before Manipulation", "min": 0, "max": 1000000, "step": 10000, "default": 500000, "unit": "$" },
+        { "name": "revenue_pulled_forward", "label": "Revenue Pulled Forward", "min": 0, "max": 500000, "step": 10000, "default": 100000, "unit": "$" },
+        { "name": "expenses_capitalized", "label": "Expenses Capitalized Instead of Expensed", "min": 0, "max": 300000, "step": 10000, "default": 0, "unit": "$" },
+        { "name": "reserve_released", "label": "Cookie-Jar Reserve Released", "min": 0, "max": 300000, "step": 10000, "default": 0, "unit": "$" }
+      ],
+      "outputs": [
+        { "name": "reported_income", "label": "Reported Income", "formula": "base_income + revenue_pulled_forward + expenses_capitalized + reserve_released", "precision": 0, "emphasis": true },
+        { "name": "inflation_pct", "label": "Inflation vs Base Income (%)", "formula": "(revenue_pulled_forward + expenses_capitalized + reserve_released) / max(base_income, 1000) * 100", "precision": 1 }
+      ],
+      "scenarios": [
+        { "label": "Channel stuffing", "description": "Excess inventory shipped at quarter-end to distributors inflates revenue, often with return rights.", "changes": [{ "name": "revenue_pulled_forward", "value": 200000 }, { "name": "expenses_capitalized", "value": 0 }, { "name": "reserve_released", "value": 0 }] },
+        { "label": "Capitalize maintenance", "description": "Routine maintenance is capitalized instead of expensed to boost current earnings.", "changes": [{ "name": "revenue_pulled_forward", "value": 0 }, { "name": "expenses_capitalized", "value": 150000 }, { "name": "reserve_released", "value": 0 }] },
+        { "label": "Cookie-jar release", "description": "Reserves accrued in good periods are released in a bad period to smooth earnings.", "changes": [{ "name": "revenue_pulled_forward", "value": 0 }, { "name": "expenses_capitalized", "value": 0 }, { "name": "reserve_released", "value": 120000 }] },
+        { "label": "No manipulation", "description": "Reported income equals the underlying result; earnings quality is not compromised by timing shifts.", "changes": [{ "name": "revenue_pulled_forward", "value": 0 }, { "name": "expenses_capitalized", "value": 0 }, { "name": "reserve_released", "value": 0 }] }
+      ],
+      "chart": { "sweep": "revenue_pulled_forward", "series": ["reported_income"], "xAxisLabel": "Revenue Pulled Forward ($)", "yAxisLabel": "Reported Income ($)" }
+    }
+  },
+  {
+    "topicId": "cmv0a1zdd002013ikosq1darr",
+    "conceptIndex": 2,
+    "spec": {
+      "kind": "scenario",
+      "title": "Disclosure Quality & Transparency",
+      "caption": "Combine completeness, quantification and timeliness into a disclosure score for items such as a pending lawsuit.",
+      "insight": "High-quality disclosure explains nature, range of outcomes, assumptions and sensitivity. Qualitative materiality can require disclosure even when quantitative thresholds are not met.",
+      "params": [
+        { "name": "completeness", "label": "Completeness (0-100)", "min": 0, "max": 100, "step": 5, "default": 50 },
+        { "name": "quantification", "label": "Quantification of Exposure (0-100)", "min": 0, "max": 100, "step": 5, "default": 40 },
+        { "name": "timeliness", "label": "Timeliness (0-100)", "min": 0, "max": 100, "step": 5, "default": 60 }
+      ],
+      "outputs": [
+        { "name": "disclosure_score", "label": "Disclosure Quality Score", "formula": "completeness * 0.4 + quantification * 0.35 + timeliness * 0.25", "precision": 0, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Generic legal footnote", "description": "Pending lawsuit mentioned generically with no quantified loss range or management assessment.", "changes": [{ "name": "completeness", "value": 35 }, { "name": "quantification", "value": 10 }, { "name": "timeliness", "value": 50 }] },
+        { "label": "High-quality disclosure", "description": "Nature of claim, range of outcomes, key assumptions and sensitivity analysis are all provided.", "changes": [{ "name": "completeness", "value": 90 }, { "name": "quantification", "value": 85 }, { "name": "timeliness", "value": 85 }] },
+        { "label": "Complete but late", "description": "Useful information arrives too late for users to act on it.", "changes": [{ "name": "completeness", "value": 80 }, { "name": "quantification", "value": 80 }, { "name": "timeliness", "value": 25 }] }
+      ],
+      "chart": { "sweep": "quantification", "series": ["disclosure_score"], "xAxisLabel": "Quantification", "yAxisLabel": "Disclosure Score" }
+    }
+  },
+  {
+    "topicId": "cmv0a1zdd002013ikosq1darr",
+    "conceptIndex": 3,
+    "spec": {
+      "kind": "scenario",
+      "title": "Ethical Reporting Framework (HFOR)",
+      "caption": "Weigh earnings pressure against adherence to IMA standards — Honesty, Fairness, Objectivity, Responsibility — and support for escalation.",
+      "insight": "When a CFO asks to defer a known expense to meet targets, prioritize professional standards, stakeholder trust and transparency over short-term earnings.",
+      "params": [
+        { "name": "earnings_pressure", "label": "Pressure to Meet Target (0-100)", "min": 0, "max": 100, "step": 5, "default": 70 },
+        { "name": "standards_adherence", "label": "Adherence to Standards (0-100)", "min": 0, "max": 100, "step": 5, "default": 60 },
+        { "name": "escalation_support", "label": "Support to Escalate (0-100)", "min": 0, "max": 100, "step": 5, "default": 50 }
+      ],
+      "outputs": [
+        { "name": "dilemma_risk", "label": "Ethical Dilemma Risk", "formula": "earnings_pressure * 0.5 + (100 - standards_adherence) * 0.3 + (100 - escalation_support) * 0.2", "precision": 0, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Defer the expense", "description": "Controller is asked to defer a known expense; pressure is high and standards adherence is being abandoned.", "changes": [{ "name": "earnings_pressure", "value": 90 }, { "name": "standards_adherence", "value": 30 }, { "name": "escalation_support", "value": 20 }] },
+        { "label": "Document and escalate", "description": "Concerns are documented, standards applied, and the issue escalated despite pressure.", "changes": [{ "name": "earnings_pressure", "value": 80 }, { "name": "standards_adherence", "value": 95 }, { "name": "escalation_support", "value": 85 }] },
+        { "label": "No pressure", "description": "No target pressure; the ethical choice is straightforward.", "changes": [{ "name": "earnings_pressure", "value": 20 }, { "name": "standards_adherence", "value": 90 }, { "name": "escalation_support", "value": 80 }] }
+      ],
+      "chart": { "sweep": "earnings_pressure", "series": ["dilemma_risk"], "xAxisLabel": "Earnings Pressure", "yAxisLabel": "Dilemma Risk" }
+    }
+  },
+  {
+    "topicId": "cmv0a1zdd002013ikosq1darr",
+    "conceptIndex": 4,
+    "spec": {
+      "kind": "formula",
+      "title": "IFRS vs U.S. GAAP: Development Costs",
+      "caption": "Illustrative comparison: U.S. GAAP expenses development costs, while IFRS capitalizes qualifying costs and amortizes them. Try different amortization rates.",
+      "insight": "The same development spend can boost current earnings under IFRS capitalization versus U.S. GAAP expensing. Neither is unethical if criteria are met, but comparability and perceived quality change.",
+      "params": [
+        { "name": "income_before_dev", "label": "Income Before Development Costs", "min": 0, "max": 2000000, "step": 10000, "default": 800000, "unit": "$" },
+        { "name": "development_cost", "label": "Development Costs Incurred", "min": 0, "max": 1000000, "step": 10000, "default": 200000, "unit": "$" },
+        { "name": "amort_pct", "label": "IFRS Amortization This Year (%)", "min": 0, "max": 100, "step": 5, "default": 20, "unit": "%" }
+      ],
+      "outputs": [
+        { "name": "gaap_income", "label": "U.S. GAAP Income (Expensed)", "formula": "income_before_dev - development_cost", "precision": 0, "emphasis": true },
+        { "name": "ifrs_income", "label": "IFRS Income (Capitalized)", "formula": "income_before_dev - development_cost * amort_pct / 100", "precision": 0, "emphasis": true },
+        { "name": "income_difference", "label": "IFRS Advantage This Year", "formula": "development_cost * (100 - amort_pct) / 100", "precision": 0 }
+      ],
+      "chart": { "sweep": "development_cost", "series": ["gaap_income", "ifrs_income"], "xAxisLabel": "Development Costs ($)", "yAxisLabel": "Reported Income ($)" }
+    }
+  },
+  {
+    "topicId": "cmv0a1zdd002013ikosq1darr",
+    "conceptIndex": 5,
+    "spec": {
+      "kind": "scenario",
+      "title": "Reporting Quality & Managerial Decisions",
+      "caption": "See how transparency and governance lower perceived risk, while short-term bonus pressure raises it.",
+      "insight": "Transparent reporting lowers perceived risk and cost of capital; aggressive reporting and earnings-tied bonuses increase skepticism, financing costs and regulatory risk.",
+      "params": [
+        { "name": "transparency", "label": "Transparency (0-100)", "min": 0, "max": 100, "step": 5, "default": 60 },
+        { "name": "governance", "label": "Governance & Audit Oversight (0-100)", "min": 0, "max": 100, "step": 5, "default": 60 },
+        { "name": "bonus_pressure", "label": "Short-Term Bonus Pressure (0-100)", "min": 0, "max": 100, "step": 5, "default": 50 }
+      ],
+      "outputs": [
+        { "name": "perceived_risk", "label": "Perceived Risk Index", "formula": "100 - transparency * 0.45 - governance * 0.35 + bonus_pressure * 0.2", "precision": 0, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Transparent + strong governance", "description": "Independent audit committee, internal audit and whistleblower channels support transparent reporting.", "changes": [{ "name": "transparency", "value": 90 }, { "name": "governance", "value": 90 }, { "name": "bonus_pressure", "value": 30 }] },
+        { "label": "Opaque + bonus pressure", "description": "Earnings-based bonuses and weak oversight invite skepticism and higher financing costs.", "changes": [{ "name": "transparency", "value": 25 }, { "name": "governance", "value": 30 }, { "name": "bonus_pressure", "value": 90 }] },
+        { "label": "Proactive communication", "description": "Management explains accounting choices and uncertainties, building credibility.", "changes": [{ "name": "transparency", "value": 85 }, { "name": "governance", "value": 65 }, { "name": "bonus_pressure", "value": 55 }] }
+      ],
+      "chart": { "sweep": "bonus_pressure", "series": ["perceived_risk"], "xAxisLabel": "Short-Term Bonus Pressure", "yAxisLabel": "Perceived Risk" }
+    }
+  }
+]

@@ -1,0 +1,121 @@
+[
+  {
+    "topicId": "cmw9m385500hexj9nr8samk85",
+    "conceptIndex": 1,
+    "spec": {
+      "kind": "formula",
+      "title": "Sustainable Growth Rate: Retention x ROE",
+      "caption": "Growth is constrained by reinvested earnings. Change the payout ratio and ROE to see the maximum self-funded growth rate without raising external capital.",
+      "insight": "g equals retention ratio times ROE; projecting growth above the sustainable rate requires new equity or more debt, and no firm can outgrow the whole economy forever.",
+      "params": [
+        { "name": "payout_pct", "label": "Dividend Payout Ratio", "min": 0, "max": 90, "step": 5, "default": 40, "unit": "%" },
+        { "name": "roe_pct", "label": "Return on Equity (ROE)", "min": 0, "max": 30, "step": 1, "default": 15, "unit": "%" },
+        { "name": "d0_now", "label": "Dividend Just Paid (D0)", "min": 0.5, "max": 10, "step": 0.1, "default": 2, "unit": "$" }
+      ],
+      "outputs": [
+        { "name": "retention_pct", "label": "Retention Ratio", "formula": "100 - payout_pct", "precision": 0 },
+        { "name": "sustainable_g_pct", "label": "Sustainable Growth Rate (g)", "formula": "(100 - payout_pct) / 100 * roe_pct", "precision": 2, "emphasis": true },
+        { "name": "d1_sustainable", "label": "Next Dividend at Sustainable g", "formula": "d0_now * (1 + sustainable_g_pct / 100)", "precision": 2 }
+      ],
+      "chart": { "sweep": "payout_pct", "series": ["sustainable_g_pct"], "xAxisLabel": "Payout Ratio (%)", "yAxisLabel": "Sustainable Growth (%)" }
+    }
+  },
+  {
+    "topicId": "cmw9m385500hexj9nr8samk85",
+    "conceptIndex": 2,
+    "spec": {
+      "kind": "formula",
+      "title": "Preferred Stock Valuation (Zero-Growth DDM)",
+      "caption": "Preferred stock pays a fixed dividend with no maturity, so it values like a perpetuity: par times the stated rate, divided by the required return.",
+      "insight": "An 8% preferred on $100 par pays $8 a year forever; value rises above par when the required return falls below the stated rate and below par when it rises.",
+      "params": [
+        { "name": "par_value", "label": "Par Value per Share", "min": 25, "max": 200, "step": 5, "default": 100, "unit": "$" },
+        { "name": "pref_rate_pct", "label": "Preferred Dividend Rate", "min": 2, "max": 15, "step": 0.5, "default": 8, "unit": "%" },
+        { "name": "pref_required_pct", "label": "Required Return (r)", "min": 4, "max": 20, "step": 0.5, "default": 8, "unit": "%" }
+      ],
+      "outputs": [
+        { "name": "pref_dividend", "label": "Annual Preferred Dividend", "formula": "par_value * pref_rate_pct / 100", "precision": 2, "emphasis": true },
+        { "name": "pref_value", "label": "Preferred Stock Value P0", "formula": "pref_dividend / (pref_required_pct / 100)", "precision": 2, "emphasis": true },
+        { "name": "pref_premium", "label": "Value Minus Par (Premium/Discount)", "formula": "pref_value - par_value", "precision": 2 }
+      ],
+      "chart": { "sweep": "pref_required_pct", "series": ["pref_value"], "xAxisLabel": "Required Return (%)", "yAxisLabel": "Value per Share ($)" }
+    }
+  },
+  {
+    "topicId": "cmw9m385500hexj9nr8samk85",
+    "conceptIndex": 3,
+    "spec": {
+      "kind": "scenario",
+      "title": "DDM in Decisions: Issuance, Payout & Buybacks",
+      "caption": "Compare market price with DDM intrinsic value. Undervaluation creates a buyback opportunity; issuing below intrinsic value dilutes existing shareholders.",
+      "insight": "Price new shares at or above intrinsic value, link payout to retention and growth, and consider buybacks when market price sits below intrinsic value.",
+      "params": [
+        { "name": "intrinsic_value", "label": "Intrinsic Value per Share", "min": 10, "max": 200, "step": 1, "default": 60, "unit": "$" },
+        { "name": "market_price", "label": "Market Price per Share", "min": 10, "max": 200, "step": 1, "default": 48, "unit": "$" },
+        { "name": "buyback_budget", "label": "Buyback Budget", "min": 0, "max": 500, "step": 10, "default": 120, "unit": "$M" },
+        { "name": "shares_out_m", "label": "Shares Outstanding", "min": 10, "max": 200, "step": 5, "default": 80, "unit": "M shares" }
+      ],
+      "outputs": [
+        { "name": "undervaluation", "label": "Intrinsic Minus Market per Share", "formula": "intrinsic_value - market_price", "precision": 0, "emphasis": true },
+        { "name": "undervaluation_pct_m", "label": "Undervaluation % of Market", "formula": "(intrinsic_value - market_price) / market_price * 100", "precision": 1 },
+        { "name": "shares_repurchased", "label": "Shares Repurchasable at Market", "formula": "buyback_budget / market_price", "precision": 1 }
+      ],
+      "scenarios": [
+        { "label": "Market below intrinsic", "description": "At a $48 market price versus $60 intrinsic value, a $120M buyback retires shares cheaply instead of issuing new shares below value.", "changes": [{ "name": "intrinsic_value", "value": 60 }, { "name": "market_price", "value": 48 }, { "name": "buyback_budget", "value": 120 }] },
+        { "label": "Market above intrinsic", "description": "Issuing shares at $75 when intrinsic value is $60 does not dilute existing holders on this measure; the acquirer also uses DDM for fair-price discipline in M&A.", "changes": [{ "name": "intrinsic_value", "value": 60 }, { "name": "market_price", "value": 75 }, { "name": "buyback_budget", "value": 0 }] },
+        { "label": "Fairly priced", "description": "With market equal to intrinsic value there is no undervaluation gap for a buyback or bargain-hunt decision.", "changes": [{ "name": "intrinsic_value", "value": 60 }, { "name": "market_price", "value": 60 }, { "name": "buyback_budget", "value": 60 }] }
+      ],
+      "chart": { "sweep": "market_price", "series": ["undervaluation"], "xAxisLabel": "Market Price ($)", "yAxisLabel": "Undervaluation ($/share)" }
+    }
+  },
+  {
+    "topicId": "cmw9m385500hexj9nr8samk85",
+    "conceptIndex": 4,
+    "spec": {
+      "kind": "scenario",
+      "title": "Why the CMA Tests Stock Valuation: Dividend Signal Trap",
+      "caption": "A dividend increase is not purely mechanical: the market may read it as 'no positive-NPV projects left' and raise the required return, lowering value.",
+      "insight": "The trap is a CFO announcing a higher dividend expecting a price rise, while the market interprets it as exhausted investment opportunities and value falls.",
+      "params": [
+        { "name": "div_now_c4", "label": "Dividend Just Paid (D0)", "min": 0.5, "max": 10, "step": 0.1, "default": 2, "unit": "$" },
+        { "name": "growth_c4", "label": "Dividend Growth (g)", "min": 0, "max": 6, "step": 0.5, "default": 3, "unit": "%" },
+        { "name": "base_return_c4", "label": "Base Required Return (r)", "min": 7, "max": 20, "step": 0.5, "default": 10, "unit": "%" },
+        { "name": "signal_rise_pts", "label": "Signal Rise in Required Return", "min": 0, "max": 5, "step": 0.5, "default": 2, "unit": "pts" }
+      ],
+      "outputs": [
+        { "name": "d1_c4", "label": "Next Year's Dividend (D1)", "formula": "div_now_c4 * (1 + growth_c4 / 100)", "precision": 2 },
+        { "name": "baseline_value_c4", "label": "Value at Base Required Return", "formula": "d1_c4 / ((base_return_c4 - growth_c4) / 100)", "precision": 2, "emphasis": true },
+        { "name": "signal_value_c4", "label": "Value After Signal Rise in r", "formula": "d1_c4 / ((base_return_c4 + signal_rise_pts - growth_c4) / 100)", "precision": 2, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Formula-only view", "description": "Holding required return fixed, higher growth mechanically raises DDM value — the naive reading of a dividend announcement.", "changes": [{ "name": "growth_c4", "value": 5 }, { "name": "signal_rise_pts", "value": 0 }] },
+        { "label": "Signal reinterpretation", "description": "The market raises the required return by 2 points because the increase signals few remaining positive-NPV projects, so value can fall despite the higher dividend.", "changes": [{ "name": "growth_c4", "value": 3 }, { "name": "signal_rise_pts", "value": 2 }] },
+        { "label": "Growth backed by projects", "description": "Higher growth with no signal penalty reflects reinvestment opportunities retained under the sustainable growth framework.", "changes": [{ "name": "growth_c4", "value": 6 }, { "name": "signal_rise_pts", "value": 0 }] }
+      ],
+      "chart": { "sweep": "signal_rise_pts", "series": ["baseline_value_c4", "signal_value_c4"], "xAxisLabel": "Signal Rise in r (pts)", "yAxisLabel": "Value per Share ($)" }
+    }
+  },
+  {
+    "topicId": "cmw9m385500hexj9nr8samk85",
+    "conceptIndex": 5,
+    "spec": {
+      "kind": "formula",
+      "title": "DDM Connections: CAPM Required Return",
+      "caption": "The DDM links time value (perpetuity), bond-like discounting, cost of capital via CAPM, and payout policy through retention-driven growth.",
+      "insight": "Estimating r with CAPM — risk-free rate plus beta times the market premium — feeds directly into the Gordon model denominator (r - g).",
+      "params": [
+        { "name": "risk_free_pct", "label": "Risk-Free Rate", "min": 2, "max": 8, "step": 0.5, "default": 3, "unit": "%" },
+        { "name": "beta_c5", "label": "Beta", "min": 0.8, "max": 2, "step": 0.1, "default": 1.2 },
+        { "name": "market_return_pct", "label": "Expected Market Return", "min": 6, "max": 15, "step": 0.5, "default": 10, "unit": "%" },
+        { "name": "d0_c5", "label": "Dividend Just Paid (D0)", "min": 0.5, "max": 5, "step": 0.1, "default": 2, "unit": "$" },
+        { "name": "g_c5", "label": "Dividend Growth (g)", "min": 0, "max": 5, "step": 0.5, "default": 4, "unit": "%" }
+      ],
+      "outputs": [
+        { "name": "capm_r_pct", "label": "CAPM Required Return (r)", "formula": "risk_free_pct + beta_c5 * (market_return_pct - risk_free_pct)", "precision": 2, "emphasis": true },
+        { "name": "d1_c5", "label": "Next Year's Dividend (D1)", "formula": "d0_c5 * (1 + g_c5 / 100)", "precision": 2 },
+        { "name": "gordon_value_c5", "label": "Gordon Growth Value P0", "formula": "d1_c5 / ((capm_r_pct - g_c5) / 100)", "precision": 2, "emphasis": true }
+      ],
+      "chart": { "sweep": "beta_c5", "series": ["gordon_value_c5"], "xAxisLabel": "Beta", "yAxisLabel": "Value per Share ($)" }
+    }
+  }
+]

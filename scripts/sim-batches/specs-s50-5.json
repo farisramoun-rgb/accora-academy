@@ -1,0 +1,122 @@
+[
+  {
+    "topicId": "cmv0a1t2u000i13ikpwkyh48s",
+    "conceptIndex": 10,
+    "spec": {
+      "kind": "scenario",
+      "title": "IFRS vs U.S. GAAP: Development Costs and Revaluation",
+      "caption": "Apply both frameworks to $500,000 of development costs. Under IFRS, capitalization is allowed when criteria are met; under U.S. GAAP they are generally expensed. Revaluation (IFRS only) would also change later depreciation.",
+      "insight": "Matching is universal but applications differ: IFRS may capitalize qualifying development costs and amortize them, while U.S. GAAP generally expenses them at once, shifting periodic profit and asset values. Note which framework the question specifies.",
+      "params": [
+        { "name": "dev_cost", "label": "Development Costs Incurred", "min": 50000, "max": 2000000, "step": 25000, "default": 500000, "unit": "$" },
+        { "name": "amort_years", "label": "Amortization Period if Capitalized", "min": 1, "max": 10, "step": 1, "default": 5, "unit": "years" },
+        { "name": "ifrs_capitalize", "label": "IFRS Criteria Met? (1=yes, 0=no)", "min": 0, "max": 1, "step": 1, "default": 1 }
+      ],
+      "outputs": [
+        { "name": "ifrs_year1_expense", "label": "Year 1 Expense (IFRS)", "formula": "ifrs_capitalize * dev_cost / amort_years + (1 - ifrs_capitalize) * dev_cost", "precision": 0, "emphasis": true },
+        { "name": "usgaap_year1_expense", "label": "Year 1 Expense (U.S. GAAP)", "formula": "dev_cost", "precision": 0, "emphasis": true },
+        { "name": "framework_gap", "label": "U.S. GAAP Minus IFRS Year 1 Expense", "formula": "usgaap_year1_expense - ifrs_year1_expense", "precision": 0 }
+      ],
+      "scenarios": [
+        { "label": "IFRS criteria met", "description": "Technical feasibility and future economic benefit are demonstrated, so IFRS capitalizes the $500,000 and amortizes it over 5 years.", "changes": [{ "name": "ifrs_capitalize", "value": 1 }, { "name": "amort_years", "value": 5 }] },
+        { "label": "IFRS criteria not met", "description": "Without feasibility and probable benefit, IFRS also expenses the costs immediately, matching the U.S. GAAP year-1 charge.", "changes": [{ "name": "ifrs_capitalize", "value": 0 }] },
+        { "label": "Longer benefit period", "description": "Stretching amortization to 10 years lowers the IFRS annual charge and widens the year-1 profit gap versus U.S. GAAP.", "changes": [{ "name": "ifrs_capitalize", "value": 1 }, { "name": "amort_years", "value": 10 }] }
+      ],
+      "chart": { "sweep": "amort_years", "series": ["ifrs_year1_expense", "usgaap_year1_expense"], "xAxisLabel": "Amortization Period (years)", "yAxisLabel": "Year 1 Expense ($)" }
+    }
+  },
+  {
+    "topicId": "cmv0a1t2u000i13ikpwkyh48s",
+    "conceptIndex": 11,
+    "spec": {
+      "kind": "scenario",
+      "title": "Why the CMA Tests Expense Recognition",
+      "caption": "Deferring a needed expense does not change the economics, only the reported profit. Vary how much expense is deferred to loosen reported profit this period (illustrative amounts).",
+      "insight": "Deferring expense recognition to smooth earnings erodes stakeholder trust and invites regulatory scrutiny. CMAs must translate operations into accurate reporting and advise on timing, linking budgeting, variance analysis and internal controls.",
+      "params": [
+        { "name": "revenue_amt", "label": "Period Revenue (illustrative)", "min": 100000, "max": 2000000, "step": 25000, "default": 500000, "unit": "$" },
+        { "name": "correct_expense", "label": "Correct Period Expense (illustrative)", "min": 10000, "max": 500000, "step": 5000, "default": 100000, "unit": "$" },
+        { "name": "expense_deferred", "label": "Expense Deferred to Smooth Earnings", "min": 0, "max": 100000, "step": 5000, "default": 50000, "unit": "$" }
+      ],
+      "outputs": [
+        { "name": "correct_profit", "label": "Profit With Correct Accrual", "formula": "revenue_amt - correct_expense", "precision": 0, "emphasis": true },
+        { "name": "reported_profit_if_deferred", "label": "Reported Profit If Deferred", "formula": "revenue_amt - (correct_expense - expense_deferred)", "precision": 0, "emphasis": true },
+        { "name": "profit_distortion", "label": "Profit Distortion", "formula": "reported_profit_if_deferred - correct_profit", "precision": 0 }
+      ],
+      "scenarios": [
+        { "label": "Defer to smooth earnings", "description": "Half the period expense is pushed into the future, flattering current profit at the cost of trust and scrutiny when it reverses.", "changes": [{ "name": "expense_deferred", "value": 50000 }] },
+        { "label": "Recognize correctly", "description": "Match the full expense to the period of benefit; reported profit is lower but budgets, variances and controls stay credible.", "changes": [{ "name": "expense_deferred", "value": 0 }] },
+        { "label": "Defer the whole expense", "description": "Deferring everything maximizes the distortion: downstream variance and budgeting decisions are made on false costs.", "changes": [{ "name": "expense_deferred", "value": 100000 }] }
+      ],
+      "chart": { "sweep": "expense_deferred", "series": ["reported_profit_if_deferred", "correct_profit"], "xAxisLabel": "Expense Deferred ($)", "yAxisLabel": "Reported Profit ($)" }
+    }
+  },
+  {
+    "topicId": "cmv0a1t2u000i13ikpwkyh48s",
+    "conceptIndex": 12,
+    "spec": {
+      "kind": "formula",
+      "title": "New Store Opening: Prepaid, Accruals and Pre-Opening Costs",
+      "caption": "A new retail store incurs pre-opening costs plus wages, utilities and taxes before opening. Under U.S. GAAP pre-opening costs are generally expensed as incurred; capitalizing and amortizing would spread the charge.",
+      "insight": "Expensing pre-opening costs immediately depresses initial profitability and ROI metrics, while accruing pre-opening wages and utilities matches costs to benefits received. The recognition choice can swing a go/no-go decision.",
+      "params": [
+        { "name": "preopening_cost", "label": "Pre-Opening Costs", "min": 10000, "max": 500000, "step": 10000, "default": 80000, "unit": "$" },
+        { "name": "accrued_before_open", "label": "Accrued Wages/Utilities/Taxes", "min": 0, "max": 200000, "step": 5000, "default": 30000, "unit": "$" },
+        { "name": "amort_months", "label": "Hypothetical Amortization Period", "min": 1, "max": 60, "step": 1, "default": 24, "unit": "months" }
+      ],
+      "outputs": [
+        { "name": "expensed_immediately", "label": "Expensed Immediately (U.S. GAAP)", "formula": "preopening_cost", "precision": 0, "emphasis": true },
+        { "name": "monthly_if_capitalized", "label": "Monthly Charge if Capitalized", "formula": "preopening_cost / amort_months", "precision": 0, "emphasis": true },
+        { "name": "accrued_liabilities", "label": "Accrued Liabilities Before Opening", "formula": "accrued_before_open", "precision": 0 }
+      ],
+      "chart": { "sweep": "amort_months", "series": ["monthly_if_capitalized"], "xAxisLabel": "Amortization Period (months)", "yAxisLabel": "Monthly Charge ($)" }
+    }
+  },
+  {
+    "topicId": "cmw9m35jf00gqxj9nnq2ryy70",
+    "conceptIndex": 0,
+    "spec": {
+      "kind": "formula",
+      "title": "Profit Maximization vs Wealth Maximization: Time Value",
+      "caption": "Accounting profit treats $1,000,000 today and $1,000,000 in five years as equal. Discount the future profit and watch the wealth gap appear; try different rates and horizons.",
+      "insight": "Accounting profit ignores time value (and risk, and non-cash estimates), so modern finance maximizes shareholder wealth from actual discounted cash flows instead of nominal net income.",
+      "params": [
+        { "name": "profit_today", "label": "Profit Today", "min": 100000, "max": 5000000, "step": 100000, "default": 1000000, "unit": "$" },
+        { "name": "profit_future", "label": "Profit in Future Year", "min": 100000, "max": 5000000, "step": 100000, "default": 1000000, "unit": "$" },
+        { "name": "discount_pct", "label": "Discount Rate", "min": 1, "max": 25, "step": 1, "default": 10, "unit": "%" },
+        { "name": "years_until", "label": "Years Until Future Profit", "min": 1, "max": 10, "step": 1, "default": 5, "unit": "years" }
+      ],
+      "outputs": [
+        { "name": "pv_future_profit", "label": "Present Value of Future Profit", "formula": "profit_future / pow(1 + discount_pct / 100, years_until)", "precision": 0, "emphasis": true },
+        { "name": "profit_today_value", "label": "Profit Today (Nominal)", "formula": "profit_today", "precision": 0, "emphasis": true },
+        { "name": "wealth_gap", "label": "Wealth Gap: Today Minus PV of Future", "formula": "profit_today - pv_future_profit", "precision": 0 }
+      ],
+      "chart": { "sweep": "discount_pct", "series": ["pv_future_profit", "profit_today_value"], "xAxisLabel": "Discount Rate (%)", "yAxisLabel": "Value ($)" }
+    }
+  },
+  {
+    "topicId": "cmw9m35jf00gqxj9nnq2ryy70",
+    "conceptIndex": 2,
+    "spec": {
+      "kind": "scenario",
+      "title": "Shareholder Primacy vs Stakeholder Theory",
+      "caption": "Stakeholder spending is not charity in this model: it buys avoided losses and sustainable revenue. Amounts are illustrative round numbers for one initiative.",
+      "insight": "Shareholder primacy treats profit as the only goal, but exploiting workers, polluting communities or alienating customers destroys the sustainable cash flows wealth depends on. ESG-type stakeholder care is a strategic prerequisite and risk mitigation.",
+      "params": [
+        { "name": "stakeholder_spend", "label": "Stakeholder Investment (ESG-type)", "min": 0, "max": 1000000, "step": 25000, "default": 200000, "unit": "$" },
+        { "name": "avoided_loss", "label": "Losses / Risks Avoided", "min": 0, "max": 1000000, "step": 25000, "default": 150000, "unit": "$" },
+        { "name": "sustainable_benefit", "label": "Sustainable Cash-Flow Benefit", "min": 0, "max": 2000000, "step": 25000, "default": 350000, "unit": "$" }
+      ],
+      "outputs": [
+        { "name": "net_stakeholder_benefit", "label": "Net Benefit (Avoided + Sustainable - Spend)", "formula": "avoided_loss + sustainable_benefit - stakeholder_spend", "precision": 0, "emphasis": true },
+        { "name": "benefit_per_dollar_spent", "label": "Benefit per $1 Stakeholder Spend", "formula": "(avoided_loss + sustainable_benefit) / (stakeholder_spend + 1000)", "precision": 2 }
+      ],
+      "scenarios": [
+        { "label": "Shareholder-only short term", "description": "Friedman-style primacy: spend nothing on stakeholders and chase immediate profit, ignoring the cash-flow and risk consequences.", "changes": [{ "name": "stakeholder_spend", "value": 0 }, { "name": "avoided_loss", "value": 0 }, { "name": "sustainable_benefit", "value": 0 }] },
+        { "label": "Stakeholder strategy (ESG)", "description": "Invest in workers, community and governance to protect sustainable cash flows and mitigate risk, creating long-term wealth.", "changes": [{ "name": "stakeholder_spend", "value": 200000 }, { "name": "avoided_loss", "value": 150000 }, { "name": "sustainable_benefit", "value": 350000 }] },
+        { "label": "Exploit and alienate", "description": "Cut stakeholder care to boost this quarter: sustainable benefit collapses and avoided losses turn into real losses.", "changes": [{ "name": "stakeholder_spend", "value": 0 }, { "name": "avoided_loss", "value": 0 }, { "name": "sustainable_benefit", "value": 0 }, { "name": "stakeholder_spend", "value": 50000 }] }
+      ],
+      "chart": { "sweep": "sustainable_benefit", "series": ["net_stakeholder_benefit"], "xAxisLabel": "Sustainable Benefit ($)", "yAxisLabel": "Net Benefit ($)" }
+    }
+  }
+]

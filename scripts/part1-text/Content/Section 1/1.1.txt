@@ -1,0 +1,336 @@
+﻿1.1 Financial Statement Components & Relationships
+━━━━━━━━━━━━━━━━━━━━━━
+🟢 Learning Objective
+By the end of this topic, you will be able to:
+• Identify and articulate the purpose, structure, and interrelationships of the four primary financial statements (balance sheet, income statement, statement of cash flows, statement of changes in equity) under both U.S. GAAP and IFRS frameworks
+• Calculate and interpret foundational liquidity, solvency, and profitability ratios (current ratio, quick ratio, debt-to-equity, gross margin, inventory turnover) to assess organizational financial health and operational efficiency
+• Trace how transactions flow through the accounting cycle and articulate across financial statements, ensuring accurate financial reporting and supporting internal decision-making
+• Recognize common CMA exam traps involving ratio interpretation, statement articulation errors, misclassification of cash flow activities, and IFRS vs. U.S. GAAP distinctions
+• Apply financial statement relationships to support managerial decision-making in areas such as working capital management, capital structure planning, operational efficiency evaluation, and performance benchmarking
+Duration: 12 minutes | Difficulty: [Easy]
+━━━━━━━━━━━━━━━━━━━━━━
+🟡 Concept Explanation
+What is this topic and why does it matter?
+Financial statements are the universal language of business performance. They translate complex economic activities into structured, comparable information that managers, investors, creditors, and regulators use to make decisions. For the CMA exam, mastering statement components and relationships isn't about memorizing line items—it's about understanding how operational decisions ripple through the balance sheet, income statement, and cash flow statement to create a complete picture of financial health.
+Deep Dive: The Accounting Cycle & Statement Articulation
+Every transaction begins with a business event—a sale, a purchase, a wage payment. Under accrual accounting, we record these events when they occur economically, not when cash moves. This creates the foundation for articulation:
+Business Event → Journal Entry → Ledger Posting → Trial Balance → Adjusting Entries → Financial Statements
+The magic happens in the adjusting entries: prepaid expenses become expenses as they're consumed; accrued liabilities recognize costs incurred but unpaid; depreciation allocates asset costs over useful lives. These adjustments ensure that the income statement reflects the period's economic activity, while the balance sheet captures the resulting financial position.
+Concept: Accrual Accounting vs. Cash Basis Explanation:
+Accrual accounting recognizes revenues when earned and expenses when incurred, regardless of cash timing. Cash basis recognizes transactions only when cash is received or paid.
+Example: A company delivers services in December but receives payment in January. Under accrual: revenue recognized in December. Under cash basis: revenue recognized in January.
+CMA Exam Insight: CMA questions often test the impact of accrual adjustments on net income vs. cash flow. Remember: accrual net income ≠ operating cash flow.
+From an Accounting/Finance Perspective: The four primary statements serve distinct but interconnected purposes:
+Balance Sheet (Statement of Financial Position): A snapshot of resources (assets), obligations (liabilities), and residual ownership (equity) at a point in time. It answers: "What does the company own and owe right now?"
+Income Statement (Statement of Operations): A movie of revenues earned and expenses incurred over a period. It answers: "How profitable was the company during this period?"
+Statement of Cash Flows: A reconciliation of accrual net income to actual cash generation, categorized by operating, investing, and financing activities. It answers: "Where did cash come from and where did it go?"
+Statement of Changes in Equity: A bridge explaining how ownership claims changed due to net income, dividends, share issuances, or other comprehensive income. It answers: "How did shareholders' equity change?"
+Their articulation—the mathematical and logical connections between them—ensures consistency:
+Net income from the income statement flows to retained earnings in equity
+Retained earnings changes reconcile beginning and ending balance sheet equity
+Cash flow changes reconcile beginning and ending balance sheet cash
+Comprehensive income items flow through equity but bypass the income statement
+Concept: Comprehensive Income Explanation:
+Comprehensive income includes net income plus other comprehensive income (OCI) items like unrealized gains/losses on available-for-sale securities, foreign currency translation adjustments, and pension adjustments.
+Example: A U.S. company with European operations reports net income of $1M and a $200K foreign currency translation loss in OCI. Comprehensive income = $800K.
+CMA Exam Insight: OCI items affect equity but not net income. Exam questions may ask where specific items are reported (income statement vs. OCI vs. equity).
+From a Managerial Decision-Making Perspective: These statements are diagnostic tools that inform strategic decisions:
+Liquidity Analysis: A declining current ratio may signal working capital strain before a cash crisis hits. Managers use this to adjust credit policies, inventory levels, or short-term financing.
+Efficiency Metrics: Rising inventory turnover may indicate efficient operations—or dangerous stockouts. Plant managers investigate root causes: improved demand forecasting vs. production bottlenecks.
+Profitability Trends: Stable gross margin with declining net margin signals rising operating expenses. Department heads review SG&A controls.
+Capital Structure Decisions: Rising debt-to-equity informs financing strategy. CFOs assess interest coverage, refinancing risk, and optimal capital structure.
+Cash Flow Quality: High net income with negative operating cash flow may indicate aggressive revenue recognition or working capital buildup. Controllers investigate accrual quality.
+Concept: Average Balance Usage in Turnover Ratios Explanation:
+Turnover ratios (e.g., inventory turnover, receivables turnover) compare a flow measure (from the income statement) to a stock measure (from the balance sheet). Because balance sheet amounts are point-in-time, using an average (beginning + ending ÷ 2) better aligns the timing.
+Example: Inventory turnover = COGS ÷ Average Inventory. If beginning inventory = $300,000 and ending = $350,000, average = $325,000.
+CMA Exam Insight: Exam questions often provide only ending balances. If beginning balance isn't given, use ending balance but note the limitation. Distractors may use ending balance incorrectly in other ratios.
+Concept: Ratio Interpretation in Context Explanation:
+Ratios are meaningless in isolation. They require comparison to:
+historical trends,
+industry benchmarks,
+strategic targets, and
+peer performance.
+Example: A current ratio of 1.5x may be healthy for a tech company with fast receivables collection but dangerous for a manufacturer with slow inventory turnover.
+CMA Exam Insight: Exam questions often provide industry averages or prior-year data. Always interpret ratios relative to context, not absolute thresholds.
+Why the CMA Tests This Foundation: Management accountants must translate financial data into actionable insights. A common real-world trap: focusing solely on net income while ignoring cash flow from operations, leading to liquidity surprises. Or celebrating high gross margin while missing deteriorating inventory turnover that signals obsolescence risk.
+Real-World Business Implications: Consider a manufacturing company evaluating a new product line:
+Balance Sheet: Will the investment increase assets (equipment, inventory) and liabilities (financing)? What's the impact on debt covenants?
+Income Statement: Will revenues exceed COGS and operating expenses? What's the impact on gross margin and net income?
+Cash Flow Statement: Will the project generate positive operating cash flow, or require significant investing outlays? When will cash break-even occur?
+Ratio Analysis: How will key metrics (current ratio, inventory turnover, ROA) change? Will the project improve or dilute overall performance?
+Mastering financial statement relationships means seeing the business as an integrated system, not isolated reports. The CMA exam tests your ability to connect numbers to business reality—not just compute formulas.
+━━━━━━━━━━━━━━━━━━━━━━
+🔵 Core Framework / Formula / Logic
+The Four Statements & Their Articulation
+Transaction → Journal Entry → Ledger → Trial Balance → Financial Statements
+Statement
+Purpose
+Key Equation
+Articulation Link
+Managerial Use
+Balance Sheet
+Financial position at a point in time
+Assets = Liabilities + Equity
+Ending equity flows from Statement of Changes in Equity; net income flows from Income Statement
+Assess liquidity, solvency, capital structure; plan investments and financing
+Income Statement
+Performance over a period
+Revenue – Expenses = Net Income
+Net income flows to Retained Earnings (Equity) and is starting point for Operating Cash Flows (indirect method)
+Evaluate profitability, operational efficiency, pricing strategy
+Statement of Cash Flows
+Cash inflows/outflows by activity
+ΔCash = CFO + CFI + CFF
+Reconciles net income to cash; ending cash = Balance Sheet cash
+Forecast liquidity, assess cash generation quality, plan financing needs
+Statement of Changes in Equity
+Changes in ownership claims
+Beg. Equity + Net Income – Dividends + Other Changes = End. Equity
+Links Income Statement and Balance Sheet equity sections
+Track owner returns, evaluate dividend policy, assess capital transactions
+Core Ratio Framework: The "LSP" Mnemonic
+Liquidity (Short-term survival): Current Ratio, Quick Ratio
+Solvency (Long-term stability): Debt-to-Equity, Debt-to-Assets
+Profitability (Earning power): Gross Margin, Inventory Turnover, ROA, ROE
+Key Formulas & Interpretation
+Ratio
+Formula
+What It Measures
+Favorable Direction
+Managerial Insight
+Diagnostic Action
+Current Ratio
+Current Assets ÷ Current Liabilities
+Short-term liquidity buffer
+Higher (but not excessive)
+Can the company pay bills due within a year?
+If <1.0: urgent working capital review; if >3.0: investigate idle assets
+Quick Ratio
+(Cash + Marketable Securities + Receivables) ÷ Current Liabilities
+Immediate liquidity without selling inventory
+Higher
+Can we meet urgent obligations without liquidating inventory?
+Low quick ratio with high current ratio → inventory may be obsolete
+Debt-to-Equity
+Total Liabilities ÷ Total Equity
+Financial leverage & risk
+Lower (generally)
+How reliant is the company on debt vs. owner capital?
+Rising D/E → review capital structure; assess interest coverage
+Gross Margin
+(Revenue – COGS) ÷ Revenue
+Core production profitability
+Higher
+Are we pricing well and controlling production costs?
+Declining margin → investigate input costs, pricing pressure, or mix shifts
+Inventory Turnover
+COGS ÷ Average Inventory
+Inventory management efficiency
+Higher (but context-dependent)
+Are we selling inventory quickly or holding obsolete stock?
+Declining turnover → review demand forecasts, production planning, or product lifecycle
+Exam Logic & Shortcuts
+• Articulation Check: If net income is $100 and dividends are $30, retained earnings must increase by $70 (all else equal). Use this to catch errors.
+• Ratio Red Flags:
+Current ratio > 3.0 may indicate idle cash or poor working capital management
+Inventory turnover declining while sales grow may signal obsolescence or overstocking
+Cash Flow Shortcut: Operating cash flow ≈ Net Income + non-cash expenses (depreciation) – Increases in working capital (except cash)
+Memory Aid: "C-Q-D-G-I" for ratio sequence: Current, Quick, Debt/Equity, Gross Margin, Inventory Turnover
+━━━━━━━━━━━━━━━━━━━━━━ 🟣 Worked Example (Very Important) Scenario: Apex Manufacturing reports the following condensed data for 2024 (in $000s):
+Balance Sheet (Dec 31, 2024)
+Cash: $120 | Accounts Receivable: $280 | Inventory: $350 | Total Current Assets: $750
+Total Assets: $2,100 | Current Liabilities: $300 | Total Liabilities: $900 | Total Equity: $1,200
+Income Statement (Year Ended Dec 31, 2024)
+Revenue: $2,400 | COGS: $1,680 | Gross Profit: $720 | Operating Expenses: $480 | Net Income: $240
+Additional Data: Beginning Inventory (2023): $310 | Dividends Paid: $60
+Step 1: Verify Articulation
+Retained Earnings Change: Net Income ($240) – Dividends ($60) = +$180
+Check: If beginning equity was $1,020, ending equity = $1,020 + $180 = $1,200 ✓ (matches Balance Sheet)
+Why these matters: Articulation errors signal misstatements or omissions—critical for audit and analysis.
+Step 2: Calculate Key Ratios
+Current Ratio = $750 ÷ $300 = 2.5x Interpretation: $2.50 in current assets per $1 of current liabilities—healthy short-term liquidity. Managerial Action: Monitor for excess; if ratio rises above 3.0, investigate idle cash or slow receivables collection.
+Quick Ratio = ($120 + $280) ÷ $300 = $400 ÷ $300 = 1.33x Interpretation: Can cover 133% of current liabilities without selling inventory—strong immediate liquidity. Managerial Action: If quick ratio declines while current ratio holds, investigate inventory buildup.
+Debt-to-Equity = $900 ÷ $1,200 = 0.75x (or 75%) Interpretation: $0.75 of debt for every $1 of equity—moderate leverage, not overly risky. Managerial Action: If D/E rises, assess interest coverage and refinancing risk.
+Gross Margin = $720 ÷ $2,400 = 30% Interpretation: Keeps 30 cents of every revenue dollar after production costs—monitor vs. industry benchmarks. Managerial Action: Declining margin triggers review of input costs, pricing strategy, or product mix.
+Inventory Turnover = COGS $1,680 ÷ Average Inventory [($310 + $350) ÷ 2 = $330] = 5.09x Interpretation: Inventory turns over ~5 times per year, or every ~72 days. Compare to industry: faster may be efficient, slower may signal obsolescence. Managerial Action: If turnover declines while sales grow, investigate overstocking or demand shifts.
+Step 3: Managerial Integration & Exam Trap
+Apex shows solid liquidity (Current 2.5x, Quick 1.33x), moderate leverage (D/E 0.75x), and reasonable profitability (Gross Margin 30%). Inventory turnover of 5.09x requires context: if industry average is 8x, Apex may be overstocked; if average is 3x, Apex is efficient. Exam trap alert: Do not calculate inventory turnover using ending inventory alone—always use average inventory when possible. Also, never interpret ratios in isolation; a high current ratio with low inventory turnover may indicate obsolete inventory inflating current assets.
+Diagnostic Reasoning Table
+Observation
+Possible Managerial Explanation
+Action/Recommendation
+Current Ratio ↑, Quick Ratio ↓
+Inventory buildup without corresponding sales
+Review production planning; assess inventory obsolescence risk
+Gross Margin ↓, Revenue ↑
+Pricing pressure or rising input costs
+Analyze cost structure; evaluate pricing strategy or supplier contracts
+Inventory Turnover ↓, Sales ↑
+Overstocking or slowing demand
+Adjust production schedules; review demand forecasting accuracy
+Debt-to-Equity ↑, Interest Coverage ↓
+Increased financial risk
+Review capital structure; consider debt refinancing or equity infusion
+✅ Key Takeaway: Financial statements articulate mathematically; ratios provide diagnostic insights only when interpreted in context (industry, trend, strategy). The CMA tests your ability to connect numbers to business reality, not just compute formulas.
+━━━━━━━━━━━━━━━━━━━━━━
+🔴 Common Mistakes
+❌ Mistake
+✅ Correction
+Why It Happens
+Using ending inventory instead of average for turnover ratios
+Inventory Turnover = COGS ÷ Average Inventory
+Forgetting that income statement items (flow) should match with average balance sheet items (stock)
+Interpreting high current ratio as always positive
+Excessively high current ratio may indicate idle cash or poor working capital management
+Over-simplifying ratio interpretation without strategic context
+Confusing debt-to-equity with debt-to-assets
+D/E = Total Liabilities ÷ Total Equity; D/A = Total Liabilities ÷ Total Assets
+Mixing up denominator; D/E focuses on capital structure, D/A on asset financing
+Assuming net income equals cash flow
+Net income includes non-cash items; operating cash flow adjusts for working capital changes
+Confusing accrual accounting with cash reality
+Calculating quick ratio with inventory included
+Quick Ratio excludes inventory; it measures immediate liquidity
+Misremembering the "quick" asset definition
+Ignoring articulation checks
+Use retained earnings formula to verify equity section accuracy
+Focusing on individual statements without checking interconnections
+━━━━━━━━━━━━━━━━━━━━━━
+🟠 Exam Strategy & Tips CMA questions on financial statement relationships often embed articulation checks within ratio analysis or cash flow classification. Distractors frequently swap numerator/denominator, use ending instead of average balances, or misclassify cash flow activities.
+If you see this phrasing, think this:
+Exam Phrasing
+What It's Really Asking
+Your Answer
+"Which ratio best measures immediate liquidity?"
+Quick ratio (excludes inventory)
+Quick Ratio, not Current Ratio
+"Inventory turnover using year-end data only"
+Trap: should use average inventory
+Recalculate with (Beg + End) ÷ 2
+"Net income was $X; what is operating cash flow?"
+Requires working capital adjustments
+Start with net income, add back non-cash expenses, adjust for Δ in working capital
+"Debt-to-equity increased"
+Leverage increased; financial risk rose
+Higher D/E = more debt relative to equity
+"Articulation error in retained earnings"
+Check: Beg RE + NI – Div = End RE
+Use this equation to verify equity section accuracy
+"IFRS vs. U.S. GAAP inventory valuation"
+IFRS prohibits LIFO; U.S. GAAP allows it
+Remember key differences for exam scenarios
+Computation Shortcuts:
+Average Balance Shortcut: When beginning balance isn't given, use ending balance (but note the limitation)
+Quick Ratio Memory Aid: "Cash + Receivables + Short-term Investments" = Quick Assets; exclude inventory and prepaids
+Gross Margin vs. Net Margin: Gross = Revenue – COGS; Net = after all expenses. Don't confuse them.
+Articulation Quick Check: Net Income – Dividends = Change in Retained Earnings (if no other equity transactions)
+Elimination Strategy: If an answer choice uses total assets in the denominator for a liquidity ratio, eliminate it. If it classifies dividend payments as operating cash flow (under U.S. GAAP), eliminate—dividends paid are financing activities.
+Time Management: Spend 15 seconds verifying articulation (NI → RE → Equity) before diving into ratios. This catches foundational errors early.
+Most Students Fail Because They:
+Use ending balances instead of averages for turnover ratios
+Interpret ratios without industry or trend context
+Misclassify cash flow activities (e.g., interest paid: operating under U.S. GAAP, financing under IFRS)
+Forget that articulation provides a built-in error-checking mechanism
+━━━━━━━━━━━━━━━━━━━━━━
+🧠 Memory Aids & Shortcuts
+Statement Articulation Mnemonic: "NI → RE → Equity → BS" (Net Income flows to Retained Earnings, which flows to Equity on the Balance Sheet)
+Ratio Sequence: "Liquidity First, Solvency Second, Profitability Third" (LSP) — analyze in this order for logical progression
+Quick Ratio Formula: "Cash + Receivables + ST Investments ÷ Current Liabilities" → Remember: "No Inventory in Quick"
+Inventory Turnover: "COGS over Average Inventory" → "Flow over Average Stock"
+Cash Flow Classification Shortcut:
+Operating: Day-to-day revenue/expense activities
+Investing: Buying/selling long-term assets
+Financing: Equity/debt transactions, dividends
+Managerial Interpretation Shortcut:
+Liquidity ratios → "Can we pay bills?"
+Solvency ratios → "Is our capital structure sustainable?"
+Profitability ratios → "Are we earning enough on our resources?"
+Articulation Check Shortcut: "Beg RE + NI – Div = End RE" — use this to verify equity section accuracy in seconds
+━━━━━━━━━━━━━━━━━━━━━━
+🟢 Quick Check (Self-Test)
+Q1 (Conceptual): Which financial statement directly explains the change in the balance sheet's cash account from one period to the next?
+A) Income Statement
+B) Statement of Changes in Equity
+C) Statement of Cash Flows
+D) Statement of Comprehensive Income
+✅ Answer: C Explanation: The Statement of Cash Flows reconciles the beginning and ending cash balances by categorizing cash movements into operating, investing, and financing activities. The income statement (A) uses accrual accounting and includes non-cash items. Statement of Changes in Equity (B) explains equity changes, not cash. Comprehensive income (D) includes other comprehensive income items but doesn't reconcile cash.
+Q2 (Computational): A company has: Current Assets = $500, Inventory = $200, Current Liabilities = $250. What is its quick ratio?
+A) 0.8x
+B) 1.2x
+C) 2.0x
+D) 2.8x
+✅ Answer: B Explanation: Quick Ratio = (Current Assets – Inventory) ÷ Current Liabilities = ($500 – $200) ÷ $250 = $300 ÷ $250 = 1.2x. Choice A incorrectly uses inventory in the numerator. Choice C uses current ratio formula. Choice D adds instead of subtracts inventory.
+Q3 (Managerial Interpretation): A retail company's inventory turnover decreased from 8.0x to 5.0x year-over-year while sales remained flat. What is the most likely operational implication?
+A) Improved supply chain efficiency
+B) Potential inventory obsolescence or overstocking
+C) Increased gross margin percentage
+D) Reduced accounts receivable collection period
+✅ Answer: B Explanation: Declining inventory turnover with flat sales suggests inventory is moving slower—potential overstocking, obsolescence, or demand issues. A would increase turnover. C (gross margin) isn't directly indicated by turnover alone. D relates to receivables, not inventory.
+Q4 (Scenario/Application): A manager proposes deferring maintenance expenses to boost current period net income. How would this decision most likely affect the articulation between financial statements?
+A) Increase operating cash flow in the current period
+B) Overstate ending retained earnings and total equity on the balance sheet
+C) Improve the debt-to-equity ratio immediately
+D) Increase inventory turnover ratio
+✅ Answer: B Explanation: Deferring maintenance expenses (an accrual accounting violation) overstates net income, which flows to retained earnings and equity, overstating the balance sheet. Operating cash flow (A) wouldn't be affected by accrual deferral. Debt-to-equity (C) might improve temporarily due to higher equity, but this is based on misstated earnings. Inventory turnover (D) is unrelated.
+Q5 (Mini-Essay/TBS Style): Apex Manufacturing's current ratio declined from 2.8x to 2.1x year-over-year, while its quick ratio remained stable at 1.3x. Inventory increased by 40%. As the CMA, what would you recommend management investigate, and why?
+✅ Model Answer: The stable quick ratio with declining current ratio and rising inventory suggests the current ratio decline is driven by inventory buildup, not deterioration in cash or receivables. Management should investigate:
+Inventory composition: Is the buildup strategic (e.g., anticipating demand) or indicative of slowing sales/obsolescence?
+Working capital efficiency: Excess inventory ties up cash and increases holding costs; review production planning and demand forecasting.
+Liquidity risk: While quick ratio is stable, if inventory cannot be liquidated quickly, the company may face cash flow pressure. Recommendation: Analyze inventory turnover by product line, review sales forecasts, and assess whether production schedules align with actual demand. If inventory is obsolete, consider write-downs to reflect economic reality.
+━━━━━━━━━━━━━━━━━━━━━━
+🟣 Scenario-Based Application Scenario:
+TechGrow Inc., a mid-sized hardware manufacturer, presents its 2024 financial statements to the board. Key metrics show: Current Ratio improved from 1.8x to 2.4x; Inventory Turnover declined from 6.5x to 4.2x; Gross Margin remained stable at 28%; Debt-to-Equity increased from 0.6x to 0.9x. The CFO attributes the current ratio improvement to "strong liquidity management." The COO notes inventory buildup due to "strategic stockpiling for supply chain resilience." The board is concerned about the rising leverage.
+Managerial Analysis & Decision Impact:
+The CMA must look beyond surface-level improvements. The rising current ratio is driven by inventory accumulation (as evidenced by declining turnover), not improved cash or receivables management. This "liquidity" is illiquid—obsolete inventory can't pay bills. The stable gross margin suggests pricing and production costs are controlled, but the inventory buildup ties up cash and increases holding costs. The rising debt-to-equity indicates increased financial risk, possibly to fund the inventory buildup.
+Diagnostic Table
+Metric Change
+Possible Explanation
+Management Action
+Current Ratio ↑, Inventory Turnover ↓
+Inventory buildup without sales growth
+Review production planning; assess demand forecasts
+Gross Margin stable
+Pricing and COGS control maintained
+Continue monitoring input costs and pricing strategy
+Debt-to-Equity ↑
+Increased borrowing, possibly to fund inventory
+Assess interest coverage; evaluate capital structure sustainability
+Recommended Actions:
+Reclassify the current ratio analysis: Calculate the quick ratio to assess true immediate liquidity.
+Investigate inventory composition: Is the buildup strategic or indicative of slowing demand/obsolescence?
+Model cash flow impact: Inventory purchases consume cash; if sales don't accelerate, operating cash flow may deteriorate despite higher net income.
+Evaluate capital structure: The increased leverage may be justified if inventory generates future sales, but requires stress-testing under demand scenarios.
+This integrated analysis—connecting liquidity, efficiency, profitability, and solvency metrics—prevents siloed decision-making and aligns financial reporting with operational reality.
+Final Summary Table
+Concept
+Key Point
+Formula / Logic
+Exam Trap
+Articulation
+Statements mathematically connect; errors signal misstatements
+NI → Retained Earnings → Equity; ΔCash = CFO+CFI+CFF
+Forgetting dividends reduce retained earnings
+Current Ratio
+Short-term liquidity measure
+Current Assets ÷ Current Liabilities
+High ratio may indicate idle assets, not strength
+Quick Ratio
+Immediate liquidity (excludes inventory)
+(Cash + Receivables + ST Investments) ÷ Current Liabilities
+Including inventory or prepaids in numerator
+Debt-to-Equity
+Financial leverage & risk assessment
+Total Liabilities ÷ Total Equity
+Confusing with Debt-to-Assets ratio
+Gross Margin
+Core production profitability
+(Revenue – COGS) ÷ Revenue
+Confusing with net margin or operating margin
+Inventory Turnover
+Inventory management efficiency
+COGS ÷ Average Inventory
+Using ending inventory instead of average
+Average Balance Usage
+Aligns flow (income statement) with stock (balance sheet)
+(Beginning + Ending) ÷ 2
+Forgetting to average when only ending balance given

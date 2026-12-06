@@ -1,0 +1,166 @@
+[
+  {
+    "topicId": "cmw9m3ceh00igxj9nv2ocpmwo",
+    "conceptIndex": 0,
+    "spec": {
+      "kind": "formula",
+      "title": "Debt's Tax Shield: Cheapest Capital, With Strings",
+      "caption": "Interest is deductible and lenders rank senior — debt wins on cost; covenants and downgrades add the risk.",
+      "insight": "Debt is cheapest because interest is tax-deductible and debt is senior in bankruptcy. Lenders attach covenants: affirmative (maintain insurance, deliver audited financials) and negative (limit debt, dividends, asset sales). A 'fallen angel' downgrade from investment grade to junk reprices the whole curve.",
+      "params": [
+        { "name": "bond_amount", "label": "Bond Principal", "min": 100000, "max": 1000000000, "step": 100000, "default": 10000000, "unit": "$" },
+        { "name": "coupon_rate_pct", "label": "Coupon Rate", "min": 1, "max": 20, "step": 0.25, "default": 6, "unit": "%" },
+        { "name": "tax_rate_pct", "label": "Corporate Tax Rate", "min": 0, "max": 50, "step": 0.5, "default": 21, "unit": "%" }
+      ],
+      "outputs": [
+        { "name": "annual_interest", "label": "Annual Interest", "formula": "bond_amount * coupon_rate_pct / 100", "precision": 0 },
+        { "name": "tax_shield", "label": "Annual Tax Shield", "formula": "bond_amount * coupon_rate_pct / 100 * tax_rate_pct / 100", "precision": 0, "emphasis": true },
+        { "name": "after_tax_cost", "label": "After-Tax Interest Cost", "formula": "bond_amount * coupon_rate_pct / 100 * (1 - tax_rate_pct / 100)", "precision": 0, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Investment-grade pricing", "description": "6% coupon on $10M: $600k interest, $126k shield, $474k after tax.", "changes": [{ "name": "coupon_rate_pct", "value": 6 }] },
+        { "label": "Fallen angel repricing", "description": "Downgrade to junk at 9%: after-tax cost jumps to $711k despite a bigger shield.", "changes": [{ "name": "coupon_rate_pct", "value": 9 }] },
+        { "label": "Higher tax bracket", "description": "At 28% tax the shield widens and debt gets relatively cheaper.", "changes": [{ "name": "tax_rate_pct", "value": 28 }] }
+      ],
+      "chart": { "sweep": "coupon_rate_pct", "series": ["after_tax_cost"], "xAxisLabel": "Coupon Rate (%)", "yAxisLabel": "After-Tax Annual Cost ($)", "samples": 40 }
+    }
+  },
+  {
+    "topicId": "cmw9m3ceh00igxj9nv2ocpmwo",
+    "conceptIndex": 1,
+    "spec": {
+      "kind": "formula",
+      "title": "Dilution: SEO vs Rights Offering",
+      "caption": "A seasoned offering dilutes every holder; exercising rights preserves your slice exactly.",
+      "insight": "Equity is the priciest capital (residual claim, nondeductible dividends) but safest (discretionary dividends, no maturity). SEO dilution hits ownership and EPS; a rights offering at a discount protects preemptive rights. Private placements skip heavy regulatory cost. Per pecking order, an SEO reads as a last resort — often knocking the price down.",
+      "params": [
+        { "name": "total_shares_before", "label": "Shares Outstanding Before", "min": 10000, "max": 100000000, "step": 10000, "default": 1000000, "unit": "shares" },
+        { "name": "holder_shares", "label": "Your Holding", "min": 100, "max": 10000000, "step": 100, "default": 10000, "unit": "shares" },
+        { "name": "new_shares", "label": "New Shares Issued", "min": 0, "max": 50000000, "step": 10000, "default": 200000, "unit": "shares" }
+      ],
+      "outputs": [
+        { "name": "seo_ownership_pct", "label": "Your % After SEO (Sit Out)", "formula": "holder_shares / max(1, total_shares_before + new_shares) * 100", "precision": 3, "emphasis": true },
+        { "name": "rights_ownership_pct", "label": "Your % After Rights (Exercised)", "formula": "holder_shares / max(1, total_shares_before) * 100", "precision": 3, "emphasis": true },
+        { "name": "dilution_pp", "label": "Dilution from SEO (pp)", "formula": "holder_shares / max(1, total_shares_before) * 100 - holder_shares / max(1, total_shares_before + new_shares) * 100", "precision": 3 }
+      ],
+      "scenarios": [
+        { "label": "SEO of 200k shares", "description": "1% holder diluted to 0.833% — a sixth of the stake gone.", "changes": [{ "name": "new_shares", "value": 200000 }] },
+        { "label": "Rights exercised", "description": "Buy your pro-rata slice at the discount: ownership stays exactly 1%.", "changes": [{ "name": "new_shares", "value": 200000 }] },
+        { "label": "Large offering", "description": "500k new shares: SEO holders lose a third of their relative stake.", "changes": [{ "name": "new_shares", "value": 500000 }] }
+      ],
+      "chart": { "sweep": "new_shares", "series": ["seo_ownership_pct"], "xAxisLabel": "New Shares Issued", "yAxisLabel": "Your Ownership After SEO (%)", "samples": 40 }
+    }
+  },
+  {
+    "topicId": "cmw9m3ceh00igxj9nv2ocpmwo",
+    "conceptIndex": 2,
+    "spec": {
+      "kind": "formula",
+      "title": "Finance vs Operating Lease: Front-Loaded vs Flat",
+      "caption": "Both capitalize ROU asset + liability (ASC 842/IFRS 16); only the expense pattern differs.",
+      "insight": "Finance lease: amortization + interest — total expense front-loaded. Operating lease: single straight-line expense. Sale-leaseback unlocks trapped real-estate cash while keeping use. Traps: rights offerings prevent dilution (only SEOs dilute); pecking order makes SEO announcements read as overvaluation signals.",
+      "params": [
+        { "name": "rou_asset", "label": "ROU Asset / Lease Liability", "min": 10000, "max": 100000000, "step": 10000, "default": 1000000, "unit": "$" },
+        { "name": "term_years", "label": "Lease Term", "min": 1, "max": 30, "step": 1, "default": 5, "unit": "years" },
+        { "name": "interest_rate_pct", "label": "Lease Interest Rate", "min": 1, "max": 20, "step": 0.25, "default": 8, "unit": "%" },
+        { "name": "annual_payment", "label": "Annual Lease Payment", "min": 1000, "max": 10000000, "step": 1000, "default": 250000, "unit": "$" }
+      ],
+      "outputs": [
+        { "name": "operating_expense", "label": "Operating Lease Expense /yr (Flat)", "formula": "annual_payment", "precision": 0 },
+        { "name": "finance_expense_yr1", "label": "Finance Lease Expense Year 1", "formula": "rou_asset / term_years + rou_asset * interest_rate_pct / 100", "precision": 0, "emphasis": true },
+        { "name": "finance_expense_final_yr", "label": "Finance Lease Expense Final Year (Illustrative)", "formula": "rou_asset / term_years + rou_asset * interest_rate_pct / 100 / term_years", "precision": 0, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "5-year lease", "description": "Year 1 finance expense $280k vs $250k flat operating; by the final year finance falls to ~$216k.", "changes": [{ "name": "term_years", "value": 5 }, { "name": "annual_payment", "value": 250000 }] },
+        { "label": "10-year lease", "description": "Longer term spreads amortization: year-1 finance expense drops toward the payment.", "changes": [{ "name": "term_years", "value": 10 }] },
+        { "label": "High-rate environment", "description": "At 12% interest the front-load widens: year 1 hits $320k.", "changes": [{ "name": "interest_rate_pct", "value": 12 }] }
+      ],
+      "chart": { "sweep": "term_years", "series": ["finance_expense_yr1", "operating_expense"], "xAxisLabel": "Lease Term (years)", "yAxisLabel": "Annual Expense ($)", "samples": 30 }
+    }
+  },
+  {
+    "topicId": "cmw9m3ceh00igxj9nv2ocpmwo",
+    "conceptIndex": 3,
+    "spec": {
+      "kind": "formula",
+      "title": "Cost vs Risk: Debt Cheapens WACC, Equity Buys Safety",
+      "caption": "After-tax debt cost vs equity's required return — and why tax rate and timing drive the mix.",
+      "insight": "Debt lowers WACC and can boost EPS via leverage, at the price of financial-distress risk; equity is safe but expensive and dilutive. Leasing shifts obsolescence risk (fast-changing IT, aircraft) to the lessor. CFOs time issuance: equity into booming markets, debt at historic-low rates.",
+      "params": [
+        { "name": "debt_rate_pct", "label": "Pre-Tax Debt Rate", "min": 1, "max": 20, "step": 0.25, "default": 7, "unit": "%" },
+        { "name": "tax_rate_pct", "label": "Corporate Tax Rate", "min": 0, "max": 50, "step": 0.5, "default": 21, "unit": "%" },
+        { "name": "equity_required_pct", "label": "Equity Required Return", "min": 1, "max": 30, "step": 0.5, "default": 12, "unit": "%" },
+        { "name": "debt_weight_pct", "label": "Debt Weight in Capital Mix", "min": 0, "max": 100, "step": 5, "default": 50, "unit": "%" }
+      ],
+      "outputs": [
+        { "name": "after_tax_debt_cost", "label": "After-Tax Cost of Debt", "formula": "debt_rate_pct * (1 - tax_rate_pct / 100)", "precision": 2, "emphasis": true },
+        { "name": "wacc_illustrative", "label": "Illustrative WACC (Given Mix)", "formula": "debt_weight_pct / 100 * debt_rate_pct * (1 - tax_rate_pct / 100) + (1 - debt_weight_pct / 100) * equity_required_pct", "precision": 2, "emphasis": true },
+        { "name": "debt_equity_gap", "label": "Equity Premium over Debt", "formula": "equity_required_pct - debt_rate_pct * (1 - tax_rate_pct / 100)", "precision": 2 }
+      ],
+      "scenarios": [
+        { "label": "Base mix", "description": "7% debt at 21% tax costs 5.53% after tax; 50/50 WACC ≈ 8.77%.", "changes": [{ "name": "tax_rate_pct", "value": 21 }, { "name": "debt_weight_pct", "value": 50 }] },
+        { "label": "Higher tax shield", "description": "At 28% tax, after-tax debt falls to 5.04% — leverage gets cheaper.", "changes": [{ "name": "tax_rate_pct", "value": 28 }] },
+        { "label": "Conservative all-equity", "description": "Zero debt: WACC equals the 12% equity cost — safest, priciest.", "changes": [{ "name": "debt_weight_pct", "value": 0 }] }
+      ],
+      "chart": { "sweep": "tax_rate_pct", "series": ["after_tax_debt_cost", "wacc_illustrative"], "xAxisLabel": "Tax Rate (%)", "yAxisLabel": "Cost (%)", "samples": 40 }
+    }
+  },
+  {
+    "topicId": "cmw9m3lk200kqxj9nlumt6lii",
+    "conceptIndex": 0,
+    "spec": {
+      "kind": "formula",
+      "title": "Make-or-Buy: $52 'Total Cost' vs $35 Relevant",
+      "caption": "The $52 cost sheet hides $17 of allocated overhead. True make cost $35 beats the $50 delivered buy price.",
+      "insight": "Choose the lower total relevant cost. Relevant to make: DM, avoidable labor, variable OH, avoidable fixed — never sunk costs, book value, or allocated corporate overhead. Relevant to buy: delivered price plus shipping/inspection. Using idle-owned capacity carries an opportunity cost (rentable space, alternative products).",
+      "params": [
+        { "name": "supplier_price_delivered", "label": "Supplier Delivered Price /unit", "min": 1, "max": 500, "step": 1, "default": 50, "unit": "$", "description": "Price plus shipping, receiving, inspection." },
+        { "name": "direct_materials", "label": "Direct Materials /unit", "min": 0, "max": 500, "step": 0.5, "default": 15, "unit": "$" },
+        { "name": "avoidable_labor_varoh", "label": "Avoidable Labor + Variable OH /unit", "min": 0, "max": 500, "step": 0.5, "default": 14, "unit": "$", "description": "Only if avoided by buying (layoff/reassignment gains)." },
+        { "name": "avoidable_fixed", "label": "Avoidable Fixed Overhead /unit", "min": 0, "max": 500, "step": 0.5, "default": 6, "unit": "$", "description": "Leased equipment, eliminable supervisor salaries." },
+        { "name": "allocated_overhead", "label": "Allocated Fixed Overhead /unit", "min": 0, "max": 500, "step": 0.5, "default": 17, "unit": "$", "description": "Unavoidable allocation — the illusion maker." },
+        { "name": "opportunity_cost", "label": "Opportunity Cost of Capacity /unit", "min": 0, "max": 500, "step": 0.5, "default": 0, "unit": "$", "description": "Forgone rent or alternative-product contribution." }
+      ],
+      "outputs": [
+        { "name": "relevant_make", "label": "True Relevant Cost to Make", "formula": "direct_materials + avoidable_labor_varoh + avoidable_fixed + opportunity_cost", "precision": 1, "emphasis": true },
+        { "name": "shown_total_cost", "label": "'Total Cost' on the Sheet (Illusion)", "formula": "direct_materials + avoidable_labor_varoh + avoidable_fixed + allocated_overhead", "precision": 1 },
+        { "name": "make_advantage", "label": "Make Advantage (+ = Make Wins)", "formula": "supplier_price_delivered - (direct_materials + avoidable_labor_varoh + avoidable_fixed + opportunity_cost)", "precision": 1, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Textbook trap", "description": "Sheet shows $52 vs $50 buy — but relevant make is $35: make wins by $15.", "changes": [{ "name": "supplier_price_delivered", "value": 50 }, { "name": "allocated_overhead", "value": 17 }, { "name": "opportunity_cost", "value": 0 }] },
+        { "label": "Capacity has a better use", "description": "Space rents for a $20/unit contribution: effective make cost $55 — buy wins.", "changes": [{ "name": "opportunity_cost", "value": 20 }] },
+        { "label": "Supplier price war", "description": "At $30 delivered even the honest math says buy.", "changes": [{ "name": "supplier_price_delivered", "value": 30 }, { "name": "opportunity_cost", "value": 0 }] }
+      ],
+      "chart": { "sweep": "supplier_price_delivered", "series": ["relevant_make"], "xAxisLabel": "Supplier Delivered Price ($)", "yAxisLabel": "Relevant Make Cost ($)", "samples": 40 }
+    }
+  },
+  {
+    "topicId": "cmw9m3lk200kqxj9nlumt6lii",
+    "conceptIndex": 1,
+    "spec": {
+      "kind": "scenario",
+      "title": "Qualitative Factors Can Override the Spreadsheet",
+      "caption": "Quality control, IP protection, and jobs favor making; supplier expertise, focus, and price certainty favor buying.",
+      "insight": "After the numbers: direct quality oversight and trade-secret protection favor insourcing, while supplier specialization, core-business focus, and fixed-price certainty favor outsourcing. IP leakage, supply disruption, layoff fallout, contract lock-in, and internal cost volatility all belong in the final call (scores illustrative).",
+      "params": [
+        { "name": "quality_control_make", "label": "Quality Control Advantage (Make)", "min": 0, "max": 100, "step": 5, "default": 80, "description": "Direct oversight of standards (illustrative)." },
+        { "name": "ip_protection_make", "label": "IP / Trade-Secret Protection (Make)", "min": 0, "max": 100, "step": 5, "default": 90, "description": "Keeping proprietary technology in-house (illustrative)." },
+        { "name": "jobs_preserved_make", "label": "Jobs & Morale Preserved (Make)", "min": 0, "max": 100, "step": 5, "default": 70, "description": "Employee relations benefit (illustrative)." },
+        { "name": "supplier_expertise_buy", "label": "Supplier Specialist Expertise (Buy)", "min": 0, "max": 100, "step": 5, "default": 60, "description": "Supplier may simply be better (illustrative)." },
+        { "name": "focus_core_buy", "label": "Focus on Core Business (Buy)", "min": 0, "max": 100, "step": 5, "default": 75, "description": "Freeing management attention (illustrative)." },
+        { "name": "price_certainty_buy", "label": "Price Certainty (Buy)", "min": 0, "max": 100, "step": 5, "default": 65, "description": "Fixed-price contract predictability (illustrative)." }
+      ],
+      "outputs": [
+        { "name": "make_score", "label": "Make Case Score (Illustrative)", "formula": "(quality_control_make + ip_protection_make + jobs_preserved_make) / 3", "precision": 1, "emphasis": true },
+        { "name": "buy_score", "label": "Buy Case Score (Illustrative)", "formula": "(supplier_expertise_buy + focus_core_buy + price_certainty_buy) / 3", "precision": 1, "emphasis": true },
+        { "name": "net_make_advantage", "label": "Net Qualitative Advantage (Make - Buy)", "formula": "(quality_control_make + ip_protection_make + jobs_preserved_make) / 3 - (supplier_expertise_buy + focus_core_buy + price_certainty_buy) / 3", "precision": 1 }
+      ],
+      "scenarios": [
+        { "label": "Proprietary technology", "description": "Trade secrets dominate: IP protection 95 pulls the case firmly to make.", "changes": [{ "name": "quality_control_make", "value": 85 }, { "name": "ip_protection_make", "value": 95 }, { "name": "supplier_expertise_buy", "value": 50 }] },
+        { "label": "Commodity component", "description": "Supplier is world-class at a standard part: buy case wins easily.", "changes": [{ "name": "quality_control_make", "value": 30 }, { "name": "ip_protection_make", "value": 40 }, { "name": "supplier_expertise_buy", "value": 90 }, { "name": "price_certainty_buy", "value": 85 }] },
+        { "label": "Labor-sensitive plant", "description": "Union plant town: jobs preserved weighs heavily toward make.", "changes": [{ "name": "jobs_preserved_make", "value": 95 }, { "name": "supplier_expertise_buy", "value": 40 }] }
+      ],
+      "chart": { "sweep": "ip_protection_make", "series": ["make_score", "buy_score"], "xAxisLabel": "IP Protection Advantage (Make)", "yAxisLabel": "Score (Illustrative)", "samples": 20 }
+    }
+  }
+]

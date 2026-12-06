@@ -1,0 +1,150 @@
+[
+  {
+    "topicId": "cmv0a2a9n004s13iki8f60747",
+    "conceptIndex": 5,
+    "spec": {
+      "kind": "scenario",
+      "title": "Liquidity Timing: Credit Terms vs. Capital Spending",
+      "caption": "Compare how collection terms and the timing of a capital purchase change the cash tied up in receivables and the buffer left after spending.",
+      "insight": "The cash budget reveals when a shortfall will occur, not just whether the year is profitable. Tightening credit terms releases cash only as receivables turn over, while a large capital purchase can breach the minimum balance even in a healthy operation.",
+      "params": [
+        { "name": "daily_sales", "label": "Average Daily Sales", "min": 1000, "max": 200000, "step": 1000, "default": 25000, "unit": "$/day" },
+        { "name": "collection_days", "label": "Collection Period Under Review", "min": 0, "max": 120, "step": 5, "default": 60, "unit": "days" },
+        { "name": "baseline_days", "label": "Current Collection Period", "min": 0, "max": 120, "step": 5, "default": 60, "unit": "days" },
+        { "name": "planned_capex", "label": "Planned Capital Expenditure", "min": 0, "max": 1000000, "step": 10000, "default": 200000, "unit": "$" },
+        { "name": "cash_buffer", "label": "Cash Available Before Capex", "min": 0, "max": 800000, "step": 10000, "default": 150000, "unit": "$" },
+        { "name": "min_cash", "label": "Minimum Required Cash", "min": 10000, "max": 300000, "step": 5000, "default": 60000, "unit": "$" }
+      ],
+      "outputs": [
+        { "name": "cash_tied_in_receivables", "label": "Cash Tied Up in Receivables", "formula": "daily_sales * collection_days", "precision": 0, "emphasis": true },
+        { "name": "cash_released_vs_current", "label": "Cash Released vs. Current Terms", "formula": "daily_sales * (baseline_days - collection_days)", "precision": 0 },
+        { "name": "buffer_after_capex", "label": "Buffer Remaining After Capex", "formula": "cash_buffer - planned_capex", "precision": 0, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Net 60 with capex on plan", "description": "Collections stay at 60 days and the equipment purchase goes ahead as scheduled, leaving the buffer below the minimum.", "changes": [{ "name": "collection_days", "value": 60 }, { "name": "baseline_days", "value": 60 }, { "name": "planned_capex", "value": 200000 }, { "name": "cash_buffer", "value": 150000 }] },
+        { "label": "Tighten credit terms to Net 30", "description": "Shorter terms free cash from receivables over time, but the release is gradual rather than immediate.", "changes": [{ "name": "collection_days", "value": 30 }, { "name": "baseline_days", "value": 60 }, { "name": "planned_capex", "value": 200000 }] },
+        { "label": "Delay the capex one quarter", "description": "Postponing the purchase preserves the cash buffer but may defer capacity the business needs.", "changes": [{ "name": "planned_capex", "value": 0 }, { "name": "cash_buffer", "value": 150000 }] },
+        { "label": "Slow collections plus capex", "description": "Collections stretch to 90 days just as a larger purchase is made, deepening the shortfall and requiring heavier borrowing.", "changes": [{ "name": "collection_days", "value": 90 }, { "name": "planned_capex", "value": 300000 }, { "name": "cash_buffer", "value": 120000 }] }
+      ],
+      "chart": {
+        "sweep": "collection_days",
+        "series": ["cash_tied_in_receivables", "cash_released_vs_current"],
+        "xAxisLabel": "Collection Period (days)",
+        "yAxisLabel": "Cash ($)"
+      }
+    }
+  },
+  {
+    "topicId": "cmw9m2yat00euxj9ngxbjf22d",
+    "conceptIndex": 4,
+    "spec": {
+      "kind": "formula",
+      "title": "Sales Growth vs. Operating Expense Creep",
+      "caption": "Hold sales growth constant and raise operating expenses as a percentage of sales to see how a celebration-worthy revenue gain can still erode margin.",
+      "insight": "Vertical analysis asks what happened to each expense relative to sales. Revenue can rise while operating expenses rise faster as a share of sales, leaving the company less efficient and less profitable at the margin.",
+      "params": [
+        { "name": "sales_growth_pct", "label": "Sales Growth", "min": -20, "max": 100, "step": 5, "default": 15, "unit": "%" },
+        { "name": "prior_opex_pct", "label": "Prior Operating Expenses / Sales", "min": 20, "max": 90, "step": 1, "default": 45, "unit": "%" },
+        { "name": "new_opex_pct", "label": "Current Operating Expenses / Sales", "min": 20, "max": 90, "step": 1, "default": 56, "unit": "%" }
+      ],
+      "outputs": [
+        { "name": "sales_index", "label": "Sales Index (Prior = 100)", "formula": "100 + sales_growth_pct", "precision": 1 },
+        { "name": "opex_dollar_growth_pct", "label": "Operating Expense Dollar Growth", "formula": "(100 + sales_growth_pct) * new_opex_pct / prior_opex_pct - 100", "precision": 1, "emphasis": true },
+        { "name": "operating_margin_pct", "label": "Operating Margin", "formula": "100 - new_opex_pct", "precision": 1, "emphasis": true }
+      ],
+      "chart": {
+        "sweep": "new_opex_pct",
+        "series": ["operating_margin_pct"],
+        "xAxisLabel": "Operating Expenses as % of Sales",
+        "yAxisLabel": "Operating Margin (%)"
+      }
+    }
+  },
+  {
+    "topicId": "cmw9m48qr00qsxj9nqi3msdqz",
+    "conceptIndex": 0,
+    "spec": {
+      "kind": "scenario",
+      "title": "When May a CMA Disclose Confidential Information?",
+      "caption": "Test disclosure situations against the IMA standard: authorized use, legal compulsion, and personal advantage pull in different directions.",
+      "insight": "Confidential information may be shared only when disclosure is authorized or legally required. Using it for personal gain, or failing to protect it from unauthorized use, violates the standard even when no law is broken.",
+      "params": [
+        { "name": "authorization", "label": "Authorization for Disclosure (0-100)", "min": 0, "max": 100, "step": 5, "default": 60 },
+        { "name": "legal_requirement", "label": "Legal Requirement to Disclose (0-100)", "min": 0, "max": 100, "step": 5, "default": 0 },
+        { "name": "personal_advantage", "label": "Personal Advantage to the CMA (0-100)", "min": 0, "max": 100, "step": 5, "default": 0 }
+      ],
+      "outputs": [
+        { "name": "violation_risk", "label": "Illustrative Violation Risk", "formula": "min(100, personal_advantage + (100 - max(authorization, legal_requirement)) * 0.5)", "precision": 0, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Authorized internal reporting", "description": "The CMA shares results with managers who need them for their roles, under a known confidentiality policy.", "changes": [{ "name": "authorization", "value": 90 }, { "name": "legal_requirement", "value": 0 }, { "name": "personal_advantage", "value": 0 }] },
+        { "label": "Subpoena for documents", "description": "A court order requires production of records. The law supersedes the IMA standard, so disclosure is required.", "changes": [{ "name": "authorization", "value": 0 }, { "name": "legal_requirement", "value": 100 }, { "name": "personal_advantage", "value": 0 }] },
+        { "label": "Tip for personal gain", "description": "The CMA passes unreleased earnings information to a friend who trades on it, creating a personal benefit and harming the company.", "changes": [{ "name": "authorization", "value": 0 }, { "name": "legal_requirement", "value": 0 }, { "name": "personal_advantage", "value": 100 }] },
+        { "label": "Casual leak to a contact", "description": "No authorization or legal duty exists, and the CMA expects a favor in return. Even a small personal angle makes the disclosure improper.", "changes": [{ "name": "authorization", "value": 10 }, { "name": "legal_requirement", "value": 0 }, { "name": "personal_advantage", "value": 40 }] }
+      ],
+      "chart": {
+        "sweep": "authorization",
+        "series": ["violation_risk"],
+        "xAxisLabel": "Authorization for Disclosure (0-100)",
+        "yAxisLabel": "Illustrative Violation Risk"
+      }
+    }
+  },
+  {
+    "topicId": "cmw9m48qr00qsxj9nqi3msdqz",
+    "conceptIndex": 1,
+    "spec": {
+      "kind": "formula",
+      "title": "Protecting Personally Identifiable Information",
+      "caption": "Vary encryption coverage, access breadth, and retention time to see how many personal records remain exposed and how sensitive data compounds risk.",
+      "insight": "Privacy duties scale with the data: encryption, need-to-know access, and secure destruction at end of life each reduce exposure. GDPR and CCPA make these controls a legal obligation, not just good practice.",
+      "params": [
+        { "name": "records", "label": "Personal Records Held", "min": 1000, "max": 1000000, "step": 1000, "default": 50000, "unit": "records" },
+        { "name": "pii_sensitivity", "label": "Data Sensitivity (1-10)", "min": 1, "max": 10, "step": 1, "default": 8 },
+        { "name": "encryption_pct", "label": "Records Encrypted", "min": 0, "max": 100, "step": 5, "default": 80, "unit": "%" },
+        { "name": "need_to_know_pct", "label": "Staff With Access (Need-to-Know)", "min": 0, "max": 100, "step": 5, "default": 60, "unit": "%" },
+        { "name": "retention_years", "label": "Retention Period", "min": 0, "max": 10, "step": 1, "default": 3, "unit": "years" }
+      ],
+      "outputs": [
+        { "name": "records_at_risk", "label": "Records Still Exposed", "formula": "records * (1 - encryption_pct / 100) * need_to_know_pct / 100", "precision": 0, "emphasis": true },
+        { "name": "exposure_score", "label": "Sensitivity-Weighted Exposure Score", "formula": "records * (1 - encryption_pct / 100) * need_to_know_pct / 100 * pii_sensitivity * (1 + retention_years / 10)", "precision": 0 }
+      ],
+      "chart": {
+        "sweep": "encryption_pct",
+        "series": ["records_at_risk"],
+        "xAxisLabel": "Records Encrypted (%)",
+        "yAxisLabel": "Records Exposed"
+      }
+    }
+  },
+  {
+    "topicId": "cmw9m48qr00qsxj9nqi3msdqz",
+    "conceptIndex": 2,
+    "spec": {
+      "kind": "scenario",
+      "title": "Post-Employment Confidentiality: What Travels With You",
+      "caption": "Compare portable general skills with proprietary information taken to a new employer, and see how policy coverage changes the risk without erasing the duty.",
+      "insight": "Confidentiality survives the job change. General skills and experience remain yours to use, but customer lists, proprietary pricing models, and inside knowledge of a former employer's weaknesses cannot be carried to a competitor.",
+      "params": [
+        { "name": "proprietary_specificity", "label": "How Proprietary the Information Is (0-100)", "min": 0, "max": 100, "step": 5, "default": 70 },
+        { "name": "competitive_value", "label": "Value to a Competitor (0-100)", "min": 0, "max": 100, "step": 5, "default": 60 },
+        { "name": "policy_coverage", "label": "Policy / Agreement Coverage (0-100)", "min": 0, "max": 100, "step": 5, "default": 40 }
+      ],
+      "outputs": [
+        { "name": "misuse_risk", "label": "Illustrative Misuse Risk", "formula": "min(100, proprietary_specificity * competitive_value / 100 * (1 - policy_coverage / 200))", "precision": 0, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "General financial modeling skill", "description": "The CMA builds models for a new employer using techniques learned anywhere. General skills and experience are not confidential information.", "changes": [{ "name": "proprietary_specificity", "value": 15 }, { "name": "competitive_value", "value": 20 }, { "name": "policy_coverage", "value": 80 }] },
+        { "label": "Customer list taken along", "description": "The CMA copies the former employer's customer contacts and pricing history to the new sales team.", "changes": [{ "name": "proprietary_specificity", "value": 85 }, { "name": "competitive_value", "value": 80 }, { "name": "policy_coverage", "value": 20 }] },
+        { "label": "Memorized pricing algorithm", "description": "The CMA reproduces a proprietary pricing algorithm from memory to give the new employer an edge.", "changes": [{ "name": "proprietary_specificity", "value": 95 }, { "name": "competitive_value", "value": 90 }, { "name": "policy_coverage", "value": 10 }] },
+        { "label": "Publicly available method", "description": "The CMA uses an approach published in industry literature, with no company-specific data attached.", "changes": [{ "name": "proprietary_specificity", "value": 10 }, { "name": "competitive_value", "value": 30 }, { "name": "policy_coverage", "value": 50 }] }
+      ],
+      "chart": {
+        "sweep": "proprietary_specificity",
+        "series": ["misuse_risk"],
+        "xAxisLabel": "Proprietary Specificity (0-100)",
+        "yAxisLabel": "Illustrative Misuse Risk"
+      }
+    }
+  }
+]

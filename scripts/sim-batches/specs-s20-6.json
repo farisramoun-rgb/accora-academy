@@ -1,0 +1,73 @@
+[
+  {
+    "topicId": "cmv0a2vyv00ac13ikp9bigv8w",
+    "conceptIndex": 4,
+    "spec": {
+      "kind": "formula",
+      "title": "Governance Quality and the Cost of Capital",
+      "caption": "A weak board is viewed as riskier, so investors and lenders demand a higher return.",
+      "insight": "Strong governance lowers perceived risk and the cost of capital, while weak governance invites scandals that destroy reputation and value. Capital access is a governance consequence, not just a finance one.",
+      "params": [
+        { "name": "governance_score", "label": "Governance Quality Score", "min": 0, "max": 100, "step": 5, "default": 60, "unit": "score" },
+        { "name": "base_cost_of_capital", "label": "Base Cost of Capital", "min": 1, "max": 20, "step": 0.5, "default": 8, "unit": "%" },
+        { "name": "capital_required", "label": "Capital Required", "min": 100000, "max": 100000000, "step": 100000, "default": 10000000, "unit": "$" }
+      ],
+      "outputs": [
+        { "name": "risk_premium", "label": "Governance Risk Premium", "formula": "(100 - governance_score) / 100 * 3", "precision": 2, "unit": "%" },
+        { "name": "effective_cost_of_capital", "label": "Effective Cost of Capital", "formula": "base_cost_of_capital + (100 - governance_score) / 100 * 3", "precision": 2, "emphasis": true },
+        { "name": "annual_capital_cost", "label": "Annual Capital Cost", "formula": "capital_required * (base_cost_of_capital + (100 - governance_score) / 100 * 3) / 100", "precision": 0 }
+      ],
+      "chart": { "sweep": "governance_score", "series": ["effective_cost_of_capital"], "xAxisLabel": "Governance Quality Score", "yAxisLabel": "Effective Cost of Capital (%)" }
+    }
+  },
+  {
+    "topicId": "cmv0a2vyv00ac13ikp9bigv8w",
+    "conceptIndex": 5,
+    "spec": {
+      "kind": "scenario",
+      "title": "The CFO, the CEO, and the Audit Committee",
+      "caption": "Where the management accountant draws the line on control overrides and board escalation.",
+      "insight": "Management prepares the statements and designs the controls, but material control issues must reach the audit committee. A CFO who lets the CEO override controls because the board need not know has failed that boundary.",
+      "params": [
+        { "name": "issue_materiality", "label": "Issue Materiality", "min": 0, "max": 100, "step": 5, "default": 70, "unit": "score" },
+        { "name": "escalation_to_audit_committee", "label": "Escalated to Audit Committee (0/1)", "min": 0, "max": 1, "step": 1, "default": 1 },
+        { "name": "board_independence", "label": "Board Independence", "min": 0, "max": 100, "step": 5, "default": 70, "unit": "score" }
+      ],
+      "outputs": [
+        { "name": "governance_failure_risk", "label": "Governance Failure Risk", "formula": "issue_materiality * (1 - escalation_to_audit_committee) * 0.6 + (100 - board_independence) * 0.4", "precision": 1, "emphasis": true },
+        { "name": "escalation_gap", "label": "Unescalated Material Exposure", "formula": "(1 - escalation_to_audit_committee) * issue_materiality", "precision": 1 }
+      ],
+      "scenarios": [
+        { "label": "Material issue escalated", "description": "A material control override is reported to an independent audit committee. The board can investigate and direct remediation; failure risk stays low.", "changes": [{ "name": "issue_materiality", "value": 90 }, { "name": "escalation_to_audit_committee", "value": 1 }, { "name": "board_independence", "value": 80 }] },
+        { "label": "Material issue buried", "description": "The CFO accepts the CEO's override and decides the board does not need to know. Material exposure stays entirely inside management.", "changes": [{ "name": "issue_materiality", "value": 90 }, { "name": "escalation_to_audit_committee", "value": 0 }, { "name": "board_independence", "value": 80 }] },
+        { "label": "Minor issue escalated", "description": "A low-materiality process issue is still reported. Governance failure risk is low even though the board is only moderately independent.", "changes": [{ "name": "issue_materiality", "value": 20 }, { "name": "escalation_to_audit_committee", "value": 1 }, { "name": "board_independence", "value": 70 }] }
+      ],
+      "chart": { "sweep": "issue_materiality", "series": ["governance_failure_risk"], "xAxisLabel": "Issue Materiality", "yAxisLabel": "Governance Failure Risk" }
+    }
+  },
+  {
+    "topicId": "cmv0a2vyv00ac13ikp9bigv8w",
+    "conceptIndex": 6,
+    "spec": {
+      "kind": "scenario",
+      "title": "The Governance Ecosystem",
+      "caption": "Tone at the top, internal controls, and enterprise risk management reinforce one another.",
+      "insight": "Board-set tone, operating controls, and ERM are linked layers. A gap in any one weakens the others, because the control environment starts with the board and ERM depends on board oversight.",
+      "params": [
+        { "name": "tone_at_top", "label": "Board-Set Tone at the Top", "min": 0, "max": 100, "step": 5, "default": 60, "unit": "score" },
+        { "name": "control_strength", "label": "Internal Control Strength", "min": 0, "max": 100, "step": 5, "default": 65, "unit": "score" },
+        { "name": "erm_maturity", "label": "ERM Maturity", "min": 0, "max": 100, "step": 5, "default": 50, "unit": "score" }
+      ],
+      "outputs": [
+        { "name": "governance_ecosystem_score", "label": "Governance Ecosystem Score", "formula": "tone_at_top * 0.4 + control_strength * 0.35 + erm_maturity * 0.25", "precision": 1, "emphasis": true },
+        { "name": "weakest_layer", "label": "Weakest Layer Score", "formula": "min(tone_at_top, control_strength, erm_maturity)", "precision": 0, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Board-led ethical culture", "description": "The board sets a strong tone, controls operate well, and ERM is mature. The three layers support one another.", "changes": [{ "name": "tone_at_top", "value": 90 }, { "name": "control_strength", "value": 85 }, { "name": "erm_maturity", "value": 80 }] },
+        { "label": "Strong controls, weak tone", "description": "Controls are well designed, but the board tolerates ethical shortcuts. Employees learn to work around the controls, eroding the ecosystem.", "changes": [{ "name": "tone_at_top", "value": 30 }, { "name": "control_strength", "value": 85 }, { "name": "erm_maturity", "value": 70 }] },
+        { "label": "Immature ERM", "description": "Tone and controls are reasonable, but enterprise risk management is ad hoc. Major risks can go unidentified until they become crises.", "changes": [{ "name": "tone_at_top", "value": 70 }, { "name": "control_strength", "value": 70 }, { "name": "erm_maturity", "value": 20 }] }
+      ],
+      "chart": { "sweep": "tone_at_top", "series": ["governance_ecosystem_score"], "xAxisLabel": "Board-Set Tone at the Top", "yAxisLabel": "Governance Ecosystem Score" }
+    }
+  }
+]

@@ -1,0 +1,276 @@
+﻿3.7 Cash Budget
+━━━━━━━━━━━━━━━━━━━━━━
+🟢 Learning Objective
+By the end of this topic, you will be able to:
+Construct a comprehensive cash budget by aggregating cash collections from sales, cash disbursements for operations and capital expenditures, and financing activities
+Apply cash collection and payment patterns (including beginning accounts receivable/payable) to translate accrual-based operating budgets into cash-based forecasts
+Calculate preliminary cash balances, determine borrowing needs, and schedule debt repayments and interest payments while adhering to minimum cash balance policies
+Recognize high-frequency CMA exam traps involving the inclusion of non-cash expenses (depreciation/amortization), miscalculation of lagged collections/payments, and improper interest computations
+Link cash budgeting to managerial decision-making in liquidity risk management, short-term financing optimization, and the evaluation of credit and collection policies
+Duration: 20 minutes | Difficulty: [Hard]
+━━━━━━━━━━━━━━━━━━━━━━
+🟡 Concept Explanation
+What is this topic and why does it matter?
+The Cash Budget is the ultimate reality check of the master budgeting process. While the budgeted income statement measures profitability (accrual basis), the cash budget measures liquidity (cash basis). A highly profitable company can still go bankrupt if it runs out of cash to meet payroll, pay suppliers, or service debt.
+For CMAs, the cash budget is not just a mechanical spreadsheet; it is a vital survival tool that dictates short-term borrowing needs, informs dividend/buyback capacity, and tests the viability of the company's working capital and credit policies.
+Deep Dive: The Translation from Accrual to Cash
+The core challenge of the cash budget is reversing the accrual adjustments made in the operating budgets.
+Sales Budget →Cash Collections (Adjust for ΔAccounts Receivable)
+Materials/Labor/Overhead/S&A Budgets →Cash Disbursements (Adjust for ΔAccounts Payable and exclude non-cash expenses)
+Capital Expenditures →Cash Disbursements (Investing outflows) This translation ensures that the timing of cash inflows and outflows is accurately mapped, revealing potential cash shortfalls that the income statement hides.
+Concept: Cash Collections Explanation:
+Cash collections are derived directly from the Sales Budget (Topic 3.1). It requires separating total sales into cash sales and credit sales, then applying the company's historical collection pattern to the credit sales.
+The Golden Rule of Collections: Total Cash Collections = Beginning Accounts Receivable + Cash Sales + (Current Period Credit Sales ×Current Collection %) + (Prior Period Credit Sales ×Prior Collection %).
+Example: If a company expects 100,000insales2070%) = $91,000.
+CMA Exam Insight: The #1 trap is forgetting to add the Beginning Accounts Receivable balance in the first period of the budget. Beginning AR represents prior period credit sales that are collected in the current period.
+Concept: Cash Disbursements (Payments) Explanation:
+Cash disbursements aggregate all cash outflows required to support operations and growth. This includes payments for Direct Materials (from the Purchases/AP schedule), Direct Labor, Manufacturing Overhead, Selling & Administrative expenses, and Capital Expenditures.
+The Non-Cash Exclusion Rule: You must strip out all non-cash expenses from the operating budgets. Depreciation, amortization, and bad debt expense do not consume cash and must be excluded from the cash disbursements schedule.
+Example: If the MOH budget is $50,000, which includes $10,000 in depreciation, the cash disbursement for MOH is only $40,000.
+CMA Exam Insight: Exam questions frequently include depreciation in the MOH or S&A budgets to test if you will mistakenly deduct it from the cash balance. If you do, your preliminary cash balance will be artificially low, leading to incorrect borrowing decisions.
+Concept: Financing Needs & Repayment Explanation:
+The financing section bridges the gap between the Preliminary Cash Balance and the company's Minimum Required Cash Balance (a policy set by management to ensure a liquidity buffer).
+Borrowing: If Preliminary Cash < Minimum Cash, the company must borrow. Borrowing is usually restricted to specific increments (e.g., multiples of $1,000 or $10,000) and occurs at the end of the period.
+Repayment: If Preliminary Cash > (Minimum Cash + Outstanding Debt), the company can repay principal. Repayment usually includes the payment of accrued interest.
+Interest: Interest is typically calculated on the outstanding debt balance. The timing of interest payments (end of period vs. upon repayment) must be strictly followed per the exam prompt.
+CMA Exam Insight: You cannot borrow an arbitrary amount. If the shortfall is $4,500 and the policy requires borrowing in $1,000 increments, you must borrow $5,000. Furthermore, interest is usually paid when the principal is repaid, not while the debt is outstanding (unless specified otherwise).
+Concept: The Cash Budget Rollforward Explanation: The cash budget follows a strict mathematical sequence:
+Beginning Cash Balance (from prior period/balance sheet)
++ Total Cash Collections
+- Total Cash Disbursements
+= Preliminary Cash Balance (The cash available before financing)
+±Financing (Borrowing / Repayment / Interest)
+= Ending Cash Balance (Must equal or exceed the Minimum Cash Balance)
+Managerial Insight: This rollforward is the direct link to the Budgeted Balance Sheet. The Ending Cash Balance becomes the "Cash and Cash Equivalents" line item, and any outstanding borrowing becomes "Short-Term Notes Payable."
+From a Managerial Decision-Making Perspective:
+Liquidity Risk Management: The cash budget identifies exactly when cash crises will occur, allowing the CMA to arrange lines of credit in advance rather than in a panic.
+Credit Policy Evaluation: If the cash budget shows chronic shortfalls due to slow collections, the CMA can model the impact of tightening credit terms (e.g., moving from Net 60 to Net 30) to see if it resolves the liquidity issue.
+Capital Expenditure Timing: If a planned equipment purchase pushes the cash balance below the minimum threshold, management may need to delay the purchase or seek specific asset financing rather than using general operating cash.
+━━━━━━━━━━━━━━━━━━━━━━
+🔵 Core Framework / Formula / Logic
+Cash Budget Rollforward Framework
+Beginning Cash Balance
++ Total Cash Collections (from Sales Budget & AR)
+- Total Cash Disbursements (from DM, DL, MOH, S&A, CapEx)
+= Preliminary Cash Balance
+± Financing (Borrowing / Repayment / Interest)
+= Ending Cash Balance
+Key Formulas & Calculation Logic
+Concept
+Formula / Logic
+Application
+Exam Shortcut
+Cash Collections
+Beg AR + Cash Sales + (Credit Sales ×Collection %)
+Month 1: Include Beg AR. Month 2+: Include prior month's credit sales.
+"Collect the past, collect the present."
+Cash Disbursements
+Beg AP + (Purchases ×Payment %) + DL + MOH (ex Depr) + S&A (ex Depr)
+Exclude depreciation/amortization.
+"Pay the past, pay the present. Ignore non-cash."
+Preliminary Cash
+Beg Cash + Collections - Disbursements
+The baseline before financing decisions.
+If < Min Cash →Borrow. If > Min Cash + Debt →Repay.
+Borrowing Need
+Minimum Cash - Preliminary Cash (rounded up to increment)
+Determines the principal amount to borrow.
+Always round UP to the nearest required increment.
+Interest Expense
+Outstanding Principal ×Annual Rate ×(Months / 12)
+Usually paid upon repayment of principal.
+Check if interest is paid monthly or upon repayment.
+Diagnostic Reasoning Table: Cash Budget Patterns
+Observation
+Possible Managerial Explanation
+Action/Recommendation
+Chronic borrowing needs in Q1, excess cash in Q4
+Highly seasonal business with mismatched cash cycles.
+Negotiate a revolving line of credit; delay Q1 CapEx.
+Preliminary cash is positive, but ending cash is negative
+Disbursements (e.g., tax payments, large CapEx) exceeded available cash.
+Review payment timing; stagger large disbursements.
+Collections lagging behind sales growth
+Deteriorating customer credit quality or relaxed collection efforts.
+Tighten credit policy; offer early payment discounts; factor receivables.
+Memory Aid: "C-I-F-E"
+Collections (Inflows from Sales/AR)
+Inflows/Outflows (Disbursements for Ops/CapEx)
+Financing (Borrowing/Repayment/Interest)
+Ending Cash (The final balance sheet number)
+Exam Logic Shortcuts:
+Depreciation = $0 Cash Impact. Always subtract it from MOH/S&A before calculating disbursements.
+Beginning AR/AP = Cash in/out in Period 1. They represent the settlement of prior period accruals.
+Borrowing increments = Round UP. If you need $4,200 and increments are $1,000, borrow $5,000.
+Minimum Cash Balance = The Floor. Your ending cash can never legally drop below this number in the context of the problem.
+━━━━━━━━━━━━━━━━━━━━━━
+🟣 Worked Example (Very Important) Scenario:
+Apex Manufacturing is preparing its cash budget for January.
+Beginning Balances: Cash = $12,000; Accounts Receivable = $20,000; Accounts Payable = $15,000.
+Sales Budget: January sales are $100,000 (20% cash, 80% credit).
+Collection Pattern: 60% of credit sales collected in month of sale, 40% in the following month.
+Purchases Budget: January DM purchases are $40,000.
+Payment Pattern: 70% paid in month of purchase, 30% in the following month.
+Other Disbursements: Direct Labor = $25,000; Manufacturing Overhead = $30,000 (includes $5,000 depreciation); Selling & Admin = $20,000 (includes $2,000 depreciation).
+Financing Policy: Minimum cash balance = $10,000. Borrowing must be in multiples of $1,000. Interest is 12% annually (1% monthly), paid upon repayment of principal.
+Required: Calculate the January Cash Collections, Cash Disbursements, Preliminary Cash Balance, Borrowing/Repayment, and Ending Cash Balance.
+Step-by-Step Solution
+Step 1: Calculate Cash Collections
+Beginning AR collected: $20,000
+January Cash Sales (20% ×100,000): $20,000
+January Credit Sales collected in Jan (60% X $80,000): $48,000
+Total Collections: $20,000 + $20,000 + $48,000 = $88,000
+Step 2: Calculate Cash Disbursements
+Beginning AP paid: $15,000
+January Purchases paid in Jan (70% ×$40,000): $28,000
+Direct Labor: $25,000
+Manufacturing Overhead (Cash portion: $30,000 - $5,000 Depr): $25,000
+Selling & Admin (Cash portion: $20,000 - $2,000 Depr): $18,000
+Total Disbursements: $15,000 + $28,000 + $25,000 + $25,000 + $18,000 = $111,000
+Step 3: Calculate Preliminary Cash Balance
+Beginning Cash: $12,000
++ Total Collections: $88,000
+- Total Disbursements: ($111,000)
+Preliminary Cash Balance: ($11,000) (Note: Negative cash means a severe shortfall before financing)
+Step 4: Determine Financing Needs
+Minimum Required Cash: $10,000
+Preliminary Cash: ($11,000)
+Shortfall: $10,000 - (-$11,000) = $21,000
+Borrowing Required: $21,000 (Already a multiple of $1,000)
+Interest: $0 (No prior debt, and interest is paid upon repayment)
+Step 5: Calculate Ending Cash Balance
+Preliminary Cash: ($11,000)
++ Borrowing: $21,000
+Ending Cash Balance: $10,000 (Matches the minimum requirement exactly)
+✅ Key Takeaway: The cash budget reveals a severe liquidity crisis (Preliminary Cash of -$11,000) that the income statement would hide. By identifying this, management can arrange a $21,000 line of credit in advance to maintain the $10,000 safety buffer.
+━━━━━━━━━━━━━━━━━━━━━━
+🔴 Common Mistakes
+❌ Mistake
+✅ Correction
+Why It Happens
+Including depreciation in cash disbursements
+Depreciation is a non-cash allocation; exclude it from MOH and S&A.
+Confusing accrual-based operating budgets with cash-based liquidity.
+Forgetting Beginning AR or AP in Month 1
+Month 1 collections must include Beg AR; disbursements must include Beg AP.
+Focusing only on the current period's budgeted transactions.
+Borrowing the exact shortfall without rounding
+If shortfall is $4,200 and increments are $1,000, borrow $5,000.
+Failing to read the financing policy constraints carefully.
+Paying interest monthly while debt is outstanding
+Unless specified, interest is usually paid only when principal is repaid.
+Misapplying standard accrual interest expense to cash flow timing.
+Using Sales Dollars instead of Collections
+Revenue ≠Cash. Must apply the collection percentage and lag.
+Rushing the calculation and pulling directly from the Sales Budget.
+━━━━━━━━━━━━━━━━━━━━━━
+🟠 Exam Strategy & Tips
+CMA cash budget questions are highly computational and sequential. An error in Step 1 (Collections) will cascade through to the Ending Cash Balance.
+If you see this phrasing, think this:
+Exam Phrasing
+What It's Really Asking
+Your Answer
+"MOH budget is $X, including $Y depreciation"
+Cash disbursement for MOH
+Subtract $Y from $X.
+"Borrowing in multiples of $1,000"
+Financing constraint
+Calculate exact need, then round UP to nearest $1,000.
+"Minimum cash balance of $X"
+The floor for Ending Cash
+Target Ending Cash = $X. Borrowing = $X - Preliminary Cash.
+"All sales are on account, Net 30"
+Collection pattern
+100% collected in the following month.
+"Interest is 12% per annum, paid quarterly"
+Interest cash outflow timing
+Calculate interest, but only deduct cash in the quarter it is paid.
+Computation Shortcuts:
+Total Collections = Beg AR + (Total Sales ×Cash %) + (Total Sales ×Credit % ×Current Collection %)
+Total Disbursements = Beg AP + (Purchases ×Current Payment %) + DL + (MOH - Depr) + (S&A - Depr)
+Borrowing = Minimum Cash - Preliminary Cash (Round UP)
+Elimination Strategy: • If an answer includes depreciation in disbursements, eliminate. • If an answer omits Beginning AR from Month 1 collections, eliminate. • If an answer calculates interest on the new borrowing before it has been outstanding for a month (unless specified), eliminate.
+Time Management: • Set up a 4-column table (Month 1, Month 2, Month 3, Quarter Total) on your scratch paper immediately. • Calculate Collections and Disbursements for all months before moving to the Financing section.
+Most Students Fail Because They:
+Leave depreciation in the MOH/S&A disbursement calculations.
+Miscalculate the lagged collections/payments (e.g., applying the 40% collection rate to the current month instead of the prior month).
+Fail to round UP borrowing amounts to the required increments.
+Deduct interest payments in the same month the debt is borrowed, rather than when it is repaid.
+━━━━━━━━━━━━━━━━━━━━━━
+🧠 Memory Aids & Shortcuts
+The Non-Cash Rule: "Depreciation and Amortization are accounting fiction; they don't write checks."
+The Lag Rule: "Collect the past (Beg AR), pay the past (Beg AP)."
+The Floor Rule: "Ending Cash ≥Minimum Cash. If Preliminary < Minimum, Borrow."
+The Rounding Rule: "Borrowing increments mean rounding UP to the nearest block."
+Managerial Shortcut:
+Cash Budget ≠Statement of Cash Flows (Cash Budget is forward-looking/internal; SCF is historical/external).
+Negative Preliminary Cash = Operational cash burn.
+Positive Preliminary Cash = Operational cash generation.
+━━━━━━━━━━━━━━━━━━━━━━
+🟢 Quick Check (Self-Test)
+Q1 (Conceptual): When preparing the cash disbursements schedule, how should depreciation expense included in the manufacturing overhead budget be treated?
+A) Added to the cash disbursements.
+B) Deducted from the manufacturing overhead budget.
+C) Ignored, as it is a non-cash expense.
+D) Capitalized as an investing outflow.
+✅ Answer: B Explanation: Depreciation is a non-cash allocation of past capital expenditures. It reduces net income but does not consume current cash. Therefore, it must be subtracted from the total MOH budget to arrive at the actual cash disbursement for overhead.
+Q2 (Computational): A company has beginning accounts receivable of 30,000. Budgeted sales for the month are $100,000, of which 20% are cash sales and 80% are credit sales. The company collects 50% of credit sales in the month of sale and 50% in the following month. What are the total cash collections for the month?
+A) $70,000
+B) $80,000
+C) $90,000
+D) $100,000
+✅ Answer: C Explanation: Collections = Beg AR ($30,000) + Cash Sales ($100,000 X 20% = 20,000) + Current Credit Collections ($100,000 ×50% = $40,000). Total = $30,000 + $20,000 + $40,000 = $90,000.
+Q3 (Managerial Interpretation): A company's cash budget shows a negative preliminary cash balance of ($15,000) in March, but a positive preliminary balance of $40,000 in April. The minimum cash balance is $10,000, and borrowing must be in $5,000 increments. What is the optimal financing strategy?
+A) Borrow $25,000 in March and repay it in April.
+B) Borrow $25,000 in March, keep it in April to build a larger buffer.
+C) Arrange a revolving line of credit to cover the March shortfall, repay in April.
+D) Delay March payroll to April to avoid borrowing.
+✅ Answer: C Explanation: A temporary, one-month shortfall is best handled by a revolving line of credit or short-term note. Borrowing $25,000 (to cover the $15k shortfall + $10k minimum) and repaying it in April minimizes interest costs. Delaying payroll (D) is unethical and damages morale.
+Q4 (Scenario/Application): During the preparation of the cash budget, the CFO realizes that the company's preliminary cash balance will consistently fall below the minimum required balance in Q2, despite strong projected Q2 sales on the budgeted income statement. What is the most likely operational cause?
+A) High depreciation expense in Q2.
+B) A significant buildup of inventory and accounts receivable to support Q2 sales.
+C) An increase in the corporate tax rate.
+D) A decrease in the selling price per unit.
+✅ Answer: B Explanation: Strong sales on the income statement do not guarantee cash inflows if the company must spend heavily upfront to build inventory (cash outflow) and extends generous credit terms to customers (tying up cash in AR). This working capital drain causes cash shortages despite high accrual profitability.
+Q5 (Mini-Essay/TBS Style): Apex Corp. is experiencing rapid sales growth, but its cash budget shows a deteriorating cash position, requiring increasing short-term borrowing each month. The bank has threatened to call the line of credit if the borrowing exceeds $500,000. As the CMA, what specific changes to the operating budgets or policies would you recommend to improve the cash budget without necessarily increasing sales volume?
+✅ Model Answer: To improve the cash budget without altering sales volume, I would recommend optimizing working capital and disbursement timing:
+Accelerate Collections: Tighten credit policies, offer early payment discounts (e.g., 2/10 Net 30), or implement factoring to reduce Days Sales Outstanding (DSO) and accelerate cash inflows.
+Delay Disbursements: Negotiate longer payment terms with suppliers (e.g., moving from Net 30 to Net 45) to increase Days Payable Outstanding (DPO), effectively using supplier financing.
+Optimize Inventory: Implement Just-In-Time (JIT) or reduce safety stock levels to free up cash trapped in raw materials and finished goods.
+Lease vs. Buy: Instead of large capital expenditures (which hit the cash budget immediately), consider operating leases to spread cash outflows over time. Conclusion: These actions improve the Cash Conversion Cycle (CCC), reducing the reliance on external short-term debt and keeping the company within its banking covenants.
+━━━━━━━━━━━━━━━━━━━━━━
+🟣 Scenario-Based Application Scenario:
+TechGrow Inc. is preparing its master budget for the upcoming year. The Sales Budget projects a massive 50% spike in Q4 due to a holiday product launch. To support this, the Production Budget requires heavy raw material purchases in Q3. The S&A budget includes a $200,000 marketing campaign paid in Q3. The preliminary cash budget shows a severe cash deficit of ($400,000) in Q3, but a surplus of $800,000 in Q4. The CFO wants to cancel the Q3 marketing campaign to avoid borrowing.
+Managerial Analysis & Decision Impact:
+The Root Cause: The Q3 deficit is a classic "cash crunch" caused by the timing mismatch between cash outflows (inventory buildup, marketing) and cash inflows (Q4 holiday sales). It is a strategic investment, not an operational failure.
+Evaluating the CFO's Proposal: Canceling the Q3 marketing campaign would solve the cash deficit but would likely sabotage the Q4 sales spike, destroying long-term shareholder value. This is a myopic, short-term decision.
+Strategic Recommendation: The CMA should advise against canceling the campaign. Instead, the CMA should recommend:
+Securing a dedicated $400,000 short-term line of credit or bridge loan in Q3.
+Negotiating extended payment terms with Q3 raw material suppliers to push cash outflows into Q4 (when the cash surplus exists).
+Using the Q4 cash surplus to immediately repay the Q3 borrowing and interest. This approach preserves the strategic growth initiative while managing the liquidity risk through targeted financing.
+━━━━━━━━━━━━━━━━━━━━━━
+🟢 Final Summary Table
+Concept
+Key Point
+Formula / Logic
+Exam Trap
+Cash Collections
+Inflows from sales and AR.
+Beg AR + Cash Sales + (Credit ×Collection %)
+Forgetting Beg AR; applying collection % to total sales instead of credit sales.
+Cash Disbursements
+Outflows for ops and CapEx.
+Beg AP + (Purchases ×Payment %) + DL + MOH/S&A (ex Depr)
+Including depreciation/amortization; forgetting Beg AP.
+Preliminary Cash
+Cash available before financing.
+Beg Cash + Collections - Disbursements
+Confusing Preliminary Cash with Ending Cash.
+Financing
+Borrowing to meet minimum cash.
+Borrowing = Minimum Cash - Preliminary Cash (Round UP)
+Failing to round up to required increments; paying interest prematurely.
+Ending Cash
+Final balance sheet figure.
+Preliminary Cash + Borrowing - Repayment - Interest
+Ending cash falling below the minimum required balance.

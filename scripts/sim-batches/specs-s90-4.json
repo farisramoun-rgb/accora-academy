@@ -1,0 +1,190 @@
+[
+  {
+    "topicId": "cmv0a2ejo005w13ikjl9697xg",
+    "conceptIndex": 0,
+    "spec": {
+      "kind": "formula",
+      "title": "Two Drivers, Two Fixes: Rate vs Efficiency",
+      "caption": "Pay (rate) and time (efficiency) fail for different reasons — isolate them before prescribing.",
+      "insight": "Rate variances point to labor markets, contracts, and hiring (HR + supervisors; renegotiate, re-staff). Efficiency variances point to skills, training, equipment, and process design (production manager). A combined overrun needs both diagnoses — the corrections are fundamentally different.",
+      "params": [
+        { "name": "actual_rate", "label": "Actual Hourly Wage", "min": 5, "max": 100, "step": 0.25, "default": 22, "unit": "$/hr" },
+        { "name": "standard_rate", "label": "Standard Hourly Wage", "min": 5, "max": 100, "step": 0.25, "default": 20, "unit": "$/hr" },
+        { "name": "actual_hours", "label": "Actual Hours Worked", "min": 100, "max": 100000, "step": 100, "default": 11000, "unit": "hours" },
+        { "name": "std_hours_allowed", "label": "Standard Hours Allowed (for Output)", "min": 100, "max": 100000, "step": 100, "default": 10000, "unit": "hours" }
+      ],
+      "outputs": [
+        { "name": "rate_component", "label": "Rate Component (+ = Unfavorable)", "formula": "(actual_rate - standard_rate) * actual_hours", "precision": 0, "emphasis": true },
+        { "name": "efficiency_component", "label": "Efficiency Component (+ = Unfavorable)", "formula": "(actual_hours - std_hours_allowed) * standard_rate", "precision": 0, "emphasis": true },
+        { "name": "total_variance", "label": "Total Labor Variance (+ = U)", "formula": "(actual_rate - standard_rate) * actual_hours + (actual_hours - std_hours_allowed) * standard_rate", "precision": 0 }
+      ],
+      "scenarios": [
+        { "label": "Market pressure", "description": "Wages $2 over standard, hours on target: the whole $22k is a rate problem.", "changes": [{ "name": "actual_rate", "value": 22 }, { "name": "actual_hours", "value": 10000 }] },
+        { "label": "Skill deficiency", "description": "Rate on standard, 1,000 excess hours: pure efficiency failure.", "changes": [{ "name": "actual_rate", "value": 20 }, { "name": "actual_hours", "value": 11000 }] },
+        { "label": "Both drivers failing", "description": "Pay up AND hours up: $42k total, two different owners, two different fixes.", "changes": [{ "name": "actual_rate", "value": 22 }, { "name": "actual_hours", "value": 11000 }] }
+      ],
+      "chart": { "sweep": "actual_hours", "series": ["rate_component", "efficiency_component"], "xAxisLabel": "Actual Hours Worked", "yAxisLabel": "Variance ($, + = U)", "samples": 40 }
+    }
+  },
+  {
+    "topicId": "cmv0a2ejo005w13ikjl9697xg",
+    "conceptIndex": 1,
+    "spec": {
+      "kind": "formula",
+      "title": "DLRV = (Actual Rate - Standard Rate) x Actual Hours",
+      "caption": "Favorable means paid less than standard; unfavorable means the premium came from somewhere.",
+      "insight": "HR and production supervisors share responsibility (hiring, wage deals, shift/overtime authorization). U causes: wage inflation, overtime premiums (base rate still flows here; premium to overhead), senior staff on junior tasks, new union contracts, temp premiums. F today (cheap inexperienced hires) often becomes U efficiency tomorrow.",
+      "params": [
+        { "name": "actual_rate", "label": "Actual Hourly Rate", "min": 5, "max": 100, "step": 0.25, "default": 23, "unit": "$/hr" },
+        { "name": "standard_rate", "label": "Standard Hourly Rate", "min": 5, "max": 100, "step": 0.25, "default": 20, "unit": "$/hr" },
+        { "name": "actual_hours", "label": "Actual Hours Worked", "min": 100, "max": 100000, "step": 100, "default": 11000, "unit": "hours" }
+      ],
+      "outputs": [
+        { "name": "dlrv", "label": "DLRV (+ = U, - = F)", "formula": "(actual_rate - standard_rate) * actual_hours", "precision": 0, "emphasis": true },
+        { "name": "actual_paid", "label": "Actual Wages Paid", "formula": "actual_rate * actual_hours", "precision": 0 }
+      ],
+      "scenarios": [
+        { "label": "Wage inflation", "description": "$23 actual vs $20 standard on 11,000 hours: $33k unfavorable.", "changes": [{ "name": "actual_rate", "value": 23 }, { "name": "standard_rate", "value": 20 }] },
+        { "label": "Overtime-heavy month", "description": "More hours at a blended premium rate: variance scales with hours.", "changes": [{ "name": "actual_rate", "value": 21.5 }, { "name": "actual_hours", "value": 13000 }] },
+        { "label": "Cheaper hires", "description": "$18 actual: $22k favorable now — watch for tomorrow's efficiency variance.", "changes": [{ "name": "actual_rate", "value": 18 }] }
+      ],
+      "chart": { "sweep": "actual_rate", "series": ["dlrv"], "xAxisLabel": "Actual Hourly Rate ($/hr)", "yAxisLabel": "DLRV ($, + = U)", "samples": 40 }
+    }
+  },
+  {
+    "topicId": "cmv0a2ejo005w13ikjl9697xg",
+    "conceptIndex": 2,
+    "spec": {
+      "kind": "formula",
+      "title": "DLEV = (Actual Hours - Standard Allowed) x Standard Rate",
+      "caption": "Time consumed versus time the standard allowed for the output actually achieved.",
+      "insight": "The production manager owns this variance: scheduling, maintenance, layout, QC, training. U causes include untrained workers, breakdowns, poor materials (linking to material quantity variance), changeovers, fatigue, and standards set at ideal rather than normal levels.",
+      "params": [
+        { "name": "actual_hours", "label": "Actual Hours Worked", "min": 100, "max": 100000, "step": 100, "default": 11500, "unit": "hours" },
+        { "name": "std_hours_allowed", "label": "Standard Hours Allowed (Actual Output)", "min": 100, "max": 100000, "step": 100, "default": 10000, "unit": "hours" },
+        { "name": "standard_rate", "label": "Standard Hourly Rate", "min": 5, "max": 100, "step": 0.25, "default": 20, "unit": "$/hr" }
+      ],
+      "outputs": [
+        { "name": "dlev", "label": "DLEV (+ = U, - = F)", "formula": "(actual_hours - std_hours_allowed) * standard_rate", "precision": 0, "emphasis": true },
+        { "name": "excess_hours", "label": "Excess Hours", "formula": "actual_hours - std_hours_allowed", "precision": 0 }
+      ],
+      "scenarios": [
+        { "label": "New-temporary drag", "description": "1,500 excess hours at $20: $30k unfavorable efficiency.", "changes": [{ "name": "actual_hours", "value": 11500 }, { "name": "std_hours_allowed", "value": 10000 }] },
+        { "label": "Breakdown week", "description": "Paid idle time during repairs pushes excess to 2,000 hours.", "changes": [{ "name": "actual_hours", "value": 12000 }] },
+        { "label": "Unrealistically tight standard", "description": "Standard set at ideal 9,000: even a good 10,000-hour crew looks $20k unfavorable.", "changes": [{ "name": "actual_hours", "value": 10000 }, { "name": "std_hours_allowed", "value": 9000 }] }
+      ],
+      "chart": { "sweep": "actual_hours", "series": ["dlev"], "xAxisLabel": "Actual Hours Worked", "yAxisLabel": "DLEV ($, + = U)", "samples": 40 }
+    }
+  },
+  {
+    "topicId": "cmv0a2ejo005w13ikjl9697xg",
+    "conceptIndex": 3,
+    "spec": {
+      "kind": "formula",
+      "title": "Decomposition: The Favorable Total That Hides Trouble",
+      "caption": "$15k favorable rate minus $10k unfavorable efficiency nets $5k F — and masks a productivity and quality problem.",
+      "insight": "Total = DLRV + DLEV = (Actual Rate x Actual Hours) - (Standard Rate x Standard Allowed). Never judge the total alone: cheap slow workers buy a favorable rate variance with unfavorable efficiency, scrap, and defects downstream.",
+      "params": [
+        { "name": "actual_rate", "label": "Actual Hourly Rate", "min": 5, "max": 100, "step": 0.25, "default": 18, "unit": "$/hr" },
+        { "name": "standard_rate", "label": "Standard Hourly Rate", "min": 5, "max": 100, "step": 0.25, "default": 20, "unit": "$/hr" },
+        { "name": "actual_hours", "label": "Actual Hours Worked", "min": 100, "max": 100000, "step": 100, "default": 7500, "unit": "hours" },
+        { "name": "std_hours_allowed", "label": "Standard Hours Allowed", "min": 100, "max": 100000, "step": 100, "default": 7000, "unit": "hours" }
+      ],
+      "outputs": [
+        { "name": "dlrv", "label": "DLRV (+ = U, - = F)", "formula": "(actual_rate - standard_rate) * actual_hours", "precision": 0, "emphasis": true },
+        { "name": "dlev", "label": "DLEV (+ = U, - = F)", "formula": "(actual_hours - std_hours_allowed) * standard_rate", "precision": 0, "emphasis": true },
+        { "name": "total_variance", "label": "Total Labor Variance (+ = U)", "formula": "(actual_rate - standard_rate) * actual_hours + (actual_hours - std_hours_allowed) * standard_rate", "precision": 0 }
+      ],
+      "scenarios": [
+        { "label": "Textbook masked case", "description": "$18 vs $20 on 7,500 hours, 500 excess hours: -$15k rate, +$10k efficiency, -$5k net F.", "changes": [{ "name": "actual_rate", "value": 18 }, { "name": "actual_hours", "value": 7500 }, { "name": "std_hours_allowed", "value": 7000 }] },
+        { "label": "Clean period", "description": "Slightly cheaper and faster than standard: both components favorable.", "changes": [{ "name": "actual_rate", "value": 19 }, { "name": "actual_hours", "value": 6800 }] },
+        { "label": "Both drivers failing", "description": "Premium wages AND excess hours: variances stack to $36k unfavorable.", "changes": [{ "name": "actual_rate", "value": 22 }, { "name": "actual_hours", "value": 8000 }] }
+      ],
+      "chart": { "sweep": "actual_rate", "series": ["dlrv", "total_variance"], "xAxisLabel": "Actual Hourly Rate ($/hr)", "yAxisLabel": "Variance ($, + = U)", "samples": 40 }
+    }
+  },
+  {
+    "topicId": "cmv0a2ejo005w13ikjl9697xg",
+    "conceptIndex": 4,
+    "spec": {
+      "kind": "formula",
+      "title": "One Hiring Choice, Three Variances",
+      "caption": "Cheap junior crews: favorable rate, unfavorable efficiency — and overhead efficiency follows DLH in lockstep.",
+      "insight": "Cross-functional linkages: junior-for-senior substitution improves DLRV but worsens DLEV and material quantity variance (scrap/rework from inexperience or fatigue). Excess overtime premiums hit overhead spending. When DLH is the allocation base, unfavorable DLEV automatically creates unfavorable variable overhead efficiency.",
+      "params": [
+        { "name": "senior_share_pct", "label": "Actual Senior Share of Hours", "min": 0, "max": 100, "step": 5, "default": 40, "unit": "%", "description": "Standard mix is 60% senior." },
+        { "name": "senior_rate", "label": "Senior Hourly Rate", "min": 5, "max": 150, "step": 0.5, "default": 28, "unit": "$/hr" },
+        { "name": "junior_rate", "label": "Junior Hourly Rate", "min": 5, "max": 150, "step": 0.5, "default": 15, "unit": "$/hr" },
+        { "name": "std_blended_rate", "label": "Standard Blended Rate", "min": 5, "max": 150, "step": 0.1, "default": 22.8, "unit": "$/hr", "description": "60% senior / 40% junior standard mix." },
+        { "name": "std_hours", "label": "Standard Hours Allowed", "min": 100, "max": 100000, "step": 100, "default": 7000, "unit": "hours" },
+        { "name": "slowdown_pct", "label": "Inexperience Slowdown", "min": -20, "max": 100, "step": 1, "default": 12, "unit": "%", "description": "Extra hours from skill mix (negative = faster)." }
+      ],
+      "outputs": [
+        { "name": "dlrv", "label": "DLRV (+ = U)", "formula": "((senior_share_pct / 100 * senior_rate + (1 - senior_share_pct / 100) * junior_rate) - std_blended_rate) * std_hours * (1 + slowdown_pct / 100)", "precision": 0, "emphasis": true },
+        { "name": "dlev", "label": "DLEV (+ = U)", "formula": "std_hours * slowdown_pct / 100 * std_blended_rate", "precision": 0, "emphasis": true },
+        { "name": "oh_efficiency_var", "label": "Variable OH Efficiency (+ = U)", "formula": "std_hours * slowdown_pct / 100 * 8", "precision": 0, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Cheap-crew trap", "description": "40% senior (vs 60% std) with 12% slowdown: rate wins, efficiency and overhead efficiency lose.", "changes": [{ "name": "senior_share_pct", "value": 40 }, { "name": "slowdown_pct", "value": 12 }] },
+        { "label": "Premium crew", "description": "80% senior, 5% faster: unfavorable rate bought back with efficiency gains.", "changes": [{ "name": "senior_share_pct", "value": 80 }, { "name": "slowdown_pct", "value": -5 }] },
+        { "label": "Standard mix, on pace", "description": "Mix and pace both at standard: variances vanish.", "changes": [{ "name": "senior_share_pct", "value": 60 }, { "name": "slowdown_pct", "value": 0 }] }
+      ],
+      "chart": { "sweep": "senior_share_pct", "series": ["dlrv", "dlev"], "xAxisLabel": "Actual Senior Share (%)", "yAxisLabel": "Variance ($, + = U)", "samples": 21 }
+    }
+  },
+  {
+    "topicId": "cmv0a2ejo005w13ikjl9697xg",
+    "conceptIndex": 5,
+    "spec": {
+      "kind": "formula",
+      "title": "DLEV = Mix Variance + Yield Variance",
+      "caption": "Wrong proportions (mix) vs wrong total hours (yield) — two sub-causes inside the efficiency variance.",
+      "insight": "Mix variance prices the substitution: junior-heavy crews look favorable ($19.5k in the example) purely because juniors cost less. Yield variance is pure productivity at the standard mix. The exam primarily tests DLRV/DLEV and tests mix/yield conceptually as DLEV sub-components.",
+      "params": [
+        { "name": "senior_rate", "label": "Senior Hourly Rate", "min": 5, "max": 150, "step": 0.5, "default": 28, "unit": "$/hr" },
+        { "name": "junior_rate", "label": "Junior Hourly Rate", "min": 5, "max": 150, "step": 0.5, "default": 15, "unit": "$/hr" },
+        { "name": "std_senior_share_pct", "label": "Standard Senior Share", "min": 0, "max": 100, "step": 5, "default": 60, "unit": "%" },
+        { "name": "actual_senior_share_pct", "label": "Actual Senior Share", "min": 0, "max": 100, "step": 5, "default": 40, "unit": "%" },
+        { "name": "actual_total_hours", "label": "Actual Total Hours", "min": 100, "max": 100000, "step": 100, "default": 7500, "unit": "hours" },
+        { "name": "std_allowed_hours", "label": "Standard Hours Allowed", "min": 100, "max": 100000, "step": 100, "default": 7000, "unit": "hours" }
+      ],
+      "outputs": [
+        { "name": "mix_variance", "label": "Labor Mix Variance (+ = U)", "formula": "actual_total_hours * (actual_senior_share_pct - std_senior_share_pct) / 100 * (senior_rate - junior_rate)", "precision": 0, "emphasis": true },
+        { "name": "yield_variance", "label": "Labor Yield Variance (+ = U)", "formula": "(actual_total_hours - std_allowed_hours) * (std_senior_share_pct / 100 * senior_rate + (1 - std_senior_share_pct / 100) * junior_rate)", "precision": 0, "emphasis": true },
+        { "name": "dlev_total", "label": "DLEV (= Mix + Yield)", "formula": "mix_variance + yield_variance", "precision": 0 }
+      ],
+      "scenarios": [
+        { "label": "Junior-heavy crew", "description": "40% senior vs 60% standard: mix saves $19.5k, yield wastes $11.4k, net $8.1k favorable.", "changes": [{ "name": "actual_senior_share_pct", "value": 40 }] },
+        { "label": "Standard mix held", "description": "Mix variance zero; the yield overrun stands alone at $11.4k U.", "changes": [{ "name": "actual_senior_share_pct", "value": 60 }] },
+        { "label": "Senior-heavy crew", "description": "80% senior overshoots: mix costs $19.5k extra before yield.", "changes": [{ "name": "actual_senior_share_pct", "value": 80 }] }
+      ],
+      "chart": { "sweep": "actual_senior_share_pct", "series": ["mix_variance", "dlev_total"], "xAxisLabel": "Actual Senior Share (%)", "yAxisLabel": "Variance ($, + = U)", "samples": 21 }
+    }
+  },
+  {
+    "topicId": "cmv0a2ejo005w13ikjl9697xg",
+    "conceptIndex": 6,
+    "spec": {
+      "kind": "formula",
+      "title": "From Variances to Decisions: Train, Automate, or Reprice",
+      "caption": "Persistent variances fund the case: training payback, automation ROI, or a standard-card/price reset.",
+      "insight": "Persistent unfavorable DLEV justifies training (recovered through efficiency gains over 12–18 months). Rising DLRV (wage inflation) plus bad DLEV strengthens the automation business case. Persistent rate pressure means updating the standard cost card or passing costs to prices — and never blame supervisors for HR-driven rate variances.",
+      "params": [
+        { "name": "annual_dlev_cost", "label": "Annual Cost of Unfavorable DLEV", "min": 10000, "max": 5000000, "step": 5000, "default": 250000, "unit": "$/yr" },
+        { "name": "training_cost", "label": "Training Program Cost (One-Time)", "min": 1000, "max": 1000000, "step": 1000, "default": 150000, "unit": "$" },
+        { "name": "automation_cost", "label": "Automation Investment", "min": 10000, "max": 20000000, "step": 10000, "default": 800000, "unit": "$" },
+        { "name": "annual_auto_savings", "label": "Annual Labor Savings from Automation", "min": 10000, "max": 5000000, "step": 10000, "default": 300000, "unit": "$/yr" }
+      ],
+      "outputs": [
+        { "name": "training_payback_months", "label": "Training Payback (months, if DLEV Fixed)", "formula": "training_cost / max(1, annual_dlev_cost) * 12", "precision": 1, "emphasis": true },
+        { "name": "automation_payback_years", "label": "Automation Simple Payback (years)", "formula": "automation_cost / max(1, annual_auto_savings)", "precision": 2, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Base case", "description": "$250k/yr of inefficiency pays back a $150k program in ~7 months; automation in ~2.7 years.", "changes": [{ "name": "annual_dlev_cost", "value": 250000 }, { "name": "training_cost", "value": 150000 }] },
+        { "label": "Small inefficiency", "description": "At $80k/yr of DLEV, the same program takes 22.5 months — hard to justify.", "changes": [{ "name": "annual_dlev_cost", "value": 80000 }] },
+        { "label": "Compelling automation", "description": "$500k/yr savings cuts payback to 1.6 years — wage inflation strengthens the case.", "changes": [{ "name": "annual_auto_savings", "value": 500000 }] }
+      ],
+      "chart": { "sweep": "annual_dlev_cost", "series": ["training_payback_months"], "xAxisLabel": "Annual DLEV Cost ($)", "yAxisLabel": "Training Payback (months)", "samples": 40 }
+    }
+  }
+]

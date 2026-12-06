@@ -1,0 +1,135 @@
+[
+  {
+    "topicId": "cmv0a2ukg009y13ikxlobfi2n",
+    "conceptIndex": 2,
+    "spec": {
+      "kind": "formula",
+      "title": "TOC's Three Numbers: Throughput, Inventory, Operating Expense",
+      "caption": "Throughput $300k − OpEx $250k = $50k profit on $800k of inventory (6.25%) — no allocation games.",
+      "insight": "Throughput = rate the system generates money through sales (Revenue − Direct Materials). Inventory = all money invested in things intended to sell (RM + WIP + FG). Operating Expense = all money spent turning inventory into throughput (labor, overhead, rent, salaries). Three buckets stop managers gaming traditional metrics.",
+      "params": [
+        { "name": "sales_revenue", "label": "Sales Revenue", "min": 10000, "max": 100000000, "step": 5000, "default": 500000, "unit": "$" },
+        { "name": "direct_materials", "label": "Direct Material Cost of Sales", "min": 0, "max": 100000000, "step": 5000, "default": 200000, "unit": "$" },
+        { "name": "inventory_investment", "label": "Inventory Investment (RM+WIP+FG)", "min": 10000, "max": 100000000, "step": 10000, "default": 800000, "unit": "$" },
+        { "name": "operating_expense", "label": "Operating Expense", "min": 0, "max": 100000000, "step": 5000, "default": 250000, "unit": "$" }
+      ],
+      "outputs": [
+        { "name": "throughput", "label": "Throughput (Sales − Materials)", "formula": "sales_revenue - direct_materials", "precision": 0, "emphasis": true },
+        { "name": "net_profit_toc", "label": "Net Profit (Throughput − OpEx)", "formula": "sales_revenue - direct_materials - operating_expense", "precision": 0, "emphasis": true },
+        { "name": "toc_roi_pct", "label": "TOC ROI (Profit / Inventory)", "formula": "(sales_revenue - direct_materials - operating_expense) / max(1, inventory_investment) * 100", "precision": 2 }
+      ],
+      "scenarios": [
+        { "label": "Base period", "description": "$500k sales, $200k materials: $300k throughput, $50k profit, 6.25% TOC ROI.", "changes": [{ "name": "sales_revenue", "value": 500000 }, { "name": "direct_materials", "value": 200000 }] },
+        { "label": "Material-heavy losses", "description": "Materials $350k: throughput $150k can't cover OpEx — -$100k net.", "changes": [{ "name": "direct_materials", "value": 350000 }] },
+        { "label": "Lean inventory", "description": "Same profit on $200k inventory: TOC ROI jumps to 25%.", "changes": [{ "name": "inventory_investment", "value": 200000 }] }
+      ],
+      "chart": { "sweep": "sales_revenue", "series": ["throughput"], "xAxisLabel": "Sales Revenue ($)", "yAxisLabel": "Throughput ($)", "samples": 40 }
+    }
+  },
+  {
+    "topicId": "cmv0a2ukg009y13ikxlobfi2n",
+    "conceptIndex": 3,
+    "spec": {
+      "kind": "formula",
+      "title": "Price the Bottleneck Hour, Not the Unit Margin",
+      "caption": "A wins: $120/bottleneck-hour beats B's $90 even though B has the higher unit gross margin ($75 > $60).",
+      "insight": "Prioritize products by throughput per unit of bottleneck time, not traditional gross margin per unit. Approve capex only at the constraint. Stop judging non-bottleneck managers on utilization/efficiency — their job is feeding the bottleneck.",
+      "params": [
+        { "name": "cm_per_bn_hr_a", "label": "Throughput per Bottleneck-Hour — A", "min": 1, "max": 10000, "step": 1, "default": 120, "unit": "$/hr" },
+        { "name": "cm_per_bn_hr_b", "label": "Throughput per Bottleneck-Hour — B", "min": 1, "max": 10000, "step": 1, "default": 90, "unit": "$/hr" },
+        { "name": "gm_per_unit_a", "label": "Traditional GM/unit — A (Info)", "min": 0, "max": 10000, "step": 1, "default": 60, "unit": "$" },
+        { "name": "gm_per_unit_b", "label": "Traditional GM/unit — B (Info)", "min": 0, "max": 10000, "step": 1, "default": 75, "unit": "$" },
+        { "name": "bottleneck_hours", "label": "Bottleneck Hours Available", "min": 10, "max": 10000, "step": 10, "default": 100, "unit": "hours" }
+      ],
+      "outputs": [
+        { "name": "total_throughput_a", "label": "Total Throughput — All A", "formula": "cm_per_bn_hr_a * bottleneck_hours", "precision": 0, "emphasis": true },
+        { "name": "total_throughput_b", "label": "Total Throughput — All B", "formula": "cm_per_bn_hr_b * bottleneck_hours", "precision": 0 },
+        { "name": "throughput_advantage_a", "label": "A Advantage over B", "formula": "(cm_per_bn_hr_a - cm_per_bn_hr_b) * bottleneck_hours", "precision": 0, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "A wins per hour", "description": "100 hours: A yields $12k vs B $9k despite B's higher unit margin.", "changes": [{ "name": "cm_per_bn_hr_a", "value": 120 }, { "name": "cm_per_bn_hr_b", "value": 90 }] },
+        { "label": "B wins per hour", "description": "B at $150/hr flips the mix decision entirely.", "changes": [{ "name": "cm_per_bn_hr_b", "value": 150 }] },
+        { "label": "Scarce bottleneck", "description": "Only 20 hours: advantage shrinks to $600 — mix choice matters less.", "changes": [{ "name": "bottleneck_hours", "value": 20 }] }
+      ],
+      "chart": { "sweep": "bottleneck_hours", "series": ["total_throughput_a", "total_throughput_b"], "xAxisLabel": "Bottleneck Hours", "yAxisLabel": "Throughput ($)", "samples": 40 }
+    }
+  },
+  {
+    "topicId": "cmv0a2ukg009y13ikxlobfi2n",
+    "conceptIndex": 4,
+    "spec": {
+      "kind": "scenario",
+      "title": "The Cost-World Trap: Rewarded Busyness, Trapped Cash",
+      "caption": "100% utilization bonuses trap $480k/yr in unsold inventory — throughput gain: exactly $0.",
+      "insight": "The cost-world mindset rewards keeping every machine at 100%, piling unsold inventory that drains cash. TOC's corrective: keep the BOTTLENECK busy, subordinate everything else, and let non-bottlenecks idle rather than manufacture WIP nobody can sell.",
+      "params": [
+        { "name": "excess_production_units_month", "label": "Excess Units Produced /month", "min": 0, "max": 100000, "step": 100, "default": 5000, "unit": "units" },
+        { "name": "carrying_cost_per_unit", "label": "Carrying Cost per Excess Unit /month", "min": 0.5, "max": 1000, "step": 0.5, "default": 8, "unit": "$" }
+      ],
+      "outputs": [
+        { "name": "monthly_cash_trapped", "label": "Cash Trapped per Month", "formula": "excess_production_units_month * carrying_cost_per_unit", "precision": 0, "emphasis": true },
+        { "name": "annual_cash_trapped", "label": "Cash Trapped per Year", "formula": "monthly_cash_trapped * 12", "precision": 0, "emphasis": true },
+        { "name": "throughput_gain", "label": "Throughput Gain (Non-Bottleneck Speed)", "formula": "excess_production_units_month * 0", "precision": 0 }
+      ],
+      "scenarios": [
+        { "label": "100%-utilization bonuses", "description": "5,000 excess units/month at $8: $480k/yr trapped, zero throughput gained.", "changes": [{ "name": "excess_production_units_month", "value": 5000 }] },
+        { "label": "Subordinated plant", "description": "Production matched to the drum: nothing trapped.", "changes": [{ "name": "excess_production_units_month", "value": 0 }] },
+        { "label": "Mild overproduction", "description": "1,000 excess units: $96k/yr quietly bleeding into storage.", "changes": [{ "name": "excess_production_units_month", "value": 1000 }] }
+      ],
+      "chart": { "sweep": "excess_production_units_month", "series": ["monthly_cash_trapped"], "xAxisLabel": "Excess Units /month", "yAxisLabel": "Cash Trapped /month ($)", "samples": 40 }
+    }
+  },
+  {
+    "topicId": "cmv0a2ukg009y13ikxlobfi2n",
+    "conceptIndex": 5,
+    "spec": {
+      "kind": "scenario",
+      "title": "TOC vs Lean: Buffers Live at the Constraint Only",
+      "caption": "50 units at the constraint = 5 protected hours; buffers elsewhere are pure waste by both philosophies.",
+      "insight": "Constraint & bottleneck analysis (8.4) supplies the math (throughput contribution specifically — the locking approach). Lean (9.3) targets waste elimination everywhere — but TOC consciously differs: small buffers ONLY at the constraint protect the drum. Throughput accounting (8.4) is TOC's reporting engine.",
+      "params": [
+        { "name": "toc_buffer_units", "label": "Buffer AT the Constraint", "min": 0, "max": 10000, "step": 5, "default": 50, "unit": "units" },
+        { "name": "buffer_elsewhere_units", "label": "Buffer Elsewhere in Plant", "min": 0, "max": 10000, "step": 5, "default": 0, "unit": "units" },
+        { "name": "bottleneck_rate_per_hour", "label": "Bottleneck Rate", "min": 1, "max": 1000, "step": 1, "default": 10, "unit": "units/hr" }
+      ],
+      "outputs": [
+        { "name": "constraint_protection_hours", "label": "Constraint Protection (hours)", "formula": "toc_buffer_units / max(1, bottleneck_rate_per_hour)", "precision": 1, "emphasis": true },
+        { "name": "total_buffer_units", "label": "Total Buffer Investment (units)", "formula": "toc_buffer_units + buffer_elsewhere_units", "precision": 0 },
+        { "name": "lean_purity_pct", "label": "Lean Purity (Buffer-Free Share)", "formula": "(1 - buffer_elsewhere_units / max(1, toc_buffer_units + buffer_elsewhere_units)) * 100", "precision": 1, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "TOC plant", "description": "50 at the constraint, 0 elsewhere: 5 protected hours, 100% lean purity.", "changes": [{ "name": "toc_buffer_units", "value": 50 }, { "name": "buffer_elsewhere_units", "value": 0 }] },
+        { "label": "Pure JIT plant", "description": "Zero buffers anywhere: purity 100% but the first hiccup starves the drum.", "changes": [{ "name": "toc_buffer_units", "value": 0 }] },
+        { "label": "Buffer everywhere", "description": "300 units scattered off-constraint: purity collapses to ~14%.", "changes": [{ "name": "toc_buffer_units", "value": 50 }, { "name": "buffer_elsewhere_units", "value": 300 }] }
+      ],
+      "chart": { "sweep": "toc_buffer_units", "series": ["constraint_protection_hours"], "xAxisLabel": "Buffer at Constraint (units)", "yAxisLabel": "Protection (hours)", "samples": 40 }
+    }
+  },
+  {
+    "topicId": "cmv0a2ukg009y13ikxlobfi2n",
+    "conceptIndex": 6,
+    "spec": {
+      "kind": "formula",
+      "title": "Furniture Factory: Second Booth Moves the Bottleneck",
+      "caption": "1 booth: 50/day. 2 booths: 100/day — and now woodworking (100/day) shares the constraint.",
+      "insight": "Identify painting (50/day). Exploit: run through lunch, defer minor maintenance. Subordinate: woodworking cuts only 50/day though capable of 100. Elevate: second booth -> 100/day. Repeat: woodworking is now the bottleneck. Manage the system, not the parts — keep the bottleneck busy.",
+      "params": [
+        { "name": "paint_per_booth_day", "label": "Painting Capacity per Booth", "min": 5, "max": 100000, "step": 1, "default": 50, "unit": "tables/day" },
+        { "name": "booths", "label": "Painting Booths", "min": 1, "max": 10, "step": 1, "default": 1, "unit": "booths" },
+        { "name": "wood_capacity_day", "label": "Woodworking Capacity", "min": 5, "max": 100000, "step": 1, "default": 100, "unit": "tables/day" },
+        { "name": "demand_day", "label": "Market Demand", "min": 5, "max": 100000, "step": 1, "default": 120, "unit": "tables/day" }
+      ],
+      "outputs": [
+        { "name": "painting_capacity", "label": "Painting Capacity (per day)", "formula": "paint_per_booth_day * booths", "precision": 0 },
+        { "name": "factory_throughput", "label": "Factory Throughput (tables/day)", "formula": "min(painting_capacity, wood_capacity_day, demand_day)", "precision": 0, "emphasis": true },
+        { "name": "excess_wood_output", "label": "Excess Woodworking Output (WIP pile)", "formula": "max(0, wood_capacity_day - factory_throughput)", "precision": 0, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "One booth (identify/exploit)", "description": "Paint 50 vs wood 100 vs demand 120: throughput 50, woodworking idles subordinately.", "changes": [{ "name": "booths", "value": 1 }] },
+        { "label": "Second booth (elevate)", "description": "Paint 100 meets woodworking 100: throughput 100/day — cycle repeats.", "changes": [{ "name": "booths", "value": 2 }] },
+        { "label": "Demand surge", "description": "3 booths (150 paint) vs wood 100 vs demand 200: woodworking now binds at 100.", "changes": [{ "name": "booths", "value": 3 }, { "name": "demand_day", "value": 200 }] }
+      ],
+      "chart": { "sweep": "booths", "series": ["factory_throughput", "painting_capacity"], "xAxisLabel": "Painting Booths", "yAxisLabel": "Tables/day", "samples": 10 }
+    }
+  }
+]

@@ -1,0 +1,84 @@
+[
+  {
+    "topicId": "cmw9m3lk200kqxj9nlumt6lii",
+    "conceptIndex": 2,
+    "spec": {
+      "kind": "formula",
+      "title": "Total Cost of Ownership: Intro Prices Escalate",
+      "caption": "A teaser supplier price compounds — judge the contract over its life, not its honeymoon year.",
+      "insight": "Low introductory prices that escalate annually can overtake in-house cost within the contract. Add expected disruption cost (bankruptcy, price hikes, quality slips): outsourcing dependency is a real exposure. Negotiate lock-ins and compare lifetime TCO, not year-1 price.",
+      "params": [
+        { "name": "initial_price", "label": "Initial Supplier Price /unit", "min": 1, "max": 500, "step": 1, "default": 40, "unit": "$" },
+        { "name": "escalation_pct", "label": "Annual Price Escalation", "min": 1, "max": 30, "step": 0.5, "default": 12, "unit": "%/yr" },
+        { "name": "years", "label": "Contract Horizon", "min": 1, "max": 15, "step": 1, "default": 5, "unit": "years" },
+        { "name": "disruption_cost", "label": "Cost if Supplier Fails", "min": 0, "max": 5000000, "step": 10000, "default": 500000, "unit": "$" },
+        { "name": "failure_prob_pct", "label": "Annual Failure Probability", "min": 0, "max": 90, "step": 1, "default": 5, "unit": "%" }
+      ],
+      "outputs": [
+        { "name": "year_n_price", "label": "Supplier Price in Final Year", "formula": "initial_price * pow(1 + escalation_pct / 100, years - 1)", "precision": 1, "emphasis": true },
+        { "name": "total_cost_horizon", "label": "Total Price Paid Over Horizon (per unit-yr sum)", "formula": "initial_price * (pow(1 + escalation_pct / 100, years) - 1) / (escalation_pct / 100)", "precision": 0, "emphasis": true },
+        { "name": "expected_disruption_cost", "label": "Expected Annual Disruption Cost", "formula": "failure_prob_pct / 100 * disruption_cost", "precision": 0 }
+      ],
+      "scenarios": [
+        { "label": "Intro-price trap", "description": "$40 escalating 12%/yr reaches ~$63 by year 5; lifetime spend ~$254 vs $200 flat.", "changes": [{ "name": "initial_price", "value": 40 }, { "name": "escalation_pct", "value": 12 }] },
+        { "label": "Locked-in contract", "description": "1% escalation cap: lifetime cost stays near $204.", "changes": [{ "name": "escalation_pct", "value": 1 }] },
+        { "label": "Fragile supplier", "description": "20% annual failure odds on a $500k disruption: $100k/yr expected cost.", "changes": [{ "name": "failure_prob_pct", "value": 20 }] }
+      ],
+      "chart": { "sweep": "escalation_pct", "series": ["total_cost_horizon"], "xAxisLabel": "Annual Escalation (%)", "yAxisLabel": "Total Paid Over Horizon ($)", "samples": 29 }
+    }
+  },
+  {
+    "topicId": "cmw9m3lk200kqxj9nlumt6lii",
+    "conceptIndex": 3,
+    "spec": {
+      "kind": "formula",
+      "title": "Why CMA Tests This: The Wrong-Choice Invoice",
+      "caption": "Including allocated overhead flips the answer — and the flip has a price tag.",
+      "insight": "The most common relevant-cost application on the exam tests four skills: filtering sunk/allocated/unavoidable costs, spotting opportunity costs, reading idle-vs-full capacity, and integrating qualitative factors. Compare $52-sheet vs $50 supplier naively and you pay $15/unit for the mistake.",
+      "params": [
+        { "name": "true_relevant_make", "label": "True Relevant Cost to Make /unit", "min": 1, "max": 500, "step": 0.5, "default": 35, "unit": "$" },
+        { "name": "supplier_price", "label": "Supplier Delivered Price /unit", "min": 1, "max": 500, "step": 0.5, "default": 50, "unit": "$" },
+        { "name": "allocated_included", "label": "Allocated Overhead in 'Total' /unit", "min": 0, "max": 500, "step": 0.5, "default": 17, "unit": "$" },
+        { "name": "units", "label": "Annual Units", "min": 100, "max": 1000000, "step": 100, "default": 10000, "unit": "units" }
+      ],
+      "outputs": [
+        { "name": "naive_total_make", "label": "Naive 'Total Cost' (With Allocation)", "formula": "true_relevant_make + allocated_included", "precision": 1 },
+        { "name": "loss_if_wrong_choice", "label": "Loss from Buying When Making Wins", "formula": "max(0, supplier_price - true_relevant_make) * units", "precision": 0, "emphasis": true },
+        { "name": "saving_per_unit", "label": "Saving per Unit by Making", "formula": "supplier_price - true_relevant_make", "precision": 1, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Textbook trap", "description": "$52 sheet vs $50 supplier: naive buy loses $15/unit × 10,000 = $150k.", "changes": [{ "name": "true_relevant_make", "value": 35 }, { "name": "supplier_price", "value": 50 }, { "name": "allocated_included", "value": 17 }] },
+        { "label": "Supplier truly cheaper", "description": "At $30 delivered, buying is correct and the loss is zero.", "changes": [{ "name": "supplier_price", "value": 30 }] },
+        { "label": "Bigger allocation illusion", "description": "$60 allocated makes make look terrible ($95) — the true loss is unchanged.", "changes": [{ "name": "allocated_included", "value": 60 }] }
+      ],
+      "chart": { "sweep": "supplier_price", "series": ["loss_if_wrong_choice"], "xAxisLabel": "Supplier Price ($)", "yAxisLabel": "Loss if Buying Wrongly ($)", "samples": 40 }
+    }
+  },
+  {
+    "topicId": "cmw9m3lk200kqxj9nlumt6lii",
+    "conceptIndex": 4,
+    "spec": {
+      "kind": "scenario",
+      "title": "Capacity Decides: Opportunity Cost of Making",
+      "caption": "Idle plant makes in-house nearly free at the margin; full plant charges full alternative contribution.",
+      "insight": "Relevant costing (5.1) two-part test, marginal/contribution logic (5.2), special orders (5.6), product-mix opportunity costs (5.4), sell-or-process sunk logic parallels (5.7), and customer profitability effects (5.8) all meet here. Utilization converts alternative contribution into the true cost of using your own capacity.",
+      "params": [
+        { "name": "relevant_make_unit", "label": "Relevant Make Cost /unit (excl. Opportunity)", "min": 1, "max": 500, "step": 0.5, "default": 35, "unit": "$" },
+        { "name": "alt_contribution_unit", "label": "Alternative Product Contribution /unit", "min": 0, "max": 500, "step": 0.5, "default": 30, "unit": "$" },
+        { "name": "utilization_pct", "label": "Capacity Utilization", "min": 0, "max": 100, "step": 5, "default": 95, "unit": "%" },
+        { "name": "capacity_units", "label": "Capacity Units at Stake", "min": 100, "max": 1000000, "step": 100, "default": 1000, "unit": "units" }
+      ],
+      "outputs": [
+        { "name": "opportunity_cost_unit", "label": "Opportunity Cost /unit (Illustrative Scale)", "formula": "alt_contribution_unit * utilization_pct / 100", "precision": 1 },
+        { "name": "effective_make_unit", "label": "Effective Make Cost /unit", "formula": "relevant_make_unit + alt_contribution_unit * utilization_pct / 100", "precision": 1, "emphasis": true },
+        { "name": "total_opportunity_cost", "label": "Total Opportunity Cost", "formula": "alt_contribution_unit * utilization_pct / 100 * capacity_units", "precision": 0, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Full capacity", "description": "95% utilized: each in-house unit displaces ~$28.50 of alternative contribution — effective cost $63.50.", "changes": [{ "name": "utilization_pct", "value": 95 }] },
+        { "label": "Idle plant", "description": "10% utilized: opportunity cost nearly vanishes; making costs ~$38.", "changes": [{ "name": "utilization_pct", "value": 10 }] },
+        { "label": "Half utilization", "description": "At 50% the effective make cost sits at the $50 supplier price — a coin flip on qualitative factors.", "changes": [{ "name": "utilization_pct", "value": 50 }] }
+      ],
+      "chart": { "sweep": "utilization_pct", "series": ["effective_make_unit"], "xAxisLabel": "Capacity Utilization (%)", "yAxisLabel": "Effective Make Cost ($/unit)", "samples": 21 }
+    }
+  }
+]

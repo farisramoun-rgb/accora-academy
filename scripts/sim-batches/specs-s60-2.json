@@ -1,0 +1,119 @@
+[
+  {
+    "topicId": "cmv0a2bpb005613ikmblt5ybq",
+    "conceptIndex": 2,
+    "spec": {
+      "kind": "formula",
+      "title": "Activity-Based Adjustments: The Mechanics of Flexing",
+      "caption": "Flex revenues and variable costs by multiplying actual units by the budgeted price or variable cost per unit. Fixed costs do not flex: the flexible budget fixed cost equals the static budget fixed cost within the relevant range, whether actual output is 10,000 or 15,000 units.",
+      "insight": "Revenues and variable costs are activity-driven and scale with actual units, while fixed costs stay exactly at the static budget amount. Adjusting fixed costs for volume is the classic exam trap.",
+      "params": [
+        { "name": "actual_units", "label": "Actual Units", "min": 0, "max": 50000, "step": 1000, "default": 12000, "unit": "units" },
+        { "name": "budgeted_price", "label": "Budgeted Selling Price", "min": 1, "max": 500, "step": 1, "default": 40, "unit": "$/unit" },
+        { "name": "budgeted_var_cost", "label": "Budgeted Variable Cost", "min": 0, "max": 400, "step": 1, "default": 25, "unit": "$/unit" },
+        { "name": "fixed_costs", "label": "Budgeted Fixed Costs", "min": 0, "max": 1000000, "step": 5000, "default": 100000, "unit": "$" }
+      ],
+      "outputs": [
+        { "name": "flexible_revenue", "label": "Flexible Budget Revenue ($)", "formula": "actual_units * budgeted_price", "precision": 0, "emphasis": true },
+        { "name": "flexible_var_cost", "label": "Flexible Budget Variable Cost ($)", "formula": "actual_units * budgeted_var_cost", "precision": 0, "emphasis": true },
+        { "name": "flexible_profit", "label": "Flexible Budget Profit ($)", "formula": "flexible_revenue - flexible_var_cost - fixed_costs", "precision": 0, "emphasis": true }
+      ],
+      "chart": { "sweep": "actual_units", "series": ["flexible_revenue", "flexible_var_cost", "flexible_profit"], "xAxisLabel": "Actual Units", "yAxisLabel": "Amount ($)", "samples": 24 }
+    }
+  },
+  {
+    "topicId": "cmv0a2bpb005613ikmblt5ybq",
+    "conceptIndex": 3,
+    "spec": {
+      "kind": "formula",
+      "title": "The Apples-to-Apples Rule for Flexible Budgets",
+      "caption": "Both costs use the same actual quantity. Only the price differs: actual cost uses the actual price paid, the flexible budget uses the budgeted/standard price. Raise the actual price and only the actual-cost line moves.",
+      "insight": "A flexible budget always uses budgeted/standard prices and costs with actual units, never actual prices. Comparing Actual Qty x Actual Price with Actual Qty x Standard Price isolates the price effect on an apples-to-apples basis.",
+      "params": [
+        { "name": "actual_qty", "label": "Actual Quantity", "min": 100, "max": 100000, "step": 100, "default": 12000, "unit": "units" },
+        { "name": "actual_price", "label": "Actual Price Paid", "min": 1, "max": 200, "step": 0.5, "default": 22, "unit": "$/unit" },
+        { "name": "standard_price", "label": "Budgeted/Standard Price", "min": 1, "max": 200, "step": 0.5, "default": 20, "unit": "$/unit" }
+      ],
+      "outputs": [
+        { "name": "actual_cost", "label": "Actual Cost ($)", "formula": "actual_qty * actual_price", "precision": 0, "emphasis": true },
+        { "name": "flexible_budget_cost", "label": "Flexible Budget Cost ($)", "formula": "actual_qty * standard_price", "precision": 0, "emphasis": true },
+        { "name": "price_variance_cost", "label": "Price Variance: Actual - Flexible ($)", "formula": "actual_cost - flexible_budget_cost", "precision": 0 }
+      ],
+      "chart": { "sweep": "actual_price", "series": ["actual_cost", "flexible_budget_cost"], "xAxisLabel": "Actual Price Paid ($/unit)", "yAxisLabel": "Cost ($)", "samples": 24 }
+    }
+  },
+  {
+    "topicId": "cmv0a2bpb005613ikmblt5ybq",
+    "conceptIndex": 4,
+    "spec": {
+      "kind": "formula",
+      "title": "The Relevant Range and Step-Fixed Costs",
+      "caption": "Within the relevant range the flexible fixed cost stays at the base amount. Each time actual units pass another step width above the range maximum, one step cost is added, as with a second factory or a second shift supervisor.",
+      "insight": "Fixed costs do not flex only within the relevant range. If activity exceeds the range maximum, fixed costs become step-fixed and the flexible budget must include the new, higher step.",
+      "params": [
+        { "name": "actual_units", "label": "Actual Units", "min": 1000, "max": 40000, "step": 500, "default": 15500, "unit": "units" },
+        { "name": "relevant_range_max", "label": "Relevant Range Maximum", "min": 5000, "max": 30000, "step": 500, "default": 10000, "unit": "units" },
+        { "name": "step_width_units", "label": "Units per Additional Step", "min": 1000, "max": 10000, "step": 500, "default": 5000, "unit": "units" },
+        { "name": "base_fixed_costs", "label": "Fixed Costs Within Range", "min": 10000, "max": 500000, "step": 5000, "default": 100000, "unit": "$" },
+        { "name": "step_cost", "label": "Cost per Additional Step", "min": 5000, "max": 200000, "step": 5000, "default": 40000, "unit": "$" }
+      ],
+      "outputs": [
+        { "name": "extra_steps", "label": "Additional Steps Triggered", "formula": "min(4, max(0, floor((actual_units - relevant_range_max) / step_width_units)))", "precision": 0, "emphasis": true },
+        { "name": "flexible_fixed_costs", "label": "Flexible Budget Fixed Costs ($)", "formula": "base_fixed_costs + extra_steps * step_cost", "precision": 0, "emphasis": true },
+        { "name": "excess_units", "label": "Units Beyond Range Maximum", "formula": "max(0, actual_units - relevant_range_max)", "precision": 0 }
+      ],
+      "chart": { "sweep": "actual_units", "series": ["flexible_fixed_costs"], "xAxisLabel": "Actual Units", "yAxisLabel": "Flexible Fixed Costs ($)", "samples": 32 }
+    }
+  },
+  {
+    "topicId": "cmv0a2bpb005613ikmblt5ybq",
+    "conceptIndex": 5,
+    "spec": {
+      "kind": "formula",
+      "title": "The Variance Bridge: Static, Flexible, Actual",
+      "caption": "Profit variances, excluding fixed costs which are the same in each budget within the range. Flexible Budget Variance is Actual - Flexible; Sales Volume Variance is Flexible - Static; together they sum to the Static Budget Variance, Actual - Static.",
+      "insight": "The bridge separates volume from efficiency: the Sales Volume Variance (versus static) belongs to sales/executive management, while the Flexible Budget Variance belongs to production and purchasing. The total static variance alone conflates the two and is useless for fair evaluation.",
+      "params": [
+        { "name": "planned_units", "label": "Static Budget Units", "min": 1000, "max": 50000, "step": 1000, "default": 10000, "unit": "units" },
+        { "name": "actual_units", "label": "Actual Units", "min": 1000, "max": 50000, "step": 1000, "default": 12000, "unit": "units" },
+        { "name": "budgeted_price", "label": "Budgeted Selling Price", "min": 1, "max": 500, "step": 1, "default": 40, "unit": "$/unit" },
+        { "name": "budgeted_var_cost", "label": "Budgeted Variable Cost", "min": 0, "max": 400, "step": 1, "default": 25, "unit": "$/unit" },
+        { "name": "actual_price", "label": "Actual Selling Price", "min": 1, "max": 500, "step": 1, "default": 42, "unit": "$/unit" },
+        { "name": "actual_var_cost", "label": "Actual Variable Cost", "min": 0, "max": 400, "step": 1, "default": 26, "unit": "$/unit" }
+      ],
+      "outputs": [
+        { "name": "flexible_budget_variance", "label": "Flexible Budget Variance: Actual - Flexible ($)", "formula": "actual_units * (actual_price - actual_var_cost) - actual_units * (budgeted_price - budgeted_var_cost)", "precision": 0, "emphasis": true },
+        { "name": "sales_volume_variance", "label": "Sales Volume Variance: Flexible - Static ($)", "formula": "(actual_units - planned_units) * (budgeted_price - budgeted_var_cost)", "precision": 0, "emphasis": true },
+        { "name": "static_budget_variance", "label": "Static Variance: Actual - Static ($)", "formula": "actual_units * (actual_price - actual_var_cost) - planned_units * (budgeted_price - budgeted_var_cost)", "precision": 0 }
+      ],
+      "chart": { "sweep": "actual_units", "series": ["flexible_budget_variance", "sales_volume_variance", "static_budget_variance"], "xAxisLabel": "Actual Units", "yAxisLabel": "Profit Variance ($)", "samples": 24 }
+    }
+  },
+  {
+    "topicId": "cmv0a2bpb005613ikmblt5ybq",
+    "conceptIndex": 6,
+    "spec": {
+      "kind": "scenario",
+      "title": "Flexible Budgets and Managerial Behaviour",
+      "caption": "Demand is what customers want; units produced/sold is what the manager chooses. Under static-budget evaluation a manager may restrict output to the plan to avoid unfavourable variances, forfeiting contribution on unmet demand.",
+      "insight": "Evaluating managers on a static budget encourages dysfunctional restriction of production even when demand is high. Flexible budgets create goal congruence, let the Sales Volume Variance signal forecasting or marketing problems to executives, and let operations focus purely on efficiency.",
+      "params": [
+        { "name": "planned_units", "label": "Planned Units", "min": 1000, "max": 50000, "step": 1000, "default": 10000, "unit": "units" },
+        { "name": "demand_units", "label": "Customer Demand", "min": 1000, "max": 50000, "step": 1000, "default": 14000, "unit": "units" },
+        { "name": "units_produced_sold", "label": "Units Produced/Sold", "min": 1000, "max": 50000, "step": 1000, "default": 10000, "unit": "units" },
+        { "name": "contribution_per_unit", "label": "Contribution per Unit", "min": 1, "max": 200, "step": 1, "default": 30, "unit": "$/unit" }
+      ],
+      "outputs": [
+        { "name": "volume_variance_contribution", "label": "Sales Volume Variance - Contribution ($)", "formula": "(units_produced_sold - planned_units) * contribution_per_unit", "precision": 0, "emphasis": true },
+        { "name": "lost_sales_contribution", "label": "Lost Contribution on Unmet Demand ($)", "formula": "max(0, demand_units - units_produced_sold) * contribution_per_unit", "precision": 0, "emphasis": true },
+        { "name": "unmet_demand_units", "label": "Unmet Demand (units)", "formula": "max(0, demand_units - units_produced_sold)", "precision": 0 }
+      ],
+      "scenarios": [
+        { "label": "Static evaluation: manager restricts output", "description": "Demand is 14,000 but the manager produces only the 10,000 planned to avoid unfavourable cost variances, forfeiting contribution on 4,000 units.", "changes": [{ "name": "demand_units", "value": 14000 }, { "name": "units_produced_sold", "value": 10000 }] },
+        { "label": "Flexible evaluation: produce to demand", "description": "Judged against a budget flexed to actual volume, the manager produces the full 14,000 demanded. The volume variance is favourable and nothing is lost.", "changes": [{ "name": "demand_units", "value": 14000 }, { "name": "units_produced_sold", "value": 14000 }] },
+        { "label": "Demand falls short: strategic feedback", "description": "Demand drops to 8,000 and output follows it down. The large unfavourable volume variance points executives to forecasting, marketing, or competitive positioning, not operational cost-cutting.", "changes": [{ "name": "demand_units", "value": 8000 }, { "name": "units_produced_sold", "value": 8000 }] }
+      ],
+      "chart": { "sweep": "units_produced_sold", "series": ["volume_variance_contribution", "lost_sales_contribution"], "xAxisLabel": "Units Produced/Sold", "yAxisLabel": "Contribution ($)", "samples": 24 }
+    }
+  }
+]

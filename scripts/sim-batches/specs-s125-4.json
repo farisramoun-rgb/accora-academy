@@ -1,0 +1,115 @@
+[
+  {
+    "topicId": "cmv0a2gmo006g13ikztobpvib",
+    "conceptIndex": 0,
+    "spec": {
+      "kind": "scenario",
+      "title": "Hierarchy of Responsibility Centers",
+      "caption": "Move from a cost center to an investment center by widening the manager's authority over costs, revenues and invested capital — and see the breadth of accountability grow.",
+      "insight": "Cost centers control costs, revenue centers control revenue, profit centers control both, and investment centers also control capital. As authority widens down the hierarchy, performance metrics grow more complex: variances, then segment margin, then ROI/RI/EVA.",
+      "params": [
+        { "name": "cost_authority", "label": "Authority over Costs (0-100)", "min": 0, "max": 100, "step": 5, "default": 80 },
+        { "name": "revenue_authority", "label": "Authority over Revenues (0-100)", "min": 0, "max": 100, "step": 5, "default": 0 },
+        { "name": "investment_authority", "label": "Authority over Investment (0-100)", "min": 0, "max": 100, "step": 5, "default": 0 }
+      ],
+      "outputs": [
+        { "name": "scope_index", "label": "Scope of Control Index (0-300)", "formula": "cost_authority + revenue_authority + investment_authority", "precision": 0, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Cost center — IT / plant", "description": "Manager controls costs only. Judged on flexible-budget and standard-cost variances: produce a given output at lowest cost without sacrificing quality.", "changes": [{ "name": "cost_authority", "value": 90 }, { "name": "revenue_authority", "value": 0 }, { "name": "investment_authority", "value": 0 }] },
+        { "label": "Revenue center — sales office", "description": "Manager controls revenues only. Judged on sales volume and price variances and market share.", "changes": [{ "name": "cost_authority", "value": 10 }, { "name": "revenue_authority", "value": 90 }, { "name": "investment_authority", "value": 0 }] },
+        { "label": "Profit center — branch / product line", "description": "Manager controls revenues and costs but not invested capital. Judged on segment margin and controllable margin.", "changes": [{ "name": "cost_authority", "value": 85 }, { "name": "revenue_authority", "value": 85 }, { "name": "investment_authority", "value": 0 }] },
+        { "label": "Investment center — regional division", "description": "Manager controls revenues, costs and capital invested. Judged on ROI, residual income and EVA.", "changes": [{ "name": "cost_authority", "value": 90 }, { "name": "revenue_authority", "value": 90 }, { "name": "investment_authority", "value": 90 }] }
+      ],
+      "chart": { "sweep": "investment_authority", "series": ["scope_index"], "xAxisLabel": "Investment Authority", "yAxisLabel": "Scope of Control" }
+    }
+  },
+  {
+    "topicId": "cmv0a2gmo006g13ikztobpvib",
+    "conceptIndex": 1,
+    "spec": {
+      "kind": "formula",
+      "title": "Controllable Margin vs. Allocated Net Income",
+      "caption": "Evaluate the manager on revenue minus variable and controllable fixed costs. As arbitrary common allocations rise, the controllable margin stays put while 'net income' collapses.",
+      "insight": "Controllable (traceable) costs vanish if the segment is eliminated; common costs like HQ rent and the CEO salary persist and are merely allocated. Judging a manager on net income after allocations punishes them for costs they cannot control.",
+      "params": [
+        { "name": "revenue", "label": "Segment Revenue", "min": 10000, "max": 2000000, "step": 10000, "default": 600000, "unit": "$" },
+        { "name": "variable_costs", "label": "Variable Costs", "min": 0, "max": 2000000, "step": 10000, "default": 350000, "unit": "$" },
+        { "name": "controllable_fixed", "label": "Controllable Fixed Costs", "min": 0, "max": 1000000, "step": 10000, "default": 100000, "unit": "$" },
+        { "name": "common_allocated", "label": "Common Costs Allocated", "min": 0, "max": 1000000, "step": 10000, "default": 120000, "unit": "$" }
+      ],
+      "outputs": [
+        { "name": "controllable_margin", "label": "Controllable Margin ($)", "formula": "revenue - variable_costs - controllable_fixed", "precision": 0, "emphasis": true },
+        { "name": "net_after_allocation", "label": "Net Income After Allocation ($)", "formula": "revenue - variable_costs - controllable_fixed - common_allocated", "precision": 0, "emphasis": true }
+      ],
+      "chart": { "sweep": "common_allocated", "series": ["controllable_margin", "net_after_allocation"], "xAxisLabel": "Common Costs Allocated ($)", "yAxisLabel": "$" }
+    }
+  },
+  {
+    "topicId": "cmv0a2gmo006g13ikztobpvib",
+    "conceptIndex": 2,
+    "spec": {
+      "kind": "formula",
+      "title": "Segment Margin: The True Contribution",
+      "caption": "Deduct variable costs and traceable fixed costs from revenue. A positive segment margin means the segment covers common costs; allocated common cost is shown only to be excluded from the keep/drop test.",
+      "insight": "Segment margin = revenue − variable costs − traceable fixed costs. Dropping a segment with positive segment margin reduces total corporate profit, because its common costs do not disappear — they are reallocated to the survivors.",
+      "params": [
+        { "name": "segment_revenue", "label": "Segment Revenue", "min": 10000, "max": 2000000, "step": 10000, "default": 600000, "unit": "$" },
+        { "name": "variable_costs", "label": "Variable Costs", "min": 0, "max": 2000000, "step": 10000, "default": 350000, "unit": "$" },
+        { "name": "traceable_fixed", "label": "Traceable (Controllable) Fixed Costs", "min": 0, "max": 1000000, "step": 10000, "default": 100000, "unit": "$" },
+        { "name": "common_allocated", "label": "Common Costs Allocated (Excluded)", "min": 0, "max": 1000000, "step": 10000, "default": 200000, "unit": "$" }
+      ],
+      "outputs": [
+        { "name": "contribution_margin", "label": "Contribution Margin ($)", "formula": "segment_revenue - variable_costs", "precision": 0 },
+        { "name": "segment_margin", "label": "Segment Margin ($)", "formula": "segment_revenue - variable_costs - traceable_fixed", "precision": 0, "emphasis": true },
+        { "name": "net_after_common", "label": "Net After Common Allocation ($)", "formula": "segment_revenue - variable_costs - traceable_fixed - common_allocated", "precision": 0 }
+      ],
+      "chart": { "sweep": "segment_revenue", "series": ["contribution_margin", "segment_margin", "net_after_common"], "xAxisLabel": "Segment Revenue ($)", "yAxisLabel": "$" }
+    }
+  },
+  {
+    "topicId": "cmv0a2gmo006g13ikztobpvib",
+    "conceptIndex": 3,
+    "spec": {
+      "kind": "formula",
+      "title": "ASC 280 / IFRS 8: The 10% and 75% Segment Tests",
+      "caption": "Under the management approach, set each segment share (segment divided by combined total, %). A segment is reportable if any share reaches 10%, and reportable segments together must cover at least 75% of external revenue.",
+      "insight": "Reportable if revenue, assets, or absolute profit/loss is at least 10% of the combined total (profit/loss uses the greater of combined profit or combined loss as denominator). If reportable segments cover less than 75% of external revenue, add more segments.",
+      "params": [
+        { "name": "revenue_share_pct", "label": "Revenue Share of Combined (%)", "min": 0, "max": 50, "step": 0.5, "default": 12, "unit": "%", "description": "Segment revenue (external + intersegment) divided by combined segment revenue" },
+        { "name": "assets_share_pct", "label": "Assets Share of Combined (%)", "min": 0, "max": 50, "step": 0.5, "default": 10, "unit": "%" },
+        { "name": "profit_share_pct", "label": "Profit/Loss Share (%)", "min": 0, "max": 50, "step": 0.5, "default": 12.5, "unit": "%", "description": "Absolute segment profit/loss divided by the greater of combined profit or combined loss" },
+        { "name": "coverage_pct", "label": "Reportable External Revenue Coverage (%)", "min": 0, "max": 100, "step": 1, "default": 70, "unit": "%", "description": "Reportable segments external revenue divided by consolidated external revenue" }
+      ],
+      "outputs": [
+        { "name": "highest_10pct_test", "label": "Highest 10% Test (%)", "formula": "max(revenue_share_pct, assets_share_pct, profit_share_pct)", "precision": 1, "emphasis": true },
+        { "name": "margin_over_10pct", "label": "Margin over 10% Threshold (pts)", "formula": "max(revenue_share_pct, assets_share_pct, profit_share_pct) - 10", "precision": 1 },
+        { "name": "coverage_75_pct", "label": "External Revenue Coverage (%)", "formula": "coverage_pct", "precision": 1, "emphasis": true }
+      ],
+      "chart": { "sweep": "revenue_share_pct", "series": ["highest_10pct_test"], "xAxisLabel": "Revenue Share (%)", "yAxisLabel": "%" }
+    }
+  },
+  {
+    "topicId": "cmv0a2gmo006g13ikztobpvib",
+    "conceptIndex": 4,
+    "spec": {
+      "kind": "formula",
+      "title": "Keep-or-Drop and the Allocation Incentive Trap",
+      "caption": "Dropping the segment loses its whole segment margin, while common costs simply move elsewhere. Cutting headcount to shrink an allocation saves nothing real — it only reshuffles who bears the common cost.",
+      "insight": "Only traceable costs are relevant to keep-or-drop, so a positive segment margin means keep. Arbitrary allocations (e.g. HR by headcount) can perversely incentivise managers to cut headcount and harm effectiveness just to lower their allocation.",
+      "params": [
+        { "name": "segment_revenue", "label": "Segment Revenue", "min": 10000, "max": 2000000, "step": 10000, "default": 600000, "unit": "$" },
+        { "name": "variable_costs", "label": "Variable Costs", "min": 0, "max": 2000000, "step": 10000, "default": 350000, "unit": "$" },
+        { "name": "traceable_fixed", "label": "Traceable Fixed Costs", "min": 0, "max": 1000000, "step": 10000, "default": 100000, "unit": "$" },
+        { "name": "common_allocated", "label": "Common Costs Allocated", "min": 0, "max": 1000000, "step": 10000, "default": 200000, "unit": "$" },
+        { "name": "headcount_cut_pct", "label": "Headcount Cut to Cut Allocation (%)", "min": 0, "max": 50, "step": 1, "default": 10, "unit": "%" }
+      ],
+      "outputs": [
+        { "name": "segment_margin", "label": "Segment Margin Kept ($)", "formula": "segment_revenue - variable_costs - traceable_fixed", "precision": 0, "emphasis": true },
+        { "name": "profit_change_if_drop", "label": "Profit Change if Dropped ($)", "formula": "variable_costs + traceable_fixed - segment_revenue", "precision": 0, "emphasis": true },
+        { "name": "illusory_allocation_saving", "label": "Illusory Allocation 'Saving' ($)", "formula": "common_allocated * headcount_cut_pct / 100", "precision": 0 }
+      ],
+      "chart": { "sweep": "segment_revenue", "series": ["segment_margin", "profit_change_if_drop"], "xAxisLabel": "Segment Revenue ($)", "yAxisLabel": "$" }
+    }
+  }
+]

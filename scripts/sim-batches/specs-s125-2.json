@@ -1,0 +1,137 @@
+[
+  {
+    "topicId": "cmw9m3isc00k2xj9nrvodktts",
+    "conceptIndex": 3,
+    "spec": {
+      "kind": "formula",
+      "title": "Opportunity Cost: The Best Alternative Forgone",
+      "caption": "Using an unused warehouse or a machine for a new project sacrifices the best rejected use. That forgone rent or contribution is a real, relevant cost even though no cash is paid.",
+      "insight": "Opportunity cost is the benefit forgone by choosing one alternative — the $50,000 warehouse rent foregone or Product A's contribution lost to Product B. It is never recorded, but it is always relevant when a resource is constrained.",
+      "params": [
+        { "name": "project_contribution", "label": "New Project Contribution", "min": 0, "max": 500000, "step": 5000, "default": 120000, "unit": "$" },
+        { "name": "hours_used", "label": "Machine / Space Hours Used", "min": 10, "max": 2000, "step": 10, "default": 500, "unit": "hours" },
+        { "name": "forgone_per_hour", "label": "Contribution Forgone per Hour", "min": 0, "max": 500, "step": 5, "default": 100, "unit": "$/hr", "description": "Rent value or contribution from the best rejected use, per hour" }
+      ],
+      "outputs": [
+        { "name": "opportunity_cost", "label": "Opportunity Cost ($)", "formula": "hours_used * forgone_per_hour", "precision": 0, "emphasis": true },
+        { "name": "net_after_opportunity", "label": "Net After Opportunity Cost ($)", "formula": "project_contribution - hours_used * forgone_per_hour", "precision": 0, "emphasis": true }
+      ],
+      "chart": { "sweep": "forgone_per_hour", "series": ["opportunity_cost", "net_after_opportunity"], "xAxisLabel": "Forgone Contribution per Hour ($)", "yAxisLabel": "$" }
+    }
+  },
+  {
+    "topicId": "cmw9m3isc00k2xj9nrvodktts",
+    "conceptIndex": 4,
+    "spec": {
+      "kind": "formula",
+      "title": "Avoidable vs. Unavoidable in a Drop Decision",
+      "caption": "Shutting a division saves only avoidable direct costs and any salary that truly ends. Allocated headquarters cost continues and must be excluded.",
+      "insight": "Avoidable costs (direct labour and materials, a terminated manager's salary) are relevant; unavoidable allocated HQ costs are not. The manager's salary counts only if it will actually be eliminated, not if the manager is reassigned.",
+      "params": [
+        { "name": "revenue_lost", "label": "Division Revenue Lost if Dropped", "min": 10000, "max": 1000000, "step": 10000, "default": 400000, "unit": "$" },
+        { "name": "avoidable_variable", "label": "Avoidable Variable Costs", "min": 0, "max": 1000000, "step": 10000, "default": 250000, "unit": "$", "description": "Direct labour and materials saved on shutdown" },
+        { "name": "manager_salary_if_ended", "label": "Manager Salary Saved if Ended", "min": 0, "max": 300000, "step": 5000, "default": 80000, "unit": "$", "description": "Set to 0 if the manager is reassigned — then it is unavoidable" },
+        { "name": "unavoidable_allocated", "label": "Unavoidable Allocated HQ Cost", "min": 0, "max": 1000000, "step": 10000, "default": 150000, "unit": "$" }
+      ],
+      "outputs": [
+        { "name": "avoidable_total", "label": "Total Avoidable Cost Saved ($)", "formula": "avoidable_variable + manager_salary_if_ended", "precision": 0, "emphasis": true },
+        { "name": "profit_change_on_drop", "label": "Profit Change on Dropping ($)", "formula": "avoidable_variable + manager_salary_if_ended - revenue_lost", "precision": 0, "emphasis": true },
+        { "name": "irrelevant_unavoidable", "label": "Irrelevant Unavoidable ($)", "formula": "unavoidable_allocated", "precision": 0 }
+      ],
+      "chart": { "sweep": "revenue_lost", "series": ["profit_change_on_drop"], "xAxisLabel": "Revenue Lost ($)", "yAxisLabel": "Profit Change ($)" }
+    }
+  },
+  {
+    "topicId": "cmw9m3isc00k2xj9nrvodktts",
+    "conceptIndex": 5,
+    "spec": {
+      "kind": "scenario",
+      "title": "Qualitative Factors After the Numbers",
+      "caption": "Numbers are only the first step. Score morale, customer, quality and strategic effects (0 = none, 100 = severe) to see decisions the quantitative answer alone would miss.",
+      "insight": "After relevant-cost analysis, management must weigh employee morale, customer and supplier relationships, quality control, strategic positioning and legal obligations — a profitable-on-paper move can still be the wrong decision.",
+      "params": [
+        { "name": "morale_risk", "label": "Employee Morale Risk (0-100)", "min": 0, "max": 100, "step": 5, "default": 50 },
+        { "name": "customer_risk", "label": "Customer Relationship Risk (0-100)", "min": 0, "max": 100, "step": 5, "default": 40 },
+        { "name": "quality_loss", "label": "Quality Control Loss (0-100)", "min": 0, "max": 100, "step": 5, "default": 30 },
+        { "name": "strategic_value", "label": "Strategic Importance Forgone (0-100)", "min": 0, "max": 100, "step": 5, "default": 40 },
+        { "name": "legal_barrier", "label": "Legal / Contract Barrier (0-100)", "min": 0, "max": 100, "step": 5, "default": 10 }
+      ],
+      "outputs": [
+        { "name": "qualitative_risk_index", "label": "Qualitative Risk Index (0-100)", "formula": "morale_risk * 0.25 + customer_risk * 0.25 + quality_loss * 0.2 + strategic_value * 0.2 + legal_barrier * 0.1", "precision": 0, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Shut a division", "description": "Quantitatively attractive, but morale collapses and customers who buy other products are alienated.", "changes": [{ "name": "morale_risk", "value": 90 }, { "name": "customer_risk", "value": 70 }, { "name": "quality_loss", "value": 20 }, { "name": "strategic_value", "value": 50 }, { "name": "legal_barrier", "value": 10 }] },
+        { "label": "Outsource to a cheaper supplier", "description": "Savings on paper, but quality control is lost and a long-term supplier relationship is damaged.", "changes": [{ "name": "morale_risk", "value": 30 }, { "name": "customer_risk", "value": 40 }, { "name": "quality_loss", "value": 85 }, { "name": "strategic_value", "value": 30 }, { "name": "legal_barrier", "value": 20 }] },
+        { "label": "Drop a strategically important product", "description": "Loss-making alone but it anchors market presence and brings customers who buy profitable lines.", "changes": [{ "name": "morale_risk", "value": 20 }, { "name": "customer_risk", "value": 80 }, { "name": "quality_loss", "value": 10 }, { "name": "strategic_value", "value": 95 }, { "name": "legal_barrier", "value": 0 }] },
+        { "label": "Clean quantitative case", "description": "No material morale, customer, quality, strategic or legal side-effects.", "changes": [{ "name": "morale_risk", "value": 10 }, { "name": "customer_risk", "value": 10 }, { "name": "quality_loss", "value": 10 }, { "name": "strategic_value", "value": 10 }, { "name": "legal_barrier", "value": 5 }] }
+      ],
+      "chart": { "sweep": "morale_risk", "series": ["qualitative_risk_index"], "xAxisLabel": "Morale Risk", "yAxisLabel": "Qualitative Risk Index" }
+    }
+  },
+  {
+    "topicId": "cmw9m3isc00k2xj9nrvodktts",
+    "conceptIndex": 6,
+    "spec": {
+      "kind": "formula",
+      "title": "Make-or-Buy: Only Avoidable Costs Count",
+      "caption": "Compare the supplier price per unit with the avoidable in-house cost per unit, plus any value from freeing capacity. Sunk book values and unchanged overhead are excluded.",
+      "insight": "In make-or-buy, keep-or-replace, special orders and segment elimination alike, only avoidable / incremental future costs matter — plus the opportunity value of capacity freed by buying instead of making.",
+      "params": [
+        { "name": "units", "label": "Units per Period", "min": 100, "max": 100000, "step": 100, "default": 10000, "unit": "units" },
+        { "name": "avoidable_make_cost", "label": "Avoidable Make Cost per Unit", "min": 1, "max": 200, "step": 1, "default": 42, "unit": "$" },
+        { "name": "buy_price", "label": "Supplier Price per Unit", "min": 1, "max": 200, "step": 1, "default": 45, "unit": "$" },
+        { "name": "freed_capacity_value", "label": "Value of Freed Capacity", "min": 0, "max": 500000, "step": 5000, "default": 60000, "unit": "$", "description": "Opportunity benefit if buying frees scarce capacity for other work" }
+      ],
+      "outputs": [
+        { "name": "make_relevant_total", "label": "Relevant Make Cost ($)", "formula": "avoidable_make_cost * units", "precision": 0, "emphasis": true },
+        { "name": "buy_total", "label": "Buy Cost ($)", "formula": "buy_price * units", "precision": 0, "emphasis": true },
+        { "name": "advantage_buy", "label": "Advantage of Buying ($)", "formula": "avoidable_make_cost * units - buy_price * units + freed_capacity_value", "precision": 0, "emphasis": true }
+      ],
+      "chart": { "sweep": "units", "series": ["make_relevant_total", "buy_total"], "xAxisLabel": "Units", "yAxisLabel": "Total Cost ($)" }
+    }
+  },
+  {
+    "topicId": "cmw9m3isc00k2xj9nrvodktts",
+    "conceptIndex": 7,
+    "spec": {
+      "kind": "formula",
+      "title": "Why the CMA Tests Relevance Repeatedly",
+      "caption": "Add sunk costs and allocated overhead to a relevant cost and watch the distortion grow — the same error then poisons every later decision topic.",
+      "insight": "Relevant-cost identification is the foundation for marginal analysis, make-or-buy, special orders, product mix and sell-or-process-further. Including sunk costs or allocated overhead causes the most common managerial errors.",
+      "params": [
+        { "name": "relevant_cost", "label": "True Relevant Cost", "min": 10000, "max": 1000000, "step": 10000, "default": 200000, "unit": "$" },
+        { "name": "sunk_included", "label": "Sunk Cost Wrongly Included", "min": 0, "max": 1000000, "step": 10000, "default": 150000, "unit": "$" },
+        { "name": "allocated_included", "label": "Allocated Overhead Wrongly Included", "min": 0, "max": 1000000, "step": 10000, "default": 100000, "unit": "$" }
+      ],
+      "outputs": [
+        { "name": "distorted_cost", "label": "Distorted Cost Used ($)", "formula": "relevant_cost + sunk_included + allocated_included", "precision": 0, "emphasis": true },
+        { "name": "distortion_pct", "label": "Distortion vs Relevant (%)", "formula": "(sunk_included + allocated_included) / relevant_cost * 100", "precision": 1, "emphasis": true }
+      ],
+      "chart": { "sweep": "sunk_included", "series": ["distorted_cost"], "xAxisLabel": "Sunk Included ($)", "yAxisLabel": "Distorted Cost ($)" }
+    }
+  },
+  {
+    "topicId": "cmw9m3isc00k2xj9nrvodktts",
+    "conceptIndex": 8,
+    "spec": {
+      "kind": "scenario",
+      "title": "Where Relevant Costing Connects Next",
+      "caption": "Score your grasp of the building blocks (0-100). Weak relevance foundations drag down readiness for capital budgeting, marginal analysis, make-or-buy, special orders, product mix and joint-cost decisions.",
+      "insight": "Incremental cash flows in capital budgeting, contribution margin in marginal analysis, opportunity cost in product mix and sunk joint costs in sell-or-process-further are all the same relevance logic applied again.",
+      "params": [
+        { "name": "relevance_skill", "label": "Relevant-Cost Skill (0-100)", "min": 0, "max": 100, "step": 5, "default": 70 },
+        { "name": "contribution_skill", "label": "Contribution Margin Skill (0-100)", "min": 0, "max": 100, "step": 5, "default": 65 },
+        { "name": "incremental_skill", "label": "Incremental Cash Flow Skill (0-100)", "min": 0, "max": 100, "step": 5, "default": 60 }
+      ],
+      "outputs": [
+        { "name": "downstream_readiness", "label": "Downstream Readiness Index (0-100)", "formula": "relevance_skill * 0.5 + contribution_skill * 0.25 + incremental_skill * 0.25", "precision": 0, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Relevance gaps", "description": "Sunk and allocated costs keep creeping into analyses; every downstream decision topic is at risk.", "changes": [{ "name": "relevance_skill", "value": 25 }, { "name": "contribution_skill", "value": 50 }, { "name": "incremental_skill", "value": 45 }] },
+        { "label": "Strong foundation", "description": "Relevance, contribution margin and incremental cash flows are solid — make-or-buy, special orders and capital budgeting all build cleanly.", "changes": [{ "name": "relevance_skill", "value": 90 }, { "name": "contribution_skill", "value": 85 }, { "name": "incremental_skill", "value": 85 }] },
+        { "label": "Good mechanics, weak relevance", "description": "Contribution maths is fine but relevance filtering is shaky, so product-mix opportunity costs are missed.", "changes": [{ "name": "relevance_skill", "value": 40 }, { "name": "contribution_skill", "value": 90 }, { "name": "incremental_skill", "value": 80 }] }
+      ],
+      "chart": { "sweep": "relevance_skill", "series": ["downstream_readiness"], "xAxisLabel": "Relevant-Cost Skill", "yAxisLabel": "Readiness Index" }
+    }
+  }
+]

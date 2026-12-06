@@ -1,0 +1,31 @@
+[
+  {
+    "topicId": "cmw9m30vo00fixj9nn95j3x96",
+    "conceptIndex": 4,
+    "spec": {
+      "kind": "scenario",
+      "title": "How Write-Downs Flow Into Ratios and Earnings Quality",
+      "caption": "Inventory and asset carrying values feed the current ratio, asset turnover and ROA. Recognizing a write-down lowers current assets, total assets and income at once; delaying it flatters the reported picture.",
+      "insight": "Delaying inventory write-downs or impairment losses is a classic aggressive tactic that overstates earnings and assets, distorting current ratio, turnover and ROA; the same timing and measurement differences drive IFRS versus U.S. GAAP analysis.",
+      "params": [
+        { "name": "current_assets_before", "label": "Current Assets incl. Inventory", "min": 0, "max": 2000000, "step": 10000, "default": 600000, "unit": "$" },
+        { "name": "total_assets_before", "label": "Total Assets Before Write-Down", "min": 10000, "max": 5000000, "step": 10000, "default": 800000, "unit": "$" },
+        { "name": "current_liabilities", "label": "Current Liabilities", "min": 10000, "max": 2000000, "step": 10000, "default": 200000, "unit": "$" },
+        { "name": "write_down", "label": "Write-Down Amount", "min": 0, "max": 1000000, "step": 10000, "default": 100000, "unit": "$" },
+        { "name": "sales", "label": "Annual Sales", "min": 0, "max": 5000000, "step": 10000, "default": 900000, "unit": "$" },
+        { "name": "income_before", "label": "Income Before Write-Down", "min": 0, "max": 1000000, "step": 10000, "default": 150000, "unit": "$" }
+      ],
+      "outputs": [
+        { "name": "current_ratio_after", "label": "Current Ratio After Write-Down", "formula": "(current_assets_before - write_down) / current_liabilities", "precision": 2, "emphasis": true },
+        { "name": "asset_turnover_after", "label": "Asset Turnover After Write-Down", "formula": "sales / max(1, total_assets_before - write_down)", "precision": 2 },
+        { "name": "income_after", "label": "Net Income After Write-Down", "formula": "income_before - write_down", "precision": 0, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Write-down recognized now", "description": "The $100,000 write-down is taken immediately: current assets and income fall, giving a cleaner earnings picture.", "changes": [{ "name": "write_down", "value": 100000 }] },
+        { "label": "Write-down delayed (aggressive)", "description": "No write-down is booked: current ratio and income stay flattered this period, at the cost of earnings quality.", "changes": [{ "name": "write_down", "value": 0 }] },
+        { "label": "Larger write-down", "description": "A $250,000 write-down hits current assets and income harder, putting more pressure on liquidity ratios.", "changes": [{ "name": "write_down", "value": 250000 }] }
+      ],
+      "chart": { "sweep": "write_down", "series": ["current_ratio_after"], "xAxisLabel": "Write-Down ($)", "yAxisLabel": "Current Ratio (x)" }
+    }
+  }
+]

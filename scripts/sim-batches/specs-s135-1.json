@@ -1,0 +1,120 @@
+[
+  {
+    "topicId": "cmv0a2fvg006813iki6iamz2f",
+    "conceptIndex": 0,
+    "spec": {
+      "kind": "formula",
+      "title": "Sales Variance Decomposition Tree",
+      "caption": "Start from the static-budget operating income variance and split the sales portion into price and volume effects, then into mix/quantity and market size/share.",
+      "insight": "Decomposing the total variance separates pricing, mix, quantity, industry size, and competitive share effects, so each cause can be assigned to the manager who can actually influence it.",
+      "params": [
+        { "name": "budget_price", "label": "Budgeted Price", "min": 10, "max": 500, "step": 5, "default": 100, "unit": "$" },
+        { "name": "actual_price", "label": "Actual Price", "min": 10, "max": 500, "step": 5, "default": 105, "unit": "$" },
+        { "name": "budget_units", "label": "Budgeted Units Sold", "min": 1000, "max": 50000, "step": 500, "default": 10000, "unit": "units" },
+        { "name": "actual_units", "label": "Actual Units Sold", "min": 1000, "max": 50000, "step": 500, "default": 11000, "unit": "units" },
+        { "name": "budget_cm", "label": "Budgeted CM per Unit", "min": 5, "max": 200, "step": 5, "default": 40, "unit": "$" }
+      ],
+      "outputs": [
+        { "name": "price_variance", "label": "Sales Price Variance ($)", "formula": "actual_units * (actual_price - budget_price)", "precision": 0, "emphasis": true },
+        { "name": "volume_variance", "label": "Sales Volume Variance at Budgeted CM ($)", "formula": "budget_cm * (actual_units - budget_units)", "precision": 0, "emphasis": true },
+        { "name": "total_sales_variance", "label": "Total Sales Variance ($)", "formula": "price_variance + volume_variance", "precision": 0, "emphasis": true }
+      ],
+      "chart": { "sweep": "actual_units", "series": ["price_variance", "volume_variance", "total_sales_variance"], "xAxisLabel": "Actual Units Sold", "yAxisLabel": "Variance ($)" }
+    }
+  },
+  {
+    "topicId": "cmv0a2fvg006813iki6iamz2f",
+    "conceptIndex": 1,
+    "spec": {
+      "kind": "formula",
+      "title": "Sales Price Variance",
+      "caption": "Actual units times the difference between actual and budgeted price isolates the pricing effect on operating income.",
+      "insight": "A favorable price variance should trigger a demand-elasticity check: if higher prices came with lower volume, customers may be rejecting the price. An unfavorable variance triggers a review of discounts, competitor price wars, and markdowns.",
+      "params": [
+        { "name": "budget_price", "label": "Budgeted Price", "min": 10, "max": 500, "step": 5, "default": 100, "unit": "$" },
+        { "name": "actual_price", "label": "Actual Price", "min": 10, "max": 500, "step": 5, "default": 90, "unit": "$" },
+        { "name": "actual_units", "label": "Actual Units Sold", "min": 1000, "max": 50000, "step": 500, "default": 12000, "unit": "units" }
+      ],
+      "outputs": [
+        { "name": "price_diff", "label": "Actual minus Budgeted Price ($)", "formula": "actual_price - budget_price", "precision": 0 },
+        { "name": "price_variance", "label": "Sales Price Variance ($)", "formula": "actual_units * (actual_price - budget_price)", "precision": 0, "emphasis": true },
+        { "name": "actual_revenue", "label": "Actual Revenue ($)", "formula": "actual_units * actual_price", "precision": 0 }
+      ],
+      "chart": { "sweep": "actual_price", "series": ["price_variance"], "xAxisLabel": "Actual Price ($)", "yAxisLabel": "Price Variance ($)" }
+    }
+  },
+  {
+    "topicId": "cmv0a2fvg006813iki6iamz2f",
+    "conceptIndex": 2,
+    "spec": {
+      "kind": "formula",
+      "title": "Sales Volume, Mix, and Quantity Variances",
+      "caption": "Using budgeted CM only, split the volume variance for a high-margin and a low-margin product into a mix effect (blend) and a quantity effect (total units).",
+      "insight": "An unfavorable mix variance is the most dangerous: reps may be pushing low-margin easy sellers for bonuses instead of high-margin strategic products. An unfavorable quantity variance means the overall pie shrank and calls for a marketing and macro review.",
+      "params": [
+        { "name": "budget_units", "label": "Budgeted Total Units", "min": 1000, "max": 50000, "step": 500, "default": 10000, "unit": "units" },
+        { "name": "actual_units", "label": "Actual Total Units", "min": 1000, "max": 50000, "step": 500, "default": 11000, "unit": "units" },
+        { "name": "budget_share_high", "label": "Budgeted Share High-Margin (%)", "min": 0, "max": 100, "step": 5, "default": 50, "unit": "%" },
+        { "name": "actual_share_high", "label": "Actual Share High-Margin (%)", "min": 0, "max": 100, "step": 5, "default": 30, "unit": "%" },
+        { "name": "cm_high", "label": "Budgeted CM High-Margin Product", "min": 10, "max": 300, "step": 5, "default": 80, "unit": "$" },
+        { "name": "cm_low", "label": "Budgeted CM Low-Margin Product", "min": 5, "max": 200, "step": 5, "default": 20, "unit": "$" }
+      ],
+      "outputs": [
+        { "name": "mix_variance", "label": "Sales Mix Variance ($)", "formula": "actual_units * ((actual_share_high - budget_share_high) / 100 * (cm_high - cm_low))", "precision": 0, "emphasis": true },
+        { "name": "quantity_variance", "label": "Sales Quantity Variance ($)", "formula": "(actual_units - budget_units) * (budget_share_high / 100 * cm_high + (100 - budget_share_high) / 100 * cm_low)", "precision": 0, "emphasis": true },
+        { "name": "volume_variance", "label": "Total Volume Variance ($)", "formula": "mix_variance + quantity_variance", "precision": 0, "emphasis": true }
+      ],
+      "chart": { "sweep": "actual_units", "series": ["mix_variance", "quantity_variance", "volume_variance"], "xAxisLabel": "Actual Total Units", "yAxisLabel": "Variance at Budgeted CM ($)" }
+    }
+  },
+  {
+    "topicId": "cmv0a2fvg006813iki6iamz2f",
+    "conceptIndex": 3,
+    "spec": {
+      "kind": "formula",
+      "title": "Market Size and Market Share Variances",
+      "caption": "Split the quantity variance using external industry unit sales: size assumes budgeted share at the actual industry size, share assumes the actual industry size in full.",
+      "insight": "An unfavorable market size variance points to a shrinking industry (a strategic pivot question), while an unfavorable market share variance means losing ground to competitors even if the industry grows (a competitive strategy question).",
+      "params": [
+        { "name": "budget_industry", "label": "Budgeted Industry Units", "min": 50000, "max": 1000000, "step": 10000, "default": 200000, "unit": "units" },
+        { "name": "actual_industry", "label": "Actual Industry Units", "min": 50000, "max": 1000000, "step": 10000, "default": 220000, "unit": "units" },
+        { "name": "budget_share", "label": "Budgeted Market Share (%)", "min": 1, "max": 90, "step": 1, "default": 10, "unit": "%" },
+        { "name": "actual_share", "label": "Actual Market Share (%)", "min": 1, "max": 90, "step": 1, "default": 9, "unit": "%" },
+        { "name": "budget_cm", "label": "Budgeted CM per Unit", "min": 5, "max": 200, "step": 5, "default": 40, "unit": "$" }
+      ],
+      "outputs": [
+        { "name": "size_variance", "label": "Market Size Variance ($)", "formula": "(actual_industry - budget_industry) * budget_share / 100 * budget_cm", "precision": 0, "emphasis": true },
+        { "name": "share_variance", "label": "Market Share Variance ($)", "formula": "actual_industry * (actual_share - budget_share) / 100 * budget_cm", "precision": 0, "emphasis": true },
+        { "name": "quantity_variance", "label": "Total Quantity Variance ($)", "formula": "size_variance + share_variance", "precision": 0, "emphasis": true }
+      ],
+      "chart": { "sweep": "actual_industry", "series": ["size_variance", "share_variance", "quantity_variance"], "xAxisLabel": "Actual Industry Units", "yAxisLabel": "Variance at Budgeted CM ($)" }
+    }
+  },
+  {
+    "topicId": "cmv0a2fvg006813iki6iamz2f",
+    "conceptIndex": 4,
+    "spec": {
+      "kind": "scenario",
+      "title": "The Hollow Victory Trap in Sales Variances",
+      "caption": "Volume can look favorable while a poor mix destroys income. Compare hollow, healthy, and weak outcomes against the budgeted contribution.",
+      "insight": "Present the net impact of all sales variances together: a large favorable volume variance built on low-margin clearance items can still reduce operating income. The VP of Sales typically owns price, mix, and share; marketing owns overall size and volume.",
+      "params": [
+        { "name": "budget_units", "label": "Budgeted Units", "min": 1000, "max": 50000, "step": 500, "default": 10000, "unit": "units" },
+        { "name": "actual_units", "label": "Actual Units", "min": 1000, "max": 50000, "step": 500, "default": 13000, "unit": "units" },
+        { "name": "budget_cm", "label": "Budgeted CM per Unit", "min": 5, "max": 200, "step": 5, "default": 40, "unit": "$" },
+        { "name": "actual_cm", "label": "Actual Avg CM per Unit (Mix Effect)", "min": 1, "max": 200, "step": 1, "default": 20, "unit": "$" }
+      ],
+      "outputs": [
+        { "name": "volume_effect", "label": "Volume Effect at Budgeted CM ($)", "formula": "budget_cm * (actual_units - budget_units)", "precision": 0 },
+        { "name": "mix_effect", "label": "Mix Effect ($)", "formula": "actual_units * (actual_cm - budget_cm)", "precision": 0 },
+        { "name": "net_vs_budget", "label": "Net Contribution vs Budget ($)", "formula": "volume_effect + mix_effect", "precision": 0, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Hollow victory", "description": "Units beat budget by selling mostly low-margin clearance items, so average CM per unit collapses and the net effect is negative despite higher volume.", "changes": [{ "name": "actual_units", "value": 13000 }, { "name": "actual_cm", "value": 20 }] },
+        { "label": "Healthy growth", "description": "Units and mix both improve: more units sold at an average CM at or above budget, producing a strongly favorable net variance.", "changes": [{ "name": "actual_units", "value": 11000 }, { "name": "actual_cm", "value": 45 }] },
+        { "label": "Weak on both", "description": "Fewer units than budgeted and a worse mix, so volume and mix effects are both unfavorable.", "changes": [{ "name": "actual_units", "value": 8000 }, { "name": "actual_cm", "value": 30 }] }
+      ],
+      "chart": { "sweep": "actual_cm", "series": ["volume_effect", "mix_effect", "net_vs_budget"], "xAxisLabel": "Actual Avg CM per Unit ($)", "yAxisLabel": "Variance ($)" }
+    }
+  }
+]

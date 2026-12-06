@@ -1,0 +1,155 @@
+[
+ {
+  "topicId": "cmw9m37hq00h8xj9ndwd3rrki",
+  "conceptIndex": 0,
+  "spec": {
+   "kind": "formula",
+   "title": "Bond Price: Present Value of Coupons Plus Par",
+   "caption": "Adjust par, coupon rate, market yield, maturity, and payment frequency to see how the two cash-flow streams combine into today's bond price.",
+   "insight": "A bond's price is just the present value of its coupon annuity plus the present value of par. The semi-annual trap is mechanical: divide the coupon and the yield by two and double the periods, or every answer will be wrong.",
+   "params": [
+    { "name": "par", "label": "Par (Face) Value", "min": 100, "max": 5000, "step": 100, "default": 1000, "unit": "$" },
+    { "name": "coupon_rate", "label": "Annual Coupon Rate", "min": 0, "max": 15, "step": 0.25, "default": 6, "unit": "%" },
+    { "name": "ytm", "label": "Annual Market Yield", "min": 0.5, "max": 20, "step": 0.25, "default": 7, "unit": "%" },
+    { "name": "years", "label": "Years to Maturity", "min": 1, "max": 30, "step": 1, "default": 10, "unit": "years" },
+    { "name": "freq", "label": "Coupons per Year", "min": 1, "max": 2, "step": 1, "default": 2, "unit": "per year", "description": "2 = semi-annual, the CMA default; each rate is divided by this and periods are multiplied by it." }
+   ],
+   "outputs": [
+    { "name": "coupon_payment", "label": "Coupon Payment per Period", "formula": "par * coupon_rate / 100 / freq", "precision": 2 },
+    { "name": "bond_price", "label": "Bond Price (PV of Cash Flows)", "formula": "(par*coupon_rate/100/freq)*(1-pow(1+ytm/100/freq,-years*freq))/(ytm/100/freq)+par/pow(1+ytm/100/freq,years*freq)", "precision": 2, "emphasis": true },
+    { "name": "premium_discount", "label": "Price minus Par", "formula": "bond_price - par", "precision": 2 }
+   ],
+   "chart": { "sweep": "ytm", "series": ["bond_price"], "xAxisLabel": "Annual Market Yield (%)", "yAxisLabel": "Bond Price ($)" }
+  }
+ },
+ {
+  "topicId": "cmw9m37hq00h8xj9ndwd3rrki",
+  "conceptIndex": 1,
+  "spec": {
+   "kind": "formula",
+   "title": "Yield to Maturity vs. Coupon Rate",
+   "caption": "Hold the coupon fixed and move the market price. Current yield is exact; the YTM line uses the standard exam approximation.",
+   "insight": "YTM is the discount rate that equates the PV of all coupons and par to the market price. At par YTM equals the coupon; at a discount YTM exceeds it; at a premium YTM falls below it.",
+   "params": [
+    { "name": "par", "label": "Par (Face) Value", "min": 500, "max": 5000, "step": 100, "default": 1000, "unit": "$" },
+    { "name": "price", "label": "Market Price", "min": 500, "max": 1500, "step": 10, "default": 950, "unit": "$" },
+    { "name": "coupon_rate", "label": "Annual Coupon Rate", "min": 0, "max": 12, "step": 0.25, "default": 6, "unit": "%" },
+    { "name": "years", "label": "Years to Maturity", "min": 1, "max": 30, "step": 1, "default": 10, "unit": "years" }
+   ],
+   "outputs": [
+    { "name": "annual_coupon", "label": "Annual Coupon ($)", "formula": "par * coupon_rate / 100", "precision": 2 },
+    { "name": "current_yield", "label": "Current Yield", "formula": "annual_coupon / price * 100", "precision": 2 },
+    { "name": "approx_ytm", "label": "Approx. Yield to Maturity", "formula": "(annual_coupon + (par - price) / years) / ((par + price) / 2) * 100", "precision": 2, "emphasis": true }
+   ],
+   "chart": { "sweep": "price", "series": ["approx_ytm", "current_yield"], "xAxisLabel": "Market Price ($)", "yAxisLabel": "Yield (%)" }
+  }
+ },
+ {
+  "topicId": "cmw9m37hq00h8xj9ndwd3rrki",
+  "conceptIndex": 2,
+  "spec": {
+   "kind": "formula",
+   "title": "The Inverse Relationship: Yields Up, Prices Down",
+   "caption": "Shift the market yield by a few percentage points and compare the bond's price before and after. Lengthen maturity to watch sensitivity grow.",
+   "insight": "Rates and bond prices move in opposite directions because the coupon is fixed. Longer maturity and lower coupons make prices more sensitive, and the response is not symmetric thanks to convexity.",
+   "params": [
+    { "name": "par", "label": "Par (Face) Value", "min": 500, "max": 5000, "step": 100, "default": 1000, "unit": "$" },
+    { "name": "coupon_rate", "label": "Annual Coupon Rate", "min": 0, "max": 12, "step": 0.25, "default": 6, "unit": "%" },
+    { "name": "years", "label": "Years to Maturity", "min": 1, "max": 30, "step": 1, "default": 10, "unit": "years" },
+    { "name": "ytm", "label": "Current Market Yield", "min": 4, "max": 15, "step": 0.25, "default": 7, "unit": "%" },
+    { "name": "rate_change", "label": "Yield Shift", "min": -3, "max": 3, "step": 0.25, "default": 1, "unit": "pp" }
+   ],
+   "outputs": [
+    { "name": "price_now", "label": "Price at Current Yield", "formula": "(par*coupon_rate/100)*(1-pow(1+ytm/100,-years))/(ytm/100)+par/pow(1+ytm/100,years)", "precision": 2 },
+    { "name": "price_after", "label": "Price after Yield Shift", "formula": "(par*coupon_rate/100)*(1-pow(1+(ytm+rate_change)/100,-years))/((ytm+rate_change)/100)+par/pow(1+(ytm+rate_change)/100,years)", "precision": 2 },
+    { "name": "pct_change", "label": "Price Change", "formula": "(price_after - price_now) / price_now * 100", "precision": 2, "emphasis": true }
+   ],
+   "chart": { "sweep": "ytm", "series": ["price_now", "price_after"], "xAxisLabel": "Current Market Yield (%)", "yAxisLabel": "Bond Price ($)" }
+  }
+ },
+ {
+  "topicId": "cmw9m37hq00h8xj9ndwd3rrki",
+  "conceptIndex": 3,
+  "spec": {
+   "kind": "scenario",
+   "title": "Issuing Bonds: Coupon Choice and Buyback Economics",
+   "caption": "A CFO prices a new issue against the market yield, then watches what happens if rates move before a buyback.",
+   "insight": "A coupon below the market yield forces a discount, so the firm raises less than par; a coupon above it sells at a premium but locks in a higher interest cost. If rates rise later, the firm can retire debt below par.",
+   "params": [
+    { "name": "par", "label": "Par Value per Bond", "min": 100, "max": 5000, "step": 100, "default": 1000, "unit": "$" },
+    { "name": "coupon_rate", "label": "Coupon Rate Set by CFO", "min": 0, "max": 15, "step": 0.25, "default": 6, "unit": "%" },
+    { "name": "market_yield", "label": "Market Yield at Issue", "min": 1, "max": 20, "step": 0.25, "default": 6, "unit": "%" },
+    { "name": "years", "label": "Years to Maturity", "min": 1, "max": 30, "step": 1, "default": 10, "unit": "years" },
+    { "name": "later_yield", "label": "Yield at Buyback Date", "min": 1, "max": 20, "step": 0.25, "default": 6, "unit": "%" }
+   ],
+   "outputs": [
+    { "name": "issue_price", "label": "Issue Price per Bond", "formula": "(par*coupon_rate/100)*(1-pow(1+market_yield/100,-years))/(market_yield/100)+par/pow(1+market_yield/100,years)", "precision": 2, "emphasis": true },
+    { "name": "annual_interest", "label": "Annual Interest per Bond", "formula": "par * coupon_rate / 100", "precision": 2 },
+    { "name": "buyback_gain", "label": "Gain if Retired at Later Yield", "formula": "par - ((par*coupon_rate/100)*(1-pow(1+later_yield/100,-years))/(later_yield/100)+par/pow(1+later_yield/100,years))", "precision": 2 }
+   ],
+   "scenarios": [
+    { "label": "Priced at market", "description": "Coupon matches the market yield, so the bonds sell at par and raise exactly the face amount.", "changes": [{ "name": "coupon_rate", "value": 6 }, { "name": "market_yield", "value": 6 }, { "name": "later_yield", "value": 6 }] },
+    { "label": "Coupon set too low", "description": "A 4% coupon against a 7% market forces a discount, so the company raises less capital than par.", "changes": [{ "name": "coupon_rate", "value": 4 }, { "name": "market_yield", "value": 7 }, { "name": "later_yield", "value": 7 }] },
+    { "label": "Coupon set too high", "description": "A 9% coupon against a 7% market sells at a premium, but the firm pays above-market interest for years.", "changes": [{ "name": "coupon_rate", "value": 9 }, { "name": "market_yield", "value": 7 }, { "name": "later_yield", "value": 7 }] },
+    { "label": "Rates rise after issue", "description": "The bond was issued at par, then yields climb to 9%, so the firm can buy its debt back below par.", "changes": [{ "name": "coupon_rate", "value": 6 }, { "name": "market_yield", "value": 6 }, { "name": "later_yield", "value": 9 }] }
+   ],
+   "chart": { "sweep": "market_yield", "series": ["issue_price"], "xAxisLabel": "Market Yield at Issue (%)", "yAxisLabel": "Issue Price ($)" }
+  }
+ },
+ {
+  "topicId": "cmw9m37hq00h8xj9ndwd3rrki",
+  "conceptIndex": 4,
+  "spec": {
+   "kind": "scenario",
+   "title": "Fixed vs. Floating Debt: Who Carries Rate Risk?",
+   "caption": "Change the fixed/floating mix and the rate move to see how much of the debt load reprices into interest expense.",
+   "insight": "Fixed-rate debt locks in the cost of borrowing, protecting the firm when rates rise but leaving it paying above-market when rates fall. Floating-rate debt passes rate risk straight to the income statement.",
+   "params": [
+    { "name": "total_debt", "label": "Total Debt Outstanding", "min": 1000000, "max": 500000000, "step": 1000000, "default": 50000000, "unit": "$" },
+    { "name": "fixed_share", "label": "Fixed-Rate Share", "min": 0, "max": 100, "step": 5, "default": 60, "unit": "%" },
+    { "name": "base_rate", "label": "Starting Interest Rate", "min": 1, "max": 12, "step": 0.25, "default": 5, "unit": "%" },
+    { "name": "rate_change", "label": "Rate Change", "min": -3, "max": 5, "step": 0.25, "default": 2, "unit": "pp" }
+   ],
+   "outputs": [
+    { "name": "floating_debt", "label": "Floating-Rate Debt", "formula": "total_debt * (100 - fixed_share) / 100", "precision": 0 },
+    { "name": "interest_change", "label": "Annual Interest Expense Change", "formula": "floating_debt * rate_change / 100", "precision": 0, "emphasis": true },
+    { "name": "new_floating_interest", "label": "New Floating Interest Cost", "formula": "floating_debt * (base_rate + rate_change) / 100", "precision": 0 }
+   ],
+   "scenarios": [
+    { "label": "All fixed-rate", "description": "Every dollar is locked in. A rate rise costs nothing this year, but the firm forgoes the benefit if rates fall.", "changes": [{ "name": "fixed_share", "value": 100 }, { "name": "rate_change", "value": 3 }] },
+    { "label": "All floating-rate", "description": "The entire debt reprices immediately, so a 3-point rise hits interest expense dollar for dollar.", "changes": [{ "name": "fixed_share", "value": 0 }, { "name": "rate_change", "value": 3 }] },
+    { "label": "Half floating, rates fall", "description": "With 50% floating, a 2-point decline lowers interest expense on half the portfolio.", "changes": [{ "name": "fixed_share", "value": 50 }, { "name": "rate_change", "value": -2 }] },
+    { "label": "Laddered mix", "description": "A 60/40 fixed-heavy mix dampens a moderate rate increase without eliminating exposure.", "changes": [{ "name": "fixed_share", "value": 60 }, { "name": "rate_change", "value": 2 }] }
+   ],
+   "chart": { "sweep": "fixed_share", "series": ["interest_change"], "xAxisLabel": "Fixed-Rate Share (%)", "yAxisLabel": "Interest Expense Change ($)" }
+  }
+ },
+ {
+  "topicId": "cmw9m37hq00h8xj9ndwd3rrki",
+  "conceptIndex": 5,
+  "spec": {
+   "kind": "scenario",
+   "title": "From Bond Yield to After-Tax Cost of Debt",
+   "caption": "The YTM on existing debt is the starting point for the cost of debt in WACC; the tax shield then reduces it.",
+   "insight": "A bond's YTM is the market's required return on that debt, so it feeds directly into WACC as the pre-tax cost of debt. Interest is deductible, so the after-tax cost is the yield times one minus the tax rate.",
+   "params": [
+    { "name": "par", "label": "Par Value", "min": 500, "max": 5000, "step": 100, "default": 1000, "unit": "$" },
+    { "name": "price", "label": "Market Price", "min": 500, "max": 1500, "step": 10, "default": 1000, "unit": "$" },
+    { "name": "coupon_rate", "label": "Annual Coupon Rate", "min": 0, "max": 12, "step": 0.25, "default": 6, "unit": "%" },
+    { "name": "years", "label": "Years to Maturity", "min": 1, "max": 30, "step": 1, "default": 10, "unit": "years" },
+    { "name": "tax_rate", "label": "Marginal Tax Rate", "min": 0, "max": 40, "step": 1, "default": 25, "unit": "%" }
+   ],
+   "outputs": [
+    { "name": "approx_ytm", "label": "Approx. Pre-Tax Cost of Debt", "formula": "(par*coupon_rate/100+(par-price)/years)/((par+price)/2)*100", "precision": 2 },
+    { "name": "after_tax_cost", "label": "After-Tax Cost of Debt", "formula": "approx_ytm * (1 - tax_rate / 100)", "precision": 2, "emphasis": true }
+   ],
+   "scenarios": [
+    { "label": "Trading at par", "description": "Price equals par, so the approximate yield equals the 6% coupon and the pre-tax cost of debt.", "changes": [{ "name": "price", "value": 1000 }, { "name": "coupon_rate", "value": 6 }, { "name": "tax_rate", "value": 25 }] },
+    { "label": "Trading at a discount", "description": "A price below par pushes the yield above the coupon, raising the pre-tax cost of debt.", "changes": [{ "name": "price", "value": 900 }, { "name": "coupon_rate", "value": 6 }, { "name": "tax_rate", "value": 25 }] },
+    { "label": "Trading at a premium", "description": "A price above par pulls the yield below the coupon, lowering the pre-tax cost of debt.", "changes": [{ "name": "price", "value": 1100 }, { "name": "coupon_rate", "value": 6 }, { "name": "tax_rate", "value": 25 }] },
+    { "label": "Smaller tax shield", "description": "At a 15% tax rate the deduction is worth less, so the after-tax cost stays closer to the pre-tax yield.", "changes": [{ "name": "price", "value": 1000 }, { "name": "coupon_rate", "value": 6 }, { "name": "tax_rate", "value": 15 }] }
+   ],
+   "chart": { "sweep": "price", "series": ["approx_ytm"], "xAxisLabel": "Market Price ($)", "yAxisLabel": "Pre-Tax Cost of Debt (%)" }
+  }
+ }
+]

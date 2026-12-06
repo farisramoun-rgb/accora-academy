@@ -1,0 +1,136 @@
+[
+  {
+    "topicId": "cmv0a27np004413ik8vclzvpe",
+    "conceptIndex": 0,
+    "spec": {
+      "kind": "formula",
+      "title": "Usage vs Purchases: Two Different Responsibilities",
+      "caption": "Usage is driven by production and the bill of materials; purchases add the desired inventory change on top.",
+      "insight": "Blurring usage and purchases destroys responsibility accounting: production owns usage efficiency, procurement owns buying. A quantity problem caused by defective purchased material must not be charged to the factory floor.",
+      "params": [
+        { "name": "usage_qty", "label": "Material Usage", "min": 1000, "max": 1000000, "step": 1000, "default": 150000, "unit": "units", "description": "Quantity consumed by production this period." },
+        { "name": "ending_inventory", "label": "Desired Ending Inventory", "min": 0, "max": 500000, "step": 1000, "default": 30000, "unit": "units" },
+        { "name": "beginning_inventory", "label": "Beginning Inventory", "min": 0, "max": 500000, "step": 1000, "default": 25000, "unit": "units" },
+        { "name": "std_price", "label": "Standard Price", "min": 0.5, "max": 100, "step": 0.25, "default": 4, "unit": "$" }
+      ],
+      "outputs": [
+        { "name": "usage_cost", "label": "Usage Cost", "formula": "usage_qty * std_price", "precision": 0 },
+        { "name": "usage_units", "label": "Material Usage (units)", "formula": "usage_qty", "precision": 0 },
+        { "name": "purchases_qty", "label": "Required Purchases (units)", "formula": "usage_qty + ending_inventory - beginning_inventory", "precision": 0, "emphasis": true }
+      ],
+      "scenarios": [
+        { "label": "Steady state", "description": "Ending equals beginning: buy exactly what production uses.", "changes": [{ "name": "ending_inventory", "value": 25000 }] },
+        { "label": "Build a buffer", "description": "Raise ending inventory: purchases exceed usage this period.", "changes": [{ "name": "ending_inventory", "value": 60000 }] },
+        { "label": "Draw down stock", "description": "Run inventory down: purchases fall below usage.", "changes": [{ "name": "ending_inventory", "value": 5000 }] }
+      ],
+      "chart": { "sweep": "ending_inventory", "series": ["purchases_qty", "usage_units" ], "xAxisLabel": "Desired Ending Inventory", "yAxisLabel": "Units", "samples": 40 }
+    }
+  },
+  {
+    "topicId": "cmv0a27np004413ik8vclzvpe",
+    "conceptIndex": 1,
+    "spec": {
+      "kind": "formula",
+      "title": "Material Usage = Units x Standard Quantity",
+      "caption": "Usage ignores inventory completely: production units times the bill-of-materials quantity per unit.",
+      "insight": "10,000 tables x 15 board-feet = 150,000 board-feet of wood. If an exam asks for materials to be used, never adjust for beginning or ending inventory — usage is purely production volume times the engineering standard.",
+      "params": [
+        { "name": "production_units", "label": "Units to Produce", "min": 100, "max": 100000, "step": 100, "default": 10000, "unit": "units" },
+        { "name": "qty_per_unit", "label": "Standard Qty per Unit", "min": 0.5, "max": 100, "step": 0.5, "default": 15, "unit": "units", "description": "From the bill of materials (e.g. 15 board-feet per table)." },
+        { "name": "std_price", "label": "Standard Price", "min": 0.5, "max": 100, "step": 0.25, "default": 4, "unit": "$" }
+      ],
+      "outputs": [
+        { "name": "total_usage", "label": "Total Material Usage", "formula": "production_units * qty_per_unit", "precision": 0, "emphasis": true },
+        { "name": "usage_cost", "label": "Usage at Standard Cost", "formula": "production_units * qty_per_unit * std_price", "precision": 0 }
+      ],
+      "scenarios": [
+        { "label": "Textbook case", "description": "10,000 tables at 15 board-feet each = 150,000 board-feet.", "changes": [{ "name": "production_units", "value": 10000 }, { "name": "qty_per_unit", "value": 15 }] },
+        { "label": "Volume up 20%", "description": "Production rises: usage rises in proportion, inventory ignored.", "changes": [{ "name": "production_units", "value": 12000 }] },
+        { "label": "Thicker spec", "description": "Engineering raises the standard to 16 board-feet per table.", "changes": [{ "name": "qty_per_unit", "value": 16 }] }
+      ],
+      "chart": { "sweep": "production_units", "series": ["total_usage"], "xAxisLabel": "Units to Produce", "yAxisLabel": "Material Usage", "samples": 40 }
+    }
+  },
+  {
+    "topicId": "cmv0a27np004413ik8vclzvpe",
+    "conceptIndex": 2,
+    "spec": {
+      "kind": "formula",
+      "title": "The Purchases Rollforward (and the Ending-Inventory Trap)",
+      "caption": "Purchases = usage + desired ending - beginning, where desired ending is based on NEXT period's needs.",
+      "insight": "The classic trap: ending inventory is a percentage of next period's requirements, not the current period's. Multiply by current usage and the whole purchases budget is wrong.",
+      "params": [
+        { "name": "current_usage", "label": "Current Period Usage", "min": 1000, "max": 1000000, "step": 1000, "default": 150000, "unit": "units" },
+        { "name": "next_usage", "label": "Next Period Usage", "min": 1000, "max": 1000000, "step": 1000, "default": 160000, "unit": "units" },
+        { "name": "ending_pct", "label": "Ending Inventory Target", "min": 0, "max": 100, "step": 5, "default": 20, "unit": "%", "description": "% of NEXT period's usage to hold at period-end." },
+        { "name": "beginning_inventory", "label": "Beginning Inventory", "min": 0, "max": 500000, "step": 1000, "default": 25000, "unit": "units" }
+      ],
+      "outputs": [
+        { "name": "desired_ending", "label": "Desired Ending Inventory", "formula": "next_usage * ending_pct / 100", "precision": 0, "emphasis": true },
+        { "name": "purchases_qty", "label": "Required Purchases", "formula": "current_usage + next_usage * ending_pct / 100 - beginning_inventory", "precision": 0, "emphasis": true },
+        { "name": "trap_error", "label": "Trap Error (Current-Pd Method)", "formula": "next_usage * ending_pct / 100 - current_usage * ending_pct / 100", "precision": 0 }
+      ],
+      "scenarios": [
+        { "label": "Correct method", "description": "20% of next period's 160,000 = 32,000 ending; purchases = 150k + 32k - 25k = 157k.", "changes": [{ "name": "ending_pct", "value": 20 }] },
+        { "label": "The trap", "description": "Using current usage: ending = 30,000 — 2,000 units short when next period arrives.", "changes": [{ "name": "next_usage", "value": 150000 }] },
+        { "label": "Lean buffer", "description": "Cut the target to 10% of next period: purchases fall now, stock-out risk rises.", "changes": [{ "name": "ending_pct", "value": 10 }] }
+      ],
+      "chart": { "sweep": "ending_pct", "series": ["desired_ending", "purchases_qty"], "xAxisLabel": "Ending Inventory Target (% of next period)", "yAxisLabel": "Units", "samples": 20 }
+    }
+  },
+  {
+    "topicId": "cmv0a27np004413ik8vclzvpe",
+    "conceptIndex": 3,
+    "spec": {
+      "kind": "formula",
+      "title": "Purchases Cost vs Cash Paid: Payment Terms Matter",
+      "caption": "Multiply purchase units by the standard price, then split payment across periods using supplier terms.",
+      "insight": "Purchases dollars are not cash paid: with 50/50 terms, half lands in accounts payable. Bulk buying can win a favorable price variance while tying up working capital — both effects belong in the budget.",
+      "params": [
+        { "name": "purchases_qty", "label": "Purchase Quantity", "min": 1000, "max": 1000000, "step": 1000, "default": 157000, "unit": "units" },
+        { "name": "std_price", "label": "Budgeted (Standard) Price", "min": 0.5, "max": 100, "step": 0.25, "default": 4, "unit": "$" },
+        { "name": "pct_paid_current", "label": "Paid in Month of Purchase", "min": 0, "max": 100, "step": 5, "default": 50, "unit": "%", "description": "Remainder is paid next period (accounts payable)." }
+      ],
+      "outputs": [
+        { "name": "purchases_cost", "label": "Cost of Purchases", "formula": "purchases_qty * std_price", "precision": 0, "emphasis": true },
+        { "name": "cash_paid", "label": "Cash Paid This Period", "formula": "purchases_qty * std_price * pct_paid_current / 100", "precision": 0, "emphasis": true },
+        { "name": "accounts_payable", "label": "Accounts Payable Added", "formula": "purchases_qty * std_price - purchases_qty * std_price * pct_paid_current / 100", "precision": 0 }
+      ],
+      "scenarios": [
+        { "label": "50/50 terms", "description": "Half cash now, half next month — the standard textbook split.", "changes": [{ "name": "pct_paid_current", "value": 50 }] },
+        { "label": "Cash on delivery", "description": "Pay everything immediately: no AP, maximum cash drain.", "changes": [{ "name": "pct_paid_current", "value": 100 }] },
+        { "label": "Net-60 terms", "description": "Only 10% paid now: purchases look painless in the cash budget, AP balloons.", "changes": [{ "name": "pct_paid_current", "value": 10 }] }
+      ],
+      "chart": { "sweep": "pct_paid_current", "series": ["cash_paid", "accounts_payable"], "xAxisLabel": "Paid in Month of Purchase (%)", "yAxisLabel": "Dollars ($)", "samples": 20 }
+    }
+  },
+  {
+    "topicId": "cmv0a27np004413ik8vclzvpe",
+    "conceptIndex": 4,
+    "spec": {
+      "kind": "formula",
+      "title": "Resilience vs Working Capital: The Buffer Trade-Off",
+      "caption": "Raise the ending-inventory percentage for supply security and watch purchase cash and tied-up stock grow; price misses show up as variances.",
+      "insight": "A bigger buffer hedges stock-outs but inflates purchases and the balance sheet. And a budget price of $5.00 vs paying $5.20 instantly creates an unfavorable price variance against the buyer — the budget is the negotiation baseline.",
+      "params": [
+        { "name": "current_usage", "label": "Current Period Usage", "min": 1000, "max": 1000000, "step": 1000, "default": 150000, "unit": "units" },
+        { "name": "next_usage", "label": "Next Period Usage", "min": 1000, "max": 1000000, "step": 1000, "default": 160000, "unit": "units" },
+        { "name": "ending_pct", "label": "Ending Inventory Target", "min": 0, "max": 100, "step": 5, "default": 20, "unit": "%" },
+        { "name": "beginning_inventory", "label": "Beginning Inventory", "min": 0, "max": 500000, "step": 1000, "default": 25000, "unit": "units" },
+        { "name": "budget_price", "label": "Budgeted Price", "min": 0.5, "max": 100, "step": 0.25, "default": 5, "unit": "$" },
+        { "name": "actual_price", "label": "Actual Price Paid", "min": 0.5, "max": 100, "step": 0.25, "default": 5.2, "unit": "$" }
+      ],
+      "outputs": [
+        { "name": "purchases_cost", "label": "Purchases at Budget Price", "formula": "(current_usage + next_usage * ending_pct / 100 - beginning_inventory) * budget_price", "precision": 0, "emphasis": true },
+        { "name": "price_variance", "label": "Material Price Variance (Fav +)", "formula": "(budget_price - actual_price) * (current_usage + next_usage * ending_pct / 100 - beginning_inventory)", "precision": 0, "emphasis": true },
+        { "name": "inventory_investment", "label": "Cash Tied in Ending Stock", "formula": "next_usage * ending_pct / 100 * budget_price", "precision": 0 }
+      ],
+      "scenarios": [
+        { "label": "Buyer misses price", "description": "Paying $5.20 vs a $5.00 budget on 157,000 units = $31,400 unfavorable.", "changes": [{ "name": "actual_price", "value": 5.2 }, { "name": "ending_pct", "value": 20 }] },
+        { "label": "Resilience mode", "description": "Raise the buffer to 40% of next period: purchases and tied-up cash jump.", "changes": [{ "name": "ending_pct", "value": 40 }, { "name": "actual_price", "value": 5 }] },
+        { "label": "Lean and lucky", "description": "10% buffer at budget price: minimal cash tied up, maximal stock-out exposure.", "changes": [{ "name": "ending_pct", "value": 10 }, { "name": "actual_price", "value": 5 }] }
+      ],
+      "chart": { "sweep": "ending_pct", "series": ["purchases_cost", "inventory_investment"], "xAxisLabel": "Ending Inventory Target (% of next period)", "yAxisLabel": "Dollars ($)", "samples": 20 }
+    }
+  }
+]
