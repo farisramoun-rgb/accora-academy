@@ -11,7 +11,7 @@ export async function GET() {
   const subscription = await getSubscription(session.user.id);
 
   return NextResponse.json({
-    plan: subscription?.plan ?? "STARTER",
+    plan: subscription?.plan ?? "FREE",
     status: subscription?.status ?? "ACTIVE",
     currentPeriodEnd: subscription?.currentPeriodEnd ?? null,
     cancelAtPeriodEnd: subscription?.cancelAtPeriodEnd ?? false,

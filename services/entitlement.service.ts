@@ -36,7 +36,7 @@ export async function getUserEntitlement(userId: string): Promise<EntitlementInf
   ]);
   // Staff/admin accounts always resolve to UNLIMITED — they operate the platform and
   // must see the full catalogue regardless of any personal subscription state.
-  const plan = (user?.role === "ADMIN" ? "UNLIMITED" : subscription?.plan ?? "STARTER") as PlanType;
+  const plan = (user?.role === "ADMIN" ? "UNLIMITED" : subscription?.plan ?? "FREE") as PlanType;
   const planConfig = PLANS[plan];
 
   const grants =

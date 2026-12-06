@@ -122,7 +122,7 @@ export async function getCohortAnalysis() {
 
   const byPlan = new Map<string, typeof users>();
   for (const u of users) {
-    const plan = u.subscriptions[0]?.plan ?? "STARTER";
+    const plan = u.subscriptions[0]?.plan ?? "FREE";
     if (!byPlan.has(plan)) byPlan.set(plan, []);
     byPlan.get(plan)!.push(u);
   }

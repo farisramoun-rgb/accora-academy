@@ -63,7 +63,7 @@ export default function SettingsPage() {
       .catch(() => undefined);
   }, []);
 
-  const plan = subscription?.plan ?? "STARTER";
+  const plan = subscription?.plan ?? "FREE";
   const status = subscription?.status ?? "ACTIVE";
 
   return (

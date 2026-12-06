@@ -115,7 +115,7 @@ export default function AccountPage() {
 
   if (loading) return <Loading size="lg" className="min-h-[50vh]" />;
 
-  const plan = subscription?.plan ?? "STARTER";
+  const plan = subscription?.plan ?? "FREE";
   const status = subscription?.status ?? "ACTIVE";
   const providers = account?.accounts?.map((a) => a.provider) ?? [];
   const hasPassword = providers.includes("credentials");

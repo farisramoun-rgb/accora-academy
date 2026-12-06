@@ -62,7 +62,7 @@ export default function SettingsBillingPage() {
         const subData = await subRes.json();
         const plansData = await plansRes.json();
         setSubscription(subData);
-        setCurrentPlan(subData.plan || "STARTER");
+        setCurrentPlan(subData.plan || "FREE");
         setPlans(plansData.data ?? []);
       } catch {
       } finally {

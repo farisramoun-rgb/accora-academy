@@ -205,7 +205,7 @@ export default function AdminUsersPage() {
                 <button onClick={() => setEditingSubscription(u)} className="shrink-0">
                   <Badge variant="outline" className="flex items-center gap-1">
                     <CreditCard className="h-3 w-3" />
-                    {u.subscription?.plan ?? "STARTER"}
+                    {u.subscription?.plan ?? "FREE"}
                   </Badge>
                 </button>
 

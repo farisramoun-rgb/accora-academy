@@ -652,7 +652,7 @@ model Subscription {
   stripeCustomerId   String? @unique
   stripeSubscriptionId String? @unique
   stripePriceId      String?
-  plan               Plan    @default(STARTER)
+  plan               Plan    @default(FREE)
   status             SubscriptionStatus @default(ACTIVE)
   currentPeriodStart DateTime?
   currentPeriodEnd   DateTime?

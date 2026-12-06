@@ -44,7 +44,7 @@ export default async function PricingPage() {
     authState = { authenticated: true, currentPlanKey: null };
     try {
       const subscription = await getSubscription(session.user.id);
-      authState.currentPlanKey = subscription?.plan ?? "STARTER";
+      authState.currentPlanKey = subscription?.plan ?? "FREE";
     } catch {
       // Signed in but subscription lookup failed — treat as a signed-in user on no plan yet.
     }
