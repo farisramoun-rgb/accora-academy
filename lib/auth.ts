@@ -61,38 +61,61 @@ export const authOptions: AuthOptions = {
   ],
   callbacks: {
     async signIn({ user, account }) {
-      if (!user.id) return true;
-      const dbUser = await prisma.user.findUnique({ where: { id: user.id }, select: { status: true } });
+      // Credentials users already have a DB row here. First-time OAuth users do NOT yet
+      // (the adapter creates them after this callback, and user.id is the provider's
+      // subject id, not a DB id) — so look the DB row up by id, then by email, and only
+      // enforce status when a row exists. Streak/login-event recording happens in the
+      // jwt callback below, where the DB user is guaranteed to exist.
+      void account;
+      let dbUser = user.id
+        ? await prisma.user.findUnique({ where: { id: user.id }, select: { status: true } })
+        : null;
+      if (!dbUser && user.email) {
+        dbUser = await prisma.user.findUnique({ where: { email: user.email }, select: { status: true } });
+      }
       if (dbUser && dbUser.status !== "ACTIVE") {
         return false;
       }
-      // Single trigger point for both providers — credentials and Google both land here on a
-      // real sign-in (not on every subsequent request, since sessions are JWT-based).
-      await updateStreak(user.id);
-
-      // Records this sign-in as a LoginEvent and carries its id forward into the JWT (via the
-      // jwt callback below) so login history / active-sessions / revocation can all key off it.
-      const sid = randomUUID();
-      let userAgent: string | null = null;
-      let ipAddress: string | null = null;
-      try {
-        const headerList = await headers();
-        userAgent = headerList.get("user-agent");
-        ipAddress = headerList.get("x-forwarded-for")?.split(",")[0]?.trim() ?? headerList.get("x-real-ip");
-      } catch {
-        // headers() is only available within a request context; if it's ever unavailable,
-        // fall back to recording the event without device details rather than failing sign-in.
-      }
-      await recordLoginEvent({ id: sid, userId: user.id, provider: account?.provider ?? "credentials", userAgent, ipAddress });
-      user.sid = sid;
-
       return true;
     },
-    async jwt({ token, user, trigger, session }) {
+    async jwt({ token, user, account, trigger, session }) {
       if (user) {
         token.id = user.id;
         token.role = user.role ?? "USER";
         token.sid = user.sid;
+      }
+      // Record the sign-in (streak + LoginEvent) exactly once, on the initial sign-in.
+      // By the time the jwt callback runs, the adapter has created/linked the DB user —
+      // unlike the signIn callback above, where first-time OAuth users have no row yet
+      // (recording there violated LoginEvent's FK to User).
+      if (user && trigger === "signIn" && user.id) {
+        try {
+          const dbUser = await prisma.user.findUnique({ where: { id: user.id }, select: { id: true } });
+          if (dbUser) {
+            await updateStreak(user.id);
+            const sid = randomUUID();
+            let userAgent: string | null = null;
+            let ipAddress: string | null = null;
+            try {
+              const headerList = await headers();
+              userAgent = headerList.get("user-agent");
+              ipAddress = headerList.get("x-forwarded-for")?.split(",")[0]?.trim() ?? headerList.get("x-real-ip");
+            } catch {
+              // No request headers available — record without device details.
+            }
+            await recordLoginEvent({
+              id: sid,
+              userId: user.id,
+              provider: account?.provider ?? "credentials",
+              userAgent,
+              ipAddress,
+            });
+            token.sid = sid;
+          }
+        } catch (error) {
+          // Telemetry must never break sign-in.
+          console.error("Failed to record login event:", error);
+        }
       }
       // Lets the client force a token refresh (via useSession().update({ name })) right after
       // a profile save, so the new name shows up immediately instead of only after re-login.
