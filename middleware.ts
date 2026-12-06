@@ -46,6 +46,20 @@ function hasRole(role: string | undefined, ...allowed: string[]): boolean {
   return !!role && allowed.includes(role);
 }
 
+/** Skip JWT verification entirely when no session cookie is present (logged-out
+ *  requests and server-to-server webhooks) — getToken would just resolve to null. */
+function hasSessionCookie(request: NextRequest): boolean {
+  for (const cookie of request.cookies.getAll()) {
+    if (
+      cookie.name.startsWith("next-auth.session-token") ||
+      cookie.name.startsWith("__Secure-next-auth.session-token")
+    ) {
+      return true;
+    }
+  }
+  return false;
+}
+
 export async function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
@@ -62,7 +76,9 @@ export async function middleware(request: NextRequest) {
     if (READ_ONLY_EXEMPT_API_PREFIXES.some((p) => pathname.startsWith(p))) {
       return NextResponse.next();
     }
-    const apiToken = await getToken({ req: request, secret: process.env.NEXTAUTH_SECRET });
+    const apiToken = hasSessionCookie(request)
+      ? await getToken({ req: request, secret: process.env.NEXTAUTH_SECRET })
+      : null;
     if (apiToken?.impersonationReadOnly === true && request.method !== "GET" && request.method !== "HEAD") {
       return NextResponse.json(
         { error: "This is a read-only support session — actions are disabled while viewing as this user." },
@@ -72,32 +88,6 @@ export async function middleware(request: NextRequest) {
     return NextResponse.next();
   }
 
-  const decision = await aj.protect(request);
-
-  if (decision.isDenied()) {
-    if (decision.reason.isEmail()) {
-      return NextResponse.json(
-        { error: "Email address is invalid or disposable" },
-        { status: 403 }
-      );
-    }
-    if (decision.reason.isBot()) {
-      return NextResponse.json({ error: "Bot detected" }, { status: 403 });
-    }
-    if (decision.reason.isRateLimit()) {
-      return NextResponse.json(
-        { error: "Rate limit exceeded" },
-        { status: 429 }
-      );
-    }
-    return NextResponse.json({ error: "Forbidden" }, { status: 403 });
-  }
-
-  const token = await getToken({
-    req: request,
-    secret: process.env.NEXTAUTH_SECRET,
-  });
-
   const isAuthRoute = authRoutes.some((route) => pathname.startsWith(route));
   const isProtectedRoute = protectedRoutes.some((route) =>
     pathname.startsWith(route)
@@ -105,6 +95,46 @@ export async function middleware(request: NextRequest) {
   const isAdminRoute = adminRoutes.some((route) => pathname.startsWith(route));
   const isAdminOnlyRoute = adminOnlyRoutes.some((route) => pathname.startsWith(route));
   const isSupportRoute = supportRoutes.some((route) => pathname.startsWith(route));
+
+  // Public marketing/content pages need neither bot checks nor session work — returning
+  // immediately keeps per-request CPU off these routes (the matcher below also excludes
+  // them, so this is belt-and-suspenders for anything that still reaches middleware).
+  if (!isAuthRoute && !isProtectedRoute && !isAdminRoute && !isSupportRoute) {
+    return NextResponse.next();
+  }
+
+  // Arcjet (bot detection + rate limiting) only guards the sensitive surfaces:
+  // auth pages and staff areas. Authenticated app pages and public pages skip it —
+  // per-request SDK work there burned a large share of the Workers CPU budget.
+  if (isAuthRoute || isAdminRoute || isSupportRoute) {
+    const decision = await aj.protect(request);
+
+    if (decision.isDenied()) {
+      if (decision.reason.isEmail()) {
+        return NextResponse.json(
+          { error: "Email address is invalid or disposable" },
+          { status: 403 }
+        );
+      }
+      if (decision.reason.isBot()) {
+        return NextResponse.json({ error: "Bot detected" }, { status: 403 });
+      }
+      if (decision.reason.isRateLimit()) {
+        return NextResponse.json(
+          { error: "Rate limit exceeded" },
+          { status: 429 }
+        );
+      }
+      return NextResponse.json({ error: "Forbidden" }, { status: 403 });
+    }
+  }
+
+  const token = hasSessionCookie(request)
+    ? await getToken({
+        req: request,
+        secret: process.env.NEXTAUTH_SECRET,
+      })
+    : null;
 
   if ((isProtectedRoute || isAdminRoute || isSupportRoute) && !token) {
     const loginUrl = new URL("/login", request.url);
@@ -132,8 +162,23 @@ export async function middleware(request: NextRequest) {
 }
 
 export const config = {
+  // Only routes that actually need auth/role checks (or the API impersonation guard)
+  // invoke middleware at all — marketing, blog, auth-auxiliary, and static routes skip
+  // the Worker middleware entirely, saving CPU on the Workers free tier.
   matcher: [
-    "/((?!api|_next/static|_next/image|favicon.ico|images|icons|logos|public|sw\\.js).*)",
+    "/login",
+    "/register",
+    "/forgot-password",
+    "/home/:path*",
+    "/study/:path*",
+    "/ai/:path*",
+    "/exams/:path*",
+    "/progress/:path*",
+    "/account/:path*",
+    "/settings/:path*",
+    "/notifications/:path*",
+    "/admin/:path*",
+    "/support/:path*",
     "/api/:path*",
   ],
 };
