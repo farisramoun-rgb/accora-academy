@@ -12,7 +12,7 @@ import { PrismaNeon } from "@prisma/adapter-neon";
  * in-flight Neon fetches per isolate so bursts queue briefly instead of failing — waiting
  * costs wall time but no Worker CPU. Installed before the adapter captures `fetch`.
  */
-const MAX_CONCURRENT_NEON_FETCHES = 6;
+const MAX_CONCURRENT_NEON_FETCHES = 3;
 let activeNeonFetches = 0;
 const neonWaiters: Array<() => void> = [];
 

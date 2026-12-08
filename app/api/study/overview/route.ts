@@ -453,15 +453,22 @@ async function handleOverview(request: NextRequest) {
   return NextResponse.json(payload);
 }
 
-/** One retry with a brief backoff: on a cold isolate with the database waking up, the first
- *  attempt's Neon fetches can fail in a burst (observed live as intermittent 1101s that left
- *  the study page on its "No courses available" empty state). The retry re-checks the response
- *  cache first, so a concurrent success is reused instead of recomputed. */
+/** Retries with the same backed-off policy as the shared cache (lib/server-cache.ts): on a cold
+ *  isolate with the database waking up, first-attempt Neon fetches can fail in a burst
+ *  (observed live as intermittent 1101s that left the study page on its "No courses available"
+ *  empty state). Each attempt re-checks the response caches first, so a concurrent success is
+ *  reused instead of recomputed. */
 export async function GET(request: NextRequest) {
-  try {
-    return await handleOverview(request);
-  } catch {
-    await new Promise((resolve) => setTimeout(resolve, 350));
-    return handleOverview(request);
+  const delays = [350, 1500];
+  let lastError: unknown;
+  for (let attempt = 0; attempt <= delays.length; attempt++) {
+    try {
+      return await handleOverview(request);
+    } catch (error) {
+      lastError = error;
+      const delayMs = delays[attempt];
+      if (delayMs !== undefined) await new Promise((resolve) => setTimeout(resolve, delayMs));
+    }
   }
+  throw lastError;
 }
