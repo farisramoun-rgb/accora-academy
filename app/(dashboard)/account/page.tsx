@@ -76,12 +76,13 @@ export default function AccountPage() {
   const [saving, setSaving] = useState(false);
 
   useEffect(() => {
-    if (!user) return;
     let cancelled = false;
+    // Fire immediately rather than waiting for useAuth's session fetch: the server action
+    // authenticates itself, so serialising the two only adds a round trip to first paint.
     getAccountOverview().then((acc) => {
       if (cancelled) return;
       const data = (acc.data as AccountData | null) ?? null;
-      setName(data?.name ?? user.name ?? "");
+      setName(data?.name ?? "");
       setBio(data?.profile?.bio ?? "");
       setPreferredLang(data?.profile?.preferredLang ?? "en");
       setAccount(data);
@@ -90,7 +91,7 @@ export default function AccountPage() {
     return () => {
       cancelled = true;
     };
-  }, [user]);
+  }, []);
 
   const dirty = bio !== (account?.profile?.bio ?? "") || preferredLang !== (account?.profile?.preferredLang ?? "en") || name !== (account?.name ?? "");
 
