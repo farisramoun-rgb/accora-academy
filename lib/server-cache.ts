@@ -94,23 +94,31 @@ export async function cacheApiGet<T>(key: string): Promise<T | undefined> {
 }
 
 export async function cacheApiPut(key: string, value: unknown, ttlMs: number): Promise<void> {
-  const store = cacheApiStore();
-  if (!store) return;
-  await store.put(
-    cacheApiRequest(key),
-    new Response(JSON.stringify(value), {
-      headers: {
-        "Content-Type": "application/json",
-        "Cache-Control": `public, max-age=${Math.max(1, Math.ceil(ttlMs / 1000))}`,
-      },
-    })
-  );
+  try {
+    const store = cacheApiStore();
+    if (!store) return;
+    await store.put(
+      cacheApiRequest(key),
+      new Response(JSON.stringify(value), {
+        headers: {
+          "Content-Type": "application/json",
+          "Cache-Control": `public, max-age=${Math.max(1, Math.ceil(ttlMs / 1000))}`,
+        },
+      })
+    );
+  } catch {
+    // Cache population must never break a request — a missed put just means a later recompute.
+  }
 }
 
 export async function cacheApiDelete(key: string): Promise<void> {
-  const store = cacheApiStore();
-  if (!store) return;
-  await store.delete(cacheApiRequest(key));
+  try {
+    const store = cacheApiStore();
+    if (!store) return;
+    await store.delete(cacheApiRequest(key));
+  } catch {
+    // Best-effort (see cacheApiPut).
+  }
 }
 
 /** Read-through helper: Map → colo cache → compute (with one backed-off retry), caching at
@@ -137,6 +145,7 @@ export async function withServerCache<T>(
     value = await compute();
   }
   setServerCache(key, value, ttlMs);
-  await cacheApiPut(key, value, ttlMs).catch(() => undefined);
+  // Fire-and-forget: populating layer 2 must not add latency (or failure modes) to this request.
+  void cacheApiPut(key, value, ttlMs);
   return value;
 }
