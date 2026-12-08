@@ -180,11 +180,27 @@ export async function getTopicRankInBook(topicId: string): Promise<number | null
   return idx === -1 ? null : idx + 1;
 }
 
-export async function canAccessTopic(userId: string, topicId: string): Promise<boolean> {
+export type TopicAccessReason = "ok" | "not_found" | "not_entitled" | "preview_limit";
+
+export interface TopicAccessDetail {
+  allowed: boolean;
+  reason: TopicAccessReason;
+  plan: PlanType;
+  topicPreviewLimit: number | null;
+}
+
+/** Like `canAccessTopic`, but says *why* access was denied, so the UI can show a plan-specific
+ *  message (free-preview limit reached vs. certification not selected) instead of a bare
+ *  boolean that collapses every denial into "Topic not found". */
+export async function getTopicAccessDetail(
+  userId: string,
+  topicId: string
+): Promise<TopicAccessDetail> {
   // Resolve the entitlement first (cached per isolate) so an UNLIMITED user never pays for the
   // book/rank lookups at all.
   const ent = await getUserEntitlement(userId);
-  if (ent.plan === "UNLIMITED") return true;
+  const base = { plan: ent.plan, topicPreviewLimit: ent.topicPreviewLimit };
+  if (ent.plan === "UNLIMITED") return { ...base, allowed: true, reason: "ok" };
 
   // One query now returns the topic's book *and* that book's certification, replacing the
   // previous topic lookup + book lookup pair (plus a second topic lookup inside the rank helper).
@@ -195,18 +211,23 @@ export async function canAccessTopic(userId: string, topicId: string): Promise<b
       chapter: { select: { bookId: true, book: { select: { certificationId: true } } } },
     },
   });
-  if (!topic || !topic.isPublished) return false;
+  if (!topic || !topic.isPublished) return { ...base, allowed: false, reason: "not_found" };
 
   const { bookId, book } = topic.chapter;
   const granted = ent.grants.some(
     (g) => g.certificationId === book.certificationId && (g.bookId === null || g.bookId === bookId)
   );
-  if (!granted) return false;
-  if (ent.topicPreviewLimit === null) return true;
+  if (!granted) return { ...base, allowed: false, reason: "not_entitled" };
+  if (ent.topicPreviewLimit === null) return { ...base, allowed: true, reason: "ok" };
 
   const orderedIds = await getOrderedTopicIdsForBook(bookId);
   const idx = orderedIds.indexOf(topicId);
-  return idx !== -1 && idx + 1 <= ent.topicPreviewLimit;
+  const withinPreview = idx !== -1 && idx + 1 <= ent.topicPreviewLimit;
+  return { ...base, allowed: withinPreview, reason: withinPreview ? "ok" : "preview_limit" };
+}
+
+export async function canAccessTopic(userId: string, topicId: string): Promise<boolean> {
+  return (await getTopicAccessDetail(userId, topicId)).allowed;
 }
 
 /** How many distinct mock exams (template-based + free-generated) a plan's `mockExamAccessCount`

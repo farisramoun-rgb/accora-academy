@@ -1,7 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
 import { auth } from "@/lib/auth";
 import { getTopicBySlugs, updateStudyProgress, getChapterLockStatus } from "@/services/study.service";
-import { canAccessTopic } from "@/services/entitlement.service";
+import { getTopicAccessDetail } from "@/services/entitlement.service";
+import { PLANS } from "@/lib/plan-config";
 import { prisma } from "@/lib/prisma";
 
 export async function GET(
@@ -26,10 +27,31 @@ export async function GET(
   const isPreviewer = session.user.role === "ADMIN" || session.user.role === "EDITOR";
 
   if (!isPreviewer) {
-    const hasAccess = await canAccessTopic(session.user.id, topicId);
-    if (!hasAccess) {
+    const access = await getTopicAccessDetail(session.user.id, topicId);
+    if (!access.allowed) {
+      if (access.reason === "not_found") {
+        // Unpublished topics stay indistinguishable from missing ones.
+        return NextResponse.json({ error: "Topic not found" }, { status: 404 });
+      }
+      const planName = PLANS[access.plan].name;
+      const isPreviewLimit = access.reason === "preview_limit";
       return NextResponse.json(
-        { error: "Your plan doesn't include this certification. Upgrade or choose it in Settings > Billing." },
+        {
+          error: isPreviewLimit
+            ? `You've reached your ${planName} preview limit for this section. Upgrade to keep learning.`
+            : `This topic isn't included in your current ${planName} plan. Upgrade or choose it in Settings > Billing.`,
+          code: "topic_locked",
+          reason: access.reason,
+          plan: access.plan,
+          planName,
+          topicPreviewLimit: access.topicPreviewLimit,
+          topic: {
+            title: topic.title,
+            chapterTitle: topic.chapter.title,
+            bookTitle: topic.chapter.book.title,
+            certificationName: topic.chapter.certification.name,
+          },
+        },
         { status: 403 }
       );
     }
@@ -40,10 +62,18 @@ export async function GET(
       prerequisiteTitle: topic.chapter.prerequisiteChapter?.title ?? null,
     });
     if (lockStatus.isLocked) {
+      const prerequisiteChapter = lockStatus.prerequisiteChapterId
+        ? await prisma.chapter.findUnique({
+            where: { id: lockStatus.prerequisiteChapterId },
+            select: { slug: true },
+          })
+        : null;
       return NextResponse.json(
         {
           error: `Complete "${lockStatus.prerequisiteTitle}" to ${lockStatus.requiredPercent}% to unlock this module.`,
+          code: "chapter_locked",
           lockStatus,
+          prerequisiteChapterSlug: prerequisiteChapter?.slug ?? null,
         },
         { status: 403 }
       );

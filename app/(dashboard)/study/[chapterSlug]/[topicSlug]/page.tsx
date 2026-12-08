@@ -4,9 +4,10 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { useParams } from "next/navigation";
 import Link from "next/link";
 import { Loading } from "@/components/shared/loading";
+import { EmptyState } from "@/components/shared/empty-state";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Bookmark, BookmarkCheck, Maximize, Minimize, ChevronLeft, ChevronRight, Image as ImageIcon, Video, FileDown, Languages, ListChecks } from "lucide-react";
+import { Bookmark, BookmarkCheck, Maximize, Minimize, ChevronLeft, ChevronRight, Image as ImageIcon, Video, FileDown, Languages, ListChecks, Lock } from "lucide-react";
 import { toast } from "sonner";
 import { TopicMetaCards } from "@/components/study/topic-meta-cards";
 import { SectionHeader } from "@/components/study/section-header";
@@ -59,11 +60,29 @@ const STATUS_LABEL: Record<string, string> = {
   MASTERED: "Mastered",
 };
 
+/** Mirrors the topic API's 403 `topic_locked` payload (app/api/study/topic/.../route.ts). */
+interface LockedTopicInfo {
+  reason: "preview_limit" | "not_entitled";
+  planName?: string;
+  topicPreviewLimit?: number | null;
+  topic?: { title?: string; chapterTitle?: string; bookTitle?: string; certificationName?: string };
+}
+
+/** Mirrors the topic API's 403 `chapter_locked` payload (prerequisite-gated chapter). */
+interface ChapterLockedInfo {
+  prerequisiteTitle: string | null;
+  requiredPercent: number | null;
+  currentPercent: number | null;
+  prerequisiteChapterSlug?: string | null;
+}
+
 export default function TopicPage() {
   const params = useParams();
   const chapterSlug = params.chapterSlug as string;
   const topicSlug = params.topicSlug as string;
   const [topic, setTopic] = useState<TopicResponse | null>(null);
+  const [locked, setLocked] = useState<LockedTopicInfo | null>(null);
+  const [chapterLocked, setChapterLocked] = useState<ChapterLockedInfo | null>(null);
   const [isBookmarked, setIsBookmarked] = useState(false);
   const [loading, setLoading] = useState(true);
   const [quickCheckOpen, setQuickCheckOpen] = useState(false);
@@ -85,6 +104,8 @@ export default function TopicPage() {
 
   const fetchTopic = useCallback(async () => {
     setLoading(true);
+    setLocked(null);
+    setChapterLocked(null);
     try {
       const [topicRes, entitlementRes, accountResult] = await Promise.all([
         fetch(`/api/study/topic/${chapterSlug}/${topicSlug}`),
@@ -92,8 +113,23 @@ export default function TopicPage() {
         appliedPreferredLangRef.current ? Promise.resolve(null) : getUserAccount(),
       ]);
       const data = await topicRes.json();
-      setTopic(data.data);
-      setIsBookmarked(!!data.data?.isBookmarked);
+      // Plan-gated and chapter-locked topics come back as 403s with no `data` — show why instead
+      // of collapsing every failure into "Topic not found".
+      if (topicRes.status === 403 && data.code === "topic_locked") {
+        setTopic(null);
+        setLocked(data as LockedTopicInfo);
+      } else if (topicRes.status === 403 && data.code === "chapter_locked") {
+        setTopic(null);
+        setChapterLocked({
+          prerequisiteTitle: data.lockStatus?.prerequisiteTitle ?? null,
+          requiredPercent: data.lockStatus?.requiredPercent ?? null,
+          currentPercent: data.lockStatus?.currentPercent ?? null,
+          prerequisiteChapterSlug: data.prerequisiteChapterSlug ?? null,
+        });
+      } else {
+        setTopic(data.data);
+        setIsBookmarked(!!data.data?.isBookmarked);
+      }
 
       if (entitlementRes.ok) {
         const entitlementData = await entitlementRes.json();
@@ -161,7 +197,79 @@ export default function TopicPage() {
   }
 
   if (loading) return <Loading size="lg" className="min-h-[50vh]" />;
-  if (!topic) return <div className="p-6">Topic not found</div>;
+
+  if (chapterLocked) {
+    return (
+      <EmptyState
+        icon={<Lock className="h-8 w-8 text-muted-foreground" />}
+        title="This chapter is locked"
+        description={`Complete "${chapterLocked.prerequisiteTitle ?? "the previous chapter"}" to ${chapterLocked.requiredPercent ?? 0}% to unlock it.${
+          chapterLocked.currentPercent !== null ? ` You're at ${chapterLocked.currentPercent}%.` : ""
+        }`}
+      >
+        <div className="flex flex-wrap items-center justify-center gap-2">
+          {chapterLocked.prerequisiteChapterSlug && (
+            <Button asChild>
+              <Link href={`/study/${chapterLocked.prerequisiteChapterSlug}`}>Go to prerequisite chapter</Link>
+            </Button>
+          )}
+          <Button variant="outline" asChild>
+            <Link href={`/study/${chapterSlug}`}>Back to chapter</Link>
+          </Button>
+          <Button variant="ghost" asChild>
+            <Link href="/study">All your topics</Link>
+          </Button>
+        </div>
+      </EmptyState>
+    );
+  }
+
+  if (locked) {
+    const isPreviewLimit = locked.reason === "preview_limit";
+    const planName = locked.planName ?? "your current";
+    return (
+      <EmptyState
+        icon={<Lock className="h-8 w-8 text-muted-foreground" />}
+        title={isPreviewLimit ? "You've reached your free preview" : "This topic isn't in your plan"}
+        description={
+          isPreviewLimit
+            ? `${locked.topic?.title ?? "This topic"} is one of the first ${locked.topicPreviewLimit ?? 5} topics included in the ${planName} preview of ${locked.topic?.bookTitle ?? "this section"}. Upgrade to unlock the full course.`
+            : `${locked.topic?.certificationName ?? "This certification"}${locked.topic?.bookTitle ? ` — ${locked.topic.bookTitle}` : ""} isn't part of your ${planName} selection. Upgrade or choose it in Settings > Billing.`
+        }
+      >
+        <div className="flex flex-wrap items-center justify-center gap-2">
+          {isPreviewLimit ? (
+            <Button asChild>
+              <Link href="/pricing">See plans &amp; upgrade</Link>
+            </Button>
+          ) : (
+            <Button asChild>
+              <Link href="/settings/billing">Choose in Settings &gt; Billing</Link>
+            </Button>
+          )}
+          <Button variant="outline" asChild>
+            <Link href="/pricing">View all plans</Link>
+          </Button>
+          <Button variant="ghost" asChild>
+            <Link href="/study">Back to your topics</Link>
+          </Button>
+        </div>
+      </EmptyState>
+    );
+  }
+
+  if (!topic) {
+    return (
+      <EmptyState
+        title="Topic not found"
+        description="This topic doesn't exist or may have been moved."
+      >
+        <Button variant="outline" asChild>
+          <Link href="/study">Back to your topics</Link>
+        </Button>
+      </EmptyState>
+    );
+  }
 
   const canUseArabic = availableLanguages.includes("ar");
   const isArabic = language === "ar" && canUseArabic;
