@@ -274,9 +274,10 @@ export default function AccountPage() {
         <>
           <PasswordSection hasPassword={hasPassword} />
           <TwoFactorPanel hasPassword={hasPassword} enabled={!!account.twoFactorEnabled} />
-          <LoginHistoryPanel />
         </>
       )}
+      {/* Not gated on the overview: it fetches independently, so it loads in parallel. */}
+      <LoginHistoryPanel />
     </div>
   );
 }
