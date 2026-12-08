@@ -47,18 +47,28 @@ function accuracyOf(attempts: { isCorrect: boolean }[]): number {
  * classified/timed data — they show an honest "not enough data" state rather than a number
  * derived from too little evidence.
  */
+export interface ProblemStatsAttempt {
+  isCorrect: boolean;
+  answeredAt: Date;
+  timeSpentSeconds: number | null;
+  question: {
+    topicId: string | null;
+    difficulty: string;
+    problemType: "CONCEPTUAL" | "CALCULATION" | null;
+    topic: { title: string; chapter: { title: string } } | null;
+  };
+}
+
+export interface ProblemStatsInput {
+  allAttempts: ProblemStatsAttempt[];
+  profile: { weeklyProblemGoal: number } | null;
+  flaggedCount: number;
+  mockExams: { timeLimit: number | null; totalQuestions: number }[];
+}
+
 export async function getProblemStats(userId: string): Promise<ProblemStats | null> {
   const topicIds = await getAccessibleTopicIds(userId);
   if (topicIds.length === 0) return null;
-
-  const now = new Date();
-  const startOfWeek = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()));
-  startOfWeek.setUTCDate(startOfWeek.getUTCDate() - startOfWeek.getUTCDay());
-  const startOfLastWeek = new Date(startOfWeek);
-  startOfLastWeek.setUTCDate(startOfLastWeek.getUTCDate() - 7);
-
-  const startOfMonth = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), 1));
-  const startOfLastMonth = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() - 1, 1));
 
   const [allAttempts, profile, flaggedCount, mockExams] = await Promise.all([
     prisma.questionAttempt.findMany({
@@ -85,6 +95,22 @@ export async function getProblemStats(userId: string): Promise<ProblemStats | nu
       select: { timeLimit: true, totalQuestions: true },
     }),
   ]);
+
+  return computeProblemStats({ allAttempts, profile, flaggedCount, mockExams });
+}
+
+/** Pure version for callers holding the shared datasets already (the /api/progress loader). */
+export function computeProblemStats(input: ProblemStatsInput): ProblemStats | null {
+  const { allAttempts, profile, flaggedCount, mockExams } = input;
+
+  const now = new Date();
+  const startOfWeek = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()));
+  startOfWeek.setUTCDate(startOfWeek.getUTCDate() - startOfWeek.getUTCDay());
+  const startOfLastWeek = new Date(startOfWeek);
+  startOfLastWeek.setUTCDate(startOfLastWeek.getUTCDate() - 7);
+
+  const startOfMonth = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), 1));
+  const startOfLastMonth = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() - 1, 1));
 
   const overallAccuracy = accuracyOf(allAttempts);
 

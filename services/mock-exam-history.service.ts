@@ -50,12 +50,41 @@ function resultBand(score: number): MockResult {
  * like the Exam Readiness section's estimate) — deliberately more recency-focused, same
  * formula shape, clamped 5-95% and never presented as a guarantee.
  */
+export interface MockHistoryAttempt {
+  id: string;
+  examId: string;
+  completedAt: Date;
+  score: number;
+  timeTaken: number | null;
+  exam: { id: string; title: string; timeLimit: number | null; totalQuestions: number };
+}
+
+export interface MockHistoryInput {
+  attempts: MockHistoryAttempt[];
+  mockQuestionAttempts: {
+    isCorrect: boolean;
+    question: { topicId: string | null; topic: { title: string } | null };
+  }[];
+}
+
 export async function getMockExamHistory(userId: string): Promise<MockExamHistory> {
   const attempts = await prisma.examAttempt.findMany({
     where: { userId, exam: { examType: "MOCK" } },
     include: { exam: { select: { id: true, title: true, timeLimit: true, totalQuestions: true } } },
     orderBy: { completedAt: "asc" },
   });
+
+  const mockQuestionAttempts = await prisma.questionAttempt.findMany({
+    where: { userId, exam: { examType: "MOCK" } },
+    select: { isCorrect: true, question: { select: { topicId: true, topic: { select: { title: true } } } } },
+  });
+
+  return computeMockExamHistory({ attempts, mockQuestionAttempts });
+}
+
+/** Pure version for callers holding the shared datasets already (the /api/progress loader). */
+export function computeMockExamHistory(input: MockHistoryInput): MockExamHistory {
+  const { attempts, mockQuestionAttempts } = input;
 
   const exams: MockExamRow[] = attempts.map((a, i) => ({
     examId: a.examId,
@@ -87,11 +116,6 @@ export async function getMockExamHistory(userId: string): Promise<MockExamHistor
             timedAttempts.length
         )
       : null;
-
-  const mockQuestionAttempts = await prisma.questionAttempt.findMany({
-    where: { userId, exam: { examType: "MOCK" } },
-    select: { isCorrect: true, question: { select: { topicId: true, topic: { select: { title: true } } } } },
-  });
 
   const byTopic = new Map<string, { title: string; correct: number; total: number }>();
   for (const qa of mockQuestionAttempts) {

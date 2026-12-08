@@ -59,6 +59,32 @@ function masteryIcon(band: MasteryBand): MasteryIcon {
  * Trend compares each topic's most recent attempts against the ones before them — needs at
  * least 4 attempts to say anything, otherwise it's left unknown rather than guessed.
  */
+export interface TopicMasteryTopic {
+  id: string;
+  slug: string;
+  title: string;
+  order: number;
+  richContent: unknown;
+  chapterId: string;
+  chapter: { slug: string; title: string; order: number };
+}
+
+export interface TopicMasteryInput {
+  topics: TopicMasteryTopic[];
+  progressRows: {
+    topicId: string;
+    status: string;
+    lastStudied: Date | null;
+    reviewCount: number;
+  }[];
+  attempts: {
+    isCorrect: boolean;
+    answeredAt: Date;
+    question: { topicId: string | null };
+    exam: { examType: string } | null;
+  }[];
+}
+
 export async function getTopicMasteryHeatmap(userId: string): Promise<ChapterMastery[] | null> {
   const topicIds = await getAccessibleTopicIds(userId);
   if (topicIds.length === 0) return null;
@@ -91,6 +117,14 @@ export async function getTopicMasteryHeatmap(userId: string): Promise<ChapterMas
       orderBy: { answeredAt: "asc" },
     }),
   ]);
+
+  return computeTopicMasteryHeatmap({ topics, progressRows, attempts });
+}
+
+/** Pure version for callers holding the shared datasets already (the /api/progress loader). */
+export function computeTopicMasteryHeatmap(input: TopicMasteryInput): ChapterMastery[] | null {
+  const { topics, progressRows, attempts } = input;
+  if (topics.length === 0) return null;
 
   const progressByTopic = new Map(progressRows.map((p) => [p.topicId, p]));
 

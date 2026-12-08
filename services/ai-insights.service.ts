@@ -56,6 +56,13 @@ export interface AIInsightsInput {
   readiness: Awaited<ReturnType<typeof getReadinessMetrics>>;
   stats: Awaited<ReturnType<typeof getUserStats>>;
   mockHistory: Awaited<ReturnType<typeof getMockExamHistory>>;
+  /** Shared question attempts when the caller already fetched them (the /api/progress loader) —
+   *  spares the improvement-trend query below its own round-trip. */
+  allAttempts?: {
+    isCorrect: boolean;
+    answeredAt: Date;
+    question: { topicId: string | null };
+  }[];
 }
 
 export async function getAIInsights(userId: string): Promise<AIInsightsPanel | null> {
@@ -109,11 +116,13 @@ export async function computeAIInsights(input: AIInsightsInput): Promise<AIInsig
   // 2. Improvement highlight — biggest accuracy gain among topics with enough attempts to trust.
   const improvableTopicIds = flat.filter((f) => f.topic.problemsAttempted >= 4).map((f) => f.topic.topicId);
   if (improvableTopicIds.length > 0) {
-    const attempts = await prisma.questionAttempt.findMany({
-      where: { userId, question: { topicId: { in: improvableTopicIds } } },
-      select: { isCorrect: true, answeredAt: true, question: { select: { topicId: true } } },
-      orderBy: { answeredAt: "asc" },
-    });
+    const attempts =
+      input.allAttempts ??
+      (await prisma.questionAttempt.findMany({
+        where: { userId, question: { topicId: { in: improvableTopicIds } } },
+        select: { isCorrect: true, answeredAt: true, question: { select: { topicId: true } } },
+        orderBy: { answeredAt: "asc" },
+      }));
     const byTopic = new Map<string, typeof attempts>();
     for (const a of attempts) {
       const topicId = a.question.topicId;

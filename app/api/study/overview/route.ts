@@ -22,13 +22,7 @@ function scoreBand(score: number): "red" | "orange" | "green" {
  * 50-subrequest limit and fails every cold request with 1101. The flat version is five queries
  * (~0.8 s locally) and assembles the identical shape.
  */
-async function loadCertificationTree(slug: string) {
-  const cert = await prisma.certification.findUnique({
-    where: { slug },
-    select: { id: true, name: true, slug: true },
-  });
-  if (!cert) return null;
-
+async function loadCertificationTree(cert: { id: string; name: string; slug: string }) {
   const [books, chapters] = await Promise.all([
     prisma.book.findMany({
       where: { certificationId: cert.id },
@@ -113,14 +107,58 @@ type CertificationTree = Awaited<ReturnType<typeof loadCertificationTree>>;
 const TREE_CACHE_TTL_MS = 60_000;
 const treeCache = new Map<string, { value: NonNullable<CertificationTree>; expiresAt: number }>();
 
-async function getCertificationTree(slug: string): Promise<CertificationTree> {
-  const cached = treeCache.get(slug);
+/** Colo-level cache (survives isolate churn, unlike the Map above): at this app's traffic level
+ *  most requests land on a fresh isolate, so a per-isolate cache alone almost never hits. The
+ *  tree is static catalog content — no user data — so the Cache API is safe here. Keyed by slug
+ *  on a synthetic origin that only this Worker ever reads or writes. */
+function treeCacheRequest(slug: string): Request {
+  return new Request(`https://accora-tree.internal/${slug}`);
+}
+
+/** Cloudflare's per-colo cache (not in the standard DOM CacheStorage typing). */
+function treeCacheStore(): Cache | undefined {
+  if (typeof caches === "undefined") return undefined;
+  return (caches as unknown as { default?: Cache }).default;
+}
+
+async function getCertificationTree(
+  cert: { id: string; name: string; slug: string }
+): Promise<CertificationTree> {
+  const cached = treeCache.get(cert.slug);
   if (cached && cached.expiresAt > Date.now()) return cached.value;
 
-  const value = await loadCertificationTree(slug);
+  const store = treeCacheStore();
+  if (store) {
+    try {
+      const hit = await store.match(treeCacheRequest(cert.slug));
+      if (hit) {
+        const value = (await hit.json()) as NonNullable<CertificationTree>;
+        if (treeCache.size > 100) treeCache.clear();
+        treeCache.set(cert.slug, { value, expiresAt: Date.now() + TREE_CACHE_TTL_MS });
+        return value;
+      }
+    } catch {
+      // Cache API unavailable — fall through to the database.
+    }
+  }
+
+  const value = await loadCertificationTree(cert);
   if (value) {
     if (treeCache.size > 100) treeCache.clear();
-    treeCache.set(slug, { value, expiresAt: Date.now() + TREE_CACHE_TTL_MS });
+    treeCache.set(cert.slug, { value, expiresAt: Date.now() + TREE_CACHE_TTL_MS });
+
+    if (store) {
+      try {
+        await store.put(
+          treeCacheRequest(cert.slug),
+          new Response(JSON.stringify(value), {
+            headers: { "Content-Type": "application/json", "Cache-Control": "public, max-age=60" },
+          })
+        );
+      } catch {
+        // Best-effort: the isolate cache above still applies.
+      }
+    }
   }
   return value;
 }
@@ -178,12 +216,11 @@ export async function GET(request: NextRequest) {
       : entitledCertifications;
   const certifications = filtered.length > 0 ? filtered : entitledCertifications;
 
-  const selectedSlug =
-    requestedSlug && certifications.some((c) => c.slug === requestedSlug)
-      ? requestedSlug
-      : certifications[0].slug;
+  const selectedCert =
+    (requestedSlug && certifications.find((c) => c.slug === requestedSlug)) || certifications[0];
+  const selectedSlug = selectedCert.slug;
 
-  const certification = await getCertificationTree(selectedSlug);
+  const certification = await getCertificationTree(selectedCert);
 
   if (!certification) {
     return NextResponse.json({ error: "Certification not found" }, { status: 404 });
@@ -208,18 +245,29 @@ export async function GET(request: NextRequest) {
   // and this week) — every row is small, and the dashboard's per-request CPU budget cannot afford
   // repeated round-trips.
   const [progressRows, allWeakProgress, bookmarks, failedExamCount] = await Promise.all([
-    prisma.studyProgress.findMany({ where: { userId } }),
+    prisma.studyProgress.findMany({
+      where: { userId },
+      select: { topicId: true, status: true, score: true, timeSpent: true, lastStudied: true },
+    }),
     prisma.studyProgress.findMany({
       where: { userId, score: { not: null } },
       orderBy: { score: "asc" },
       take: 5,
-      include: { topic: { include: { chapter: true } } },
+      select: {
+        topicId: true,
+        score: true,
+        topic: { select: { slug: true, title: true, chapter: { select: { id: true, slug: true } } } },
+      },
     }),
     prisma.bookmark.findMany({
       where: { userId },
       orderBy: { createdAt: "desc" },
       take: 3,
-      include: { topic: { include: { chapter: true } } },
+      select: {
+        id: true,
+        topicId: true,
+        topic: { select: { slug: true, title: true, chapter: { select: { id: true, slug: true } } } },
+      },
     }),
     prisma.examAttempt.count({ where: { userId, passed: false } }),
   ]);

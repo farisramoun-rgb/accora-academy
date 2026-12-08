@@ -86,7 +86,55 @@ function scoreBand(score: number): "red" | "orange" | "green" {
  *  transparent heuristic — not a real predictive model — blending topic coverage (40%),
  *  practice accuracy (40%), and study consistency via streak (20%), so it's explainable
  *  rather than a black box. */
+export interface ReadinessInput {
+  accessibleTopicIds: string[];
+  studyProgress: { topicId: string; status: string; timeSpent: number; lastStudied: Date | null }[];
+  questionAttempts: { isCorrect: boolean; answeredAt: Date }[];
+  streak: number;
+  profile: { dailyGoal: number; targetExamDate: Date | null } | null;
+  lastActivityCertName: string | null;
+}
+
 export async function getReadinessMetrics(userId: string): Promise<ReadinessMetrics> {
+  const [accessibleTopicIds, studyProgress, questionAttempts, user, profile, lastActivity] =
+    await Promise.all([
+      getAccessibleTopicIds(userId),
+      prisma.studyProgress.findMany({
+        where: { userId },
+        select: { topicId: true, status: true, timeSpent: true, lastStudied: true },
+      }),
+      prisma.questionAttempt.findMany({
+        where: { userId },
+        select: { isCorrect: true, answeredAt: true },
+      }),
+      prisma.user.findUnique({ where: { id: userId }, select: { streak: true } }),
+      prisma.profile.findUnique({
+        where: { userId },
+        select: { dailyGoal: true, targetExamDate: true },
+      }),
+      prisma.studyProgress.findFirst({
+        where: { userId },
+        orderBy: { lastStudied: "desc" },
+        select: {
+          topic: { select: { chapter: { select: { certification: { select: { name: true } } } } } },
+        },
+      }),
+    ]);
+
+  return computeReadinessMetrics({
+    accessibleTopicIds,
+    studyProgress,
+    questionAttempts,
+    streak: user?.streak ?? 0,
+    profile,
+    lastActivityCertName: lastActivity?.topic.chapter.certification.name ?? null,
+  });
+}
+
+/** Pure version for callers holding the shared datasets already (the /api/progress loader).
+ *  All counts below are derivations over the supplied rows — arithmetically identical to the
+ *  previous per-metric count queries. */
+export function computeReadinessMetrics(input: ReadinessInput): ReadinessMetrics {
   const startOfWeek = new Date();
   startOfWeek.setHours(0, 0, 0, 0);
   startOfWeek.setDate(startOfWeek.getDate() - startOfWeek.getDay());
@@ -98,42 +146,24 @@ export async function getReadinessMetrics(userId: string): Promise<ReadinessMetr
   const startOfToday = new Date();
   startOfToday.setHours(0, 0, 0, 0);
 
-  const [
-    accessibleTopicIds,
-    totalAttempts,
-    weekAttempts,
-    correctAttempts,
-    monthProgress,
-    todayProgress,
-    user,
-    profile,
-    lastActivity,
-  ] = await Promise.all([
-    getAccessibleTopicIds(userId),
-    prisma.questionAttempt.count({ where: { userId } }),
-    prisma.questionAttempt.count({ where: { userId, answeredAt: { gte: startOfWeek } } }),
-    prisma.questionAttempt.count({ where: { userId, isCorrect: true } }),
-    prisma.studyProgress.findMany({
-      where: { userId, lastStudied: { gte: startOfMonth } },
-      select: { timeSpent: true },
-    }),
-    prisma.studyProgress.findMany({
-      where: { userId, lastStudied: { gte: startOfToday } },
-      select: { timeSpent: true },
-    }),
-    prisma.user.findUnique({ where: { id: userId }, select: { streak: true } }),
-    prisma.profile.findUnique({ where: { userId } }),
-    prisma.studyProgress.findFirst({
-      where: { userId },
-      orderBy: { lastStudied: "desc" },
-      include: { topic: { include: { chapter: { include: { certification: true } } } } },
-    }),
-  ]);
+  const { accessibleTopicIds, studyProgress } = input;
+  const totalAttempts = input.questionAttempts.length;
+  const weekAttempts = input.questionAttempts.filter((a) => a.answeredAt >= startOfWeek).length;
+  const correctAttempts = input.questionAttempts.filter((a) => a.isCorrect).length;
+  const monthProgress = studyProgress.filter((p) => p.lastStudied && p.lastStudied >= startOfMonth);
+  const todayProgress = studyProgress.filter((p) => p.lastStudied && p.lastStudied >= startOfToday);
+  const user = { streak: input.streak };
+  const profile = input.profile;
+  const lastActivity =
+    input.lastActivityCertName !== null
+      ? { topic: { chapter: { certification: { name: input.lastActivityCertName } } } }
+      : null;
 
   const totalTopics = accessibleTopicIds.length;
-  const completedTopics = await prisma.studyProgress.count({
-    where: { userId, status: { in: ["COMPLETED", "MASTERED"] }, topicId: { in: accessibleTopicIds } },
-  });
+  const accessibleSet = new Set(accessibleTopicIds);
+  const completedTopics = studyProgress.filter(
+    (p) => (p.status === "COMPLETED" || p.status === "MASTERED") && accessibleSet.has(p.topicId)
+  ).length;
 
   const accuracy = totalAttempts > 0 ? Math.round((correctAttempts / totalAttempts) * 100) : 0;
   const coveragePercent = totalTopics > 0 ? (completedTopics / totalTopics) * 100 : 0;

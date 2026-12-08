@@ -34,15 +34,29 @@ export async function getActivityMetrics(userId: string): Promise<ActivityMetric
   const startUTC = new Date(todayUTC);
   startUTC.setUTCDate(startUTC.getUTCDate() - 89);
 
-  const startOfWeekUTC = new Date(todayUTC);
-  startOfWeekUTC.setUTCDate(startOfWeekUTC.getUTCDate() - startOfWeekUTC.getUTCDay());
-
-  const startOfMonthUTC = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), 1));
-
   const rows = await prisma.studyProgress.findMany({
     where: { userId, lastStudied: { gte: startUTC } },
     select: { lastStudied: true, timeSpent: true },
   });
+
+  return computeActivityMetrics(rows, now);
+}
+
+/** Pure version for callers that already hold the user's progress rows (the /api/progress
+ *  loader) — rows older than the 90-day window are ignored by the bucketing below. */
+export function computeActivityMetrics(
+  rows: { lastStudied: Date | null; timeSpent: number }[],
+  nowArg?: Date
+): ActivityMetrics {
+  const now = nowArg ?? new Date();
+  const todayUTC = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()));
+  const startUTC = new Date(todayUTC);
+  startUTC.setUTCDate(startUTC.getUTCDate() - 89);
+
+  const startOfWeekUTC = new Date(todayUTC);
+  startOfWeekUTC.setUTCDate(startOfWeekUTC.getUTCDate() - startOfWeekUTC.getUTCDay());
+
+  const startOfMonthUTC = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), 1));
 
   const minutesByDate = new Map<string, number>();
   for (const r of rows) {

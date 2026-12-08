@@ -44,11 +44,27 @@ function sectionBand(score: number): SectionBand {
  * "Days to ready" and "confidence level" are transparent pace/data-volume heuristics, not a
  * statistical model — documented inline, not meant to read as more authoritative than that.
  */
+export interface ExamReadinessTopic {
+  id: string;
+  chapterId: string;
+  richContent: unknown;
+  chapter: { title: string; order: number };
+}
+
+export interface ExamReadinessInput {
+  topics: ExamReadinessTopic[];
+  progressRows: { topicId: string; status: string; lastStudied: Date | null }[];
+  questionAttempts: {
+    isCorrect: boolean;
+    question: { topicId: string | null };
+    exam: { examType: string } | null;
+  }[];
+  mockExamCount: number;
+}
+
 export async function getExamReadiness(userId: string): Promise<ExamReadiness | null> {
   const topicIds = await getAccessibleTopicIds(userId);
   if (topicIds.length === 0) return null;
-
-  const fourteenDaysAgo = new Date(Date.now() - 14 * 24 * 60 * 60 * 1000);
 
   const [topics, progressRows, questionAttempts, mockExamCount] = await Promise.all([
     prisma.topic.findMany({
@@ -65,6 +81,14 @@ export async function getExamReadiness(userId: string): Promise<ExamReadiness | 
     }),
     prisma.exam.count({ where: { userId, examType: "MOCK", isCompleted: true } }),
   ]);
+
+  return computeExamReadiness({ topics, progressRows, questionAttempts, mockExamCount });
+}
+
+/** Pure version for callers holding the shared datasets already (the /api/progress loader). */
+export function computeExamReadiness(input: ExamReadinessInput): ExamReadiness | null {
+  const { topics, progressRows, questionAttempts, mockExamCount } = input;
+  const fourteenDaysAgo = new Date(Date.now() - 14 * 24 * 60 * 60 * 1000);
 
   const progressByTopic = new Map(progressRows.map((p) => [p.topicId, p]));
 
