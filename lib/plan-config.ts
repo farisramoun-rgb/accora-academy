@@ -6,8 +6,11 @@ export const PLANS = {
   FREE: {
     name: "Free",
     price: 0,
+    yearlyPrice: 0,
     stripePriceId: null,
     stripeYearlyPriceId: null,
+    paddlePriceId: null,
+    paddleYearlyPriceId: null,
     features: [
       "1 section preview (first 5 topics)",
       "1 sample mock exam, no retakes",
@@ -39,8 +42,11 @@ export const PLANS = {
   STARTER: {
     name: "Starter",
     price: 39,
+    yearlyPrice: 390,
     stripePriceId: process.env.STRIPE_STARTER_PRICE_ID!,
     stripeYearlyPriceId: process.env.STRIPE_STARTER_YEARLY_PRICE_ID || null,
+    paddlePriceId: process.env.PADDLE_PRICE_STARTER || null,
+    paddleYearlyPriceId: process.env.PADDLE_PRICE_STARTER_YEARLY || null,
     features: [
       "1 section only (e.g. CPA FAR)",
       "Full section content",
@@ -73,8 +79,11 @@ export const PLANS = {
   PRO: {
     name: "Pro",
     price: 79,
+    yearlyPrice: 790,
     stripePriceId: process.env.STRIPE_PRO_PRICE_ID!,
     stripeYearlyPriceId: process.env.STRIPE_PRO_YEARLY_PRICE_ID || null,
+    paddlePriceId: process.env.PADDLE_PRICE_PRO || null,
+    paddleYearlyPriceId: process.env.PADDLE_PRICE_PRO_YEARLY || null,
     features: [
       "1 full certification (all sections)",
       "Unlimited AI tutor",
@@ -107,8 +116,11 @@ export const PLANS = {
   ELITE: {
     name: "Elite",
     price: 129,
+    yearlyPrice: 1290,
     stripePriceId: process.env.STRIPE_ELITE_PRICE_ID!,
     stripeYearlyPriceId: process.env.STRIPE_ELITE_YEARLY_PRICE_ID || null,
+    paddlePriceId: process.env.PADDLE_PRICE_ELITE || null,
+    paddleYearlyPriceId: process.env.PADDLE_PRICE_ELITE_YEARLY || null,
     features: [
       "Any 3 certifications, full access",
       "Unlimited AI tutor",
@@ -142,8 +154,11 @@ export const PLANS = {
   UNLIMITED: {
     name: "Unlimited",
     price: 199,
+    yearlyPrice: 1990,
     stripePriceId: process.env.STRIPE_UNLIMITED_PRICE_ID!,
     stripeYearlyPriceId: process.env.STRIPE_UNLIMITED_YEARLY_PRICE_ID || null,
+    paddlePriceId: process.env.PADDLE_PRICE_UNLIMITED || null,
+    paddleYearlyPriceId: process.env.PADDLE_PRICE_UNLIMITED_YEARLY || null,
     features: [
       "All 9+ certifications",
       "New certifications auto-included",

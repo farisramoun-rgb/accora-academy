@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
-import { createCheckoutSession } from "@/services/payment.service";
+import { createPaddleCheckout, cancelPaddleSubscription } from "@/services/payment.service";
 import { validateDiscountCode } from "@/services/monetization.service";
 import { clearEntitlements } from "@/services/entitlement.service";
 import { PLANS, type PlanType } from "@/lib/stripe";
@@ -30,13 +30,22 @@ export async function POST(request: NextRequest) {
     }
   }
 
-  // Free is the only plan with no real Stripe price — checked explicitly rather than by
-  // `!PLANS[plan].stripePriceId`, since an unset (but intended-to-exist) Stripe env var for a
+  // Free is the only plan with no real Paddle price — checked explicitly rather than by
+  // `!PLANS[plan].paddlePriceId`, since an unset (but intended-to-exist) Paddle env var for a
   // paid plan also evaluates falsy and would otherwise silently masquerade as free.
   if (plan === "FREE") {
     const existing = await prisma.subscription.findFirst({
       where: { userId: session.user.id },
     });
+
+    // A live Paddle subscription can't be downgraded locally: cancel at period end via Paddle
+    // and let the webhook drop the plan to FREE when the period actually ends. Downgrading the
+    // row here would just be overwritten by the next subscription.updated event.
+    if (existing?.paddleSubscriptionId && existing.status !== "CANCELED" && !existing.cancelAtPeriodEnd) {
+      await cancelPaddleSubscription(session.user.id);
+      return NextResponse.json({ downgraded: true, plan: existing.plan, cancelAtPeriodEnd: true });
+    }
+
     const planChanged = existing?.plan !== "FREE";
     if (existing) {
       await prisma.subscription.update({
@@ -53,10 +62,10 @@ export async function POST(request: NextRequest) {
   }
 
   try {
-    const checkoutSession = await createCheckoutSession(session.user.id, plan, billingInterval, discountCode);
-    return NextResponse.json({ url: checkoutSession.url });
+    const checkout = await createPaddleCheckout(session.user.id, plan, billingInterval, discountCode);
+    return NextResponse.json({ transactionId: checkout.transactionId, url: checkout.checkoutUrl });
   } catch (error) {
-    logger.error("Checkout session creation failed", error as Error, { plan, discountCode });
+    logger.error("Paddle checkout creation failed", error as Error, { plan, discountCode });
     return NextResponse.json(
       { error: "Could not start checkout. Billing isn't fully configured in this environment yet." },
       { status: 500 }

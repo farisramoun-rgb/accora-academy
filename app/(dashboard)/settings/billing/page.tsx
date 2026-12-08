@@ -12,7 +12,8 @@ import { Separator } from "@/components/ui/separator";
 import { Check, CreditCard, Tag, HelpCircle } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { EntitlementPicker } from "@/components/study/entitlement-picker";
-import { createBillingPortal } from "@/actions/account";
+import { cancelSubscription } from "@/actions/account";
+import { openPaddleCheckout } from "@/lib/paddle-checkout";
 
 interface PricingPlan {
   id: string;
@@ -49,7 +50,7 @@ export default function SettingsBillingPage() {
   const [currentPlan, setCurrentPlan] = useState("STARTER");
   const [loading, setLoading] = useState(true);
   const [pendingPlan, setPendingPlan] = useState<string | null>(null);
-  const [openingPortal, setOpeningPortal] = useState(false);
+  const [cancelling, setCancelling] = useState(false);
   const [discountCode, setDiscountCode] = useState("");
 
   useEffect(() => {
@@ -83,19 +84,23 @@ export default function SettingsBillingPage() {
 
   const isPaidPlan = subscription !== null && currentPlan !== "STARTER" && currentPlan !== "FREE";
 
-  const openBillingPortal = async () => {
-    setOpeningPortal(true);
+  const handleCancelSubscription = async () => {
+    if (!window.confirm("Cancel your subscription at the end of the current billing period? You'll keep full access until then.")) {
+      return;
+    }
+    setCancelling(true);
     try {
-      const result = await createBillingPortal();
+      const result = await cancelSubscription();
       if (result.error) {
         toast.error(result.error);
         return;
       }
-      if (result.data?.url) window.location.href = result.data.url;
+      setSubscription((prev) => (prev ? { ...prev, cancelAtPeriodEnd: true } : prev));
+      toast.success("Your subscription will cancel at the end of the current period.");
     } catch {
-      toast.error("Could not open the billing portal. Please try again.");
+      toast.error("Could not cancel the subscription. Please try again.");
     } finally {
-      setOpeningPortal(false);
+      setCancelling(false);
     }
   };
 
@@ -114,8 +119,8 @@ export default function SettingsBillingPage() {
         return;
       }
 
-      if (data.url) {
-        window.location.href = data.url;
+      if (data.transactionId || data.url) {
+        await openPaddleCheckout(data.transactionId, data.url);
         return;
       }
 
@@ -181,19 +186,29 @@ export default function SettingsBillingPage() {
             <div className="rounded-lg border bg-muted/30 p-3">
               <p className="text-xs text-muted-foreground">Payment method</p>
               <p className="mt-1 font-semibold">
-                {isPaidPlan ? "Managed by Stripe" : "None required"}
+                {isPaidPlan ? "Managed by Paddle" : "None required"}
               </p>
             </div>
           </div>
 
           {isPaidPlan && (
             <div className="flex flex-wrap items-center gap-3">
-              <Button variant="outline" size="sm" onClick={openBillingPortal} disabled={openingPortal}>
-                {openingPortal ? "Opening..." : "Manage payment methods & invoices"}
-              </Button>
-              <p className="text-xs text-muted-foreground">
-                Opens the secure Stripe portal — update your card, download invoices, or cancel anytime.
-              </p>
+              {subscription?.cancelAtPeriodEnd ? (
+                <p className="text-sm text-muted-foreground">
+                  Your subscription is set to cancel when the current period ends (
+                  {formatDate(subscription.currentPeriodEnd ?? null)}). You keep full access until then.
+                </p>
+              ) : (
+                <>
+                  <Button variant="outline" size="sm" onClick={handleCancelSubscription} disabled={cancelling}>
+                    {cancelling ? "Cancelling..." : "Cancel subscription"}
+                  </Button>
+                  <p className="text-xs text-muted-foreground">
+                    Payments are handled by Paddle — cancel anytime; you keep full access until{" "}
+                    {formatDate(subscription?.currentPeriodEnd ?? null)}.
+                  </p>
+                </>
+              )}
             </div>
           )}
         </CardContent>
@@ -204,7 +219,7 @@ export default function SettingsBillingPage() {
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h2 className="text-lg font-semibold">Plans</h2>
-            <p className="text-sm text-muted-foreground">Upgrade, downgrade, or switch — changes follow Stripe's proration rules.</p>
+            <p className="text-sm text-muted-foreground">Upgrade, downgrade, or switch — checkout is handled securely by Paddle.</p>
           </div>
           <div className="flex items-center gap-2">
             <Tag className="h-4 w-4 text-muted-foreground" />
@@ -299,7 +314,7 @@ export default function SettingsBillingPage() {
           <div>
             <p className="font-medium">Can I cancel anytime?</p>
             <p className="mt-0.5 text-muted-foreground">
-              Yes — use the Stripe portal above to cancel. You keep full access until the end of the
+              Yes — use the Cancel subscription button above. You keep full access until the end of the
               current billing period, then drop to the free tier.
             </p>
           </div>
@@ -307,8 +322,8 @@ export default function SettingsBillingPage() {
           <div>
             <p className="font-medium">What happens when I switch plans?</p>
             <p className="mt-0.5 text-muted-foreground">
-              Upgrades apply immediately with prorated charges; downgrades take effect at the next
-              renewal so you don&apos;t lose time you&apos;ve paid for.
+              Upgrades apply immediately through Paddle checkout; cancellations take effect at the end of
+              the current billing period so you don&apos;t lose time you&apos;ve paid for.
             </p>
           </div>
           <Separator />

@@ -10,7 +10,7 @@ import {
   changePassword,
   deactivateUser,
 } from "@/services/auth.service";
-import { createCheckoutSession, createPortalSession } from "@/services/payment.service";
+import { createPaddleCheckout, cancelPaddleSubscription } from "@/services/payment.service";
 import { accountSchema, passwordSchema } from "@/schemas/account";
 import { compare } from "bcryptjs";
 import { prisma } from "@/lib/prisma";
@@ -160,30 +160,32 @@ export async function getAccountOverview() {
   }
 }
 
-export async function createCheckout(plan: "PRO" | "ELITE" | "UNLIMITED", interval: "monthly" | "yearly") {
+export async function createCheckout(plan: "STARTER" | "PRO" | "ELITE" | "UNLIMITED", interval: "monthly" | "yearly") {
   const session = await auth();
   if (!session?.user?.id) {
     return { error: "Unauthorized" };
   }
 
   try {
-    const checkoutSession = await createCheckoutSession(session.user.id, plan, interval);
-    return { data: { url: checkoutSession.url } };
+    const checkout = await createPaddleCheckout(session.user.id, plan, interval);
+    return { data: { transactionId: checkout.transactionId, url: checkout.checkoutUrl } };
   } catch (error) {
-    return { error: error instanceof Error ? error.message : "Failed to create checkout session" };
+    return { error: error instanceof Error ? error.message : "Failed to create checkout" };
   }
 }
 
-export async function createBillingPortal() {
+/** Cancels the Paddle subscription at the end of the current billing period (no portal needed):
+ *  the user keeps full access until currentPeriodEnd, then the webhook drops them to Free. */
+export async function cancelSubscription() {
   const session = await auth();
   if (!session?.user?.id) {
     return { error: "Unauthorized" };
   }
 
   try {
-    const portalSession = await createPortalSession(session.user.id);
-    return { data: { url: portalSession.url } };
+    await cancelPaddleSubscription(session.user.id);
+    return { success: true };
   } catch (error) {
-    return { error: error instanceof Error ? error.message : "Failed to create portal session" };
+    return { error: error instanceof Error ? error.message : "Failed to cancel subscription" };
   }
 }

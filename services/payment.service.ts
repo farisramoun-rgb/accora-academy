@@ -1,10 +1,59 @@
-import { stripe, PLANS } from "@/lib/stripe";
+import { PLANS } from "@/lib/stripe";
 import { prisma } from "@/lib/prisma";
 import { logger } from "@/lib/logger";
+import { invalidateServerCache } from "@/lib/server-cache";
 import type { PlanType } from "@/lib/stripe";
 import { validateDiscountCode, incrementDiscountRedemption } from "@/services/monetization.service";
 import { clearEntitlements } from "@/services/entitlement.service";
-import Stripe from "stripe";
+
+/**
+ * Paddle (merchant of record) replaces Stripe for customer checkout and subscription
+ * provisioning. Sandbox keys (`test_...`) talk to api.sandbox.paddle.com; live keys to
+ * api.paddle.com — override with PADDLE_API_BASE if ever needed. Prices carry a 7-day trial
+ * (configured in the catalog script, scripts/setup-paddle-catalog.mjs), so a fresh subscription
+ * arrives with status `trialing`, which we store as TRIALING with full plan access until the
+ * trial/billing period ends.
+ *
+ * The Stripe-era admin tools in monetization/support services are untouched by this change and
+ * now operate only on legacy Stripe rows.
+ */
+
+function paddleBaseUrl(): string {
+  if (process.env.PADDLE_API_BASE) return process.env.PADDLE_API_BASE.replace(/\/$/, "");
+  const key = process.env.PADDLE_API_KEY ?? "";
+  return key.startsWith("test_") ? "https://api.sandbox.paddle.com" : "https://api.paddle.com";
+}
+
+async function paddleFetch<T>(path: string, init: RequestInit): Promise<T> {
+  const apiKey = process.env.PADDLE_API_KEY;
+  if (!apiKey) throw new Error("Paddle isn't configured yet (missing PADDLE_API_KEY)");
+
+  const res = await fetch(`${paddleBaseUrl()}${path}`, {
+    ...init,
+    headers: {
+      Authorization: `Bearer ${apiKey}`,
+      "Content-Type": "application/json",
+      ...init.headers,
+    },
+  });
+  const body = (await res.json().catch(() => null)) as { data?: T; error?: { message?: string } } | null;
+  if (!res.ok) {
+    throw new Error(`Paddle API ${init.method ?? "GET"} ${path} failed (${res.status}): ${body?.error?.message ?? "unknown error"}`);
+  }
+  return body?.data as T;
+}
+
+export function getPaddlePriceId(plan: PlanType, interval: "monthly" | "yearly"): string | null {
+  const config = PLANS[plan];
+  return interval === "yearly" ? config.paddleYearlyPriceId : config.paddlePriceId;
+}
+
+export function planForPaddlePriceId(priceId: string): PlanType | null {
+  for (const [plan, config] of Object.entries(PLANS) as [PlanType, (typeof PLANS)[PlanType]][]) {
+    if (config.paddlePriceId === priceId || config.paddleYearlyPriceId === priceId) return plan;
+  }
+  return null;
+}
 
 export async function getSubscription(userId: string) {
   return prisma.subscription.findFirst({
@@ -13,233 +62,264 @@ export async function getSubscription(userId: string) {
   });
 }
 
-export async function createCheckoutSession(
+async function ensurePaddleCustomer(userId: string): Promise<{ subscriptionId: string; customerId: string }> {
+  let subscription = await prisma.subscription.findFirst({ where: { userId } });
+  if (!subscription) {
+    subscription = await prisma.subscription.create({
+      data: { userId, plan: "STARTER", status: "ACTIVE" },
+    });
+  }
+
+  if (!subscription.paddleCustomerId) {
+    const user = await prisma.user.findUnique({ where: { id: userId } });
+    const customer = await paddleFetch<{ id: string }>("/customers", {
+      method: "POST",
+      body: JSON.stringify({
+        email: user?.email || undefined,
+        name: user?.name || undefined,
+        custom_data: { userId },
+      }),
+    });
+
+    await prisma.subscription.update({
+      where: { id: subscription.id },
+      data: { paddleCustomerId: customer.id },
+    });
+    subscription.paddleCustomerId = customer.id;
+  }
+
+  return { subscriptionId: subscription.id, customerId: subscription.paddleCustomerId };
+}
+
+/** Creates a Paddle transaction for the chosen price. The client opens it via Paddle.js
+ *  overlay (preferred, keeps the user on-site) or falls back to the hosted checkout URL.
+ *  Discount codes are validated against our database and carried in custom_data for redemption
+ *  counting; the matching code must also exist in Paddle for the discount to apply at checkout. */
+export async function createPaddleCheckout(
   userId: string,
   plan: PlanType,
   interval: "monthly" | "yearly",
   discountCode?: string
 ) {
-  const planConfig = PLANS[plan];
-  if (!planConfig.stripePriceId) throw new Error("Invalid plan");
-
-  // Yearly billing uses a separate Stripe price; if it isn't configured we must fail loudly
-  // rather than silently charge the monthly price for what the customer believes is a year.
-  const stripePriceId =
-    interval === "yearly"
-      ? planConfig.stripeYearlyPriceId ??
-        (() => {
-          throw new Error("Yearly billing isn't configured for this plan yet — please choose monthly.");
-        })()
-      : planConfig.stripePriceId;
+  const priceId = getPaddlePriceId(plan, interval);
+  if (!priceId) {
+    throw new Error(
+      interval === "yearly"
+        ? "Yearly billing isn't configured for this plan yet — please choose monthly."
+        : "Checkout isn't configured for this plan yet — please contact support."
+    );
+  }
 
   let appliedDiscountCode: string | undefined;
-  let stripeCouponId: string | undefined;
   if (discountCode) {
     const result = await validateDiscountCode(discountCode, plan);
     if (!result.valid || !result.discount) {
       throw new Error(result.error ?? "Invalid discount code");
     }
-    if (!result.discount.stripeCouponId) {
-      throw new Error("This discount code could not be applied — it has no linked Stripe coupon");
-    }
     appliedDiscountCode = result.discount.code;
-    stripeCouponId = result.discount.stripeCouponId;
   }
 
-  let subscription = await prisma.subscription.findFirst({
-    where: { userId },
+  const { customerId } = await ensurePaddleCustomer(userId);
+
+  const transaction = await paddleFetch<{ id: string; checkout?: { url?: string } | null }>("/transactions", {
+    method: "POST",
+    body: JSON.stringify({
+      customer_id: customerId,
+      items: [{ price_id: priceId, quantity: 1 }],
+      custom_data: { userId, plan, interval, discountCode: appliedDiscountCode ?? "" },
+    }),
   });
 
-  if (!subscription) {
-    subscription = await prisma.subscription.create({
-      data: {
-        userId,
-        plan: "STARTER",
-        status: "ACTIVE",
-      },
-    });
-  }
-
-  if (!subscription.stripeCustomerId) {
-    const user = await prisma.user.findUnique({ where: { id: userId } });
-    const customer = await stripe.customers.create({
-      email: user?.email || undefined,
-      name: user?.name || undefined,
-      metadata: { userId },
-    });
-
-    await prisma.subscription.update({
-      where: { id: subscription.id },
-      data: { stripeCustomerId: customer.id },
-    });
-
-    subscription.stripeCustomerId = customer.id;
-  }
-
-  const session = await stripe.checkout.sessions.create({
-    customer: subscription.stripeCustomerId,
-    mode: "subscription",
-    payment_method_types: ["card"],
-    line_items: [
-      {
-        price: stripePriceId,
-        quantity: 1,
-      },
-    ],
-    discounts: stripeCouponId ? [{ coupon: stripeCouponId }] : undefined,
-    success_url: `${process.env.NEXTAUTH_URL}/settings/billing?success=true`,
-    cancel_url: `${process.env.NEXTAUTH_URL}/settings/billing?canceled=true`,
-    metadata: { userId, plan, discountCode: appliedDiscountCode ?? "" },
-    subscription_data: {
-      metadata: { userId, plan },
-    },
-  });
-
-  if (appliedDiscountCode) {
-    await prisma.subscription.update({
-      where: { id: subscription.id },
-      data: { discountCode: appliedDiscountCode },
-    });
-  }
-
-  return session;
+  return { transactionId: transaction.id, checkoutUrl: transaction.checkout?.url ?? null };
 }
 
-export async function createPortalSession(userId: string) {
-  const subscription = await prisma.subscription.findFirst({
-    where: { userId },
-  });
-
-  if (!subscription?.stripeCustomerId) {
+/** Cancels at the end of the current billing period (the Paddle equivalent of the old Stripe
+ *  portal cancel). The webhook's subscription.updated (scheduled_change) confirms the state. */
+export async function cancelPaddleSubscription(userId: string) {
+  const subscription = await prisma.subscription.findFirst({ where: { userId } });
+  if (!subscription?.paddleSubscriptionId) {
     throw new Error("No active subscription found");
   }
 
-  const session = await stripe.billingPortal.sessions.create({
-    customer: subscription.stripeCustomerId,
-    return_url: `${process.env.NEXTAUTH_URL}/settings/billing`,
+  await paddleFetch(`/subscriptions/${subscription.paddleSubscriptionId}/cancel`, {
+    method: "PATCH",
+    body: JSON.stringify({ effective_from: "next_billing_period" }),
   });
 
-  return session;
+  await prisma.subscription.update({
+    where: { id: subscription.id },
+    data: { cancelAtPeriodEnd: true },
+  });
+
+  return { canceledAtPeriodEnd: true };
 }
 
-export async function handleWebhookEvent(event: Stripe.Event) {
+// ---------- Webhook provisioning ----------
+
+interface PaddleSubscriptionData {
+  id?: string;
+  status?: string;
+  customer_id?: string;
+  items?: { data?: { price?: { id?: string } }[] };
+  current_billing_period?: { starts_at?: string; ends_at?: string } | null;
+  scheduled_change?: { action?: string; effective_at?: string } | null;
+  custom_data?: Record<string, string> | null;
+}
+
+interface PaddleTransactionData {
+  id?: string;
+  customer_id?: string;
+  subscription_id?: string | null;
+  custom_data?: Record<string, string> | null;
+  details?: { totals?: { total?: string; currency_code?: string } };
+}
+
+export interface PaddleWebhookEvent {
+  event_type: string;
+  data: PaddleSubscriptionData | PaddleTransactionData;
+}
+
+function mapPaddleStatus(status: string | undefined): "ACTIVE" | "TRIALING" | "PAST_DUE" | "CANCELED" | "INCOMPLETE" {
+  switch (status) {
+    case "trialing":
+      return "TRIALING";
+    case "active":
+      return "ACTIVE";
+    case "past_due":
+      return "PAST_DUE";
+    case "canceled":
+      return "CANCELED";
+    default:
+      return "INCOMPLETE";
+  }
+}
+
+async function resolveUserIdForPaddle(
+  customerId: string | undefined,
+  paddleSubscriptionId: string | undefined,
+  customUserId?: string
+): Promise<string | null> {
+  if (customUserId) return customUserId;
+  if (paddleSubscriptionId) {
+    const bySub = await prisma.subscription.findFirst({
+      where: { paddleSubscriptionId },
+      select: { userId: true },
+    });
+    if (bySub) return bySub.userId;
+  }
+  if (customerId) {
+    const byCustomer = await prisma.subscription.findFirst({
+      where: { paddleCustomerId: customerId },
+      select: { userId: true },
+    });
+    if (byCustomer) return byCustomer.userId;
+  }
+  return null;
+}
+
+async function syncPaddleSubscription(data: PaddleSubscriptionData) {
+  const paddleSubscriptionId = data.id;
+  const priceId = data.items?.data?.[0]?.price?.id;
+  if (!paddleSubscriptionId || !priceId) return;
+
+  const plan = planForPaddlePriceId(priceId);
+  if (!plan) {
+    logger.warn("Paddle webhook: unknown price id, skipping provision", { priceId });
+    return;
+  }
+
+  const userId = await resolveUserIdForPaddle(data.customer_id, paddleSubscriptionId, data.custom_data?.userId);
+  if (!userId) {
+    logger.warn("Paddle webhook: cannot resolve user for subscription", { paddleSubscriptionId });
+    return;
+  }
+
+  const status = mapPaddleStatus(data.status);
+  const canceled = status === "CANCELED";
+  const newPlan: PlanType = canceled ? "FREE" : plan;
+
+  const existing =
+    (await prisma.subscription.findFirst({ where: { paddleSubscriptionId } })) ??
+    (await prisma.subscription.findFirst({ where: { userId } }));
+
+  const fields = {
+    paddleCustomerId: data.customer_id ?? existing?.paddleCustomerId ?? null,
+    paddleSubscriptionId,
+    paddlePriceId: priceId,
+    plan: newPlan,
+    status,
+    currentPeriodStart: data.current_billing_period?.starts_at
+      ? new Date(data.current_billing_period.starts_at)
+      : existing?.currentPeriodStart ?? null,
+    currentPeriodEnd: data.current_billing_period?.ends_at
+      ? new Date(data.current_billing_period.ends_at)
+      : existing?.currentPeriodEnd ?? null,
+    cancelAtPeriodEnd: !canceled && data.scheduled_change?.action === "cancel",
+  };
+
+  if (existing) {
+    const planChanged = existing.plan !== newPlan;
+    await prisma.subscription.update({ where: { id: existing.id }, data: fields });
+    if (planChanged) await clearEntitlements(userId);
+  } else {
+    await prisma.subscription.create({ data: { userId, ...fields } });
+  }
+
+  invalidateServerCache(`dashboard:${userId}`);
+  invalidateServerCache(`progress:${userId}`);
+  invalidateServerCache(`exams-summary:${userId}`);
+}
+
+async function recordPaddleTransaction(data: PaddleTransactionData, status: "SUCCEEDED" | "FAILED") {
+  const transactionId = data.id;
+  if (!transactionId) return;
+  if (await prisma.payment.findUnique({ where: { paddleTransactionId: transactionId } })) return;
+
+  const userId = await resolveUserIdForPaddle(
+    data.customer_id,
+    data.subscription_id ?? undefined,
+    data.custom_data?.userId
+  );
+  if (!userId) {
+    logger.warn("Paddle webhook: cannot resolve user for transaction", { transactionId });
+    return;
+  }
+
+  const subscription = data.subscription_id
+    ? await prisma.subscription.findFirst({ where: { paddleSubscriptionId: data.subscription_id } })
+    : await prisma.subscription.findFirst({ where: { userId } });
+
+  const totalMinor = Number.parseInt(data.details?.totals?.total ?? "0", 10);
+
+  await prisma.payment.create({
+    data: {
+      userId,
+      subscriptionId: subscription?.id ?? null,
+      paddleTransactionId: transactionId,
+      amount: Number.isFinite(totalMinor) ? totalMinor : 0,
+      currency: (data.details?.totals?.currency_code ?? "usd").toLowerCase(),
+      status,
+      description: `Paddle payment for ${subscription?.plan ?? data.custom_data?.plan ?? ""} plan`,
+    },
+  });
+
+  if (status === "SUCCEEDED" && data.custom_data?.discountCode) {
+    await incrementDiscountRedemption(data.custom_data.discountCode).catch(() => undefined);
+  }
+}
+
+export async function handlePaddleWebhookEvent(event: PaddleWebhookEvent) {
   try {
-    switch (event.type) {
-      case "checkout.session.completed": {
-        const session = event.data.object as Stripe.Checkout.Session;
-        const userId = session.metadata?.userId;
-        const plan = session.metadata?.plan as PlanType;
-        const discountCode = session.metadata?.discountCode;
-
-        if (userId && plan) {
-          const subscription = await prisma.subscription.findFirst({
-            where: { userId },
-          });
-
-          if (subscription) {
-            const planChanged = subscription.plan !== plan;
-            await prisma.subscription.update({
-              where: { id: subscription.id },
-              data: {
-                stripeSubscriptionId: session.subscription as string,
-                stripePriceId: session.line_items?.data[0]?.price?.id,
-                plan,
-                status: "ACTIVE",
-                currentPeriodStart: new Date(),
-                currentPeriodEnd: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000),
-              },
-            });
-            if (planChanged) await clearEntitlements(userId);
-          }
-
-          if (discountCode) {
-            await incrementDiscountRedemption(discountCode);
-          }
-        }
-        break;
-      }
-
-      case "invoice.payment_succeeded": {
-        const invoice = event.data.object as any;
-        const subscriptionId = invoice.subscription as string | undefined;
-
-        if (subscriptionId) {
-          const subscription = await prisma.subscription.findFirst({
-            where: { stripeSubscriptionId: subscriptionId },
-          });
-
-          if (subscription) {
-            await prisma.payment.create({
-              data: {
-                userId: subscription.userId,
-                subscriptionId: subscription.id,
-                stripePaymentIntentId: (invoice.payment_intent as string) || "",
-                amount: invoice.amount_paid,
-                currency: invoice.currency || "usd",
-                status: "SUCCEEDED",
-                description: `Payment for ${subscription.plan} plan`,
-              },
-            });
-          }
-        }
-        break;
-      }
-
-      case "customer.subscription.deleted": {
-        const deletedSub = event.data.object as Stripe.Subscription;
-        const subscription = await prisma.subscription.findFirst({
-          where: { stripeSubscriptionId: deletedSub.id },
-        });
-
-        if (subscription) {
-          await prisma.subscription.update({
-            where: { id: subscription.id },
-            data: {
-              status: "CANCELED",
-              plan: "STARTER",
-            },
-          });
-        }
-        break;
-      }
-
-      case "invoice.payment_failed": {
-        const failedInvoice = event.data.object as any;
-        const subId = failedInvoice.subscription as string | undefined;
-
-        if (subId) {
-          const subscription = await prisma.subscription.findFirst({
-            where: { stripeSubscriptionId: subId },
-          });
-
-          if (subscription) {
-            await prisma.subscription.update({
-              where: { id: subscription.id },
-              data: { status: "PAST_DUE" },
-            });
-
-            // Mirrors the invoice.payment_succeeded case below — without this, a failed charge
-            // left no Payment row at all, so "failed payment history" had no data source
-            // anywhere in the app (confirmed via grep: no code ever wrote status: FAILED before
-            // this change).
-            await prisma.payment.create({
-              data: {
-                userId: subscription.userId,
-                subscriptionId: subscription.id,
-                stripePaymentIntentId: (failedInvoice.payment_intent as string) || "",
-                amount: failedInvoice.amount_due,
-                currency: failedInvoice.currency || "usd",
-                status: "FAILED",
-                description: `Failed payment for ${subscription.plan} plan`,
-              },
-            });
-          }
-        }
-        break;
-      }
+    if (event.event_type.startsWith("subscription.")) {
+      await syncPaddleSubscription(event.data as PaddleSubscriptionData);
+    } else if (event.event_type === "transaction.completed") {
+      await recordPaddleTransaction(event.data as PaddleTransactionData, "SUCCEEDED");
+    } else if (event.event_type === "transaction.payment_failed") {
+      await recordPaddleTransaction(event.data as PaddleTransactionData, "FAILED");
     }
+    // All other event types are acknowledged and ignored.
   } catch (error) {
-    logger.error("Webhook error", error as Error, { eventType: event.type });
+    logger.error("Paddle webhook error", error as Error, { eventType: event.event_type });
     throw error;
   }
 }
