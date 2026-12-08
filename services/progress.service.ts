@@ -4,23 +4,19 @@ import { getTopicMasteryHeatmap } from "@/services/topic-mastery.service";
 import type { UserStats, RecentActivity, Achievement } from "@/types/user";
 import type { AchievementType } from "@prisma/client";
 
-export async function getUserStats(userId: string): Promise<UserStats> {
-  const accessibleTopicIds = await getAccessibleTopicIds(userId);
+export interface UserStatsInput {
+  accessibleTopicIds: string[];
+  studyProgress: { topicId: string; status: string; timeSpent: number }[];
+  examAttempts: { score: number }[];
+  flashcards: { reviewCount: number }[];
+  user: { streak: number | null; longestStreak: number | null } | null;
+}
 
-  const [studyProgress, examAttempts, flashcards, user] = await Promise.all([
-    prisma.studyProgress.findMany({
-      where: { userId },
-    }),
-    prisma.examAttempt.findMany({
-      where: { userId },
-    }),
-    prisma.flashcard.findMany({
-      where: { userId },
-    }),
-    prisma.user.findUnique({
-      where: { id: userId },
-    }),
-  ]);
+/** Pure computation, separated from the queries so callers that already loaded these rows (the
+ *  dashboard route loads them once for both stats and week activity) can reuse them instead of
+ *  re-querying. */
+export function computeUserStats(input: UserStatsInput): UserStats {
+  const { accessibleTopicIds, studyProgress, examAttempts, flashcards, user } = input;
 
   // Lifetime total — hours invested don't disappear on a plan downgrade, so this stays unscoped.
   const totalTime = studyProgress.reduce((acc, p) => acc + p.timeSpent, 0);
@@ -48,6 +44,26 @@ export async function getUserStats(userId: string): Promise<UserStats> {
     longestStreak: user?.longestStreak || 0,
     flashcardsReviewed: flashcards.reduce((acc, f) => acc + f.reviewCount, 0),
   };
+}
+
+export async function getUserStats(userId: string): Promise<UserStats> {
+  const [accessibleTopicIds, studyProgress, examAttempts, flashcards, user] = await Promise.all([
+    getAccessibleTopicIds(userId),
+    prisma.studyProgress.findMany({
+      where: { userId },
+    }),
+    prisma.examAttempt.findMany({
+      where: { userId },
+    }),
+    prisma.flashcard.findMany({
+      where: { userId },
+    }),
+    prisma.user.findUnique({
+      where: { id: userId },
+    }),
+  ]);
+
+  return computeUserStats({ accessibleTopicIds, studyProgress, examAttempts, flashcards, user });
 }
 
 export interface ReadinessMetrics {

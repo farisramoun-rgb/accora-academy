@@ -1,7 +1,9 @@
 import { NextResponse } from "next/server";
 import { auth } from "@/lib/auth";
-import { getUserStats, getUserAchievements } from "@/services/progress.service";
-import { getWeekActivity } from "@/services/dashboard.service";
+import { prisma } from "@/lib/prisma";
+import { computeUserStats, getUserAchievements } from "@/services/progress.service";
+import { computeWeekActivity } from "@/services/dashboard.service";
+import { getAccessibleTopicIds } from "@/services/entitlement.service";
 import { withServerCache } from "@/lib/server-cache";
 
 /** Cached per user for 30 s. The dashboard is the first thing every signed-in student loads, and
@@ -19,11 +21,27 @@ export async function GET() {
   const userId = session.user.id;
 
   const payload = await withServerCache(`dashboard:${userId}`, CACHE_TTL_MS, async () => {
-    const [stats, achievements, weekActivity] = await Promise.all([
-      getUserStats(userId),
-      getUserAchievements(userId),
-      getWeekActivity(userId),
-    ]);
+    // The user's progress rows and user row are needed by both stats and week activity. Loading
+    // them once here (instead of once per helper) removes four queries from every dashboard load.
+    const [accessibleTopicIds, studyProgress, examAttempts, flashcards, user, achievements] =
+      await Promise.all([
+        getAccessibleTopicIds(userId),
+        prisma.studyProgress.findMany({ where: { userId } }),
+        prisma.examAttempt.findMany({ where: { userId } }),
+        prisma.flashcard.findMany({ where: { userId } }),
+        prisma.user.findUnique({ where: { id: userId } }),
+        getUserAchievements(userId),
+      ]);
+
+    const stats = computeUserStats({
+      accessibleTopicIds,
+      studyProgress,
+      examAttempts,
+      flashcards,
+      user,
+    });
+    const weekActivity = computeWeekActivity(studyProgress, user?.lastActiveAt ?? null);
+
     return { stats, achievements, weekActivity };
   });
 
