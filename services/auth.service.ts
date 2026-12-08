@@ -91,6 +91,32 @@ export async function getUserById(id: string) {
   });
 }
 
+/** Purpose-built read for the Account page. `getUserById` loads every study-progress row and the
+ *  full subscription history, which is far more than the page renders; on a slow client-to-database
+ *  link that is both bandwidth and sequential Prisma relation queries. This selects only what the
+ *  profile card and its security panels actually show. */
+export async function getAccountOverview(userId: string) {
+  return prisma.user.findUnique({
+    where: { id: userId },
+    select: {
+      name: true,
+      email: true,
+      image: true,
+      createdAt: true,
+      password: true,
+      twoFactorEnabled: true,
+      profile: { select: { bio: true, preferredLang: true } },
+      accounts: { select: { provider: true } },
+      subscriptions: {
+        orderBy: { createdAt: "desc" },
+        take: 1,
+        select: { plan: true, status: true, currentPeriodEnd: true, cancelAtPeriodEnd: true },
+      },
+      _count: { select: { studyProgress: true, exams: true, flashcards: true, notes: true } },
+    },
+  });
+}
+
 /** Verifies the caller's current password before rotating it — this is a security-sensitive
  * self-service action, not an admin override, so it can't skip re-authentication. Accounts that
  * signed up via Google (no password set) have nothing to verify against and are rejected. */

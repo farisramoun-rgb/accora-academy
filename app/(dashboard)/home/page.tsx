@@ -12,6 +12,7 @@ import Link from "next/link";
 import { BookOpen, FileText, Bot, ArrowRight } from "lucide-react";
 import { toast } from "sonner";
 import type { UserStats, Achievement } from "@/types/user";
+import { getDashboardData, invalidateDashboardData } from "@/lib/dashboard-client";
 
 interface WeekActivityDay {
   label: string;
@@ -29,8 +30,8 @@ export default function HomePage() {
   useEffect(() => {
     async function fetchData() {
       try {
-        const res = await fetch("/api/dashboard");
-        const data = await res.json();
+        const data = await getDashboardData();
+        if (!data) return;
         setStats(data.stats);
         setAchievements(data.achievements);
         setWeekActivity(data.weekActivity ?? []);
@@ -47,6 +48,7 @@ export default function HomePage() {
       const res = await fetch("/api/dashboard/checkin", { method: "POST" });
       if (!res.ok) throw new Error();
       const data = await res.json();
+      invalidateDashboardData();
       setStats((prev) => (prev ? { ...prev, currentStreak: data.currentStreak, longestStreak: data.longestStreak } : prev));
       setWeekActivity(data.weekActivity ?? []);
     } catch {

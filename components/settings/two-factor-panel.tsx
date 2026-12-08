@@ -14,8 +14,17 @@ import { ShieldCheck, ShieldOff } from "lucide-react";
 
 type Status = "loading" | "no-password" | "disabled" | "enrolling" | "backup-codes" | "enabled" | "disabling";
 
-export function TwoFactorPanel() {
-  const [status, setStatus] = useState<Status>("loading");
+export function TwoFactorPanel({
+  hasPassword: hasPasswordProp,
+  enabled: enabledProp,
+}: {
+  hasPassword?: boolean;
+  enabled?: boolean;
+} = {}) {
+  const preloaded = hasPasswordProp !== undefined && enabledProp !== undefined;
+  const [status, setStatus] = useState<Status>(
+    preloaded ? (hasPasswordProp ? (enabledProp ? "enabled" : "disabled") : "no-password") : "loading"
+  );
   const [qrCodeDataUrl, setQrCodeDataUrl] = useState<string | null>(null);
   const [secret, setSecret] = useState<string | null>(null);
   const [code, setCode] = useState("");
@@ -24,6 +33,7 @@ export function TwoFactorPanel() {
   const [busy, setBusy] = useState(false);
 
   useEffect(() => {
+    if (preloaded) return;
     getUserAccount().then((result) => {
       if (!result.data?.password) {
         setStatus("no-password");
@@ -31,7 +41,7 @@ export function TwoFactorPanel() {
         setStatus(result.data.twoFactorEnabled ? "enabled" : "disabled");
       }
     });
-  }, []);
+  }, [preloaded]);
 
   async function handleStartEnroll() {
     setBusy(true);

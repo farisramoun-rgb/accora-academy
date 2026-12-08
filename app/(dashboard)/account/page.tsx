@@ -19,8 +19,10 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { useAuth } from "@/hooks/use-auth";
-import { getUserAccount, getUserSubscription, updateAccount } from "@/actions/account";
+import { getAccountOverview, updateAccount } from "@/actions/account";
 import { PasswordSection } from "@/components/settings/security-panel";
+import { TwoFactorPanel } from "@/components/settings/two-factor-panel";
+import { LoginHistoryPanel } from "@/components/settings/login-history-panel";
 import { cn } from "@/lib/utils";
 import {
   GraduationCap,
@@ -32,20 +34,23 @@ import {
   Check,
 } from "lucide-react";
 
-interface AccountData {
-  name?: string;
-  createdAt?: string | Date;
-  accounts?: { provider: string }[];
-  studyProgress?: unknown[];
-  _count?: { exams?: number; flashcards?: number; notes?: number };
-  profile?: { bio?: string | null; preferredLang?: string | null };
-}
-
 interface SubscriptionData {
   plan?: string;
   status?: string;
   currentPeriodEnd?: string | Date | null;
   cancelAtPeriodEnd?: boolean;
+}
+
+interface AccountData {
+  name?: string | null;
+  email?: string | null;
+  createdAt?: string | Date;
+  hasPassword?: boolean;
+  twoFactorEnabled?: boolean;
+  accounts?: { provider: string }[];
+  profile?: { bio?: string | null; preferredLang?: string | null } | null;
+  subscriptions?: SubscriptionData[];
+  _count?: { studyProgress?: number; exams?: number; flashcards?: number; notes?: number };
 }
 
 const PLAN_TONE: Record<string, string> = {
@@ -67,23 +72,21 @@ export default function AccountPage() {
   const [bio, setBio] = useState("");
   const [preferredLang, setPreferredLang] = useState("en");
   const [account, setAccount] = useState<AccountData | null>(null);
-  const [subscription, setSubscription] = useState<SubscriptionData | null>(null);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
 
   useEffect(() => {
     if (!user) return;
     let cancelled = false;
-    Promise.all([getUserAccount(), getUserSubscription()])
-      .then(([acc, sub]) => {
-        if (cancelled) return;
-        setName(acc.data?.name ?? user.name ?? "");
-        setBio(acc.data?.profile?.bio ?? "");
-        setPreferredLang(acc.data?.profile?.preferredLang ?? "en");
-        setAccount((acc.data as AccountData) ?? null);
-        setSubscription((sub.data as SubscriptionData) ?? null);
-        setLoading(false);
-      });
+    getAccountOverview().then((acc) => {
+      if (cancelled) return;
+      const data = (acc.data as AccountData | null) ?? null;
+      setName(data?.name ?? user.name ?? "");
+      setBio(data?.profile?.bio ?? "");
+      setPreferredLang(data?.profile?.preferredLang ?? "en");
+      setAccount(data);
+      setLoading(false);
+    });
     return () => {
       cancelled = true;
     };
@@ -115,12 +118,13 @@ export default function AccountPage() {
 
   if (loading) return <Loading size="lg" className="min-h-[50vh]" />;
 
+  const subscription = account?.subscriptions?.[0] ?? null;
   const plan = subscription?.plan ?? "FREE";
   const status = subscription?.status ?? "ACTIVE";
   const providers = account?.accounts?.map((a) => a.provider) ?? [];
-  const hasPassword = providers.includes("credentials");
+  const hasPassword = !!account?.hasPassword;
   const hasGoogle = providers.includes("google");
-  const studyTopics = Array.isArray(account?.studyProgress) ? account!.studyProgress!.length : 0;
+  const studyTopics = account?._count?.studyProgress ?? 0;
 
   return (
     <div className="space-y-6">
@@ -265,7 +269,13 @@ export default function AccountPage() {
         </Card>
       </div>
 
-      <PasswordSection />
+      {account && (
+        <>
+          <PasswordSection hasPassword={hasPassword} />
+          <TwoFactorPanel hasPassword={hasPassword} enabled={!!account.twoFactorEnabled} />
+          <LoginHistoryPanel />
+        </>
+      )}
     </div>
   );
 }

@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
+import { invalidateServerCache } from "@/lib/server-cache";
 
 export async function PATCH(request: NextRequest, { params }: { params: Promise<{ id: string }> }) {
   const session = await auth();
@@ -15,5 +16,6 @@ export async function PATCH(request: NextRequest, { params }: { params: Promise<
   }
 
   const updated = await prisma.notification.update({ where: { id }, data: { read: true } });
+  invalidateServerCache(`notifications:${session.user.id}`);
   return NextResponse.json({ data: updated });
 }

@@ -6,10 +6,11 @@ import {
   updateUserProfile,
   updateUserName,
   getUserById,
+  getAccountOverview as getAccountOverviewService,
   changePassword,
   deactivateUser,
 } from "@/services/auth.service";
-import { getSubscription, createCheckoutSession, createPortalSession } from "@/services/payment.service";
+import { createCheckoutSession, createPortalSession } from "@/services/payment.service";
 import { accountSchema, passwordSchema } from "@/schemas/account";
 import { compare } from "bcryptjs";
 import { prisma } from "@/lib/prisma";
@@ -139,17 +140,23 @@ export async function getUserAccount() {
   }
 }
 
-export async function getUserSubscription() {
+/** Single read for the Account page: profile fields, sign-in methods, subscription, and counts.
+ *  Previously the page called three separate server actions (plus a fourth from the login-history
+ *  panel), each paying its own `auth()` and its own database round-trips. */
+export async function getAccountOverview() {
   const session = await auth();
   if (!session?.user?.id) {
     return { error: "Unauthorized" };
   }
 
   try {
-    const subscription = await getSubscription(session.user.id);
-    return { data: subscription };
+    const user = await getAccountOverviewService(session.user.id);
+    if (!user) return { data: null };
+    // Never send the password hash to the client — only whether one is set.
+    const { password, ...rest } = user;
+    return { data: { ...rest, hasPassword: !!password } };
   } catch (error) {
-    return { error: error instanceof Error ? error.message : "Failed to fetch subscription" };
+    return { error: error instanceof Error ? error.message : "Failed to fetch account" };
   }
 }
 

@@ -4,23 +4,16 @@ import { useEffect, useState } from "react";
 import { Flame, CalendarDays } from "lucide-react";
 import { ProgressRing } from "@/components/study/progress-ring";
 import { WeekActivityStrip } from "@/components/dashboard/week-activity-strip";
-
-interface SummaryData {
-  streak: number;
-  weekActivity: { label: string; date: string; active: boolean; isToday: boolean }[];
-  todayGoal: { done: number; goal: number; percent: number };
-  nextExam: { certName: string | null; targetExamDate: string; daysLeft: number } | null;
-}
+import { getDashboardData, type DashboardSummaryData } from "@/lib/dashboard-client";
 
 export function SidebarWidgets({ collapsed = false }: { collapsed?: boolean }) {
-  const [data, setData] = useState<SummaryData | null>(null);
+  const [data, setData] = useState<DashboardSummaryData | null>(null);
 
   useEffect(() => {
     let cancelled = false;
-    fetch("/api/dashboard/summary")
-      .then((res) => (res.ok ? res.json() : null))
+    getDashboardData()
       .then((json) => {
-        if (!cancelled) setData(json);
+        if (!cancelled) setData(json?.summary ?? null);
       })
       .catch(() => {});
     return () => {

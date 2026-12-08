@@ -40,8 +40,16 @@ export interface EntitlementInfo {
 const ENTITLEMENT_CACHE_TTL_MS = 15_000;
 const entitlementCache = new Map<string, { value: EntitlementInfo; expiresAt: number }>();
 
+/** The resolved accessible-topic list is a pure function of the entitlement plus published
+ *  content, so it can be cached a little longer than the entitlement itself. Several dashboard
+ *  requests ask for it on every page load; without this each one re-ran the topic query (and, for
+ *  preview-limited plans, one ordered-topic query per book). */
+const ACCESSIBLE_TOPICS_TTL_MS = 60_000;
+const accessibleTopicsCache = new Map<string, { value: string[]; expiresAt: number }>();
+
 export function invalidateEntitlementCache(userId: string): void {
   entitlementCache.delete(userId);
+  accessibleTopicsCache.delete(userId);
 }
 
 export async function getUserEntitlement(userId: string): Promise<EntitlementInfo> {
@@ -274,6 +282,16 @@ export async function getEntitledCertificationIds(userId: string): Promise<strin
  *  granted under a `topicPreviewLimit` plan (Free) are capped to their first N topics in
  *  reading order rather than returning every topic in the book. */
 export async function getAccessibleTopicIds(userId: string): Promise<string[]> {
+  const cached = accessibleTopicsCache.get(userId);
+  if (cached && cached.expiresAt > Date.now()) return cached.value;
+
+  const value = await computeAccessibleTopicIds(userId);
+  if (accessibleTopicsCache.size > 5000) accessibleTopicsCache.clear();
+  accessibleTopicsCache.set(userId, { value, expiresAt: Date.now() + ACCESSIBLE_TOPICS_TTL_MS });
+  return value;
+}
+
+async function computeAccessibleTopicIds(userId: string): Promise<string[]> {
   const entitlement = await getUserEntitlement(userId);
 
   if (entitlement.plan === "UNLIMITED") {

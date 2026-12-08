@@ -1,4 +1,8 @@
 import { prisma } from "@/lib/prisma";
+import { withServerCache } from "@/lib/server-cache";
+import { computeUserStats, getUserAchievements } from "@/services/progress.service";
+import { getAccessibleTopicIds } from "@/services/entitlement.service";
+import type { Achievement, UserStats } from "@/types/user";
 
 const DAY_LABELS = ["S", "M", "T", "W", "T", "F", "S"];
 
@@ -63,4 +67,106 @@ export async function getWeekActivity(userId: string): Promise<WeekActivityDay[]
   ]);
 
   return computeWeekActivity(weekProgress, user?.lastActiveAt ?? null);
+}
+
+export interface DashboardSummary {
+  streak: number;
+  weekActivity: WeekActivityDay[];
+  todayGoal: { done: number; goal: number; percent: number };
+  nextExam: { certName: string | null; targetExamDate: Date; daysLeft: number } | null;
+}
+
+export interface DashboardPayload {
+  stats: UserStats;
+  achievements: Achievement[];
+  weekActivity: WeekActivityDay[];
+  summary: DashboardSummary;
+}
+
+const DASHBOARD_CACHE_TTL_MS = 30_000;
+
+/** One loader for the whole dashboard: the home page and the sidebar widgets used to hit
+ *  `/api/dashboard` and `/api/dashboard/summary` separately, which meant two worker invocations,
+ *  two `auth()` calls, and roughly thirteen database queries between them. This resolves
+ *  everything in a single parallel batch and memoises it per user for 30 s, so the second caller
+ *  is just a JSON read. Progress writes invalidate `dashboard:<userId>` (see study.service.ts,
+ *  the quick-check route, and the check-in route). */
+export async function loadDashboard(userId: string): Promise<DashboardPayload> {
+  return withServerCache(`dashboard:${userId}`, DASHBOARD_CACHE_TTL_MS, async () => {
+    const startOfToday = new Date();
+    startOfToday.setHours(0, 0, 0, 0);
+
+    const [
+      accessibleTopicIds,
+      studyProgress,
+      examAttempts,
+      flashcards,
+      user,
+      profile,
+      achievements,
+      lastActivity,
+    ] = await Promise.all([
+      getAccessibleTopicIds(userId),
+      prisma.studyProgress.findMany({ where: { userId } }),
+      prisma.examAttempt.findMany({ where: { userId } }),
+      prisma.flashcard.findMany({ where: { userId } }),
+      prisma.user.findUnique({
+        where: { id: userId },
+        select: { streak: true, longestStreak: true, lastActiveAt: true },
+      }),
+      prisma.profile.findUnique({
+        where: { userId },
+        select: { dailyGoal: true, targetExamDate: true },
+      }),
+      getUserAchievements(userId),
+      prisma.studyProgress.findFirst({
+        where: { userId },
+        orderBy: { lastStudied: "desc" },
+        select: {
+          topic: { select: { chapter: { select: { certification: { select: { name: true } } } } } },
+        },
+      }),
+    ]);
+
+    const stats = computeUserStats({
+      accessibleTopicIds,
+      studyProgress,
+      examAttempts,
+      flashcards,
+      user,
+    });
+    const weekActivity = computeWeekActivity(studyProgress, user?.lastActiveAt ?? null);
+
+    // Today's minutes come straight from the progress rows already in memory instead of a
+    // separate "lastStudied >= today" query.
+    const todayDone = studyProgress
+      .filter((p) => p.lastStudied && p.lastStudied >= startOfToday)
+      .reduce((sum, p) => sum + p.timeSpent, 0);
+    const dailyGoal = profile?.dailyGoal ?? 30;
+
+    let nextExam: DashboardSummary["nextExam"] = null;
+    if (profile?.targetExamDate) {
+      nextExam = {
+        certName: lastActivity?.topic.chapter.certification.name ?? null,
+        targetExamDate: profile.targetExamDate,
+        daysLeft: Math.ceil((profile.targetExamDate.getTime() - Date.now()) / 86_400_000),
+      };
+    }
+
+    return {
+      stats,
+      achievements,
+      weekActivity,
+      summary: {
+        streak: user?.streak ?? 0,
+        weekActivity,
+        todayGoal: {
+          done: todayDone,
+          goal: dailyGoal,
+          percent: dailyGoal > 0 ? Math.min(100, Math.round((todayDone / dailyGoal) * 100)) : 0,
+        },
+        nextExam,
+      },
+    };
+  });
 }
