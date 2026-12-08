@@ -3,9 +3,17 @@
  * moved aside: sharp's native addon cannot bundle for Workers (and this app
  * never uses next/image, so the lazy require('sharp') in Next's image
  * optimizer is never exercised). Restores the directories afterwards.
+ *
+ * It then populates the Workers static-assets incremental cache. OpenNext writes prerendered
+ * output to `.open-next/cache/<buildId>/...`, and `staticAssetsIncrementalCache`
+ * (open-next.config.ts) reads it from the `ASSETS` binding at `cdn-cgi/_next_cache/<buildId>/...`.
+ * Without this copy, every page would be re-rendered per request, which cannot fit the Workers
+ * free plan's 10 ms CPU budget. (The CLI's `populateCache` command does the same copy, but it
+ * starts a local workerd first, which is unusable on this machine — this is the same operation
+ * with no runtime dependency.)
  */
 import { execFileSync } from "node:child_process";
-import { existsSync, readdirSync, renameSync } from "node:fs";
+import { cpSync, existsSync, readdirSync, renameSync, rmSync } from "node:fs";
 import { join } from "node:path";
 
 const pnpmDir = join(process.cwd(), "node_modules", ".pnpm");
@@ -35,6 +43,19 @@ try {
     if (existsSync(to)) renameSync(to, from);
   }
   if (moved.length) console.log("[build-cloudflare] sharp package(s) restored.");
+}
+
+if (exitCode === 0) {
+  const cacheDir = join(process.cwd(), ".open-next", "cache");
+  const assetsCacheDir = join(process.cwd(), ".open-next", "assets", "cdn-cgi", "_next_cache");
+  if (existsSync(cacheDir)) {
+    rmSync(assetsCacheDir, { recursive: true, force: true });
+    cpSync(cacheDir, assetsCacheDir, { recursive: true });
+    const entries = readdirSync(assetsCacheDir);
+    console.log(`[build-cloudflare] populated static-assets cache (${entries.length} build id dir(s)).`);
+  } else {
+    console.warn("[build-cloudflare] no .open-next/cache found — prerendered pages will not be cached.");
+  }
 }
 
 process.exit(exitCode);
