@@ -21,7 +21,12 @@ async function computeActivity(userId: string): Promise<ActivityItem[]> {
     }),
     prisma.studyProgress.findMany({
       where: { userId, lastStudied: { not: null } },
-      include: { topic: { include: { chapter: true } } },
+      select: {
+        status: true,
+        score: true,
+        lastStudied: true,
+        topic: { select: { slug: true, title: true, chapter: { select: { slug: true } } } },
+      },
       orderBy: { lastStudied: "desc" },
       take: 6,
     }),
@@ -67,6 +72,9 @@ export async function GET() {
     );
     return NextResponse.json({ data: merged });
   } catch {
+    // Brief pause: the failures come in short bursts (Neon endpoint rejecting fetches), and an
+    // immediate retry usually lands inside the same burst.
+    await new Promise((resolve) => setTimeout(resolve, 350));
     const merged = await computeActivity(userId);
     return NextResponse.json({ data: merged });
   }

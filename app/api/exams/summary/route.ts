@@ -20,6 +20,7 @@ export async function GET() {
     const summary = await withServerCache(key, CACHE_TTL_MS, () => getExamSummary(userId));
     return NextResponse.json(summary);
   } catch {
+    await new Promise((resolve) => setTimeout(resolve, 350));
     const summary = await getExamSummary(userId);
     return NextResponse.json(summary);
   }

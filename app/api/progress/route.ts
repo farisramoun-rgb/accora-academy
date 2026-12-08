@@ -266,6 +266,7 @@ export async function GET() {
     setServerCache(key, payload, CACHE_TTL_MS);
     return NextResponse.json(payload);
   } catch {
+    await new Promise((resolve) => setTimeout(resolve, 350));
     const payload = await computeProgressPayload(userId);
     setServerCache(key, payload, CACHE_TTL_MS);
     return NextResponse.json(payload);

@@ -115,6 +115,9 @@ export async function loadDashboard(userId: string): Promise<DashboardPayload> {
     setServerCache(key, value, DASHBOARD_CACHE_TTL_MS);
     return value;
   } catch (error) {
+    // Brief pause: the failures come in short bursts (Neon endpoint rejecting fetches), and an
+    // immediate retry usually lands inside the same burst.
+    await new Promise((resolve) => setTimeout(resolve, 350));
     const value = await computeDashboard(userId);
     setServerCache(key, value, DASHBOARD_CACHE_TTL_MS);
     return value;
