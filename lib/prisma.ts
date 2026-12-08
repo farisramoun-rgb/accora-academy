@@ -42,7 +42,15 @@ if (typeof globalThis.fetch === "function") {
     if (!isNeonUrl(input)) return originalFetch(input, init);
     await acquireNeonSlot();
     try {
-      return await originalFetch(input, init);
+      const res = await originalFetch(input, init);
+      // Hold the slot until the body is fully read: the Neon driver consumes the body after
+      // fetch() resolves, so releasing at headers would under-count in-flight pooler use.
+      const body = await res.text();
+      return new Response(body, {
+        status: res.status,
+        statusText: res.statusText,
+        headers: res.headers,
+      });
     } finally {
       releaseNeonSlot();
     }

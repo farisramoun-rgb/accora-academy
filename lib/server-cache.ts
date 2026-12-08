@@ -145,12 +145,24 @@ export async function withServerCache<T>(
       return colo;
     }
 
-    let value: T;
+    let value!: T;
     try {
       value = await compute();
-    } catch (error) {
-      await new Promise((resolve) => setTimeout(resolve, 350));
-      value = await compute();
+    } catch (firstError) {
+      // Two backed-off retries: burst rejections can outlast a single 350 ms pause.
+      const delays = [350, 1500];
+      let lastError = firstError;
+      for (const delayMs of delays) {
+        await new Promise((resolve) => setTimeout(resolve, delayMs));
+        try {
+          value = await compute();
+          lastError = undefined;
+          break;
+        } catch (error) {
+          lastError = error;
+        }
+      }
+      if (lastError !== undefined) throw lastError;
     }
     setServerCache(key, value, ttlMs);
     // Fire-and-forget: populating layer 2 must not add latency (or failure modes) to this request.
