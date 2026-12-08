@@ -56,22 +56,22 @@ export async function getUserEntitlement(userId: string): Promise<EntitlementInf
   const cached = entitlementCache.get(userId);
   if (cached && cached.expiresAt > Date.now()) return cached.value;
 
-  const [subscription, user] = await Promise.all([
+  const [subscription, user, grants] = await Promise.all([
     prisma.subscription.findFirst({ where: { userId } }),
     prisma.user.findUnique({ where: { id: userId }, select: { role: true } }),
+    // Fetched in parallel with the other two instead of after them: a cold isolate previously
+    // paid an extra database round trip here on every first request for a user. UNLIMITED
+    // accounts simply ignore the result below.
+    prisma.userCertificationAccess.findMany({
+      where: { userId },
+      select: { certificationId: true, bookId: true },
+    }),
   ]);
   // Staff/admin accounts always resolve to UNLIMITED — they operate the platform and
   // must see the full catalogue regardless of any personal subscription state.
   const plan = (user?.role === "ADMIN" ? "UNLIMITED" : subscription?.plan ?? "FREE") as PlanType;
   const planConfig = PLANS[plan];
-
-  const grants =
-    plan === "UNLIMITED"
-      ? []
-      : await prisma.userCertificationAccess.findMany({
-          where: { userId },
-          select: { certificationId: true, bookId: true },
-        });
+  const effectiveGrants = plan === "UNLIMITED" ? [] : grants;
 
   const info: EntitlementInfo = {
     plan,
@@ -93,7 +93,7 @@ export async function getUserEntitlement(userId: string): Promise<EntitlementInf
     aiMessagesPerMonth: planConfig.limits.aiMessages === -1 ? null : planConfig.limits.aiMessages,
     aiMessagesWindow: planConfig.aiMessagesWindow,
     topicPreviewLimit: planConfig.topicPreviewLimit,
-    grants,
+    grants: effectiveGrants,
   };
 
   if (entitlementCache.size > 5000) entitlementCache.clear();
@@ -316,8 +316,10 @@ async function computeAccessibleTopicIds(userId: string): Promise<string[]> {
   }
 
   if (bookIds.length > 0 && entitlement.topicPreviewLimit !== null) {
-    for (const bookId of bookIds) {
-      const ordered = await getOrderedTopicIdsForBook(bookId);
+    const orderedLists = await Promise.all(
+      bookIds.map((bookId) => getOrderedTopicIdsForBook(bookId))
+    );
+    for (const ordered of orderedLists) {
       topicIds.push(...ordered.slice(0, entitlement.topicPreviewLimit));
     }
   }
