@@ -39,9 +39,9 @@ async function paddleFetch<T>(path: string, init: RequestInit): Promise<T> {
       ...init.headers,
     },
   });
-  const body = (await res.json().catch(() => null)) as { data?: T; error?: { message?: string } } | null;
+  const body = (await res.json().catch(() => null)) as { data?: T; error?: { message?: string; detail?: string } } | null;
   if (!res.ok) {
-    throw new Error(`Paddle API ${init.method ?? "GET"} ${path} failed (${res.status}): ${body?.error?.message ?? "unknown error"}`);
+    throw new Error(`Paddle API ${init.method ?? "GET"} ${path} failed (${res.status}): ${body?.error?.detail ?? body?.error?.message ?? "unknown error"}`);
   }
   return body?.data as T;
 }

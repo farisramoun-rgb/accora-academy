@@ -45,6 +45,11 @@ payouts). Stripe remains only for legacy admin tools and is no longer used at ch
   **Developers → Notifications/logs** in Paddle if the plan doesn't update.
 - Cancel from `/settings/billing` → access continues until the period end, then drops to Free.
 
+**Required account setting:** before the first transaction, set a default payment link in the
+dashboard (Sandbox → Settings → Checkout, or your account's checkout settings) — otherwise
+Paddle rejects transaction creation with
+`transaction_default_checkout_url_not_set`.
+
 ## Going live
 
 Repeat steps 2–7 in the **Live** environment (live API key, live client token, live webhook

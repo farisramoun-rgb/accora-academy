@@ -46,6 +46,8 @@ jobs:
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
           # Baked into prerendered pages (sitemap, metadata, RSS) at build time.
           NEXTAUTH_URL: https://accoraacademy.com
+          # Public Paddle client token for the checkout overlay (sandbox token = sandbox mode).
+          NEXT_PUBLIC_PADDLE_CLIENT_TOKEN: ${{ secrets.NEXT_PUBLIC_PADDLE_CLIENT_TOKEN }}
 
       - name: Deploy to Cloudflare Workers
         run: pnpm exec wrangler deploy
