@@ -14,7 +14,9 @@ const DRY_RUN = process.argv.includes("--dry-run");
 const API_KEY = process.env.PADDLE_API_KEY ?? "";
 const BASE =
   process.env.PADDLE_API_BASE?.replace(/\/$/, "") ||
-  (API_KEY.startsWith("test_") ? "https://api.sandbox.paddle.com" : "https://api.paddle.com");
+  (API_KEY.includes("sdbx") || API_KEY.startsWith("test_")
+    ? "https://sandbox-api.paddle.com"
+    : "https://api.paddle.com");
 
 const PLANS = [
   { key: "STARTER", name: "Starter", monthlyUsd: 39, gbp: 29, eur: 35, aud: 55 },
@@ -28,6 +30,7 @@ function pricePayload(plan, yearly) {
   const cents = (usd) => String(Math.round(usd * mult * 100));
   return {
     name: `Accora ${plan.name} (${yearly ? "yearly" : "monthly"})`,
+    description: `${plan.name} subscription for Accora Academy — billed ${yearly ? "yearly" : "monthly"}, 7-day free trial`,
     unit_price: { amount: cents(plan.monthlyUsd), currency_code: "USD" },
     billing_cycle: { frequency: 1, interval: yearly ? "year" : "month" },
     trial_period: { frequency: 7, interval: "day" },
@@ -50,7 +53,7 @@ async function paddle(path, init = {}) {
   });
   const body = await res.json().catch(() => null);
   if (!res.ok) {
-    throw new Error(`${init.method ?? "GET"} ${path} -> ${res.status}: ${body?.error?.detail ?? body?.error?.message ?? "unknown error"}`);
+    throw new Error(`${init.method ?? "GET"} ${path} -> ${res.status}: ${JSON.stringify(body?.error ?? body)}`);
   }
   return body.data;
 }
@@ -94,7 +97,11 @@ async function main() {
     if (!product) {
       product = await paddle("/products", {
         method: "POST",
-        body: JSON.stringify({ name: productName, description: `${plan.name} subscription for Accora Academy` }),
+        body: JSON.stringify({
+          name: productName,
+          description: `${plan.name} subscription for Accora Academy`,
+          tax_category: "saas",
+        }),
       });
       console.log(`Created product ${productName} (${product.id})`);
     } else {

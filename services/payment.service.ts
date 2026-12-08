@@ -8,7 +8,7 @@ import { clearEntitlements } from "@/services/entitlement.service";
 
 /**
  * Paddle (merchant of record) replaces Stripe for customer checkout and subscription
- * provisioning. Sandbox keys (`test_...`) talk to api.sandbox.paddle.com; live keys to
+ * provisioning. Sandbox keys (`pdl_sdbx_...`) talk to sandbox-api.paddle.com; live keys to
  * api.paddle.com — override with PADDLE_API_BASE if ever needed. Prices carry a 7-day trial
  * (configured in the catalog script, scripts/setup-paddle-catalog.mjs), so a fresh subscription
  * arrives with status `trialing`, which we store as TRIALING with full plan access until the
@@ -21,7 +21,10 @@ import { clearEntitlements } from "@/services/entitlement.service";
 function paddleBaseUrl(): string {
   if (process.env.PADDLE_API_BASE) return process.env.PADDLE_API_BASE.replace(/\/$/, "");
   const key = process.env.PADDLE_API_KEY ?? "";
-  return key.startsWith("test_") ? "https://api.sandbox.paddle.com" : "https://api.paddle.com";
+  // Sandbox keys look like `pdl_sdbx_apikey_...` (older ones `test_...`); live keys never do.
+  return key.includes("sdbx") || key.startsWith("test_")
+    ? "https://sandbox-api.paddle.com"
+    : "https://api.paddle.com";
 }
 
 async function paddleFetch<T>(path: string, init: RequestInit): Promise<T> {
