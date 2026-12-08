@@ -13,7 +13,7 @@
  * with no runtime dependency.)
  */
 import { execFileSync } from "node:child_process";
-import { cpSync, existsSync, readdirSync, renameSync, rmSync } from "node:fs";
+import { existsSync, readdirSync, renameSync, rmSync, cpSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 const pnpmDir = join(process.cwd(), "node_modules", ".pnpm");
@@ -46,6 +46,17 @@ try {
 }
 
 if (exitCode === 0) {
+  // Hashed build assets (/_next/static/*) are content-addressed: their URL changes whenever the
+  // content does, so browsers may cache them forever. Without this file the assets binding serves
+  // them with `max-age=0, must-revalidate`, which forces every navigation to revalidate ~20 files
+  // before anything renders.
+  const headersPath = join(process.cwd(), ".open-next", "assets", "_headers");
+  writeFileSync(
+    headersPath,
+    "/_next/static/*\n  Cache-Control: public, max-age=31536000, immutable\n"
+  );
+  console.log("[build-cloudflare] wrote immutable-cache _headers for /_next/static/*.");
+
   const cacheDir = join(process.cwd(), ".open-next", "cache");
   const assetsCacheDir = join(process.cwd(), ".open-next", "assets", "cdn-cgi", "_next_cache");
   if (existsSync(cacheDir)) {

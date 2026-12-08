@@ -291,6 +291,61 @@ export async function getAccessibleTopicIds(userId: string): Promise<string[]> {
   return value;
 }
 
+/** One published topic with just the fields needed to decide access from already-fetched data. */
+export interface TopicScopeRow {
+  id: string;
+  order: number;
+  chapter: { certificationId: string; bookId: string; order: number };
+}
+
+/** Pure version of `computeAccessibleTopicIds` below, for callers that already fetched the
+ *  published-topic list in the same batch as everything else (the dashboard loader). Folding the
+ *  entitlement into this removes one sequential database stage from the critical path: instead of
+ *  entitlement round-trip → accessible-topics round-trip, the topics arrive alongside the
+ *  entitlement queries and access is decided in memory. The topic list is small (hundreds of
+ *  rows), so this stays cheap. */
+export function computeAccessibleTopicIdsFromScopes(
+  entitlement: EntitlementInfo,
+  topics: TopicScopeRow[]
+): string[] {
+  if (entitlement.plan === "UNLIMITED") return topics.map((t) => t.id);
+  if (entitlement.grants.length === 0) return [];
+
+  const fullCertIds = new Set(
+    entitlement.grants.filter((g) => g.bookId === null).map((g) => g.certificationId)
+  );
+  const grantedBookIds = new Set(
+    entitlement.grants.filter((g) => g.bookId !== null).map((g) => g.bookId!)
+  );
+
+  // Rank within each granted book, in reading order (chapter order, then topic order), so a
+  // preview-limited plan caps to its first N topics exactly like the query-based version.
+  const rankByTopicId = new Map<string, number>();
+  if (entitlement.topicPreviewLimit !== null) {
+    const byBook = new Map<string, TopicScopeRow[]>();
+    for (const t of topics) {
+      if (!grantedBookIds.has(t.chapter.bookId)) continue;
+      const list = byBook.get(t.chapter.bookId) ?? [];
+      list.push(t);
+      byBook.set(t.chapter.bookId, list);
+    }
+    for (const list of byBook.values()) {
+      list.sort((a, b) => a.chapter.order - b.chapter.order || a.order - b.order);
+      list.forEach((t, i) => rankByTopicId.set(t.id, i + 1));
+    }
+  }
+
+  return topics
+    .filter((t) => {
+      if (fullCertIds.has(t.chapter.certificationId)) return true;
+      if (!grantedBookIds.has(t.chapter.bookId)) return false;
+      if (entitlement.topicPreviewLimit === null) return true;
+      const rank = rankByTopicId.get(t.id);
+      return rank !== undefined && rank <= entitlement.topicPreviewLimit;
+    })
+    .map((t) => t.id);
+}
+
 async function computeAccessibleTopicIds(userId: string): Promise<string[]> {
   const entitlement = await getUserEntitlement(userId);
 

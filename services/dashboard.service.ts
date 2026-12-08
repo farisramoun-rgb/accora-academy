@@ -1,7 +1,10 @@
 import { prisma } from "@/lib/prisma";
-import { withServerCache } from "@/lib/server-cache";
+import { getServerCache, setServerCache } from "@/lib/server-cache";
 import { computeUserStats, getUserAchievements } from "@/services/progress.service";
-import { getAccessibleTopicIds } from "@/services/entitlement.service";
+import {
+  computeAccessibleTopicIdsFromScopes,
+  getUserEntitlement,
+} from "@/services/entitlement.service";
 import type { Achievement, UserStats } from "@/types/user";
 
 const DAY_LABELS = ["S", "M", "T", "W", "T", "F", "S"];
@@ -90,83 +93,122 @@ const DASHBOARD_CACHE_TTL_MS = 30_000;
  *  two `auth()` calls, and roughly thirteen database queries between them. This resolves
  *  everything in a single parallel batch and memoises it per user for 30 s, so the second caller
  *  is just a JSON read. Progress writes invalidate `dashboard:<userId>` (see study.service.ts,
- *  the quick-check route, and the check-in route). */
+ *  the quick-check route, and the check-in route).
+ *
+ *  The entitlement and the published-topic scope list ride in the SAME batch as the rest, and
+ *  accessible-topic resolution happens in memory. The previous shape awaited
+ *  `getAccessibleTopicIds` first (entitlement round-trip, then its own topics round-trip) before
+ *  the batch even started — measured locally at ~170 ms per Neon query from Morocco against
+ *  us-east-1, with the first query after idle paying a ~2.3 s wake-up. Folding it into the batch
+ *  removes that whole sequential stage from the critical path.
+ *
+ *  One retry: Neon HTTP queries from Workers fail transiently often enough (intermittent 1101s
+ *  observed live on this route) that a single re-run turns most of those into a slightly slower
+ *  200 instead of an error page. Failures are never cached. */
 export async function loadDashboard(userId: string): Promise<DashboardPayload> {
-  return withServerCache(`dashboard:${userId}`, DASHBOARD_CACHE_TTL_MS, async () => {
-    const startOfToday = new Date();
-    startOfToday.setHours(0, 0, 0, 0);
+  const key = `dashboard:${userId}`;
+  const cached = getServerCache<DashboardPayload>(key);
+  if (cached !== undefined) return cached;
 
-    const [
-      accessibleTopicIds,
-      studyProgress,
-      examAttempts,
-      flashcards,
-      user,
-      profile,
-      achievements,
-      lastActivity,
-    ] = await Promise.all([
-      getAccessibleTopicIds(userId),
-      prisma.studyProgress.findMany({ where: { userId } }),
-      prisma.examAttempt.findMany({ where: { userId } }),
-      prisma.flashcard.findMany({ where: { userId } }),
-      prisma.user.findUnique({
-        where: { id: userId },
-        select: { streak: true, longestStreak: true, lastActiveAt: true },
-      }),
-      prisma.profile.findUnique({
-        where: { userId },
-        select: { dailyGoal: true, targetExamDate: true },
-      }),
-      getUserAchievements(userId),
-      prisma.studyProgress.findFirst({
-        where: { userId },
-        orderBy: { lastStudied: "desc" },
-        select: {
-          topic: { select: { chapter: { select: { certification: { select: { name: true } } } } } },
-        },
-      }),
-    ]);
+  try {
+    const value = await computeDashboard(userId);
+    setServerCache(key, value, DASHBOARD_CACHE_TTL_MS);
+    return value;
+  } catch (error) {
+    const value = await computeDashboard(userId);
+    setServerCache(key, value, DASHBOARD_CACHE_TTL_MS);
+    return value;
+  }
+}
 
-    const stats = computeUserStats({
-      accessibleTopicIds,
-      studyProgress,
-      examAttempts,
-      flashcards,
-      user,
-    });
-    const weekActivity = computeWeekActivity(studyProgress, user?.lastActiveAt ?? null);
+async function computeDashboard(userId: string): Promise<DashboardPayload> {
+  const startOfToday = new Date();
+  startOfToday.setHours(0, 0, 0, 0);
 
-    // Today's minutes come straight from the progress rows already in memory instead of a
-    // separate "lastStudied >= today" query.
-    const todayDone = studyProgress
-      .filter((p) => p.lastStudied && p.lastStudied >= startOfToday)
-      .reduce((sum, p) => sum + p.timeSpent, 0);
-    const dailyGoal = profile?.dailyGoal ?? 30;
-
-    let nextExam: DashboardSummary["nextExam"] = null;
-    if (profile?.targetExamDate) {
-      nextExam = {
-        certName: lastActivity?.topic.chapter.certification.name ?? null,
-        targetExamDate: profile.targetExamDate,
-        daysLeft: Math.ceil((profile.targetExamDate.getTime() - Date.now()) / 86_400_000),
-      };
-    }
-
-    return {
-      stats,
-      achievements,
-      weekActivity,
-      summary: {
-        streak: user?.streak ?? 0,
-        weekActivity,
-        todayGoal: {
-          done: todayDone,
-          goal: dailyGoal,
-          percent: dailyGoal > 0 ? Math.min(100, Math.round((todayDone / dailyGoal) * 100)) : 0,
-        },
-        nextExam,
+  const [
+    entitlement,
+    topicScopes,
+    studyProgress,
+    examAttempts,
+    flashcards,
+    user,
+    profile,
+    achievements,
+    lastActivity,
+  ] = await Promise.all([
+    getUserEntitlement(userId),
+    prisma.topic.findMany({
+      where: { isPublished: true },
+      select: {
+        id: true,
+        order: true,
+        chapter: { select: { certificationId: true, bookId: true, order: true } },
       },
-    };
+    }),
+    prisma.studyProgress.findMany({
+      where: { userId },
+      select: { topicId: true, status: true, timeSpent: true, lastStudied: true },
+    }),
+    prisma.examAttempt.findMany({ where: { userId }, select: { score: true } }),
+    prisma.flashcard.findMany({ where: { userId }, select: { reviewCount: true } }),
+    prisma.user.findUnique({
+      where: { id: userId },
+      select: { streak: true, longestStreak: true, lastActiveAt: true },
+    }),
+    prisma.profile.findUnique({
+      where: { userId },
+      select: { dailyGoal: true, targetExamDate: true },
+    }),
+    getUserAchievements(userId),
+    prisma.studyProgress.findFirst({
+      where: { userId },
+      orderBy: { lastStudied: "desc" },
+      select: {
+        topic: { select: { chapter: { select: { certification: { select: { name: true } } } } } },
+      },
+    }),
+  ]);
+
+  const accessibleTopicIds = computeAccessibleTopicIdsFromScopes(entitlement, topicScopes);
+
+  const stats = computeUserStats({
+    accessibleTopicIds,
+    studyProgress,
+    examAttempts,
+    flashcards,
+    user,
   });
+  const weekActivity = computeWeekActivity(studyProgress, user?.lastActiveAt ?? null);
+
+  // Today's minutes come straight from the progress rows already in memory instead of a
+  // separate "lastStudied >= today" query.
+  const todayDone = studyProgress
+    .filter((p) => p.lastStudied && p.lastStudied >= startOfToday)
+    .reduce((sum, p) => sum + p.timeSpent, 0);
+  const dailyGoal = profile?.dailyGoal ?? 30;
+
+  let nextExam: DashboardSummary["nextExam"] = null;
+  if (profile?.targetExamDate) {
+    nextExam = {
+      certName: lastActivity?.topic.chapter.certification.name ?? null,
+      targetExamDate: profile.targetExamDate,
+      daysLeft: Math.ceil((profile.targetExamDate.getTime() - Date.now()) / 86_400_000),
+    };
+  }
+
+  return {
+    stats,
+    achievements,
+    weekActivity,
+    summary: {
+      streak: user?.streak ?? 0,
+      weekActivity,
+      todayGoal: {
+        done: todayDone,
+        goal: dailyGoal,
+        percent: dailyGoal > 0 ? Math.min(100, Math.round((todayDone / dailyGoal) * 100)) : 0,
+      },
+      nextExam,
+    },
+  };
 }
