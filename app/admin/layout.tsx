@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { redirect } from "next/navigation";
 import { Logo } from "@/components/shared/logo";
 import { ShieldCheck } from "lucide-react";
 import { AdminSidebar, AdminMobileNav } from "@/components/admin/admin-sidebar";
@@ -6,6 +7,10 @@ import { auth } from "@/lib/auth";
 
 export default async function AdminLayout({ children }: { children: React.ReactNode }) {
   const session = await auth();
+  // Enforced here rather than in middleware: page middleware no longer runs on any route
+  // except /api/** (it was consuming the entire Workers free-tier CPU budget).
+  if (!session?.user) redirect("/login?callbackUrl=/admin");
+  if (session.user.role !== "ADMIN" && session.user.role !== "EDITOR") redirect("/home");
   // Editors legitimately land on this same layout (see requireContentEditorSession /
   // AdminSidebar's content-only item set) — the badge was hardcoded to "Admin" regardless of
   // which role actually got them here.

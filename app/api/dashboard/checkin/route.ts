@@ -3,6 +3,7 @@ import { auth } from "@/lib/auth";
 import { updateStreak } from "@/services/auth.service";
 import { getUserStats } from "@/services/progress.service";
 import { getWeekActivity } from "@/services/dashboard.service";
+import { invalidateServerCache } from "@/lib/server-cache";
 
 // Manual counterpart to the automatic sign-in streak update (services/auth.service.ts's
 // updateStreak, called from lib/auth.ts's signIn callback) — same day-diff logic, so clicking
@@ -15,6 +16,8 @@ export async function POST() {
   }
 
   await updateStreak(session.user.id);
+  invalidateServerCache(`dashboard:${session.user.id}`);
+  invalidateServerCache(`dashboard-summary:${session.user.id}`);
 
   const [stats, weekActivity] = await Promise.all([
     getUserStats(session.user.id),

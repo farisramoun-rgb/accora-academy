@@ -1,9 +1,17 @@
 import Link from "next/link";
+import { redirect } from "next/navigation";
 import { Logo } from "@/components/shared/logo";
 import { LifeBuoy } from "lucide-react";
 import { SupportSidebar, SupportMobileNav } from "@/components/support/support-sidebar";
+import { auth } from "@/lib/auth";
 
 export default async function SupportLayout({ children }: { children: React.ReactNode }) {
+  // See app/admin/layout.tsx — staff area access is enforced server-side here instead of in
+  // middleware, which now only runs on /api/** to save Workers CPU.
+  const session = await auth();
+  if (!session?.user) redirect("/login?callbackUrl=/support");
+  if (session.user.role !== "ADMIN" && session.user.role !== "SUPPORT") redirect("/home");
+
   return (
     <div className="min-h-screen bg-muted/30">
       <header className="flex h-20 items-center justify-between border-b bg-card px-6">

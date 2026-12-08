@@ -2,11 +2,59 @@ import { NextRequest, NextResponse } from "next/server";
 import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { getUserEntitlement } from "@/services/entitlement.service";
+import { getServerCache, setServerCache } from "@/lib/server-cache";
 
 function scoreBand(score: number): "red" | "orange" | "green" {
   if (score < 50) return "red";
   if (score < 70) return "orange";
   return "green";
+}
+
+/**
+ * The curriculum tree (certification -> books -> chapters -> topics -> lesson durations) is
+ * static content that changes only when an admin edits it. Rebuilding it from a deep Prisma
+ * include on every dashboard load was one of the most expensive operations in the app, so it is
+ * cached per isolate for a minute. A 60 s window keeps admin edits effectively immediate while
+ * letting repeat views (the common case) skip the query entirely.
+ */
+async function loadCertificationTree(slug: string) {
+  return prisma.certification.findUnique({
+    where: { slug },
+    include: {
+      books: {
+        orderBy: { order: "asc" },
+        include: {
+          chapters: {
+            orderBy: { order: "asc" },
+            include: {
+              topics: {
+                orderBy: { order: "asc" },
+                include: { lessons: { select: { duration: true } } },
+              },
+              prerequisiteChapter: { select: { id: true, title: true } },
+            },
+          },
+        },
+      },
+    },
+  });
+}
+
+type CertificationTree = Awaited<ReturnType<typeof loadCertificationTree>>;
+
+const TREE_CACHE_TTL_MS = 60_000;
+const treeCache = new Map<string, { value: NonNullable<CertificationTree>; expiresAt: number }>();
+
+async function getCertificationTree(slug: string): Promise<CertificationTree> {
+  const cached = treeCache.get(slug);
+  if (cached && cached.expiresAt > Date.now()) return cached.value;
+
+  const value = await loadCertificationTree(slug);
+  if (value) {
+    if (treeCache.size > 100) treeCache.clear();
+    treeCache.set(slug, { value, expiresAt: Date.now() + TREE_CACHE_TTL_MS });
+  }
+  return value;
 }
 
 export async function GET(request: NextRequest) {
@@ -18,6 +66,12 @@ export async function GET(request: NextRequest) {
   const userId = session.user.id;
   const { searchParams } = new URL(request.url);
   const requestedSlug = searchParams.get("cert");
+
+  // Response-level cache: the study page is reloaded often and this route builds a large tree.
+  // 20 s is short enough that progress edits feel immediate, long enough to absorb repeat loads.
+  const cacheKey = `overview:${userId}:${requestedSlug ?? "default"}`;
+  const cachedOverview = getServerCache<Record<string, unknown>>(cacheKey);
+  if (cachedOverview) return NextResponse.json(cachedOverview);
 
   const [allCertifications, profile, entitlement] = await Promise.all([
     prisma.certification.findMany({
@@ -39,12 +93,14 @@ export async function GET(request: NextRequest) {
       : allCertifications.filter((c) => entitledCertIds.has(c.id));
 
   if (entitlement.plan !== "UNLIMITED" && entitledCertifications.length === 0) {
-    return NextResponse.json({
+    const setupPayload = {
       needsEntitlementSetup: true,
       plan: entitlement.plan,
       certifications: [],
       allCertifications,
-    });
+    };
+    setServerCache(cacheKey, setupPayload, 20_000);
+    return NextResponse.json(setupPayload);
   }
 
   const trackedIds = profile?.certifications ?? [];
@@ -59,26 +115,7 @@ export async function GET(request: NextRequest) {
       ? requestedSlug
       : certifications[0].slug;
 
-  const certification = await prisma.certification.findUnique({
-    where: { slug: selectedSlug },
-    include: {
-      books: {
-        orderBy: { order: "asc" },
-        include: {
-          chapters: {
-            orderBy: { order: "asc" },
-            include: {
-              topics: {
-                orderBy: { order: "asc" },
-                include: { lessons: { select: { duration: true } } },
-              },
-              prerequisiteChapter: { select: { id: true, title: true } },
-            },
-          },
-        },
-      },
-    },
-  });
+  const certification = await getCertificationTree(selectedSlug);
 
   if (!certification) {
     return NextResponse.json({ error: "Certification not found" }, { status: 404 });
@@ -93,12 +130,17 @@ export async function GET(request: NextRequest) {
       : certification.books.filter((b) => b.id === entitledBookId);
 
   const allChapters = visibleBooks.flatMap((b) => b.chapters);
-  const allTopicIds = allChapters.flatMap((c) => c.topics.map((t) => t.id));
 
+  const startOfToday = new Date();
+  startOfToday.setHours(0, 0, 0, 0);
+  const startOfWeek = new Date(startOfToday);
+  startOfWeek.setDate(startOfWeek.getDate() - startOfWeek.getDay());
+
+  // One query for all of the user's progress replaces the previous three (per-topic rows, today,
+  // and this week) — every row is small, and the dashboard's per-request CPU budget cannot afford
+  // repeated round-trips.
   const [progressRows, allWeakProgress, bookmarks, failedExamCount] = await Promise.all([
-    prisma.studyProgress.findMany({
-      where: { userId, topicId: { in: allTopicIds } },
-    }),
+    prisma.studyProgress.findMany({ where: { userId } }),
     prisma.studyProgress.findMany({
       where: { userId, score: { not: null } },
       orderBy: { score: "asc" },
@@ -188,24 +230,16 @@ export async function GET(request: NextRequest) {
     progressRows.reduce((sum, p) => sum + p.timeSpent, 0) / 60
   );
 
-  const startOfToday = new Date();
-  startOfToday.setHours(0, 0, 0, 0);
-  const startOfWeek = new Date(startOfToday);
-  startOfWeek.setDate(startOfWeek.getDate() - startOfWeek.getDay());
-
-  const [todayProgress, weeklyCompleted] = await Promise.all([
-    prisma.studyProgress.findMany({
-      where: { userId, lastStudied: { gte: startOfToday } },
-      select: { timeSpent: true },
-    }),
-    prisma.studyProgress.count({
-      where: {
-        userId,
-        status: { in: ["COMPLETED", "MASTERED"] },
-        lastStudied: { gte: startOfWeek },
-      },
-    }),
-  ]);
+  // Derived from the single progress fetch above instead of two more queries.
+  const todayProgress = progressRows.filter(
+    (p) => p.lastStudied && p.lastStudied >= startOfToday
+  );
+  const weeklyCompleted = progressRows.filter(
+    (p) =>
+      (p.status === "COMPLETED" || p.status === "MASTERED") &&
+      p.lastStudied &&
+      p.lastStudied >= startOfWeek
+  ).length;
 
   const dailyGoal = profile?.dailyGoal ?? 30;
   const weeklyGoal = profile?.weeklyGoal ?? 5;
@@ -249,7 +283,7 @@ export async function GET(request: NextRequest) {
     });
   }
 
-  return NextResponse.json({
+  const payload = {
     certifications,
     allCertifications,
     selectedSlug,
@@ -289,5 +323,8 @@ export async function GET(request: NextRequest) {
       chapterSlug: b.topic.chapter.slug,
       title: b.topic.title,
     })),
-  });
+  };
+
+  setServerCache(cacheKey, payload, 20_000);
+  return NextResponse.json(payload);
 }

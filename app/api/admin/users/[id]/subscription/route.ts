@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { requireAdminSession } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { logAudit } from "@/lib/audit-log";
-import { clearEntitlements } from "@/services/entitlement.service";
+import { clearEntitlements, invalidateEntitlementCache } from "@/services/entitlement.service";
 
 const VALID_PLANS = ["FREE", "STARTER", "PRO", "ELITE", "UNLIMITED"];
 const VALID_STATUSES = ["ACTIVE", "CANCELED", "PAST_DUE", "INCOMPLETE", "TRIALING"];
@@ -50,6 +50,7 @@ export async function PATCH(
       });
 
   if (planChanged) await clearEntitlements(id);
+  invalidateEntitlementCache(id);
 
   await logAudit({
     actorId: session.user.id,

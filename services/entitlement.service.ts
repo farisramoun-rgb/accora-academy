@@ -29,7 +29,25 @@ export interface EntitlementInfo {
   grants: EntitlementGrant[];
 }
 
+/**
+ * Per-isolate cache. A dashboard page load fans out into several API requests
+ * (/api/dashboard, /api/entitlements, /api/study/overview, ...) and each of them independently
+ * resolved the user's subscription + role + grants — three database round-trips apiece. On the
+ * Workers free tier every request has only 10 ms of CPU, so that repeated work is the difference
+ * between responding and being killed. 15 s of staleness is invisible in practice; write paths
+ * below invalidate the entry immediately.
+ */
+const ENTITLEMENT_CACHE_TTL_MS = 15_000;
+const entitlementCache = new Map<string, { value: EntitlementInfo; expiresAt: number }>();
+
+export function invalidateEntitlementCache(userId: string): void {
+  entitlementCache.delete(userId);
+}
+
 export async function getUserEntitlement(userId: string): Promise<EntitlementInfo> {
+  const cached = entitlementCache.get(userId);
+  if (cached && cached.expiresAt > Date.now()) return cached.value;
+
   const [subscription, user] = await Promise.all([
     prisma.subscription.findFirst({ where: { userId } }),
     prisma.user.findUnique({ where: { id: userId }, select: { role: true } }),
@@ -47,7 +65,7 @@ export async function getUserEntitlement(userId: string): Promise<EntitlementInf
           select: { certificationId: true, bookId: true },
         });
 
-  return {
+  const info: EntitlementInfo = {
     plan,
     certAccessType: planConfig.certAccess.type,
     maxCertifications: planConfig.certAccess.maxCertifications,
@@ -69,6 +87,10 @@ export async function getUserEntitlement(userId: string): Promise<EntitlementInf
     topicPreviewLimit: planConfig.topicPreviewLimit,
     grants,
   };
+
+  if (entitlementCache.size > 5000) entitlementCache.clear();
+  entitlementCache.set(userId, { value: info, expiresAt: Date.now() + ENTITLEMENT_CACHE_TTL_MS });
+  return info;
 }
 
 /** Start of the usage window a plan's AI-message cap resets on — today at midnight for a
@@ -120,11 +142,18 @@ export async function canAccessBook(userId: string, bookId: string): Promise<boo
   );
 }
 
+const ORDERED_TOPICS_TTL_MS = 60_000;
+const orderedTopicsCache = new Map<string, { value: string[]; expiresAt: number }>();
+
 /** Published topic IDs of a book, in reading order (chapter order, then topic order within
  *  each chapter) — the single source of truth for "what order do this book's topics appear
  *  in," used both to rank an individual topic and to cap a book's topic list to the first N
- *  for plans with a `topicPreviewLimit` (e.g. Free). */
+ *  for plans with a `topicPreviewLimit` (e.g. Free). Cached per isolate: the list only changes
+ *  when an admin reorders or publishes content. */
 async function getOrderedTopicIdsForBook(bookId: string): Promise<string[]> {
+  const cached = orderedTopicsCache.get(bookId);
+  if (cached && cached.expiresAt > Date.now()) return cached.value;
+
   const chapters = await prisma.chapter.findMany({
     where: { bookId },
     orderBy: { order: "asc" },
@@ -132,7 +161,10 @@ async function getOrderedTopicIdsForBook(bookId: string): Promise<string[]> {
       topics: { where: { isPublished: true }, orderBy: { order: "asc" }, select: { id: true } },
     },
   });
-  return chapters.flatMap((c) => c.topics.map((t) => t.id));
+  const ids = chapters.flatMap((c) => c.topics.map((t) => t.id));
+  if (orderedTopicsCache.size > 500) orderedTopicsCache.clear();
+  orderedTopicsCache.set(bookId, { value: ids, expiresAt: Date.now() + ORDERED_TOPICS_TTL_MS });
+  return ids;
 }
 
 /** 1-based rank of a topic within its book's cross-chapter reading order, or `null` if the
@@ -150,18 +182,32 @@ export async function getTopicRankInBook(topicId: string): Promise<number | null
 }
 
 export async function canAccessTopic(userId: string, topicId: string): Promise<boolean> {
+  // Resolve the entitlement first (cached per isolate) so an UNLIMITED user never pays for the
+  // book/rank lookups at all.
+  const ent = await getUserEntitlement(userId);
+  if (ent.plan === "UNLIMITED") return true;
+
+  // One query now returns the topic's book *and* that book's certification, replacing the
+  // previous topic lookup + book lookup pair (plus a second topic lookup inside the rank helper).
   const topic = await prisma.topic.findUnique({
     where: { id: topicId },
-    select: { chapter: { select: { bookId: true } } },
+    select: {
+      isPublished: true,
+      chapter: { select: { bookId: true, book: { select: { certificationId: true } } } },
+    },
   });
-  if (!topic) return false;
-  if (!(await canAccessBook(userId, topic.chapter.bookId))) return false;
+  if (!topic || !topic.isPublished) return false;
 
-  const ent = await getUserEntitlement(userId);
+  const { bookId, book } = topic.chapter;
+  const granted = ent.grants.some(
+    (g) => g.certificationId === book.certificationId && (g.bookId === null || g.bookId === bookId)
+  );
+  if (!granted) return false;
   if (ent.topicPreviewLimit === null) return true;
 
-  const rank = await getTopicRankInBook(topicId);
-  return rank !== null && rank <= ent.topicPreviewLimit;
+  const orderedIds = await getOrderedTopicIdsForBook(bookId);
+  const idx = orderedIds.indexOf(topicId);
+  return idx !== -1 && idx + 1 <= ent.topicPreviewLimit;
 }
 
 /** How many distinct mock exams (template-based + free-generated) a plan's `mockExamAccessCount`
@@ -315,8 +361,10 @@ export async function setEntitlements(
       })),
     }),
   ]);
+  invalidateEntitlementCache(userId);
 }
 
 export async function clearEntitlements(userId: string): Promise<void> {
   await prisma.userCertificationAccess.deleteMany({ where: { userId } });
+  invalidateEntitlementCache(userId);
 }

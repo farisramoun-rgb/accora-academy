@@ -1,7 +1,5 @@
 import type { Metadata } from "next";
-import { auth } from "@/lib/auth";
-import { getSubscription } from "@/services/payment.service";
-import { Pricing } from "@/components/landing/pricing";
+import { PricingWithAuth } from "@/components/landing/pricing-auth";
 import { PricingComparisonTable } from "@/components/landing/pricing-comparison-table";
 import { FAQ } from "@/components/landing/faq";
 import { FAQ_DEFAULTS } from "@/components/landing/schemas";
@@ -34,22 +32,7 @@ const BILLING_FAQ_ITEMS = [
   },
 ];
 
-export default async function PricingPage() {
-  const session = await auth();
-  let authState: { authenticated: boolean; currentPlanKey: string | null } = {
-    authenticated: false,
-    currentPlanKey: null,
-  };
-  if (session?.user?.id) {
-    authState = { authenticated: true, currentPlanKey: null };
-    try {
-      const subscription = await getSubscription(session.user.id);
-      authState.currentPlanKey = subscription?.plan ?? "FREE";
-    } catch {
-      // Signed in but subscription lookup failed — treat as a signed-in user on no plan yet.
-    }
-  }
-
+export default function PricingPage() {
   return (
     <>
       <div className="py-24 text-center">
@@ -58,7 +41,7 @@ export default async function PricingPage() {
           Simple, transparent pricing for every student
         </p>
       </div>
-      <Pricing authState={authState} />
+      <PricingWithAuth />
       <div className="mx-auto max-w-7xl px-4 pb-24 sm:px-6 lg:px-8">
         <PricingComparisonTable />
       </div>

@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
+import { invalidateServerCache } from "@/lib/server-cache";
 
 export async function POST(request: NextRequest) {
   const session = await auth();
@@ -32,6 +33,10 @@ export async function POST(request: NextRequest) {
       reviewCount: 1,
     },
   });
+
+  invalidateServerCache(`dashboard:${session.user.id}`);
+  invalidateServerCache(`dashboard-summary:${session.user.id}`);
+  invalidateServerCache(`overview:${session.user.id}:`);
 
   return NextResponse.json({ data: progress });
 }

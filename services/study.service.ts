@@ -1,5 +1,6 @@
 ﻿import { prisma } from "@/lib/prisma";
 import { logger } from "@/lib/logger";
+import { invalidateServerCache, withServerCache } from "@/lib/server-cache";
 import { checkAndAwardAchievements } from "@/services/progress.service";
 import { normalizeRichContent } from "@/lib/rich-content-adapter";
 import type { Certification, Chapter, Topic } from "@/types/progress";
@@ -12,68 +13,89 @@ export interface ChapterLockStatus {
   currentPercent: number | null;
 }
 
-export async function getChapterLockStatus(userId: string, chapterId: string): Promise<ChapterLockStatus> {
-  const chapter = await prisma.chapter.findUnique({
-    where: { id: chapterId },
-    include: { prerequisiteChapter: { select: { id: true, title: true } } },
-  });
+export async function getChapterLockStatus(
+  userId: string,
+  chapterId: string,
+  known?: { prerequisiteChapterId: string | null; unlockThreshold: number | null; prerequisiteTitle: string | null }
+): Promise<ChapterLockStatus> {
+  // Callers that already loaded the chapter (e.g. the topic route's `chapter` include) pass
+  // `known`, which skips the chapter round-trip entirely — most chapters have no prerequisite.
+  let prerequisiteChapterId: string | null;
+  let unlockThreshold: number | null;
+  let prerequisiteTitle: string | null;
 
-  if (!chapter || !chapter.prerequisiteChapterId || !chapter.unlockThreshold) {
+  if (known) {
+    ({ prerequisiteChapterId, unlockThreshold, prerequisiteTitle } = known);
+  } else {
+    const chapter = await prisma.chapter.findUnique({
+      where: { id: chapterId },
+      include: { prerequisiteChapter: { select: { id: true, title: true } } },
+    });
+    if (!chapter) {
+      return { isLocked: false, prerequisiteChapterId: null, prerequisiteTitle: null, requiredPercent: null, currentPercent: null };
+    }
+    prerequisiteChapterId = chapter.prerequisiteChapterId;
+    unlockThreshold = chapter.unlockThreshold;
+    prerequisiteTitle = chapter.prerequisiteChapter?.title ?? null;
+  }
+
+  if (!prerequisiteChapterId || !unlockThreshold) {
     return { isLocked: false, prerequisiteChapterId: null, prerequisiteTitle: null, requiredPercent: null, currentPercent: null };
   }
 
-  const prereqTopics = await prisma.topic.findMany({
-    where: { chapterId: chapter.prerequisiteChapterId },
-    select: { id: true },
-  });
-  const totalCount = prereqTopics.length;
-
-  let currentPercent = 0;
-  if (totalCount > 0) {
-    const completedCount = await prisma.studyProgress.count({
+  // One count of prerequisite topics + one of the user's completed ones, in parallel, instead of
+  // fetching every prerequisite topic id and counting in JS.
+  const [totalCount, completedCount] = await Promise.all([
+    prisma.topic.count({ where: { chapterId: prerequisiteChapterId } }),
+    prisma.studyProgress.count({
       where: {
         userId,
-        topicId: { in: prereqTopics.map((t) => t.id) },
         status: { in: ["COMPLETED", "MASTERED"] },
+        topic: { chapterId: prerequisiteChapterId },
       },
-    });
-    currentPercent = Math.round((completedCount / totalCount) * 100);
-  }
+    }),
+  ]);
+
+  const currentPercent = totalCount > 0 ? Math.round((completedCount / totalCount) * 100) : 0;
 
   return {
-    isLocked: currentPercent < chapter.unlockThreshold,
-    prerequisiteChapterId: chapter.prerequisiteChapterId,
-    prerequisiteTitle: chapter.prerequisiteChapter?.title ?? null,
-    requiredPercent: chapter.unlockThreshold,
+    isLocked: currentPercent < unlockThreshold,
+    prerequisiteChapterId,
+    prerequisiteTitle,
+    requiredPercent: unlockThreshold,
     currentPercent,
   };
 }
 
 export async function getCertifications(): Promise<Certification[]> {
-  const certifications = await prisma.certification.findMany({
-    include: {
-      books: {
-        include: {
-          chapters: {
-            include: {
-              topics: {
-                include: {
-                  lessons: true,
+  // Public catalogue data — identical for every visitor. Cached per isolate so repeat calls
+  // (study page, chapter expansion) don't re-run the deep include.
+  return withServerCache("certifications:all", 60_000, async () => {
+    const certifications = await prisma.certification.findMany({
+      include: {
+        books: {
+          include: {
+            chapters: {
+              include: {
+                topics: {
+                  include: {
+                    lessons: true,
+                  },
                 },
               },
+              orderBy: { order: "asc" },
             },
-            orderBy: { order: "asc" },
           },
+          orderBy: { order: "asc" },
         },
-        orderBy: { order: "asc" },
       },
-    },
-    orderBy: { name: "asc" },
+      orderBy: { name: "asc" },
+    });
+    return certifications.map((c) => ({
+      ...c,
+      chapters: c.books.flatMap((b) => b.chapters),
+    })) as unknown as Certification[];
   });
-  return certifications.map((c) => ({
-    ...c,
-    chapters: c.books.flatMap((b) => b.chapters),
-  })) as unknown as Certification[];
 }
 
 export async function getCertificationBySlug(slug: string) {
@@ -124,10 +146,12 @@ export async function getChapterById(chapterId: string) {
  *  certifications today a bare slug lookup is unambiguous in practice, so this doesn't require
  *  a certification segment in the URL too. If that stops being true, disambiguate by adding one. */
 export async function getChapterBySlug(slug: string) {
-  return prisma.chapter.findFirst({
-    where: { slug },
-    include: CHAPTER_INCLUDE,
-  });
+  return withServerCache(`chapter-slug:${slug}`, 30_000, () =>
+    prisma.chapter.findFirst({
+      where: { slug },
+      include: CHAPTER_INCLUDE,
+    })
+  );
 }
 
 const TOPIC_INCLUDE = {
@@ -138,7 +162,11 @@ const TOPIC_INCLUDE = {
     orderBy: { order: "asc" as const },
   },
   chapter: {
-    include: { certification: true, book: true },
+    include: {
+      certification: true,
+      book: true,
+      prerequisiteChapter: { select: { id: true, title: true } },
+    },
   },
 };
 
@@ -155,11 +183,10 @@ export async function getTopicById(topicId: string) {
  *  that by requiring the topic to belong to ONE of the chapters matching chapterSlug, rather
  *  than trusting the first chapter match alone. */
 export async function getTopicBySlugs(chapterSlug: string, topicSlug: string) {
-  const chapters = await prisma.chapter.findMany({ where: { slug: chapterSlug }, select: { id: true } });
-  if (chapters.length === 0) return null;
-
+  // Single query: the topic must belong to a chapter with this slug, which is exactly what the
+  // previous two-step lookup (find chapters by slug, then topics in those chapter ids) enforced.
   const topic = await prisma.topic.findFirst({
-    where: { slug: topicSlug, chapterId: { in: chapters.map((c) => c.id) } },
+    where: { slug: topicSlug, chapter: { slug: chapterSlug } },
     include: TOPIC_INCLUDE,
   });
   if (!topic) return null;
@@ -212,6 +239,10 @@ export async function updateStudyProgress(
   if (status === "COMPLETED" || status === "MASTERED") {
     await checkAndAwardAchievements(userId);
   }
+
+  invalidateServerCache(`dashboard:${userId}`);
+  invalidateServerCache(`dashboard-summary:${userId}`);
+  invalidateServerCache(`overview:${userId}:`);
 
   return progress;
 }

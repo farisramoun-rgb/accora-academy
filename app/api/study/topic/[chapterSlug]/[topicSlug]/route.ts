@@ -34,7 +34,11 @@ export async function GET(
       );
     }
 
-    const lockStatus = await getChapterLockStatus(session.user.id, topic.chapterId);
+    const lockStatus = await getChapterLockStatus(session.user.id, topic.chapterId, {
+      prerequisiteChapterId: topic.chapter.prerequisiteChapterId,
+      unlockThreshold: topic.chapter.unlockThreshold,
+      prerequisiteTitle: topic.chapter.prerequisiteChapter?.title ?? null,
+    });
     if (lockStatus.isLocked) {
       return NextResponse.json(
         {
@@ -53,15 +57,16 @@ export async function GET(
     progress = await updateStudyProgress(session.user.id, topicId, "IN_PROGRESS");
   }
 
-  const bookmark = await prisma.bookmark.findUnique({
-    where: { userId_topicId: { userId: session.user.id, topicId } },
-  });
-
-  const siblings = await prisma.topic.findMany({
-    where: { chapterId: topic.chapterId },
-    orderBy: { order: "asc" },
-    select: { id: true, slug: true, order: true },
-  });
+  const [bookmark, siblings] = await Promise.all([
+    prisma.bookmark.findUnique({
+      where: { userId_topicId: { userId: session.user.id, topicId } },
+    }),
+    prisma.topic.findMany({
+      where: { chapterId: topic.chapterId },
+      orderBy: { order: "asc" },
+      select: { id: true, slug: true, order: true },
+    }),
+  ]);
   const index = siblings.findIndex((t) => t.id === topicId);
   const previousTopicSlug = index > 0 ? siblings[index - 1].slug : null;
   const nextTopicSlug = index >= 0 && index < siblings.length - 1 ? siblings[index + 1].slug : null;
