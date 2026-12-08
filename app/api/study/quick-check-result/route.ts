@@ -36,6 +36,7 @@ export async function POST(request: NextRequest) {
 
   invalidateServerCache(`dashboard:${session.user.id}`);
   invalidateServerCache(`dashboard-summary:${session.user.id}`);
+  invalidateServerCache(`progress:${session.user.id}`);
   invalidateServerCache(`overview:${session.user.id}:`);
 
   return NextResponse.json({ data: progress });

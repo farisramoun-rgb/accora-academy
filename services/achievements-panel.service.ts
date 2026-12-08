@@ -1,7 +1,8 @@
 import { prisma } from "@/lib/prisma";
 import { getAccessibleTopicIds } from "@/services/entitlement.service";
 import { getUserStats } from "@/services/progress.service";
-import { getTopicMasteryHeatmap } from "@/services/topic-mastery.service";
+import type { UserStats } from "@/types/user";
+import { getTopicMasteryHeatmap, type ChapterMastery } from "@/services/topic-mastery.service";
 import type { AchievementType } from "@prisma/client";
 
 const PASSING_SCORE = 75;
@@ -61,6 +62,16 @@ function nextTier(current: number, tiers: number[], cap?: number): number {
  * of catalog size — while "Halfway"/"Champion" are scaled to the student's own entitled topic
  * count rather than a hardcoded number, so they mean something on any certification's real size.
  */
+export interface AchievementsPanelInput {
+  accessibleTopicCount: number;
+  awarded: { type: string }[];
+  streak: number;
+  stats: UserStats;
+  problemsSolvedCount: number;
+  mockAttempts: { score: number; timeTaken: number | null }[];
+  chapters: ChapterMastery[] | null;
+}
+
 export async function getAchievementsPanel(userId: string): Promise<AchievementsPanel | null> {
   const accessibleTopicIds = await getAccessibleTopicIds(userId);
   if (accessibleTopicIds.length === 0) return null;
@@ -77,7 +88,24 @@ export async function getAchievementsPanel(userId: string): Promise<Achievements
     getTopicMasteryHeatmap(userId),
   ]);
 
-  const awardedTypes = new Set(awarded.map((a) => a.type));
+  return computeAchievementsPanel({
+    accessibleTopicCount: accessibleTopicIds.length,
+    awarded,
+    streak: user?.streak ?? 0,
+    stats,
+    problemsSolvedCount,
+    mockAttempts,
+    chapters,
+  });
+}
+
+/** Pure version for callers that already computed stats and the mastery heatmap in the same
+ *  request (the /api/progress route) — the panel needs nothing beyond those plus two counts. */
+export function computeAchievementsPanel(input: AchievementsPanelInput): AchievementsPanel | null {
+  const { stats, problemsSolvedCount, mockAttempts, chapters } = input;
+  if (input.accessibleTopicCount === 0) return null;
+
+  const awardedTypes = new Set(input.awarded.map((a) => a.type));
   const bestMockScore = mockAttempts.length > 0 ? Math.round(Math.max(...mockAttempts.map((a) => a.score))) : null;
   const bestTopicScore = chapters ? Math.max(0, ...chapters.flatMap((c) => c.topics.map((t) => t.masteryScore))) : 0;
   const halfwayTarget = Math.ceil(stats.totalTopics * 0.5);
@@ -85,7 +113,7 @@ export async function getAchievementsPanel(userId: string): Promise<Achievements
   function progressFor(type: AchievementType): string | undefined {
     switch (type) {
       case "STREAK_7":
-        return `${user?.streak ?? 0}/7 days`;
+        return `${input.streak}/7 days`;
       case "TOPICS_50":
         return `${stats.topicsCompleted}/50 topics`;
       case "PROBLEMS_1000":
@@ -111,7 +139,7 @@ export async function getAchievementsPanel(userId: string): Promise<Achievements
     (unlocked ? completed : locked).push(display);
   }
 
-  const currentStreak = user?.streak ?? 0;
+  const currentStreak = input.streak;
   const milestones: Milestone[] = [
     {
       label: "Topics completed",

@@ -12,32 +12,100 @@ function scoreBand(score: number): "red" | "orange" | "green" {
 
 /**
  * The curriculum tree (certification -> books -> chapters -> topics -> lesson durations) is
- * static content that changes only when an admin edits it. Rebuilding it from a deep Prisma
- * include on every dashboard load was one of the most expensive operations in the app, so it is
- * cached per isolate for a minute. A 60 s window keeps admin edits effectively immediate while
- * letting repeat views (the common case) skip the query entirely.
+ * static content that changes only when an admin edits it. It is cached per isolate for a minute.
+ * A 60 s window keeps admin edits effectively immediate while letting repeat views (the common
+ * case) skip the queries entirely.
+ *
+ * Built from flat selects joined in memory, NOT a deep Prisma include: measured locally, the
+ * nested include took 23.6 s (the Neon HTTP adapter runs it as well over a hundred sequential
+ * queries — one per parent row per relation), which blows past the Workers free plan's
+ * 50-subrequest limit and fails every cold request with 1101. The flat version is five queries
+ * (~0.8 s locally) and assembles the identical shape.
  */
 async function loadCertificationTree(slug: string) {
-  return prisma.certification.findUnique({
+  const cert = await prisma.certification.findUnique({
     where: { slug },
-    include: {
-      books: {
-        orderBy: { order: "asc" },
-        include: {
-          chapters: {
-            orderBy: { order: "asc" },
-            include: {
-              topics: {
-                orderBy: { order: "asc" },
-                include: { lessons: { select: { duration: true } } },
-              },
-              prerequisiteChapter: { select: { id: true, title: true } },
-            },
-          },
-        },
-      },
-    },
+    select: { id: true, name: true, slug: true },
   });
+  if (!cert) return null;
+
+  const [books, chapters] = await Promise.all([
+    prisma.book.findMany({
+      where: { certificationId: cert.id },
+      orderBy: { order: "asc" },
+      select: { id: true, title: true, order: true },
+    }),
+    prisma.chapter.findMany({
+      where: { certificationId: cert.id },
+      orderBy: { order: "asc" },
+      select: {
+        id: true,
+        title: true,
+        slug: true,
+        order: true,
+        bookId: true,
+        prerequisiteChapterId: true,
+        unlockThreshold: true,
+      },
+    }),
+  ]);
+
+  const chapterIds = chapters.map((c) => c.id);
+  const topics =
+    chapterIds.length > 0
+      ? await prisma.topic.findMany({
+          where: { chapterId: { in: chapterIds } },
+          orderBy: { order: "asc" },
+          select: { id: true, title: true, slug: true, order: true, chapterId: true },
+        })
+      : [];
+
+  const lessons =
+    topics.length > 0
+      ? await prisma.lesson.findMany({
+          where: { topicId: { in: topics.map((t) => t.id) } },
+          select: { topicId: true, duration: true },
+        })
+      : [];
+
+  const lessonsByTopic = new Map<string, { duration: number | null }[]>();
+  for (const lesson of lessons) {
+    const list = lessonsByTopic.get(lesson.topicId) ?? [];
+    list.push({ duration: lesson.duration });
+    lessonsByTopic.set(lesson.topicId, list);
+  }
+
+  const topicsByChapter = new Map<string, (typeof topics)[number][]>();
+  for (const topic of topics) {
+    const list = topicsByChapter.get(topic.chapterId) ?? [];
+    list.push(topic);
+    topicsByChapter.set(topic.chapterId, list);
+  }
+
+  const chapterTitleById = new Map(chapters.map((c) => [c.id, c.title]));
+  const chaptersByBook = new Map<string, typeof chapters>();
+  for (const chapter of chapters) {
+    const list = chaptersByBook.get(chapter.bookId) ?? [];
+    list.push(chapter);
+    chaptersByBook.set(chapter.bookId, list);
+  }
+
+  return {
+    ...cert,
+    books: books.map((book) => ({
+      ...book,
+      chapters: (chaptersByBook.get(book.id) ?? []).map((chapter) => ({
+        ...chapter,
+        prerequisiteChapter: chapter.prerequisiteChapterId
+          ? { id: chapter.prerequisiteChapterId, title: chapterTitleById.get(chapter.prerequisiteChapterId) ?? "" }
+          : null,
+        topics: (topicsByChapter.get(chapter.id) ?? []).map((topic) => ({
+          ...topic,
+          lessons: lessonsByTopic.get(topic.id) ?? [],
+        })),
+      })),
+    })),
+  };
 }
 
 type CertificationTree = Awaited<ReturnType<typeof loadCertificationTree>>;

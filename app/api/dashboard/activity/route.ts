@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
+import { withServerCache } from "@/lib/server-cache";
 
 interface ActivityItem {
   type: "exam" | "study";
@@ -10,14 +11,7 @@ interface ActivityItem {
   href: string;
 }
 
-export async function GET() {
-  const session = await auth();
-  if (!session?.user) {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-  }
-
-  const userId = session.user.id;
-
+async function computeActivity(userId: string): Promise<ActivityItem[]> {
   const [attempts, progress] = await Promise.all([
     prisma.examAttempt.findMany({
       where: { userId },
@@ -52,9 +46,28 @@ export async function GET() {
     href: `/study/${p.topic.chapter.slug}/${p.topic.slug}`,
   }));
 
-  const merged = [...examItems, ...studyItems]
+  return [...examItems, ...studyItems]
     .sort((a, b) => new Date(b.timestamp).getTime() - new Date(a.timestamp).getTime())
     .slice(0, 8);
+}
 
-  return NextResponse.json({ data: merged });
+export async function GET() {
+  const session = await auth();
+  if (!session?.user) {
+    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  }
+
+  const userId = session.user.id;
+
+  // Cached per user for 30 s — the exams page requests this on every visit alongside two other
+  // routes; a transient failure retries once instead of surfacing as a 1101.
+  try {
+    const merged = await withServerCache(`dashboard-activity:${userId}`, 30_000, () =>
+      computeActivity(userId)
+    );
+    return NextResponse.json({ data: merged });
+  } catch {
+    const merged = await computeActivity(userId);
+    return NextResponse.json({ data: merged });
+  }
 }

@@ -94,6 +94,7 @@ export async function POST(request: NextRequest) {
     invalidateServerCache(`overview:${session.user.id}:`);
     invalidateServerCache(`dashboard:${session.user.id}`);
     invalidateServerCache(`dashboard-summary:${session.user.id}`);
+    invalidateServerCache(`progress:${session.user.id}`);
     return NextResponse.json({ success: true });
   } catch (error) {
     return NextResponse.json({ error: (error as Error).message }, { status: 400 });

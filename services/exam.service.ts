@@ -348,17 +348,18 @@ export async function estimatePassProbability(
 }
 
 export async function getExamSummary(userId: string) {
-  const attempts = await prisma.examAttempt.findMany({
-    where: { userId },
-    include: { exam: { select: { examType: true, title: true } } },
-    orderBy: { completedAt: "desc" },
-  });
-
-  const examTypeCounts = await prisma.exam.groupBy({
-    by: ["examType"],
-    where: { userId },
-    _count: { _all: true },
-  });
+  const [attempts, examTypeCounts] = await Promise.all([
+    prisma.examAttempt.findMany({
+      where: { userId },
+      include: { exam: { select: { examType: true, title: true } } },
+      orderBy: { completedAt: "desc" },
+    }),
+    prisma.exam.groupBy({
+      by: ["examType"],
+      where: { userId },
+      _count: { _all: true },
+    }),
+  ]);
 
   const typeCounts: Record<string, number> = { MOCK: 0, PRACTICE: 0, CUSTOM: 0 };
   for (const row of examTypeCounts) {

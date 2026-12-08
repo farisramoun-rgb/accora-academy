@@ -39,8 +39,20 @@ interface ActivityItem {
   href: string;
 }
 
+/** Shown if the summary request fails, so a transient API error degrades to empty stats instead
+ *  of an infinite loading spinner. */
+const EMPTY_SUMMARY: ExamSummary = {
+  examsTaken: 0,
+  totalTimeMinutes: 0,
+  avgScore: 0,
+  highestScore: 0,
+  trend: null,
+  typeCounts: { MOCK: 0, PRACTICE: 0, CUSTOM: 0 },
+  recentAttempts: [],
+};
+
 export default function ExamsPage() {
-  const [summary, setSummary] = useState<ExamSummary | null>(null);
+  const [summaryData, setSummaryData] = useState<ExamSummary | null>(null);
   const [activity, setActivity] = useState<ActivityItem[]>([]);
   const [weakTopicIds, setWeakTopicIds] = useState<string[]>([]);
   const [loading, setLoading] = useState(true);
@@ -52,15 +64,16 @@ export default function ExamsPage() {
       fetch("/api/study/overview").then((r) => (r.ok ? r.json() : null)),
     ])
       .then(([summaryData, activityData, overviewData]) => {
-        if (summaryData) setSummary(summaryData);
+        if (summaryData) setSummaryData(summaryData);
         if (activityData) setActivity(activityData.data ?? []);
         if (overviewData) setWeakTopicIds((overviewData.weakAreas ?? []).map((w: { topicId: string }) => w.topicId));
       })
       .finally(() => setLoading(false));
   }, []);
 
-  if (loading || !summary) return <Loading size="lg" className="min-h-[50vh]" />;
+  if (loading) return <Loading size="lg" className="min-h-[50vh]" />;
 
+  const summary = summaryData ?? EMPTY_SUMMARY;
   const failedAttempt = summary.recentAttempts.find((a) => !a.passed);
   const reviewHref = failedAttempt
     ? `/exams/${failedAttempt.examId}/results?attemptId=${failedAttempt.id}`

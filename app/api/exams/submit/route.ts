@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { submitExam } from "@/services/exam.service";
 import { auth } from "@/lib/auth";
+import { invalidateServerCache } from "@/lib/server-cache";
 
 export async function POST(request: NextRequest) {
   const session = await auth();
@@ -26,6 +27,13 @@ export async function POST(request: NextRequest) {
       timeTaken,
       timeSpent
     );
+
+    // A submitted attempt changes the exams page totals, the activity feed, and every
+    // progress aggregate — drop those cached payloads for this user.
+    invalidateServerCache(`exams-summary:${session.user.id}`);
+    invalidateServerCache(`dashboard-activity:${session.user.id}`);
+    invalidateServerCache(`progress:${session.user.id}`);
+    invalidateServerCache(`dashboard:${session.user.id}`);
 
     return NextResponse.json({ data: result });
   } catch (error) {

@@ -18,6 +18,7 @@ export async function POST() {
   await updateStreak(session.user.id);
   invalidateServerCache(`dashboard:${session.user.id}`);
   invalidateServerCache(`dashboard-summary:${session.user.id}`);
+  invalidateServerCache(`progress:${session.user.id}`);
 
   const [stats, weekActivity] = await Promise.all([
     getUserStats(session.user.id),

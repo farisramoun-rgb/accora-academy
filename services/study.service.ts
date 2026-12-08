@@ -242,6 +242,7 @@ export async function updateStudyProgress(
 
   invalidateServerCache(`dashboard:${userId}`);
   invalidateServerCache(`dashboard-summary:${userId}`);
+  invalidateServerCache(`progress:${userId}`);
   invalidateServerCache(`overview:${userId}:`);
 
   return progress;

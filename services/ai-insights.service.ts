@@ -48,6 +48,16 @@ function isDueForReview(lastStudied: string | null, timesReviewed: number): bool
  * mastery, exam readiness, activity pace, mock history), phrased as natural-language cards.
  * Real numbers, scripted prose. Capped at 4 cards, prioritized by how actionable/urgent they are.
  */
+export interface AIInsightsInput {
+  userId: string;
+  chapters: Awaited<ReturnType<typeof getTopicMasteryHeatmap>>;
+  examReadiness: Awaited<ReturnType<typeof getExamReadiness>>;
+  activity: Awaited<ReturnType<typeof getActivityMetrics>>;
+  readiness: Awaited<ReturnType<typeof getReadinessMetrics>>;
+  stats: Awaited<ReturnType<typeof getUserStats>>;
+  mockHistory: Awaited<ReturnType<typeof getMockExamHistory>>;
+}
+
 export async function getAIInsights(userId: string): Promise<AIInsightsPanel | null> {
   const [chapters, examReadiness, activity, readiness, stats, mockHistory] = await Promise.all([
     getTopicMasteryHeatmap(userId),
@@ -57,6 +67,16 @@ export async function getAIInsights(userId: string): Promise<AIInsightsPanel | n
     getUserStats(userId),
     getMockExamHistory(userId),
   ]);
+
+  return computeAIInsights({ userId, chapters, examReadiness, activity, readiness, stats, mockHistory });
+}
+
+/** Pure version (plus at most the one improvement-trend query, which needs attempts the heatmap
+ *  doesn't retain) for callers that already computed every input in the same request — the
+ *  /api/progress route. Re-running all six services from inside the insights call roughly
+ *  tripled that route's query count and pushed it past the Workers subrequest budget. */
+export async function computeAIInsights(input: AIInsightsInput): Promise<AIInsightsPanel | null> {
+  const { userId, chapters, examReadiness, activity, readiness, stats, mockHistory } = input;
 
   if (!chapters) return null;
 

@@ -1,4 +1,4 @@
-import { getTopicMasteryHeatmap } from "@/services/topic-mastery.service";
+import { getTopicMasteryHeatmap, type ChapterMastery } from "@/services/topic-mastery.service";
 
 export interface PlanTask {
   title: string;
@@ -33,6 +33,15 @@ function isDueForReview(lastStudied: string | null, timesReviewed: number): bool
  */
 export async function getTodaysPlan(userId: string, examDaysLeft: number | null): Promise<TodaysPlan | null> {
   const chapters = await getTopicMasteryHeatmap(userId);
+  return computeTodaysPlan(chapters, examDaysLeft);
+}
+
+/** Pure version for callers that already computed the mastery heatmap in the same request
+ *  (the /api/progress route) — avoids re-running the whole heatmap just for the plan. */
+export function computeTodaysPlan(
+  chapters: ChapterMastery[] | null,
+  examDaysLeft: number | null
+): TodaysPlan | null {
   if (!chapters) return null;
 
   const flat = chapters.flatMap((chapter, chapterIndex) =>
