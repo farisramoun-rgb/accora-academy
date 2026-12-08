@@ -163,7 +163,7 @@ async function getCertificationTree(
   return value;
 }
 
-export async function GET(request: NextRequest) {
+async function handleOverview(request: NextRequest) {
   const session = await auth();
   if (!session?.user) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
@@ -443,4 +443,17 @@ export async function GET(request: NextRequest) {
 
   setServerCache(cacheKey, payload, 20_000);
   return NextResponse.json(payload);
+}
+
+/** One retry with a brief backoff: on a cold isolate with the database waking up, the first
+ *  attempt's Neon fetches can fail in a burst (observed live as intermittent 1101s that left
+ *  the study page on its "No courses available" empty state). The retry re-checks the response
+ *  cache first, so a concurrent success is reused instead of recomputed. */
+export async function GET(request: NextRequest) {
+  try {
+    return await handleOverview(request);
+  } catch {
+    await new Promise((resolve) => setTimeout(resolve, 350));
+    return handleOverview(request);
+  }
 }

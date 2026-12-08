@@ -56,6 +56,7 @@ export default function StudyPage() {
   const requestedSlug = searchParams.get("cert");
   const [data, setData] = useState<OverviewResponse | null>(null);
   const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState(false);
   const [selectedSlug, setSelectedSlug] = useState<string | null>(null);
   const [search, setSearch] = useState("");
   const [statusFilter, setStatusFilter] = useState<StatusFilter>("ALL");
@@ -63,11 +64,13 @@ export default function StudyPage() {
 
   const fetchOverview = useCallback(async (slug: string | null) => {
     setLoading(true);
+    setLoadError(false);
     try {
       const url = slug ? `/api/study/overview?cert=${slug}` : "/api/study/overview";
       const res = await fetch(url);
       if (!res.ok) {
         setData(null);
+        setLoadError(true);
         return;
       }
       const json = await res.json();
@@ -75,6 +78,7 @@ export default function StudyPage() {
       setSelectedSlug(json.selectedSlug);
     } catch {
       setData(null);
+      setLoadError(true);
     } finally {
       setLoading(false);
     }
@@ -125,6 +129,20 @@ export default function StudyPage() {
   }
 
   if (!data) {
+    // A failed request is not an empty catalogue — say so, and let the student retry instead of
+    // hitting a dead-end "no courses" message after a slow cold load.
+    if (loadError) {
+      return (
+        <EmptyState
+          title="Couldn't load your courses"
+          description="The request took too long or failed. Please try again."
+        >
+          <Button onClick={() => fetchOverview(selectedSlug ?? requestedSlug)} disabled={loading}>
+            {loading ? "Retrying..." : "Try again"}
+          </Button>
+        </EmptyState>
+      );
+    }
     return (
       <EmptyState
         title="No courses available"
