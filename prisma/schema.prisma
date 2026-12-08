@@ -252,6 +252,7 @@ model Chapter {
   updatedAt DateTime @updatedAt
 
   @@unique([certificationId, slug])
+  @@index([bookId, order])
 }
 
 model Topic {
@@ -284,6 +285,7 @@ model Topic {
   updatedAt DateTime @updatedAt
 
   @@unique([chapterId, slug])
+  @@index([chapterId, order])
 }
 
 model Attachment {
@@ -337,6 +339,8 @@ model Lesson {
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
+
+  @@index([topicId])
 }
 
 enum LessonType {
@@ -363,6 +367,8 @@ model StudyProgress {
   updatedAt DateTime @updatedAt
 
   @@unique([userId, topicId])
+  @@index([userId, lastStudied])
+  @@index([userId, score])
 }
 
 enum ProgressStatus {
@@ -393,6 +399,8 @@ model Exam {
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
+
+  @@index([userId, examType])
 }
 
 model ExamTemplate {
@@ -497,6 +505,8 @@ model ExamAttempt {
 
   exam Exam @relation(fields: [examId], references: [id], onDelete: Cascade)
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, completedAt])
 }
 
 model FlaggedQuestion {
@@ -527,6 +537,7 @@ model QuestionAttempt {
   exam     Exam?    @relation(fields: [examId], references: [id], onDelete: SetNull)
 
   @@index([userId])
+  @@index([userId, answeredAt])
 }
 
 model Flashcard {
@@ -545,6 +556,8 @@ model Flashcard {
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
+
+  @@index([userId])
 }
 
 model Note {
@@ -618,6 +631,8 @@ model Notification {
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   createdAt DateTime @default(now())
+
+  @@index([userId, createdAt])
 }
 
 enum NotificationType {
@@ -664,6 +679,8 @@ model Subscription {
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
+
+  @@index([userId])
 }
 
 model PricingPlan {

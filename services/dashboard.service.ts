@@ -1,5 +1,5 @@
 import { prisma } from "@/lib/prisma";
-import { getServerCache, setServerCache } from "@/lib/server-cache";
+import { withServerCache } from "@/lib/server-cache";
 import { computeUserStats, getUserAchievements } from "@/services/progress.service";
 import {
   computeAccessibleTopicIdsFromScopes,
@@ -106,22 +106,9 @@ const DASHBOARD_CACHE_TTL_MS = 30_000;
  *  observed live on this route) that a single re-run turns most of those into a slightly slower
  *  200 instead of an error page. Failures are never cached. */
 export async function loadDashboard(userId: string): Promise<DashboardPayload> {
-  const key = `dashboard:${userId}`;
-  const cached = getServerCache<DashboardPayload>(key);
-  if (cached !== undefined) return cached;
-
-  try {
-    const value = await computeDashboard(userId);
-    setServerCache(key, value, DASHBOARD_CACHE_TTL_MS);
-    return value;
-  } catch (error) {
-    // Brief pause: the failures come in short bursts (Neon endpoint rejecting fetches), and an
-    // immediate retry usually lands inside the same burst.
-    await new Promise((resolve) => setTimeout(resolve, 350));
-    const value = await computeDashboard(userId);
-    setServerCache(key, value, DASHBOARD_CACHE_TTL_MS);
-    return value;
-  }
+  return withServerCache(`dashboard:${userId}`, DASHBOARD_CACHE_TTL_MS, () =>
+    computeDashboard(userId)
+  );
 }
 
 async function computeDashboard(userId: string): Promise<DashboardPayload> {

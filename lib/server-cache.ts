@@ -1,14 +1,25 @@
 /**
- * Tiny per-isolate cache for expensive read paths.
+ * Two-layer per-response cache for expensive read paths.
  *
- * Cloudflare Workers gives the free plan 10 ms of CPU per request, and a Next.js API route that
- * fans out into a handful of Prisma queries can blow through that on its own. Isolates are reused
- * across requests, so memoising a response for a short window turns most repeat reads into a JSON
- * serialisation and nothing else. TTLs are deliberately short (seconds) and every entry is keyed by
- * user id, so no request can ever observe another user's data.
+ * Layer 1 is a per-isolate Map (synchronous, preserves JS values including Dates).
+ * Layer 2 is Cloudflare's Cache API (per colo): values survive isolate churn — at this app's
+ * traffic level most requests land on a fresh isolate, so a Map alone almost never hits twice
+ * and every cold request used to re-run its full Neon query fan-out. Cache-API entries are
+ * JSON, so Dates come back as strings on a layer-2 hit; every consumer of this module returns
+ * JSON to the browser, where that distinction does not exist.
  *
- * This is a *performance* cache, not a source of truth: callers must invalidate explicitly after a
- * mutation when stale data would be visibly wrong (see `invalidateServerCache`).
+ * Workers free-tier context: 10 ms CPU and 50 subrequests per invocation. A cache miss on the
+ * dashboard-class routes costs ~10-25 Neon fetches; a layer-2 hit costs one subrequest and no
+ * database round-trip. TTLs are deliberately short (15-60 s) and keys are per-user wherever the
+ * payload is, so no request can ever observe another user's data. This is a *performance* cache,
+ * not a source of truth: write paths invalidate explicitly (see `invalidateServerCache`), and
+ * cross-isolate entries simply expire within their TTL.
+ *
+ * `withServerCache` also retries the compute once after a short backoff: Neon HTTP fetches fail
+ * in brief bursts (observed live as intermittent 1101s), and an immediate retry usually lands
+ * inside the same burst. Failures are never cached.
+ *
+ * Outside Workers (local Node dev) `caches` is undefined and layer 2 is a no-op.
  */
 
 interface Entry {
@@ -37,17 +48,73 @@ export function setServerCache<T>(key: string, value: T, ttlMs: number): void {
     if (oldest !== undefined) store.delete(oldest);
   }
   store.set(key, { value, expiresAt: Date.now() + ttlMs });
+  // Best-effort colo cache population; the awaited path is withServerCache below.
+  void cacheApiPut(key, value, ttlMs).catch(() => undefined);
 }
 
 /** Remove every entry whose key starts with `prefix` — used after a write that changes a cached
- *  payload (e.g. `invalidateServerCache("dashboard:" + userId)`). */
+ *  payload (e.g. `invalidateServerCache("dashboard:" + userId)`). Also deletes the same keys
+ *  from the colo cache when this isolate knows them; entries written by other isolates expire
+ *  within their TTL. */
 export function invalidateServerCache(prefix: string): void {
+  const removed: string[] = [];
   for (const key of store.keys()) {
-    if (key.startsWith(prefix)) store.delete(key);
+    if (key.startsWith(prefix)) {
+      store.delete(key);
+      removed.push(key);
+    }
+  }
+  if (removed.length > 0) {
+    void Promise.allSettled(removed.map((key) => cacheApiDelete(key)));
   }
 }
 
-/** Read-through helper: return the cached value, or compute + cache it. */
+// --- Layer 2: Cloudflare Cache API (per colo) ---
+
+/** Synthetic origin used only as a cache key inside this Worker — never fetched over the network. */
+function cacheApiRequest(key: string): Request {
+  return new Request(`https://accora-cache.internal/${encodeURIComponent(key)}`);
+}
+
+function cacheApiStore(): Cache | undefined {
+  if (typeof caches === "undefined") return undefined;
+  return (caches as unknown as { default?: Cache }).default;
+}
+
+export async function cacheApiGet<T>(key: string): Promise<T | undefined> {
+  const store = cacheApiStore();
+  if (!store) return undefined;
+  try {
+    const hit = await store.match(cacheApiRequest(key));
+    if (!hit) return undefined;
+    return (await hit.json()) as T;
+  } catch {
+    return undefined;
+  }
+}
+
+export async function cacheApiPut(key: string, value: unknown, ttlMs: number): Promise<void> {
+  const store = cacheApiStore();
+  if (!store) return;
+  await store.put(
+    cacheApiRequest(key),
+    new Response(JSON.stringify(value), {
+      headers: {
+        "Content-Type": "application/json",
+        "Cache-Control": `public, max-age=${Math.max(1, Math.ceil(ttlMs / 1000))}`,
+      },
+    })
+  );
+}
+
+export async function cacheApiDelete(key: string): Promise<void> {
+  const store = cacheApiStore();
+  if (!store) return;
+  await store.delete(cacheApiRequest(key));
+}
+
+/** Read-through helper: Map → colo cache → compute (with one backed-off retry), caching at
+ *  every layer it populated. */
 export async function withServerCache<T>(
   key: string,
   ttlMs: number,
@@ -55,7 +122,21 @@ export async function withServerCache<T>(
 ): Promise<T> {
   const cached = getServerCache<T>(key);
   if (cached !== undefined) return cached;
-  const value = await compute();
+
+  const colo = await cacheApiGet<T>(key);
+  if (colo !== undefined) {
+    setServerCache(key, colo, ttlMs);
+    return colo;
+  }
+
+  let value: T;
+  try {
+    value = await compute();
+  } catch (error) {
+    await new Promise((resolve) => setTimeout(resolve, 350));
+    value = await compute();
+  }
   setServerCache(key, value, ttlMs);
+  await cacheApiPut(key, value, ttlMs).catch(() => undefined);
   return value;
 }

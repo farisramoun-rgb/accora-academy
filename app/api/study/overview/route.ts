@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { getUserEntitlement } from "@/services/entitlement.service";
-import { getServerCache, setServerCache } from "@/lib/server-cache";
+import { cacheApiGet, getServerCache, setServerCache } from "@/lib/server-cache";
 
 function scoreBand(score: number): "red" | "orange" | "green" {
   if (score < 50) return "red";
@@ -178,6 +178,14 @@ async function handleOverview(request: NextRequest) {
   const cacheKey = `overview:${userId}:${requestedSlug ?? "default"}`;
   const cachedOverview = getServerCache<Record<string, unknown>>(cacheKey);
   if (cachedOverview) return NextResponse.json(cachedOverview);
+
+  // Colo layer: survives isolate churn within the same 20 s TTL window (writes invalidate the
+  // Map keys this isolate knows; other isolates' entries simply expire).
+  const coloOverview = await cacheApiGet<Record<string, unknown>>(cacheKey);
+  if (coloOverview) {
+    setServerCache(cacheKey, coloOverview, 20_000);
+    return NextResponse.json(coloOverview);
+  }
 
   const [allCertifications, profile, entitlement] = await Promise.all([
     prisma.certification.findMany({

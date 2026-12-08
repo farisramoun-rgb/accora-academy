@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
-import { getServerCache, setServerCache } from "@/lib/server-cache";
+import { withServerCache } from "@/lib/server-cache";
 import { computeUserStats, computeReadinessMetrics, getUserAchievements } from "@/services/progress.service";
 import { computeExamReadiness } from "@/services/exam-readiness.service";
 import { computeTopicMasteryHeatmap } from "@/services/topic-mastery.service";
@@ -248,27 +248,15 @@ async function computeProgressPayload(userId: string) {
   };
 }
 
-type ProgressPayload = Awaited<ReturnType<typeof computeProgressPayload>>;
-
 export async function GET() {
   const session = await auth();
   if (!session?.user) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
 
-  const userId = session.user.id;
-  const key = `progress:${userId}`;
-  const cached = getServerCache<ProgressPayload>(key);
-  if (cached !== undefined) return NextResponse.json(cached);
-
-  try {
-    const payload = await computeProgressPayload(userId);
-    setServerCache(key, payload, CACHE_TTL_MS);
-    return NextResponse.json(payload);
-  } catch {
-    await new Promise((resolve) => setTimeout(resolve, 350));
-    const payload = await computeProgressPayload(userId);
-    setServerCache(key, payload, CACHE_TTL_MS);
-    return NextResponse.json(payload);
-  }
+  // withServerCache owns the Map + colo layers and the backed-off retry.
+  const payload = await withServerCache(`progress:${session.user.id}`, CACHE_TTL_MS, () =>
+    computeProgressPayload(session.user.id)
+  );
+  return NextResponse.json(payload);
 }

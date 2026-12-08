@@ -68,60 +68,127 @@ export async function getChapterLockStatus(
 }
 
 export async function getCertifications(): Promise<Certification[]> {
-  // Public catalogue data — identical for every visitor. Cached per isolate so repeat calls
-  // (study page, chapter expansion) don't re-run the deep include.
+  // Public catalogue data — identical for every visitor. Cached (Map + colo) so repeat calls
+  // (study page, chapter expansion) don't re-run the queries. Built from flat queries joined in
+  // memory: the previous deep include (books→chapters→topics→lessons for every certification)
+  // ran as 100+ sequential Neon queries and failed cold requests past the subrequest budget.
   return withServerCache("certifications:all", 60_000, async () => {
-    const certifications = await prisma.certification.findMany({
-      include: {
-        books: {
-          include: {
-            chapters: {
-              include: {
-                topics: {
-                  include: {
-                    lessons: true,
-                  },
-                },
-              },
-              orderBy: { order: "asc" },
-            },
-          },
-          orderBy: { order: "asc" },
-        },
-      },
-      orderBy: { name: "asc" },
+    const certifications = await prisma.certification.findMany({ orderBy: { name: "asc" } });
+    const certIds = certifications.map((c) => c.id);
+
+    const [books, chapters] = await Promise.all([
+      prisma.book.findMany({ where: { certificationId: { in: certIds } }, orderBy: { order: "asc" } }),
+      prisma.chapter.findMany({ where: { certificationId: { in: certIds } }, orderBy: { order: "asc" } }),
+    ]);
+
+    const topics =
+      chapters.length > 0
+        ? await prisma.topic.findMany({
+            where: { chapterId: { in: chapters.map((c) => c.id) } },
+            orderBy: { order: "asc" },
+            // Only the fields catalogue consumers render — full rows carry content/richContent
+            // text blobs for every topic, which dominated this query's transfer time.
+            select: { id: true, title: true, slug: true, order: true, isPublished: true, chapterId: true },
+          })
+        : [];
+    const lessons =
+      topics.length > 0
+        ? await prisma.lesson.findMany({
+            where: { topicId: { in: topics.map((t) => t.id) } },
+            orderBy: { order: "asc" },
+            select: { id: true, topicId: true, title: true, type: true, order: true, duration: true },
+          })
+        : [];
+
+    const lessonsByTopic = new Map<string, typeof lessons>();
+    for (const lesson of lessons) {
+      const list = lessonsByTopic.get(lesson.topicId) ?? [];
+      list.push(lesson);
+      lessonsByTopic.set(lesson.topicId, list);
+    }
+    const topicsByChapter = new Map<string, typeof topics>();
+    for (const topic of topics) {
+      const list = topicsByChapter.get(topic.chapterId) ?? [];
+      list.push(topic);
+      topicsByChapter.set(topic.chapterId, list);
+    }
+    const chaptersByBook = new Map<string, typeof chapters>();
+    for (const chapter of chapters) {
+      const list = chaptersByBook.get(chapter.bookId) ?? [];
+      list.push(chapter);
+      chaptersByBook.set(chapter.bookId, list);
+    }
+    const booksByCert = new Map<string, typeof books>();
+    for (const book of books) {
+      const list = booksByCert.get(book.certificationId) ?? [];
+      list.push(book);
+      booksByCert.set(book.certificationId, list);
+    }
+
+    const withTopics = (chapter: (typeof chapters)[number]) => ({
+      ...chapter,
+      topics: (topicsByChapter.get(chapter.id) ?? []).map((topic) => ({
+        ...topic,
+        lessons: lessonsByTopic.get(topic.id) ?? [],
+      })),
     });
+
     return certifications.map((c) => ({
       ...c,
-      chapters: c.books.flatMap((b) => b.chapters),
+      books: (booksByCert.get(c.id) ?? []).map((book) => ({
+        ...book,
+        chapters: (chaptersByBook.get(book.id) ?? []).map(withTopics),
+      })),
+      chapters: chapters.filter((ch) => ch.certificationId === c.id).map(withTopics),
     })) as unknown as Certification[];
   });
 }
 
 export async function getCertificationBySlug(slug: string) {
-  const certification = await prisma.certification.findUnique({
-    where: { slug },
-    include: {
-      books: {
-        include: {
-          chapters: {
-            include: {
-              topics: {
-                orderBy: { order: "asc" },
-              },
-            },
+  return withServerCache(`certification-slug:${slug}`, 60_000, async () => {
+    const certification = await prisma.certification.findUnique({ where: { slug } });
+    if (!certification) return null;
+
+    const [books, chapters] = await Promise.all([
+      prisma.book.findMany({ where: { certificationId: certification.id }, orderBy: { order: "asc" } }),
+      prisma.chapter.findMany({ where: { certificationId: certification.id }, orderBy: { order: "asc" } }),
+    ]);
+    const topics =
+      chapters.length > 0
+        ? await prisma.topic.findMany({
+            where: { chapterId: { in: chapters.map((c) => c.id) } },
             orderBy: { order: "asc" },
-          },
-        },
-        orderBy: { order: "asc" },
-      },
-    },
+            select: { id: true, title: true, slug: true, order: true, isPublished: true, chapterId: true },
+          })
+        : [];
+
+    const topicsByChapter = new Map<string, typeof topics>();
+    for (const topic of topics) {
+      const list = topicsByChapter.get(topic.chapterId) ?? [];
+      list.push(topic);
+      topicsByChapter.set(topic.chapterId, list);
+    }
+    const chaptersByBook = new Map<string, typeof chapters>();
+    for (const chapter of chapters) {
+      const list = chaptersByBook.get(chapter.bookId) ?? [];
+      list.push(chapter);
+      chaptersByBook.set(chapter.bookId, list);
+    }
+
+    const shapedChapters = chapters.map((chapter) => ({
+      ...chapter,
+      topics: topicsByChapter.get(chapter.id) ?? [],
+    }));
+
+    return {
+      ...certification,
+      books: books.map((book) => ({
+        ...book,
+        chapters: shapedChapters.filter((ch) => ch.bookId === book.id),
+      })),
+      chapters: shapedChapters,
+    };
   });
-  if (!certification) return null;
-  return {
-    ...certification,
-    chapters: certification.books.flatMap((b) => b.chapters),
-  };
 }
 
 const CHAPTER_INCLUDE = {

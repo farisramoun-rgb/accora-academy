@@ -3,9 +3,8 @@ import { getExamSummary } from "@/services/exam.service";
 import { auth } from "@/lib/auth";
 import { withServerCache } from "@/lib/server-cache";
 
-/** Cached per user for 30 s; one retry on transient Neon failures (see /api/progress). Written
- *  progress/exam state invalidates dashboard keys on the study paths — exam attempts themselves
- *  are recorded via /api/exams/submit, after which a ≤30 s stale summary is acceptable. */
+/** Cached per user for 30 s (Map + colo layers, one backed-off retry — see lib/server-cache.ts).
+ *  Exam submits invalidate the key (app/api/exams/submit/route.ts). */
 const CACHE_TTL_MS = 30_000;
 
 export async function GET() {
@@ -14,14 +13,8 @@ export async function GET() {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
 
-  const userId = session.user.id;
-  const key = `exams-summary:${userId}`;
-  try {
-    const summary = await withServerCache(key, CACHE_TTL_MS, () => getExamSummary(userId));
-    return NextResponse.json(summary);
-  } catch {
-    await new Promise((resolve) => setTimeout(resolve, 350));
-    const summary = await getExamSummary(userId);
-    return NextResponse.json(summary);
-  }
+  const summary = await withServerCache(`exams-summary:${session.user.id}`, CACHE_TTL_MS, () =>
+    getExamSummary(session.user.id)
+  );
+  return NextResponse.json(summary);
 }

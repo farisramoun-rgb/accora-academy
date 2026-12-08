@@ -1,5 +1,6 @@
 import { prisma } from "@/lib/prisma";
 import { PLANS, type PlanType } from "@/lib/stripe";
+import { invalidateServerCache, withServerCache } from "@/lib/server-cache";
 
 export interface EntitlementGrant {
   certificationId: string;
@@ -30,33 +31,29 @@ export interface EntitlementInfo {
 }
 
 /**
- * Per-isolate cache. A dashboard page load fans out into several API requests
- * (/api/dashboard, /api/entitlements, /api/study/overview, ...) and each of them independently
- * resolved the user's subscription + role + grants — three database round-trips apiece. On the
- * Workers free tier every request has only 10 ms of CPU, so that repeated work is the difference
- * between responding and being killed. 15 s of staleness is invisible in practice; write paths
- * below invalidate the entry immediately.
+ * Entitlement resolution is cached through the shared two-layer cache (lib/server-cache.ts):
+ * a page load fans out into several API requests (/api/dashboard, /api/entitlements,
+ * /api/study/overview, ...) and each of them independently resolved the user's subscription +
+ * role + grants — three database round-trips apiece. On the Workers free tier every request has
+ * only 10 ms of CPU, so that repeated work is the difference between responding and being killed.
+ * 15 s of staleness is invisible in practice; write paths below invalidate the entry immediately.
  */
 const ENTITLEMENT_CACHE_TTL_MS = 15_000;
-const entitlementCache = new Map<string, { value: EntitlementInfo; expiresAt: number }>();
 
 /** The resolved accessible-topic list is a pure function of the entitlement plus published
  *  content, so it can be cached a little longer than the entitlement itself. Several dashboard
  *  requests ask for it on every page load; without this each one re-ran the topic query (and, for
  *  preview-limited plans, one ordered-topic query per book). */
 const ACCESSIBLE_TOPICS_TTL_MS = 60_000;
-const accessibleTopicsCache = new Map<string, { value: string[]; expiresAt: number }>();
 
 export function invalidateEntitlementCache(userId: string): void {
-  entitlementCache.delete(userId);
-  accessibleTopicsCache.delete(userId);
+  invalidateServerCache(`entitlement:${userId}`);
+  invalidateServerCache(`accessible-topics:${userId}`);
 }
 
 export async function getUserEntitlement(userId: string): Promise<EntitlementInfo> {
-  const cached = entitlementCache.get(userId);
-  if (cached && cached.expiresAt > Date.now()) return cached.value;
-
-  const [subscription, user, grants] = await Promise.all([
+  return withServerCache(`entitlement:${userId}`, ENTITLEMENT_CACHE_TTL_MS, async () => {
+    const [subscription, user, grants] = await Promise.all([
     prisma.subscription.findFirst({ where: { userId } }),
     prisma.user.findUnique({ where: { id: userId }, select: { role: true } }),
     // Fetched in parallel with the other two instead of after them: a cold isolate previously
@@ -96,9 +93,8 @@ export async function getUserEntitlement(userId: string): Promise<EntitlementInf
     grants: effectiveGrants,
   };
 
-  if (entitlementCache.size > 5000) entitlementCache.clear();
-  entitlementCache.set(userId, { value: info, expiresAt: Date.now() + ENTITLEMENT_CACHE_TTL_MS });
-  return info;
+    return info;
+  });
 }
 
 /** Start of the usage window a plan's AI-message cap resets on — today at midnight for a
@@ -151,28 +147,23 @@ export async function canAccessBook(userId: string, bookId: string): Promise<boo
 }
 
 const ORDERED_TOPICS_TTL_MS = 60_000;
-const orderedTopicsCache = new Map<string, { value: string[]; expiresAt: number }>();
 
 /** Published topic IDs of a book, in reading order (chapter order, then topic order within
  *  each chapter) — the single source of truth for "what order do this book's topics appear
  *  in," used both to rank an individual topic and to cap a book's topic list to the first N
- *  for plans with a `topicPreviewLimit` (e.g. Free). Cached per isolate: the list only changes
- *  when an admin reorders or publishes content. */
+ *  for plans with a `topicPreviewLimit` (e.g. Free). Cached via the shared two-layer cache:
+ *  the list only changes when an admin reorders or publishes content. */
 async function getOrderedTopicIdsForBook(bookId: string): Promise<string[]> {
-  const cached = orderedTopicsCache.get(bookId);
-  if (cached && cached.expiresAt > Date.now()) return cached.value;
-
-  const chapters = await prisma.chapter.findMany({
-    where: { bookId },
-    orderBy: { order: "asc" },
-    select: {
-      topics: { where: { isPublished: true }, orderBy: { order: "asc" }, select: { id: true } },
-    },
+  return withServerCache(`ordered-topics:${bookId}`, ORDERED_TOPICS_TTL_MS, async () => {
+    const chapters = await prisma.chapter.findMany({
+      where: { bookId },
+      orderBy: { order: "asc" },
+      select: {
+        topics: { where: { isPublished: true }, orderBy: { order: "asc" }, select: { id: true } },
+      },
+    });
+    return chapters.flatMap((c) => c.topics.map((t) => t.id));
   });
-  const ids = chapters.flatMap((c) => c.topics.map((t) => t.id));
-  if (orderedTopicsCache.size > 500) orderedTopicsCache.clear();
-  orderedTopicsCache.set(bookId, { value: ids, expiresAt: Date.now() + ORDERED_TOPICS_TTL_MS });
-  return ids;
 }
 
 /** 1-based rank of a topic within its book's cross-chapter reading order, or `null` if the
@@ -282,13 +273,9 @@ export async function getEntitledCertificationIds(userId: string): Promise<strin
  *  granted under a `topicPreviewLimit` plan (Free) are capped to their first N topics in
  *  reading order rather than returning every topic in the book. */
 export async function getAccessibleTopicIds(userId: string): Promise<string[]> {
-  const cached = accessibleTopicsCache.get(userId);
-  if (cached && cached.expiresAt > Date.now()) return cached.value;
-
-  const value = await computeAccessibleTopicIds(userId);
-  if (accessibleTopicsCache.size > 5000) accessibleTopicsCache.clear();
-  accessibleTopicsCache.set(userId, { value, expiresAt: Date.now() + ACCESSIBLE_TOPICS_TTL_MS });
-  return value;
+  return withServerCache(`accessible-topics:${userId}`, ACCESSIBLE_TOPICS_TTL_MS, () =>
+    computeAccessibleTopicIds(userId)
+  );
 }
 
 /** One published topic with just the fields needed to decide access from already-fetched data. */

@@ -64,18 +64,9 @@ export async function GET() {
 
   const userId = session.user.id;
 
-  // Cached per user for 30 s — the exams page requests this on every visit alongside two other
-  // routes; a transient failure retries once instead of surfacing as a 1101.
-  try {
-    const merged = await withServerCache(`dashboard-activity:${userId}`, 30_000, () =>
-      computeActivity(userId)
-    );
-    return NextResponse.json({ data: merged });
-  } catch {
-    // Brief pause: the failures come in short bursts (Neon endpoint rejecting fetches), and an
-    // immediate retry usually lands inside the same burst.
-    await new Promise((resolve) => setTimeout(resolve, 350));
-    const merged = await computeActivity(userId);
-    return NextResponse.json({ data: merged });
-  }
+  // Cached per user for 30 s (Map + colo layers, one backed-off retry — see lib/server-cache.ts).
+  const merged = await withServerCache(`dashboard-activity:${userId}`, 30_000, () =>
+    computeActivity(userId)
+  );
+  return NextResponse.json({ data: merged });
 }

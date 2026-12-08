@@ -1,0 +1,67 @@
+# Performance playbook
+
+How this app stays fast on the free tiers (Cloudflare Workers + Neon), and what to check
+before adding new read paths. Measured values are from production in December 2026.
+
+## Hard budgets (free tier)
+
+| Budget | Limit | Consequence when exceeded |
+| --- | --- | --- |
+| Worker CPU per request | 10 ms | 1102 / slow renders |
+| Subrequests per invocation | 50 | 1101 (unhandled exception) — the usual culprit |
+| Static asset revalidation | — | `max-age=0` forces ~20 revalidations per navigation |
+
+**Count subrequests before shipping a route.** Every Prisma query through the Neon HTTP
+adapter is one `fetch` subrequest. Deep `include:` trees are the trap: the adapter runs them
+as one query per parent row per relation (the overview tree measured **23.6 s** and 100+
+queries). Use flat `findMany` + `select`, join in JS. Rule of thumb: keep hot routes under
+~25 fetches cold.
+
+## Caching (`lib/server-cache.ts`)
+
+Two layers, both TTL-based:
+
+1. Per-isolate Map (sync, keeps `Date` objects).
+2. Cloudflare Cache API per colo (JSON; survives isolate churn — most requests land on a
+   fresh isolate at low traffic, so layer 1 alone rarely hits).
+
+`withServerCache(key, ttlMs, compute)` checks both layers and retries the compute once after
+350 ms on failure (Neon fetch failures arrive in short bursts; failures are never cached).
+Keys are per-user for user payloads. TTLs: entitlement 15 s, dashboard/progress/notifications/
+exams-summary/activity 30 s, revocation 30 s, accessible topics & curriculum trees 60 s,
+overview payload 20 s.
+
+Invalidation: write paths call `invalidateServerCache(prefix)` (study writes, quick-check,
+check-in, exam submit, entitlement changes). Cross-isolate Cache-API entries written by other
+isolates simply expire within their TTL — accepted staleness windows are the TTLs above.
+
+## Data access rules
+
+- **Batch once, compute in memory.** `/api/progress` loads ~13 shared datasets and derives all
+  sections (`compute*` functions in `services/`). Never call one service from another merely
+  to reuse its result — that was the original 3× fan-out (insights re-ran six services).
+- **Parallelize independent queries** with `Promise.all`, but cap fan-out: ~40 concurrent Neon
+  HTTP queries saturates the pooler and fails in bursts. Sequential stages on the critical
+  path cost ~170 ms each (Morocco → us-east-1) plus a ~2 s first-query wake after idle.
+- **Select only needed columns.** Full topic rows carry `content`/`richContent` text blobs;
+  selecting them for catalogue lists cost 16 s vs 4.5 s.
+- **Indexes** live in `scripts/sql/performance-indexes.sql` (idempotent, applied directly to
+  Neon) and are mirrored as `@@index` in `prisma/schema.prisma`. Never `prisma migrate dev` /
+  `db push` in this project — schema changes are raw SQL only.
+
+## Known structural costs (accepted)
+
+- Neon project is in **us-east-1**; each query RTT from Morocco is ~170 ms and batches
+  partially serialize at the pooler. An EU-region Neon project would cut this to ~40 ms but
+  requires a data migration.
+- Neon free scale-to-zero: first query after ~5 min idle pays a ~2 s wake-up. Do not ping to
+  keep it awake — that burns the free compute-hours quota.
+- Per-isolate caches fragment across isolates by design; the Cache API layer covers the colo.
+
+## Before adding a new hot route
+
+1. Count its cold subrequests (queries × relation levels). Keep ≤ ~25, never ≥ 50.
+2. Reuse an existing loader/compute if the data overlaps (`loadDashboard`, progress computes).
+3. Cache it with `withServerCache` (per-user key, 15–60 s) and invalidate on writes.
+4. Measure locally with `tsx --env-file=.env.local`, then in production signed in.
+   Unauthenticated timings prove nothing about the authenticated path.
