@@ -5,7 +5,50 @@ import { PrismaNeon } from "@prisma/adapter-neon";
  * Neon serverless adapter so the same client runs on Node (local dev/scripts)
  * and on Cloudflare Workers, where Prisma's binary query engines cannot run.
  * DATABASE_URL should be the pooled Neon connection string in production.
+ *
+ * Concurrency guard: every query through the HTTP adapter is a separate `fetch` to Neon, and
+ * the pooled endpoint rejects fetches in bursts when too many arrive at once (observed live:
+ * a 20-request simultaneous burst lost 14 to fast 500s). A small module-level semaphore caps
+ * in-flight Neon fetches per isolate so bursts queue briefly instead of failing — waiting
+ * costs wall time but no Worker CPU. Installed before the adapter captures `fetch`.
  */
+const MAX_CONCURRENT_NEON_FETCHES = 6;
+let activeNeonFetches = 0;
+const neonWaiters: Array<() => void> = [];
+
+async function acquireNeonSlot(): Promise<void> {
+  if (activeNeonFetches < MAX_CONCURRENT_NEON_FETCHES) {
+    activeNeonFetches++;
+    return;
+  }
+  await new Promise<void>((resolve) => neonWaiters.push(resolve));
+  activeNeonFetches++;
+}
+
+function releaseNeonSlot(): void {
+  activeNeonFetches--;
+  neonWaiters.shift()?.();
+}
+
+function isNeonUrl(input: RequestInfo | URL): boolean {
+  const url =
+    typeof input === "string" ? input : input instanceof URL ? input.href : input.url;
+  return url.includes(".neon.tech");
+}
+
+if (typeof globalThis.fetch === "function") {
+  const originalFetch = globalThis.fetch.bind(globalThis);
+  globalThis.fetch = (async (input: RequestInfo | URL, init?: RequestInit) => {
+    if (!isNeonUrl(input)) return originalFetch(input, init);
+    await acquireNeonSlot();
+    try {
+      return await originalFetch(input, init);
+    } finally {
+      releaseNeonSlot();
+    }
+  }) as typeof fetch;
+}
+
 const globalForPrisma = globalThis as unknown as {
   prisma: PrismaClient | undefined;
 };

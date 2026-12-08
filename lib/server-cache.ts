@@ -122,7 +122,11 @@ export async function cacheApiDelete(key: string): Promise<void> {
 }
 
 /** Read-through helper: Map → colo cache → compute (with one backed-off retry), caching at
- *  every layer it populated. */
+ *  every layer it populated. Concurrent misses for the same key share one compute
+ *  (single-flight) — without this, a burst of simultaneous users stampedes the database with
+ *  duplicate fan-outs and the Neon pooler rejects fetches in waves. */
+const inflight = new Map<string, Promise<unknown>>();
+
 export async function withServerCache<T>(
   key: string,
   ttlMs: number,
@@ -131,21 +135,33 @@ export async function withServerCache<T>(
   const cached = getServerCache<T>(key);
   if (cached !== undefined) return cached;
 
-  const colo = await cacheApiGet<T>(key);
-  if (colo !== undefined) {
-    setServerCache(key, colo, ttlMs);
-    return colo;
-  }
+  const pending = inflight.get(key);
+  if (pending) return pending as Promise<T>;
 
-  let value: T;
+  const promise = (async () => {
+    const colo = await cacheApiGet<T>(key);
+    if (colo !== undefined) {
+      setServerCache(key, colo, ttlMs);
+      return colo;
+    }
+
+    let value: T;
+    try {
+      value = await compute();
+    } catch (error) {
+      await new Promise((resolve) => setTimeout(resolve, 350));
+      value = await compute();
+    }
+    setServerCache(key, value, ttlMs);
+    // Fire-and-forget: populating layer 2 must not add latency (or failure modes) to this request.
+    void cacheApiPut(key, value, ttlMs);
+    return value;
+  })();
+
+  inflight.set(key, promise);
   try {
-    value = await compute();
-  } catch (error) {
-    await new Promise((resolve) => setTimeout(resolve, 350));
-    value = await compute();
+    return await promise;
+  } finally {
+    inflight.delete(key);
   }
-  setServerCache(key, value, ttlMs);
-  // Fire-and-forget: populating layer 2 must not add latency (or failure modes) to this request.
-  void cacheApiPut(key, value, ttlMs);
-  return value;
 }
