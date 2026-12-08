@@ -93,28 +93,33 @@ export async function getUserById(id: string) {
 
 /** Purpose-built read for the Account page. `getUserById` loads every study-progress row and the
  *  full subscription history, which is far more than the page renders; on a slow client-to-database
- *  link that is both bandwidth and sequential Prisma relation queries. This selects only what the
- *  profile card and its security panels actually show. */
+ *  link that is both bandwidth and sequential Prisma relation queries. These four lookups run in
+ *  parallel and select only what the profile card and its security panels actually show. */
 export async function getAccountOverview(userId: string) {
-  return prisma.user.findUnique({
-    where: { id: userId },
-    select: {
-      name: true,
-      email: true,
-      image: true,
-      createdAt: true,
-      password: true,
-      twoFactorEnabled: true,
-      profile: { select: { bio: true, preferredLang: true } },
-      accounts: { select: { provider: true } },
-      subscriptions: {
-        orderBy: { createdAt: "desc" },
-        take: 1,
-        select: { plan: true, status: true, currentPeriodEnd: true, cancelAtPeriodEnd: true },
+  const [user, profile, accounts, subscription] = await Promise.all([
+    prisma.user.findUnique({
+      where: { id: userId },
+      select: {
+        name: true,
+        email: true,
+        image: true,
+        createdAt: true,
+        password: true,
+        twoFactorEnabled: true,
+        _count: { select: { studyProgress: true, exams: true, flashcards: true, notes: true } },
       },
-      _count: { select: { studyProgress: true, exams: true, flashcards: true, notes: true } },
-    },
-  });
+    }),
+    prisma.profile.findUnique({ where: { userId }, select: { bio: true, preferredLang: true } }),
+    prisma.account.findMany({ where: { userId }, select: { provider: true } }),
+    prisma.subscription.findFirst({
+      where: { userId },
+      orderBy: { createdAt: "desc" },
+      select: { plan: true, status: true, currentPeriodEnd: true, cancelAtPeriodEnd: true },
+    }),
+  ]);
+
+  if (!user) return null;
+  return { ...user, profile, accounts, subscriptions: subscription ? [subscription] : [] };
 }
 
 /** Verifies the caller's current password before rotating it — this is a security-sensitive
