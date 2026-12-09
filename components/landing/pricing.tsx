@@ -3,7 +3,8 @@ import { listActivePricingPlans } from "@/services/monetization.service";
 import { getCapabilitySignals } from "@/services/landing-stats.service";
 import { PRICING_DEFAULTS, type PricingContent } from "@/components/landing/schemas";
 import { PLANS } from "@/lib/plan-config";
-import { PricingCards, type PlanCardData, type AuthState } from "@/components/landing/pricing-cards";
+import { PricingCardsWithAuth } from "@/components/landing/pricing-auth";
+import type { PlanCardData } from "@/components/landing/pricing-cards";
 
 /**
  * Landing pricing — server component reading the same live, admin-editable `PricingPlan`
@@ -11,15 +12,15 @@ import { PricingCards, type PlanCardData, type AuthState } from "@/components/la
  * /settings/billing, so the public price never drifts from what a subscriber is actually
  * charged or what /admin/monetization currently advertises.
  *
- * Session state is passed in as props (rather than read here) so pages that include this
- * section — the homepage — can stay statically rendered; only /pricing renders it signed-in.
+ * Session state is fetched client-side by PricingCardsWithAuth (see pricing-auth.tsx) so pages
+ * that include this section — the homepage and /pricing — can stay statically rendered.
  * A plan participates in the yearly toggle only when the DB has a yearly price AND a Stripe
  * yearly price ID is configured for it.
  */
 export async function Pricing(
-  props: Partial<PricingContent> & { authState?: AuthState } = {},
+  props: Partial<PricingContent> = {},
 ) {
-  const { heading, subtitle, authState } = { ...PRICING_DEFAULTS, ...props };
+  const { heading, subtitle } = { ...PRICING_DEFAULTS, ...props };
   const [plans, signals] = await Promise.all([listActivePricingPlans(), getCapabilitySignals()]);
 
   const cardPlans: PlanCardData[] = plans.map((plan) => ({
@@ -60,7 +61,7 @@ export async function Pricing(
           )}
         </div>
 
-        <PricingCards plans={cardPlans} authState={authState} />
+        <PricingCardsWithAuth plans={cardPlans} />
 
         <p className="mt-10 text-center text-sm text-muted-foreground">
           Prices in USD · Taxes calculated at checkout &middot; No credit card required for the Free

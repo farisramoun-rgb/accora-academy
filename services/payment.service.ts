@@ -68,8 +68,10 @@ export async function getSubscription(userId: string) {
 async function ensurePaddleCustomer(userId: string): Promise<{ subscriptionId: string; customerId: string }> {
   let subscription = await prisma.subscription.findFirst({ where: { userId } });
   if (!subscription) {
+    // A checkout attempt alone must not grant a paid plan: default to FREE (the webhook
+    // upgrades the row when Paddle actually provisions a subscription).
     subscription = await prisma.subscription.create({
-      data: { userId, plan: "STARTER", status: "ACTIVE" },
+      data: { userId, plan: "FREE", status: "ACTIVE" },
     });
   }
 

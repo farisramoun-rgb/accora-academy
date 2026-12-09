@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { PricingWithAuth } from "@/components/landing/pricing-auth";
+import { Pricing } from "@/components/landing/pricing";
 import { PricingComparisonTable } from "@/components/landing/pricing-comparison-table";
 import { FAQ } from "@/components/landing/faq";
 import { FAQ_DEFAULTS } from "@/components/landing/schemas";
@@ -41,7 +41,7 @@ export default function PricingPage() {
           Simple, transparent pricing for every student
         </p>
       </div>
-      <PricingWithAuth />
+      <Pricing />
       <div className="mx-auto max-w-7xl px-4 pb-24 sm:px-6 lg:px-8">
         <PricingComparisonTable />
       </div>

@@ -1,17 +1,20 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Pricing } from "@/components/landing/pricing";
-import type { AuthState } from "@/components/landing/pricing-cards";
+import { toast } from "sonner";
+import { PricingCards, type PlanCardData, type AuthState } from "@/components/landing/pricing-cards";
 
 /**
- * Pricing used to be a server component that called `auth()` + a subscription query on every
- * request. That forced the whole page to render dynamically (SSR) on each visit — expensive on
- * the Workers free tier, where a page render must fit in 10 ms of CPU. Fetching the same tiny
- * payload from the client instead keeps /pricing fully static: Cloudflare serves the prerendered
- * HTML straight from the assets binding, and only this one small API call runs in the Worker.
+ * Client wrapper around the (presentational) pricing cards. The plan data itself is fetched
+ * by the server component `Pricing` and passed in as props — importing that async server
+ * component into a client component (the previous shape) dragged Prisma into the browser
+ * bundle and crashed hydration on /pricing.
+ *
+ * Session state is fetched here from /api/subscription instead of during SSR so pages that
+ * include the pricing section stay statically rendered; Cloudflare serves the prerendered
+ * HTML straight from the assets binding.
  */
-export function PricingWithAuth() {
+export function PricingCardsWithAuth({ plans }: { plans: PlanCardData[] }) {
   const [authState, setAuthState] = useState<AuthState>({
     authenticated: false,
     currentPlanKey: null,
@@ -19,6 +22,12 @@ export function PricingWithAuth() {
 
   useEffect(() => {
     let cancelled = false;
+    // Paddle's hosted checkout returns here with ?_ptxn=<transaction id> (the account's
+    // default payment link is this page). The plan is provisioned by webhook, a few seconds
+    // behind the redirect — point the user at Billing rather than claiming instant success.
+    if (new URLSearchParams(window.location.search).get("_ptxn")) {
+      toast.success("Thanks! Your new plan activates within a few seconds — check Settings → Billing.");
+    }
     fetch("/api/subscription")
       .then((res) => (res.ok ? res.json() : null))
       .then((data: { plan?: string } | null) => {
@@ -33,5 +42,5 @@ export function PricingWithAuth() {
     };
   }, []);
 
-  return <Pricing authState={authState} />;
+  return <PricingCards plans={plans} authState={authState} />;
 }
