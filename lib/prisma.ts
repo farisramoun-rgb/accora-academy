@@ -1,5 +1,6 @@
 import { PrismaClient } from "@prisma/client";
 import { PrismaNeon } from "@prisma/adapter-neon";
+import { neonConfig } from "@neondatabase/serverless";
 
 /**
  * Neon serverless adapter so the same client runs on Node (local dev/scripts)
@@ -73,6 +74,15 @@ if (typeof globalThis.fetch === "function") {
 const globalForPrisma = globalThis as unknown as {
   prisma: PrismaClient | undefined;
 };
+
+// `PrismaNeon` is Neon's WebSocket Pool adapter. By default every query goes over a long-lived
+// WebSocket that lives in module scope and is shared by every request in the isolate; when one
+// request ends while that socket is mid-flight, another request awaiting it fails with
+// "This promise was created by a request that has since ended", which surfaced as 1101s under
+// burst. Route ordinary queries over stateless HTTP fetch instead (the Pool's `connect()` path
+// is still there for interactive `$transaction(async ...)`, and it is scoped to the request that
+// opened it). This is also Neon's recommended configuration for Cloudflare Workers.
+neonConfig.poolQueryViaFetch = true;
 
 function createClient(): PrismaClient {
   const adapter = new PrismaNeon({ connectionString: process.env.DATABASE_URL });
