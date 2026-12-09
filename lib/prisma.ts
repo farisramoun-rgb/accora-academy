@@ -7,35 +7,31 @@ import { PrismaNeon } from "@prisma/adapter-neon";
  * DATABASE_URL should be the pooled Neon connection string in production.
  *
  * Concurrency guard: every query through the HTTP adapter is a separate `fetch` to Neon, and
- * the pooled endpoint rejects fetches in bursts when too many arrive at once (observed live:
- * a 20-request simultaneous burst lost 14 to fast 500s). A small module-level semaphore caps
- * in-flight Neon fetches per isolate so bursts queue briefly instead of failing — waiting
- * costs wall time but no Worker CPU. Installed before the adapter captures `fetch`.
+ * the pooled endpoint rejects fetches in bursts when too many arrive at once. A small
+ * module-level counter caps in-flight Neon fetches per isolate so bursts queue briefly instead of
+ * failing — waiting costs wall time but no Worker CPU.
+ *
+ * The wait MUST NOT hand one request's promise to another. The previous implementation parked
+ * waiters on a queue of `resolve` callbacks; when a waiting request ended (client abort), its
+ * slot was either never released (the counter stayed at the cap and later requests hung until
+ * Cloudflare returned 1101) or the resolver was invoked from a different request, which the
+ * runtime rejects with "This promise was created by a request that has since ended". Polling a
+ * plain counter is slightly less elegant but keeps every promise owned by the request that awaits
+ * it. The counter is only held while a fetch is actually in flight and is released in `finally`.
  */
 const MAX_CONCURRENT_NEON_FETCHES = 3;
 let activeNeonFetches = 0;
-const neonWaiters: Array<() => void> = [];
 
 async function acquireNeonSlot(): Promise<void> {
-  if (activeNeonFetches < MAX_CONCURRENT_NEON_FETCHES) {
-    activeNeonFetches++;
-    return;
+  while (activeNeonFetches >= MAX_CONCURRENT_NEON_FETCHES) {
+    // Jitter keeps queued requests from waking in lockstep and re-contending together.
+    await new Promise<void>((resolve) => setTimeout(resolve, 5 + Math.random() * 10));
   }
-  // The woken waiter inherits the slot directly from `releaseNeonSlot` — it must NOT increment
-  // again. The previous shape woke the waiter and then incremented here, so another caller could
-  // take the freed slot in between: the counter drifted above the cap, bursts reached Neon, the
-  // pooler rejected them, and the request fell into the long compute-retry path.
-  await new Promise<void>((resolve) => neonWaiters.push(resolve));
+  activeNeonFetches++;
 }
 
 function releaseNeonSlot(): void {
-  const next = neonWaiters.shift();
-  if (next) {
-    // Transfer this slot to the next waiter; the count stays the same.
-    next();
-  } else {
-    activeNeonFetches--;
-  }
+  if (activeNeonFetches > 0) activeNeonFetches--;
 }
 
 function isNeonUrl(input: RequestInfo | URL): boolean {
