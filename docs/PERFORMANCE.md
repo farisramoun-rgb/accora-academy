@@ -32,6 +32,15 @@ the zone's public CDN cache, and synthetic key URLs are not stored there (if the
 payloads would be fetchable at the key URL). Keys are synthetic `http://cache.local/...` URLs,
 never fetched; this mirrors OpenNext's own regional cache.
 
+**Never memoise or share a `Promise` across requests.** The Workers runtime cannot settle a
+promise whose creating request has ended; the next request awaiting it throws
+`This promise was created by a request that has since ended, so it can never settle` — which
+surfaced in production as 1101s on every authed route under burst. Two places did this: the
+`caches.open()` handle was stored as a promise (now resolved first, then the `Cache` instance is
+stored) and `withServerCache` had a cross-request single-flight map (removed; the Map caches
+settled values only, and the Neon semaphore bounds duplicate computes). Cache values, not
+in-flight work.
+
 `withServerCache(key, ttlMs, compute)` checks both layers and retries the compute after 350 ms
 and again after 1500 ms on failure (Neon fetch failures arrive in short bursts; failures are
 never cached). Keys are per-user for user payloads. TTLs: entitlement 15 s, dashboard/progress/

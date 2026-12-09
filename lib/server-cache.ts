@@ -15,9 +15,13 @@
  * not a source of truth: write paths invalidate explicitly (see `invalidateServerCache`), and
  * cross-isolate entries simply expire within their TTL.
  *
- * `withServerCache` also retries the compute once after a short backoff: Neon HTTP fetches fail
- * in brief bursts (observed live as intermittent 1101s), and an immediate retry usually lands
- * inside the same burst. Failures are never cached.
+ * `withServerCache` also retries the compute after two short backoffs, because Neon HTTP fetches
+ * fail in brief bursts. Failures are never cached.
+ *
+ * Never store a *promise* in module scope and await it from a later request: the Workers runtime
+ * cannot settle a promise whose creating request has ended, so one aborted request poisons the
+ * isolate with "This promise was created by a request that has since ended". Cache settled values
+ * (like the Map above), never in-flight work.
  *
  * Outside Workers (local Node dev) `caches` is undefined and layer 2 is a no-op.
  */
@@ -85,13 +89,19 @@ function cacheApiRequest(key: string): Request {
   return new Request(`http://cache.local/server-cache/${encodeURIComponent(key)}`);
 }
 
-let namedCache: Promise<Cache> | undefined;
+let namedCache: Cache | undefined;
 
-function cacheApiStore(): Promise<Cache> | undefined {
+async function cacheApiStore(): Promise<Cache | undefined> {
   if (typeof caches === "undefined") return undefined;
   // `caches.open` returns a handle to a namespace that is separate from the public CDN cache.
-  // Memoised per isolate: opening it on every read/write would add pointless overhead.
-  namedCache ??= caches.open(CACHE_NAME);
+  // Await BEFORE memoising: storing the `caches.open()` *promise* would tie it to the first
+  // request that touched it. When that request ends before the promise settles, every later
+  // request in the isolate awaits a promise that can never settle and the runtime throws
+  // "This promise was created by a request that has since ended" — observed live as 1101s on
+  // every authed route. OpenNext's own regional cache resolves first and stores the Cache
+  // instance for the same reason. Two concurrent first calls may both open; that is harmless.
+  if (namedCache) return namedCache;
+  namedCache = await caches.open(CACHE_NAME);
   return namedCache;
 }
 
@@ -135,12 +145,15 @@ export async function cacheApiDelete(key: string): Promise<void> {
   }
 }
 
-/** Read-through helper: Map → colo cache → compute (with one backed-off retry), caching at
- *  every layer it populated. Concurrent misses for the same key share one compute
- *  (single-flight) — without this, a burst of simultaneous users stampedes the database with
- *  duplicate fan-outs and the Neon pooler rejects fetches in waves. */
-const inflight = new Map<string, Promise<unknown>>();
-
+/** Read-through helper: Map → colo cache → compute (with two backed-off retries), caching at
+ *  every layer it populated.
+ *
+ *  There is deliberately NO cross-request single-flight map here. Deduplicating a compute by
+ *  handing one request's promise to another looks tempting, but the runtime cannot settle a
+ *  promise whose creating request has ended; under a burst (or a client abort) the second
+ *  request then throws "This promise was created by a request that has since ended", which is
+ *  exactly the 1101 seen under load. The Map above caches settled *values* only, and the Neon
+ *  semaphore keeps the resulting duplicate computes from overrunning the database. */
 export async function withServerCache<T>(
   key: string,
   ttlMs: number,
@@ -149,46 +162,34 @@ export async function withServerCache<T>(
   const cached = getServerCache<T>(key);
   if (cached !== undefined) return cached;
 
-  const pending = inflight.get(key);
-  if (pending) return pending as Promise<T>;
-
-  const promise = (async () => {
-    const colo = await cacheApiGet<T>(key);
-    if (colo !== undefined) {
-      setServerCache(key, colo, ttlMs);
-      return colo;
-    }
-
-    let value!: T;
-    try {
-      value = await compute();
-    } catch (firstError) {
-      // Two backed-off retries: burst rejections can outlast a single 350 ms pause.
-      const delays = [350, 1500];
-      let lastError = firstError;
-      for (const delayMs of delays) {
-        await new Promise((resolve) => setTimeout(resolve, delayMs));
-        try {
-          value = await compute();
-          lastError = undefined;
-          break;
-        } catch (error) {
-          lastError = error;
-        }
-      }
-      if (lastError !== undefined) throw lastError;
-    }
-    setServerCache(key, value, ttlMs);
-    // Awaited on purpose: a fire-and-forget put can be cancelled once the response is sent, which
-    // is exactly why layer 2 used to stay empty. The put is a local colo write, not a subrequest.
-    await cacheApiPut(key, value, ttlMs);
-    return value;
-  })();
-
-  inflight.set(key, promise);
-  try {
-    return await promise;
-  } finally {
-    inflight.delete(key);
+  const colo = await cacheApiGet<T>(key);
+  if (colo !== undefined) {
+    setServerCache(key, colo, ttlMs);
+    return colo;
   }
+
+  let value!: T;
+  try {
+    value = await compute();
+  } catch (firstError) {
+    // Two backed-off retries: burst rejections can outlast a single 350 ms pause.
+    const delays = [350, 1500];
+    let lastError = firstError;
+    for (const delayMs of delays) {
+      await new Promise((resolve) => setTimeout(resolve, delayMs));
+      try {
+        value = await compute();
+        lastError = undefined;
+        break;
+      } catch (error) {
+        lastError = error;
+      }
+    }
+    if (lastError !== undefined) throw lastError;
+  }
+  setServerCache(key, value, ttlMs);
+  // Awaited on purpose: a fire-and-forget put can be cancelled once the response is sent, which
+  // is exactly why layer 2 used to stay empty. The put is a local colo write, not a subrequest.
+  await cacheApiPut(key, value, ttlMs);
+  return value;
 }
