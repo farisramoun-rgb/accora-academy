@@ -1,4 +1,4 @@
-import { NextRequest, NextResponse } from "next/server";
+import { NextResponse } from "next/server";
 import { auth } from "@/lib/auth";
 import { routeErrorResponse } from "@/lib/api-error";
 import { prisma } from "@/lib/prisma";
@@ -232,7 +232,7 @@ async function computeProgressPayload(userId: string) {
   };
 }
 
-export async function GET(request: NextRequest) {
+export async function GET() {
   try {
     const session = await auth();
     if (!session?.user) {
@@ -245,6 +245,6 @@ export async function GET(request: NextRequest) {
     );
     return NextResponse.json(payload);
   } catch (error) {
-    return routeErrorResponse(error, request);
+    return routeErrorResponse(error);
   }
 }

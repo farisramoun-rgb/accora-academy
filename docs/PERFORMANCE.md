@@ -53,6 +53,17 @@ isolates simply expire within their TTL — accepted staleness windows are the T
 
 ## Data access rules
 
+- **Neon transport (`lib/prisma.ts`).** `PrismaNeon` is the WebSocket Pool adapter, so set
+  `neonConfig.poolQueryViaFetch = true`: ordinary queries then go over stateless HTTP `fetch`.
+  The default module-level WebSocket is shared by every request in the isolate, so one request
+  could await I/O owned by another that had ended — the same "promise was created by a request
+  that has since ended" failure, surfacing as 1101s under burst. Interactive
+  `$transaction(async …)` still opens a request-scoped socket, which is why this project keeps
+  `PrismaNeon` rather than switching to `PrismaNeonHTTP`. Every Neon `fetch` passes through a
+  per-isolate counter capped at **12** in-flight queries (roughly one request's fan-out, so a
+  request does not queue against itself); waiters poll the counter with jitter — never a queue
+  of shared `resolve` callbacks — and stop waiting after 8 s, so a leaked slot cannot park later
+  requests until Cloudflare answers 1101.
 - **Batch once, compute in memory.** `/api/progress` loads ~13 shared datasets and derives all
   sections (`compute*` functions in `services/`). Never call one service from another merely
   to reuse its result — that was the original 3× fan-out (insights re-ran six services).

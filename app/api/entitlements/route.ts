@@ -9,7 +9,7 @@ import { invalidateServerCache, withServerCache } from "@/lib/server-cache";
  *  this off the CPU budget on every topic/study page load. POST below invalidates it. */
 const CACHE_TTL_MS = 30_000;
 
-export async function GET(request: NextRequest) {
+export async function GET() {
   try {
     const session = await auth();
     if (!session?.user) {
@@ -75,7 +75,7 @@ export async function GET(request: NextRequest) {
 
     return NextResponse.json(payload);
   } catch (error) {
-    return routeErrorResponse(error, request);
+    return routeErrorResponse(error);
   }
 }
 

@@ -473,5 +473,5 @@ export async function GET(request: NextRequest) {
       if (delayMs !== undefined) await new Promise((resolve) => setTimeout(resolve, delayMs));
     }
   }
-  return routeErrorResponse(lastError, request);
+  return routeErrorResponse(lastError);
 }
