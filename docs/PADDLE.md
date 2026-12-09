@@ -21,7 +21,13 @@ payouts). Stripe remains only for legacy admin tools and is no longer used at ch
    `PADDLE_CLIENT_TOKEN`. It's public by design, so it can go in a plain Worker variable.
 4. **Developers → Notifications**: create a webhook endpoint with URL
    `https://accoraacademy.com/api/webhooks/paddle`, copy its signing secret into
-   `.env.local` as `PADDLE_WEBHOOK_SECRET`.
+   `.env.local` as `PADDLE_WEBHOOK_SECRET`. The destination must be subscribed to at least
+   `subscription.created`, `subscription.updated`, `transaction.completed`, and
+   `transaction.payment_failed` — provisioning upgrades the plan from `subscription.*`, and
+   renewals/cancellations arrive on `subscription.updated`. (Defensively, the
+   `transaction.completed` handler also fetches and syncs the subscription from the Paddle API
+   if no row exists yet, so a filtered/lost `subscription.created` still provisions; a missing
+   `subscription.updated` would still leave end-of-period downgrades undelivered.)
 5. Create the catalog (products + monthly/yearly prices, 7-day trials, GB/IE/AU price
    overrides), reusing anything already created:
 

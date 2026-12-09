@@ -179,10 +179,21 @@ interface PaddleSubscriptionData {
   id?: string;
   status?: string;
   customer_id?: string;
-  items?: { data?: { price?: { id?: string } }[] };
+  // Paddle's Subscription object carries `items` as a PLAIN ARRAY of line items, each with a
+  // `price` object (verified against GET /subscriptions and the webhook payload shape). Some
+  // Paddle example payloads wrap it as `{ data: [...] }`; accept both. Reading only
+  // `items.data[0]` was the bug that silently skipped provisioning: priceId came back
+  // undefined and syncPaddleSubscription returned without touching the row — the transaction
+  // payment was recorded, but the plan stayed FREE (observed live on the first sandbox trial).
+  items?: { price?: { id?: string } }[] | { data?: { price?: { id?: string } }[] };
   current_billing_period?: { starts_at?: string; ends_at?: string } | null;
   scheduled_change?: { action?: string; effective_at?: string } | null;
   custom_data?: Record<string, string> | null;
+}
+
+function paddleSubscriptionPriceId(data: PaddleSubscriptionData): string | undefined {
+  const first = Array.isArray(data.items) ? data.items[0] : data.items?.data?.[0];
+  return first?.price?.id;
 }
 
 interface PaddleTransactionData {
@@ -238,8 +249,17 @@ async function resolveUserIdForPaddle(
 
 async function syncPaddleSubscription(data: PaddleSubscriptionData) {
   const paddleSubscriptionId = data.id;
-  const priceId = data.items?.data?.[0]?.price?.id;
-  if (!paddleSubscriptionId || !priceId) return;
+  const priceId = paddleSubscriptionPriceId(data);
+  if (!paddleSubscriptionId || !priceId) {
+    // Never skip silently: an unprovisioned paid subscription looks exactly like "checkout
+    // succeeded but the page did not update", and this branch is where that hides.
+    logger.warn("Paddle webhook: subscription payload missing id/price, skipping provision", {
+      paddleSubscriptionId,
+      priceId,
+      status: data.status,
+    });
+    return;
+  }
 
   const plan = planForPaddlePriceId(priceId);
   if (!plan) {
@@ -290,6 +310,17 @@ async function syncPaddleSubscription(data: PaddleSubscriptionData) {
   invalidateServerCache(`subscription:${userId}`);
 }
 
+/** Fetches a subscription straight from Paddle and syncs it into our row. Used as a fallback
+ *  when a transaction completes but no subscription row exists yet — e.g. the webhook
+ *  destination filters out `subscription.*` events, or a `subscription.created` delivery was
+ *  lost. Also used by one-off backfills, so there is exactly one provisioning implementation. */
+export async function syncPaddleSubscriptionFromApi(paddleSubscriptionId: string) {
+  const subscription = await paddleFetch<PaddleSubscriptionData>(`/subscriptions/${paddleSubscriptionId}`, {
+    method: "GET",
+  });
+  await syncPaddleSubscription(subscription);
+}
+
 async function recordPaddleTransaction(data: PaddleTransactionData, status: "SUCCEEDED" | "FAILED") {
   const transactionId = data.id;
   if (!transactionId) return;
@@ -332,10 +363,20 @@ export async function handlePaddleWebhookEvent(event: PaddleWebhookEvent) {
   try {
     if (event.event_type.startsWith("subscription.")) {
       await syncPaddleSubscription(event.data as PaddleSubscriptionData);
-    } else if (event.event_type === "transaction.completed") {
-      await recordPaddleTransaction(event.data as PaddleTransactionData, "SUCCEEDED");
-    } else if (event.event_type === "transaction.payment_failed") {
-      await recordPaddleTransaction(event.data as PaddleTransactionData, "FAILED");
+    } else if (event.event_type === "transaction.completed" || event.event_type === "transaction.payment_failed") {
+      const data = event.data as PaddleTransactionData;
+      // Provision first (when the transaction references a subscription we have not synced),
+      // so the payment row links to the subscription and the plan upgrades even if the
+      // subscription.* webhook events are not being delivered. Both steps are idempotent, so
+      // a Paddle redelivery after a failure here converges instead of duplicating rows.
+      if (data.subscription_id) {
+        const synced = await prisma.subscription.findFirst({
+          where: { paddleSubscriptionId: data.subscription_id },
+          select: { id: true },
+        });
+        if (!synced) await syncPaddleSubscriptionFromApi(data.subscription_id);
+      }
+      await recordPaddleTransaction(data, event.event_type === "transaction.completed" ? "SUCCEEDED" : "FAILED");
     }
     // All other event types are acknowledged and ignored.
   } catch (error) {
