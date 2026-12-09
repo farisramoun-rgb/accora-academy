@@ -117,6 +117,10 @@ Cutover is therefore an env/secret swap, not a code change:
    `PADDLE_CLIENT_TOKEN` (variable) and all eight `PADDLE_PRICE_*` with the live values.
    That swap **is** the cutover — do it only after steps 1–5, then test a real (smallest)
    checkout immediately and watch provisioning. Rollback = restore the sandbox values.
+   (Status 2026-12-09: swap applied — production serves the live client token and the
+   cross-environment customer recreation was verified live. First live transaction creation
+   was rejected by Paddle with "Checkouts aren't enabled for this account" until the live
+   account onboarding is fully completed in the dashboard; retry checkout creation after.)
 7. **Webhook IP allowlist (done in code).** `lib/paddle-webhook-ips.ts` fetches Paddle's
    current sending CIDRs from `api.paddle.com/ips` and `sandbox-api.paddle.com/ips`
    (`data.ipv4_cidrs`, /32s today), caches the resolved list for 1 h per isolate, and the
