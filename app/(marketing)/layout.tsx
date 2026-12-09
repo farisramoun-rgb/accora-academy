@@ -10,6 +10,9 @@ const playfair = Playfair_Display({
   style: ["italic", "normal"],
   weight: ["600", "700"],
   variable: "--font-playfair",
+  // Only the dark/midnight ("Neural Noir") marketing themes use Playfair (`font-display`), so it
+  // should not be preloaded for the default light theme where it would be four unused woff2 files.
+  preload: false,
 });
 
 export const metadata: Metadata = {

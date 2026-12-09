@@ -22,14 +22,21 @@ queries). Use flat `findMany` + `select`, join in JS. Rule of thumb: keep hot ro
 Two layers, both TTL-based:
 
 1. Per-isolate Map (sync, keeps `Date` objects).
-2. Cloudflare Cache API per colo (JSON; survives isolate churn — most requests land on a
-   fresh isolate at low traffic, so layer 1 alone rarely hits).
+2. A **named** Cache API namespace (`caches.open("accora-server-cache")` — per colo, JSON;
+   survives isolate churn, and most requests land on a fresh isolate at low traffic, so
+   layer 1 alone rarely hits twice).
 
-`withServerCache(key, ttlMs, compute)` checks both layers and retries the compute once after
-350 ms on failure (Neon fetch failures arrive in short bursts; failures are never cached).
-Keys are per-user for user payloads. TTLs: entitlement 15 s, dashboard/progress/notifications/
-exams-summary/activity 30 s, revocation 30 s, accessible topics & curriculum trees 60 s,
-overview payload 20 s.
+Layer-2 writes are awaited, never fire-and-forget: a detached put can be cancelled once the
+response is sent, which left the namespace empty. Do **not** use `caches.default` here — that is
+the zone's public CDN cache, and synthetic key URLs are not stored there (if they were, per-user
+payloads would be fetchable at the key URL). Keys are synthetic `http://cache.local/...` URLs,
+never fetched; this mirrors OpenNext's own regional cache.
+
+`withServerCache(key, ttlMs, compute)` checks both layers and retries the compute after 350 ms
+and again after 1500 ms on failure (Neon fetch failures arrive in short bursts; failures are
+never cached). Keys are per-user for user payloads. TTLs: entitlement 15 s, dashboard/progress/
+notifications/exams-summary/activity 30 s, revocation 30 s, accessible topics & curriculum trees
+60 s, overview payload 20 s.
 
 Invalidation: write paths call `invalidateServerCache(prefix)` (study writes, quick-check,
 check-in, exam submit, entitlement changes). Cross-isolate Cache-API entries written by other
@@ -48,6 +55,15 @@ isolates simply expire within their TTL — accepted staleness windows are the T
 - **Indexes** live in `scripts/sql/performance-indexes.sql` (idempotent, applied directly to
   Neon) and are mirrored as `@@index` in `prisma/schema.prisma`. Never `prisma migrate dev` /
   `db push` in this project — schema changes are raw SQL only.
+
+## Static delivery
+
+Only Inter (the default theme's family) is preloaded. The other five theme families and Playfair —
+used only by the dark/midnight marketing treatment — ship their CSS but load on first use, so the
+landing page no longer preloads ten woff2 files for fonts a light-theme visitor never renders.
+Images are served unoptimised from the assets binding (see `next.config.ts`), so keep the sources
+small: `logo.png` is a CSS mask served on every page and was 1.3 MB at 1024²; it is now ~27 KB at
+512², and the icon mark is ~2 KB at 128².
 
 ## Known structural costs (accepted)
 

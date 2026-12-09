@@ -1,5 +1,6 @@
 import { prisma } from "@/lib/prisma";
 import {
+  cacheApiPut,
   invalidateServerCache,
   setServerCache,
   withServerCache,
@@ -49,5 +50,8 @@ export async function revokeLoginEvent(userId: string, eventId: string) {
   }
   await prisma.loginEvent.update({ where: { id: eventId }, data: { revokedAt: new Date() } });
   invalidateServerCache(`login-revoked:${eventId}`);
+  // Keep the local Map hot too, so the isolate that performed the revocation does not need a
+  // colo round-trip on its next session check.
   setServerCache(`login-revoked:${eventId}`, true, REVOKE_CACHE_TTL_MS);
+  await cacheApiPut(`login-revoked:${eventId}`, true, REVOKE_CACHE_TTL_MS);
 }

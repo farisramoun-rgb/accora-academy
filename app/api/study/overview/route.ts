@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { getUserEntitlement } from "@/services/entitlement.service";
-import { cacheApiGet, getServerCache, setServerCache } from "@/lib/server-cache";
+import { cacheApiGet, cacheApiPut, getServerCache, setServerCache } from "@/lib/server-cache";
 
 function scoreBand(score: number): "red" | "orange" | "green" {
   if (score < 50) return "red";
@@ -214,6 +214,7 @@ async function handleOverview(request: NextRequest) {
       allCertifications,
     };
     setServerCache(cacheKey, setupPayload, 20_000);
+    await cacheApiPut(cacheKey, setupPayload, 20_000);
     return NextResponse.json(setupPayload);
   }
 
@@ -450,6 +451,7 @@ async function handleOverview(request: NextRequest) {
   };
 
   setServerCache(cacheKey, payload, 20_000);
+  await cacheApiPut(cacheKey, payload, 20_000);
   return NextResponse.json(payload);
 }
 

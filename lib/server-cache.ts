@@ -48,8 +48,9 @@ export function setServerCache<T>(key: string, value: T, ttlMs: number): void {
     if (oldest !== undefined) store.delete(oldest);
   }
   store.set(key, { value, expiresAt: Date.now() + ttlMs });
-  // Best-effort colo cache population; the awaited path is withServerCache below.
-  void cacheApiPut(key, value, ttlMs).catch(() => undefined);
+  // Layer 1 only. Layer-2 writes are explicit (and awaited) at the call sites that have a value
+  // worth sharing across isolates — see `withServerCache`, `cacheApiPut`. Keeping a fire-and-forget
+  // put here meant the write was frequently cancelled when the response completed.
 }
 
 /** Remove every entry whose key starts with `prefix` — used after a write that changes a cached
@@ -71,20 +72,33 @@ export function invalidateServerCache(prefix: string): void {
 
 // --- Layer 2: Cloudflare Cache API (per colo) ---
 
-/** Synthetic origin used only as a cache key inside this Worker — never fetched over the network. */
+/**
+ * Cache-key URL. A synthetic host is intentional: it is only ever used as a key, never fetched.
+ * This mirrors `@opennextjs/cloudflare`'s own regional cache (`caches.open("incremental-cache")`
+ * + `http://cache.local/...`). The previous implementation put these entries in `caches.default`,
+ * which is the zone's *public CDN* cache: keys there must be real zone URLs, so every put was
+ * dropped — and if it had worked, user payloads would have been reachable at the key URL.
+ */
+const CACHE_NAME = "accora-server-cache";
+
 function cacheApiRequest(key: string): Request {
-  return new Request(`https://accora-cache.internal/${encodeURIComponent(key)}`);
+  return new Request(`http://cache.local/server-cache/${encodeURIComponent(key)}`);
 }
 
-function cacheApiStore(): Cache | undefined {
+let namedCache: Promise<Cache> | undefined;
+
+function cacheApiStore(): Promise<Cache> | undefined {
   if (typeof caches === "undefined") return undefined;
-  return (caches as unknown as { default?: Cache }).default;
+  // `caches.open` returns a handle to a namespace that is separate from the public CDN cache.
+  // Memoised per isolate: opening it on every read/write would add pointless overhead.
+  namedCache ??= caches.open(CACHE_NAME);
+  return namedCache;
 }
 
 export async function cacheApiGet<T>(key: string): Promise<T | undefined> {
-  const store = cacheApiStore();
-  if (!store) return undefined;
   try {
+    const store = await cacheApiStore();
+    if (!store) return undefined;
     const hit = await store.match(cacheApiRequest(key));
     if (!hit) return undefined;
     return (await hit.json()) as T;
@@ -95,7 +109,7 @@ export async function cacheApiGet<T>(key: string): Promise<T | undefined> {
 
 export async function cacheApiPut(key: string, value: unknown, ttlMs: number): Promise<void> {
   try {
-    const store = cacheApiStore();
+    const store = await cacheApiStore();
     if (!store) return;
     await store.put(
       cacheApiRequest(key),
@@ -113,7 +127,7 @@ export async function cacheApiPut(key: string, value: unknown, ttlMs: number): P
 
 export async function cacheApiDelete(key: string): Promise<void> {
   try {
-    const store = cacheApiStore();
+    const store = await cacheApiStore();
     if (!store) return;
     await store.delete(cacheApiRequest(key));
   } catch {
@@ -165,8 +179,9 @@ export async function withServerCache<T>(
       if (lastError !== undefined) throw lastError;
     }
     setServerCache(key, value, ttlMs);
-    // Fire-and-forget: populating layer 2 must not add latency (or failure modes) to this request.
-    void cacheApiPut(key, value, ttlMs);
+    // Awaited on purpose: a fire-and-forget put can be cancelled once the response is sent, which
+    // is exactly why layer 2 used to stay empty. The put is a local colo write, not a subrequest.
+    await cacheApiPut(key, value, ttlMs);
     return value;
   })();
 
