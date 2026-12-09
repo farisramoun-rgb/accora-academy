@@ -94,6 +94,21 @@ small: `logo.png` is a CSS mask served on every page and was 1.3 MB at 1024²; i
   keep it awake — that burns the free compute-hours quota.
 - Per-isolate caches fragment across isolates by design; the Cache API layer covers the colo.
 
+## Measured production values (Dec 2026, final build `bb8cc09`)
+
+- Burst (48 concurrent requests per route, 6 rounds × 8): **0 failures** on
+  `/api/plans`, `/api/study`, `/api/dashboard`, `/api/progress`, `/api/entitlements`,
+  `/api/study/overview`. Typical p50 ~220–280 ms (authed, warm colo cache); p95 ~1.3 s;
+  worst cold burst `/api/study` p95 ~3.9 s. The earlier 1101s under the same probe were the
+  cross-request promise sharing fixed by `83825f1` / `dbb8a80` / `f362cf5`.
+- Cold recompute (35 s gaps, past the 30 s TTL): `/api/dashboard` ~1.2–1.9 s,
+  `/api/progress` ~1.6–3.5 s (includes Neon wake-up when the database has scaled to zero).
+- `/api/plans` is public with the `pricing:active` payload cached 60 s; `/api/study` cold
+  ≈1.5–2.4 s, warm ≈0.3 s.
+- Requests alternate between the MRS and CDG colos, so per-colo Cache API entries only help
+  half the time; a global (KV) tier for the shared catalogue/plans payloads remains optional
+  future work, not implemented.
+
 ## Before adding a new hot route
 
 1. Count its cold subrequests (queries × relation levels). Keep ≤ ~25, never ≥ 50.
