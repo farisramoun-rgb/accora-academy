@@ -19,11 +19,20 @@ import { PrismaNeon } from "@prisma/adapter-neon";
  * plain counter is slightly less elegant but keeps every promise owned by the request that awaits
  * it. The counter is only held while a fetch is actually in flight and is released in `finally`.
  */
-const MAX_CONCURRENT_NEON_FETCHES = 3;
+const MAX_CONCURRENT_NEON_FETCHES = 12;
+/** Never wait longer than this for a slot. A leaked slot (an aborted request whose `finally`
+ *  never ran) would otherwise park every later request in the isolate until Cloudflare returns
+ *  1101. Past the deadline we let the fetch through: the database will queue it, which is far
+ *  better than a request that never produces a response. */
+const MAX_NEON_SLOT_WAIT_MS = 8_000;
 let activeNeonFetches = 0;
 
 async function acquireNeonSlot(): Promise<void> {
-  while (activeNeonFetches >= MAX_CONCURRENT_NEON_FETCHES) {
+  const startedAt = Date.now();
+  while (
+    activeNeonFetches >= MAX_CONCURRENT_NEON_FETCHES &&
+    Date.now() - startedAt < MAX_NEON_SLOT_WAIT_MS
+  ) {
     // Jitter keeps queued requests from waking in lockstep and re-contending together.
     await new Promise<void>((resolve) => setTimeout(resolve, 5 + Math.random() * 10));
   }
