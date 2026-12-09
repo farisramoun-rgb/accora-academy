@@ -80,21 +80,22 @@ Cutover is therefore an env/secret swap, not a code change:
 
    | Env var | Sandbox price (old) | Live price (new) |
    | --- | --- | --- |
-   | `PADDLE_PRICE_STARTER` | `pri_01m9c07dhten6z8bj3p7km1rhm` | _(printed by the script)_ |
-   | `PADDLE_PRICE_STARTER_YEARLY` | `pri_01m9c07e328rcb3xy71g8yzk2w` | _(printed by the script)_ |
-   | `PADDLE_PRICE_PRO` | `pri_01m9c07ez0yw50g0r7dfv4e41q` | _(printed by the script)_ |
-   | `PADDLE_PRICE_PRO_YEARLY` | `pri_01m9c07fbm4s3swgkcx8aw0b14` | _(printed by the script)_ |
-   | `PADDLE_PRICE_ELITE` | `pri_01m9c07g7mf011h6kqsfk65y0h` | _(printed by the script)_ |
-   | `PADDLE_PRICE_ELITE_YEARLY` | `pri_01m9c07gkzcqmw4q0y7tnhrtqd` | _(printed by the script)_ |
-   | `PADDLE_PRICE_UNLIMITED` | `pri_01m9c07hdrzna369572z9r4gm8` | _(printed by the script)_ |
-   | `PADDLE_PRICE_UNLIMITED_YEARLY` | `pri_01m9c07hvdf6b5d9n9syq05303` | _(printed by the script)_ |
+   | `PADDLE_PRICE_STARTER` | `pri_01m9c07dhten6z8bj3p7km1rhm` | `pri_01m9e3sztrh90kgpaxh345vv59` |
+   | `PADDLE_PRICE_STARTER_YEARLY` | `pri_01m9c07e328rcb3xy71g8yzk2w` | `pri_01m9e3t0y7qjbdbc9qj4rk0hse` |
+   | `PADDLE_PRICE_PRO` | `pri_01m9c07ez0yw50g0r7dfv4e41q` | `pri_01m9e3t28h83dtb4zzr981jdzn` |
+   | `PADDLE_PRICE_PRO_YEARLY` | `pri_01m9c07fbm4s3swgkcx8aw0b14` | `pri_01m9e3t2vsj7bmhhmv3nyxv9c9` |
+   | `PADDLE_PRICE_ELITE` | `pri_01m9c07g7mf011h6kqsfk65y0h` | `pri_01m9e3t441705bafe8szpvn0j3` |
+   | `PADDLE_PRICE_ELITE_YEARLY` | `pri_01m9c07gkzcqmw4q0y7tnhrtqd` | `pri_01m9e3t59apq83rp4c4sb6ptmn` |
+   | `PADDLE_PRICE_UNLIMITED` | `pri_01m9c07hdrzna369572z9r4gm8` | `pri_01m9e3t77tzh4g4aq58ekej39a` |
+   | `PADDLE_PRICE_UNLIMITED_YEARLY` | `pri_01m9c07hvdf6b5d9n9syq05303` | `pri_01m9e3t8e7vz2fvmdp3xe1k9g6` |
 
    There are no Paddle discounts to migrate (none exist in sandbox; app discount codes live
    in our database). Products: Accora Starter/Pro/Elite/Unlimited, monthly + yearly (10×),
    7-day trials, GB/IE/AU overrides — identical payloads, new live IDs.
 3. **Live client token.** Create one (`live_...`) under My account → Settings →
    Authentication → Client-side tokens. It is public by design. Set it as the Worker
-   variable `PADDLE_CLIENT_TOKEN`. (Paddle.js needs the sandbox environment explicitly
+   variable `PADDLE_CLIENT_TOKEN`. (Created via the API on 2026-12-09; value staged in the
+   local `.env.live.local`, never committed.) (Paddle.js needs the sandbox environment explicitly
    only for `test_` tokens — `lib/paddle-checkout.ts` sets it conditionally, so a `live_`
    token never touches sandbox; the server likewise picks `api.paddle.com` from a live key.
    The conditionals are deliberate: removing them would break sandbox testing before cutover.)
@@ -104,9 +105,11 @@ Cutover is therefore an env/secret swap, not a code change:
    signing secret to the Worker secret `PADDLE_WEBHOOK_SECRET`. (No REST list/create endpoint
    responded in sandbox — dashboard-managed.)
 5. **Default payment link.** Once the domain is approved, set it to
-   `https://accoraacademy.com/pricing` — via `PATCH /settings/checkout-url` (needs
-   `checkout_settings.write`; sandbox already points there) or, if that returns `forbidden`,
-   under Checkout → Checkout settings in the dashboard.
+   `https://accoraacademy.com/pricing` — via `PATCH /settings/checkout-url`
+   (`{"default_url": "..."}`; needs `checkout_settings.write`) or, if that returns
+   `forbidden`, under Checkout → Checkout settings in the dashboard. (Sandbox already
+   points there. Attempted against live on 2026-12-09, rejected with
+   `checkout_url_domain_not_approved` — live domain approval (step 1) is still pending.)
 6. **Worker secrets.** Cloudflare dashboard → Workers → `accora-academy` → Settings →
    Variables and Secrets: replace `PADDLE_API_KEY`, `PADDLE_WEBHOOK_SECRET`,
    `PADDLE_CLIENT_TOKEN` (variable) and all eight `PADDLE_PRICE_*` with the live values.
