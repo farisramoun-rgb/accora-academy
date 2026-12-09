@@ -66,9 +66,17 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ transactionId: checkout.transactionId, url: checkout.checkoutUrl });
   } catch (error) {
     logger.error("Paddle checkout creation failed", error as Error, { plan, discountCode });
+    // Surface the specific config/API error (no secrets in these messages) instead of a generic
+    // failure — "missing PADDLE_API_KEY" / "isn't configured for this plan" is actionable, a
+    // blanket 500 is not.
     return NextResponse.json(
-      { error: "Could not start checkout. Billing isn't fully configured in this environment yet." },
-      { status: 500 }
+      {
+        error:
+          error instanceof Error
+            ? error.message
+            : "Could not start checkout. Please try again momentarily.",
+      },
+      { status: 502 }
     );
   }
 }
