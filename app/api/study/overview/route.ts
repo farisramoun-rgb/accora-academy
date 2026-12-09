@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
+import { routeErrorResponse } from "@/lib/api-error";
 import { getUserEntitlement } from "@/services/entitlement.service";
 import { cacheApiGet, cacheApiPut, getServerCache, setServerCache } from "@/lib/server-cache";
 
@@ -472,5 +473,5 @@ export async function GET(request: NextRequest) {
       if (delayMs !== undefined) await new Promise((resolve) => setTimeout(resolve, delayMs));
     }
   }
-  throw lastError;
+  return routeErrorResponse(lastError, request);
 }

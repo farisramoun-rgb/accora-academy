@@ -1,5 +1,6 @@
-import { NextResponse } from "next/server";
+import { NextRequest, NextResponse } from "next/server";
 import { auth } from "@/lib/auth";
+import { routeErrorResponse } from "@/lib/api-error";
 import { prisma } from "@/lib/prisma";
 import { withServerCache } from "@/lib/server-cache";
 import { computeUserStats, computeReadinessMetrics, getUserAchievements } from "@/services/progress.service";
@@ -231,15 +232,19 @@ async function computeProgressPayload(userId: string) {
   };
 }
 
-export async function GET() {
-  const session = await auth();
-  if (!session?.user) {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-  }
+export async function GET(request: NextRequest) {
+  try {
+    const session = await auth();
+    if (!session?.user) {
+      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    }
 
-  // withServerCache owns the Map + colo layers and the backed-off retry.
-  const payload = await withServerCache(`progress:${session.user.id}`, CACHE_TTL_MS, () =>
-    computeProgressPayload(session.user.id)
-  );
-  return NextResponse.json(payload);
+    // withServerCache owns the Map + colo layers and the backed-off retry.
+    const payload = await withServerCache(`progress:${session.user.id}`, CACHE_TTL_MS, () =>
+      computeProgressPayload(session.user.id)
+    );
+    return NextResponse.json(payload);
+  } catch (error) {
+    return routeErrorResponse(error, request);
+  }
 }

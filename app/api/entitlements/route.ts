@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { auth } from "@/lib/auth";
+import { routeErrorResponse } from "@/lib/api-error";
 import { prisma } from "@/lib/prisma";
 import { getUserEntitlement, setEntitlements } from "@/services/entitlement.service";
 import { invalidateServerCache, withServerCache } from "@/lib/server-cache";
@@ -8,70 +9,74 @@ import { invalidateServerCache, withServerCache } from "@/lib/server-cache";
  *  this off the CPU budget on every topic/study page load. POST below invalidates it. */
 const CACHE_TTL_MS = 30_000;
 
-export async function GET() {
-  const session = await auth();
-  if (!session?.user) {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-  }
+export async function GET(request: NextRequest) {
+  try {
+    const session = await auth();
+    if (!session?.user) {
+      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    }
 
-  const userId = session.user.id;
+    const userId = session.user.id;
 
-  const payload = await withServerCache(`entitlements:${userId}`, CACHE_TTL_MS, async () => {
-    const entitlement = await getUserEntitlement(userId);
+    const payload = await withServerCache(`entitlements:${userId}`, CACHE_TTL_MS, async () => {
+      const entitlement = await getUserEntitlement(userId);
 
-    const [certifications, grantDetails] = await Promise.all([
-      withServerCache("certifications:options", 60_000, () =>
-        prisma.certification.findMany({
-          select: {
-            id: true,
-            name: true,
-            slug: true,
-            books: { select: { id: true, title: true }, orderBy: { order: "asc" } },
-          },
-          orderBy: { name: "asc" },
-        })
-      ),
-      entitlement.grants.length > 0
-        ? prisma.userCertificationAccess.findMany({
-            where: { userId },
-            include: {
-              certification: { select: { id: true, name: true } },
-              book: { select: { id: true, title: true } },
+      const [certifications, grantDetails] = await Promise.all([
+        withServerCache("certifications:options", 60_000, () =>
+          prisma.certification.findMany({
+            select: {
+              id: true,
+              name: true,
+              slug: true,
+              books: { select: { id: true, title: true }, orderBy: { order: "asc" } },
             },
+            orderBy: { name: "asc" },
           })
-        : Promise.resolve([]),
-    ]);
+        ),
+        entitlement.grants.length > 0
+          ? prisma.userCertificationAccess.findMany({
+              where: { userId },
+              include: {
+                certification: { select: { id: true, name: true } },
+                book: { select: { id: true, title: true } },
+              },
+            })
+          : Promise.resolve([]),
+      ]);
 
-    return {
-      data: {
-        plan: entitlement.plan,
-        certAccessType: entitlement.certAccessType,
-        maxCertifications: entitlement.maxCertifications,
-        languages: entitlement.languages,
-        tts: entitlement.tts,
-        offlineAccess: entitlement.offlineAccess,
-        questionPoolCap: entitlement.questionPoolCap,
-        customQuizBuilder: entitlement.customQuizBuilder,
-        problemReview: entitlement.problemReview,
-        mockExamAccessCount: entitlement.mockExamAccessCount,
-        mockExamRetakes: entitlement.mockExamRetakes,
-        adaptiveDifficulty: entitlement.adaptiveDifficulty,
-        topicBreakdown: entitlement.topicBreakdown,
-        passProbability: entitlement.passProbability,
-        ticketPriority: entitlement.ticketPriority,
-        dedicatedAgent: entitlement.dedicatedAgent,
-        currentGrants: grantDetails.map((g) => ({
-          certificationId: g.certificationId,
-          certificationName: g.certification.name,
-          bookId: g.bookId,
-          bookTitle: g.book?.title ?? null,
-        })),
-        certifications,
-      },
-    };
-  });
+      return {
+        data: {
+          plan: entitlement.plan,
+          certAccessType: entitlement.certAccessType,
+          maxCertifications: entitlement.maxCertifications,
+          languages: entitlement.languages,
+          tts: entitlement.tts,
+          offlineAccess: entitlement.offlineAccess,
+          questionPoolCap: entitlement.questionPoolCap,
+          customQuizBuilder: entitlement.customQuizBuilder,
+          problemReview: entitlement.problemReview,
+          mockExamAccessCount: entitlement.mockExamAccessCount,
+          mockExamRetakes: entitlement.mockExamRetakes,
+          adaptiveDifficulty: entitlement.adaptiveDifficulty,
+          topicBreakdown: entitlement.topicBreakdown,
+          passProbability: entitlement.passProbability,
+          ticketPriority: entitlement.ticketPriority,
+          dedicatedAgent: entitlement.dedicatedAgent,
+          currentGrants: grantDetails.map((g) => ({
+            certificationId: g.certificationId,
+            certificationName: g.certification.name,
+            bookId: g.bookId,
+            bookTitle: g.book?.title ?? null,
+          })),
+          certifications,
+        },
+      };
+    });
 
-  return NextResponse.json(payload);
+    return NextResponse.json(payload);
+  } catch (error) {
+    return routeErrorResponse(error, request);
+  }
 }
 
 export async function POST(request: NextRequest) {
