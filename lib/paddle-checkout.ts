@@ -18,7 +18,13 @@ interface PaddleCheckoutEvent {
 
 interface PaddleGlobal {
   Environment?: { set(environment: "sandbox" | "production"): void };
-  Initialize(options: { token: string; eventCallback?: (event: PaddleCheckoutEvent) => void }): void;
+  Initialize(options: {
+    token: string;
+    // Paddle Retain: the SIGNED-IN customer's Paddle customer ID (`ctm_...`) — never our
+    // internal user ID or the customer's email. Omit entirely when unknown (guest checkout).
+    pwCustomer?: { id: string };
+    eventCallback?: (event: PaddleCheckoutEvent) => void;
+  }): void;
   Checkout: { open(options: { transactionId: string }): void };
 }
 
@@ -72,7 +78,7 @@ function loadPaddleScript(): Promise<boolean> {
   return scriptPromise;
 }
 
-async function initializePaddle(): Promise<PaddleReadiness> {
+async function initializePaddle(paddleCustomerId?: string): Promise<PaddleReadiness> {
   const token = await fetchClientToken();
   if (!token) return "no-token";
 
@@ -85,6 +91,7 @@ async function initializePaddle(): Promise<PaddleReadiness> {
     if (token.startsWith("test_")) window.Paddle.Environment?.set("sandbox");
     window.Paddle.Initialize({
       token,
+      ...(paddleCustomerId ? { pwCustomer: { id: paddleCustomerId } } : {}),
       eventCallback: (event) => {
         if (event.name === "checkout.completed") {
           window.location.href = "/settings/billing?success=true";
@@ -98,10 +105,12 @@ async function initializePaddle(): Promise<PaddleReadiness> {
   }
 }
 
-/** Loads Paddle.js and calls `Initialize` once per page. Safe to call from several components. */
-export function ensurePaddle(): Promise<PaddleReadiness> {
+/** Loads Paddle.js and calls `Initialize` once per page. Safe to call from several components.
+ *  `paddleCustomerId` (the signed-in user's `ctm_...`) is only honoured on the FIRST call that
+ *  actually initializes — Paddle.js cannot be re-initialized with a different customer. */
+export function ensurePaddle(paddleCustomerId?: string): Promise<PaddleReadiness> {
   if (!readinessPromise) {
-    readinessPromise = initializePaddle();
+    readinessPromise = initializePaddle(paddleCustomerId);
     void readinessPromise.then((result) => {
       // Don't pin a failed attempt: a later click may succeed after the CDN recovers.
       if (result !== "ready") readinessPromise = null;
@@ -118,7 +127,8 @@ export function ensurePaddle(): Promise<PaddleReadiness> {
  */
 export async function openPaddleCheckout(
   transactionId: string | undefined,
-  checkoutUrl: string | null | undefined
+  checkoutUrl: string | null | undefined,
+  paddleCustomerId?: string
 ): Promise<"overlay" | "redirected"> {
   const redirectToHosted = (): "redirected" => {
     if (!checkoutUrl) {
@@ -130,7 +140,7 @@ export async function openPaddleCheckout(
 
   if (!transactionId) return redirectToHosted();
 
-  const readiness = await ensurePaddle();
+  const readiness = await ensurePaddle(paddleCustomerId);
   if (readiness === "no-token") {
     throw new Error(
       "Checkout isn't configured yet (missing Paddle client token). Please contact support."

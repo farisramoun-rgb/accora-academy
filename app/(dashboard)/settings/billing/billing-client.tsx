@@ -28,6 +28,7 @@ interface SubscriptionInfo {
   status: string;
   currentPeriodEnd: string | null;
   cancelAtPeriodEnd: boolean;
+  paddleCustomerId?: string | null;
 }
 
 const PLAN_TONE: Record<string, string> = {
@@ -121,7 +122,12 @@ export function BillingClient({ initialPlans }: { initialPlans: BillingPlan[] })
       }
 
       if (data.transactionId || data.url) {
-        await openPaddleCheckout(data.transactionId, data.url);
+        // pwCustomer: prefer the fresh ID from checkout creation, else the subscription's.
+        await openPaddleCheckout(
+          data.transactionId,
+          data.url,
+          data.paddleCustomerId ?? subscription?.paddleCustomerId ?? undefined
+        );
         return;
       }
 

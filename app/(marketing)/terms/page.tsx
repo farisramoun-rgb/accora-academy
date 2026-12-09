@@ -29,8 +29,8 @@ const SECTIONS: Section[] = [
   {
     title: "3. Subscriptions & Billing",
     paragraphs: [
-      "Paid plans are billed through Stripe on a recurring basis (monthly or yearly, as chosen at checkout) and renew automatically until canceled. Where a plan change is prorated, Stripe's proration rules apply.",
-      "You may cancel at any time from the billing portal linked in Settings → Billing. Cancellation takes effect at the end of the current billing period, and you keep full access until then. Discount codes, where offered, apply to your first invoice at checkout.",
+      "Paid plans are billed through Paddle on a recurring basis (monthly or yearly, as chosen at checkout) and renew automatically until canceled. Where a plan change is prorated, Paddle's proration rules apply.",
+      "You may cancel at any time from Settings → Billing using the Cancel subscription button. Cancellation takes effect at the end of the current billing period, and you keep full access until then. See our Refund & Cancellation Policy for how refunds are handled. Discount codes, where offered, apply as shown at checkout.",
       "Prices may change with reasonable notice; your price for the current billing period will not change mid-cycle.",
     ],
   },
@@ -90,7 +90,7 @@ export default function TermsPage() {
   return (
     <div className="mx-auto max-w-3xl px-4 py-24 sm:px-6">
       <h1 className="text-4xl font-bold tracking-tight sm:text-5xl">Terms of Service</h1>
-      <p className="mt-4 text-sm text-muted-foreground">Last updated: November 2026</p>
+      <p className="mt-4 text-sm text-muted-foreground">Last updated: December 2026</p>
 
       <div className="mt-12 space-y-10">
         {SECTIONS.map((section) => (
@@ -123,6 +123,10 @@ export default function TermsPage() {
         — see also our{" "}
         <Link href="/privacy" className="font-medium text-primary hover:underline">
           Privacy Policy
+        </Link>{" "}
+        and{" "}
+        <Link href="/refund-policy" className="font-medium text-primary hover:underline">
+          Refund &amp; Cancellation Policy
         </Link>
         .
       </p>

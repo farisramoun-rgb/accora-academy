@@ -148,7 +148,7 @@ export async function createPaddleCheckout(
     }),
   });
 
-  return { transactionId: transaction.id, checkoutUrl: transaction.checkout?.url ?? null };
+  return { transactionId: transaction.id, checkoutUrl: transaction.checkout?.url ?? null, customerId };
 }
 
 /** Cancels at the end of the current billing period (the Paddle equivalent of the old Stripe

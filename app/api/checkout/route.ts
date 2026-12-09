@@ -65,7 +65,12 @@ export async function POST(request: NextRequest) {
 
   try {
     const checkout = await createPaddleCheckout(session.user.id, plan, billingInterval, discountCode);
-    return NextResponse.json({ transactionId: checkout.transactionId, url: checkout.checkoutUrl });
+    return NextResponse.json({
+      transactionId: checkout.transactionId,
+      url: checkout.checkoutUrl,
+      // The signed-in user's own Paddle customer ID, for Paddle.js `pwCustomer` (Retain).
+      paddleCustomerId: checkout.customerId,
+    });
   } catch (error) {
     logger.error("Paddle checkout creation failed", error as Error, { plan, discountCode });
     // Surface the specific config/API error (no secrets in these messages) instead of a generic

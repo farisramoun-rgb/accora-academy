@@ -27,9 +27,10 @@ export function PricingCardsWithAuth({ plans }: { plans: PlanCardData[] }) {
 
   useEffect(() => {
     let cancelled = false;
+    const hasHostedTransaction = new URLSearchParams(window.location.search).get("_ptxn");
 
-    if (new URLSearchParams(window.location.search).get("_ptxn")) {
-      void ensurePaddle().then((readiness) => {
+    const initHostedCheckout = (paddleCustomerId?: string) => {
+      void ensurePaddle(paddleCustomerId).then((readiness) => {
         if (cancelled) return;
         if (readiness === "no-token") {
           toast.error("Checkout isn't configured yet. Please contact support.");
@@ -38,16 +39,23 @@ export function PricingCardsWithAuth({ plans }: { plans: PlanCardData[] }) {
         }
         // "ready": Paddle.js opens the checkout for the _ptxn transaction by itself.
       });
-    }
+    };
 
     fetch("/api/subscription")
       .then((res) => (res.ok ? res.json() : null))
-      .then((data: { plan?: string } | null) => {
-        if (cancelled || !data?.plan) return;
-        setAuthState({ authenticated: true, currentPlanKey: data.plan });
+      .then((data: { plan?: string; paddleCustomerId?: string | null } | null) => {
+        if (cancelled) return;
+        if (data?.plan) {
+          setAuthState({ authenticated: true, currentPlanKey: data.plan });
+        }
+        // Initialize AFTER the subscription fetch so a signed-in customer's Paddle customer
+        // ID can be passed as pwCustomer (Retain) on this first Initialize.
+        if (hasHostedTransaction) initHostedCheckout(data?.paddleCustomerId ?? undefined);
       })
       .catch(() => {
-        // Signed out (401) or offline — the default signed-out state is correct.
+        // Signed out (401) or offline — the default signed-out state is correct, but a hosted
+        // checkout transaction still needs Paddle.js initialized to open.
+        if (!cancelled && hasHostedTransaction) initHostedCheckout();
       });
     return () => {
       cancelled = true;

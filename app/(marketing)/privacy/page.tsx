@@ -22,7 +22,7 @@ const SECTIONS: Section[] = [
       "Study activity — topics opened, progress and scores, practice-question attempts, exam attempts, streaks, and time spent;",
       "AI conversations — the messages you send to the AI tutor and its responses, so your chats can resume and be reviewed for abuse;",
       "Security events — sign-in events (time, provider, IP address, browser user-agent) and administrative audit logs;",
-      "Payment data — handled by Stripe. We never receive or store your full card number; Stripe shares only your subscription status and billing-period dates with us.",
+      "Payment data — handled by Paddle, our merchant of record. We never receive or store your full card number; Paddle shares only your subscription status and billing-period dates with us.",
     ],
   },
   {
@@ -46,7 +46,7 @@ const SECTIONS: Section[] = [
     title: "4. Service Providers We Share With",
     paragraphs: ["Your data is shared only with the processors needed to run the Service:"],
     list: [
-      "Stripe — subscription payments and the billing portal;",
+      "Paddle — subscription payments and checkout (merchant of record);",
       "AI model providers — processing tutor requests (chat content only);",
       "Email delivery — transactional email such as account and security notices;",
       "File storage — uploads where the feature is available.",
@@ -96,7 +96,7 @@ export default function PrivacyPage() {
   return (
     <div className="mx-auto max-w-3xl px-4 py-24 sm:px-6">
       <h1 className="text-4xl font-bold tracking-tight sm:text-5xl">Privacy Policy</h1>
-      <p className="mt-4 text-sm text-muted-foreground">Last updated: November 2026</p>
+      <p className="mt-4 text-sm text-muted-foreground">Last updated: December 2026</p>
 
       <div className="mt-12 space-y-10">
         {SECTIONS.map((section) => (

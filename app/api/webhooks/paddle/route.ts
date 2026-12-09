@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { handlePaddleWebhookEvent, type PaddleWebhookEvent } from "@/services/payment.service";
+import { isAllowedPaddleWebhookIp } from "@/lib/paddle-webhook-ips";
 import { logger } from "@/lib/logger";
 
 /** Paddle sends `Paddle-Signature: ts=<unix>;<h1=<hex>}` where h1 is HMAC-SHA256 of
@@ -41,6 +42,21 @@ export async function POST(request: NextRequest) {
   if (!secret) {
     logger.error("Paddle webhook received but PADDLE_WEBHOOK_SECRET is not configured");
     return NextResponse.json({ error: "Webhook not configured" }, { status: 500 });
+  }
+
+  // Source-IP allowlist (defence in depth ahead of the signature check): Paddle's current
+  // sending IPs are fetched from their /ips endpoints, never hard-coded — see
+  // lib/paddle-webhook-ips.ts. On Cloudflare the original client IP arrives as
+  // CF-Connecting-IP; absent that header (local dev / non-CF invocation) the check is skipped
+  // and the signature below still gates the request.
+  const sourceIp = request.headers.get("cf-connecting-ip");
+  if (sourceIp) {
+    if (!(await isAllowedPaddleWebhookIp(sourceIp))) {
+      logger.warn("Paddle webhook rejected: source IP not in Paddle allowlist", { sourceIp });
+      return NextResponse.json({ error: "Forbidden" }, { status: 403 });
+    }
+  } else {
+    logger.warn("Paddle webhook without cf-connecting-ip; relying on signature check only");
   }
 
   const rawBody = await request.text();

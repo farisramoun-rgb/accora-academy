@@ -21,5 +21,8 @@ export async function GET() {
     status: subscription?.status ?? "ACTIVE",
     currentPeriodEnd: subscription?.currentPeriodEnd ?? null,
     cancelAtPeriodEnd: subscription?.cancelAtPeriodEnd ?? false,
+    // Own Paddle customer ID (ctm_...) for Paddle.js `pwCustomer` on the hosted-checkout
+    // landing path; never another user's, and safe to expose to the signed-in owner.
+    paddleCustomerId: subscription?.paddleCustomerId ?? null,
   });
 }

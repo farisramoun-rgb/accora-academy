@@ -61,9 +61,83 @@ Paddle rejects transaction creation with
 
 ## Going live
 
-Repeat steps 2–7 in the **Live** environment (live API key, live client token, live webhook
-endpoint + secret, live price IDs from a second catalog-script run), then swap the Worker
-secrets to the live values. Sandbox and live catalogs are completely separate.
+The code is already environment-driven — there are **no sandbox IDs hard-coded in the app**
+(price IDs come from `PADDLE_PRICE_*` env vars, the API base from the shape of
+`PADDLE_API_KEY`, and the sandbox client-token fallback is never returned for a live key).
+Cutover is therefore an env/secret swap, not a code change:
+
+1. **Domain approval (no API — dashboard only).** In the **Live** account go to
+   My account → Settings → Website approval and submit `accoraacademy.com` and
+   `www.accoraacademy.com`. Live checkout will not load on an unapproved domain. Both
+   currently resolve and serve the real site (verified).
+2. **Live API key.** Live account → Developers → API keys → create a secret key (needs
+   products/prices read+create for the catalog script). Put it in a local-only file
+   `.env.live.local` as `PADDLE_API_KEY=...` (`.env*` is git-ignored) — never paste it in
+   chat or commit it. The catalog script then runs against live:
+   `node --env-file=.env.live.local scripts/setup-paddle-catalog.mjs`
+   It reuses/creates the same catalog as sandbox and **prints the live
+   `PADDLE_PRICE_*` mapping** (prices are not secret). Sandbox equivalents being replaced:
+
+   | Env var | Sandbox price (old) | Live price (new) |
+   | --- | --- | --- |
+   | `PADDLE_PRICE_STARTER` | `pri_01m9c07dhten6z8bj3p7km1rhm` | _(printed by the script)_ |
+   | `PADDLE_PRICE_STARTER_YEARLY` | `pri_01m9c07e328rcb3xy71g8yzk2w` | _(printed by the script)_ |
+   | `PADDLE_PRICE_PRO` | `pri_01m9c07ez0yw50g0r7dfv4e41q` | _(printed by the script)_ |
+   | `PADDLE_PRICE_PRO_YEARLY` | `pri_01m9c07fbm4s3swgkcx8aw0b14` | _(printed by the script)_ |
+   | `PADDLE_PRICE_ELITE` | `pri_01m9c07g7mf011h6kqsfk65y0h` | _(printed by the script)_ |
+   | `PADDLE_PRICE_ELITE_YEARLY` | `pri_01m9c07gkzcqmw4q0y7tnhrtqd` | _(printed by the script)_ |
+   | `PADDLE_PRICE_UNLIMITED` | `pri_01m9c07hdrzna369572z9r4gm8` | _(printed by the script)_ |
+   | `PADDLE_PRICE_UNLIMITED_YEARLY` | `pri_01m9c07hvdf6b5d9n9syq05303` | _(printed by the script)_ |
+
+   There are no Paddle discounts to migrate (none exist in sandbox; app discount codes live
+   in our database). Products: Accora Starter/Pro/Elite/Unlimited, monthly + yearly (10×),
+   7-day trials, GB/IE/AU overrides — identical payloads, new live IDs.
+3. **Live client token.** Create one (`live_...`) under My account → Settings →
+   Authentication → Client-side tokens. It is public by design. Set it as the Worker
+   variable `PADDLE_CLIENT_TOKEN`. (Paddle.js needs the sandbox environment explicitly
+   only for `test_` tokens — `lib/paddle-checkout.ts` sets it conditionally, so a `live_`
+   token never touches sandbox; the server likewise picks `api.paddle.com` from a live key.
+   The conditionals are deliberate: removing them would break sandbox testing before cutover.)
+4. **Live webhook destination.** Live → Developers → Notifications → create destination
+   `https://accoraacademy.com/api/webhooks/paddle` subscribed to `subscription.created`,
+   `subscription.updated`, `transaction.completed`, `transaction.payment_failed`. Copy its
+   signing secret to the Worker secret `PADDLE_WEBHOOK_SECRET`. (No REST list/create endpoint
+   responded in sandbox — dashboard-managed.)
+5. **Default payment link.** Once the domain is approved, set it to
+   `https://accoraacademy.com/pricing` — via `PATCH /settings/checkout-url` (needs
+   `checkout_settings.write`; sandbox already points there) or, if that returns `forbidden`,
+   under Checkout → Checkout settings in the dashboard.
+6. **Worker secrets.** Cloudflare dashboard → Workers → `accora-academy` → Settings →
+   Variables and Secrets: replace `PADDLE_API_KEY`, `PADDLE_WEBHOOK_SECRET`,
+   `PADDLE_CLIENT_TOKEN` (variable) and all eight `PADDLE_PRICE_*` with the live values.
+   That swap **is** the cutover — do it only after steps 1–5, then test a real (smallest)
+   checkout immediately and watch provisioning. Rollback = restore the sandbox values.
+7. **Webhook IP allowlist (done in code).** `lib/paddle-webhook-ips.ts` fetches Paddle's
+   current sending CIDRs from `api.paddle.com/ips` and `sandbox-api.paddle.com/ips`
+   (`data.ipv4_cidrs`, /32s today), caches the resolved list for 1 h per isolate, and the
+   webhook route rejects non-Paddle `CF-Connecting-IP` sources with 403 ahead of the HMAC
+   signature check. Nothing is hard-coded; if both lists fail to load it fails open so real
+   events are never dropped by an /ips outage (the signature still gates).
+
+### Go-live audit (Part 2, Dec 2026)
+
+- **Terms** (`/terms`, 200) and **Privacy** (`/privacy`, 200): live and specific — but both
+  still said payments run on Stripe. **Fixed**: now Paddle (merchant of record), cancel via
+  Settings → Billing; both bumped to December 2026.
+- **Refund/Cancellation Policy**: did not exist (`/refund*` all 404). **Added** `/refund-policy`
+  (+ footer link), drafted from current behaviour (cancel-at-period-end, 7-day trial no-charge,
+  refunds via Paddle for duplicate/error charges or where law requires) — **review the wording
+  before submitting for verification**; it is a policy choice, not a technical fact.
+- **Product description**: homepage title/hero ("AI-powered CPA, CMA & ACCA exam prep") — clear.
+- **Contact**: `/contact` linked from the homepage header/footer (one click) — OK.
+- **Pricing**: `/pricing` shows $0/$39/$79/$129/$199 matching `lib/plan-config.ts` and the
+  catalog script; live prices are created with identical amounts by construction — verify the
+  script's printed mapping against the page at cutover.
+- **Domains**: `accoraacademy.com` and `www` both serve the real site (200). Approval status
+  itself is only visible in the Paddle dashboard (step 1 above).
+- **Residual sandbox gaps worth testing before cutover**: cancel-at-period-end → drop to Free,
+  plan switch, and failed-payment (past_due) paths have not been exercised end-to-end live;
+  the trial provisioning path has (sandbox Starter trial verified in DB + billing page).
 
 ## Prices
 

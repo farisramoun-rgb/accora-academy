@@ -19,6 +19,7 @@ const COMPANY_LINKS = [
 const LEGAL_LINKS = [
   { title: "Privacy Policy", href: "/privacy" },
   { title: "Terms of Service", href: "/terms" },
+  { title: "Refund Policy", href: "/refund-policy" },
 ];
 
 /** Real certification list from the database, not a hardcoded aspirational one — matches
