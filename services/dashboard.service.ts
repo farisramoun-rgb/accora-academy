@@ -5,6 +5,7 @@ import {
   computeAccessibleTopicIdsFromScopes,
   getUserEntitlement,
 } from "@/services/entitlement.service";
+import { getPublishedTopics } from "@/services/catalogue.service";
 import type { Achievement, UserStats } from "@/types/user";
 
 const DAY_LABELS = ["S", "M", "T", "W", "T", "F", "S"];
@@ -95,7 +96,8 @@ const DASHBOARD_CACHE_TTL_MS = 30_000;
  *  is just a JSON read. Progress writes invalidate `dashboard:<userId>` (see study.service.ts,
  *  the quick-check route, and the check-in route).
  *
- *  The entitlement and the published-topic scope list ride in the SAME batch as the rest, and
+ *  The entitlement and the published-topic scope list ride in the SAME batch as the rest (the
+ *  scope list itself is shared across users by services/catalogue.service.ts), and
  *  accessible-topic resolution happens in memory. The previous shape awaited
  *  `getAccessibleTopicIds` first (entitlement round-trip, then its own topics round-trip) before
  *  the batch even started — measured locally at ~170 ms per Neon query from Morocco against
@@ -127,14 +129,7 @@ async function computeDashboard(userId: string): Promise<DashboardPayload> {
     lastActivity,
   ] = await Promise.all([
     getUserEntitlement(userId),
-    prisma.topic.findMany({
-      where: { isPublished: true },
-      select: {
-        id: true,
-        order: true,
-        chapter: { select: { certificationId: true, bookId: true, order: true } },
-      },
-    }),
+    getPublishedTopics(),
     prisma.studyProgress.findMany({
       where: { userId },
       select: { topicId: true, status: true, timeSpent: true, lastStudied: true },

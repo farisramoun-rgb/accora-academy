@@ -15,6 +15,7 @@ import {
   computeAccessibleTopicIdsFromScopes,
   getUserEntitlement,
 } from "@/services/entitlement.service";
+import { getPublishedTopics } from "@/services/catalogue.service";
 
 /** Cached per user for 30 s, same rationale as /api/dashboard: progress writes invalidate the
  *  key (study.service.ts, the quick-check route, the check-in route, exam submit, entitlement
@@ -47,26 +48,8 @@ async function computeProgressPayload(userId: string) {
     getUserEntitlement(userId),
     // No richContent here: it's bulky JSON per topic and only the accessible subset needs it
     // (five topics for a Free preview user, not the whole catalogue). Fetched below by id.
-    prisma.topic.findMany({
-      where: { isPublished: true },
-      orderBy: { order: "asc" },
-      select: {
-        id: true,
-        slug: true,
-        title: true,
-        order: true,
-        chapterId: true,
-        chapter: {
-          select: {
-            slug: true,
-            title: true,
-            order: true,
-            certificationId: true,
-            bookId: true,
-          },
-        },
-      },
-    }),
+    // Shared across users (one colo-cache entry) instead of being fetched per cold request.
+    getPublishedTopics(),
     prisma.certification.findMany({ select: { id: true, name: true } }),
     prisma.studyProgress.findMany({
       where: { userId },
