@@ -53,9 +53,14 @@ if (exitCode === 0) {
   const headersPath = join(process.cwd(), ".open-next", "assets", "_headers");
   writeFileSync(
     headersPath,
-    "/_next/static/*\n  Cache-Control: public, max-age=31536000, immutable\n"
+    "/_next/static/*\n  Cache-Control: public, max-age=31536000, immutable\n" +
+      // Logos are fixed-path (not content-addressed), so no immutable/far-future caching: a short
+      // TTL only removes the per-navigation browser revalidation (they are already CF-Cache HITs
+      // at the edge under max-age=0) and bounds how long a changed logo can stay stale.
+      "/logo.png\n  Cache-Control: public, max-age=3600\n" +
+      "/logo-mark.png\n  Cache-Control: public, max-age=3600\n"
   );
-  console.log("[build-cloudflare] wrote immutable-cache _headers for /_next/static/*.");
+  console.log("[build-cloudflare] wrote immutable-cache _headers for /_next/static/* and 1h logo cache.");
 
   const cacheDir = join(process.cwd(), ".open-next", "cache");
   const assetsCacheDir = join(process.cwd(), ".open-next", "assets", "cdn-cgi", "_next_cache");
