@@ -108,8 +108,10 @@ Cutover is therefore an env/secret swap, not a code change:
    `https://accoraacademy.com/pricing` — via `PATCH /settings/checkout-url`
    (`{"default_url": "..."}`; needs `checkout_settings.write`) or, if that returns
    `forbidden`, under Checkout → Checkout settings in the dashboard. (Sandbox already
-   points there. Attempted against live on 2026-12-09, rejected with
-   `checkout_url_domain_not_approved` — live domain approval (step 1) is still pending.)
+   points there. Against live: first attempt on 2026-12-09 was rejected with
+   `checkout_url_domain_not_approved` (approval pending); after the owner approved the
+   domain the same day, the PATCH succeeded and a follow-up GET confirmed
+   `https://accoraacademy.com/pricing`.)
 6. **Worker secrets.** Cloudflare dashboard → Workers → `accora-academy` → Settings →
    Variables and Secrets: replace `PADDLE_API_KEY`, `PADDLE_WEBHOOK_SECRET`,
    `PADDLE_CLIENT_TOKEN` (variable) and all eight `PADDLE_PRICE_*` with the live values.
