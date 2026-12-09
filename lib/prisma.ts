@@ -21,13 +21,21 @@ async function acquireNeonSlot(): Promise<void> {
     activeNeonFetches++;
     return;
   }
+  // The woken waiter inherits the slot directly from `releaseNeonSlot` — it must NOT increment
+  // again. The previous shape woke the waiter and then incremented here, so another caller could
+  // take the freed slot in between: the counter drifted above the cap, bursts reached Neon, the
+  // pooler rejected them, and the request fell into the long compute-retry path.
   await new Promise<void>((resolve) => neonWaiters.push(resolve));
-  activeNeonFetches++;
 }
 
 function releaseNeonSlot(): void {
-  activeNeonFetches--;
-  neonWaiters.shift()?.();
+  const next = neonWaiters.shift();
+  if (next) {
+    // Transfer this slot to the next waiter; the count stays the same.
+    next();
+  } else {
+    activeNeonFetches--;
+  }
 }
 
 function isNeonUrl(input: RequestInfo | URL): boolean {
