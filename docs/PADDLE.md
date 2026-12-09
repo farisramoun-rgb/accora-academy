@@ -5,8 +5,8 @@ payouts). Stripe remains only for legacy admin tools and is no longer used at ch
 
 ## Sandbox vs Live (start in Sandbox)
 
-- **Sandbox** is Paddle's practice environment: separate test account, test API keys
-  (they start with `test_`), and fake test cards. No real money moves. Always build and test
+- **Sandbox** is Paddle's practice environment: separate test account, sandbox API keys
+  (they start with `pdl_sdbx_`) and fake test cards. No real money moves. Always build and test
   here first.
 - **Live** is real money. Same code, different keys — go live by swapping the env vars and
   re-running the catalog script with a live key (it creates separate live products/prices).
@@ -16,8 +16,9 @@ payouts). Stripe remains only for legacy admin tools and is no longer used at ch
 1. In the Paddle dashboard, switch to **Sandbox** (top of the page).
 2. **Developers → API keys**: create a secret API key. Put it in `.env.local` as
    `PADDLE_API_KEY` (never commit it; never paste it in chat).
-3. Copy the **client-side token** from the same page into `.env.local` as
-   `NEXT_PUBLIC_PADDLE_CLIENT_TOKEN`.
+3. Create a **client-side token** (Paddle → My account → Settings → Authentication →
+   Client-side tokens, or `POST /client-tokens`). Put it in `.env.local` as
+   `PADDLE_CLIENT_TOKEN`. It's public by design, so it can go in a plain Worker variable.
 4. **Developers → Notifications**: create a webhook endpoint with URL
    `https://accoraacademy.com/api/webhooks/paddle`, copy its signing secret into
    `.env.local` as `PADDLE_WEBHOOK_SECRET`.
@@ -30,11 +31,13 @@ payouts). Stripe remains only for legacy admin tools and is no longer used at ch
    ```
 
 6. Copy the printed `PADDLE_PRICE_*` lines into `.env.local`, plus:
-   - **Worker secrets** (runtime): Cloudflare dashboard → Workers → `accora-academy` →
-     Settings → Variables and Secrets — add `PADDLE_API_KEY`, `PADDLE_WEBHOOK_SECRET`, and all
-     `PADDLE_PRICE_*`. (GitHub secrets do **not** reach the deployed Worker.)
-   - **GitHub secret** `NEXT_PUBLIC_PADDLE_CLIENT_TOKEN` (baked into the client bundle at
-     build time; update it, then push/redeploy).
+   - **Worker secrets/variables** (runtime): Cloudflare dashboard → Workers → `accora-academy`
+     → Settings → Variables and Secrets — add `PADDLE_API_KEY`, `PADDLE_WEBHOOK_SECRET`,
+     `PADDLE_CLIENT_TOKEN`, and all `PADDLE_PRICE_*`. (GitHub secrets do **not** reach the
+     deployed Worker.)
+   - The client token is read at request time by `/api/paddle/config`, so a plain variable is
+     enough and changing it needs no redeploy. For sandbox, if it's unset the app falls back to
+     a built-in sandbox token; live **requires** a live `PADDLE_CLIENT_TOKEN`.
 7. Redeploy (push to `main` or run the workflow manually).
 
 ## Testing in Sandbox

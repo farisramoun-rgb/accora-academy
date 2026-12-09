@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
 import { PricingCards, type PlanCardData, type AuthState } from "@/components/landing/pricing-cards";
+import { ensurePaddle } from "@/lib/paddle-checkout";
 
 /**
  * Client wrapper around the (presentational) pricing cards. The plan data itself is fetched
@@ -13,6 +14,10 @@ import { PricingCards, type PlanCardData, type AuthState } from "@/components/la
  * Session state is fetched here from /api/subscription instead of during SSR so pages that
  * include the pricing section stay statically rendered; Cloudflare serves the prerendered
  * HTML straight from the assets binding.
+ *
+ * This page is also Paddle's default payment link, so a checkout link lands here as
+ * `?_ptxn=<transaction id>`. Initializing Paddle.js is all that's needed: it detects the
+ * parameter and opens the checkout overlay for that transaction automatically.
  */
 export function PricingCardsWithAuth({ plans }: { plans: PlanCardData[] }) {
   const [authState, setAuthState] = useState<AuthState>({
@@ -22,12 +27,19 @@ export function PricingCardsWithAuth({ plans }: { plans: PlanCardData[] }) {
 
   useEffect(() => {
     let cancelled = false;
-    // Paddle's hosted checkout returns here with ?_ptxn=<transaction id> (the account's
-    // default payment link is this page). The plan is provisioned by webhook, a few seconds
-    // behind the redirect — point the user at Billing rather than claiming instant success.
+
     if (new URLSearchParams(window.location.search).get("_ptxn")) {
-      toast.success("Thanks! Your new plan activates within a few seconds — check Settings → Billing.");
+      void ensurePaddle().then((readiness) => {
+        if (cancelled) return;
+        if (readiness === "no-token") {
+          toast.error("Checkout isn't configured yet. Please contact support.");
+        } else if (readiness === "failed") {
+          toast.error("Could not load the secure checkout. Please refresh and try again.");
+        }
+        // "ready": Paddle.js opens the checkout for the _ptxn transaction by itself.
+      });
     }
+
     fetch("/api/subscription")
       .then((res) => (res.ok ? res.json() : null))
       .then((data: { plan?: string } | null) => {

@@ -1,6 +1,7 @@
 import { prisma } from "@/lib/prisma";
 import { stripe } from "@/lib/stripe";
 import { logger } from "@/lib/logger";
+import { invalidateServerCache, withServerCache } from "@/lib/server-cache";
 import type { Plan, DiscountType, PaymentStatus } from "@prisma/client";
 
 // ---------- Pricing Plans ----------
@@ -9,11 +10,18 @@ export async function listPricingPlans() {
   return prisma.pricingPlan.findMany({ orderBy: { sortOrder: "asc" } });
 }
 
+/**
+ * Active plans change rarely but are read on every landing/billing render. Cache them briefly
+ * (and across isolates via the colo cache) so those pages don't pay a Neon round-trip; admin
+ * edits invalidate the key in `updatePricingPlan`.
+ */
 export async function listActivePricingPlans() {
-  return prisma.pricingPlan.findMany({
-    where: { isActive: true },
-    orderBy: { sortOrder: "asc" },
-  });
+  return withServerCache("pricing:active", 60_000, () =>
+    prisma.pricingPlan.findMany({
+      where: { isActive: true },
+      orderBy: { sortOrder: "asc" },
+    })
+  );
 }
 
 export async function updatePricingPlan(
@@ -29,7 +37,9 @@ export async function updatePricingPlan(
     sortOrder?: number;
   }
 ) {
-  return prisma.pricingPlan.update({ where: { id }, data });
+  const plan = await prisma.pricingPlan.update({ where: { id }, data });
+  invalidateServerCache("pricing:");
+  return plan;
 }
 
 // ---------- Discount Codes ----------

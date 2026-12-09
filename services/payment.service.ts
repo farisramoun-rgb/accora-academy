@@ -59,9 +59,22 @@ export function planForPaddlePriceId(priceId: string): PlanType | null {
 }
 
 export async function getSubscription(userId: string) {
+  // Billing only needs the current plan/period — selecting the narrow shape keeps the query
+  // (and cached payload) small; the old `include: { payments: true }` pulled every invoice row.
   return prisma.subscription.findFirst({
     where: { userId },
-    include: { payments: true },
+    select: {
+      id: true,
+      plan: true,
+      status: true,
+      currentPeriodStart: true,
+      currentPeriodEnd: true,
+      cancelAtPeriodEnd: true,
+      paddleCustomerId: true,
+      paddleSubscriptionId: true,
+      paddlePriceId: true,
+      discountCode: true,
+    },
   });
 }
 
@@ -155,6 +168,7 @@ export async function cancelPaddleSubscription(userId: string) {
     where: { id: subscription.id },
     data: { cancelAtPeriodEnd: true },
   });
+  invalidateServerCache(`subscription:${subscription.userId}`);
 
   return { canceledAtPeriodEnd: true };
 }
@@ -273,6 +287,7 @@ async function syncPaddleSubscription(data: PaddleSubscriptionData) {
   invalidateServerCache(`dashboard:${userId}`);
   invalidateServerCache(`progress:${userId}`);
   invalidateServerCache(`exams-summary:${userId}`);
+  invalidateServerCache(`subscription:${userId}`);
 }
 
 async function recordPaddleTransaction(data: PaddleTransactionData, status: "SUCCEEDED" | "FAILED") {

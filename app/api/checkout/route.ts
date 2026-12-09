@@ -4,6 +4,7 @@ import { prisma } from "@/lib/prisma";
 import { createPaddleCheckout, cancelPaddleSubscription } from "@/services/payment.service";
 import { validateDiscountCode } from "@/services/monetization.service";
 import { clearEntitlements } from "@/services/entitlement.service";
+import { invalidateServerCache } from "@/lib/server-cache";
 import { PLANS, type PlanType } from "@/lib/stripe";
 import { logger } from "@/lib/logger";
 
@@ -58,6 +59,7 @@ export async function POST(request: NextRequest) {
       });
     }
     if (planChanged) await clearEntitlements(session.user.id);
+    invalidateServerCache(`subscription:${session.user.id}`);
     return NextResponse.json({ downgraded: true, plan: "FREE" });
   }
 
