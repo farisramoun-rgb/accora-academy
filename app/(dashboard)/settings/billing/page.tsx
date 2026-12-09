@@ -14,6 +14,7 @@ export default async function SettingsBillingPage() {
     planKey: plan.planKey,
     name: plan.name,
     priceMonthly: plan.priceMonthly,
+    priceYearly: plan.priceYearly,
     features: Array.isArray(plan.features) ? (plan.features as string[]) : [],
     isPopular: plan.isPopular,
   }));

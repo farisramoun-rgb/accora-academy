@@ -22,7 +22,7 @@ const SECTIONS: Section[] = [
       "Study activity — topics opened, progress and scores, practice-question attempts, exam attempts, streaks, and time spent;",
       "AI conversations — the messages you send to the AI tutor and its responses, so your chats can resume and be reviewed for abuse;",
       "Security events — sign-in events (time, provider, IP address, browser user-agent) and administrative audit logs;",
-      "Payment data — handled by Paddle, our merchant of record. We never receive or store your full card number; Paddle shares only your subscription status and billing-period dates with us.",
+      "Payment data — handled by Paddle, our merchant of record. We never receive or store your full card number; Paddle shares only your subscription status, billing-period dates, and refund status with us.",
     ],
   },
   {

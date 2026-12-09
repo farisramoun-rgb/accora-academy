@@ -19,8 +19,18 @@ export interface BillingPlan {
   planKey: string;
   name: string;
   priceMonthly: number;
+  /** cents; yearly charge (kept equal to the Paddle yearly price — 10× monthly) */
+  priceYearly: number | null;
   features: string[];
   isPopular: boolean;
+}
+
+type BillingInterval = "monthly" | "yearly";
+
+function yearlyDiscountPercent(plan: BillingPlan): number | null {
+  if (!plan.priceYearly || plan.priceMonthly === 0) return null;
+  const discount = Math.round((1 - plan.priceYearly / (plan.priceMonthly * 12)) * 100);
+  return discount > 0 ? discount : null;
 }
 
 interface SubscriptionInfo {
@@ -54,6 +64,11 @@ export function BillingClient({ initialPlans }: { initialPlans: BillingPlan[] })
   const [pendingPlan, setPendingPlan] = useState<string | null>(null);
   const [cancelling, setCancelling] = useState(false);
   const [discountCode, setDiscountCode] = useState("");
+  const [interval, setInterval] = useState<BillingInterval>("monthly");
+
+  const yearlySupported = (plan: BillingPlan) =>
+    plan.planKey !== "FREE" && plan.priceYearly !== null && plan.priceYearly > 0;
+  const anyYearly = plans.some(yearlySupported);
 
   useEffect(() => {
     let cancelled = false;
@@ -106,13 +121,13 @@ export function BillingClient({ initialPlans }: { initialPlans: BillingPlan[] })
     }
   };
 
-  const handleSubscribe = async (plan: string) => {
+  const handleSubscribe = async (plan: string, billingInterval: BillingInterval) => {
     setPendingPlan(plan);
     try {
       const res = await fetch("/api/checkout", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ plan, discountCode: discountCode.trim() || undefined }),
+        body: JSON.stringify({ plan, interval: billingInterval, discountCode: discountCode.trim() || undefined }),
       });
       const data = await res.json();
 
@@ -252,6 +267,29 @@ export function BillingClient({ initialPlans }: { initialPlans: BillingPlan[] })
           </div>
         </div>
 
+        {anyYearly && (
+          <div className="flex justify-center" role="group" aria-label="Billing interval">
+            <div className="inline-flex rounded-full border bg-card p-1 shadow-sm">
+              {(["monthly", "yearly"] as BillingInterval[]).map((value) => (
+                <button
+                  key={value}
+                  type="button"
+                  aria-pressed={interval === value}
+                  onClick={() => setInterval(value)}
+                  className={cn(
+                    "inline-flex items-center rounded-full px-4 py-1.5 text-sm font-medium capitalize transition-colors",
+                    interval === value
+                      ? "bg-primary text-primary-foreground shadow-sm"
+                      : "text-muted-foreground hover:text-foreground"
+                  )}
+                >
+                  {value}
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
+
         <div
           className={cn(
             "grid gap-6 sm:grid-cols-2",
@@ -260,6 +298,8 @@ export function BillingClient({ initialPlans }: { initialPlans: BillingPlan[] })
         >
           {plans.map((plan) => {
             const isCurrent = subscriptionLoaded && currentPlan === plan.planKey;
+            const showYearly = interval === "yearly" && yearlySupported(plan);
+            const discount = yearlyDiscountPercent(plan);
             return (
               // Badge lives in this wrapper, not inside <Card>, because Card has overflow-hidden
               // (for its own rounded corners) which would clip a badge positioned to hang above it.
@@ -284,9 +324,22 @@ export function BillingClient({ initialPlans }: { initialPlans: BillingPlan[] })
                     <CardTitle>{plan.name}</CardTitle>
                     <CardDescription>
                       <span className="text-3xl font-bold text-foreground">
-                        ${(plan.priceMonthly / 100).toFixed(0)}
+                        {showYearly && plan.priceYearly
+                          ? `$${(plan.priceYearly / 100).toFixed(0)}`
+                          : `$${(plan.priceMonthly / 100).toFixed(0)}`}
                       </span>
-                      /month
+                      {showYearly ? "/year" : "/month"}
+                      {showYearly && plan.priceYearly ? (
+                        <span className="mt-1 block text-xs">
+                          ${Math.round(plan.priceYearly / 1200)}/month equivalent
+                          {discount ? ` · save ${discount}%` : ""}
+                        </span>
+                      ) : null}
+                      {plan.planKey !== "FREE" && (
+                        <span className="mt-1 block text-xs font-medium text-emerald-600 dark:text-emerald-400">
+                          7-day free trial
+                        </span>
+                      )}
                     </CardDescription>
                   </CardHeader>
                   <CardContent className="flex flex-1 flex-col space-y-4">
@@ -302,7 +355,9 @@ export function BillingClient({ initialPlans }: { initialPlans: BillingPlan[] })
                       className="mt-auto w-full"
                       variant={isCurrent || plan.isPopular ? "default" : "outline"}
                       disabled={isCurrent || pendingPlan !== null || !subscriptionLoaded}
-                      onClick={() => handleSubscribe(plan.planKey)}
+                      onClick={() =>
+                        handleSubscribe(plan.planKey, showYearly ? "yearly" : "monthly")
+                      }
                     >
                       {isCurrent
                         ? "Current Plan"
@@ -338,6 +393,18 @@ export function BillingClient({ initialPlans }: { initialPlans: BillingPlan[] })
             <p className="mt-0.5 text-muted-foreground">
               Yes — use the Cancel subscription button above. You keep full access until the end of the
               current billing period, then drop to the free tier.
+            </p>
+          </div>
+          <Separator />
+          <div>
+            <p className="font-medium">Can I get a refund?</p>
+            <p className="mt-0.5 text-muted-foreground">
+              Yes — contact us within 14 days of any charge (including your first charge after the
+              7-day free trial) and we&apos;ll refund it through Paddle. See our{" "}
+              <a className="underline underline-offset-2" href="/refund-policy">
+                Refund &amp; Cancellation Policy
+              </a>
+              .
             </p>
           </div>
           <Separator />

@@ -20,8 +20,8 @@ export interface PlanCardData {
   priceYearly: number | null;
   features: string[];
   isPopular: boolean;
-  /** true when a real Stripe yearly price ID is configured for this plan */
-  stripeYearly: boolean;
+  /** true when the DB has a yearly price for this plan (kept equal to the Paddle yearly charge) */
+  yearlySupported: boolean;
 }
 
 export interface AuthState {
@@ -57,7 +57,7 @@ function dedupeFeatures(features: string[], highlights: string[]): string[] {
 
 /**
  * Landing pricing cards with an honest monthly/yearly toggle: the toggle only renders when at
- * least one plan has BOTH a yearly price in the DB and a configured Stripe yearly price ID, so
+ * least one plan has a yearly price in the DB (kept equal to the Paddle yearly charge), so
  * the page can never advertise a billing interval the checkout can't actually charge.
  * CTAs adapt to session state: anonymous → /register; signed-in → /settings/billing checkout;
  * the visitor's current plan is marked and disabled.
@@ -71,7 +71,7 @@ export function PricingCards({
 }) {
   const [interval, setInterval] = useState<Interval>("monthly");
 
-  const yearlySupported = (plan: PlanCardData) => plan.priceYearly !== null && plan.stripeYearly;
+  const yearlySupported = (plan: PlanCardData) => plan.priceYearly !== null && plan.yearlySupported;
   const anyYearly = plans.some(yearlySupported);
   const maxDiscount = Math.max(
     0,
@@ -179,6 +179,11 @@ export function PricingCards({
                     <span className="text-4xl font-bold tabular-nums">{priceDisplay}</span>
                     <span className="text-muted-foreground">{priceSuffix}</span>
                     {priceSub && <p className="mt-1 text-xs text-muted-foreground">{priceSub}</p>}
+                    {!isFree && (
+                      <p className="mt-1 text-xs font-medium text-emerald-600 dark:text-emerald-400">
+                        7-day free trial
+                      </p>
+                    )}
                   </div>
                 </CardHeader>
                 <CardContent className="flex-1 space-y-4">

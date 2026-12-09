@@ -23,25 +23,25 @@ const SECTIONS: Section[] = [
   {
     title: "2. Free Trials",
     paragraphs: [
-      "Paid plans may begin with a free trial (7 days where offered at checkout). No payment is taken during the trial. If you cancel before the trial ends, you will not be charged and access continues until the end of the trial. If you do not cancel, the subscription converts to a paid plan and the first charge is taken by Paddle at the end of the trial.",
+      "Paid plans begin with a 7-day free trial where offered at checkout. No payment is taken during the trial. If you cancel before the trial ends, you will not be charged and access continues until the end of the trial. If you do not cancel, the subscription converts to a paid plan (monthly or yearly, as chosen at checkout) and the first charge is taken by Paddle at the end of the trial — that first charge also starts the 14-day refund window in section 3.",
     ],
   },
   {
-    title: "3. Refunds",
+    title: "3. Refunds — 14-Day Window",
     paragraphs: [
-      "Payments are processed by Paddle, our merchant of record. Because cancelled subscriptions keep full access until the end of the period already paid for, subscription fees for a billing period that has already started are generally not refundable.",
-      "Exceptions where we will refund through Paddle:",
+      "You may request a full refund of a subscription charge within 14 days of that charge. This applies to your first paid charge (including the first charge after a free trial) and to each renewal charge, monthly or yearly. To request a refund, contact us via the Contact page within the 14-day window, using the email address on your account. Cancelling alone does not request a refund — please mention the refund in your message.",
+      "After the 14-day window, charges are generally not refundable, because cancelling keeps your full access until the end of the period you paid for. We will still refund a charge outside the window where:",
     ],
     list: [
-      "A duplicate or incorrect charge (for example, being charged after a cancellation that took effect before the charge);",
-      "A charge made in error, including a first charge after a trial that you cancelled before it ended;",
-      "Cases where a refund is required by applicable law.",
+      "The charge was a duplicate or otherwise incorrect (for example, you were charged after a cancellation that took effect before the charge, or charged for a trial you cancelled in time);",
+      "The charge was made in error;",
+      "A refund is required by applicable law.",
     ],
   },
   {
-    title: "4. How to Request a Refund",
+    title: "4. How Refunds Are Processed",
     paragraphs: [
-      "Contact us via the Contact page with the email address on your account and the transaction details (date and amount). Approved refunds are issued by Paddle to your original payment method; how quickly they appear depends on your payment provider. If a charge is refunded or reversed in full, your plan returns to Free.",
+      "Payments are processed by Paddle, our merchant of record, and approved refunds are issued by Paddle to your original payment method; how quickly they appear depends on your payment provider. When a charge is refunded in full, your paid access ends and your plan returns to Free. Refunds of individual charges do not affect charges outside the refunded transaction.",
     ],
   },
   {

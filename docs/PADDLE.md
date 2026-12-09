@@ -125,14 +125,16 @@ Cutover is therefore an env/secret swap, not a code change:
   still said payments run on Stripe. **Fixed**: now Paddle (merchant of record), cancel via
   Settings → Billing; both bumped to December 2026.
 - **Refund/Cancellation Policy**: did not exist (`/refund*` all 404). **Added** `/refund-policy`
-  (+ footer link), drafted from current behaviour (cancel-at-period-end, 7-day trial no-charge,
-  refunds via Paddle for duplicate/error charges or where law requires) — **review the wording
-  before submitting for verification**; it is a policy choice, not a technical fact.
+  (+ footer link) with a **14-day refund window** (full refund of a charge requested within
+  14 days of that charge, via Paddle; duplicate/error charges refunded regardless) alongside
+  the existing cancel-at-period-end behaviour — wording set by the owner, Dec 2026.
 - **Product description**: homepage title/hero ("AI-powered CPA, CMA & ACCA exam prep") — clear.
 - **Contact**: `/contact` linked from the homepage header/footer (one click) — OK.
 - **Pricing**: `/pricing` shows $0/$39/$79/$129/$199 matching `lib/plan-config.ts` and the
   catalog script; live prices are created with identical amounts by construction — verify the
-  script's printed mapping against the page at cutover.
+  script's printed mapping against the page at cutover. Yearly billing (10× monthly, save 17%)
+  is offered on both `/pricing` and `/settings/billing`; DB yearly prices were aligned to the
+  Paddle yearly charges ($390/$790/$1,290/$1,990) in Dec 2026 so displayed price = charged price.
 - **Domains**: `accoraacademy.com` and `www` both serve the real site (200). Approval status
   itself is only visible in the Paddle dashboard (step 1 above).
 - **Residual sandbox gaps worth testing before cutover**: cancel-at-period-end → drop to Free,

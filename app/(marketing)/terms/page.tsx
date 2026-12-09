@@ -29,8 +29,8 @@ const SECTIONS: Section[] = [
   {
     title: "3. Subscriptions & Billing",
     paragraphs: [
-      "Paid plans are billed through Paddle on a recurring basis (monthly or yearly, as chosen at checkout) and renew automatically until canceled. Where a plan change is prorated, Paddle's proration rules apply.",
-      "You may cancel at any time from Settings → Billing using the Cancel subscription button. Cancellation takes effect at the end of the current billing period, and you keep full access until then. See our Refund & Cancellation Policy for how refunds are handled. Discount codes, where offered, apply as shown at checkout.",
+      "Paid plans are billed through Paddle on a recurring basis (monthly or yearly, as chosen at checkout) and renew automatically until canceled. Paid plans start with a 7-day free trial where offered at checkout: no charge is taken during the trial, and you can cancel before it ends to avoid the first charge. Where a plan change is prorated, Paddle's proration rules apply.",
+      "You may cancel at any time from Settings → Billing using the Cancel subscription button. Cancellation takes effect at the end of the current billing period, and you keep full access until then. Charges are refundable under our Refund & Cancellation Policy — in particular, a charge may be refunded if you contact us within 14 days of that charge. Discount codes, where offered, apply as shown at checkout.",
       "Prices may change with reasonable notice; your price for the current billing period will not change mid-cycle.",
     ],
   },
