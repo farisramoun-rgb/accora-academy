@@ -78,6 +78,19 @@ export async function getSubscription(userId: string) {
   });
 }
 
+async function createPaddleCustomer(userId: string): Promise<string> {
+  const user = await prisma.user.findUnique({ where: { id: userId } });
+  const customer = await paddleFetch<{ id: string }>("/customers", {
+    method: "POST",
+    body: JSON.stringify({
+      email: user?.email || undefined,
+      name: user?.name || undefined,
+      custom_data: { userId },
+    }),
+  });
+  return customer.id;
+}
+
 async function ensurePaddleCustomer(userId: string): Promise<{ subscriptionId: string; customerId: string }> {
   let subscription = await prisma.subscription.findFirst({ where: { userId } });
   if (!subscription) {
@@ -89,21 +102,57 @@ async function ensurePaddleCustomer(userId: string): Promise<{ subscriptionId: s
   }
 
   if (!subscription.paddleCustomerId) {
-    const user = await prisma.user.findUnique({ where: { id: userId } });
-    const customer = await paddleFetch<{ id: string }>("/customers", {
-      method: "POST",
-      body: JSON.stringify({
-        email: user?.email || undefined,
-        name: user?.name || undefined,
-        custom_data: { userId },
-      }),
-    });
-
+    const customerId = await createPaddleCustomer(userId);
     await prisma.subscription.update({
       where: { id: subscription.id },
-      data: { paddleCustomerId: customer.id },
+      data: { paddleCustomerId: customerId },
     });
-    subscription.paddleCustomerId = customer.id;
+    subscription.paddleCustomerId = customerId;
+  } else {
+    // Customer IDs are scoped to their Paddle environment: an ID minted in sandbox does not
+    // exist in live (and vice versa). After the sandbox→live secret swap, checkout would fail
+    // with a phantom customer. Validate against the CURRENT account; on a 404, recreate the
+    // customer here and reset the stale cross-environment subscription fields to FREE (the
+    // webhook re-provisions them when a real subscription is created in this environment).
+    // Non-404 failures (network/transient) keep the stored ID and let transaction creation
+    // surface the real error.
+    let staleCustomer = false;
+    try {
+      await paddleFetch(`/customers/${subscription.paddleCustomerId}`, { method: "GET" });
+    } catch (error) {
+      if (error instanceof Error && error.message.includes("(404)")) {
+        staleCustomer = true;
+      } else {
+        logger.warn("Paddle customer validation failed (keeping stored ID)", {
+          userId,
+          error: error instanceof Error ? error.message : String(error),
+        });
+      }
+    }
+    if (staleCustomer) {
+      const customerId = await createPaddleCustomer(userId);
+      const hadPaidPlan = subscription.plan !== "FREE";
+      await prisma.subscription.update({
+        where: { id: subscription.id },
+        data: {
+          paddleCustomerId: customerId,
+          paddleSubscriptionId: null,
+          paddlePriceId: null,
+          plan: "FREE",
+          status: "ACTIVE",
+          currentPeriodStart: null,
+          currentPeriodEnd: null,
+          cancelAtPeriodEnd: false,
+        },
+      });
+      subscription.paddleCustomerId = customerId;
+      subscription.plan = "FREE";
+      if (hadPaidPlan) await clearEntitlements(userId);
+      invalidateServerCache(`subscription:${userId}`);
+      logger.warn("Recreated Paddle customer after cross-environment 404; stale subscription cleared", {
+        userId,
+      });
+    }
   }
 
   return { subscriptionId: subscription.id, customerId: subscription.paddleCustomerId };
