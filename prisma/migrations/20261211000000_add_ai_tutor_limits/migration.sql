@@ -29,7 +29,13 @@ CREATE INDEX IF NOT EXISTS "AiUsage_status_createdAt_idx" ON "AiUsage"("status",
 DO $$
 BEGIN
   IF NOT EXISTS (
-    SELECT 1 FROM pg_constraint WHERE conname = 'AiUsage_userId_fkey'
+    SELECT 1
+    FROM pg_constraint c
+    JOIN pg_class t ON t.oid = c.conrelid
+    JOIN pg_namespace n ON n.oid = t.relnamespace
+    WHERE c.conname = 'AiUsage_userId_fkey'
+      AND t.relname = 'AiUsage'
+      AND n.nspname = current_schema()
   ) THEN
     ALTER TABLE "AiUsage"
       ADD CONSTRAINT "AiUsage_userId_fkey"

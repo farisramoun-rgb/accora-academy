@@ -39,7 +39,12 @@ describe("AI daily usage reservation", () => {
 
   afterAll(async () => {
     const user = await prisma.user.findUnique({ where: { email: EMAIL }, select: { id: true } });
-    if (user) await prisma.user.delete({ where: { id: user.id } });
+    if (user) {
+      // Delete explicitly as well as relying on the FK cascade: the local test env currently
+      // resolves to the public schema, so leaving rows behind would consume real daily budget.
+      await prisma.aiUsage.deleteMany({ where: { userId: user.id } });
+      await prisma.user.delete({ where: { id: user.id } });
+    }
     await prisma.$disconnect();
   });
 

@@ -34,7 +34,15 @@ async function main() {
   `CREATE INDEX IF NOT EXISTS "AiUsage_status_createdAt_idx" ON "AiUsage"("status", "createdAt")`,
   `DO $$
   BEGIN
-    IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'AiUsage_userId_fkey') THEN
+    IF NOT EXISTS (
+      SELECT 1
+      FROM pg_constraint c
+      JOIN pg_class t ON t.oid = c.conrelid
+      JOIN pg_namespace n ON n.oid = t.relnamespace
+      WHERE c.conname = 'AiUsage_userId_fkey'
+        AND t.relname = 'AiUsage'
+        AND n.nspname = current_schema()
+    ) THEN
       ALTER TABLE "AiUsage" ADD CONSTRAINT "AiUsage_userId_fkey"
         FOREIGN KEY ("userId") REFERENCES "User"("id") ON DELETE CASCADE ON UPDATE CASCADE;
     END IF;

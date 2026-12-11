@@ -65,7 +65,15 @@ pnpm exec prisma generate
 ```
 
 The Cloudflare deploy workflow does **not** run migrations; apply them before deploying code
-that reads the new tables.
+that reads the new tables. If the tables already exist (for example after a manual apply), the
+migration is still safe to record with `prisma migrate deploy` because every statement is
+idempotent and the foreign-key guard is scoped to the current schema.
+
+Check any environment without writing to it:
+
+```bash
+pnpm exec tsx scripts/check-ai-tables.ts .env.production
+```
 
 ## Environment
 
@@ -138,7 +146,16 @@ pnpm run build:cf
 
 Unit tests (`lib/ai/experiential-labs.test.ts`) mock `fetch` and cover success, invalid key,
 model-not-allowed, rate limit, daily quota (no retry), timeout retry, 5xx, and malformed/empty
-responses. Manual checks: daily quota → friendly message and no paid call; concurrency → busy;
+responses. Database tests (`lib/ai/usage-limits.test.ts`) cover the student caps, token release
+on failure and concurrent reservation safety.
+
+> **Test isolation caveat:** the Neon driver adapter used by `lib/prisma.ts` ignores the
+> `?schema=landing_test` parameter in `.env.test`; `current_schema()` is still `public`. The
+> database tests therefore create and delete isolated rows in whatever database `.env.test`
+> points at. Point `.env.test` at a disposable Neon branch/database before running them against
+> real data, and use `scripts/check-ai-tables.ts` to confirm no rows are left behind.
+
+Manual checks: daily quota → friendly message and no paid call; concurrency → busy;
 unauthorized request → 401; oversized input → 400; tampered `model` in the body is ignored
 (selected server-side only).
 
