@@ -90,7 +90,8 @@ export function aiErrorResponse(error: unknown): NextResponse<ErrorPayload> {
         );
       case "auth":
       case "model_not_allowed":
-        logger.error("AI provider authentication/model error", error);
+      case "disabled":
+        logger.error("AI provider authentication/model/account error", error);
         return NextResponse.json(
           { error: aiErrorMessage(error.code), code: error.code, retryable: false },
           { status: 503, headers: noStore },

@@ -126,6 +126,11 @@ function classifyHttpError(
   if (status === 401) {
     return new AiProviderError("auth", detail, { status });
   }
+  if (status === 402) {
+    // The account is not unlocked for chat yet (Free plan still requires a payment-method
+    // verification hold). Never retry and never treat this as a quota/top-up invitation.
+    return new AiProviderError("disabled", detail, { status });
+  }
   if (status === 403) {
     const modelIssue = /model/i.test(code) || /model/i.test(detail) || code === "model_not_granted";
     return new AiProviderError(modelIssue ? "model_not_allowed" : "auth", detail, { status });

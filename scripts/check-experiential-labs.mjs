@@ -94,6 +94,14 @@ const completion = await request("/chat/completions", {
 
 if (!completion.response.ok) {
   console.error(`Chat failed: HTTP ${completion.response.status}`);
+  if (completion.response.status === 402) {
+    console.error(
+      "The account is not verified for chat. Experiential Labs requires a payment method on file " +
+        "(a temporary $1 hold that is released, not charged) before chat completions work, even on " +
+        "free models. Add it in the provider dashboard; this app never adds billing details or " +
+        "upgrades the plan.",
+    );
+  }
   console.error(JSON.stringify(completion.body, null, 2).slice(0, 1_000));
   process.exit(1);
 }

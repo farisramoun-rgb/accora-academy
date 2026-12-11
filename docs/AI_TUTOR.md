@@ -19,6 +19,12 @@ by the same application-side guards. The UI is the existing Accora Tutor; nothin
 The application never calls a model outside the free allowlist, never upgrades the account,
 never enables top-ups, and never falls back to a paid model.
 
+**Account verification:** before chat completions are enabled, Experiential Labs may require a
+payment method on file (a temporary $1 hold that is released, not charged). Until the owner
+completes that step, `/chat/completions` returns 402 `card_required`; the tutor treats it as
+`disabled`, answers with the friendly unavailable message and does not retry. Adding billing
+details is an owner action — the application never does it and never changes the plan.
+
 ## Architecture
 
 | File | Responsibility |
@@ -105,8 +111,10 @@ bundle and is read only inside `lib/ai/experiential-labs.ts`.
   apply on top.
 - **Concurrency** → 429 `busy` with retry guidance after the queue wait.
 - **Provider errors** → 429 `rate_limit`, 504 `timeout`, 502 `invalid_response`,
-  503 `auth`/`model_not_allowed`/`unavailable`/`network`, 400 `bad_request`. Raw provider text is
-  logged for admins but never returned to students.
+  503 `auth`/`model_not_allowed`/`disabled`/`unavailable`/`network`, 400 `bad_request`.
+  A 402 `card_required` (account not verified for chat) is treated as `disabled`: never retried,
+  never an invitation to top up or upgrade. Raw provider text is logged for admins but never
+  returned to students.
 - **Retries**: transport failures back off 400 ms → 800 ms (max 3 attempts, bounded by the
   request deadline). Daily-quota, auth, model, malformed-response and bad-request failures are
   never retried.

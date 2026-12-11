@@ -98,6 +98,19 @@ describe("Experiential Labs provider", () => {
     expect(fetchMock).toHaveBeenCalledTimes(1);
   });
 
+  test("classifies an account pending payment verification as disabled and does not retry", async () => {
+    const fetchMock = vi.fn().mockResolvedValue(
+      jsonResponse(
+        { error: { code: "card_required", message: "verify with a payment method" } },
+        402,
+      ),
+    );
+    vi.stubGlobal("fetch", fetchMock);
+
+    await expectProviderError(experientialLabs.chat(chatRequest()), "disabled");
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+  });
+
   test("classifies the daily free limit as quota exhaustion and never retries", async () => {
     const fetchMock = vi.fn().mockResolvedValue(
       jsonResponse({ error: { code: "free_limit_reached", message: "daily limit" } }, 429),
