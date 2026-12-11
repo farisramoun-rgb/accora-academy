@@ -5,6 +5,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Plus, Trash2 } from "lucide-react";
+import { ContentBlocksEditor } from "@/components/admin/block-editor";
 import type { WorkedExample, WorkedExampleStep } from "@/types/topic-content";
 
 interface WorkedExampleEditorProps {
@@ -73,16 +74,23 @@ export function WorkedExampleEditor({ value, onChange }: WorkedExampleEditorProp
               </Button>
             </div>
             <Textarea
-              placeholder="What to do in this step..."
+              placeholder="Step title (or the full step text when there are no blocks)..."
               value={step.text}
               onChange={(e) => updateStep(i, { text: e.target.value })}
               rows={2}
             />
             <Input
-              placeholder="We do this because... (optional)"
+              placeholder="Reasoning (optional)"
               value={step.reasoning ?? ""}
               onChange={(e) => updateStep(i, { reasoning: e.target.value })}
             />
+            <div className="space-y-1.5">
+              <Label>Step blocks (lists / tables)</Label>
+              <ContentBlocksEditor
+                blocks={step.blocks ?? []}
+                onChange={(blocks) => updateStep(i, { blocks })}
+              />
+            </div>
           </div>
         ))}
         <Button type="button" variant="outline" size="sm" onClick={addStep}>

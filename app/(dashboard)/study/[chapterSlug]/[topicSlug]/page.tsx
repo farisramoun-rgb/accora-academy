@@ -20,6 +20,7 @@ import { ExamStrategySection } from "@/components/study/exam-strategy-section";
 import { MostStudentsFailSection } from "@/components/study/most-students-fail-section";
 import { ScenarioApplicationSection } from "@/components/study/scenario-application-section";
 import { TbsPracticeSection } from "@/components/study/tbs-practice-section";
+import { FinalSummarySection } from "@/components/study/final-summary-section";
 import { RichText } from "@/components/study/content-blocks";
 import { QuickCheckDialog } from "@/components/study/quick-check-dialog";
 import { Notes } from "@/components/study/notes";
@@ -306,6 +307,7 @@ export default function TopicPage() {
   const hasQuickCheck = !!rich?.quickCheck && rich.quickCheck.length > 0;
   const hasScenarioApplication = !!rich?.scenarioApplication?.scenario || (rich?.scenarioApplication?.blocks?.length ?? 0) > 0;
   const hasTbsPractice = !!rich?.tbsPractice?.prompt;
+  const hasFinalSummary = (rich?.finalSummary?.blocks?.length ?? 0) > 0;
   let sectionCounter = 0;
   const sectionNumber = (has: boolean) => (has ? ++sectionCounter : undefined);
   const conceptNumber = sectionNumber(hasConceptSection);
@@ -317,6 +319,7 @@ export default function TopicPage() {
   const quickCheckNumber = sectionNumber(hasQuickCheck);
   const scenarioNumber = sectionNumber(hasScenarioApplication);
   const tbsNumber = sectionNumber(hasTbsPractice);
+  const finalSummaryNumber = sectionNumber(hasFinalSummary);
 
   // The stored intro text starts with a bare "Concept Explanation" heading line; the page
   // already has its own title hierarchy, so drop that duplicated line before rendering.
@@ -515,6 +518,10 @@ export default function TopicPage() {
 
         {hasTbsPractice && rich?.tbsPractice && (
           <TbsPracticeSection tbs={rich.tbsPractice} number={tbsNumber} />
+        )}
+
+        {hasFinalSummary && rich?.finalSummary && (
+          <FinalSummarySection summary={rich.finalSummary} number={finalSummaryNumber} />
         )}
 
         <ResourceList attachments={topic.attachments} />

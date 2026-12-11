@@ -11,9 +11,24 @@ import {
   CollapsibleTrigger,
 } from "@/components/ui/collapsible";
 import { MarkdownEditor } from "@/components/admin/markdown-editor";
-import { ChevronDown, Plus, Trash2, Languages } from "lucide-react";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import { ChevronDown, ChevronUp, Plus, Trash2, Languages } from "lucide-react";
 import { cn } from "@/lib/utils";
-import type { ConceptSection } from "@/types/topic-content";
+import type { ConceptPart, ConceptSection } from "@/types/topic-content";
+
+const PART_KIND_OPTIONS: Array<{ value: string; label: string }> = [
+  { value: "definition", label: "Definition" },
+  { value: "body", label: "Body" },
+  { value: "example", label: "Example" },
+  { value: "examInsight", label: "Exam Insight" },
+  { value: "analogy", label: "Analogy" },
+];
 
 interface ConceptSectionsEditorProps {
   sections: ConceptSection[];
@@ -82,6 +97,98 @@ export function ConceptSectionsEditor({ sections, onChange }: ConceptSectionsEdi
                     onChange={(e) => updateSection(section.id, { title: e.target.value })}
                     placeholder="Only needed if this topic covers more than one concept"
                   />
+                </div>
+                <div className="space-y-2 rounded-lg border border-dashed p-3">
+                  <Label>Document Parts (in order)</Label>
+                  <p className="text-xs text-muted-foreground">
+                    The ordered Definition / Body / Example / Exam Insight parts of this section, as in the document.
+                    When parts are present they are what students see; the legacy fields below are ignored.
+                  </p>
+                  {(section.parts ?? []).map((part, pi) => (
+                    <div key={part.id} className="space-y-1.5 rounded-md border p-2.5">
+                      <div className="flex items-center gap-2">
+                        <Select
+                          value={part.kind}
+                          onValueChange={(v) =>
+                            updateSection(section.id, {
+                              parts: (section.parts ?? []).map((p, j) => (j === pi ? { ...p, kind: v ?? p.kind } : p)),
+                            })
+                          }
+                        >
+                          <SelectTrigger className="w-36">
+                            <SelectValue />
+                          </SelectTrigger>
+                          <SelectContent>
+                            {PART_KIND_OPTIONS.map((o) => (
+                              <SelectItem key={o.value} value={o.value}>
+                                {o.label}
+                              </SelectItem>
+                            ))}
+                          </SelectContent>
+                        </Select>
+                        <span className="ml-auto flex items-center gap-1">
+                          <Button
+                            type="button"
+                            size="icon-sm"
+                            variant="ghost"
+                            disabled={pi === 0}
+                            onClick={() => {
+                              const parts = [...(section.parts ?? [])];
+                              [parts[pi - 1], parts[pi]] = [parts[pi], parts[pi - 1]];
+                              updateSection(section.id, { parts });
+                            }}
+                          >
+                            <ChevronUp className="h-4 w-4" />
+                          </Button>
+                          <Button
+                            type="button"
+                            size="icon-sm"
+                            variant="ghost"
+                            disabled={pi === (section.parts?.length ?? 0) - 1}
+                            onClick={() => {
+                              const parts = [...(section.parts ?? [])];
+                              [parts[pi + 1], parts[pi]] = [parts[pi], parts[pi + 1]];
+                              updateSection(section.id, { parts });
+                            }}
+                          >
+                            <ChevronDown className="h-4 w-4" />
+                          </Button>
+                          <Button
+                            type="button"
+                            size="icon-sm"
+                            variant="ghost"
+                            onClick={() =>
+                              updateSection(section.id, { parts: (section.parts ?? []).filter((_, j) => j !== pi) })
+                            }
+                          >
+                            <Trash2 className="h-4 w-4 text-destructive" />
+                          </Button>
+                        </span>
+                      </div>
+                      <Textarea
+                        rows={3}
+                        value={part.text}
+                        onChange={(e) =>
+                          updateSection(section.id, {
+                            parts: (section.parts ?? []).map((p, j) => (j === pi ? { ...p, text: e.target.value } : p)),
+                          })
+                        }
+                        placeholder="Part text — blank lines separate paragraphs."
+                      />
+                    </div>
+                  ))}
+                  <Button
+                    type="button"
+                    variant="outline"
+                    size="sm"
+                    onClick={() => {
+                      const part: ConceptPart = { id: `part-${Date.now()}`, kind: "body", text: "" };
+                      updateSection(section.id, { parts: [...(section.parts ?? []), part] });
+                    }}
+                  >
+                    <Plus className="h-4 w-4" />
+                    Add Part
+                  </Button>
                 </div>
                 <div className="space-y-1.5">
                   <Label>Definition</Label>
