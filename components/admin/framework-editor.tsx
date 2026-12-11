@@ -15,13 +15,13 @@ interface FrameworkEditorProps {
 export function FrameworkEditor({ value, onChange }: FrameworkEditorProps) {
   function addStep() {
     const step: FrameworkStep = { id: `fstep-${Date.now()}`, text: "" };
-    onChange({ ...value, steps: [...value.steps, step] });
+    onChange({ ...value, steps: [...(value.steps ?? []), step] });
   }
   function updateStep(index: number, text: string) {
-    onChange({ ...value, steps: value.steps.map((s, i) => (i === index ? { ...s, text } : s)) });
+    onChange({ ...value, steps: (value.steps ?? []).map((s, i) => (i === index ? { ...s, text } : s)) });
   }
   function removeStep(index: number) {
-    onChange({ ...value, steps: value.steps.filter((_, i) => i !== index) });
+    onChange({ ...value, steps: (value.steps ?? []).filter((_, i) => i !== index) });
   }
 
   return (
@@ -47,7 +47,7 @@ export function FrameworkEditor({ value, onChange }: FrameworkEditorProps) {
 
       <div className="space-y-1.5">
         <Label>Step-by-step framework</Label>
-        {value.steps.map((step, i) => (
+        {(value.steps ?? []).map((step, i) => (
           <div key={step.id} className="flex items-center gap-2">
             <span className="w-5 shrink-0 text-center text-xs text-muted-foreground">{i + 1}</span>
             <Input placeholder="A step in the process..." value={step.text} onChange={(e) => updateStep(i, e.target.value)} />

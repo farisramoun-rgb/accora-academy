@@ -1,10 +1,12 @@
 import { Sparkles } from "lucide-react";
 import { SectionHeader } from "@/components/study/section-header";
+import { ContentBlocks, RichText } from "@/components/study/content-blocks";
 import type { Framework } from "@/types/topic-content";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 
 export function FrameworkSection({ framework, number }: { framework: Framework; number?: number }) {
+  const blocks = framework.blocks ?? [];
   return (
     <div>
       <SectionHeader
@@ -25,23 +27,29 @@ export function FrameworkSection({ framework, number }: { framework: Framework; 
           </div>
         )}
 
-        {framework.steps.length > 0 && (
-          <ol className="space-y-2">
-            {framework.steps.map((step, i) => (
-              <li key={step.id} className="flex gap-3">
-                <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-amber-100 text-xs font-semibold text-amber-700 dark:bg-amber-950/50 dark:text-amber-400">
-                  {i + 1}
-                </span>
-                <p className="text-sm">{step.text}</p>
-              </li>
-            ))}
-          </ol>
-        )}
+        {blocks.length > 0 ? (
+          <ContentBlocks blocks={blocks} />
+        ) : (
+          <>
+            {(framework.steps?.length ?? 0) > 0 && (
+              <ol className="space-y-2">
+                {framework.steps!.map((step, i) => (
+                  <li key={step.id} className="flex gap-3">
+                    <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-amber-100 text-xs font-semibold text-amber-700 dark:bg-amber-950/50 dark:text-amber-400">
+                      {i + 1}
+                    </span>
+                    <div className="min-w-0"><RichText text={step.text} /></div>
+                  </li>
+                ))}
+              </ol>
+            )}
 
-        {framework.notes && (
-          <div className="prose prose-sm dark:prose-invert max-w-none">
-            <ReactMarkdown remarkPlugins={[remarkGfm]}>{framework.notes}</ReactMarkdown>
-          </div>
+            {framework.notes && (
+              <div className="prose prose-sm dark:prose-invert max-w-none">
+                <ReactMarkdown remarkPlugins={[remarkGfm]}>{framework.notes}</ReactMarkdown>
+              </div>
+            )}
+          </>
         )}
       </div>
     </div>
