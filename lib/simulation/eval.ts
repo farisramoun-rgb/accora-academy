@@ -32,7 +32,7 @@ function fail(message: string): never {
 }
 
 function tokenize(input: string): string[] {
-  const tokenPattern = /\s*(?:(\d+(?:\.\d+)?)|([a-zA-Z_][a-zA-Z0-9_]*)|([-+*/%^(),]))/y;
+  const tokenPattern = /\s*(?:(\d+(?:\.\d+)?)|([a-zA-Z_][a-zA-Z0-9_]*)|(\*\*|[-+*/%^(),]))/y;
   const tokens: string[] = [];
   let index = 0;
   while (index < input.length) {
@@ -92,7 +92,7 @@ export function compileFormula(formula: string): (scope: Scope) => number {
 
   function parsePower(): Node {
     const base = parseUnary();
-    if (peek() !== "^") return base;
+    if (peek() !== "^" && peek() !== "**") return base;
     position += 1;
     const exponent = parsePower(); // right-assoc
     return { kind: "call", fn: "pow", args: [base, exponent] };
@@ -195,6 +195,47 @@ function evaluate(node: Node, scope: Scope): number {
       }
     }
   }
+}
+
+/**
+ * Evaluates every output against the parameter scope, resolving outputs that reference
+ * other outputs (in any declaration order) by iterating until no further output can be
+ * computed. Outputs that never resolve (unknown names, cycles, uncompiled formulas)
+ * map to null instead of throwing.
+ */
+export function evaluateOutputs(
+  outputs: { name: string }[],
+  compiled: Record<string, ((scope: Scope) => number) | undefined>,
+  baseScope: Scope,
+): Record<string, number | null> {
+  const values: Record<string, number | null> = {};
+  const scope: Scope = { ...baseScope };
+  const remaining = new Set(outputs.map((o) => o.name));
+  for (let pass = 0; pass < outputs.length && remaining.size > 0; pass++) {
+    let progressed = false;
+    for (const name of [...remaining]) {
+      const fn = compiled[name];
+      if (!fn) {
+        values[name] = null;
+        remaining.delete(name);
+        progressed = true;
+        continue;
+      }
+      try {
+        const value = fn(scope);
+        if (typeof value !== "number" || !Number.isFinite(value)) continue;
+        values[name] = value;
+        scope[name] = value;
+        remaining.delete(name);
+        progressed = true;
+      } catch {
+        // A dependency (param or earlier output) is not in scope yet — retry next pass.
+      }
+    }
+    if (!progressed) break;
+  }
+  for (const name of remaining) values[name] = null;
+  return values;
 }
 
 /** Compiles every output formula of a spec once; throws FormulaError on the first bad formula. */

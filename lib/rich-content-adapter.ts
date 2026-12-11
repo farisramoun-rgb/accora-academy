@@ -2,11 +2,11 @@
  *
  *  Older richContent payloads used flat shapes (`conceptSections` flat fields,
  *  `framework.steps/notes`); content written by the newer authoring tools stores
- *  `conceptSections[].parts` lists and `framework.blocks` instead. The study components only
- *  know the flat shapes, so content in the newer shape crashes them (e.g. `FrameworkSection`
- *  reading `framework.steps.length`). This adapter maps everything the newer shapes carry onto
- *  the flat types — tables and lists degrade into the markdown `notes` field (remark-gfm renders
- *  both), so nothing is lost to a crash.
+ *  `conceptSections[].parts` lists and `framework.blocks` instead. The study components
+ *  now render both shapes directly (parts/blocks take precedence), so this adapter's job
+ *  is only to guarantee the legacy fields the older components read are safe (e.g.
+ *  `framework.steps` always an array) when the new shapes are absent — and to keep the
+ *  new shapes (and the simulator specs inside concept sections) intact on the way through.
 
  *  Pure functions only: this module must stay free of app imports so it is testable standalone. */
 
@@ -43,10 +43,14 @@ function normalizeFramework(value: unknown): unknown {
         }
         break;
       case "notes":
+      case "text":
         if (asString(block.text)) notes.push(`${heading}${asString(block.text)}`);
         break;
       case "bulletList": {
-        const items = (Array.isArray(block.items) ? block.items : []).map((item) => `- ${String(item)}`);
+        const items = (Array.isArray(block.items) ? block.items : []).map((item) => {
+          const text = typeof item === "string" ? item : asString(asRecord(item).text) ?? String(item);
+          return `- ${text}`;
+        });
         if (items.length > 0) notes.push(`${heading}${items.join("\n")}`);
         break;
       }
@@ -111,9 +115,26 @@ function normalizeConceptSection(value: unknown): unknown {
 export function normalizeRichContent(value: unknown): unknown {
   if (!value || typeof value !== "object") return value;
   const rich = { ...(value as AnyRecord) };
-  rich.framework = normalizeFramework(rich.framework);
+
+  // Newer block shape: the components render `blocks` directly, so pass it through
+  // untouched (previously it was flattened to markdown notes here, which also turned
+  // bullet items into "[object Object]" via String(item)). Only the legacy `steps`
+  // field needs a safety default for older readers.
+  const framework = asRecord(rich.framework);
+  const frameworkBlocks = Array.isArray(framework.blocks) ? framework.blocks : null;
+  rich.framework =
+    frameworkBlocks && frameworkBlocks.length > 0
+      ? { ...framework, steps: Array.isArray(framework.steps) ? framework.steps : [] }
+      : normalizeFramework(rich.framework);
+
   if (Array.isArray(rich.conceptSections)) {
-    rich.conceptSections = (rich.conceptSections as unknown[]).map(normalizeConceptSection);
+    rich.conceptSections = (rich.conceptSections as unknown[]).map((raw) => {
+      const section = asRecord(raw);
+      // Sections carrying document `parts` (and their simulator specs) pass through
+      // intact: the concept renderer consumes parts directly.
+      const parts = Array.isArray(section.parts) ? section.parts : null;
+      return parts && parts.length > 0 ? section : normalizeConceptSection(section);
+    });
   }
   return rich;
 }
