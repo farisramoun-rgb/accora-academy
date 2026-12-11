@@ -18,6 +18,9 @@ import { WorkedExampleSection } from "@/components/study/worked-example-section"
 import { CommonMistakesSection } from "@/components/study/common-mistakes-section";
 import { ExamStrategySection } from "@/components/study/exam-strategy-section";
 import { MostStudentsFailSection } from "@/components/study/most-students-fail-section";
+import { ScenarioApplicationSection } from "@/components/study/scenario-application-section";
+import { TbsPracticeSection } from "@/components/study/tbs-practice-section";
+import { RichText } from "@/components/study/content-blocks";
 import { QuickCheckDialog } from "@/components/study/quick-check-dialog";
 import { Notes } from "@/components/study/notes";
 import { TopicAiPanel } from "@/components/ai/topic-ai-panel";
@@ -292,7 +295,8 @@ export default function TopicPage() {
   const hasConceptSection =
     conceptSections.some(
       (s) => s.definition || s.plainLanguage || s.analogy || s.body || s.examInsight ||
-        s.definitionAr || s.plainLanguageAr || s.analogyAr || s.bodyAr || s.examInsightAr
+        s.definitionAr || s.plainLanguageAr || s.analogyAr || s.bodyAr || s.examInsightAr ||
+        (s.parts?.some((p) => p.text?.trim()))
     ) || topic.lessons.length > 0;
   const hasFramework = !!rich?.framework;
   const hasWorkedExample = !!rich?.workedExample;
@@ -300,6 +304,8 @@ export default function TopicPage() {
   const hasExamStrategy = !!rich?.examStrategy;
   const hasMostStudentsFail = !!rich?.mostStudentsFail && rich.mostStudentsFail.length > 0;
   const hasQuickCheck = !!rich?.quickCheck && rich.quickCheck.length > 0;
+  const hasScenarioApplication = !!rich?.scenarioApplication?.scenario || (rich?.scenarioApplication?.blocks?.length ?? 0) > 0;
+  const hasTbsPractice = !!rich?.tbsPractice?.prompt;
   let sectionCounter = 0;
   const sectionNumber = (has: boolean) => (has ? ++sectionCounter : undefined);
   const conceptNumber = sectionNumber(hasConceptSection);
@@ -309,6 +315,12 @@ export default function TopicPage() {
   const examStrategyNumber = sectionNumber(hasExamStrategy);
   const mostStudentsFailNumber = sectionNumber(hasMostStudentsFail);
   const quickCheckNumber = sectionNumber(hasQuickCheck);
+  const scenarioNumber = sectionNumber(hasScenarioApplication);
+  const tbsNumber = sectionNumber(hasTbsPractice);
+
+  // The stored intro text starts with a bare "Concept Explanation" heading line; the page
+  // already has its own title hierarchy, so drop that duplicated line before rendering.
+  const introContent = displayContent?.replace(/^\s*Concept Explanation\s*(?:\n+|$)/, "").trim() || null;
 
   const speakableText = [
     displayTitle,
@@ -320,6 +332,7 @@ export default function TopicPage() {
       isArabic && s.analogyAr ? s.analogyAr : s.analogy,
       isArabic && s.bodyAr ? s.bodyAr : s.body,
       isArabic && s.examInsightAr ? s.examInsightAr : s.examInsight,
+      ...(s.parts?.map((p) => p.text) ?? []),
     ]),
   ]
     .filter((s): s is string => !!s)
@@ -395,7 +408,11 @@ export default function TopicPage() {
             Topic {topic.chapter.order}.{topic.order}
           </p>
           <h1 className="text-3xl font-bold">{displayTitle}</h1>
-          {displayContent && <p className="mt-2 text-muted-foreground">{displayContent}</p>}
+          {introContent && (
+            <div className="mt-3 text-muted-foreground">
+              <RichText text={introContent} size="base" />
+            </div>
+          )}
         </div>
 
         {rich && (
@@ -424,7 +441,9 @@ export default function TopicPage() {
           topic.lessons.map((lesson) => (
             <div key={lesson.id} className="rounded-xl border bg-card p-6">
               <h2 className="mb-3 text-lg font-semibold">{lesson.title}</h2>
-              <p className="text-sm leading-relaxed text-foreground/90">{lesson.content}</p>
+              <div className="text-foreground/90">
+                <RichText text={lesson.content} />
+              </div>
             </div>
           ))
         )}
@@ -488,6 +507,14 @@ export default function TopicPage() {
               </Button>
             </div>
           </div>
+        )}
+
+        {hasScenarioApplication && rich?.scenarioApplication && (
+          <ScenarioApplicationSection scenario={rich.scenarioApplication} number={scenarioNumber} />
+        )}
+
+        {hasTbsPractice && rich?.tbsPractice && (
+          <TbsPracticeSection tbs={rich.tbsPractice} number={tbsNumber} />
         )}
 
         <ResourceList attachments={topic.attachments} />

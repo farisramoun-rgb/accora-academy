@@ -1,13 +1,24 @@
-import { Compass, ArrowRight, TriangleAlert, Zap } from "lucide-react";
+import { Compass, ArrowRight, TriangleAlert, Zap, Check } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { SectionHeader } from "@/components/study/section-header";
-import type { ExamStrategy } from "@/types/topic-content";
+import { BulletList } from "@/components/study/content-blocks";
+import type { ExamStrategy, TextItem } from "@/types/topic-content";
 
 const FREQUENCY_LABEL: Record<string, string> = {
   LOW: "Low frequency on the exam",
   MEDIUM: "Medium frequency on the exam",
   HIGH: "High frequency on the exam",
 };
+
+function SubList({ title, items }: { title: string; items?: TextItem[] }) {
+  if (!items || items.length === 0) return null;
+  return (
+    <div>
+      <p className="mb-1.5 text-sm font-semibold">{title}</p>
+      <BulletList items={items} />
+    </div>
+  );
+}
 
 export function ExamStrategySection({ strategy, number }: { strategy: ExamStrategy; number?: number }) {
   return (
@@ -22,21 +33,49 @@ export function ExamStrategySection({ strategy, number }: { strategy: ExamStrate
       <div className="space-y-4 rounded-xl border bg-card p-4">
         {strategy.frequency && <Badge variant="secondary">{FREQUENCY_LABEL[strategy.frequency]}</Badge>}
 
-        {strategy.triggers.length > 0 && (
+        {(strategy.triggers?.length ?? 0) > 0 && (
           <div className="grid gap-2 sm:grid-cols-2">
-            {strategy.triggers.map((t) => (
-              <div key={t.id} className="rounded-lg border bg-violet-50/50 p-3 text-sm dark:bg-violet-950/20">
+            {strategy.triggers.map((t, i) => (
+              <div key={t.id ?? i} className="rounded-lg border bg-violet-50/50 p-3 text-sm dark:bg-violet-950/20">
                 <p className="text-muted-foreground">
                   If you see <span className="text-foreground">{t.trigger}</span>
                 </p>
                 <p className="mt-1 flex items-center gap-1.5 font-medium text-violet-700 dark:text-violet-400">
-                  <ArrowRight className="h-3.5 w-3.5" />
+                  <ArrowRight className="h-3.5 w-3.5 shrink-0" />
                   {t.action}
                 </p>
+                {t.answer && (
+                  <p className="mt-1.5 flex items-start gap-1.5 text-foreground/90">
+                    <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-600 dark:text-emerald-400" />
+                    <span>{t.answer}</span>
+                  </p>
+                )}
               </div>
             ))}
           </div>
         )}
+
+        {(strategy.shortcuts?.length ?? 0) > 0 &&
+          strategy.shortcuts!.map((group, gi) => (
+            <div key={group.id ?? gi}>
+              {group.title && <p className="mb-1.5 text-sm font-semibold">{group.title}</p>}
+              <BulletList items={group.items ?? []} />
+            </div>
+          ))}
+
+        <SubList title="Computation Shortcuts" items={strategy.computationShortcuts} />
+        <SubList title="Managerial Interpretation" items={strategy.managerialInterpretation} />
+
+        {(strategy.memoryAids?.length ?? 0) > 0 && (
+          <div>
+            <p className="mb-1.5 text-sm font-semibold">Memory Aids &amp; Shortcuts</p>
+            <BulletList items={strategy.memoryAids!} />
+          </div>
+        )}
+
+        <SubList title="Elimination Strategy" items={strategy.eliminationStrategy} />
+        <SubList title="Time Management" items={strategy.timeManagement} />
+        <SubList title="Why Most Students Fail" items={strategy.failReasons} />
 
         {strategy.trap && (
           <div className="flex gap-2 rounded-lg border border-destructive/30 bg-destructive/5 p-3 text-sm">

@@ -12,6 +12,33 @@ export interface FrameworkStep {
   text: string;
 }
 
+/** One block of structured study content (frameworks, worked-example steps, scenario
+ *  applications). Imported CMA content uses this block model; older topics may still use
+ *  the legacy `steps`/`notes` fields on Framework instead. */
+export type ContentBlockKind = "text" | "notes" | "bulletList" | "steps" | "table";
+
+export interface ContentBlockItem {
+  id?: string;
+  text: string;
+}
+
+export interface ContentBlock {
+  id: string;
+  kind: ContentBlockKind | string;
+  title?: string;
+  text?: string;
+  items?: Array<ContentBlockItem | string>;
+  steps?: Array<FrameworkStep | string>;
+  columns?: string[];
+  rows?: string[][];
+}
+
+export type TextItem = ContentBlockItem | string;
+
+export function blockItemText(item: TextItem): string {
+  return typeof item === "string" ? item : item.text;
+}
+
 /** The "Logic / Framework" section — visual/structural study tools (mnemonics, step-by-step
  *  processes, decision trees, summary tables) rather than narrative explanation. `notes` is
  *  markdown (via the same MarkdownEditor/remark-gfm pipeline used elsewhere), which already
@@ -21,8 +48,10 @@ export interface Framework {
   mnemonic?: string;
   /** What each letter/part of the mnemonic stands for. */
   mnemonicMeaning?: string;
-  steps: FrameworkStep[];
+  /** Legacy step list (older topics). Newer imported topics carry `blocks` instead. */
+  steps?: FrameworkStep[];
   notes?: string;
+  blocks?: ContentBlock[];
 }
 
 export interface WorkedExampleStep {
@@ -30,6 +59,8 @@ export interface WorkedExampleStep {
   text: string;
   /** "We do this because..." — optional, shown under the step when present. */
   reasoning?: string;
+  /** Structured blocks (lists/tables) that make up the step body (imported topics). */
+  blocks?: ContentBlock[];
 }
 
 export interface WorkedExample {
@@ -55,6 +86,14 @@ export interface ExamStrategyTrigger {
   trigger: string;
   /** "...think" */
   action: string;
+  /** The exact answer the trigger points to (imported topics). */
+  answer?: string;
+}
+
+export interface ExamStrategyShortcutGroup {
+  id?: string;
+  title?: string;
+  items?: TextItem[];
 }
 
 export interface ExamStrategy {
@@ -62,8 +101,16 @@ export interface ExamStrategy {
   triggers: ExamStrategyTrigger[];
   /** A specific trap to watch for on the exam. */
   trap?: string;
-  /** A time-saving shortcut. */
+  /** A time-saving shortcut (legacy single string). */
   shortcut?: string;
+  /** Grouped shortcuts (imported topics). */
+  shortcuts?: ExamStrategyShortcutGroup[];
+  memoryAids?: TextItem[];
+  computationShortcuts?: TextItem[];
+  managerialInterpretation?: TextItem[];
+  eliminationStrategy?: TextItem[];
+  timeManagement?: TextItem[];
+  failReasons?: TextItem[];
 }
 
 export type MediaType = "IMAGE" | "VIDEO" | "PDF";
@@ -80,9 +127,18 @@ export interface MediaAttachment {
  *  Exam Insight set rather than cramming multiple ideas into one block. Arabic fields are
  *  embedded per-section (not a separate parallel structure) so a translation always stays
  *  attached to the exact section it belongs to, even as sections are added/reordered/removed. */
+/** One ordered part of a concept section in the imported block model. */
+export interface ConceptPart {
+  id: string;
+  kind: "definition" | "body" | "example" | "examInsight" | "analogy" | string;
+  text: string;
+}
+
 export interface ConceptSection {
   id: string;
   title?: string;
+  /** Ordered definition/body/example/insight parts (imported topics). */
+  parts?: ConceptPart[];
   definition?: string;
   plainLanguage?: string;
   analogy?: string;
@@ -123,6 +179,17 @@ export interface FailurePoint {
   rightExampleAr?: string;
 }
 
+export interface TbsPractice {
+  prompt: string;
+  modelAnswer: string;
+}
+
+export interface ScenarioApplication {
+  scenario?: string;
+  blocks?: ContentBlock[];
+  insight?: string;
+}
+
 export interface TopicRichContent {
   objectives?: LearningObjective[];
   examWeight?: WeightLevel;
@@ -137,6 +204,8 @@ export interface TopicRichContent {
   commonMistakes?: CommonMistake[];
   examStrategy?: ExamStrategy;
   mostStudentsFail?: FailurePoint[];
+  tbsPractice?: TbsPractice;
+  scenarioApplication?: ScenarioApplication;
 }
 
 /** Downloadable study-material resources, distinct from inline `media` above.

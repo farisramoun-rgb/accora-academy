@@ -211,10 +211,11 @@ export default function TopicEditPage() {
         .filter(
           (s) =>
             s.title || s.definition || s.plainLanguage || s.analogy || s.body || s.examInsight ||
-            s.titleAr || s.definitionAr || s.plainLanguageAr || s.analogyAr || s.bodyAr || s.examInsightAr
+            s.titleAr || s.definitionAr || s.plainLanguageAr || s.analogyAr || s.bodyAr || s.examInsightAr ||
+            (s.parts?.length ?? 0) > 0
         );
 
-      const cleanedFrameworkSteps = framework.steps.filter((s) => s.text.trim());
+      const cleanedFrameworkSteps = (framework.steps ?? []).filter((s) => s.text.trim());
       const hasFrameworkContent = !!(
         framework.mnemonic?.trim() ||
         cleanedFrameworkSteps.length > 0 ||
