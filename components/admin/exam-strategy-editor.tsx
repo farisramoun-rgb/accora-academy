@@ -12,7 +12,8 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Plus, Trash2 } from "lucide-react";
-import type { ExamStrategy, ExamStrategyTrigger, WeightLevel } from "@/types/topic-content";
+import { TextItemListEditor } from "@/components/admin/block-editor";
+import type { ExamStrategy, ExamStrategyTrigger, TextItem, WeightLevel } from "@/types/topic-content";
 
 const WEIGHT_OPTIONS: WeightLevel[] = ["LOW", "MEDIUM", "HIGH"];
 
@@ -57,20 +58,27 @@ export function ExamStrategyEditor({ value, onChange }: ExamStrategyEditorProps)
       <div className="space-y-1.5">
         <Label>Triggers (&ldquo;If you see... &rarr; think...&rdquo;)</Label>
         {value.triggers.map((t, i) => (
-          <div key={t.id} className="flex items-center gap-2">
+          <div key={t.id} className="space-y-2 rounded-lg border p-3">
+            <div className="flex items-center gap-2">
+              <Input
+                placeholder="If you see..."
+                value={t.trigger}
+                onChange={(e) => updateTrigger(i, { trigger: e.target.value })}
+              />
+              <Input
+                placeholder="...think"
+                value={t.action}
+                onChange={(e) => updateTrigger(i, { action: e.target.value })}
+              />
+              <Button type="button" size="icon-sm" variant="ghost" onClick={() => removeTrigger(i)}>
+                <Trash2 className="h-4 w-4 text-destructive" />
+              </Button>
+            </div>
             <Input
-              placeholder="If you see..."
-              value={t.trigger}
-              onChange={(e) => updateTrigger(i, { trigger: e.target.value })}
+              placeholder="Your answer (optional) — the exact answer this trigger points to"
+              value={t.answer ?? ""}
+              onChange={(e) => updateTrigger(i, { answer: e.target.value })}
             />
-            <Input
-              placeholder="...think"
-              value={t.action}
-              onChange={(e) => updateTrigger(i, { action: e.target.value })}
-            />
-            <Button type="button" size="icon-sm" variant="ghost" onClick={() => removeTrigger(i)}>
-              <Trash2 className="h-4 w-4 text-destructive" />
-            </Button>
           </div>
         ))}
         <Button type="button" variant="outline" size="sm" onClick={addTrigger}>
@@ -78,6 +86,85 @@ export function ExamStrategyEditor({ value, onChange }: ExamStrategyEditorProps)
           Add Trigger
         </Button>
       </div>
+
+      <div className="space-y-3">
+        <Label>Shortcuts (grouped)</Label>
+        {(value.shortcuts ?? []).map((group, gi) => (
+          <div key={group.id ?? gi} className="space-y-2 rounded-lg border p-3">
+            <div className="flex items-center gap-2">
+              <Input
+                placeholder="Group title, e.g. Computation Shortcuts"
+                value={group.title ?? ""}
+                onChange={(e) =>
+                  onChange({
+                    ...value,
+                    shortcuts: (value.shortcuts ?? []).map((g, j) => (j === gi ? { ...g, title: e.target.value } : g)),
+                  })
+                }
+              />
+              <Button
+                type="button"
+                size="icon-sm"
+                variant="ghost"
+                onClick={() => onChange({ ...value, shortcuts: (value.shortcuts ?? []).filter((_, j) => j !== gi) })}
+              >
+                <Trash2 className="h-4 w-4 text-destructive" />
+              </Button>
+            </div>
+            <TextItemListEditor
+              items={(group.items ?? []) as TextItem[]}
+              onChange={(items) =>
+                onChange({
+                  ...value,
+                  shortcuts: (value.shortcuts ?? []).map((g, j) => (j === gi ? { ...g, items } : g)),
+                })
+              }
+            />
+          </div>
+        ))}
+        <Button
+          type="button"
+          variant="outline"
+          size="sm"
+          onClick={() =>
+            onChange({ ...value, shortcuts: [...(value.shortcuts ?? []), { id: `shortcut-${Date.now()}`, title: "", items: [] }] })
+          }
+        >
+          <Plus className="h-4 w-4" />
+          Add Shortcut Group
+        </Button>
+      </div>
+
+      <TextItemListEditor
+        label="Memory Aids & Shortcuts"
+        items={value.memoryAids ?? []}
+        onChange={(items) => onChange({ ...value, memoryAids: items })}
+      />
+      <TextItemListEditor
+        label="Computation Shortcuts"
+        items={value.computationShortcuts ?? []}
+        onChange={(items) => onChange({ ...value, computationShortcuts: items })}
+      />
+      <TextItemListEditor
+        label="Managerial Interpretation"
+        items={value.managerialInterpretation ?? []}
+        onChange={(items) => onChange({ ...value, managerialInterpretation: items })}
+      />
+      <TextItemListEditor
+        label="Elimination Strategy"
+        items={value.eliminationStrategy ?? []}
+        onChange={(items) => onChange({ ...value, eliminationStrategy: items })}
+      />
+      <TextItemListEditor
+        label="Time Management"
+        items={value.timeManagement ?? []}
+        onChange={(items) => onChange({ ...value, timeManagement: items })}
+      />
+      <TextItemListEditor
+        label="Why Most Students Fail"
+        items={value.failReasons ?? []}
+        onChange={(items) => onChange({ ...value, failReasons: items })}
+      />
 
       <div className="space-y-1.5">
         <Label>Exam Trap (optional)</Label>

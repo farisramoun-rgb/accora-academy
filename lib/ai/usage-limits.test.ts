@@ -31,7 +31,9 @@ async function ensureUser() {
   });
 }
 
-describe("AI daily usage reservation", () => {
+// DB-backed reservations can take a few seconds against the remote Neon test database;
+// the default 5s per-test timeout flakes under load.
+describe("AI daily usage reservation", { timeout: 30_000 }, () => {
   beforeEach(async () => {
     const user = await ensureUser();
     await prisma.aiUsage.deleteMany({ where: { userId: user.id } });
