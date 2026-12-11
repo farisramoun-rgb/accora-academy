@@ -15,7 +15,7 @@ import {
 } from "recharts";
 import { cn } from "@/lib/utils";
 import { parseSimulatorSpec, type SimulatorParam, type SimulatorSpec } from "@/lib/simulation/spec";
-import { compileFormula, FormulaError, type Scope as EvalScope } from "@/lib/simulation/eval";
+import { compileFormula, evaluateOutputs, type Scope as EvalScope } from "@/lib/simulation/eval";
 
 /** Simulator series colours: deliberately distinct hues per line (the theme's `--chart-N`
  *  tokens are same-family shades, which makes multiple lines hard to tell apart). A brighter
@@ -88,7 +88,7 @@ function SimulatorBody({ spec }: { spec: SimulatorSpec }) {
             <ScenarioControls spec={spec} values={values} setValues={setValues} />
           )}
         </div>
-        {spec.chart && (
+        {spec.chart?.sweep && (spec.chart.series?.length ?? 0) > 0 && (
           <SimulatorChart
             spec={spec}
             values={values}
@@ -186,6 +186,10 @@ function ParamSliders({
 
 function FormulaControls({ spec, values, setValues }: { spec: SimulatorSpec; values: EvalScope; setValues: (next: EvalScope) => void }) {
   const compiled = useCompiledOutputs(spec);
+  const outputValues = useMemo(
+    () => evaluateOutputs(spec.outputs ?? [], compiled, values),
+    [spec, compiled, values],
+  );
 
   return (
     <div>
@@ -195,7 +199,7 @@ function FormulaControls({ spec, values, setValues }: { spec: SimulatorSpec; val
             <OutputChip
               key={output.name}
               label={output.label}
-              values={evaluateOutput(output.name, compiled, values)}
+              values={outputValues[output.name] ?? "—"}
               precision={output.precision}
               emphasis={output.emphasis}
             />
@@ -216,6 +220,10 @@ function ScenarioControls({ spec, values, setValues }: { spec: SimulatorSpec; va
   const scenarios = spec.scenarios ?? [];
   const [active, setActive] = useState(0);
   const compiled = useCompiledOutputs(spec);
+  const outputValues = useMemo(
+    () => evaluateOutputs(spec.outputs ?? [], compiled, values),
+    [spec, compiled, values],
+  );
 
   const applyScenario = (i: number) => {
     setActive(i);
@@ -259,7 +267,7 @@ function ScenarioControls({ spec, values, setValues }: { spec: SimulatorSpec; va
             <OutputChip
               key={output.name}
               label={output.label}
-              values={evaluateOutput(output.name, compiled, values)}
+              values={outputValues[output.name] ?? "—"}
               precision={output.precision}
               emphasis={output.emphasis}
             />
@@ -281,20 +289,6 @@ function ScenarioControls({ spec, values, setValues }: { spec: SimulatorSpec; va
       </div>
     </div>
   );
-}
-
-function evaluateOutput(
-  name: string,
-  compiled: Record<string, (scope: EvalScope) => number>,
-  scope: EvalScope,
-): number | string {
-  const fn = compiled[name];
-  if (!fn) return "—";
-  try {
-    return fn(scope);
-  } catch (runtimeError) {
-    return runtimeError instanceof FormulaError ? "—" : "—";
-  }
 }
 
 function OutputChip({
@@ -346,11 +340,14 @@ function SimulatorChart({
       current: null as null | { x: number; values: Record<string, number | null> },
     };
     if (!sweepParam || (spec.outputs ?? []).length === 0) return empty;
-    const compiled: Record<string, (scope: EvalScope) => number> = {};
-    try {
-      for (const output of spec.outputs ?? []) compiled[output.name] = compileFormula(output.formula);
-    } catch {
-      return empty;
+    // Compile per output: one bad formula must not take the whole chart down with it.
+    const compiled: Record<string, ((scope: EvalScope) => number) | undefined> = {};
+    for (const output of spec.outputs ?? []) {
+      try {
+        compiled[output.name] = compileFormula(output.formula);
+      } catch {
+        compiled[output.name] = undefined;
+      }
     }
     const samples = chart.samples ?? 40;
     const stepCount = Math.max(1, Math.round((sweepParam.max - sweepParam.min) / (sweepParam.step || 1)));
@@ -361,26 +358,15 @@ function SimulatorChart({
     for (let i = 0; i <= effectiveSamples; i += 1) {
       const x = sweepParam.min + delta * i;
       // Live baseline: every non-swept parameter follows the current slider/scenario values.
+      // Outputs may reference other outputs, so resolve them iteratively per sample.
       const baseline: EvalScope = { ...values, [sweepParam.name]: x };
+      const evaluated = evaluateOutputs(spec.outputs ?? [], compiled, baseline);
       const point: { x: number; [output: string]: number | null } = { x };
-      for (const output of spec.outputs ?? []) {
-        try {
-          point[output.name] = compiled[output.name]?.(baseline) ?? null;
-        } catch {
-          point[output.name] = null;
-        }
-      }
+      for (const output of spec.outputs ?? []) point[output.name] = evaluated[output.name] ?? null;
       points.push(point);
     }
 
-    const currentValues: Record<string, number | null> = {};
-    for (const output of spec.outputs ?? []) {
-      try {
-        currentValues[output.name] = compiled[output.name]?.(values) ?? null;
-      } catch {
-        currentValues[output.name] = null;
-      }
-    }
+    const currentValues = evaluateOutputs(spec.outputs ?? [], compiled, values);
     return {
       data: points,
       current: { x: values[sweepParam.name] ?? sweepParam.default, values: currentValues },
