@@ -20,7 +20,7 @@ const SECTIONS: Section[] = [
       "Account data — your name, email address, and password (stored only as a salted hash, never in plain text);",
       "Profile data — your bio, content-language preference, and study goals, if you set them;",
       "Study activity — topics opened, progress and scores, practice-question attempts, exam attempts, streaks, and time spent;",
-      "AI conversations — the messages you send to the AI tutor and its responses, so your chats can resume and be reviewed for abuse;",
+      "AI conversations — the messages you send to the AI tutor and its responses, stored in your Accora account so your chats can resume and be reviewed for abuse;",
       "Security events — sign-in events (time, provider, IP address, browser user-agent) and administrative audit logs;",
       "Payment data — handled by Paddle, our merchant of record. We never receive or store your full card number; Paddle shares only your subscription status, billing-period dates, and refund status with us.",
     ],
@@ -39,7 +39,9 @@ const SECTIONS: Section[] = [
   {
     title: "3. AI Processing",
     paragraphs: [
-      "Messages you send to the AI tutor are sent to our AI model providers to generate responses. Curriculum content relevant to your question is included so the tutor answers are grounded in your actual study material. We do not sell your data, and we do not use your chat content to train third-party foundation models.",
+      "Messages you send to the AI tutor are sent to our AI model provider, Experiential Labs, to generate responses. Curriculum content relevant to your question is included so the tutor answers are grounded in your actual study material. Our application sends only the text needed to answer: your question, recent conversation turns, and course excerpts. It does not attach your name, email address, password, payment details, or account identifiers to the request.",
+      "The tutor runs on Experiential Labs' Free plan. On that plan, the provider stores request and response content by default and may use de-identified content under its Data Licensing Program; zero-data-retention and capture-off controls are not available on the Free tier. Do not enter passwords, payment details, government identifiers, or other sensitive personal information into the tutor. We do not log full conversations in our application logs, and we retain your transcript in your Accora account so you can resume or delete it.",
+      "We do not use your chat content to train our own models, and we do not sell your personal data. Student data is not intentionally submitted to the provider for anyone known to be under 18.",
     ],
   },
   {
@@ -47,7 +49,7 @@ const SECTIONS: Section[] = [
     paragraphs: ["Your data is shared only with the processors needed to run the Service:"],
     list: [
       "Paddle — subscription payments and checkout (merchant of record);",
-      "AI model providers — processing tutor requests (chat content only);",
+      "AI model providers — Experiential Labs processes tutor requests (chat text and related course excerpts only);",
       "Email delivery — transactional email such as account and security notices;",
       "File storage — uploads where the feature is available.",
       "We may also disclose data where required by law or to protect the rights and safety of users and the Service.",
@@ -75,7 +77,7 @@ const SECTIONS: Section[] = [
   {
     title: "8. Children",
     paragraphs: [
-      "The Service is intended for exam candidates and is not directed at children. We do not knowingly create accounts for anyone under 16; if you believe a child's account exists, contact us and we will remove it.",
+      "The Service is intended for exam candidates and is not directed at children. We do not knowingly create accounts for anyone under 16; if you believe a child's account exists, contact us and we will remove it. If you are under 18, do not use the AI tutor with personal or sensitive information, and use it only with the consent of a parent or guardian.",
     ],
   },
   {

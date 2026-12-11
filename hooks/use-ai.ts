@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useCallback, useRef } from "react";
-import type { AIMessage } from "@/types/ai";
+import type { AIMessage, AIUsageResponse, AIUsageSummary } from "@/types/ai";
 import type { ChatMode } from "@/types/chat";
 
 interface SendOptions {
@@ -14,73 +14,146 @@ interface SendOptions {
   certificationId?: string;
 }
 
+interface ErrorPayload {
+  error?: string;
+  code?: string;
+  retryable?: boolean;
+  retryAfter?: number;
+}
+
 export function useAI(initialSessionId?: string) {
   const [messages, setMessages] = useState<AIMessage[]>([]);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [errorCode, setErrorCode] = useState<string | null>(null);
+  const [canRetry, setCanRetry] = useState(false);
+  const [usage, setUsage] = useState<AIUsageSummary | null>(null);
+  const [usageInfo, setUsageInfo] = useState<AIUsageResponse["effective"] | null>(null);
   const [sessionId, setSessionId] = useState<string | undefined>(initialSessionId);
   const abortControllerRef = useRef<AbortController | null>(null);
+  const lastRequestRef = useRef<{ content: string; options: SendOptions } | null>(null);
 
-  const sendMessage = useCallback(async (content: string, options: SendOptions = {}) => {
-    if (!content.trim() || isLoading) return;
-
-    const userMessage: AIMessage = {
-      id: Date.now().toString(),
-      role: "user",
-      content: content.trim(),
-      timestamp: new Date(),
-    };
-
-    setMessages((prev) => [...prev, userMessage]);
-    setIsLoading(true);
-    setError(null);
-
+  const refreshUsage = useCallback(async () => {
     try {
-      abortControllerRef.current = new AbortController();
-
-      const response = await fetch("/api/ai/chat", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          message: content.trim(),
-          topicId: options.topicId,
-          imageDataUrl: options.imageDataUrl,
-          mode: options.mode,
-          skill: options.skill,
-          certificationId: options.certificationId,
-          sessionId,
-          history: messages.map((m) => ({ role: m.role, content: m.content })),
-        }),
-        signal: abortControllerRef.current.signal,
-      });
-
-      if (!response.ok) {
-        throw new Error("Failed to get response");
-      }
-
-      const data = await response.json();
-
-      if (data.sessionId) setSessionId(data.sessionId);
-
-      const assistantMessage: AIMessage = {
-        id: (Date.now() + 1).toString(),
-        role: "assistant",
-        content: data.content,
-        timestamp: new Date(),
-        ...(Array.isArray(data.sources) && data.sources.length > 0 ? { sources: data.sources } : {}),
-      };
-
-      setMessages((prev) => [...prev, assistantMessage]);
-    } catch (err) {
-      if (err instanceof Error && err.name === "AbortError") {
-        return;
-      }
-      setError("Failed to get a response. Please try again.");
-    } finally {
-      setIsLoading(false);
-      abortControllerRef.current = null;
+      const res = await fetch("/api/ai/usage");
+      if (!res.ok) return;
+      const { data } = (await res.json()) as { data?: AIUsageResponse };
+      if (data?.usage) setUsage(data.usage);
+      if (data?.effective) setUsageInfo(data.effective);
+    } catch {
+      // Usage is informational; never surface an error for it.
     }
-  }, [messages, isLoading, sessionId]);
+  }, []);
+
+  const performSend = useCallback(
+    async (content: string, options: SendOptions) => {
+      if (!content.trim() || isLoading) return;
+
+      setError(null);
+      setErrorCode(null);
+      setCanRetry(false);
+      setIsLoading(true);
+      lastRequestRef.current = { content: content.trim(), options };
+
+      try {
+        abortControllerRef.current = new AbortController();
+
+        // On a retry the failed user turn is already in `messages`; drop it from history so the
+        // provider does not receive the same question twice.
+        const history = messages.map((m) => ({ role: m.role, content: m.content }));
+        const lastHistory = history[history.length - 1];
+        if (lastHistory?.role === "user" && lastHistory.content === content.trim()) {
+          history.pop();
+        }
+
+        const response = await fetch("/api/ai/chat", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            message: content.trim(),
+            topicId: options.topicId,
+            imageDataUrl: options.imageDataUrl,
+            mode: options.mode,
+            skill: options.skill,
+            certificationId: options.certificationId,
+            sessionId,
+            history,
+          }),
+          signal: abortControllerRef.current.signal,
+        });
+
+        const data = (await response.json().catch(() => null)) as
+          | (ErrorPayload & {
+              content?: string;
+              sources?: unknown;
+              sessionId?: string;
+              usage?: AIUsageSummary;
+            })
+          | null;
+
+        if (!response.ok) {
+          if (data?.usage) setUsage(data.usage);
+          setError(
+            data?.error ||
+              "The AI tutor couldn't answer that request. Please try again in a moment.",
+          );
+          setErrorCode(data?.code ?? "unknown");
+          setCanRetry(data?.retryable === true);
+          return;
+        }
+
+        if (data?.usage) setUsage(data.usage);
+        if (data?.sessionId) setSessionId(data.sessionId);
+
+        const assistantMessage: AIMessage = {
+          id: (Date.now() + 1).toString(),
+          role: "assistant",
+          content: data?.content ?? "",
+          timestamp: new Date(),
+          ...(Array.isArray(data?.sources) && data.sources.length > 0
+            ? { sources: data.sources as AIMessage["sources"] }
+            : {}),
+        };
+
+        setMessages((prev) => [...prev, assistantMessage]);
+      } catch (err) {
+        if (err instanceof Error && err.name === "AbortError") {
+          return;
+        }
+        setError("We couldn't reach the AI tutor. Please check your connection and try again.");
+        setErrorCode("network");
+        setCanRetry(true);
+      } finally {
+        setIsLoading(false);
+        abortControllerRef.current = null;
+        void refreshUsage();
+      }
+    },
+    [messages, isLoading, sessionId, refreshUsage],
+  );
+
+  const sendMessage = useCallback(
+    async (content: string, options: SendOptions = {}) => {
+      if (!content.trim() || isLoading) return;
+
+      const userMessage: AIMessage = {
+        id: Date.now().toString(),
+        role: "user",
+        content: content.trim(),
+        timestamp: new Date(),
+      };
+      setMessages((prev) => [...prev, userMessage]);
+      await performSend(content, options);
+    },
+    [isLoading, performSend],
+  );
+
+  /** Retry the last failed turn without duplicating the student's message. */
+  const retry = useCallback(async () => {
+    const last = lastRequestRef.current;
+    if (!last || isLoading) return;
+    await performSend(last.content, last.options);
+  }, [isLoading, performSend]);
 
   const stop = useCallback(() => {
     abortControllerRef.current?.abort();
@@ -90,11 +163,16 @@ export function useAI(initialSessionId?: string) {
   const clear = useCallback(() => {
     setMessages([]);
     setError(null);
+    setErrorCode(null);
+    setCanRetry(false);
     setSessionId(undefined);
+    lastRequestRef.current = null;
   }, []);
 
   const loadSession = useCallback(async (id: string) => {
     setError(null);
+    setErrorCode(null);
+    setCanRetry(false);
     try {
       const res = await fetch(`/api/ai/sessions/${id}`);
       if (!res.ok) return;
@@ -109,7 +187,7 @@ export function useAI(initialSessionId?: string) {
           ...(m.role === "assistant" && Array.isArray(m.sources) && m.sources.length > 0
             ? { sources: m.sources }
             : {}),
-        }))
+        })),
       );
     } catch {
       setError("Failed to load conversation.");
@@ -120,8 +198,14 @@ export function useAI(initialSessionId?: string) {
     messages,
     isLoading,
     error,
+    errorCode,
+    canRetry,
+    usage,
+    usageInfo,
     sessionId,
     sendMessage,
+    retry,
+    refreshUsage,
     stop,
     clear,
     loadSession,

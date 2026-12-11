@@ -480,3 +480,10 @@ html.density-compact [data-slot="dashboard-main"] {
     @apply font-sans;
   }
 }
+
+/* Display math can be wider than a chat bubble; scroll it instead of breaking the layout. */
+.katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.25rem 0;
+}

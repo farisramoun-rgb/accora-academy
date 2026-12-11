@@ -4,7 +4,7 @@ const serverEnvSchema = z.object({
   DATABASE_URL: z.string().url(),
   NEXTAUTH_SECRET: z.string().min(1),
   NEXTAUTH_URL: z.string().url().optional(),
-  ANTHROPIC_API_KEY: z.string().startsWith("sk-ant-"),
+  EXPERIENTIAL_LABS_API_KEY: z.string().min(1).optional(),
   STRIPE_SECRET_KEY: z.string().startsWith("sk_"),
   STRIPE_WEBHOOK_SECRET: z.string().startsWith("whsec_"),
   STRIPE_PUBLISHABLE_KEY: z.string().startsWith("pk_"),
