@@ -1,91 +1,486 @@
 {
-  "requested": 778,
-  "generated": 0,
-  "failed": 17,
+  "requested": 1774,
+  "generated": 27,
+  "failed": 96,
   "failures": [
     {
-      "topic": "Inventory & Asset Analysis",
-      "concept": "From a Managerial Decision-Making Perspective",
+      "topic": "Statement of Shareholders' Equity",
+      "concept": "🔵 Logic / Framework",
       "error": "Model request failed (429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit"
     },
     {
-      "topic": "Inventory & Asset Analysis",
-      "concept": "This topic directly connects to",
+      "topic": "Statement of Shareholders' Equity",
+      "concept": "Equity Transaction Decision Tree",
       "error": "Model request failed (429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit"
     },
     {
-      "topic": "Inventory & Asset Analysis",
-      "concept": "Asset Impairment Analysis",
+      "topic": "Statement of Shareholders' Equity",
+      "concept": "Retained Earnings Roll-Forward Formula",
       "error": "Model request failed (429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit"
     },
     {
-      "topic": "Off-Balance Sheet Financing",
-      "concept": "From a Managerial Decision-Making Perspective",
+      "topic": "Statement of Shareholders' Equity",
+      "concept": "Memory Aid: \"RE = B + NI − D ± A\"",
       "error": "Model request failed (429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit"
     },
     {
-      "topic": "Integrated Performance Analysis",
-      "concept": "From a Managerial Decision-Making Perspective",
+      "topic": "Statement of Shareholders' Equity",
+      "concept": "Treasury Stock Reissuance Logic",
       "error": "Model request failed (429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit"
     },
     {
-      "topic": "Off-Balance Sheet Financing",
-      "concept": "Deep Dive",
+      "topic": "Statement of Shareholders' Equity",
+      "concept": "Stock Dividend Threshold Quick Reference",
       "error": "Model request failed (429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit"
     },
     {
-      "topic": "IFRS vs. U.S. GAAP Analytical Differences",
-      "concept": "Deep Dive",
+      "topic": "Statement of Shareholders' Equity",
+      "concept": "Outstanding vs. Issued Shares",
       "error": "Model request failed (429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit"
     },
     {
-      "topic": "Financial Statement Analysis Ethics",
-      "concept": "Deep Dive",
+      "topic": "Statement of Cash Flows (Indirect Method Focus)",
+      "concept": "section-0",
       "error": "Model request failed (429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit"
     },
     {
-      "topic": "Strategic Planning Framework",
-      "concept": "Deep Dive",
+      "topic": "Statement of Cash Flows (Indirect Method Focus)",
+      "concept": "The Three Sections: Operating, Investing, Financing",
       "error": "Model request failed (429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit"
     },
     {
-      "topic": "Strategic Planning Framework",
-      "concept": "From a Managerial Decision-Making Perspective",
+      "topic": "Statement of Cash Flows (Indirect Method Focus)",
+      "concept": "Operating Activities: The Core of Cash Flow",
       "error": "Model request failed (429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit"
     },
     {
-      "topic": "Strategic Planning Framework",
-      "concept": "Why the CMA Tests This Foundation",
+      "topic": "Statement of Cash Flows (Indirect Method Focus)",
+      "concept": "Investing Activities: Long-Term Asset Transactions",
       "error": "Model request failed (429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit"
     },
     {
-      "topic": "Strategic Planning Framework",
-      "concept": "Real-World Business Implications",
+      "topic": "Statement of Cash Flows (Indirect Method Focus)",
+      "concept": "Financing Activities: Capital Structure Transactions",
       "error": "Model request failed (429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit"
     },
     {
-      "topic": "Budgeting Concepts & Behavioral Issues",
-      "concept": "Deep Dive",
+      "topic": "Statement of Cash Flows (Indirect Method Focus)",
+      "concept": "The Critical Classification Rules (U.S. GAAP)",
       "error": "Model request failed (429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit"
     },
     {
-      "topic": "Budgeting Concepts & Behavioral Issues",
-      "concept": "The Core Purposes of Budgeting",
+      "topic": "Statement of Cash Flows (Indirect Method Focus)",
+      "concept": "Memory Aid: \"I-O, D-F\"",
       "error": "Model request failed (429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit"
     },
     {
-      "topic": "Budgeting Concepts & Behavioral Issues",
-      "concept": "Participative (Bottom-Up) vs. Top-Down (Imposed) Budgeting",
+      "topic": "Statement of Cash Flows (Indirect Method Focus)",
+      "concept": "Adjustment Rules: The AOLS Framework",
       "error": "Model request failed (429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit"
     },
     {
-      "topic": "Budgeting Concepts & Behavioral Issues",
-      "concept": "Budget Slack (Padding)",
+      "topic": "Statement of Cash Flows (Indirect Method Focus)",
+      "concept": "Memory Aid: \"AOLS\"",
       "error": "Model request failed (429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit"
     },
     {
-      "topic": "Budgeting Concepts & Behavioral Issues",
-      "concept": "Behavioral Implications & Goal Congruence",
+      "topic": "Statement of Cash Flows (Indirect Method Focus)",
+      "concept": "Working Capital Adjustment Quick Reference",
+      "error": "Model request failed (429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit"
+    },
+    {
+      "topic": "Statement of Cash Flows (Indirect Method Focus)",
+      "concept": "The \"Double-Accounting\" Traps",
+      "error": "Model request failed (429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit"
+    },
+    {
+      "topic": "Statement of Cash Flows (Indirect Method Focus)",
+      "concept": "1. Gains/Losses on Asset Sales",
+      "error": "Model request failed (429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit"
+    },
+    {
+      "topic": "Statement of Cash Flows (Indirect Method Focus)",
+      "concept": "2. Amortization of Bond Discount/Premium",
+      "error": "Model request failed (429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit"
+    },
+    {
+      "topic": "Statement of Cash Flows (Indirect Method Focus)",
+      "concept": "3. Equity Method Earnings",
+      "error": "Model request failed (429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit"
+    },
+    {
+      "topic": "Statement of Cash Flows (Indirect Method Focus)",
+      "concept": "Non-Cash Investing and Financing Activities",
+      "error": "Model request failed (429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit"
+    },
+    {
+      "topic": "Statement of Shareholders' Equity",
+      "concept": "The \"No Income\" Rule for Treasury Stock",
+      "error": "Model request failed (429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit"
+    },
+    {
+      "topic": "Statement of Cash Flows (Indirect Method Focus)",
+      "concept": "🔵 Logic / Framework",
+      "error": "Model request failed (429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit"
+    },
+    {
+      "topic": "Statement of Cash Flows (Indirect Method Focus)",
+      "concept": "Cash Flow Classification Decision Tree",
+      "error": "Model request failed (429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit"
+    },
+    {
+      "topic": "Statement of Cash Flows (Indirect Method Focus)",
+      "concept": "Indirect Method Adjustment Framework: \"N-D-G-W\"",
+      "error": "Model request failed (429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit"
+    },
+    {
+      "topic": "Statement of Cash Flows (Indirect Method Focus)",
+      "concept": "Interest vs. Dividends: The \"I-O, D-F\" Rule",
+      "error": "Model request failed (429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit"
+    },
+    {
+      "topic": "Statement of Cash Flows (Indirect Method Focus)",
+      "concept": "Non-Cash Activity Decision Rule",
+      "error": "Model request failed (429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit"
+    },
+    {
+      "topic": "Notes, Accounting Policies, & Fair Value Hierarchy Disclosures",
+      "concept": "Why Notes Matter: The \"Fine Print\" That Makes Statements Complete",
+      "error": "Model request failed (429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit"
+    },
+    {
+      "topic": "Notes, Accounting Policies, & Fair Value Hierarchy Disclosures",
+      "concept": "1. Summary of Significant Accounting Policies (The \"First Note\")",
+      "error": "Model request failed (429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit"
+    },
+    {
+      "topic": "Notes, Accounting Policies, & Fair Value Hierarchy Disclosures",
+      "concept": "2. Specific Disclosures: Recognition vs. Disclosure Thresholds",
+      "error": "Model request failed (429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit"
+    },
+    {
+      "topic": "Notes, Accounting Policies, & Fair Value Hierarchy Disclosures",
+      "concept": "3. Fair Value Hierarchy Disclosures (ASC 820)",
+      "error": "Model request failed (429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit"
+    },
+    {
+      "topic": "Notes, Accounting Policies, & Fair Value Hierarchy Disclosures",
+      "concept": "4. Accounting Changes & Error Corrections (ASC 250)",
+      "error": "Model request failed (429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit"
+    },
+    {
+      "topic": "Notes, Accounting Policies, & Fair Value Hierarchy Disclosures",
+      "concept": "🔵 Logic / Framework",
+      "error": "Model request failed (429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit"
+    },
+    {
+      "topic": "Notes, Accounting Policies, & Fair Value Hierarchy Disclosures",
+      "concept": "Note Disclosure Decision Tree",
+      "error": "Model request failed (429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit"
+    },
+    {
+      "topic": "Notes, Accounting Policies, & Fair Value Hierarchy Disclosures",
+      "concept": "Memory Aids",
+      "error": "Model request failed (429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit"
+    },
+    {
+      "topic": "Subsequent Events & Related Party Disclosures",
+      "concept": "The Two Types of Subsequent Events",
+      "error": "Model request failed (429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit"
+    },
+    {
+      "topic": "Subsequent Events & Related Party Disclosures",
+      "concept": "The Dividend Exception (Major Exam Trap)",
+      "error": "Model request failed (429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit"
+    },
+    {
+      "topic": "Subsequent Events & Related Party Disclosures",
+      "concept": "The Evaluation Period: Public vs. Private Cutoffs",
+      "error": "Model request failed (429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit"
+    },
+    {
+      "topic": "Subsequent Events & Related Party Disclosures",
+      "concept": "Part 2: Related Party Disclosures (ASC 850) — The \"Inside Dealings\"",
+      "error": "Model request failed (429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit"
+    },
+    {
+      "topic": "Subsequent Events & Related Party Disclosures",
+      "concept": "The \"Arm's-Length\" Trap",
+      "error": "Model request failed (429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit"
+    },
+    {
+      "topic": "Subsequent Events & Related Party Disclosures",
+      "concept": "🔵 Logic / Framework",
+      "error": "Model request failed (429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit"
+    },
+    {
+      "topic": "Subsequent Events & Related Party Disclosures",
+      "concept": "Subsequent Event Decision Tree",
+      "error": "Model request failed (429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit"
+    },
+    {
+      "topic": "Subsequent Events & Related Party Disclosures",
+      "concept": "Related Party Disclosure Checklist",
+      "error": "Model request failed (429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit"
+    },
+    {
+      "topic": "Subsequent Events & Related Party Disclosures",
+      "concept": "Memory Aids",
+      "error": "Model request failed (429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit"
+    },
+    {
+      "topic": "Earnings Per Share (Basic & Diluted)",
+      "concept": "section-0",
+      "error": "Model request failed (429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit"
+    },
+    {
+      "topic": "Earnings Per Share (Basic & Diluted)",
+      "concept": "Basic EPS: The Foundation",
+      "error": "Model request failed (429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit"
+    },
+    {
+      "topic": "Earnings Per Share (Basic & Diluted)",
+      "concept": "Weighted Average Shares: The Timing Game",
+      "error": "Model request failed (429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit"
+    },
+    {
+      "topic": "Earnings Per Share (Basic & Diluted)",
+      "concept": "Diluted EPS: \"What If Everyone Converted?\"",
+      "error": "Model request failed (429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit"
+    },
+    {
+      "topic": "Earnings Per Share (Basic & Diluted)",
+      "concept": "Treasury Stock Method: Options & Warrants",
+      "error": "Model request failed (429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit"
+    },
+    {
+      "topic": "Earnings Per Share (Basic & Diluted)",
+      "concept": "If-Converted Method: Convertible Securities",
+      "error": "Model request failed (429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit"
+    },
+    {
+      "topic": "Earnings Per Share (Basic & Diluted)",
+      "concept": "Antidilution: The \"Exclude If It Helps\" Rule",
+      "error": "Model request failed (429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit"
+    },
+    {
+      "topic": "Earnings Per Share (Basic & Diluted)",
+      "concept": "Sequencing: \"Most Dilutive First\"",
+      "error": "Model request failed (429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit"
+    },
+    {
+      "topic": "Earnings Per Share (Basic & Diluted)",
+      "concept": "Presentation Requirements",
+      "error": "Model request failed (429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit"
+    },
+    {
+      "topic": "Earnings Per Share (Basic & Diluted)",
+      "concept": "🔵 Logic / Framework",
+      "error": "Model request failed (429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit"
+    },
+    {
+      "topic": "Earnings Per Share (Basic & Diluted)",
+      "concept": "EPS Calculation Framework: \"N-D-T-I-S\"",
+      "error": "Model request failed (429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit"
+    },
+    {
+      "topic": "Earnings Per Share (Basic & Diluted)",
+      "concept": "Treasury Stock Method Decision Tree",
+      "error": "Model request failed (429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit"
+    },
+    {
+      "topic": "Earnings Per Share (Basic & Diluted)",
+      "concept": "If-Converted Method Decision Tree",
+      "error": "Model request failed (429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit"
+    },
+    {
+      "topic": "Earnings Per Share (Basic & Diluted)",
+      "concept": "Weighted Average Shares: Key Rules",
+      "error": "Model request failed (429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit"
+    },
+    {
+      "topic": "Earnings Per Share (Basic & Diluted)",
+      "concept": "Antidilution Quick Reference",
+      "error": "Model request failed (429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit"
+    },
+    {
+      "topic": "Segment Reporting & Interim Financial Reporting",
+      "concept": "Part 1: Segment Reporting (ASC 280) — \"How the CODM Sees the Business\"",
+      "error": "Model request failed (429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit"
+    },
+    {
+      "topic": "Segment Reporting & Interim Financial Reporting",
+      "concept": "The 10% Quantitative Thresholds",
+      "error": "Model request failed (429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit"
+    },
+    {
+      "topic": "Segment Reporting & Interim Financial Reporting",
+      "concept": "The 75% External Revenue Test (The \"Safety Net\")",
+      "error": "Model request failed (429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit"
+    },
+    {
+      "topic": "Segment Reporting & Interim Financial Reporting",
+      "concept": "Aggregation Criteria",
+      "error": "Model request failed (429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit"
+    },
+    {
+      "topic": "Segment Reporting & Interim Financial Reporting",
+      "concept": "Part 2: Interim Financial Reporting (ASC 270) — \"The Integral View\"",
+      "error": "Model request failed (429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit"
+    },
+    {
+      "topic": "Segment Reporting & Interim Financial Reporting",
+      "concept": "Interim Income Taxes (The AETR Method)",
+      "error": "Model request failed (429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit"
+    },
+    {
+      "topic": "Segment Reporting & Interim Financial Reporting",
+      "concept": "Special Interim Issues (Exam Traps)",
+      "error": "Model request failed (429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit"
+    },
+    {
+      "topic": "Segment Reporting & Interim Financial Reporting",
+      "concept": "🔵 Logic / Framework",
+      "error": "Model request failed (429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit"
+    },
+    {
+      "topic": "Segment Reporting & Interim Financial Reporting",
+      "concept": "Segment Reporting Decision Tree",
+      "error": "Model request failed (429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit"
+    },
+    {
+      "topic": "Segment Reporting & Interim Financial Reporting",
+      "concept": "Memory Aids",
+      "error": "Model request failed (429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit"
+    },
+    {
+      "topic": "Not-for-Profit (NFP) Financial Statements & Net Assets",
+      "concept": "How NFP Reporting Differs from Business Entities",
+      "error": "Model request failed (429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit"
+    },
+    {
+      "topic": "Not-for-Profit (NFP) Financial Statements & Net Assets",
+      "concept": "The Two-Class Net Asset Model (ASU 2016-14)",
+      "error": "Model request failed (429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit"
+    },
+    {
+      "topic": "Not-for-Profit (NFP) Financial Statements & Net Assets",
+      "concept": "Reclassification: Net Assets Released from Restrictions",
+      "error": "Model request failed (429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit"
+    },
+    {
+      "topic": "Not-for-Profit (NFP) Financial Statements & Net Assets",
+      "concept": "The Four Required NFP Financial Statements",
+      "error": "Model request failed (429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit"
+    },
+    {
+      "topic": "Not-for-Profit (NFP) Financial Statements & Net Assets",
+      "concept": "Statement of Functional Expenses: Nature × Function",
+      "error": "Model request failed (429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit"
+    },
+    {
+      "topic": "Not-for-Profit (NFP) Financial Statements & Net Assets",
+      "concept": "Contributions: Unconditional vs. Conditional",
+      "error": "Model request failed (429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit"
+    },
+    {
+      "topic": "Not-for-Profit (NFP) Financial Statements & Net Assets",
+      "concept": "Contribution Revenue Classification",
+      "error": "Model request failed (429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit"
+    },
+    {
+      "topic": "Not-for-Profit (NFP) Financial Statements & Net Assets",
+      "concept": "Endowments and UPMIFA",
+      "error": "Model request failed (429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit"
+    },
+    {
+      "topic": "Not-for-Profit (NFP) Financial Statements & Net Assets",
+      "concept": "Types of Endowments",
+      "error": "Model request failed (429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit"
+    },
+    {
+      "topic": "Not-for-Profit (NFP) Financial Statements & Net Assets",
+      "concept": "Underwater Endowments",
+      "error": "Model request failed (429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit"
+    },
+    {
+      "topic": "Not-for-Profit (NFP) Financial Statements & Net Assets",
+      "concept": "Liquidity and Availability Disclosures",
+      "error": "Model request failed (429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit"
+    },
+    {
+      "topic": "Not-for-Profit (NFP) Financial Statements & Net Assets",
+      "concept": "Statement of Cash Flows: 2025/2026 Blueprint Update",
+      "error": "Model request failed (429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit"
+    },
+    {
+      "topic": "Not-for-Profit (NFP) Financial Statements & Net Assets",
+      "concept": "Investment Return Presentation",
+      "error": "Model request failed (429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit"
+    },
+    {
+      "topic": "Not-for-Profit (NFP) Financial Statements & Net Assets",
+      "concept": "🔵 Logic / Framework",
+      "error": "Model request failed (429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit"
+    },
+    {
+      "topic": "Not-for-Profit (NFP) Financial Statements & Net Assets",
+      "concept": "NFP Revenue Recognition Decision Tree",
+      "error": "Model request failed (429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit"
+    },
+    {
+      "topic": "Not-for-Profit (NFP) Financial Statements & Net Assets",
+      "concept": "Net Asset Classification Decision Tree",
+      "error": "Model request failed (429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit"
+    },
+    {
+      "topic": "Statement of Cash Flows (Indirect Method Focus)",
+      "concept": "Direct vs. Indirect Method Comparison",
+      "error": "Model request failed (429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit"
+    },
+    {
+      "topic": "Not-for-Profit (NFP) Financial Statements & Net Assets",
+      "concept": "Exchange vs. Non-Exchange Transactions",
+      "error": "Model request failed (429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit"
+    },
+    {
+      "topic": "Not-for-Profit (NFP) Financial Statements & Net Assets",
+      "concept": "Memory Aids",
+      "error": "Model request failed (429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit"
+    },
+    {
+      "topic": "Not-for-Profit (NFP) Financial Statements & Net Assets",
+      "concept": "Net Asset Classes: \"W-W\"",
+      "error": "Model request failed (429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit"
+    },
+    {
+      "topic": "Not-for-Profit (NFP) Financial Statements & Net Assets",
+      "concept": "NFP Financial Statements: \"FAFS\"",
+      "error": "Model request failed (429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit"
+    },
+    {
+      "topic": "Not-for-Profit (NFP) Financial Statements & Net Assets",
+      "concept": "Contribution Recognition: \"U-C\"",
+      "error": "Model request failed (429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit"
+    },
+    {
+      "topic": "Not-for-Profit (NFP) Financial Statements & Net Assets",
+      "concept": "Functional Expense Categories: \"PMF\"",
+      "error": "Model request failed (429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit"
+    },
+    {
+      "topic": "Not-for-Profit (NFP) Financial Statements & Net Assets",
+      "concept": "Endowment Rule: \"Donor = WITH; Board = WITHOUT\"",
+      "error": "Model request failed (429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit"
+    },
+    {
+      "topic": "Subsequent Events & Related Party Disclosures",
+      "concept": "Part 1: Subsequent Events (ASC 855) — The \"Gap Period\"",
+      "error": "Model request failed (429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit"
+    },
+    {
+      "topic": "Statement of Shareholders' Equity",
+      "concept": "Key Transactions and Their Equity Impact",
       "error": "Model request failed (429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit"
     }
   ]
