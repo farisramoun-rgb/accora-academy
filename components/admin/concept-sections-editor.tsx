@@ -24,10 +24,13 @@ import type { ConceptPart, ConceptSection } from "@/types/topic-content";
 
 const PART_KIND_OPTIONS: Array<{ value: string; label: string }> = [
   { value: "definition", label: "Definition" },
+  { value: "plainLanguage", label: "Plain Language" },
   { value: "body", label: "Body" },
   { value: "example", label: "Example" },
   { value: "examInsight", label: "Exam Insight" },
   { value: "analogy", label: "Analogy" },
+  { value: "rule", label: "Key Rule" },
+  { value: "memoryAid", label: "Memory Aid" },
 ];
 
 interface ConceptSectionsEditorProps {

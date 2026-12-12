@@ -297,7 +297,7 @@ export default function TopicPage() {
     conceptSections.some(
       (s) => s.definition || s.plainLanguage || s.analogy || s.body || s.examInsight ||
         s.definitionAr || s.plainLanguageAr || s.analogyAr || s.bodyAr || s.examInsightAr ||
-        (s.parts?.some((p) => p.text?.trim()))
+        (s.parts?.some((p) => p.text?.trim() || (p.blocks?.length ?? 0) > 0))
     ) || topic.lessons.length > 0;
   const hasFramework = !!rich?.framework;
   const hasWorkedExample = !!rich?.workedExample;

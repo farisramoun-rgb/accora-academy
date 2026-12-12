@@ -130,8 +130,12 @@ export interface MediaAttachment {
 /** One ordered part of a concept section in the imported block model. */
 export interface ConceptPart {
   id: string;
-  kind: "definition" | "body" | "example" | "examInsight" | "analogy" | string;
+  kind: "definition" | "body" | "example" | "examInsight" | "analogy" | "plainLanguage" | "rule" | "memoryAid" | string;
+  /** Sub-heading from the document, shown above the part (cards use it as their label). */
+  title?: string;
   text: string;
+  /** Tables/lists that belong to this part (imported documents with structured data). */
+  blocks?: ContentBlock[];
 }
 
 export interface ConceptSection {

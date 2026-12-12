@@ -5,12 +5,18 @@
  *   C:\Users\Repair\Desktop\Accounting Platform\CPA\Content\<PART> 2026\X.Y.docx
  *   for PART in FAR, AUD, REG, TCP, ISC, BAR.
  *
- * Creates books/chapters/topics under the CPA certification when missing and fills
- * richContent in the document-template shape used by the study page:
- * objectives, conceptSections[].parts (definition/body/example/examInsight/analogy),
- * framework.blocks, workedExample (steps with blocks), commonMistakes, examStrategy
- * (triggers + shortcut groups + lists), quickCheck, tbsPractice, scenarioApplication,
- * finalSummary. Existing simulators are always preserved.
+ * The CPA documents use real Word heading styles:
+ *   Heading1 → document sections (Learning Objective, Concept Explanation, …)
+ *   Heading2 → concept titles / scenario titles
+ *   Heading3 → sub-headings inside a concept, worked-example situation, memory aid, …
+ * Assembly is driven by those levels, so every concept becomes its own card with
+ * Definition / Plain Language / Example / Exam Insight parts, and every table in the
+ * document is carried into the matching block (tables used to be replaced by
+ * "[TABLE:nxm]" placeholders).
+ *
+ * Creates books/chapters/topics under the CPA certification when missing. Existing
+ * topics are matched by chapter + topic number (stable URLs) and simulators are
+ * preserved by concept title.
  *
  *   pnpm exec tsx scripts/import-cpa-topics.mts              # dry-run report (no writes)
  *   pnpm exec tsx scripts/import-cpa-topics.mts --apply      # create/update + backup first
@@ -28,6 +34,14 @@ const PART_FILTER = (() => {
 })();
 const PARTS = ["FAR", "AUD", "REG", "TCP", "ISC", "BAR"];
 const CPA_CONTENT = "C:\\Users\\Repair\\Desktop\\Accounting Platform\\CPA\\Content";
+const TOC_FILES: Record<string, string> = {
+  FAR: "Table content.docx",
+  AUD: "AUD Content.docx",
+  REG: "REG Content.docx",
+  TCP: "Content.docx",
+  ISC: "Content.docx",
+  BAR: "BAR Content.docx",
+};
 
 const decode = (s: string) =>
   s.replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">")
@@ -84,7 +98,7 @@ async function parseDocx(file: string) {
   const zip = await JSZip.loadAsync(fs.readFileSync(file));
   const xml = await zip.file("word/document.xml")!.async("string");
   let numberingXml = "";
-  if (zip.file("word/numbering.xml")) numberingXml = await zip.file("word/numbering.xml").async("string");
+  if (zip.file("word/numbering.xml")) numberingXml = await zip.file("word/numbering.xml")!.async("string");
 
   const numToAbstract = new Map<string, string>();
   for (const m of numberingXml.matchAll(/<w:num w:numId="(\d+)"[^>]*>\s*<w:abstractNumId w:val="(\d+)"/g)) {
@@ -131,9 +145,8 @@ async function parseDocx(file: string) {
 
 // ---------------- text helpers ----------------
 const isSep = (t: string) => /^[━─═\-]{3,}$/.test(t);
-const isArrow = (t: string) => /^[↓↑→➔➜⬇⬆]/.test(t);
-const clean = (t: string) => t.replace(/^[•\-–—]\s*/, "").trim();
-const EMOJI_RE = /^[\u{1F300}-\u{1FAFF}\u2600-\u27BF\u{2B00}-\u{2BFF}⬀-⬿✅❌]\s*/u;
+const clean = (t: string) => t.replace(/^[•●▪\-–—]\s*/, "").trim();
+const EMOJI_RE = /^[\u{1F300}-\u{1FAFF}\u2600-\u27BF\u{2B00}-\u{2BFF}⬀-⬿✅❌🆕🎓📈📉]\s*/u;
 const stripEmoji = (t: string) => t.replace(EMOJI_RE, "").trim();
 
 function kvSegments(text: string): string[] | null {
@@ -182,18 +195,6 @@ function splitOptions(text: string) {
   return { question, options, answer: ans };
 }
 
-function parseQuestionStem(raw: string): { question: string; correctIndex: number; explanation?: string } | null {
-  const expIdx = raw.indexOf(" Explanation:");
-  const main = expIdx > 0 ? raw.slice(0, expIdx).trim() : raw;
-  const explanation = expIdx > 0 ? raw.slice(expIdx + " Explanation:".length).trim() : undefined;
-  const ansMatch = main.match(/✅\s*Answer:\s*([A-D])/i) || main.match(/\bAnswer:\s*([A-D])\b/);
-  if (!ansMatch) return null;
-  const correctIndex = "ABCD".indexOf(ansMatch[1].toUpperCase());
-  const split = splitOptions(main.slice(0, ansMatch.index).trim());
-  if (!split || split.options.length < 2) return null;
-  return { question: split.question, correctIndex, explanation };
-}
-
 // ---------------- section classification ----------------
 type SectionId =
   | "objectives" | "concept" | "framework" | "worked" | "mistakes"
@@ -201,122 +202,120 @@ type SectionId =
 
 function classifySection(text: string): SectionId | null {
   const t = stripEmoji(text);
-  if (/^Learning Objective/.test(t)) return "objectives";
-  if (/^Concept Explanation/.test(t)) return "concept";
-  if (/^Core Framework/.test(t)) return "framework";
-  if (/^Worked Example/.test(t)) return "worked";
-  if (/^Common Mistakes/.test(t)) return "mistakes";
-  if (/^Exam Strategy/.test(t)) return "strategy";
-  if (/^Quick Check/.test(t)) return "quickcheck";
-  if (/^Scenario-Based Application/.test(t)) return "scenario";
-  if (/^(Final Summary|Summary of Key Takeaways)/.test(t)) return "summary";
+  if (/^Learning Objective/i.test(t)) return "objectives";
+  if (/^Concept Explanation/i.test(t)) return "concept";
+  if (/^Core Framework|^Logic\s*\/\s*Formula\s*\/\s*Framework/i.test(t)) return "framework";
+  if (/^Worked Example/i.test(t)) return "worked";
+  if (/^Common Mistakes/i.test(t)) return "mistakes";
+  if (/^Exam Strategy/i.test(t)) return "strategy";
+  if (/^Quick Check/i.test(t)) return "quickcheck";
+  if (/^Scenario-Based Application/i.test(t)) return "scenario";
+  if (/^(Final Summary|Summary of Key Takeaways)/i.test(t)) return "summary";
   return null;
 }
 
 const EMOJI_START = /^[\u{1F000}-\u{1FAFF}\u2600-\u27BF\u{2B00}-\u{2BFF}⬀-⬿]/u;
-const isSectionHeading = (t: string) => EMOJI_START.test(t) && classifySection(t) !== null && t.length <= 120;
 
-function isHeadingLike(text: string, rec: ParaRec): boolean {
-  if (rec.numId) return false;
-  if (text.length > 88 || text.split(/\s+/).length > 13) return false;
-  if (/[,;:]$/.test(text) || /[.!?]$/.test(text)) return false;
-  if (/^[A-D][.)]/.test(text)) return false;
-  return rec.boldRatio > 0.75 || /^[A-Z0-9]/.test(text) && !/[.!?]$/.test(text) && text.length <= 70 && (rec.boldRatio > 0.4 || /^[A-Z][A-Za-z ]{2,}$/.test(text.replace(/\d+\.\s*/, "")));
+function headingLevel(rec: ParaRec): number {
+  const m = /^Heading(\d)$/i.exec(rec.style);
+  if (m) return Number(m[1]);
+  if (rec.style === "Title") return 1;
+  if (EMOJI_START.test(rec.text) && classifySection(rec.text) !== null && rec.text.length <= 120) return 1;
+  return 0;
 }
 
 function isListItem(rec: ParaRec): boolean {
-  return rec.numId !== null || rec.style === "ListParagraph" || /^•\s/.test(rec.text);
+  return rec.numId !== null || rec.style === "ListParagraph" || /^[•●▪]\s/.test(rec.text);
 }
 
-// ---------------- block building ----------------
+function partKindOf(label: string): string {
+  const t = stripEmoji(label).replace(/:$/, "").trim();
+  if (/^(plain language|in plain|plain english)/i.test(t)) return "plainLanguage";
+  if (/^definition/i.test(t)) return "definition";
+  if (/^examples?\b/i.test(t)) return "example";
+  if (/^analogy/i.test(t)) return "analogy";
+  if (/^memory aid/i.test(t)) return "memoryAid";
+  if (/^(key )?rule\b|^bright[- ]line|^prohibition/i.test(t)) return "rule";
+  if (/insight|trap|exam tip|watch out|common error|pitfall|exam focus/i.test(t)) return "examInsight";
+  return "body";
+}
+
+const INLINE_PART_RE =
+  /^(Definition|Plain Language|In Plain Language|Examples?|Analogy|Exam Insight|Exam Tip|Key Rule|Rule|Memory Aid|Trap|(?:CPA|CMA|AUD|FAR|REG|TCP|ISC|BAR)\s+(?:AUD|FAR|REG|TCP|ISC|BAR)?\s*Insight)\s*:\s*(.+)$/i;
+
+// ---------------- block helpers ----------------
 let blockSeq = 0;
 const bid = (prefix: string) => `${prefix}-${++blockSeq}`;
 const item = (text: string) => ({ id: bid("item"), text: clean(text) });
 
-function joinParas(texts: string[]): string {
-  return texts.map((t) => t.trim()).filter(Boolean).join("\n\n");
-}
-
-interface BlockSink {
-  blocks: any[];
-}
-function pushTextBlock(sink: BlockSink, texts: string[]) {
-  const text = joinParas(texts);
-  if (!text) return;
-  const last = sink.blocks[sink.blocks.length - 1];
-  if (last && (last.kind === "notes" || last.kind === "text") && !last.title) {
-    last.text = `${last.text}\n\n${text}`;
-  } else {
-    sink.blocks.push({ id: bid("blk"), kind: "text", text });
-  }
-}
-function pushTitle(sink: BlockSink, title: string) {
-  sink.blocks.push({ id: bid("blk"), kind: "text", title, text: "" });
-}
-function pushBlock(sink: BlockSink, block: any) {
-  sink.blocks.push(block);
-}
-function pushTableBlock(sink: BlockSink, rows: Table, title?: string) {
-  if (!rows.length) return;
-  const header = rows[0];
-  const isHeader = rows.length > 1 && header.every((c) => c.length <= 60) && header.some((c) => c.length > 0);
-  const block: any = {
+function tableBlock(rows: Table, title?: string): any | null {
+  const cleaned = rows
+    .map((r) => r.map((c) => c.replace(/\s+/g, " ").trim()))
+    .filter((r) => r.some(Boolean));
+  if (!cleaned.length) return null;
+  const width = Math.max(...cleaned.map((r) => r.length), 1);
+  const norm = cleaned.map((r) => {
+    const out = [...r];
+    while (out.length < width) out.push("");
+    return out.slice(0, width);
+  });
+  const header = norm[0];
+  const headerCells = header.filter(Boolean).length;
+  const hasHeader =
+    norm.length > 1 &&
+    headerCells >= Math.ceil(width * 0.6) &&
+    header.every((c) => c.length <= 80);
+  return {
     id: bid("blk"),
     kind: "table",
     ...(title ? { title } : {}),
-    columns: isHeader ? header : [],
-    rows: isHeader ? rows.slice(1) : rows,
+    columns: hasHeader ? header : [],
+    rows: hasHeader ? norm.slice(1) : norm,
   };
-  sink.blocks.push(block);
-}
-function pushKvBlock(sink: BlockSink, segments: string[]) {
-  const pairs = segments.map((s) => {
-    const i = s.indexOf(": ");
-    return i === -1 ? [s, ""] : [s.slice(0, i + 1), s.slice(i + 2)];
-  });
-  sink.blocks.push({
-    id: bid("blk"),
-    kind: "table",
-    columns: ["Item", "Value"],
-    rows: pairs,
-  });
 }
 
-function isFlowText(text: string): boolean {
-  return text.length <= 340 && (text.match(/→/g) ?? []).length >= 3;
-}
-
-interface SinkOpts {
-  fmtFor: (numId: string, ilvl: number) => string;
-}
-
-/** Consumes a run of list items starting at idx; appends bulletList/steps blocks. */
-function consumeList(
-  seq: Array<{ type: "p"; rec: ParaRec } | { type: "tbl"; rows: Table }>,
-  start: number,
-  sink: BlockSink,
-  fmtFor: SinkOpts["fmtFor"],
-): number {
-  let i = start;
-  const items: any[] = [];
-  let fmt = "bullet";
-  while (i < seq.length) {
-    const el = seq[i];
-    if (el.type !== "p") break;
-    const rec = el.rec;
-    if (!isListItem(rec)) break;
-    if (rec.numId) fmt = fmtFor(rec.numId, rec.ilvl);
-    const t = clean(rec.text);
-    if (t) items.push(item(t));
-    i++;
-  }
-  if (items.length === 0) return start + 1;
-  if (fmt === "bullet" || fmt === "none") {
-    pushBlock(sink, { id: bid("blk"), kind: "bulletList", items });
+function pushTextBlock(blocks: any[], texts: string[]) {
+  const text = texts.map((t) => t.trim()).filter(Boolean).join("\n\n");
+  if (!text) return;
+  const last = blocks[blocks.length - 1];
+  if (last && (last.kind === "notes" || last.kind === "text") && !last.title) {
+    last.text = `${last.text}\n\n${text}`;
   } else {
-    pushBlock(sink, { id: bid("blk"), kind: "steps", steps: items });
+    blocks.push({ id: bid("blk"), kind: "text", text });
   }
-  return i;
+}
+function pushTitle(blocks: any[], title: string) {
+  blocks.push({ id: bid("blk"), kind: "text", title, text: "" });
+}
+function pushTitleAndText(blocks: any[], title: string, text: string) {
+  blocks.push({ id: bid("blk"), kind: "text", title, text });
+}
+function pushList(blocks: any[], items: any[], ordered: boolean) {
+  if (!items.length) return;
+  const kind = ordered ? "steps" : "bulletList";
+  const key = ordered ? "steps" : "items";
+  const last = blocks[blocks.length - 1];
+  if (last && last.kind === kind) last[key].push(...items);
+  else blocks.push({ id: bid("blk"), kind, [key]: items });
+}
+function pushTableBlock(blocks: any[], rows: Table, title?: string) {
+  const block = tableBlock(rows, title);
+  if (block) blocks.push(block);
+}
+
+function joinText(list: string[]): string {
+  return list.map((t) => t.trim()).filter(Boolean).join("\n\n");
+}
+
+function blocksToText(blocks: any[]): string {
+  const out: string[] = [];
+  for (const b of blocks) {
+    if (b.text) out.push(b.text);
+    for (const it of b.items ?? []) out.push(typeof it === "string" ? it : it.text);
+    for (const st of b.steps ?? []) out.push(typeof st === "string" ? st : st.text);
+    for (const row of b.rows ?? []) out.push(row.filter(Boolean).join(" — "));
+  }
+  return out.join("\n\n");
 }
 
 // ---------------- document assembly ----------------
@@ -328,29 +327,128 @@ interface ImportedTopic {
   duration?: string;
   difficulty?: string;
   objectives: Array<{ id: string; text: string }>;
-  conceptSections: Array<{ id: string; title?: string; parts: Array<{ id: string; kind: string; text: string }> }>;
-  framework: { mnemonic?: string; blocks: any[] };
-  workedExample: { scenario?: string; given: string[]; steps: Array<{ id: string; text: string; reasoning?: string; blocks?: any[] }>; conclusion: string; examInsight?: string };
+  conceptSections: Array<{ id: string; title?: string; parts: any[] }>;
+  framework: { blocks: any[] };
+  workedExample: any;
   commonMistakes: Array<{ id: string; mistake: string; correction: string; why?: string }>;
   examStrategy: any;
-  quickCheck: Array<{ question: string; options: string[]; correctIndex: number; explanation?: string }>;
+  mostStudentsFail: any[];
+  quickCheck: any[];
   tbsPractice?: { prompt: string; modelAnswer: string };
-  scenarioApplication?: { scenario?: string; blocks: any[]; insight?: string };
+  scenarioApplication?: any;
   finalSummary?: { blocks: any[] };
   contentIntro?: string;
+  derivedTitle?: string;
 }
 
-function assemble(elems: Array<{ type: "p"; rec: ParaRec } | { type: "tbl"; rows: Table }>, fmtFor: SinkOpts["fmtFor"]): ImportedTopic {
+// ---------------- fused-heading normalization ----------------
+/**
+ * Some CPA documents (mostly REG/TCP, a couple of ISC) were exported without clean
+ * heading paragraphs: the section label and the following text landed in one paragraph,
+ * e.g. "🟡 Concept Explanation What Is …? Section 501(c)(3) …". Others kept sub-headings
+ * as bold-only paragraphs. These helpers rebuild virtual headings before assembly so the
+ * heading-driven importer treats those documents exactly like the clean ones.
+ */
+const SECTION_PREFIX_RE =
+  /^([\u{1F000}-\u{1FAFF}\u2600-\u27BF\u{2B00}-\u{2BFF}⬀-⬿])\s*(Learning Objective|Concept Explanation|Core Framework|Logic\s*\/\s*Formula\s*\/\s*Framework|Worked Example(?:\s*\([^)]*\))?(?:\s*[—–-]\s*[^:]{1,60})?|Common Mistakes|Exam Strategy(?:\s*&\s*Tips)?|Quick Check(?:\s*\([^)]*\))?|Scenario-Based Application|Summary of Key Takeaways|Final Summary)(?=\s|[:—–-]|$)[:—–-]?\s*([\s\S]*)$/u;
+
+function splitConceptHeading(rest: string): { title?: string; body: string } {
+  const t = rest.trim();
+  if (!t) return { body: "" };
+  const question = t.match(/^(.{10,140}?\?)\s+(.+)$/);
+  if (question) return { title: question[1].trim(), body: question[2].trim() };
+  const sentence = t.match(/^([^.?!]{10,120}\.)\s+(.+)$/);
+  if (sentence && sentence[1].split(/\s+/).length <= 18) {
+    return { title: sentence[1].replace(/\.$/, "").trim(), body: sentence[2].trim() };
+  }
+  const colon = t.match(/^(.{5,100}:)\s+(.+)$/);
+  if (colon) return { title: colon[1].trim(), body: colon[2].trim() };
+  return { body: t };
+}
+
+function splitInlineFragments(text: string): string[] {
+  const parts = text.split(/\s*🔹\s*/u).map((s) => s.trim()).filter(Boolean);
+  return parts.length ? parts : [text];
+}
+
+type SeqEl = { type: "p"; rec: ParaRec } | { type: "tbl"; rows: Table };
+
+function normalizeElems(seq: SeqEl[]): SeqEl[] {
+  const out: SeqEl[] = [];
+  for (const el of seq) {
+    if (el.type !== "p") {
+      out.push(el);
+      continue;
+    }
+    const rec = el.rec;
+    const fused = rec.text.match(SECTION_PREFIX_RE);
+    if (fused) {
+      const rest = (fused[3] ?? "").trim();
+      const keyword = `${fused[1]} ${fused[2]}`.replace(/\s+/g, " ").trim();
+      if (!rest) {
+        out.push(el);
+        continue;
+      }
+      out.push({ type: "p", rec: { ...rec, text: keyword, style: "Heading1", numId: null, ilvl: 0, boldRatio: 1 } });
+      if (classifySection(keyword) === "concept") {
+        const { title, body } = splitConceptHeading(rest);
+        if (title) out.push({ type: "p", rec: { ...rec, text: title, style: "Heading2", numId: null, ilvl: 0, boldRatio: 0 } });
+        if (body) out.push({ type: "p", rec: { ...rec, text: body, style: "", numId: null, ilvl: 0, boldRatio: 0 } });
+      } else {
+        for (const piece of splitInlineFragments(rest)) {
+          out.push({ type: "p", rec: { ...rec, text: piece, style: "", numId: null, ilvl: 0, boldRatio: 0 } });
+        }
+      }
+      continue;
+    }
+
+    // "Pro Tips for XXX Exam Day 🔹 …" — split the label from its fused bullet items.
+    const proTips = rec.text.match(/^(Pro Tips for .{2,60}? Exam Day)\b[\s:—–-]*(.*)$/i);
+    if (proTips && !/^Heading/i.test(rec.style)) {
+      out.push({ type: "p", rec: { ...rec, text: proTips[1].trim(), style: "Heading3", numId: null, ilvl: 0 } });
+      const rest = proTips[2].trim();
+      if (rest) {
+        for (const piece of splitInlineFragments(rest)) {
+          out.push({ type: "p", rec: { ...rec, text: piece, style: "", numId: null, ilvl: 0, boldRatio: 0 } });
+        }
+      }
+      continue;
+    }
+
+    // Bold short paragraph → virtual Heading3 (documents without real heading styles).
+    if (
+      rec.numId === null &&
+      !/^Heading/i.test(rec.style) &&
+      rec.boldRatio >= 0.6 &&
+      rec.text.length <= 170 &&
+      !/^[🔹•●▪✅❌✗✓]/u.test(rec.text) &&
+      !/^(Answer|Explanation)\s*:/i.test(rec.text) &&
+      !/^[A-D][.)]\s/.test(rec.text)
+    ) {
+      out.push({ type: "p", rec: { ...rec, text: rec.text, style: "Heading3" } });
+      continue;
+    }
+
+    out.push(el);
+  }
+  return out;
+}
+
+function assemble(
+  elems: Array<{ type: "p"; rec: ParaRec } | { type: "tbl"; rows: Table }>,
+  fmtFor: (numId: string, ilvl: number) => string,
+): ImportedTopic {
   blockSeq = 0;
-  const seq = elems.filter((e) => !(e.type === "p" && isSep(e.rec.text)));
-  const firstP = seq.find((e) => e.type === "p") as { type: "p"; rec: ParaRec };
-  const titleMatch = firstP.rec.text.match(/^(\d+)\.(\d+)\s+(.+)$/);
-  const chapterNum = titleMatch ? Number(titleMatch[1]) : 0;
-  const topicNum = titleMatch ? Number(titleMatch[2]) : 0;
-  const title = titleMatch ? titleMatch[3].trim() : firstP.rec.text;
+  const seq = normalizeElems(elems.filter((e) => !(e.type === "p" && isSep(e.rec.text))));
+  const firstP = seq.find((e) => e.type === "p") as { type: "p"; rec: ParaRec } | undefined;
+  const rawTitle = firstP?.rec.text ?? "";
+  const titleMatch = rawTitle.match(/^(\d+\.\d+)\s+(.+)$/);
+  const chapterNum = firstP ? Number((rawTitle.match(/^(\d+)\.(\d+)/) || [])[1] ?? 0) : 0;
+  const topicNum = firstP ? Number((rawTitle.match(/^(\d+)\.(\d+)/) || [])[2] ?? 0) : 0;
+  const docTitle = (titleMatch ? titleMatch[2] : rawTitle).trim();
 
   const topic: ImportedTopic = {
-    title,
+    title: docTitle,
     chapterNum,
     topicNum,
     objectives: [],
@@ -359,474 +457,677 @@ function assemble(elems: Array<{ type: "p"; rec: ParaRec } | { type: "tbl"; rows
     workedExample: { given: [], steps: [], conclusion: "" },
     commonMistakes: [],
     examStrategy: { triggers: [] },
+    mostStudentsFail: [],
     quickCheck: [],
   };
 
   let section: SectionId = "preamble";
+  let inConceptRegion = false;
   let preambleParas: string[] = [];
-  let conceptSink: { title?: string; paras: string[] } | null = null;
-  let conceptParas: string[] = [];
-  const flushConcept = () => {
-    if (!conceptSink && conceptParas.length === 0) return;
-    const defs: Array<{ kind: string; texts: string[] }> = [];
-    for (const raw of conceptParas) {
-      const t = raw.trim();
-      if (!t) continue;
-      if (/^Definition:/i.test(t) || /^Plain Language:/i.test(t) || /^Example:/i.test(t) || /^Analogy:/i.test(t) || /^Exam Insight:/i.test(t)) {
-        const kind = t.split(":")[0].toLowerCase().replace(/\s+/g, "");
-        const body = "Definition".localeCompare("Definition") === 0 && /^Definition:/i.test(t)
-          ? t.slice(t.indexOf(":") + 1).trim()
-          : t.slice(t.indexOf(":") + 1).trim();
-        defs.push({ kind: kind === "plainlanguage" ? "definition" : kind, texts: body ? [body] : [] });
-      } else if (defs.length === 0) {
-        defs.push({ kind: "body", texts: [t] });
-      } else {
-        defs[defs.length - 1].texts.push(t);
-      }
+  let derivedTitle = "";
+
+  // ---- concept builder
+  let conceptParts: any[] = [];
+  let curPart: { kind: string; title?: string; text: string[]; blocks: any[] } | null = null;
+  let lastPartKind = "body";
+  let curConceptTitle: string | undefined;
+  let conceptStarted = false;
+
+  const pushPart = () => {
+    if (!curPart) return;
+    const text = joinText(curPart.text);
+    if (!text && curPart.blocks.length === 0) {
+      curPart = null;
+      return;
     }
-    const parts = defs
-      .filter((d) => d.texts.join(" ").trim())
-      .map((d) => ({ id: bid("part"), kind: d.kind, text: joinParas(d.texts) }));
-    const cs: any = { id: bid("concept"), parts };
-    if (conceptSink?.title) cs.title = conceptSink.title;
-    topic.conceptSections.push(cs);
-    conceptSink = null;
-    conceptParas = [];
+    const p: any = { id: bid("part"), kind: curPart.kind, text };
+    if (curPart.title) p.title = curPart.title;
+    if (curPart.blocks.length) p.blocks = curPart.blocks;
+    conceptParts.push(p);
+    curPart = null;
+  };
+  const startPart = (kind: string, title?: string) => {
+    pushPart();
+    lastPartKind = kind;
+    curPart = { kind, title, text: [], blocks: [] };
+  };
+  const ensurePart = () => {
+    if (!curPart) curPart = { kind: lastPartKind, title: undefined, text: [], blocks: [] };
+    return curPart;
+  };
+  const conceptText = (t: string) => {
+    const cur = ensurePart();
+    if (cur.blocks.length) {
+      const kind = cur.kind;
+      pushPart();
+      lastPartKind = kind;
+      curPart = { kind, text: [], blocks: [] };
+    }
+    curPart!.text.push(t);
+  };
+  const conceptList = (items: any[], ordered: boolean) => {
+    const cur = ensurePart();
+    pushList(cur.blocks, items, ordered);
+  };
+  const conceptTable = (rows: Table) => {
+    const cur = ensurePart();
+    if (cur.text.length) {
+      const kind = cur.kind;
+      pushPart();
+      lastPartKind = kind;
+      curPart = { kind, text: [], blocks: [] };
+    }
+    pushTableBlock(curPart!.blocks, rows);
+  };
+  const flushConcept = () => {
+    pushPart();
+    if (conceptParts.length === 0) {
+      curConceptTitle = undefined;
+      conceptStarted = false;
+      return;
+    }
+    const sec: any = { id: bid("concept"), parts: conceptParts };
+    if (curConceptTitle) sec.title = curConceptTitle;
+    topic.conceptSections.push(sec);
+    conceptParts = [];
+    curConceptTitle = undefined;
+    conceptStarted = false;
+  };
+  const startConcept = (title?: string) => {
+    flushConcept();
+    curConceptTitle = title;
+    conceptStarted = true;
   };
 
-  let workedSink: BlockSink = { blocks: [] };
-  let workedSteps: ImportedTopic["workedExample"]["steps"] = [];
+  // ---- worked example builder
+  let workedScenario: string[] = [];
+  let workedSteps: any[] = [];
   let curStep: { id: string; text: string; blocks: any[] } | null = null;
+  let workedPre: any[] = [];
+  let workedGiven: string[] = [];
+  let workedConclusion = "";
+  let workedInsight = "";
+  const workedSink = () => (curStep ? curStep.blocks : workedPre);
   const flushStep = () => {
     if (!curStep) return;
-    workedSteps.push({ id: curStep.id, text: curStep.text, ...(curStep.blocks.length ? { blocks: curStep.blocks } : {}) });
+    if (curStep.text || curStep.blocks.length) workedSteps.push(curStep);
     curStep = null;
   };
-  let scenarioSink: BlockSink = { blocks: [] };
-  let summarySink: BlockSink = { blocks: [] };
-  let strategySink: BlockSink = { blocks: [] };
+  const workedList = (items: any[], ordered: boolean) => pushList(workedSink(), items, ordered);
+  const workedTable = (rows: Table) => pushTableBlock(workedSink(), rows);
+  const workedText = (t: string) => pushTextBlock(workedSink(), [t]);
 
-  let pendingTbs: { prompt: string } | null = null;
-  let afterShortcutHeading = false;
+  // ---- framework / summary / scenario sinks
+  let workedStepTitled = "";
+  const fwBlocks: any[] = [];
+  const summaryBlocks: any[] = [];
+  const scenarioBlocks: any[] = [];
 
-  const addConceptPara = (t: string) => { conceptParas.push(t); };
+  // ---- exam strategy state
+  const triggers: any[] = [];
+  const groups: Array<{ id: string; title?: string; items: any[] }> = [];
+  let curGroup: { id: string; title?: string; items: any[] } | null = null;
+  let failMode = false;
+  let curFail: any = null;
+  let lastFailGroupTitle = "";
+  const newGroup = (title?: string) => {
+    if (curGroup && (curGroup.items?.length ?? 0) === 0) {
+      // Consecutive headings (e.g. "Memory Aids" → "Rules of Conduct" → mnemonic)
+      // describe one group; fold them into a single title instead of empty groups.
+      if (title) curGroup.title = curGroup.title ? `${curGroup.title} — ${title}` : title;
+      return curGroup;
+    }
+    curGroup = { id: bid("sg"), title, items: [] };
+    groups.push(curGroup);
+    return curGroup;
+  };
+  const groupItem = (text: string) => {
+    if (!curGroup) newGroup();
+    curGroup!.items.push(item(text));
+  };
+
+  let pendingMistakeRows: Table = [];
 
   for (let i = 0; i < seq.length; i++) {
     const el = seq[i];
+
     if (el.type === "tbl") {
-      const rows = el.rows;
-      if (section === "concept") { /* tables inside concept go to a framework-style block in body part */ addConceptPara(`[TABLE:${rows.length}x${rows[0]?.length ?? 0}]`); }
-      else if (section === "framework") pushTableBlock({ blocks: topic.framework.blocks }, rows);
-      else if (section === "worked") {
-        if (curStep) pushTableBlock({ blocks: curStep.blocks }, rows);
-        else pushTableBlock(workedSink, rows);
-      } else if (section === "scenario") pushTableBlock(scenarioSink, rows);
-      else if (section === "summary") pushTableBlock(summarySink, rows);
-      else if (section === "strategy") pushTableBlock(strategySink, rows);
+      switch (section) {
+        case "concept": conceptTable(el.rows); break;
+        case "framework": pushTableBlock(fwBlocks, el.rows); break;
+        case "worked": workedTable(el.rows); break;
+        case "scenario": pushTableBlock(scenarioBlocks, el.rows); break;
+        case "summary": pushTableBlock(summaryBlocks, el.rows); break;
+        case "mistakes": pendingMistakeRows.push(...el.rows); break;
+        case "strategy": {
+          const header = (el.rows[0] ?? []).join(" ").toLowerCase();
+          if (header.includes("phrasing") || header.includes("what it is really testing")) {
+            for (const row of el.rows.slice(1)) {
+              if (!row.some(Boolean)) continue;
+              triggers.push({ id: bid("trig"), trigger: row[0] ?? "", action: row[1] ?? "", answer: row[2] ?? undefined });
+            }
+          } else {
+            const block = tableBlock(el.rows);
+            if (block) {
+              for (const row of block.rows ?? []) groupItem(row.filter(Boolean).join(" — "));
+              if (block.columns?.length) groupItem(block.columns.join(" — "));
+            }
+          }
+          break;
+        }
+        default: break;
+      }
       continue;
     }
+
     const rec = el.rec;
-    let text = rec.text;
+    const text = rec.text;
     if (!text || isSep(text)) continue;
 
-    // Title + blueprint/duration
-    if (i === 0 || (section === "preamble" && /^(\d+\.\d+)\s/.test(text) && i < 3)) {
+    // title / blueprint / duration lines (first paragraphs only)
+    if (i === 0) continue;
+    if (/^Blueprint Area:/i.test(text) || /^Blueprint:/i.test(text)) {
+      topic.blueprint = text.replace(/^Blueprint Area:\s*/i, "").replace(/^Blueprint:\s*/i, "").trim();
       continue;
     }
-    if (/^Blueprint Area:/.test(text) || /^Blueprint:/.test(text)) {
-      topic.blueprint = text.replace(/^Blueprint Area:\s*/, "").replace(/^Blueprint:\s*/, "").trim();
-      continue;
-    }
-    if (/^Duration:/.test(text)) {
-      const m = text.match(/Duration:\s*([^\|]+)(?:\|\s*Difficulty:\s*\[?([^\]]+)\]?)?/i);
-      if (m) { topic.duration = m[1].trim(); if (m[2]) topic.difficulty = m[2].trim(); }
+    if (/^Duration:/i.test(text)) {
+      const m = text.match(/Duration:\s*(\d+)\s*(?:minutes?|min)?/i);
+      if (m) topic.duration = m[1];
+      const d = text.match(/Difficulty:\s*\[?([^\]|]+)\]?/i);
+      if (d) topic.difficulty = d[1].trim();
       continue;
     }
 
-    if (EMOJI_START.test(text)) {
-      const sid = classifySection(text);
-      if (sid && text.length <= 120) {
-        flushConcept();
-        flushStep();
-        section = sid;
-        // fused remainder after the heading (e.g. Exam Strategy intro or Scenario:)
-        let rest = stripEmoji(text).replace(/^(Learning Objective|Concept Explanation|Core Framework[^:]*|Worked Example[^:]*|Common Mistakes|Exam Strategy & Tips|Quick Check[^:]*|Scenario-Based Application|Final Summary Table|Summary of Key Takeaways)\s*:?\s*/i, "").trim();
-        const scenIdx = rest.indexOf(" Scenario:");
-        if (scenIdx > 0) {
-          const before = rest.slice(0, scenIdx).trim();
-          const scen = rest.slice(scenIdx + 1).trim();
-          if (before) {
-            if (sid === "strategy") pushTextBlock(strategySink, [before]);
-            else if (sid === "worked") { /* ignore */ }
-            else if (sid === "concept") addConceptPara(before);
-            else if (sid === "scenario") { topic.scenarioApplication = { scenario: scen, blocks: [] }; }
-            else if (sid === "preamble") preambleParas.push(before);
-          }
-          if (sid === "scenario" && scen && !topic.scenarioApplication) {
-            topic.scenarioApplication = { scenario: scen, blocks: [] };
-          } else if (scen) {
-            if (sid === "worked") topic.workedExample.scenario = topic.workedExample.scenario ? `${topic.workedExample.scenario} ${scen}` : scen;
-            else if (sid === "concept") addConceptPara(scen);
-          }
-        } else if (rest && sid === "strategy") {
-          pushTextBlock(strategySink, [rest]);
-        } else if (rest && sid === "worked" && /^Scenario:/.test(rest)) {
-          topic.workedExample.scenario = rest.replace(/^Scenario:\s*/, "");
-        } else if (rest && sid === "scenario" && /^Scenario:/.test(rest)) {
-          topic.scenarioApplication = { scenario: rest.replace(/^Scenario:\s*/, ""), blocks: [] };
-        } else if (rest && sid === "concept") {
-          addConceptPara(rest);
-        }
-        continue;
+    const level = headingLevel(rec);
+    const sid = classifySection(text);
+    // "Core Framework: …" is a normal sub-heading inside Concept Explanation unless it is
+    // the emoji section banner (🔵 Logic / Formula / Framework). Treating it as a top-level
+    // section would cut the concept card short.
+    const isFrameworkSubhead =
+      sid === "framework" && !EMOJI_START.test(text) && /^Core Framework\b/i.test(stripEmoji(text));
+
+    if (sid && !isFrameworkSubhead && (level === 1 || level === 2 || EMOJI_START.test(text) || (level === 3 && stripEmoji(text).length <= 90))) {
+      flushConcept();
+      flushStep();
+      section = sid;
+      inConceptRegion = sid === "concept" || (sid === "framework" && inConceptRegion);
+      if (sid !== "concept") curConceptTitle = undefined;
+      curGroup = null;
+      failMode = false;
+      curFail = null;
+      // fused scenario text after the heading
+      const rest = stripEmoji(text).replace(/^[^:]+:\s*/, "");
+      if (sid === "scenario" && rest && rest !== stripEmoji(text)) {
+        topic.scenarioApplication = { scenario: rest, blocks: [] };
       }
+      continue;
     }
 
-    // Fused next-word handling for exam strategy intros is unnecessary here (kept verbatim).
+    // A Heading2 inside a nested framework block starts the next concept.
+    if (
+      level === 2 && inConceptRegion && (section === "framework" || section === "concept") &&
+      !/^Core Framework\b/i.test(stripEmoji(text))
+    ) {
+      section = "concept";
+      startConcept(text);
+      if (!derivedTitle && topic.conceptSections.length === 0) derivedTitle = text;
+      continue;
+    }
 
     switch (section) {
       case "preamble":
-        preambleParas.push(text);
+        if (level === 0 && !isListItem(rec)) preambleParas.push(text);
         break;
-      case "objectives": {
-        if (isListItem(rec)) {
+
+      case "objectives":
+        if (isListItem(rec) || level === 0) {
           const t = clean(text);
-          if (t) topic.objectives.push({ id: bid("obj"), text: t });
-        } else if (topic.objectives.length === 0 && rec.boldRatio > 0.5) {
-          // "By the end of this topic..." line — skip
-        } else if (text) {
-          topic.objectives.push({ id: bid("obj"), text: clean(text) });
+          if (t && !/^By the end of this topic/i.test(t)) topic.objectives.push({ id: bid("obj"), text: t });
         }
         break;
-      }
+
       case "concept": {
-        if (isHeadingLike(text, rec) && rec.boldRatio > 0.6 && text.length <= 88 && !/^(Definition|Example|Analogy|Exam Insight|Plain Language)/i.test(text)) {
-          flushConcept();
-          conceptSink = { title: text, paras: [] };
-          conceptParas = [];
-        } else if (isListItem(rec)) {
-          // attach as a bullet-ish paragraph inside current part text
-          addConceptPara(`• ${clean(text)}`);
-        } else {
-          addConceptPara(text);
+        // Some documents style "Core Framework: …" as Heading2 inside Concept Explanation.
+        // It is a part of the current concept, not a new concept title.
+        const isPartHeading = level === 2 && !EMOJI_START.test(text) && /^Core Framework\b/i.test(stripEmoji(text));
+        if (level === 2 && !isPartHeading) {
+          startConcept(text);
+          if (!derivedTitle) derivedTitle = text;
+          break;
         }
-        break;
-      }
-      case "framework": {
+        if (level === 2 || level === 3) {
+          startPart(partKindOf(text), text);
+          break;
+        }
+        const inline = text.match(INLINE_PART_RE);
+        if (inline) {
+          startPart(partKindOf(inline[1]), inline[1].trim());
+          if (inline[2].trim()) conceptText(inline[2].trim());
+          break;
+        }
         if (isListItem(rec)) {
-          i = consumeList(seq, i, { blocks: topic.framework.blocks }, fmtFor) - 1;
-        } else if (isHeadingLike(text, rec)) {
-          pushTitle({ blocks: topic.framework.blocks }, text);
+          const ordered = rec.numId ? fmtFor(rec.numId, rec.ilvl) !== "bullet" : false;
+          conceptList([item(text)], ordered);
+        } else {
+          conceptText(text);
+        }
+        break;
+      }
+
+      case "framework": {
+        if (level >= 2) { pushTitle(fwBlocks, text); break; }
+        if (isListItem(rec)) {
+          const ordered = rec.numId ? fmtFor(rec.numId, rec.ilvl) !== "bullet" : false;
+          pushList(fwBlocks, [item(text)], ordered);
         } else if (kvSegments(text)) {
-          pushKvBlock({ blocks: topic.framework.blocks }, kvSegments(text)!);
-        } else if (isFlowText(text)) {
-          pushTextBlock({ blocks: topic.framework.blocks }, [text]);
+          pushTableBlock(fwBlocks, [["Item", "Value"], ...kvSegments(text)!.map((s) => {
+            const idx = s.indexOf(": ");
+            return idx === -1 ? [s, ""] : [s.slice(0, idx), s.slice(idx + 2)];
+          })]);
         } else {
-          pushTextBlock({ blocks: topic.framework.blocks }, [text]);
+          pushTextBlock(fwBlocks, [text]);
         }
         break;
       }
+
       case "worked": {
-        if (/^Step\s+\d+:/.test(text) && text.length <= 120 && rec.boldRatio > 0.4) {
-          flushStep();
-          curStep = { id: bid("step"), text, blocks: [] };
-        } else if (/^Step-by-Step/.test(text) && text.length <= 60) {
-          // subheading — keep as step-less note in scenario
-          if (curStep) pushTextBlock({ blocks: curStep.blocks }, [text]);
-          else pushTextBlock(workedSink, [text]);
-        } else if (/^Scenario:/.test(text)) {
-          topic.workedExample.scenario = (topic.workedExample.scenario ? topic.workedExample.scenario + " " : "") + text.replace(/^Scenario:\s*/, "");
-        } else if (/^Required:/.test(text)) {
-          if (curStep) pushTextBlock({ blocks: curStep.blocks }, [text]);
-        } else if (/✅\s*Key Takeaway:/.test(text) || /^Key Takeaway:/.test(text)) {
-          topic.workedExample.examInsight = text.replace(/^✅\s*/, "").replace(/^Key Takeaway:\s*/, "Key Takeaway: ");
-        } else if (isListItem(rec)) {
-          const sink = curStep ? { blocks: curStep.blocks } : workedSink;
-          i = consumeList(seq, i, sink, fmtFor) - 1;
+        if (level === 2) {
+          workedScenario.push(/^Scenario:/i.test(text) ? text.replace(/^Scenario:\s*/i, "") : text);
+          break;
+        }
+        if (level === 3) {
+          if (/^(step\s*\d+|situation\s+[A-Z]|\d+\.\s)/i.test(text)) {
+            flushStep();
+            curStep = { id: bid("step"), text, blocks: [] };
+          } else if (/^(final answer|conclusion|key takeaway|summary)/i.test(text)) {
+            flushStep();
+            curStep = { id: bid("step"), text, blocks: [] };
+            workedStepTitled = text;
+          } else {
+            pushTitle(workedSink(), text);
+          }
+          break;
+        }
+        if (/^Scenario:/i.test(text)) {
+          workedScenario.push(text.replace(/^Scenario:\s*/i, ""));
+          break;
+        }
+        if (/^✅?\s*Key Takeaway:/i.test(text) || /^✅\s*Key Takeaway/i.test(text)) {
+          workedInsight = text.replace(/^✅\s*/i, "").trim();
+          break;
+        }
+        if (/^Given:/i.test(text)) {
+          const rest = text.replace(/^Given:\s*/i, "");
+          if (rest) workedGiven.push(rest);
+          break;
+        }
+        if (isListItem(rec)) {
+          const ordered = rec.numId ? fmtFor(rec.numId, rec.ilvl) !== "bullet" : false;
+          workedList([item(text)], ordered);
         } else {
-          const sink = curStep ? { blocks: curStep.blocks } : workedSink;
-          pushTextBlock(sink, [text]);
+          workedText(text);
         }
         break;
       }
-      case "mistakes": {
-        // handled from tables below (kept here for stray paragraphs)
+
+      case "mistakes":
+        // tables are collected; stray paragraphs (e.g. an intro) are ignored
         break;
-      }
+
       case "strategy": {
-        if (/^If you see this phrasing/.test(text)) break;
-        if (/^(Computation Shortcuts|Memory Aid|Elimination Strategy|Time Management|Most Students Fail)/i.test(text)) {
-          afterShortcutHeading = true;
-          pushTextBlock(strategySink, [text]);
-        } else if (isListItem(rec)) {
-          i = consumeList(seq, i, strategySink, fmtFor) - 1;
-          afterShortcutHeading = true;
+        if (/^Most Students Fail/i.test(text)) {
+          failMode = true;
+          curFail = null;
+          break;
+        }
+        if (/^Memory Aids?/i.test(text)) {
+          failMode = false;
+          curFail = null;
+          lastFailGroupTitle = "";
+          break;
+        }
+        if (level === 2) {
+          failMode = /most students fail/i.test(text);
+          if (!failMode) newGroup(text);
+          break;
+        }
+        if (level === 3) {
+          if (failMode && /^\d+\.\s/.test(text)) {
+            curFail = {
+              id: bid("fail"),
+              insight: text.replace(/^\d+\.\s*/, "").trim(),
+              wrongExample: "",
+              rightExample: "",
+            };
+            topic.mostStudentsFail.push(curFail);
+            break;
+          }
+          if (!failMode) {
+            newGroup(text);
+          }
+          break;
+        }
+        if (failMode) {
+          if (/^(❌|✗|Wrong:)/i.test(text)) {
+            if (curFail) curFail.wrongExample = text.replace(/^(❌|✗)\s*/i, "").replace(/^Wrong:\s*/i, "").trim();
+          } else if (/^(✅|✓|Right:)/i.test(text)) {
+            if (curFail) curFail.rightExample = text.replace(/^(✅|✓)\s*/i, "").replace(/^Right:\s*/i, "").trim();
+          } else if (isListItem(rec) || /^[🔹•●▪]/.test(text)) {
+            // Documents that list each failure as a plain bullet instead of a numbered sub-heading.
+            const raw = text.replace(/^\d+\.\s*/, "").trim();
+            const corrected = raw.match(/^(.*?)\s*\(Correction:\s*([\s\S]*)\)\s*$/i);
+            curFail = {
+              id: bid("fail"),
+              insight: corrected ? corrected[1].trim() : raw,
+              wrongExample: "",
+              rightExample: corrected ? corrected[2].trim() : "",
+            };
+            topic.mostStudentsFail.push(curFail);
+          } else if (curFail) {
+            curFail.insight = `${curFail.insight} ${text}`.trim();
+          }
+          break;
+        }
+        if (isListItem(rec) || /^[🔹•●▪]/.test(text)) {
+          groupItem(stripEmoji(text));
         } else {
-          pushTextBlock(strategySink, [text]);
+          groupItem(text);
         }
         break;
       }
-      case "quickcheck": {
-        // collected in second pass below via raw scan — handled after loop
+
+      case "quickcheck":
+        // parsed in a dedicated pass below
         break;
-      }
+
       case "scenario": {
         if (!topic.scenarioApplication) topic.scenarioApplication = { blocks: [] };
-        if (/^Scenario:/.test(text) && !topic.scenarioApplication.scenario) {
-          topic.scenarioApplication.scenario = text.replace(/^Scenario:\s*/, "");
+        if (/^Scenario:/i.test(text) && !topic.scenarioApplication.scenario) {
+          topic.scenarioApplication.scenario = text.replace(/^Scenario:\s*/i, "");
+        } else if (level >= 2) {
+          pushTitle(scenarioBlocks, text);
         } else if (isListItem(rec)) {
-          i = consumeList(seq, i, scenarioSink, fmtFor) - 1;
-        } else if (isHeadingLike(text, rec)) {
-          pushTitle(scenarioSink, text);
+          const ordered = rec.numId ? fmtFor(rec.numId, rec.ilvl) !== "bullet" : false;
+          pushList(scenarioBlocks, [item(text)], ordered);
         } else {
-          pushTextBlock(scenarioSink, [text]);
+          pushTextBlock(scenarioBlocks, [text]);
         }
         break;
       }
+
       case "summary": {
-        pushTextBlock(summarySink, [text]);
+        if (level >= 2) pushTitle(summaryBlocks, text);
+        else if (isListItem(rec)) {
+          const ordered = rec.numId ? fmtFor(rec.numId, rec.ilvl) !== "bullet" : false;
+          pushList(summaryBlocks, [item(text)], ordered);
+        } else pushTextBlock(summaryBlocks, [text]);
         break;
       }
     }
-    void afterShortcutHeading;
-    void pendingTbs;
   }
 
   flushConcept();
   flushStep();
+  if (workedStepTitled && curStep) void curStep;
 
-  // ---- tables pass: mistakes, framework/scenario/worked tables already handled inline;
-  // common-mistakes + exam-strategy tables + final summary tables come from table elements
-  // in document order within their sections.
+  // ---- common mistakes from collected table rows
   {
-    let sec: SectionId = "preamble";
-    const mistakesRows: Table = [];
-    const strategyTables: Table[] = [];
-    const summaryTables: Table[] = [];
-    let inMistakesHeading = false;
-    for (const el of seq) {
-      if (el.type === "p") {
-        const sid = classifySection(el.rec.text);
-        if (sid && isSectionHeading(el.rec.text)) sec = sid;
-        if (sec === "mistakes" && el.rec.boldRatio > 0.5 && /Mistake|Correction|Why/i.test(el.rec.text)) inMistakesHeading = true;
-      } else {
-        if (sec === "mistakes") mistakesRows.push(...el.rows);
-        else if (sec === "strategy") strategyTables.push(el.rows);
-        else if (sec === "summary") summaryTables.push(el.rows);
-      }
+    const rows = pendingMistakeRows;
+    let start = 0;
+    if (rows.length && /mistake/i.test(rows[0][0] ?? "") && /correction/i.test(rows[0][1] ?? "")) start = 1;
+    for (let r = start; r < rows.length; r++) {
+      const row = rows[r];
+      if (!row.some(Boolean)) continue;
+      topic.commonMistakes.push({
+        id: bid("cm"),
+        mistake: row[0] ?? "",
+        correction: row[1] ?? "",
+        why: row[2] || undefined,
+      });
     }
-    void inMistakesHeading;
-    for (let r = 0; r < mistakesRows.length; r++) {
-      const row = mistakesRows[r];
-      const isHeader = /mistake/i.test(row[0] ?? "") && /correction/i.test(row[1] ?? "");
-      if (isHeader || r === 0) continue;
-      topic.commonMistakes.push({ id: bid("cm"), mistake: row[0] ?? "", correction: row[1] ?? "", why: row[2] ?? undefined });
-    }
-    for (const t of strategyTables) {
-      // exam phrasing tables: [Phrasing, Asking, Answer]
-      const header = (t[0] ?? []).join(" ").toLowerCase();
-      if (header.includes("phrasing") || header.includes("asking")) {
-        for (const row of t.slice(1)) {
-          topic.examStrategy.triggers.push({ id: bid("trig"), trigger: row[0] ?? "", action: row[1] ?? "", answer: row[2] ?? undefined });
-        }
-      } else {
-        pushTableBlock(strategySink, t);
-      }
-    }
-    for (const t of summaryTables) pushTableBlock(summarySink, t);
   }
 
-  // ---- quick check pass (raw paragraph scan within quickcheck section)
+  // ---- quick check pass (paragraph scan inside the Quick Check section)
   {
-    let inQC = false;
-    let buf: string[] = [];
-    let currentQ: string | null = null;
-    const flushQ = () => {
-      if (!currentQ) return;
-      const parsed = parseQuestionStem(currentQ);
-      if (parsed) topic.quickCheck.push({ question: parsed.question, options: [], correctIndex: parsed.correctIndex, explanation: parsed.explanation, ...(parsed as any) } as any);
-      currentQ = null;
-    };
-    // Rebuild properly: collect option paragraphs separately.
     const rawParas: string[] = [];
     let sec: SectionId = "preamble";
     for (const el of seq) {
       if (el.type !== "p") continue;
       const t = el.rec.text;
-      if (isSectionHeading(t)) {
-        const sid = classifySection(t);
-        if (sid) {
-          sec = sid;
-          if (sid === "quickcheck") inQC = true;
-          else if (inQC && (sid === "scenario" || sid === "summary")) inQC = false;
-          continue;
-        }
+      const sid = classifySection(t);
+      const level = headingLevel(el.rec);
+      const isFrameworkSubhead =
+        sid === "framework" && !EMOJI_START.test(t) && /^Core Framework\b/i.test(stripEmoji(t));
+      if (sid && !isFrameworkSubhead && (level === 1 || level === 2 || EMOJI_START.test(t) || (level === 3 && stripEmoji(t).length <= 90))) {
+        sec = sid;
+        continue;
       }
-      if (inQC) rawParas.push(t);
+      if (sec === "quickcheck" && level <= 3) rawParas.push(t);
     }
-    void buf; void flushQ;
-    // Parse sequential questions: stem para(s), option paras (A. / A) ...), answer para(s).
-    let i = 0;
-    const isQStart = (t: string) => /^Q\d+\s*\(/.test(t) || /^Question\s+\d+/i.test(t) || /^Bonus Question/i.test(t) || /^\*\*Question\s+\d+/.test(t);
+
+    const isQStart = (t: string) =>
+      /^Q\d+\s*\(/.test(t) || /^Question\s+\d+/i.test(t) || /^Bonus Question/i.test(t) || /^\*\*Question\s+\d+/.test(t);
     const isOptStart = (t: string) => /^[A-D][.)]\s/.test(t);
+    const isAnswerLine = (t: string) => /^(✅\s*)?(Model\s+)?Answer:/i.test(t) || (/^✅/.test(t) && /Answer:/i.test(t));
+    const isExplanation = (t: string) => /^Explanation:/i.test(t);
     const isEssayStart = (t: string) => /Mini-Essay/i.test(t);
+
+    const stripQuestionNumber = (t: string) =>
+      t.replace(/^\*\*/, "").replace(/\*\*/g, "")
+        .replace(/^Question\s+\d+\s*(?:\([^)]*\))?\s*[:—–-]\s*/i, "")
+        .replace(/^Question\s+\d+\s*(?:\([^)]*\))?\s*/i, "")
+        .replace(/^Bonus Question\s*[:—–-]\s*/i, "")
+        .replace(/^Q\d+\s*\([^)]*\)\s*:\s*/, "")
+        .trim();
+
+    const cleanAnswerText = (t: string) =>
+      t
+        .replace(/^✅\s*Model Answer:\s*/i, "")
+        .replace(/^Model Answer:\s*/i, "")
+        .replace(/^✅\s*Answer:\s*[A-D]\s*[.:—-]?\s*/i, "")
+        .replace(/^Answer:\s*[A-D]\s*[.:—-]?\s*/i, "")
+        .replace(/^✅\s*Answer:\s*/i, "")
+        .replace(/^Answer:\s*/i, "")
+        .replace(/^Explanation:\s*/i, "")
+        .trim();
+
+    let i = 0;
     while (i < rawParas.length) {
-      const t = rawParas[i];
-      if (isQStart(t) || isEssayStart(t)) {
-        const stemParts: string[] = [t.replace(/^\*\*/, "").replace(/\*\*/g, "").replace(/^Question\s+\d+\s*[:—-]\s*/i, "").replace(/^Bonus Question\s*[:—-]\s*/i, "").replace(/^Q\d+\s*\([^)]*\)\s*:\s*/, "").trim()];
+      const start = rawParas[i];
+      if (!isQStart(start) && !isEssayStart(start)) {
         i++;
-        const options: string[] = [];
-        let answerText = "";
-        // collect until next question or essay
-        while (i < rawParas.length && !isQStart(rawParas[i]) && !isEssayStart(rawParas[i])) {
-          const p = rawParas[i];
-          if (isOptStart(p)) {
-            const split = splitOptions(p);
-            if (split && split.options.length >= 2 && split.question === "") {
-              options.push(...split.options);
-              if (split.answer) answerText = split.answer;
-            } else {
-              // check for fused answer inside this option para
-              const [optText, ans] = splitAtAnswer(p.replace(/^[A-D][.)]\s*/, ""));
-              options.push(optText);
-              if (ans) answerText = ans;
-            }
-          } else if (/Answer:/.test(p) || /^✅/.test(p)) {
-            answerText = (answerText ? answerText + " " : "") + p;
-          } else if (options.length === 0) {
-            stemParts.push(p);
-          } else if (/^Explanation:/.test(p)) {
-            answerText = (answerText ? answerText + " " : "") + p;
-          } else {
-            // continuation of last option or explanation
-            if (answerText) answerText += " " + p;
-            else if (options.length) options[options.length - 1] += " " + p;
-            else stemParts.push(p);
-          }
-          i++;
-        }
-        const stemRaw = stemParts.join(" ");
-        const essayM = stemRaw.match(/Mini-Essay/i) || /Scenario-Based/.test(stemRaw);
-        if (essayM && !options.length) {
-          // TBS / scenario essay: prompt = stem, answer in answerText
-          const prompt = stemRaw.replace(/^.*?Mini-Essay[^:]*:\s*/i, "").replace(/^Question\s+\d+\s*[:—-]\s*/i, "").trim();
-          const modelAnswer = answerText.replace(/^✅\s*Model Answer:\s*/i, "").replace(/^Model Answer:\s*/i, "").replace(/^✅\s*Answer:\s*[A-D]\s*/i, "").replace(/^Explanation:\s*/i, "").trim();
-          if (prompt && modelAnswer) topic.tbsPractice = { prompt, modelAnswer };
-          continue;
-        }
-        const joined = [...options.map((o, oi) => `${"ABCD"[oi]}) ${o}`), ...(answerText ? [answerText] : [])].join(" ");
-        const full = [stemRaw, joined].filter(Boolean).join(" ");
-        const parsed = parseQuestionStem(full);
-        if (parsed) {
-          const split = splitOptions(full.slice(0, (full.match(/✅\s*Answer:/) || full.match(/\bAnswer:\s*[A-D]\b/))?.index ?? full.length).trim());
-          topic.quickCheck.push({
-            question: parsed.question,
-            options: split ? split.options : options,
-            correctIndex: parsed.correctIndex,
-            explanation: parsed.explanation,
-          });
-        }
-      } else {
-        i++;
+        continue;
       }
-    }
-  }
-
-  // ---- worked example leftovers: scenario/given/conclusion heuristics
-  {
-    const we = topic.workedExample;
-    const loose = workedSink.blocks;
-    // First text block with "Scenario:" was handled inline; blocks that are plain paragraphs
-    // before steps form the scenario/given if not set.
-    const textBlocks = loose.filter((b) => b.kind === "text" && b.text?.trim());
-    if (!we.scenario && textBlocks.length) {
-      we.scenario = textBlocks[0].text.replace(/^Scenario:\s*/, "").trim();
-    }
-    // given: paragraphs containing " | " key-values before any step
-    for (const b of loose) {
-      if (b.kind === "text" && b.text && kvSegments(b.text) && we.given.length === 0) {
-        we.given = kvSegments(b.text)!;
-        break;
-      }
-    }
-    // conclusion: last text block containing "Key Takeaway" or final paragraph
-    const allStepsText = [...workedSteps.flatMap((s) => s.blocks ?? [])];
-    const tailText = [...we.steps.flatMap((s) => s.blocks ?? []), ...loose].filter((b) => b.kind === "text");
-    for (const b of tailText) {
-      if (/Key Takeaway/i.test(b.text ?? "")) {
-        we.conclusion = (b.text ?? "").replace(/^✅\s*/, "").trim();
-      }
-    }
-    if (!we.conclusion && loose.length) {
-      const last = [...loose].reverse().find((b) => b.kind === "text" && b.text?.trim());
-      if (last) we.conclusion = last.text.trim();
-    }
-    we.steps = workedSteps;
-  }
-
-  // ---- strategy lists from strategySink
-  {
-    const es: any = topic.examStrategy;
-    const groups: Array<{ id: string; title?: string; items: any[] }> = [];
-    let currentGroup: { id: string; title?: string; items: any[] } | null = null;
-    const listFor = (title: string) => {
-      const key = title.toLowerCase();
-      if (/computation/.test(key)) return "computationShortcuts";
-      if (/memory/.test(key)) return "memoryAids";
-      if (/elimination/.test(key)) return "eliminationStrategy";
-      if (/time management/.test(key)) return "timeManagement";
-      if (/most students fail|fail because/.test(key)) return "failReasons";
-      if (/managerial/.test(key)) return "managerialInterpretation";
-      return "shortcuts";
-    };
-    for (const b of strategySink.blocks) {
-      if (b.kind === "text" && b.text && /^(Computation Shortcuts|Memory Aid|Elimination Strategy|Time Management|Most Students Fail|Managerial Interpretation)/i.test(b.text.trim())) {
-        const title = b.text.trim().replace(/:$/, "");
-        const dest = listFor(title);
-        if (dest === "shortcuts") {
-          currentGroup = { id: bid("sg"), title, items: [] };
-          groups.push(currentGroup);
+      const title = stripQuestionNumber(start);
+      i++;
+      const stemParts: string[] = [];
+      const options: string[] = [];
+      let answerRaw = "";
+      let explanationRaw = "";
+      // The question-number heading sometimes carries the whole question (stem + options +
+      // answer) in one paragraph; split it the same way as fused body paragraphs.
+      if (title) {
+        const splitTitle = splitOptions(title);
+        if (splitTitle && splitTitle.options.length >= 2 && splitTitle.question) {
+          stemParts.push(splitTitle.question);
+          options.push(...splitTitle.options);
+          if (splitTitle.answer) answerRaw = splitTitle.answer;
         } else {
-          es[dest] = es[dest] ?? [];
-          currentGroup = null;
+          stemParts.push(title);
         }
-        (es as any).__currentList = dest === "shortcuts" ? null : dest;
-        continue;
       }
-      if (b.kind === "bulletList") {
-        const dest = (es as any).__currentList as string | undefined;
-        if (currentGroup) currentGroup.items.push(...b.items);
-        else if (dest) (es[dest] ??= []).push(...b.items);
-        else {
-          currentGroup = { id: bid("sg"), items: [...b.items] };
-          groups.push(currentGroup);
+
+      while (i < rawParas.length && !isQStart(rawParas[i]) && !isEssayStart(rawParas[i])) {
+        const p = rawParas[i];
+        if (isAnswerLine(p)) {
+          answerRaw = (answerRaw ? answerRaw + " " : "") + p;
+        } else if (isExplanation(p)) {
+          explanationRaw = (explanationRaw ? explanationRaw + " " : "") + p;
+        } else if (isOptStart(p)) {
+          const split = splitOptions(p);
+          if (split && split.options.length >= 2 && !split.question) {
+            options.push(...split.options);
+            if (split.answer) answerRaw = (answerRaw ? answerRaw + " " : "") + split.answer;
+          } else {
+            const [optText, ans] = splitAtAnswer(p.replace(/^[A-D][.)]\s*/, ""));
+            options.push(optText);
+            if (ans) answerRaw = (answerRaw ? answerRaw + " " : "") + ans;
+          }
+        } else if (options.length === 0 && !answerRaw && !explanationRaw) {
+          // Options are sometimes fused into the question paragraph ("… correct? A) … B) …").
+          const split = splitOptions(p);
+          if (split && split.options.length >= 2 && split.question) {
+            stemParts.push(split.question);
+            options.push(...split.options);
+            if (split.answer) answerRaw = (answerRaw ? answerRaw + " " : "") + split.answer;
+          } else {
+            stemParts.push(p);
+          }
+        } else if (options.length) {
+          options[options.length - 1] += " " + p;
+        } else {
+          stemParts.push(p);
         }
-        continue;
+        i++;
       }
-      if (b.kind === "table") {
-        (es.__tables ??= []).push(b);
+
+      const stem = stemParts.join(" ").replace(/\s+/g, " ").trim();
+      const ansMatch = answerRaw.match(/(?:✅\s*)?(?:Model\s+)?Answer:\s*([A-D])\b/i);
+      const correctIndex = ansMatch ? "ABCD".indexOf(ansMatch[1].toUpperCase()) : -1;
+      const explanation = [answerRaw, explanationRaw]
+        .join(" ")
+        .replace(/(?:✅\s*)?(?:Model\s+)?Answer:\s*[A-D]\s*[.:—-]?/i, "")
+        .replace(/^Explanation:\s*/i, "")
+        .replace(/\s+/g, " ")
+        .trim();
+
+      if (options.length >= 2 && correctIndex >= 0) {
+        topic.quickCheck.push({
+          question: stem || title,
+          options,
+          correctIndex,
+          explanation: explanation || undefined,
+        });
+      } else if (!options.length && (answerRaw || explanationRaw)) {
+        // Scenario / essay question: keep it as Task-Based Simulation practice.
+        const prompt = stem || title;
+        const modelAnswer = cleanAnswerText([answerRaw, explanationRaw].join(" "));
+        if (prompt && modelAnswer && !topic.tbsPractice) topic.tbsPractice = { prompt, modelAnswer };
       }
     }
-    if (groups.length) es.shortcuts = groups;
-    delete (es as any).__currentList;
-    delete (es as any).__tables;
-    if (es.triggers.length === 0) delete es.triggers;
   }
 
-  if (scenarioSink.blocks.length && !topic.scenarioApplication?.blocks?.length) {
-    topic.scenarioApplication = { ...(topic.scenarioApplication ?? {}), blocks: scenarioSink.blocks };
+  // ---- worked example finalisation
+  {
+    const scenario = workedScenario.join(" ").replace(/\s+/g, " ").trim();
+    if (scenario) topic.workedExample.scenario = scenario;
+    if (workedGiven.length) topic.workedExample.given = workedGiven;
+    else {
+      const kv = kvSegments(scenario);
+      if (kv) topic.workedExample.given = kv;
+    }
+
+    if (workedPre.length) {
+      if (workedSteps.length === 0) {
+        workedSteps.push({ id: bid("step"), text: "Solution", blocks: workedPre });
+      } else {
+        workedSteps[0].blocks = [...workedPre, ...(workedSteps[0].blocks ?? [])];
+      }
+    }
+
+    const finalStep = [...workedSteps].reverse().find((s) => /^(final answer|conclusion|summary)/i.test(s.text ?? ""));
+    if (finalStep) {
+      workedConclusion = (finalStep.blocks?.length ? blocksToText(finalStep.blocks) : "").trim();
+    }
+    if (!workedConclusion) {
+      const last = workedSteps[workedSteps.length - 1];
+      if (last && /^(final answer|conclusion|summary)/i.test(last.text ?? "")) {
+        workedConclusion = blocksToText(last.blocks ?? []).trim();
+      }
+    }
+    if (!workedConclusion) {
+      const all = [...workedSteps.flatMap((s) => s.blocks ?? []), ...workedPre];
+      const conclusionBlock = all.find((b) => /conclusion|final answer/i.test(String(b.title ?? "")));
+      if (conclusionBlock) workedConclusion = String(conclusionBlock.text ?? "").trim();
+    }
+    topic.workedExample.steps = workedSteps;
+    topic.workedExample.conclusion = workedConclusion;
+    if (workedInsight) topic.workedExample.examInsight = workedInsight;
+    if (
+      !topic.workedExample.scenario &&
+      !topic.workedExample.steps.length &&
+      !topic.workedExample.conclusion
+    ) {
+      topic.workedExample = undefined as never;
+    }
   }
-  if (summarySink.blocks.length) {
-    topic.finalSummary = { blocks: summarySink.blocks };
+
+  // ---- exam strategy finalisation
+  {
+    const cleanedGroups = groups.filter((g) => g.items.length > 0);
+    const es: any = {};
+    if (triggers.length) es.triggers = triggers;
+    if (cleanedGroups.length) es.shortcuts = cleanedGroups;
+    topic.examStrategy = Object.keys(es).length ? es : undefined as never;
   }
+
+  if (scenarioBlocks.length) {
+    topic.scenarioApplication = { ...(topic.scenarioApplication ?? {}), blocks: scenarioBlocks };
+  }
+  // The banner "🔵 Logic / Formula / Framework" opens a framework section that runs until
+  // the next document section; without this the collected blocks were silently dropped.
+  if (fwBlocks.length) topic.framework = { blocks: fwBlocks };
+  if (summaryBlocks.length) topic.finalSummary = { blocks: summaryBlocks };
+
+  // ---- preamble / intro
   const intro = preambleParas.join("\n\n").trim();
   if (intro) topic.contentIntro = intro;
 
+  topic.derivedTitle = derivedTitle || undefined;
   return topic;
 }
 
 // ---------------- main ----------------
 function slugify(title: string): string {
-  return title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 80);
+  return title.toLowerCase().replace(/^[\d.]+\s+/, "").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 80);
+}
+
+function cleanTitle(t: string): string {
+  return t
+    .replace(/\s*[—–-]\s*\d+\s*(?:min|minutes)\s*(?:[—–-]\s*\[[^\]]*\])?\s*$/i, "")
+    .replace(/\s*\(\s*\d+\s*(?:min|minutes)\s*\)\s*/i, " ")
+    .replace(/\s*\[[^\]]*\]\s*$/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function titleLooksInvalid(t: string): boolean {
+  const s = stripEmoji(t).trim();
+  return (
+    !s ||
+    /^(Learning Objective|Concept Explanation|Core Framework|Worked Example|Common Mistakes|Exam Strategy|Quick Check|Summary of Key Takeaways|Final Summary|Chapter\s+\d+)/i.test(s) ||
+    s.length > 110
+  );
+}
+
+async function loadTocTitles(part: string): Promise<Map<string, string>> {
+  const file = path.join(CPA_CONTENT, `${part} 2026`, TOC_FILES[part] ?? "");
+  const map = new Map<string, string>();
+  if (!TOC_FILES[part] || !fs.existsSync(file)) return map;
+  const { elems } = await parseDocx(file);
+  const add = (key: string, raw: string) => {
+    const title = cleanTitle(raw.replace(/^Chapter\s+\d+\s*:\s*/i, "").trim());
+    if (title && !map.has(key)) map.set(key, title);
+  };
+  for (const el of elems) {
+    if (el.type !== "p") continue;
+    const t = el.rec.text;
+    const direct = t.match(/^(\d+\.\d+)\s+(.+)$/);
+    if (direct) add(direct[1], direct[2]);
+    const inline = t.matchAll(/(\d+\.\d+)\s+(.+?)\s*(?:[—–-]\s*)?\(?\d+\s*(?:min|minutes)\)?/g);
+    for (const m of inline) add(m[1], m[2]);
+  }
+  return map;
 }
 
 async function main() {
@@ -843,26 +1144,26 @@ async function main() {
     if (PART_FILTER && PART_FILTER !== part) continue;
     const dir = path.join(CPA_CONTENT, `${part} 2026`);
     const files = fs.readdirSync(dir).filter((f) => f.endsWith(".docx") && !f.startsWith("~$")).sort();
-    console.log(`\n== ${part}: ${files.length} files`);
+    const toc = await loadTocTitles(part);
+    console.log(`\n== ${part}: ${files.length} files (toc titles ${toc.size})`);
 
     let book = await prisma.book.findFirst({ where: { certificationId: cert.id, title: part }, select: { id: true } });
     if (!book) {
       if (APPLY) {
         const maxOrder = await prisma.book.aggregate({ where: { certificationId: cert.id }, _max: { order: true } });
-        book = await prisma.book.create({ data: { certificationId: cert.id, title: part, slug: part.toLowerCase(), order: (maxOrder._max.order ?? 0) + 1 } });
+        book = await prisma.book.create({
+          data: { certificationId: cert.id, title: part, slug: part.toLowerCase(), order: (maxOrder._max.order ?? 0) + 1 },
+        });
         console.log(`  created book ${part}`);
       } else {
         console.log(`  [dry] would create book ${part}`);
       }
     }
 
-    const chapterNums = new Map<number, { id: string; maxTopic: number }>();
+    const chapterIds = new Map<number, string>();
     if (book) {
       const existing = await prisma.chapter.findMany({ where: { bookId: book.id }, select: { id: true, order: true } });
-      for (const ch of existing) {
-        const max = await prisma.topic.aggregate({ where: { chapterId: ch.id }, _max: { order: true } });
-        chapterNums.set(ch.order, { id: ch.id, maxTopic: max._max.order ?? 0 });
-      }
+      for (const ch of existing) chapterIds.set(ch.order, ch.id);
     }
 
     for (const file of files) {
@@ -874,30 +1175,35 @@ async function main() {
       try {
         const { elems, fmtFor } = await parseDocx(full);
         const t = assemble(elems, fmtFor);
-        // The filename number (X.Y.docx) is authoritative — some documents' title lines
-        // don't start with it (missing/garbled first paragraph), which previously produced
-        // chapter 0 / wrong topic orders and duplicates.
-        const fileMatch = /^(\d+)\.(\d+)\.docx$/i.exec(file);
-        if (fileMatch) {
-          t.chapterNum = Number(fileMatch[1]);
-          t.topicNum = Number(fileMatch[2]);
-        }
-        const slug = `${slugify(part)}-${slugify(t.title)}`;
+        // The filename number (X.Y.docx) is authoritative.
+        const fm = /^(\d+)\.(\d+)\.docx$/i.exec(file)!;
+        t.chapterNum = Number(fm[1]);
+        t.topicNum = Number(fm[2]);
+
+        const tocTitle = toc.get(`${t.chapterNum}.${t.topicNum}`);
+        const docTitle = cleanTitle(t.title);
+        const title = !titleLooksInvalid(docTitle) ? docTitle : (tocTitle ?? t.derivedTitle ?? `Topic ${t.chapterNum}.${t.topicNum}`);
+        t.title = title;
+        const slug = `${slugify(part)}-${slugify(title)}`;
+
         const issues: string[] = [];
         if (t.objectives.length === 0) issues.push("no objectives");
         if (t.conceptSections.length === 0) issues.push("no concepts");
         if (t.quickCheck.length === 0) issues.push("no quickCheck");
         if (t.commonMistakes.length === 0) issues.push("no mistakes");
         if (!t.finalSummary?.blocks?.length) issues.push("no finalSummary");
+
         const rec = {
-          part, file, title: t.title, chapter: t.chapterNum, topic: t.topicNum, slug,
+          part, file, title, chapter: t.chapterNum, topic: t.topicNum, slug,
           objectives: t.objectives.length,
           concepts: t.conceptSections.length,
           parts: t.conceptSections.reduce((a, c) => a + c.parts.length, 0),
+          tables: t.conceptSections.reduce((a, c) => a + c.parts.reduce((b: number, p: any) => b + (p.blocks ?? []).filter((x: any) => x.kind === "table").length, 0), 0),
           frameworkBlocks: t.framework.blocks.length,
-          workedSteps: t.workedExample.steps.length,
+          workedSteps: t.workedExample?.steps?.length ?? 0,
           mistakes: t.commonMistakes.length,
-          triggers: t.examStrategy.triggers?.length ?? 0,
+          triggers: t.examStrategy?.triggers?.length ?? 0,
+          failurePoints: t.mostStudentsFail.length,
           quickCheck: t.quickCheck.length,
           hasTbs: !!t.tbsPractice,
           hasScenario: !!t.scenarioApplication?.scenario,
@@ -908,49 +1214,79 @@ async function main() {
         if (issues.length) problems.push(`${part}/${file}: ${issues.join(", ")}`);
 
         if (APPLY && book) {
-          let ch = chapterNums.get(t.chapterNum);
-          if (!ch) {
+          let chapterId = chapterIds.get(t.chapterNum);
+          if (!chapterId) {
             const created = await prisma.chapter.create({
-              data: { bookId: book.id, certificationId: cert.id, title: `Chapter ${t.chapterNum}`, slug: `${slugify(part)}-chapter-${t.chapterNum}`, order: t.chapterNum },
+              data: {
+                bookId: book.id,
+                certificationId: cert.id,
+                title: `Chapter ${t.chapterNum}`,
+                slug: `${slugify(part)}-chapter-${t.chapterNum}`,
+                order: t.chapterNum,
+              },
             });
-            ch = { id: created.id, maxTopic: 0 };
-            chapterNums.set(t.chapterNum, ch);
+            chapterId = created.id;
+            chapterIds.set(t.chapterNum, chapterId);
           }
-          const order = t.topicNum;
+
           const rich: any = {
             objectives: t.objectives.length ? t.objectives : undefined,
             conceptSections: t.conceptSections.length ? t.conceptSections : undefined,
             framework: t.framework.blocks.length ? { blocks: t.framework.blocks } : undefined,
-            workedExample:
-              t.workedExample.steps.length || t.workedExample.conclusion
-                ? { scenario: t.workedExample.scenario, given: t.workedExample.given, steps: t.workedExample.steps, conclusion: t.workedExample.conclusion, examInsight: t.workedExample.examInsight }
-                : undefined,
+            workedExample: t.workedExample,
             commonMistakes: t.commonMistakes.length ? t.commonMistakes : undefined,
-            examStrategy: Object.keys(t.examStrategy).length ? t.examStrategy : undefined,
+            examStrategy: t.examStrategy,
+            mostStudentsFail: t.mostStudentsFail.length ? t.mostStudentsFail : undefined,
             quickCheck: t.quickCheck.length ? t.quickCheck : undefined,
             tbsPractice: t.tbsPractice,
-            scenarioApplication: t.scenarioApplication?.scenario || t.scenarioApplication?.blocks?.length ? t.scenarioApplication : undefined,
+            scenarioApplication:
+              t.scenarioApplication?.scenario || t.scenarioApplication?.blocks?.length ? t.scenarioApplication : undefined,
             finalSummary: t.finalSummary,
-            learningTimeMinutes: t.duration ? Number((t.duration.match(/\d+/) ?? [null])[0]) || undefined : undefined,
-            ...(t.blueprint ? { questionsRange: t.blueprint } : {}),
+            learningTimeMinutes: t.duration ? Number(t.duration) || undefined : undefined,
           };
-          const existingTopic = await prisma.topic.findFirst({ where: { chapterId: ch.id, slug }, select: { id: true, richContent: true } });
-          const intro = t.contentIntro ?? t.blueprint ?? "";
+
+          const introParts = [
+            t.blueprint ? `Blueprint Area: ${t.blueprint}` : "",
+            t.contentIntro ?? "",
+          ].filter(Boolean);
+          const intro = introParts.join("\n\n").trim();
+
+          const existingTopic = await prisma.topic.findFirst({
+            where: { chapterId, order: t.topicNum },
+            select: { id: true, slug: true, richContent: true },
+          });
+
           if (existingTopic) {
             const prevRich: any = existingTopic.richContent ?? {};
-            const preservedSims = (prevRich.conceptSections ?? []).map((s: any) => s.simulator);
-            const conceptSections = (rich.conceptSections ?? []).map((cs: any, i: number) => (preservedSims[i] ? { ...cs, simulator: preservedSims[i] } : cs));
+            const prevSims = new Map<string, any>();
+            const prevByIndex: any[] = [];
+            for (const [idx, cs] of (prevRich.conceptSections ?? []).entries()) {
+              prevByIndex[idx] = cs?.simulator;
+              const key = String(cs?.title ?? "").trim().toLowerCase();
+              if (key && cs?.simulator) prevSims.set(key, cs.simulator);
+            }
+            const conceptSections = (rich.conceptSections ?? []).map((cs: any, idx: number) => {
+              const key = String(cs.title ?? "").trim().toLowerCase();
+              const sim = (key && prevSims.get(key)) || prevByIndex[idx];
+              return sim ? { ...cs, simulator: sim } : cs;
+            });
             await prisma.topic.update({
               where: { id: existingTopic.id },
-              data: { order, title: t.title, content: intro || undefined, richContent: { ...rich, conceptSections: conceptSections.length ? conceptSections : rich.conceptSections } as never },
+              data: {
+                title,
+                order: t.topicNum,
+                content: intro || null,
+                richContent: { ...rich, conceptSections: conceptSections.length ? conceptSections : undefined } as never,
+                isPublished: true,
+              },
             });
           } else {
             await prisma.topic.create({
               data: {
-                chapterId: ch.id,
-                title: t.title,
+                chapterId,
+                title,
                 slug,
-                order,
+                order: t.topicNum,
                 content: intro || undefined,
                 richContent: rich as never,
                 isPublished: true,
@@ -958,7 +1294,11 @@ async function main() {
             });
           }
         }
-        console.log(`${issues.length ? "ISSUE" : "OK   "} ${part}/${file} "${t.title}" obj=${rec.objectives} concepts=${rec.concepts} parts=${rec.parts} qc=${rec.quickCheck}${issues.length ? " [" + issues.join(",") + "]" : ""}`);
+
+        console.log(
+          `${issues.length ? "ISSUE" : "OK   "} ${part}/${file} "${t.title}" obj=${rec.objectives} concepts=${rec.concepts} parts=${rec.parts} tables=${rec.tables} qc=${rec.quickCheck}` +
+            `${issues.length ? " [" + issues.join(",") + "]" : ""}`,
+        );
       } catch (e: any) {
         problems.push(`${part}/${file}: ERROR ${e.message}`);
         console.log(`ERR  ${part}/${file} ${e.message}`);
@@ -968,8 +1308,15 @@ async function main() {
 
   console.log(`\nSUMMARY apply=${APPLY} topics=${report.length} problems=${problems.length}`);
   for (const p of problems.slice(0, 40)) console.log(`  ${p}`);
-  fs.writeFileSync(path.join(process.env.TEMP ?? ".", "cpa-import-report.json"), JSON.stringify({ problems, report }, null, 2));
+  fs.writeFileSync(
+    path.join(process.env.TEMP ?? ".", "cpa-import-report.json"),
+    JSON.stringify({ problems, report }, null, 2),
+  );
   console.log(`report=${path.join(process.env.TEMP ?? ".", "cpa-import-report.json")}`);
   await prisma.$disconnect();
 }
-main().catch((e) => { console.error(e); process.exit(1); });
+
+main().catch((e) => {
+  console.error(e);
+  process.exit(1);
+});

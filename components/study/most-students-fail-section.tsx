@@ -28,20 +28,26 @@ export function MostStudentsFailSection({ points, number, isArabic }: MostStuden
               <p className="font-semibold">
                 <span className="text-primary">Q{index + 1}:</span> {insight}
               </p>
-              <div className="mt-3 space-y-2">
-                <div className="flex gap-2">
-                  <X className="h-4 w-4 shrink-0 text-destructive" />
-                  <p className="text-sm text-muted-foreground">
-                    <span className="font-medium text-foreground">Wrong:</span> &ldquo;{wrong}&rdquo;
-                  </p>
+              {(wrong || right) && (
+                <div className="mt-3 space-y-2">
+                  {wrong && (
+                    <div className="flex gap-2">
+                      <X className="h-4 w-4 shrink-0 text-destructive" />
+                      <p className="text-sm text-muted-foreground">
+                        <span className="font-medium text-foreground">Wrong:</span> &ldquo;{wrong}&rdquo;
+                      </p>
+                    </div>
+                  )}
+                  {right && (
+                    <div className="flex gap-2">
+                      <Check className="h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-400" />
+                      <p className="text-sm text-muted-foreground">
+                        <span className="font-medium text-foreground">Right:</span> &ldquo;{right}&rdquo;
+                      </p>
+                    </div>
+                  )}
                 </div>
-                <div className="flex gap-2">
-                  <Check className="h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-400" />
-                  <p className="text-sm text-muted-foreground">
-                    <span className="font-medium text-foreground">Right:</span> &ldquo;{right}&rdquo;
-                  </p>
-                </div>
-              </div>
+              )}
             </div>
           );
         })}

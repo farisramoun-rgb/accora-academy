@@ -18,6 +18,8 @@ import { join, relative } from "node:path";
 const bucket = process.env.R2_BUCKET || "accora-resources";
 const local = process.argv.includes("--local");
 const root = join(process.cwd(), "private-resources");
+const onlyFlag = process.argv.indexOf("--only");
+const only = onlyFlag >= 0 ? process.argv[onlyFlag + 1] : null;
 
 function walk(dir) {
   const out = [];
@@ -29,7 +31,7 @@ function walk(dir) {
   return out.sort();
 }
 
-const files = walk(root);
+const files = walk(root).filter((file) => !only || relative(root, file).split("\\").join("/").startsWith(only));
 
 if (local) {
   const wranglerJs = join(process.cwd(), "node_modules", "wrangler", "bin", "wrangler.js");
