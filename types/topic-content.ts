@@ -130,8 +130,12 @@ export interface MediaAttachment {
 /** One ordered part of a concept section in the imported block model. */
 export interface ConceptPart {
   id: string;
-  kind: "definition" | "body" | "example" | "examInsight" | "analogy" | string;
+  kind: "definition" | "body" | "example" | "examInsight" | "analogy" | "plainLanguage" | "rule" | "memoryAid" | string;
+  /** Sub-heading from the document, shown above the part (cards use it as their label). */
+  title?: string;
   text: string;
+  /** Tables/lists that belong to this part (imported documents with structured data). */
+  blocks?: ContentBlock[];
 }
 
 export interface ConceptSection {
@@ -190,6 +194,11 @@ export interface ScenarioApplication {
   insight?: string;
 }
 
+/** The closing summary table of a document topic (Concept | Key Point | Formula | Exam Trap). */
+export interface FinalSummary {
+  blocks?: ContentBlock[];
+}
+
 export interface TopicRichContent {
   objectives?: LearningObjective[];
   examWeight?: WeightLevel;
@@ -206,6 +215,7 @@ export interface TopicRichContent {
   mostStudentsFail?: FailurePoint[];
   tbsPractice?: TbsPractice;
   scenarioApplication?: ScenarioApplication;
+  finalSummary?: FinalSummary;
 }
 
 /** Downloadable study-material resources, distinct from inline `media` above.

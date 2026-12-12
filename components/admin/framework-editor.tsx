@@ -5,6 +5,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Plus, Trash2 } from "lucide-react";
 import { MarkdownEditor } from "@/components/admin/markdown-editor";
+import { ContentBlocksEditor } from "@/components/admin/block-editor";
 import type { Framework, FrameworkStep } from "@/types/topic-content";
 
 interface FrameworkEditorProps {
@@ -46,7 +47,12 @@ export function FrameworkEditor({ value, onChange }: FrameworkEditorProps) {
       </div>
 
       <div className="space-y-1.5">
-        <Label>Step-by-step framework</Label>
+        <Label>Content Blocks (paragraphs, lists, tables — as in the document)</Label>
+        <ContentBlocksEditor blocks={value.blocks ?? []} onChange={(blocks) => onChange({ ...value, blocks })} />
+      </div>
+
+      <div className="space-y-1.5">
+        <Label>Step-by-step framework (legacy)</Label>
         {(value.steps ?? []).map((step, i) => (
           <div key={step.id} className="flex items-center gap-2">
             <span className="w-5 shrink-0 text-center text-xs text-muted-foreground">{i + 1}</span>

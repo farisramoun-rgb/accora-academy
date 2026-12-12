@@ -37,6 +37,9 @@ import {
   UserX,
   Trash2,
   Plus,
+  Building2,
+  ClipboardList,
+  ListOrdered,
 } from "lucide-react";
 import { MediaAttachmentsEditor } from "@/components/admin/media-attachments-editor";
 import { AttachmentsEditor } from "@/components/admin/attachments-editor";
@@ -47,6 +50,9 @@ import { WorkedExampleEditor } from "@/components/admin/worked-example-editor";
 import { CommonMistakesEditor } from "@/components/admin/common-mistakes-editor";
 import { ExamStrategyEditor } from "@/components/admin/exam-strategy-editor";
 import { MostStudentsFailEditor } from "@/components/admin/most-students-fail-editor";
+import { ScenarioApplicationEditor } from "@/components/admin/scenario-application-editor";
+import { TbsPracticeEditor } from "@/components/admin/tbs-practice-editor";
+import { ContentBlocksEditor } from "@/components/admin/block-editor";
 import { VersionHistoryDialog } from "@/components/admin/version-history-dialog";
 import { SectionHeader } from "@/components/study/section-header";
 import {
@@ -61,6 +67,12 @@ import {
   type CommonMistake,
   type ExamStrategy,
   type FailurePoint,
+  type ScenarioApplication,
+  type TbsPractice,
+  type FinalSummary,
+  type ContentBlock,
+  type TextItem,
+  blockItemText,
 } from "@/types/topic-content";
 
 const WEIGHT_OPTIONS: WeightLevel[] = ["LOW", "MEDIUM", "HIGH"];
@@ -77,6 +89,39 @@ function emptyWorkedExample(): WorkedExample {
 function emptyExamStrategy(): ExamStrategy {
   return { triggers: [], trap: "", shortcut: "" };
 }
+function cleanTextItems(items?: TextItem[]): TextItem[] | undefined {
+  const cleaned = (items ?? [])
+    .map((it, i) => ({
+      id: typeof it === "object" && it.id ? it.id : `item-${i}`,
+      text: blockItemText(it).trim(),
+    }))
+    .filter((it) => it.text);
+  return cleaned.length > 0 ? cleaned : undefined;
+}
+function cleanBlocks(blocks?: ContentBlock[]): ContentBlock[] | undefined {
+  const cleaned = (blocks ?? [])
+    .map((b, bi) => ({
+      ...b,
+      title: b.title?.trim() || undefined,
+      text: b.text?.trim() || undefined,
+      items: cleanTextItems(b.items),
+      steps: b.steps
+        ? b.steps
+            .map((s, si) => ({ id: typeof s === "object" && s.id ? s.id : `step-${bi}-${si}`, text: blockItemText(s as TextItem).trim() }))
+            .filter((s) => s.text)
+        : undefined,
+      columns: b.columns?.map((c) => c.trim()),
+      rows: b.rows?.map((r) => r.map((c) => c.trim())),
+    }))
+    .filter(
+      (b) =>
+        b.text ||
+        (b.items?.length ?? 0) > 0 ||
+        (b.steps?.length ?? 0) > 0 ||
+        (b.rows?.some((r) => r.some((c) => c.trim())) ?? false),
+    );
+  return cleaned.length > 0 ? cleaned : undefined;
+}
 
 interface TopicData {
   id: string;
@@ -90,7 +135,7 @@ interface TopicData {
   chapter: { id: string; slug: string; title: string; certification: { id: string; name: string }; book: { id: string; title: string } };
 }
 
-// Every topic follows the same fixed 7-section structure, in the same order — nothing here is
+// Every topic follows the same fixed document-section structure, in the same order — nothing here is
 // optional/addable per-topic; an empty section just means that topic hasn't been written yet.
 export default function TopicEditPage() {
   const params = useParams();
@@ -119,6 +164,9 @@ export default function TopicEditPage() {
   const [commonMistakes, setCommonMistakes] = useState<CommonMistake[]>([]);
   const [examStrategy, setExamStrategy] = useState<ExamStrategy>(emptyExamStrategy());
   const [mostStudentsFail, setMostStudentsFail] = useState<FailurePoint[]>([]);
+  const [scenarioApplication, setScenarioApplication] = useState<ScenarioApplication>({});
+  const [tbsPractice, setTbsPractice] = useState<TbsPractice>({ prompt: "", modelAnswer: "" });
+  const [finalSummary, setFinalSummary] = useState<FinalSummary>({});
   const [quickCheck, setQuickCheck] = useState<QuickCheckQuestion[]>([]);
   const [media, setMedia] = useState<MediaAttachment[]>([]);
 
@@ -151,6 +199,9 @@ export default function TopicEditPage() {
       setCommonMistakes(rc?.commonMistakes ?? []);
       setExamStrategy(rc?.examStrategy ?? emptyExamStrategy());
       setMostStudentsFail(rc?.mostStudentsFail ?? []);
+      setScenarioApplication(rc?.scenarioApplication ?? {});
+      setTbsPractice(rc?.tbsPractice ?? { prompt: "", modelAnswer: "" });
+      setFinalSummary(rc?.finalSummary ?? {});
       setMedia(rc?.media ?? []);
       setQuickCheck(rc?.quickCheck && rc.quickCheck.length > 0 ? rc.quickCheck : [emptyQuestion(), emptyQuestion(), emptyQuestion()]);
 
@@ -216,22 +267,63 @@ export default function TopicEditPage() {
         );
 
       const cleanedFrameworkSteps = (framework.steps ?? []).filter((s) => s.text.trim());
+      const cleanedFrameworkBlocks = cleanBlocks(framework.blocks);
       const hasFrameworkContent = !!(
         framework.mnemonic?.trim() ||
         cleanedFrameworkSteps.length > 0 ||
-        framework.notes?.trim()
+        framework.notes?.trim() ||
+        cleanedFrameworkBlocks
       );
 
       const cleanedGiven = workedExample.given.map((g) => g.trim()).filter(Boolean);
       const cleanedSteps = workedExample.steps
         .filter((s) => s.text.trim())
-        .map((s) => ({ ...s, text: s.text.trim(), reasoning: s.reasoning?.trim() || undefined }));
+        .map((s) => ({ ...s, text: s.text.trim(), reasoning: s.reasoning?.trim() || undefined, blocks: cleanBlocks(s.blocks) }));
       const hasWorkedExampleContent = !!(workedExample.conclusion.trim() || cleanedSteps.length > 0 || cleanedGiven.length > 0);
 
       const cleanedMistakes = commonMistakes.filter((m) => m.mistake.trim() && m.correction.trim());
 
-      const cleanedTriggers = examStrategy.triggers.filter((t) => t.trigger.trim() && t.action.trim());
-      const hasExamStrategyContent = !!(cleanedTriggers.length > 0 || examStrategy.trap?.trim() || examStrategy.shortcut?.trim());
+      const cleanedTriggers = examStrategy.triggers
+        .filter((t) => t.trigger.trim() && t.action.trim())
+        .map((t) => ({ ...t, trigger: t.trigger.trim(), action: t.action.trim(), answer: t.answer?.trim() || undefined }));
+      const cleanedShortcutGroups = (examStrategy.shortcuts ?? [])
+        .map((g) => ({ ...g, title: g.title?.trim() || undefined, items: cleanTextItems(g.items) }))
+        .filter((g) => g.title || g.items);
+      const cleanedMemoryAids = cleanTextItems(examStrategy.memoryAids);
+      const cleanedComputationShortcuts = cleanTextItems(examStrategy.computationShortcuts);
+      const cleanedManagerialInterpretation = cleanTextItems(examStrategy.managerialInterpretation);
+      const cleanedEliminationStrategy = cleanTextItems(examStrategy.eliminationStrategy);
+      const cleanedTimeManagement = cleanTextItems(examStrategy.timeManagement);
+      const cleanedFailReasons = cleanTextItems(examStrategy.failReasons);
+      const hasExamStrategyContent = !!(
+        cleanedTriggers.length > 0 ||
+        examStrategy.trap?.trim() ||
+        examStrategy.shortcut?.trim() ||
+        cleanedShortcutGroups.length > 0 ||
+        cleanedMemoryAids ||
+        cleanedComputationShortcuts ||
+        cleanedManagerialInterpretation ||
+        cleanedEliminationStrategy ||
+        cleanedTimeManagement ||
+        cleanedFailReasons
+      );
+
+      const cleanedScenarioBlocks = cleanBlocks(scenarioApplication.blocks);
+      const cleanedScenarioApplication: ScenarioApplication | undefined =
+        scenarioApplication.scenario?.trim() || cleanedScenarioBlocks || scenarioApplication.insight?.trim()
+          ? {
+              scenario: scenarioApplication.scenario?.trim() || undefined,
+              blocks: cleanedScenarioBlocks,
+              insight: scenarioApplication.insight?.trim() || undefined,
+            }
+          : undefined;
+      const cleanedTbsPractice: TbsPractice | undefined =
+        tbsPractice.prompt.trim() || tbsPractice.modelAnswer.trim()
+          ? { prompt: tbsPractice.prompt.trim(), modelAnswer: tbsPractice.modelAnswer.trim() }
+          : undefined;
+      const cleanedFinalSummary: FinalSummary | undefined = cleanBlocks(finalSummary.blocks)
+        ? { blocks: cleanBlocks(finalSummary.blocks) }
+        : undefined;
 
       const cleanedFailurePoints = mostStudentsFail
         .map((p) => ({
@@ -258,6 +350,7 @@ export default function TopicEditPage() {
               mnemonicMeaning: framework.mnemonicMeaning?.trim() || undefined,
               steps: cleanedFrameworkSteps,
               notes: framework.notes?.trim() || undefined,
+              blocks: cleanedFrameworkBlocks,
             }
           : undefined,
         media,
@@ -278,9 +371,19 @@ export default function TopicEditPage() {
               triggers: cleanedTriggers,
               trap: examStrategy.trap?.trim() || undefined,
               shortcut: examStrategy.shortcut?.trim() || undefined,
+              shortcuts: cleanedShortcutGroups.length > 0 ? cleanedShortcutGroups : undefined,
+              memoryAids: cleanedMemoryAids,
+              computationShortcuts: cleanedComputationShortcuts,
+              managerialInterpretation: cleanedManagerialInterpretation,
+              eliminationStrategy: cleanedEliminationStrategy,
+              timeManagement: cleanedTimeManagement,
+              failReasons: cleanedFailReasons,
             }
           : undefined,
         mostStudentsFail: cleanedFailurePoints.length > 0 ? cleanedFailurePoints : undefined,
+        scenarioApplication: cleanedScenarioApplication,
+        tbsPractice: cleanedTbsPractice,
+        finalSummary: cleanedFinalSummary,
       };
 
       const res = await fetch(`/api/admin/topics/${topicId}`, {
@@ -553,6 +656,45 @@ export default function TopicEditPage() {
             <Plus className="h-4 w-4" />
             Add Question
           </Button>
+        </CardContent>
+      </Card>
+
+      <Card>
+        <CardContent className="space-y-3 pt-6">
+          <SectionHeader
+            icon={Building2}
+            label="Scenario-Based Application"
+            iconClassName="text-sky-600 dark:text-sky-400"
+            chipClassName="bg-sky-100 dark:bg-sky-950/40"
+          />
+          <ScenarioApplicationEditor value={scenarioApplication} onChange={setScenarioApplication} />
+        </CardContent>
+      </Card>
+
+      <Card>
+        <CardContent className="space-y-3 pt-6">
+          <SectionHeader
+            icon={ClipboardList}
+            label="TBS Practice"
+            iconClassName="text-rose-600 dark:text-rose-400"
+            chipClassName="bg-rose-100 dark:bg-rose-950/40"
+          />
+          <TbsPracticeEditor value={tbsPractice} onChange={setTbsPractice} />
+        </CardContent>
+      </Card>
+
+      <Card>
+        <CardContent className="space-y-3 pt-6">
+          <SectionHeader
+            icon={ListOrdered}
+            label="Final Summary"
+            iconClassName="text-amber-600 dark:text-amber-400"
+            chipClassName="bg-amber-100 dark:bg-amber-950/40"
+          />
+          <ContentBlocksEditor
+            blocks={finalSummary.blocks ?? []}
+            onChange={(blocks) => setFinalSummary({ blocks })}
+          />
         </CardContent>
       </Card>
 
