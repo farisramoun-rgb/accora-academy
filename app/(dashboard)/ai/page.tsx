@@ -114,13 +114,13 @@ export default function AIPage() {
 
   return (
     <div className="flex h-[calc(100dvh-8rem)] flex-col gap-6 lg:flex-row">
-      <div className="flex flex-1 flex-col overflow-hidden">
+      <div className="flex min-h-0 flex-1 flex-col overflow-hidden">
         <PageHeader
           title="AI Tutor"
           description="Your personal AI tutor for accounting excellence"
         />
 
-        <Tabs value={activeTab} onValueChange={(v) => v && setActiveTab(v)} className="mt-4 flex flex-1 flex-col overflow-hidden">
+        <Tabs value={activeTab} onValueChange={(v) => v && setActiveTab(v)} className="mt-4 flex min-h-0 flex-1 flex-col overflow-hidden">
           <TabsList variant="line">
             <TabsTrigger value="chat">Chat</TabsTrigger>
             <TabsTrigger value="explain">Explain</TabsTrigger>
@@ -135,7 +135,7 @@ export default function AIPage() {
             <AgentPicker value={agentId} onChange={setAgentId} disabled={activeSessionId !== undefined} />
           </div>
 
-          <div className="mt-4 flex-1 overflow-hidden rounded-xl border bg-card">
+          <div className="mt-4 min-h-0 flex-1 overflow-hidden rounded-xl border bg-card">
             <TabsContent value="chat" className="h-full">
               <ChatPanel
                 messages={chatAI.messages}
