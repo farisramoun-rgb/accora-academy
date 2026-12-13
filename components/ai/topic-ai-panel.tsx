@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { Bot, RefreshCw, Lightbulb, PencilLine, ArrowRight, FileText } from "lucide-react";
+import { Bot, RefreshCw, Lightbulb, PencilLine, ArrowRight, FileText, RotateCcw } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Message } from "@/components/ai/message";
 import { Input as ChatInput } from "@/components/ai/input";
@@ -31,8 +31,23 @@ const SUGGESTED_QUESTIONS = [
 
 export function TopicAiPanel({ topicId, topicTitle }: TopicAiPanelProps) {
   const { user } = useAuth();
-  const { messages, isLoading, error, sendMessage, stop, clear } = useAI();
+  const {
+    messages,
+    isLoading,
+    error,
+    usageInfo,
+    canRetry,
+    sendMessage,
+    retry,
+    refreshUsage,
+    stop,
+    clear,
+  } = useAI();
   const scrollRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    refreshUsage();
+  }, [refreshUsage]);
 
   useEffect(() => {
     scrollRef.current?.scrollTo({ top: scrollRef.current.scrollHeight, behavior: "smooth" });
@@ -106,7 +121,17 @@ export function TopicAiPanel({ topicId, topicTitle }: TopicAiPanelProps) {
           ))
         )}
 
-        {error && <p className="text-sm text-destructive">{error}</p>}
+        {error && (
+          <div className="flex flex-wrap items-center gap-2">
+            <p className="text-sm text-destructive">{error}</p>
+            {canRetry && (
+              <Button type="button" size="sm" variant="outline" onClick={retry} disabled={isLoading}>
+                <RotateCcw className="mr-1.5 h-3.5 w-3.5" />
+                Try again
+              </Button>
+            )}
+          </div>
+        )}
       </div>
 
       <div className="border-t p-4">
@@ -115,6 +140,11 @@ export function TopicAiPanel({ topicId, topicTitle }: TopicAiPanelProps) {
           onStop={stop}
           isLoading={isLoading}
         />
+        {usageInfo && usageInfo.limit > 0 && (
+          <p className="mt-2 text-center text-xs text-muted-foreground" aria-live="polite">
+            {usageInfo.remaining} of {usageInfo.limit} free tutor requests left today
+          </p>
+        )}
       </div>
     </div>
   );

@@ -40,6 +40,37 @@ export interface AISummary {
   importantTerms: { term: string; definition: string }[];
 }
 
+/** Server-reported daily AI allowance (see `lib/ai/usage-limits.ts`). */
+export interface AIUsageSummary {
+  day: string;
+  resetAt: string;
+  requestsUsed: number;
+  requestLimit: number;
+  tokensUsed: number;
+  tokenLimit: number;
+  globalRequestsUsed: number;
+  globalRequestLimit: number;
+  globalTokensUsed: number;
+  globalTokenLimit: number;
+}
+
+export interface AIUsageResponse {
+  usage: AIUsageSummary;
+  effective: {
+    used: number;
+    limit: number;
+    remaining: number;
+    resetAt: string;
+  };
+  tutorEnabled: boolean;
+  plan: {
+    window: "day" | "month";
+    used: number;
+    limit: number | null;
+    resetAt: string;
+  };
+}
+
 export interface AIRequest {
   type: "chat" | "explain" | "summarize" | "flashcards";
   content: string;

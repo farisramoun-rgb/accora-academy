@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
-import { FileText, HelpCircle, ClipboardList, Bot, Users, GraduationCap, BarChart3, DollarSign, ShieldCheck, Flag, Quote, Newspaper } from "lucide-react";
+import { FileText, HelpCircle, ClipboardList, Bot, Users, GraduationCap, BarChart3, DollarSign, ShieldCheck, Flag, Quote, Newspaper, SlidersHorizontal } from "lucide-react";
 import { useAuth } from "@/hooks/use-auth";
 
 const contentItems = [
@@ -19,6 +19,7 @@ const platformItems = [
   { title: "Users", href: "/admin/users", icon: Users },
   { title: "Curriculum", href: "/admin/curriculum", icon: GraduationCap },
   { title: "Analytics", href: "/admin/analytics", icon: BarChart3 },
+  { title: "AI Controls", href: "/admin/ai-controls", icon: SlidersHorizontal },
   { title: "Monetization", href: "/admin/monetization", icon: DollarSign },
   { title: "Compliance", href: "/admin/compliance", icon: ShieldCheck },
   { title: "Moderation", href: "/admin/moderation", icon: Flag },

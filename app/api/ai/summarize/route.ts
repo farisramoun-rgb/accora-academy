@@ -1,6 +1,12 @@
 import { NextRequest, NextResponse } from "next/server";
-import { summarize } from "@/services/ai.service";
 import { auth } from "@/lib/auth";
+import { summarize } from "@/services/ai.service";
+import { estimateTokens } from "@/lib/ai/provider";
+import { getAiSettings } from "@/lib/ai/usage-limits";
+import { executeMeteredAi } from "@/lib/ai/execute";
+import { aiErrorResponse } from "@/lib/ai/http";
+
+const MAX_CONTENT_CHARS = 10_000;
 
 export async function POST(request: NextRequest) {
   const session = await auth();
@@ -9,21 +15,49 @@ export async function POST(request: NextRequest) {
   }
 
   try {
-    const body = await request.json();
-    const { content } = body;
+    const body = (await request.json().catch(() => null)) as Record<string, unknown> | null;
+    const content = typeof body?.content === "string" ? body.content.trim() : "";
 
     if (!content) {
+      return NextResponse.json({ error: "Content is required" }, { status: 400 });
+    }
+    if (content.length > MAX_CONTENT_CHARS) {
       return NextResponse.json(
-        { error: "Content is required" },
-        { status: 400 }
+        { error: `Content is limited to ${MAX_CONTENT_CHARS.toLocaleString()} characters.` },
+        { status: 400 },
       );
     }
 
-    const response = await summarize(content);
+    const settings = await getAiSettings();
+    const outcome = await executeMeteredAi({
+      userId: session.user.id,
+      feature: "summarize",
+      estimatedInputTokens: Math.min(
+        settings.maxInputTokens,
+        estimateTokens(content) + 600,
+      ),
+      settings,
+      run: async ({ model, settings: effective }) => {
+        const response = await summarize(content, {
+          model,
+          maxInputTokens: effective.maxInputTokens,
+          maxOutputTokens: effective.maxOutputTokens,
+          timeoutMs: effective.requestTimeoutMs,
+        });
+        return {
+          result: response.data,
+          usage: response.usage,
+          model: response.model,
+          providerRequestId: response.providerRequestId,
+        };
+      },
+    });
 
-    return NextResponse.json({ data: response });
+    return NextResponse.json(
+      { data: outcome.result, usage: outcome.summary },
+      { headers: { "cache-control": "no-store" } },
+    );
   } catch (error) {
-    const message = error instanceof Error ? error.message : "Summarize failed";
-    return NextResponse.json({ error: message }, { status: 500 });
+    return aiErrorResponse(error);
   }
 }

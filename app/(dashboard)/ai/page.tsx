@@ -69,6 +69,11 @@ export default function AIPage() {
     fetchInsights();
   }, [fetchSessions, fetchInsights, chatAI.messages.length, solveAI.messages.length, practiceAI.messages.length, studyPlanAI.messages.length, reviewAI.messages.length, researchAI.messages.length]);
 
+  const refreshUsage = chatAI.refreshUsage;
+  useEffect(() => {
+    refreshUsage();
+  }, [refreshUsage]);
+
   async function handleSelectRecentChat(id: string) {
     const found = sessions.find((s) => s.id === id);
     const mode = found?.mode ?? "CHAT";
@@ -123,6 +128,9 @@ export default function AIPage() {
                 error={chatAI.error}
                 userName={user?.name ?? undefined}
                 userImage={user?.image ?? undefined}
+                usage={chatAI.usageInfo}
+                canRetry={chatAI.canRetry}
+                onRetry={chatAI.retry}
                 onSend={(message, imageDataUrl) =>
                   chatAI.sendMessage(message, { mode: "CHAT", certificationId: agentId ?? undefined, imageDataUrl })
                 }

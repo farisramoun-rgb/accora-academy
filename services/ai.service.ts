@@ -1,24 +1,38 @@
-import Anthropic from "@anthropic-ai/sdk";
-import { zodOutputFormat } from "@anthropic-ai/sdk/helpers/zod";
 import { z } from "zod";
-import { anthropic, AI_MODELS, AI_SYSTEM_PROMPTS } from "@/lib/anthropic";
 import { logger } from "@/lib/logger";
-import { prisma } from "@/lib/prisma";
 import { braveWebSearch, hasBraveSearch, type WebSearchResult } from "@/lib/brave";
-import { getSkill, type SkillId } from "@/lib/ai/skills";
+import { getSkill } from "@/lib/ai/skills";
 import { buildAgentKnowledge } from "@/lib/ai/agents";
+import {
+  AiProviderError,
+  estimateTokens,
+  type AiProviderMessage,
+  type AiUsageStats,
+} from "@/lib/ai/provider";
+import { WEB_SEARCH_TOOL } from "@/lib/ai/experiential-labs";
+import { getActiveProvider, resolveAiModel } from "@/lib/ai/active-provider";
+import {
+  EXPLAIN_SYSTEM_PROMPT,
+  FLASHCARDS_SYSTEM_PROMPT,
+  SUMMARIZE_SYSTEM_PROMPT,
+  TUTOR_SYSTEM_PROMPT,
+} from "@/lib/ai/prompts";
+import { AiInputTooLongError } from "@/lib/ai/usage-limits";
 import type { AIExplanation, AISummary, AIFlashcard } from "@/types/ai";
 
-const MAX_TOKENS = 2000;
+/** Runtime knobs supplied by the metered route (all resolved from admin settings). */
+export interface AiRuntime {
+  model: string;
+  maxInputTokens: number;
+  maxOutputTokens: number;
+  timeoutMs: number;
+}
 
-type SupportedImageType = "image/jpeg" | "image/png" | "image/gif" | "image/webp";
-
-function parseImageDataUrl(dataUrl: string): { mediaType: SupportedImageType; data: string } {
-  const match = /^data:(image\/(?:jpeg|png|gif|webp));base64,(.+)$/.exec(dataUrl);
-  if (!match) {
-    throw new Error("Unsupported image format");
-  }
-  return { mediaType: match[1] as SupportedImageType, data: match[2] };
+export interface AiFeatureResult<T> {
+  data: T;
+  usage: AiUsageStats;
+  model: string;
+  providerRequestId?: string;
 }
 
 export interface ChatParams {
@@ -36,135 +50,284 @@ export interface ChatResult {
   content: string;
   /** Web sources the agent actually used this turn (empty unless it searched). */
   sources: WebSearchResult[];
+  usage: AiUsageStats;
+  model: string;
+  providerRequestId?: string;
 }
 
-/** The agent-facing web_search tool, backed by Brave. Only mounted for skills that list it. */
-const WEB_SEARCH_TOOL: Anthropic.Tool = {
-  name: "web_search",
-  description:
-    "Search the public web for current, authoritative information (standards updates, regulator announcements, professional-body guidance). Use it ONLY when the question goes beyond the course content in your system prompt — that content always takes precedence.",
-  input_schema: {
-    type: "object",
-    properties: {
-      query: { type: "string", description: "A precise web search query" },
-    },
-    required: ["query"],
-  },
-};
+const MAX_LOOP_TURNS = 4;
 
-/** Hard cap on model turns in the tool loop, independent of maxSearches. */
-const MAX_LOOP_TURNS = 5;
+function emptyUsage(): AiUsageStats {
+  return { inputTokens: 0, outputTokens: 0, totalTokens: 0 };
+}
 
-export async function chat({
-  message,
-  history = [],
-  topicId,
-  imageDataUrl,
-  skill: skillParam,
-  certificationId,
-}: ChatParams): Promise<ChatResult> {
+function addUsage(total: AiUsageStats, next: AiUsageStats): AiUsageStats {
+  return {
+    inputTokens: total.inputTokens + next.inputTokens,
+    outputTokens: total.outputTokens + next.outputTokens,
+    totalTokens: total.totalTokens + next.totalTokens,
+  };
+}
+
+function messagesTokens(messages: AiProviderMessage[]): number {
+  return messages.reduce(
+    (sum, message) =>
+      sum + estimateTokens(message.content ?? "") + (message.imageDataUrl ? 1_000 : 0),
+    0,
+  );
+}
+
+/** Drop the oldest plain history pairs until the prompt fits, then trim the agent's curriculum
+ *  block. The student's current message and the skill instructions are never trimmed. */
+function buildPrompt(params: {
+  runtime: AiRuntime;
+  fixedSystem: string;
+  agentSystem: string;
+  history: { role: "user" | "assistant"; content: string }[];
+  message: string;
+  imageDataUrl?: string;
+  reserveForTools: boolean;
+}) {
+  const { runtime, fixedSystem, message, imageDataUrl } = params;
+  const toolReserve = params.reserveForTools ? Math.floor(runtime.maxInputTokens * 0.25) : 0;
+  const fixedTokens = estimateTokens(fixedSystem);
+  const userTokens = estimateTokens(message) + (imageDataUrl ? 1_000 : 0);
+
+  const history = params.history.slice(-8);
+  const historyTokenCount = () => history.reduce((sum, entry) => sum + estimateTokens(entry.content), 0);
+  const budgetFor = () =>
+    runtime.maxInputTokens - fixedTokens - userTokens - toolReserve;
+
+  while (history.length > 0 && historyTokenCount() + estimateTokens(params.agentSystem) > budgetFor()) {
+    history.shift();
+  }
+
+  let agentSystem = params.agentSystem;
+  const agentBudget = budgetFor() - historyTokenCount();
+  if (agentBudget < 32) {
+    agentSystem = "";
+  } else if (estimateTokens(agentSystem) > agentBudget) {
+    const maxChars = Math.max(0, agentBudget * 4);
+    agentSystem =
+      agentSystem.slice(0, maxChars).trimEnd() +
+      "\n\n[Curriculum context truncated to stay within the tutor's input limit.]";
+  }
+
+  const estimated = fixedTokens + estimateTokens(agentSystem) + historyTokenCount() + userTokens;
+  if (estimated > runtime.maxInputTokens) {
+    throw new AiInputTooLongError(estimated, runtime.maxInputTokens);
+  }
+
+  const system = [fixedSystem, agentSystem].filter(Boolean).join("\n\n");
+  return { system, history };
+}
+
+function toolCallQuery(args: string, fallback: string): string {
   try {
-    const skill = getSkill(skillParam);
+    const parsed = JSON.parse(args) as { query?: unknown };
+    return typeof parsed.query === "string" && parsed.query.trim() ? parsed.query : fallback;
+  } catch {
+    return fallback;
+  }
+}
 
-    // Layer the prompts: base academy persona → certification agent → skill behaviour.
-    const agent = await buildAgentKnowledge({ message, certificationId, topicId });
-    const system = [AI_SYSTEM_PROMPTS.tutor, agent.systemPrompt, skill.systemPrompt].join("\n\n");
+function dedupeSources(sources: WebSearchResult[]): WebSearchResult[] {
+  const seen = new Set<string>();
+  return sources.filter((source) => {
+    if (seen.has(source.url)) return false;
+    seen.add(source.url);
+    return true;
+  });
+}
 
-    const userContent: Anthropic.MessageParam["content"] = imageDataUrl
-      ? (() => {
-          const image = parseImageDataUrl(imageDataUrl);
-          return [
-            {
-              type: "image" as const,
-              source: { type: "base64" as const, media_type: image.mediaType, data: image.data },
-            },
-            { type: "text" as const, text: message },
-          ];
-        })()
-      : message;
+export async function chat(params: ChatParams, ai: AiRuntime): Promise<ChatResult> {
+  const {
+    message,
+    history = [],
+    topicId,
+    imageDataUrl,
+    skill: skillParam,
+    certificationId,
+  } = params;
 
-    const messages: Anthropic.MessageParam[] = [
-      ...history.map((entry) => ({ role: entry.role, content: entry.content })),
-      { role: "user", content: userContent },
-    ];
+  const skill = getSkill(skillParam);
 
-    const searchAllowed = skill.tools.includes("web_search") && hasBraveSearch();
-    let searchesLeft = searchAllowed ? skill.maxSearches ?? 0 : 0;
-    const sources: WebSearchResult[] = [];
+  // Layer the prompts: academy persona → certification agent → skill behaviour.
+  const agent = await buildAgentKnowledge({ message, certificationId, topicId });
+  const fixedSystem = [TUTOR_SYSTEM_PROMPT, skill.systemPrompt].filter(Boolean).join("\n\n");
+  const searchAllowed = skill.tools.includes("web_search") && hasBraveSearch();
 
-    let response: Anthropic.Message | null = null;
+  const built = buildPrompt({
+    runtime: ai,
+    fixedSystem,
+    agentSystem: agent.systemPrompt,
+    history,
+    message,
+    imageDataUrl,
+    reserveForTools: searchAllowed,
+  });
+
+  const messages: AiProviderMessage[] = [
+    ...built.history.map((entry) => ({ role: entry.role, content: entry.content })),
+    {
+      role: "user" as const,
+      content: message,
+      ...(imageDataUrl ? { imageDataUrl } : {}),
+    },
+  ];
+
+  let searchesLeft = searchAllowed ? skill.maxSearches ?? 0 : 0;
+  const sources: WebSearchResult[] = [];
+  let usage = emptyUsage();
+  let model = resolveAiModel(ai.model);
+  let providerRequestId: string | undefined;
+  const deadline = Date.now() + ai.timeoutMs;
+
+  const callModel = async (toolsAllowed: boolean) => {
+    const remaining = deadline - Date.now();
+    if (remaining < 1_000) {
+      throw new AiProviderError("timeout", "AI request exceeded its time budget", { retryable: true });
+    }
+    const response = await getActiveProvider().chat({
+      model,
+      messages,
+      tools: toolsAllowed ? [WEB_SEARCH_TOOL] : [],
+      maxOutputTokens: ai.maxOutputTokens,
+      temperature: 0.7,
+      timeoutMs: remaining,
+    });
+    usage = addUsage(usage, response.usage);
+    model = response.model;
+    providerRequestId = response.providerRequestId ?? providerRequestId;
+    return response;
+  };
+
+  try {
+    let response = await callModel(searchesLeft > 0);
+
     for (let turn = 0; turn < MAX_LOOP_TURNS; turn += 1) {
-      response = await anthropic.messages.create({
-        model: AI_MODELS.chat,
-        max_tokens: skill.maxTokens,
-        temperature: 0.7,
-        system,
-        tools: searchesLeft > 0 ? [WEB_SEARCH_TOOL] : [],
-        messages,
+      const toolCalls = response.toolCalls;
+      if (toolCalls.length === 0 || searchesLeft <= 0) break;
+
+      messages.push({
+        role: "assistant",
+        content: response.content || null,
+        toolCalls,
       });
 
-      const toolUses = response.content.filter(
-        (block): block is Anthropic.ToolUseBlock => block.type === "tool_use",
-      );
-      if (toolUses.length === 0 || searchesLeft <= 0) break;
-
-      const toolResults: Anthropic.ToolResultBlockParam[] = [];
-      for (const toolUse of toolUses) {
+      for (const toolCall of toolCalls) {
         if (searchesLeft <= 0) {
-          toolResults.push({
-            type: "tool_result",
-            tool_use_id: toolUse.id,
-            content: "No web searches remaining for this turn. Answer from the course content and your tutoring knowledge.",
+          messages.push({
+            role: "tool",
+            toolCallId: toolCall.id,
+            content:
+              "No web searches remaining for this turn. Answer from the course content and your tutoring knowledge.",
           });
           continue;
         }
         searchesLeft -= 1;
-        const query = typeof (toolUse.input as { query?: unknown })?.query === "string"
-          ? ((toolUse.input as { query: string }).query)
-          : message;
+        const query = toolCallQuery(toolCall.arguments, message);
         try {
           const results = await braveWebSearch(query);
           sources.push(...results);
-          toolResults.push({
-            type: "tool_result",
-            tool_use_id: toolUse.id,
-            content: results.length > 0
-              ? JSON.stringify(results)
-              : "No useful web results found for that query.",
+          messages.push({
+            role: "tool",
+            toolCallId: toolCall.id,
+            content:
+              results.length > 0
+                ? JSON.stringify(
+                    results.map((result) => ({
+                      title: result.title,
+                      url: result.url,
+                      snippet: result.snippet.slice(0, 600),
+                    })),
+                  )
+                : "No useful web results found for that query.",
           });
         } catch (searchError) {
           const detail = searchError instanceof Error ? searchError.message : "search failed";
           logger.warn("Brave web_search failed during chat", { detail });
-          toolResults.push({
-            type: "tool_result",
-            tool_use_id: toolUse.id,
+          messages.push({
+            role: "tool",
+            toolCallId: toolCall.id,
             content: `The web search failed (${detail}). Answer from the course content; if it doesn't cover the question, say so.`,
           });
         }
       }
 
-      messages.push({ role: "assistant", content: toAssistantBlocks(response.content) });
-      messages.push({ role: "user", content: toolResults });
+      // Keep the tool loop inside the administrator's input budget: if the transcript grew past
+      // it, stop searching and make one final answer call without tools.
+      const projected = estimateTokens(built.system) + messagesTokens(messages);
+      response = await callModel(searchesLeft > 0 && projected <= ai.maxInputTokens);
     }
 
-    const textBlocks = (response?.content ?? []).filter(
-      (block): block is Anthropic.TextBlock => block.type === "text",
-    );
+    if (!response.content.trim() && response.toolCalls.length > 0) {
+      // The model wanted another tool turn but we are out of budget/searches.
+      response = await callModel(false);
+    }
+
+    if (!response.content.trim()) {
+      throw new AiProviderError("invalid_response", "Empty tutor completion");
+    }
+
     return {
-      content: textBlocks.map((block) => block.text).join("\n") || "I'm sorry, I couldn't generate a response.",
-      sources,
+      content: response.content,
+      sources: dedupeSources(sources),
+      usage,
+      model,
+      providerRequestId,
     };
   } catch (error) {
-    logger.error("AI chat error", error as Error);
-    throw new Error("Failed to generate response");
+    // Preserve the classified error so the route can show the correct student-safe message.
+    if (!(error instanceof AiProviderError)) {
+      logger.error("AI chat error", error as Error);
+    }
+    throw error;
   }
 }
 
-/** The assistant turn must be replayed as block params — text and tool_use only. */
-function toAssistantBlocks(blocks: Anthropic.ContentBlock[]): Anthropic.ContentBlockParam[] {
-  return blocks.flatMap((block) =>
-    block.type === "text" || block.type === "tool_use" ? [block] : [],
-  );
+/** The model is asked for bare JSON; fenced JSON and chatter around the object are tolerated. */
+function parseJsonObject(text: string): unknown {
+  const fenced = /```(?:json)?\s*([\s\S]*?)```/i.exec(text)?.[1] ?? text;
+  const start = fenced.indexOf("{");
+  const end = fenced.lastIndexOf("}");
+  if (start < 0 || end <= start) {
+    throw new AiProviderError("invalid_response", "AI response did not contain a JSON object");
+  }
+  try {
+    return JSON.parse(fenced.slice(start, end + 1));
+  } catch {
+    throw new AiProviderError("invalid_response", "AI response contained malformed JSON");
+  }
+}
+
+async function runJsonFeature<T>(
+  ai: AiRuntime,
+  system: string,
+  prompt: string,
+  schema: z.ZodType<T>,
+): Promise<AiFeatureResult<T>> {
+  const response = await getActiveProvider().chat({
+    model: resolveAiModel(ai.model),
+    messages: [
+      { role: "system", content: system },
+      { role: "user", content: prompt },
+    ],
+    maxOutputTokens: ai.maxOutputTokens,
+    temperature: 0.5,
+    timeoutMs: ai.timeoutMs,
+  });
+
+  const parsed = schema.safeParse(parseJsonObject(response.content));
+  if (!parsed.success) {
+    throw new AiProviderError("invalid_response", "AI response did not match the expected shape");
+  }
+  return {
+    data: parsed.data,
+    usage: response.usage,
+    model: response.model,
+    providerRequestId: response.providerRequestId,
+  };
 }
 
 const explanationSchema = z.object({
@@ -176,29 +339,24 @@ const explanationSchema = z.object({
   examTips: z.array(z.string()),
 });
 
-export async function explain(concept: string, context?: string): Promise<AIExplanation> {
-  try {
-    const prompt = context
-      ? `Explain the following accounting concept: "${concept}"\n\nAdditional context: ${context}`
-      : `Explain the following accounting concept: "${concept}"`;
+export async function explain(
+  concept: string,
+  context: string | undefined,
+  ai: AiRuntime,
+): Promise<AiFeatureResult<AIExplanation>> {
+  const prompt = context
+    ? `Explain the following accounting concept: "${concept}"\n\nAdditional context: ${context}`
+    : `Explain the following accounting concept: "${concept}"`;
 
-    const response = await anthropic.messages.parse({
-      model: AI_MODELS.explain,
-      max_tokens: MAX_TOKENS,
-      temperature: 0.7,
-      system: AI_SYSTEM_PROMPTS.explain,
-      messages: [{ role: "user", content: prompt }],
-      output_config: { format: zodOutputFormat(explanationSchema) },
-    });
+  return runJsonFeature(
+    ai,
+    `${EXPLAIN_SYSTEM_PROMPT}
 
-    if (!response.parsed_output) {
-      throw new Error("Failed to parse AI response");
-    }
-    return response.parsed_output;
-  } catch (error) {
-    logger.error("AI explain error", error as Error);
-    throw new Error("Failed to explain concept");
-  }
+Return ONLY a JSON object with this shape:
+{"concept":"string","definition":"string","principles":["string"],"examples":["string"],"commonMistakes":["string"],"examTips":["string"]}`,
+    prompt,
+    explanationSchema,
+  );
 }
 
 const summarySchema = z.object({
@@ -208,25 +366,19 @@ const summarySchema = z.object({
   importantTerms: z.array(z.object({ term: z.string(), definition: z.string() })),
 });
 
-export async function summarize(content: string): Promise<AISummary> {
-  try {
-    const response = await anthropic.messages.parse({
-      model: AI_MODELS.summarize,
-      max_tokens: MAX_TOKENS,
-      temperature: 0.7,
-      system: AI_SYSTEM_PROMPTS.summarize,
-      messages: [{ role: "user", content: `Summarize the following content:\n\n${content}` }],
-      output_config: { format: zodOutputFormat(summarySchema) },
-    });
+export async function summarize(
+  content: string,
+  ai: AiRuntime,
+): Promise<AiFeatureResult<AISummary>> {
+  return runJsonFeature(
+    ai,
+    `${SUMMARIZE_SYSTEM_PROMPT}
 
-    if (!response.parsed_output) {
-      throw new Error("Failed to parse AI response");
-    }
-    return response.parsed_output;
-  } catch (error) {
-    logger.error("AI summarize error", error as Error);
-    throw new Error("Failed to summarize content");
-  }
+Return ONLY a JSON object with this shape:
+{"title":"string","keyPoints":["string"],"summary":"string","importantTerms":[{"term":"string","definition":"string"}]}`,
+    `Summarize the following content:\n\n${content}`,
+    summarySchema,
+  );
 }
 
 const flashcardsSchema = z.object({
@@ -235,30 +387,34 @@ const flashcardsSchema = z.object({
       front: z.string(),
       back: z.string(),
       difficulty: z.number(),
-    })
+    }),
   ),
 });
 
 export async function generateFlashcards(
   content: string,
-  count: number = 5
-): Promise<AIFlashcard[]> {
-  try {
-    const response = await anthropic.messages.parse({
-      model: AI_MODELS.flashcards,
-      max_tokens: MAX_TOKENS,
-      temperature: 0.7,
-      system: `${AI_SYSTEM_PROMPTS.flashcards}\n\nGenerate exactly ${count} flashcards.`,
-      messages: [{ role: "user", content: `Generate flashcards from the following content:\n\n${content}` }],
-      output_config: { format: zodOutputFormat(flashcardsSchema) },
-    });
+  count: number,
+  ai: AiRuntime,
+): Promise<AiFeatureResult<AIFlashcard[]>> {
+  const outcome = await runJsonFeature(
+    ai,
+    `${FLASHCARDS_SYSTEM_PROMPT}
 
-    if (!response.parsed_output) {
-      throw new Error("Failed to parse AI response");
-    }
-    return response.parsed_output.flashcards as AIFlashcard[];
-  } catch (error) {
-    logger.error("AI flashcards error", error as Error);
-    throw new Error("Failed to generate flashcards");
-  }
+Return ONLY a JSON object with this shape:
+{"flashcards":[{"front":"string","back":"string","difficulty":1}]}
+
+Generate exactly ${count} flashcards. Difficulty is a number from 1 to 5.`,
+    `Generate flashcards from the following content:\n\n${content}`,
+    flashcardsSchema,
+  );
+
+  return {
+    ...outcome,
+    data: outcome.data.flashcards.map((card) => ({
+      id: crypto.randomUUID(),
+      front: card.front,
+      back: card.back,
+      difficulty: Math.min(5, Math.max(1, Math.round(card.difficulty))),
+    })),
+  };
 }

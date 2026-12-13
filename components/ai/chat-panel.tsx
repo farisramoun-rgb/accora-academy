@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { Bot } from "lucide-react";
+import { Bot, RotateCcw } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import { Message } from "@/components/ai/message";
 import { Input as ChatInput } from "@/components/ai/input";
 import { Suggestions } from "@/components/ai/suggestions";
@@ -14,14 +15,29 @@ const FOLLOW_UPS = [
   "Explain with an analogy",
 ];
 
+interface UsageInfo {
+  remaining: number;
+  limit: number;
+  resetAt: string;
+}
+
 interface ChatPanelProps {
   messages: AIMessage[];
   isLoading: boolean;
   error: string | null;
   userName?: string;
   userImage?: string;
+  usage?: UsageInfo | null;
+  canRetry?: boolean;
+  onRetry?: () => void;
   onSend: (message: string, imageDataUrl?: string) => void;
   onStop: () => void;
+}
+
+function resetLabel(iso: string): string {
+  const time = new Date(iso);
+  if (Number.isNaN(time.getTime())) return "after the daily reset";
+  return `${time.toISOString().slice(11, 16)} UTC`;
 }
 
 export function ChatPanel({
@@ -30,6 +46,9 @@ export function ChatPanel({
   error,
   userName,
   userImage,
+  usage,
+  canRetry,
+  onRetry,
   onSend,
   onStop,
 }: ChatPanelProps) {
@@ -67,15 +86,28 @@ export function ChatPanel({
         )}
 
         {isLoading && (
-          <div className="flex gap-3">
+          <div className="flex gap-3" aria-live="polite">
             <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary">
               <Bot className="h-4 w-4 text-primary-foreground" />
             </div>
-            <div className="rounded-lg bg-muted px-4 py-2 text-sm text-muted-foreground">Thinking...</div>
+            <div className="flex items-center gap-2 rounded-lg bg-muted px-4 py-2 text-sm text-muted-foreground">
+              <span className="h-3 w-3 animate-spin rounded-full border-2 border-muted-foreground/40 border-t-muted-foreground" />
+              Thinking...
+            </div>
           </div>
         )}
 
-        {error && <p className="text-sm text-destructive">{error}</p>}
+        {error && (
+          <div className="flex flex-wrap items-center gap-2 pl-11">
+            <p className="text-sm text-destructive">{error}</p>
+            {canRetry && onRetry && (
+              <Button type="button" size="sm" variant="outline" onClick={onRetry} disabled={isLoading}>
+                <RotateCcw className="mr-1.5 h-3.5 w-3.5" />
+                Try again
+              </Button>
+            )}
+          </div>
+        )}
 
         {!isLoading && lastMessage?.role === "assistant" && (
           <div className="flex flex-wrap gap-2 pl-11">
@@ -94,6 +126,12 @@ export function ChatPanel({
 
       <div className="border-t p-4">
         <ChatInput onSend={onSend} onStop={onStop} isLoading={isLoading} />
+        {usage && usage.limit > 0 && (
+          <p className="mt-2 text-center text-xs text-muted-foreground" aria-live="polite">
+            {usage.remaining} of {usage.limit} free tutor requests left today
+            {usage.remaining === 0 ? ` — resets at ${resetLabel(usage.resetAt)}` : ""}
+          </p>
+        )}
         <p className="mt-2 text-center text-xs text-muted-foreground">
           AI Tutor can make mistakes. Please verify important information.
         </p>

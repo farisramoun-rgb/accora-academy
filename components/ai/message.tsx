@@ -5,6 +5,8 @@ import { UserAvatar } from "@/components/shared/user-avatar";
 import { Bot, ExternalLink } from "lucide-react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
+import remarkMath from "remark-math";
+import rehypeKatex from "rehype-katex";
 import type { WebSearchResult } from "@/lib/brave";
 
 interface MessageProps {
@@ -45,7 +47,7 @@ export function Message({ role, content, sources, userName, userImage }: Message
           <p className="text-sm whitespace-pre-wrap">{content}</p>
         ) : (
           <div className="prose prose-sm dark:prose-invert max-w-none">
-            <ReactMarkdown remarkPlugins={[remarkGfm]}>
+            <ReactMarkdown remarkPlugins={[remarkGfm, remarkMath]} rehypePlugins={[rehypeKatex]}>
               {content}
             </ReactMarkdown>
           </div>

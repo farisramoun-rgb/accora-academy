@@ -31,7 +31,7 @@ export interface AiSkill {
   tools: ("web_search")[];
   /** Max Brave searches per message (bounds latency and cost). */
   maxSearches?: number;
-  /** Anthropic max_tokens for this skill's reply. */
+  /** Suggested max_tokens for this skill's reply (the provider request cap still wins). */
   maxTokens: number;
 }
 
