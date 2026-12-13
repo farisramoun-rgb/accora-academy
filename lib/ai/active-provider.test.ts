@@ -3,7 +3,7 @@ import { experientialLabs } from "@/lib/ai/experiential-labs";
 import { malibu } from "@/lib/ai/malibu";
 import { getActiveProvider, getActiveProviderName, resolveAiModel } from "@/lib/ai/active-provider";
 
-const KEYS = ["AI_PROVIDER", "MALIBU_API_KEY", "EXPERIENTIAL_LABS_API_KEY"];
+const KEYS = ["AI_PROVIDER", "MALIBU_API_KEY", "GEMINI_API_KEY", "EXPERIENTIAL_LABS_API_KEY"];
 
 afterEach(() => {
   for (const key of KEYS) delete process.env[key];
@@ -27,6 +27,18 @@ describe("active provider selection", () => {
     expect(getActiveProvider()).toBe(malibu);
     delete process.env.MALIBU_API_KEY;
     expect(getActiveProvider()).toBe(experientialLabs);
+  });
+
+  test("AI_PROVIDER=gemini selects Gemini; unset falls back to Gemini when only its key exists", async () => {
+    const { gemini } = await import("@/lib/ai/gemini");
+    process.env.AI_PROVIDER = "gemini";
+    expect(getActiveProvider()).toBe(gemini);
+    expect(resolveAiModel("deepseek-v4.1-flash")).toBe("gemini-3.5-flash-lite");
+    expect(resolveAiModel("gemini-3.5-flash-lite")).toBe("gemini-3.5-flash-lite");
+
+    delete process.env.AI_PROVIDER;
+    process.env.GEMINI_API_KEY = "test-key";
+    expect(getActiveProvider()).toBe(gemini);
   });
 
   test("resolveAiModel maps foreign and paid models onto the active free default", () => {
