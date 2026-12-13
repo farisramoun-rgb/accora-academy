@@ -124,9 +124,21 @@ export function aiErrorMessage(code: AiProviderErrorCode | "busy" | "input_too_l
   }
 }
 
+export interface AiStreamHandlers {
+  /** Called with each content delta as it arrives (streaming only). */
+  onToken?: (text: string) => void;
+}
+
 export interface AiProvider {
   readonly id: string;
   chat(request: AiChatRequest): Promise<AiChatResponse>;
+  /**
+   * Optional streaming variant: tokens are delivered via `handlers.onToken` as they arrive,
+   * and the promise resolves with the complete response (same shape as `chat`). Providers
+   * without it fall back to buffered `chat` at the service layer. Once any token has been
+   * emitted, failures are never retried internally (partial output cannot be re-sent).
+   */
+  chatStream?(request: AiChatRequest, handlers?: AiStreamHandlers): Promise<AiChatResponse>;
 }
 
 /** Rough token estimate used for pre-flight budgets and reservations. Deliberately

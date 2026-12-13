@@ -18,6 +18,7 @@ import {
   type AiChatResponse,
   type AiProvider,
   type AiProviderMessage,
+  type AiStreamHandlers,
   type AiToolCall,
 } from "@/lib/ai/provider";
 
@@ -297,6 +298,271 @@ class MalibuProvider implements AiProvider {
     }
 
     throw lastError ?? new AiProviderError("timeout", "AI request exceeded its time budget", { retryable: true });
+  }
+
+  async chatStream(request: AiChatRequest, handlers: AiStreamHandlers = {}): Promise<AiChatResponse> {
+    if (!isFreeModel(request.model)) {
+      throw new AiProviderError("model_not_allowed", `Model "${request.model}" is not on the free allowlist`);
+    }
+    const key = apiKey();
+    if (!key) {
+      throw new AiProviderError("auth", "MALIBU_API_KEY is not configured");
+    }
+
+    const deadline = Date.now() + Math.max(5_000, request.timeoutMs);
+    const idempotencyKey = crypto.randomUUID();
+    let lastError: AiProviderError | null = null;
+    let emittedAny = false;
+
+    for (let attempt = 0; attempt < MAX_ATTEMPTS; attempt += 1) {
+      const remaining = deadline - Date.now();
+      if (remaining <= 500) break;
+
+      try {
+        return await this.callStreamOnce(request, key, remaining, idempotencyKey, (text) => {
+          emittedAny = true;
+          handlers.onToken?.(text);
+        });
+      } catch (error) {
+        const providerError =
+          error instanceof AiProviderError
+            ? error
+            : new AiProviderError("network", error instanceof Error ? error.message : String(error), {
+                retryable: true,
+              });
+        lastError = providerError;
+
+        // Partial output was already shown to the student; never silently re-send it.
+        if (emittedAny) throw providerError;
+
+        const attemptsLeft = attempt < MAX_ATTEMPTS - 1;
+        if (!providerError.retryable || !attemptsLeft) throw providerError;
+
+        if (providerError.code === "rate_limit") {
+          const wait = providerError.retryAfterSeconds;
+          if (wait !== undefined && wait > MAX_RETRY_AFTER_SECONDS) throw providerError;
+        }
+
+        const backoff = Math.min(400 * 2 ** attempt, 2_000);
+        const retryAfterMs =
+          providerError.retryAfterSeconds !== undefined ? providerError.retryAfterSeconds * 1_000 : 0;
+        const waitMs = Math.min(Math.max(backoff, retryAfterMs), Math.max(0, deadline - Date.now() - 500));
+        if (waitMs <= 0) throw providerError;
+        await sleep(waitMs);
+      }
+    }
+
+    throw lastError ?? new AiProviderError("timeout", "AI request exceeded its time budget", { retryable: true });
+  }
+
+  private async callStreamOnce(
+    request: AiChatRequest,
+    key: string,
+    timeoutMs: number,
+    idempotencyKey: string,
+    onToken: (text: string) => void,
+  ): Promise<AiChatResponse> {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), timeoutMs);
+    const body = {
+      model: request.model,
+      messages: request.messages.map((message) => toOpenAiMessage(message)),
+      max_tokens: request.maxOutputTokens,
+      temperature: request.temperature ?? 0.7,
+      stream: true,
+      stream_options: { include_usage: true },
+      ...(request.tools && request.tools.length > 0
+        ? {
+            tools: request.tools.map((tool) => ({
+              type: "function",
+              function: {
+                name: tool.name,
+                description: tool.description,
+                parameters: tool.parameters,
+              },
+            })),
+            tool_choice: "auto",
+          }
+        : {}),
+    };
+
+    let response: Response;
+    try {
+      response = await fetch(`${baseUrl()}/chat/completions`, {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${key}`,
+          "Content-Type": "application/json",
+          Accept: "text/event-stream",
+          "Idempotency-Key": idempotencyKey,
+        },
+        body: JSON.stringify(body),
+        signal: controller.signal,
+      });
+    } catch (error) {
+      clearTimeout(timer);
+      if (controller.signal.aborted) {
+        throw new AiProviderError("timeout", "AI request timed out", { retryable: true });
+      }
+      throw new AiProviderError(
+        "network",
+        error instanceof Error ? error.message : "Network request failed",
+        { retryable: true },
+      );
+    }
+
+    try {
+      const retryAfter = parseRetryAfter(response.headers.get("retry-after"));
+
+      if (!response.ok) {
+        const raw = await response.text();
+        let parsed: OpenAiResponse = {};
+        try {
+          parsed = raw ? (JSON.parse(raw) as OpenAiResponse) : {};
+        } catch {
+          parsed = {};
+        }
+        throw classifyHttpError(response.status, readErrorFields(parsed), retryAfter);
+      }
+
+      // Fallback: a gateway that ignores `stream` returns one buffered JSON body.
+      if (!response.body) {
+        const raw = await response.text();
+        let parsed: OpenAiResponse = {};
+        try {
+          parsed = raw ? (JSON.parse(raw) as OpenAiResponse) : {};
+        } catch {
+          parsed = {};
+        }
+        const choice = parsed.choices?.[0];
+        const content = responseText(choice);
+        const toolCalls = responseToolCalls(choice);
+        if (!choice) {
+          throw new AiProviderError("invalid_response", "Provider returned no completion choices");
+        }
+        if (!content.trim() && toolCalls.length === 0) {
+          throw new AiProviderError("invalid_response", "Provider returned an empty completion", {
+            status: response.status,
+          });
+        }
+        if (content) onToken(content);
+        return this.finishStream(request, parsed, content, toolCalls, choice.finish_reason);
+      }
+
+      const reader = response.body.getReader();
+      const decoder = new TextDecoder();
+      let buffer = "";
+      let content = "";
+      let finishReason: string | undefined;
+      let providerId: string | undefined;
+      let usage: OpenAiResponse["usage"];
+      let chunkError: ProviderErrorBody | undefined;
+      const toolAcc = new Map<number, { id: string; name: string; args: string }>();
+
+      const handleLine = (line: string) => {
+        if (!line.startsWith("data:")) return;
+        const payload = line.slice(5).trim();
+        if (!payload || payload === "[DONE]") return;
+        let chunk: OpenAiResponse & { choices?: Array<OpenAiChoice & { delta?: OpenAiChoice["message"] & { tool_calls?: Array<{ index?: number; id?: string; function?: { name?: string; arguments?: string } }> } }> };
+        try {
+          chunk = JSON.parse(payload);
+        } catch {
+          return;
+        }
+        if (chunk.id && !providerId) providerId = chunk.id;
+        if (chunk.usage) usage = chunk.usage;
+        if (chunk.error && !chunkError) {
+          chunkError = typeof chunk.error === "string" ? { message: chunk.error } : chunk.error;
+        }
+        const choice = chunk.choices?.[0];
+        if (!choice) return;
+        if (choice.finish_reason) finishReason = choice.finish_reason;
+        const delta = choice.delta;
+        if (delta) {
+          if (typeof delta.content === "string" && delta.content) {
+            content += delta.content;
+            onToken(delta.content);
+          }
+          for (const frag of delta.tool_calls ?? []) {
+            const idx = frag.index ?? toolAcc.size;
+            const entry = toolAcc.get(idx) ?? { id: "", name: "", args: "" };
+            if (frag.id) entry.id = frag.id;
+            if (frag.function?.name) entry.name += frag.function.name;
+            if (frag.function?.arguments) entry.args += frag.function.arguments;
+            toolAcc.set(idx, entry);
+          }
+        }
+      };
+
+      for (;;) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        buffer += decoder.decode(value, { stream: true });
+        let nl = buffer.indexOf("\n");
+        while (nl >= 0) {
+          handleLine(buffer.slice(0, nl).trim());
+          buffer = buffer.slice(nl + 1);
+          nl = buffer.indexOf("\n");
+        }
+      }
+      if (buffer.trim()) handleLine(buffer.trim());
+
+      const toolCalls: AiToolCall[] = [...toolAcc.entries()]
+        .sort((a, b) => a[0] - b[0])
+        .flatMap(([, entry], i) => (entry.name ? [{ id: entry.id || `call_${i}`, name: entry.name, arguments: entry.args || "{}" }] : []));
+
+      if (!content.trim() && toolCalls.length === 0) {
+        if (chunkError) throw classifyHttpError(response.status, chunkError, retryAfter);
+        throw new AiProviderError("invalid_response", "Provider returned an empty completion", {
+          status: response.status,
+        });
+      }
+
+      return this.finishStream(
+        request,
+        { id: providerId, usage },
+        content,
+        toolCalls,
+        finishReason,
+      );
+    } catch (error) {
+      if (controller.signal.aborted && !(error instanceof AiProviderError)) {
+        throw new AiProviderError("timeout", "AI request timed out", { retryable: true });
+      }
+      throw error;
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
+  private finishStream(
+    request: AiChatRequest,
+    parsed: OpenAiResponse,
+    content: string,
+    toolCalls: AiToolCall[],
+    finishReason?: string,
+  ): AiChatResponse {
+    const fallbackInput = estimateTokens(
+      request.messages.map((message) => messageContent(message.content)).join("\n"),
+    );
+    const fallbackOutput = estimateTokens(content);
+    return {
+      content,
+      toolCalls,
+      usage: {
+        inputTokens: parsed.usage?.prompt_tokens ?? fallbackInput,
+        outputTokens: parsed.usage?.completion_tokens ?? fallbackOutput,
+        totalTokens:
+          parsed.usage?.total_tokens ??
+          (parsed.usage?.prompt_tokens ?? fallbackInput) +
+            (parsed.usage?.completion_tokens ?? fallbackOutput),
+      },
+      finishReason,
+      providerRequestId: parsed.id,
+      // See callOnce: never propagate the gateway's backend variant id.
+      model: request.model,
+      warnings: notedWarnings(parsed),
+    };
   }
 
   private async callOnce(

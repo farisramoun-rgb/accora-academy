@@ -44,6 +44,8 @@ export interface ChatParams {
   skill?: string;
   /** Which certification sub-agent loads its curriculum for this conversation. */
   certificationId?: string;
+  /** Optional token sink: when set (and tools are off for a call), tokens stream as they arrive. */
+  onToken?: (text: string) => void;
 }
 
 export interface ChatResult {
@@ -148,6 +150,7 @@ export async function chat(params: ChatParams, ai: AiRuntime): Promise<ChatResul
     imageDataUrl,
     skill: skillParam,
     certificationId,
+    onToken,
   } = params;
 
   const skill = getSkill(skillParam);
@@ -188,14 +191,21 @@ export async function chat(params: ChatParams, ai: AiRuntime): Promise<ChatResul
     if (remaining < 1_000) {
       throw new AiProviderError("timeout", "AI request exceeded its time budget", { retryable: true });
     }
-    const response = await getActiveProvider().chat({
+    const provider = getActiveProvider();
+    const providerRequest = {
       model,
       messages,
       tools: toolsAllowed ? [WEB_SEARCH_TOOL] : [],
       maxOutputTokens: ai.maxOutputTokens,
       temperature: 0.7,
       timeoutMs: remaining,
-    });
+    };
+    // Stream only tool-free calls: tokens shown mid-tool-loop could not be taken back if the
+    // model asks for a tool instead of answering. The final answer call streams in both modes.
+    const response =
+      onToken && !toolsAllowed && provider.chatStream
+        ? await provider.chatStream(providerRequest, { onToken })
+        : await provider.chat(providerRequest);
     usage = addUsage(usage, response.usage);
     model = response.model;
     providerRequestId = response.providerRequestId ?? providerRequestId;
