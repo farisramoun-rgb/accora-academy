@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
-import { createPaddleCheckout, cancelPaddleSubscription } from "@/services/payment.service";
+import { createPolarCheckout, cancelPolarSubscription } from "@/services/payment.service";
 import { validateDiscountCode } from "@/services/monetization.service";
 import { clearEntitlements } from "@/services/entitlement.service";
 import { invalidateServerCache } from "@/lib/server-cache";
@@ -31,19 +31,19 @@ export async function POST(request: NextRequest) {
     }
   }
 
-  // Free is the only plan with no real Paddle price — checked explicitly rather than by
-  // `!PLANS[plan].paddlePriceId`, since an unset (but intended-to-exist) Paddle env var for a
+  // Free is the only plan with no real Polar price — checked explicitly rather than by
+  // `!PLANS[plan].polarPriceId`, since an unset (but intended-to-exist) Polar env var for a
   // paid plan also evaluates falsy and would otherwise silently masquerade as free.
   if (plan === "FREE") {
     const existing = await prisma.subscription.findFirst({
       where: { userId: session.user.id },
     });
 
-    // A live Paddle subscription can't be downgraded locally: cancel at period end via Paddle
+    // A live Polar subscription can't be downgraded locally: cancel at period end via Polar
     // and let the webhook drop the plan to FREE when the period actually ends. Downgrading the
     // row here would just be overwritten by the next subscription.updated event.
-    if (existing?.paddleSubscriptionId && existing.status !== "CANCELED" && !existing.cancelAtPeriodEnd) {
-      await cancelPaddleSubscription(session.user.id);
+    if (existing?.polarSubscriptionId && existing.status !== "CANCELED" && !existing.cancelAtPeriodEnd) {
+      await cancelPolarSubscription(session.user.id);
       return NextResponse.json({ downgraded: true, plan: existing.plan, cancelAtPeriodEnd: true });
     }
 
@@ -64,17 +64,15 @@ export async function POST(request: NextRequest) {
   }
 
   try {
-    const checkout = await createPaddleCheckout(session.user.id, plan, billingInterval, discountCode);
+    const checkout = await createPolarCheckout(session.user.id, plan, billingInterval, discountCode);
     return NextResponse.json({
-      transactionId: checkout.transactionId,
+      checkoutId: checkout.checkoutId,
       url: checkout.checkoutUrl,
-      // The signed-in user's own Paddle customer ID, for Paddle.js `pwCustomer` (Retain).
-      paddleCustomerId: checkout.customerId,
     });
   } catch (error) {
-    logger.error("Paddle checkout creation failed", error as Error, { plan, discountCode });
+    logger.error("Polar checkout creation failed", error as Error, { plan, discountCode });
     // Surface the specific config/API error (no secrets in these messages) instead of a generic
-    // failure — "missing PADDLE_API_KEY" / "isn't configured for this plan" is actionable, a
+    // failure — "missing POLAR_ACCESS_TOKEN" / "isn't configured for this plan" is actionable, a
     // blanket 500 is not.
     return NextResponse.json(
       {

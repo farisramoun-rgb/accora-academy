@@ -736,6 +736,9 @@ model Subscription {
   paddleCustomerId   String?
   paddleSubscriptionId String? @unique
   paddlePriceId      String?
+  polarCustomerId   String?
+  polarSubscriptionId String? @unique
+  polarPriceId      String?
   plan               Plan    @default(FREE)
   status             SubscriptionStatus @default(ACTIVE)
   currentPeriodStart DateTime?
@@ -813,6 +816,8 @@ model Payment {
   subscriptionId       String?
   stripePaymentIntentId String? @unique
   paddleTransactionId String? @unique
+  polarOrderId   String? @unique
+  polarCheckoutId String?
   amount               Int
   currency             String @default("usd")
   status               PaymentStatus

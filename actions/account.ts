@@ -10,7 +10,7 @@ import {
   changePassword,
   deactivateUser,
 } from "@/services/auth.service";
-import { createPaddleCheckout, cancelPaddleSubscription } from "@/services/payment.service";
+import { createPolarCheckout, cancelPolarSubscription } from "@/services/payment.service";
 import { accountSchema, passwordSchema } from "@/schemas/account";
 import { compare } from "bcryptjs";
 import { prisma } from "@/lib/prisma";
@@ -167,14 +167,14 @@ export async function createCheckout(plan: "STARTER" | "PRO" | "ELITE" | "UNLIMI
   }
 
   try {
-    const checkout = await createPaddleCheckout(session.user.id, plan, interval);
-    return { data: { transactionId: checkout.transactionId, url: checkout.checkoutUrl } };
+    const checkout = await createPolarCheckout(session.user.id, plan, interval);
+    return { data: { checkoutId: checkout.checkoutId, url: checkout.checkoutUrl } };
   } catch (error) {
     return { error: error instanceof Error ? error.message : "Failed to create checkout" };
   }
 }
 
-/** Cancels the Paddle subscription at the end of the current billing period (no portal needed):
+/** Cancels the Polar subscription at the end of the current billing period (no portal needed):
  *  the user keeps full access until currentPeriodEnd, then the webhook drops them to Free. */
 export async function cancelSubscription() {
   const session = await auth();
@@ -183,7 +183,7 @@ export async function cancelSubscription() {
   }
 
   try {
-    await cancelPaddleSubscription(session.user.id);
+    await cancelPolarSubscription(session.user.id);
     return { success: true };
   } catch (error) {
     return { error: error instanceof Error ? error.message : "Failed to cancel subscription" };

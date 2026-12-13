@@ -14,9 +14,9 @@ import type { PlanCardData } from "@/components/landing/pricing-cards";
  * Session state is fetched client-side by PricingCardsWithAuth (see pricing-auth.tsx) so pages
  * that include this section — the homepage and /pricing — can stay statically rendered.
  * A plan participates in the yearly toggle when the DB has a yearly price for it. Yearly
- * amounts in the DB are kept equal to the Paddle yearly charges (10× monthly — see
- * scripts/setup-paddle-catalog.mjs), so the displayed price is the charged price; if the
- * yearly Paddle env vars are ever unset in the Worker, checkout answers with a clear
+ * amounts in the DB are kept equal to the Polar yearly charges (10× monthly — see
+ * scripts/setup-polar-catalog.mjs), so the displayed price is the charged price; if the
+ * yearly Polar env vars are ever unset in the Worker, checkout answers with a clear
  * "yearly isn't configured" error instead of charging the wrong interval.
  */
 export async function Pricing(

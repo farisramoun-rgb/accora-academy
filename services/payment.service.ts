@@ -5,55 +5,35 @@ import { invalidateServerCache } from "@/lib/server-cache";
 import type { PlanType } from "@/lib/stripe";
 import { validateDiscountCode, incrementDiscountRedemption } from "@/services/monetization.service";
 import { clearEntitlements } from "@/services/entitlement.service";
+import {
+  polarFetch,
+  mapPolarStatus,
+  polarSubscriptionPriceId,
+  type PolarOrderData,
+  type PolarSubscriptionData,
+  type PolarWebhookEvent,
+} from "@/lib/polar";
 
 /**
- * Paddle (merchant of record) replaces Stripe for customer checkout and subscription
- * provisioning. Sandbox keys (`pdl_sdbx_...`) talk to sandbox-api.paddle.com; live keys to
- * api.paddle.com — override with PADDLE_API_BASE if ever needed. Prices carry a 7-day trial
- * (configured in the catalog script, scripts/setup-paddle-catalog.mjs), so a fresh subscription
- * arrives with status `trialing`, which we store as TRIALING with full plan access until the
- * trial/billing period ends.
+ * Polar (merchant of record) replaces Paddle for customer checkout and subscription
+ * provisioning. Server-side only: `POLAR_ACCESS_TOKEN` (organization access token) talks to
+ * api.polar.sh (or sandbox-api.polar.sh when POLAR_ENV=sandbox). Prices are env-driven
+ * (POLAR_PRICE_* in lib/plan-config.ts), created by scripts/setup-polar-catalog.mjs.
+ * Yearly checkouts carry a 7-day trial (trial_interval at checkout creation), so a fresh
+ * subscription arrives `trialing`, stored as TRIALING with full plan access.
  *
- * The Stripe-era admin tools in monetization/support services are untouched by this change and
- * now operate only on legacy Stripe rows.
+ * The Stripe-era admin tools in monetization/support services are untouched by this change
+ * and now operate only on legacy Stripe rows.
  */
 
-function paddleBaseUrl(): string {
-  if (process.env.PADDLE_API_BASE) return process.env.PADDLE_API_BASE.replace(/\/$/, "");
-  const key = process.env.PADDLE_API_KEY ?? "";
-  // Sandbox keys look like `pdl_sdbx_apikey_...` (older ones `test_...`); live keys never do.
-  return key.includes("sdbx") || key.startsWith("test_")
-    ? "https://sandbox-api.paddle.com"
-    : "https://api.paddle.com";
-}
-
-async function paddleFetch<T>(path: string, init: RequestInit): Promise<T> {
-  const apiKey = process.env.PADDLE_API_KEY;
-  if (!apiKey) throw new Error("Paddle isn't configured yet (missing PADDLE_API_KEY)");
-
-  const res = await fetch(`${paddleBaseUrl()}${path}`, {
-    ...init,
-    headers: {
-      Authorization: `Bearer ${apiKey}`,
-      "Content-Type": "application/json",
-      ...init.headers,
-    },
-  });
-  const body = (await res.json().catch(() => null)) as { data?: T; error?: { message?: string; detail?: string } } | null;
-  if (!res.ok) {
-    throw new Error(`Paddle API ${init.method ?? "GET"} ${path} failed (${res.status}): ${body?.error?.detail ?? body?.error?.message ?? "unknown error"}`);
-  }
-  return body?.data as T;
-}
-
-export function getPaddlePriceId(plan: PlanType, interval: "monthly" | "yearly"): string | null {
+export function getPolarPriceId(plan: PlanType, interval: "monthly" | "yearly"): string | null {
   const config = PLANS[plan];
-  return interval === "yearly" ? config.paddleYearlyPriceId : config.paddlePriceId;
+  return interval === "yearly" ? config.polarYearlyPriceId : config.polarPriceId;
 }
 
-export function planForPaddlePriceId(priceId: string): PlanType | null {
+export function planForPolarPriceId(priceId: string): PlanType | null {
   for (const [plan, config] of Object.entries(PLANS) as [PlanType, (typeof PLANS)[PlanType]][]) {
-    if (config.paddlePriceId === priceId || config.paddleYearlyPriceId === priceId) return plan;
+    if (config.polarPriceId === priceId || config.polarYearlyPriceId === priceId) return plan;
   }
   return null;
 }
@@ -70,105 +50,48 @@ export async function getSubscription(userId: string) {
       currentPeriodStart: true,
       currentPeriodEnd: true,
       cancelAtPeriodEnd: true,
-      paddleCustomerId: true,
-      paddleSubscriptionId: true,
-      paddlePriceId: true,
+      polarCustomerId: true,
+      polarSubscriptionId: true,
+      polarPriceId: true,
       discountCode: true,
     },
   });
 }
 
-async function createPaddleCustomer(userId: string): Promise<string> {
-  const user = await prisma.user.findUnique({ where: { id: userId } });
-  const customer = await paddleFetch<{ id: string }>("/customers", {
-    method: "POST",
-    body: JSON.stringify({
-      email: user?.email || undefined,
-      name: user?.name || undefined,
-      custom_data: { userId },
-    }),
-  });
-  return customer.id;
-}
-
-async function ensurePaddleCustomer(userId: string): Promise<{ subscriptionId: string; customerId: string }> {
+async function ensureSubscriptionRow(userId: string) {
   let subscription = await prisma.subscription.findFirst({ where: { userId } });
   if (!subscription) {
     // A checkout attempt alone must not grant a paid plan: default to FREE (the webhook
-    // upgrades the row when Paddle actually provisions a subscription).
+    // upgrades the row when Polar actually provisions a subscription).
     subscription = await prisma.subscription.create({
       data: { userId, plan: "FREE", status: "ACTIVE" },
     });
   }
-
-  if (!subscription.paddleCustomerId) {
-    const customerId = await createPaddleCustomer(userId);
-    await prisma.subscription.update({
-      where: { id: subscription.id },
-      data: { paddleCustomerId: customerId },
-    });
-    subscription.paddleCustomerId = customerId;
-  } else {
-    // Customer IDs are scoped to their Paddle environment: an ID minted in sandbox does not
-    // exist in live (and vice versa). After the sandbox→live secret swap, checkout would fail
-    // with a phantom customer. Validate against the CURRENT account; on a 404, recreate the
-    // customer here and reset the stale cross-environment subscription fields to FREE (the
-    // webhook re-provisions them when a real subscription is created in this environment).
-    // Non-404 failures (network/transient) keep the stored ID and let transaction creation
-    // surface the real error.
-    let staleCustomer = false;
-    try {
-      await paddleFetch(`/customers/${subscription.paddleCustomerId}`, { method: "GET" });
-    } catch (error) {
-      if (error instanceof Error && error.message.includes("(404)")) {
-        staleCustomer = true;
-      } else {
-        logger.warn("Paddle customer validation failed (keeping stored ID)", {
-          userId,
-          error: error instanceof Error ? error.message : String(error),
-        });
-      }
-    }
-    if (staleCustomer) {
-      const customerId = await createPaddleCustomer(userId);
-      const hadPaidPlan = subscription.plan !== "FREE";
-      await prisma.subscription.update({
-        where: { id: subscription.id },
-        data: {
-          paddleCustomerId: customerId,
-          paddleSubscriptionId: null,
-          paddlePriceId: null,
-          plan: "FREE",
-          status: "ACTIVE",
-          currentPeriodStart: null,
-          currentPeriodEnd: null,
-          cancelAtPeriodEnd: false,
-        },
-      });
-      subscription.paddleCustomerId = customerId;
-      subscription.plan = "FREE";
-      if (hadPaidPlan) await clearEntitlements(userId);
-      invalidateServerCache(`subscription:${userId}`);
-      logger.warn("Recreated Paddle customer after cross-environment 404; stale subscription cleared", {
-        userId,
-      });
-    }
-  }
-
-  return { subscriptionId: subscription.id, customerId: subscription.paddleCustomerId };
+  return subscription;
 }
 
-/** Creates a Paddle transaction for the chosen price. The client opens it via Paddle.js
- *  overlay (preferred, keeps the user on-site) or falls back to the hosted checkout URL.
- *  Discount codes are validated against our database and carried in custom_data for redemption
- *  counting; the matching code must also exist in Paddle for the discount to apply at checkout. */
-export async function createPaddleCheckout(
+/** Polar discount codes must exist in Polar too; resolve our code to a Polar discount id. */
+async function findPolarDiscountId(code: string): Promise<string> {
+  const res = await polarFetch<{ items?: Array<{ id: string; code?: string }> }>("/discounts/?limit=100", {
+    method: "GET",
+  });
+  const found = (res.items ?? []).find((d) => d.code === code);
+  if (!found) throw new Error("Invalid discount code");
+  return found.id;
+}
+
+/** Creates a hosted Polar checkout for the chosen price and returns its URL. The customer
+ *  is linked by `external_customer_id` (our user id) — Polar creates/finds the customer, and
+ *  the subscription webhook carries the same id back for provisioning. Discount codes are
+ *  validated against our database, then resolved to a Polar discount id (codes must exist
+ *  in Polar for the discount to apply). Yearly checkouts start a 7-day trial. */
+export async function createPolarCheckout(
   userId: string,
   plan: PlanType,
   interval: "monthly" | "yearly",
   discountCode?: string
 ) {
-  const priceId = getPaddlePriceId(plan, interval);
+  const priceId = getPolarPriceId(plan, interval);
   if (!priceId) {
     throw new Error(
       interval === "yearly"
@@ -178,39 +101,45 @@ export async function createPaddleCheckout(
   }
 
   let appliedDiscountCode: string | undefined;
+  let discountId: string | undefined;
   if (discountCode) {
     const result = await validateDiscountCode(discountCode, plan);
     if (!result.valid || !result.discount) {
       throw new Error(result.error ?? "Invalid discount code");
     }
     appliedDiscountCode = result.discount.code;
+    discountId = await findPolarDiscountId(appliedDiscountCode);
   }
 
-  const { customerId } = await ensurePaddleCustomer(userId);
+  await ensureSubscriptionRow(userId);
 
-  const transaction = await paddleFetch<{ id: string; checkout?: { url?: string } | null }>("/transactions", {
+  const successUrl = `${process.env.NEXTAUTH_URL ?? "https://accoraacademy.com"}/settings/billing?polar=success`;
+  const checkout = await polarFetch<{ id: string; url?: string }>("/checkouts/", {
     method: "POST",
     body: JSON.stringify({
-      customer_id: customerId,
-      items: [{ price_id: priceId, quantity: 1 }],
-      custom_data: { userId, plan, interval, discountCode: appliedDiscountCode ?? "" },
+      product_price_id: priceId,
+      external_customer_id: userId,
+      success_url: successUrl,
+      metadata: { userId, plan, interval, ...(appliedDiscountCode ? { discountCode: appliedDiscountCode } : {}) },
+      ...(interval === "yearly" ? { trial_interval: "day", trial_interval_count: 7 } : {}),
+      ...(discountId ? { discount_id: discountId } : {}),
     }),
   });
 
-  return { transactionId: transaction.id, checkoutUrl: transaction.checkout?.url ?? null, customerId };
+  return { checkoutId: checkout.id, checkoutUrl: checkout.url ?? null };
 }
 
-/** Cancels at the end of the current billing period (the Paddle equivalent of the old Stripe
- *  portal cancel). The webhook's subscription.updated (scheduled_change) confirms the state. */
-export async function cancelPaddleSubscription(userId: string) {
+/** Cancels at the end of the current billing period. The webhook's subscription.updated
+ *  (cancel_at_period_end) confirms the state; access continues until currentPeriodEnd. */
+export async function cancelPolarSubscription(userId: string) {
   const subscription = await prisma.subscription.findFirst({ where: { userId } });
-  if (!subscription?.paddleSubscriptionId) {
+  if (!subscription?.polarSubscriptionId) {
     throw new Error("No active subscription found");
   }
 
-  await paddleFetch(`/subscriptions/${subscription.paddleSubscriptionId}/cancel`, {
+  await polarFetch(`/subscriptions/${subscription.polarSubscriptionId}`, {
     method: "PATCH",
-    body: JSON.stringify({ effective_from: "next_billing_period" }),
+    body: JSON.stringify({ cancel_at_period_end: true }),
   });
 
   await prisma.subscription.update({
@@ -224,71 +153,27 @@ export async function cancelPaddleSubscription(userId: string) {
 
 // ---------- Webhook provisioning ----------
 
-interface PaddleSubscriptionData {
-  id?: string;
-  status?: string;
-  customer_id?: string;
-  // Paddle's Subscription object carries `items` as a PLAIN ARRAY of line items, each with a
-  // `price` object (verified against GET /subscriptions and the webhook payload shape). Some
-  // Paddle example payloads wrap it as `{ data: [...] }`; accept both. Reading only
-  // `items.data[0]` was the bug that silently skipped provisioning: priceId came back
-  // undefined and syncPaddleSubscription returned without touching the row — the transaction
-  // payment was recorded, but the plan stayed FREE (observed live on the first sandbox trial).
-  items?: { price?: { id?: string } }[] | { data?: { price?: { id?: string } }[] };
-  current_billing_period?: { starts_at?: string; ends_at?: string } | null;
-  scheduled_change?: { action?: string; effective_at?: string } | null;
-  custom_data?: Record<string, string> | null;
+function metadataString(data: PolarSubscriptionData | PolarOrderData, key: string): string | undefined {
+  const value = data.metadata?.[key];
+  return typeof value === "string" && value ? value : undefined;
 }
 
-function paddleSubscriptionPriceId(data: PaddleSubscriptionData): string | undefined {
-  const first = Array.isArray(data.items) ? data.items[0] : data.items?.data?.[0];
-  return first?.price?.id;
-}
-
-interface PaddleTransactionData {
-  id?: string;
-  customer_id?: string;
-  subscription_id?: string | null;
-  custom_data?: Record<string, string> | null;
-  details?: { totals?: { total?: string; currency_code?: string } };
-}
-
-export interface PaddleWebhookEvent {
-  event_type: string;
-  data: PaddleSubscriptionData | PaddleTransactionData;
-}
-
-function mapPaddleStatus(status: string | undefined): "ACTIVE" | "TRIALING" | "PAST_DUE" | "CANCELED" | "INCOMPLETE" {
-  switch (status) {
-    case "trialing":
-      return "TRIALING";
-    case "active":
-      return "ACTIVE";
-    case "past_due":
-      return "PAST_DUE";
-    case "canceled":
-      return "CANCELED";
-    default:
-      return "INCOMPLETE";
-  }
-}
-
-async function resolveUserIdForPaddle(
+async function resolveUserIdForPolar(
   customerId: string | undefined,
-  paddleSubscriptionId: string | undefined,
-  customUserId?: string
+  polarSubscriptionId: string | undefined,
+  externalUserId?: string
 ): Promise<string | null> {
-  if (customUserId) return customUserId;
-  if (paddleSubscriptionId) {
+  if (externalUserId) return externalUserId;
+  if (polarSubscriptionId) {
     const bySub = await prisma.subscription.findFirst({
-      where: { paddleSubscriptionId },
+      where: { polarSubscriptionId },
       select: { userId: true },
     });
     if (bySub) return bySub.userId;
   }
   if (customerId) {
     const byCustomer = await prisma.subscription.findFirst({
-      where: { paddleCustomerId: customerId },
+      where: { polarCustomerId: customerId },
       select: { userId: true },
     });
     if (byCustomer) return byCustomer.userId;
@@ -296,53 +181,60 @@ async function resolveUserIdForPaddle(
   return null;
 }
 
-async function syncPaddleSubscription(data: PaddleSubscriptionData) {
-  const paddleSubscriptionId = data.id;
-  const priceId = paddleSubscriptionPriceId(data);
-  if (!paddleSubscriptionId || !priceId) {
+async function syncPolarSubscription(data: PolarSubscriptionData) {
+  const polarSubscriptionId = data.id;
+  const priceId = polarSubscriptionPriceId(data);
+  if (!polarSubscriptionId || !priceId) {
     // Never skip silently: an unprovisioned paid subscription looks exactly like "checkout
     // succeeded but the page did not update", and this branch is where that hides.
-    logger.warn("Paddle webhook: subscription payload missing id/price, skipping provision", {
-      paddleSubscriptionId,
+    logger.warn("Polar webhook: subscription payload missing id/price, skipping provision", {
+      polarSubscriptionId,
       priceId,
       status: data.status,
     });
     return;
   }
 
-  const plan = planForPaddlePriceId(priceId);
+  const metadataPlan = metadataString(data, "plan");
+  const plan =
+    (metadataPlan && metadataPlan in PLANS ? (metadataPlan as PlanType) : null) ??
+    planForPolarPriceId(priceId);
   if (!plan) {
-    logger.warn("Paddle webhook: unknown price id, skipping provision", { priceId });
+    logger.warn("Polar webhook: unknown price id, skipping provision", { priceId });
     return;
   }
 
-  const userId = await resolveUserIdForPaddle(data.customer_id, paddleSubscriptionId, data.custom_data?.userId);
+  const userId = await resolveUserIdForPolar(
+    data.customer_id,
+    polarSubscriptionId,
+    metadataString(data, "userId") ?? data.customer_external_id ?? data.customer?.external_id ?? undefined
+  );
   if (!userId) {
-    logger.warn("Paddle webhook: cannot resolve user for subscription", { paddleSubscriptionId });
+    logger.warn("Polar webhook: cannot resolve user for subscription", { polarSubscriptionId });
     return;
   }
 
-  const status = mapPaddleStatus(data.status);
+  const status = mapPolarStatus(data.status);
   const canceled = status === "CANCELED";
   const newPlan: PlanType = canceled ? "FREE" : plan;
 
   const existing =
-    (await prisma.subscription.findFirst({ where: { paddleSubscriptionId } })) ??
+    (await prisma.subscription.findFirst({ where: { polarSubscriptionId } })) ??
     (await prisma.subscription.findFirst({ where: { userId } }));
 
   const fields = {
-    paddleCustomerId: data.customer_id ?? existing?.paddleCustomerId ?? null,
-    paddleSubscriptionId,
-    paddlePriceId: priceId,
+    polarCustomerId: data.customer_id ?? existing?.polarCustomerId ?? null,
+    polarSubscriptionId,
+    polarPriceId: priceId,
     plan: newPlan,
     status,
-    currentPeriodStart: data.current_billing_period?.starts_at
-      ? new Date(data.current_billing_period.starts_at)
+    currentPeriodStart: data.current_period_start
+      ? new Date(data.current_period_start)
       : existing?.currentPeriodStart ?? null,
-    currentPeriodEnd: data.current_billing_period?.ends_at
-      ? new Date(data.current_billing_period.ends_at)
+    currentPeriodEnd: data.current_period_end
+      ? new Date(data.current_period_end)
       : existing?.currentPeriodEnd ?? null,
-    cancelAtPeriodEnd: !canceled && data.scheduled_change?.action === "cancel",
+    cancelAtPeriodEnd: !canceled && data.cancel_at_period_end === true,
   };
 
   if (existing) {
@@ -359,77 +251,77 @@ async function syncPaddleSubscription(data: PaddleSubscriptionData) {
   invalidateServerCache(`subscription:${userId}`);
 }
 
-/** Fetches a subscription straight from Paddle and syncs it into our row. Used as a fallback
- *  when a transaction completes but no subscription row exists yet — e.g. the webhook
- *  destination filters out `subscription.*` events, or a `subscription.created` delivery was
- *  lost. Also used by one-off backfills, so there is exactly one provisioning implementation. */
-export async function syncPaddleSubscriptionFromApi(paddleSubscriptionId: string) {
-  const subscription = await paddleFetch<PaddleSubscriptionData>(`/subscriptions/${paddleSubscriptionId}`, {
+/** Fetches a subscription straight from Polar and syncs it into our row. Used as a fallback
+ *  when an order completes but no subscription row exists yet — e.g. a subscription webhook
+ *  delivery was lost. Also used by one-off backfills, so there is exactly one provisioning
+ *  implementation. */
+export async function syncPolarSubscriptionFromApi(polarSubscriptionId: string) {
+  const subscription = await polarFetch<PolarSubscriptionData>(`/subscriptions/${polarSubscriptionId}`, {
     method: "GET",
   });
-  await syncPaddleSubscription(subscription);
+  await syncPolarSubscription(subscription);
 }
 
-async function recordPaddleTransaction(data: PaddleTransactionData, status: "SUCCEEDED" | "FAILED") {
-  const transactionId = data.id;
-  if (!transactionId) return;
-  if (await prisma.payment.findUnique({ where: { paddleTransactionId: transactionId } })) return;
+async function recordPolarOrder(data: PolarOrderData) {
+  const orderId = data.id;
+  if (!orderId) return;
+  if (await prisma.payment.findUnique({ where: { polarOrderId: orderId } })) return;
 
-  const userId = await resolveUserIdForPaddle(
+  const userId = await resolveUserIdForPolar(
     data.customer_id,
     data.subscription_id ?? undefined,
-    data.custom_data?.userId
+    metadataString(data, "userId") ?? data.customer_external_id ?? data.customer?.external_id ?? undefined
   );
   if (!userId) {
-    logger.warn("Paddle webhook: cannot resolve user for transaction", { transactionId });
+    logger.warn("Polar webhook: cannot resolve user for order", { orderId });
     return;
   }
 
   const subscription = data.subscription_id
-    ? await prisma.subscription.findFirst({ where: { paddleSubscriptionId: data.subscription_id } })
+    ? await prisma.subscription.findFirst({ where: { polarSubscriptionId: data.subscription_id } })
     : await prisma.subscription.findFirst({ where: { userId } });
 
-  const totalMinor = Number.parseInt(data.details?.totals?.total ?? "0", 10);
-
+  const paid = data.paid === true || data.status === "paid";
   await prisma.payment.create({
     data: {
       userId,
       subscriptionId: subscription?.id ?? null,
-      paddleTransactionId: transactionId,
-      amount: Number.isFinite(totalMinor) ? totalMinor : 0,
-      currency: (data.details?.totals?.currency_code ?? "usd").toLowerCase(),
-      status,
-      description: `Paddle payment for ${subscription?.plan ?? data.custom_data?.plan ?? ""} plan`,
+      polarOrderId: orderId,
+      polarCheckoutId: data.checkout_id ?? null,
+      amount: typeof data.total_amount === "number" ? data.total_amount : 0,
+      currency: (data.currency ?? "usd").toLowerCase(),
+      status: paid ? "SUCCEEDED" : "FAILED",
+      description: `Polar payment for ${subscription?.plan ?? metadataString(data, "plan") ?? ""} plan`,
     },
   });
 
-  if (status === "SUCCEEDED" && data.custom_data?.discountCode) {
-    await incrementDiscountRedemption(data.custom_data.discountCode).catch(() => undefined);
+  if (paid && metadataString(data, "discountCode")) {
+    await incrementDiscountRedemption(metadataString(data, "discountCode")!).catch(() => undefined);
   }
 }
 
-export async function handlePaddleWebhookEvent(event: PaddleWebhookEvent) {
+export async function handlePolarWebhookEvent(event: PolarWebhookEvent) {
   try {
-    if (event.event_type.startsWith("subscription.")) {
-      await syncPaddleSubscription(event.data as PaddleSubscriptionData);
-    } else if (event.event_type === "transaction.completed" || event.event_type === "transaction.payment_failed") {
-      const data = event.data as PaddleTransactionData;
-      // Provision first (when the transaction references a subscription we have not synced),
-      // so the payment row links to the subscription and the plan upgrades even if the
-      // subscription.* webhook events are not being delivered. Both steps are idempotent, so
-      // a Paddle redelivery after a failure here converges instead of duplicating rows.
+    if (event.type.startsWith("subscription.")) {
+      await syncPolarSubscription(event.data as PolarSubscriptionData);
+    } else if (event.type === "order.created") {
+      const data = event.data as PolarOrderData;
+      // Provision first (when the order references a subscription we have not synced),
+      // so the payment row links to the subscription and the plan upgrades even if a
+      // subscription.* webhook delivery was lost. Both steps are idempotent, so a Polar
+      // redelivery after a failure here converges instead of duplicating rows.
       if (data.subscription_id) {
         const synced = await prisma.subscription.findFirst({
-          where: { paddleSubscriptionId: data.subscription_id },
+          where: { polarSubscriptionId: data.subscription_id },
           select: { id: true },
         });
-        if (!synced) await syncPaddleSubscriptionFromApi(data.subscription_id);
+        if (!synced) await syncPolarSubscriptionFromApi(data.subscription_id);
       }
-      await recordPaddleTransaction(data, event.event_type === "transaction.completed" ? "SUCCEEDED" : "FAILED");
+      await recordPolarOrder(data);
     }
     // All other event types are acknowledged and ignored.
   } catch (error) {
-    logger.error("Paddle webhook error", error as Error, { eventType: event.event_type });
+    logger.error("Polar webhook error", error as Error, { eventType: event.type });
     throw error;
   }
 }

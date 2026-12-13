@@ -20,7 +20,7 @@ export interface PlanCardData {
   priceYearly: number | null;
   features: string[];
   isPopular: boolean;
-  /** true when the DB has a yearly price for this plan (kept equal to the Paddle yearly charge) */
+  /** true when the DB has a yearly price for this plan (kept equal to the Polar yearly charge) */
   yearlySupported: boolean;
 }
 
@@ -57,7 +57,7 @@ function dedupeFeatures(features: string[], highlights: string[]): string[] {
 
 /**
  * Landing pricing cards with an honest monthly/yearly toggle: the toggle only renders when at
- * least one plan has a yearly price in the DB (kept equal to the Paddle yearly charge), so
+ * least one plan has a yearly price in the DB (kept equal to the Polar yearly charge), so
  * the page can never advertise a billing interval the checkout can't actually charge.
  * CTAs adapt to session state: anonymous → /register; signed-in → /settings/billing checkout;
  * the visitor's current plan is marked and disabled.
