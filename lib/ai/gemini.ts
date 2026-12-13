@@ -7,9 +7,11 @@
  * not an automatic reaction to an error.
  *
  * Endpoint: POST https://generativelanguage.googleapis.com/v1beta/openai/chat/completions
- * Free tier (AI Studio): `gemini-2.5-flash` with a daily token allowance; quota exhaustion
+ * Free tier (AI Studio): `gemini-3.5-flash-lite` with a daily token allowance; quota exhaustion
  * (429 with quota/limit codes) is classified `quota_exhausted` so students see the standard
  * free-allowance message. Key: `GEMINI_API_KEY` from Google AI Studio (server-side only).
+ * Note (verified live 2026-12-13): `gemini-2.5-flash` now 404s for new users, and the
+ * `gemini-flash-latest` alias routed to a saturated backend (~80s TTFT) — do not allowlist it.
  */
 
 import {
@@ -24,9 +26,9 @@ import {
 } from "@/lib/ai/provider";
 
 /** The one model on the AI Studio free tier used for the tutor. Paid models are never sent. */
-export const FREE_MODELS = ["gemini-2.5-flash"] as const;
+export const FREE_MODELS = ["gemini-3.5-flash-lite"] as const;
 export type FreeModel = (typeof FREE_MODELS)[number];
-export const DEFAULT_FREE_MODEL: FreeModel = "gemini-2.5-flash";
+export const DEFAULT_FREE_MODEL: FreeModel = "gemini-3.5-flash-lite";
 
 export function isFreeModel(model: string): model is FreeModel {
   return (FREE_MODELS as readonly string[]).includes(model);

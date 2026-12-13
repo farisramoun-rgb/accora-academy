@@ -33,8 +33,8 @@ describe("active provider selection", () => {
     const { gemini } = await import("@/lib/ai/gemini");
     process.env.AI_PROVIDER = "gemini";
     expect(getActiveProvider()).toBe(gemini);
-    expect(resolveAiModel("deepseek-v4.1-flash")).toBe("gemini-2.5-flash");
-    expect(resolveAiModel("gemini-2.5-flash")).toBe("gemini-2.5-flash");
+    expect(resolveAiModel("deepseek-v4.1-flash")).toBe("gemini-3.5-flash-lite");
+    expect(resolveAiModel("gemini-3.5-flash-lite")).toBe("gemini-3.5-flash-lite");
 
     delete process.env.AI_PROVIDER;
     process.env.GEMINI_API_KEY = "test-key";

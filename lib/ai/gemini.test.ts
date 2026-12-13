@@ -5,7 +5,7 @@ const MESSAGES = [{ role: "user" as const, content: "What is accrual accounting?
 
 function chatRequest(overrides: Partial<Parameters<typeof gemini.chat>[0]> = {}) {
   return {
-    model: "gemini-2.5-flash",
+    model: "gemini-3.5-flash-lite",
     messages: MESSAGES,
     maxOutputTokens: 64,
     timeoutMs: 30_000,
@@ -40,7 +40,7 @@ describe("Gemini provider", () => {
     const fetchMock = vi.fn().mockResolvedValue(
       jsonResponse({
         id: "chatcmpl_1",
-        model: "gemini-2.5-flash",
+        model: "gemini-3.5-flash-lite",
         choices: [
           {
             finish_reason: "stop",
@@ -56,7 +56,7 @@ describe("Gemini provider", () => {
 
     expect(result.content).toContain("Accrual accounting");
     expect(result.usage).toEqual({ inputTokens: 12, outputTokens: 9, totalTokens: 21 });
-    expect(result.model).toBe("gemini-2.5-flash");
+    expect(result.model).toBe("gemini-3.5-flash-lite");
     expect(fetchMock).toHaveBeenCalledTimes(1);
     const [url, init] = fetchMock.mock.calls[0] as [string, RequestInit];
     expect(url).toContain("generativelanguage.googleapis.com/v1beta/openai/chat/completions");
@@ -93,7 +93,7 @@ describe("Gemini provider", () => {
 
   test("streams content deltas via onToken", async () => {
     const sseLines = [
-      `data: {"id":"chatcmpl_s","model":"gemini-2.5-flash","choices":[{"delta":{"content":"Assets "}}]}`,
+      `data: {"id":"chatcmpl_s","model":"gemini-3.5-flash-lite","choices":[{"delta":{"content":"Assets "}}]}`,
       `data: {"choices":[{"delta":{"content":"equal liabilities + equity."}}]}`,
       `data: {"choices":[{"delta":{},"finish_reason":"stop"}]}`,
       `data: {"choices":[],"usage":{"prompt_tokens":10,"completion_tokens":7,"total_tokens":17}}`,
@@ -117,6 +117,6 @@ describe("Gemini provider", () => {
 
     expect(tokens.join("")).toBe("Assets equal liabilities + equity.");
     expect(result.content).toBe("Assets equal liabilities + equity.");
-    expect(result.model).toBe("gemini-2.5-flash");
+    expect(result.model).toBe("gemini-3.5-flash-lite");
   });
 });
