@@ -61,7 +61,9 @@ export async function executeMeteredAi<T>(params: {
   feature: string;
   estimatedInputTokens: number;
   settings?: AiSettings;
-  run: (context: { model: string; settings: AiSettings }) => Promise<{
+  /** Optional streaming sink forwarded to the service run (token deltas as they arrive). */
+  onToken?: (text: string) => void;
+  run: (context: { model: string; settings: AiSettings; onToken?: (text: string) => void }) => Promise<{
     result: T;
     usage: AiUsageStats;
     model: string;
@@ -84,7 +86,7 @@ export async function executeMeteredAi<T>(params: {
   try {
     const outcome = await withConcurrencySlot(settings, async () => {
       try {
-        return { ...(await params.run({ model: primaryModel, settings })), usedFallback: false };
+        return { ...(await params.run({ model: primaryModel, settings, onToken: params.onToken })), usedFallback: false };
       } catch (error) {
         const fallbackModel = resolveModel(settings, true);
         const canFallback =
@@ -99,7 +101,7 @@ export async function executeMeteredAi<T>(params: {
           fallbackModel,
           code: failureCode(error),
         });
-        return { ...(await params.run({ model: fallbackModel, settings })), usedFallback: true };
+        return { ...(await params.run({ model: fallbackModel, settings, onToken: params.onToken })), usedFallback: true };
       }
     });
 

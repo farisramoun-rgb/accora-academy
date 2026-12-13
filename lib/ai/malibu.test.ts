@@ -147,4 +147,61 @@ describe("Malibu provider", () => {
     await expectProviderError(malibu.chat(chatRequest()), "invalid_response");
     expect(fetchMock).toHaveBeenCalledTimes(1);
   });
+
+  test("streams content deltas via onToken and resolves with the full response", async () => {
+    const sseLines = [
+      `data: {"id":"chatcmpl_s","model":"glm-5.3-flash-uncensored","choices":[{"delta":{"content":"Assets "}}]}`,
+      `data: {"choices":[{"delta":{"content":"equal liabilities + equity."}}]}`,
+      `data: {"choices":[{"delta":{},"finish_reason":"stop"}]}`,
+      `data: {"choices":[],"usage":{"prompt_tokens":10,"completion_tokens":7,"total_tokens":17}}`,
+      `data: [DONE]`,
+      ``,
+    ];
+    const encoder = new TextEncoder();
+    const body = new ReadableStream<Uint8Array>({
+      start(controller) {
+        for (const line of sseLines) controller.enqueue(encoder.encode(line + "\n"));
+        controller.close();
+      },
+    });
+    const fetchMock = vi.fn().mockResolvedValue(
+      new Response(body, { status: 200, headers: { "content-type": "text/event-stream" } }),
+    );
+    vi.stubGlobal("fetch", fetchMock);
+
+    const tokens: string[] = [];
+    const result = await malibu.chatStream!(chatRequest(), { onToken: (t) => tokens.push(t) });
+
+    expect(tokens.join("")).toBe("Assets equal liabilities + equity.");
+    expect(result.content).toBe("Assets equal liabilities + equity.");
+    expect(result.usage.totalTokens).toBe(17);
+    expect(result.model).toBe("glm-5.3-flash-uncensored");
+    expect(result.providerRequestId).toBe("chatcmpl_s");
+  });
+
+  test("accumulates streamed tool-call deltas", async () => {
+    const sseLines = [
+      `data: {"id":"chatcmpl_t","choices":[{"delta":{"tool_calls":[{"index":0,"id":"call_1","function":{"name":"web_","arguments":""}}]}}]}`,
+      `data: {"choices":[{"delta":{"tool_calls":[{"index":0,"function":{"name":"search","arguments":"{\\"query\\":\\"FASB update\\"}"}}]}}]}`,
+      `data: {"choices":[{"delta":{},"finish_reason":"tool_calls"}]}`,
+      `data: [DONE]`,
+      ``,
+    ];
+    const encoder = new TextEncoder();
+    const body = new ReadableStream<Uint8Array>({
+      start(controller) {
+        for (const line of sseLines) controller.enqueue(encoder.encode(line + "\n"));
+        controller.close();
+      },
+    });
+    const fetchMock = vi.fn().mockResolvedValue(
+      new Response(body, { status: 200, headers: { "content-type": "text/event-stream" } }),
+    );
+    vi.stubGlobal("fetch", fetchMock);
+
+    const result = await malibu.chatStream!(chatRequest(), {});
+    expect(result.toolCalls).toEqual([
+      { id: "call_1", name: "web_search", arguments: '{"query":"FASB update"}' },
+    ]);
+  });
 });

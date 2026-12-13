@@ -130,99 +130,137 @@ export async function POST(request: NextRequest) {
       estimateTokens(message) + historyTokens + 2_000,
     );
 
-    const outcome = await executeMeteredAi({
-      userId,
-      feature: "tutor",
-      estimatedInputTokens,
-      settings,
-      run: async ({ model, settings: effective }) => {
-        const response = await chat(
-          {
-            message,
-            history,
-            topicId,
-            imageDataUrl,
-            skill: resolvedSkill.id,
-            certificationId,
-          },
-          {
-            model,
-            maxInputTokens: effective.maxInputTokens,
-            maxOutputTokens: effective.maxOutputTokens,
-            timeoutMs: effective.requestTimeoutMs,
-          },
-        );
-        return {
-          result: response,
-          usage: response.usage,
-          model: response.model,
-          providerRequestId: response.providerRequestId,
+    // Stream token deltas as NDJSON lines ({type:"token"|"done"|"error"}) so the student sees
+    // the answer start within ~1s instead of waiting for the full completion. Validation and
+    // plan-limit failures above still return plain JSON and are handled by the client hook.
+    const encoder = new TextEncoder();
+    const stream = new ReadableStream<Uint8Array>({
+      async start(controller) {
+        const send = (payload: unknown) => {
+          try {
+            controller.enqueue(encoder.encode(JSON.stringify(payload) + "\n"));
+          } catch {
+            // Client disconnected; the metered call still finishes and records usage.
+          }
         };
+        try {
+          const outcome = await executeMeteredAi({
+            userId,
+            feature: "tutor",
+            estimatedInputTokens,
+            settings,
+            onToken: (text) => send({ type: "token", text }),
+            run: async ({ model, settings: effective, onToken }) => {
+              const response = await chat(
+                {
+                  message,
+                  history,
+                  topicId,
+                  imageDataUrl,
+                  skill: resolvedSkill.id,
+                  certificationId,
+                  onToken,
+                },
+                {
+                  model,
+                  maxInputTokens: effective.maxInputTokens,
+                  maxOutputTokens: effective.maxOutputTokens,
+                  timeoutMs: effective.requestTimeoutMs,
+                },
+              );
+              return {
+                result: response,
+                usage: response.usage,
+                model: response.model,
+                providerRequestId: response.providerRequestId,
+              };
+            },
+          });
+
+          const response = outcome.result;
+          let resolvedSessionId = sessionId;
+          const now = new Date().toISOString();
+          const newMessages: StoredMessage[] = [
+            { role: "user", content: message, timestamp: now, imageDataUrl },
+            {
+              role: "assistant",
+              content: response.content,
+              timestamp: now,
+              ...(response.sources.length > 0 ? { sources: response.sources } : {}),
+            },
+          ];
+
+          // Persisting the transcript must never discard a response the student already paid for.
+          try {
+            if (resolvedSessionId) {
+              const existing = await prisma.chatSession.findFirst({
+                where: { id: resolvedSessionId, userId },
+              });
+              if (existing) {
+                const priorMessages = Array.isArray(existing.messages)
+                  ? (existing.messages as unknown as StoredMessage[])
+                  : [];
+                const isDefaultTitle = existing.title === "New Chat";
+                await prisma.chatSession.update({
+                  where: { id: existing.id },
+                  data: {
+                    messages: [...priorMessages, ...newMessages] as unknown as object,
+                    title: isDefaultTitle ? message.slice(0, 60) : existing.title,
+                  },
+                });
+              } else {
+                resolvedSessionId = undefined;
+              }
+            }
+
+            if (!resolvedSessionId) {
+              const created = await prisma.chatSession.create({
+                data: {
+                  userId,
+                  mode: resolvedMode,
+                  skill: resolvedSkill.id,
+                  certificationId,
+                  topicId: topicId ?? null,
+                  title: message.slice(0, 60),
+                  messages: newMessages as unknown as object,
+                },
+              });
+              resolvedSessionId = created.id;
+            }
+          } catch (persistError) {
+            logger.warn("Failed to persist AI tutor session", {
+              detail: persistError instanceof Error ? persistError.message : String(persistError),
+            });
+          }
+
+          send({
+            type: "done",
+            content: response.content,
+            sources: response.sources,
+            sessionId: resolvedSessionId,
+            model: outcome.model,
+            usage: outcome.summary,
+          });
+        } catch (error) {
+          const errorResponse = aiErrorResponse(error);
+          const body = (await errorResponse
+            .json()
+            .catch(() => null)) as { error?: string; code?: string; retryable?: boolean; retryAfter?: number } | null;
+          send({
+            type: "error",
+            error: body?.error ?? "Something went wrong while answering. Please try again.",
+            code: body?.code ?? "unknown",
+            retryable: body?.retryable ?? false,
+            retryAfter: body?.retryAfter,
+          });
+        } finally {
+          controller.close();
+        }
       },
     });
 
-    const response = outcome.result;
-    let resolvedSessionId = sessionId;
-    const now = new Date().toISOString();
-    const newMessages: StoredMessage[] = [
-      { role: "user", content: message, timestamp: now, imageDataUrl },
-      {
-        role: "assistant",
-        content: response.content,
-        timestamp: now,
-        ...(response.sources.length > 0 ? { sources: response.sources } : {}),
-      },
-    ];
-
-    // Persisting the transcript must never discard a response the student already paid for.
-    try {
-      if (resolvedSessionId) {
-        const existing = await prisma.chatSession.findFirst({
-          where: { id: resolvedSessionId, userId },
-        });
-        if (existing) {
-          const priorMessages = Array.isArray(existing.messages)
-            ? (existing.messages as unknown as StoredMessage[])
-            : [];
-          const isDefaultTitle = existing.title === "New Chat";
-          await prisma.chatSession.update({
-            where: { id: existing.id },
-            data: {
-              messages: [...priorMessages, ...newMessages] as unknown as object,
-              title: isDefaultTitle ? message.slice(0, 60) : existing.title,
-            },
-          });
-        } else {
-          resolvedSessionId = undefined;
-        }
-      }
-
-      if (!resolvedSessionId) {
-        const created = await prisma.chatSession.create({
-          data: {
-            userId,
-            mode: resolvedMode,
-            skill: resolvedSkill.id,
-            certificationId,
-            topicId: topicId ?? null,
-            title: message.slice(0, 60),
-            messages: newMessages as unknown as object,
-          },
-        });
-        resolvedSessionId = created.id;
-      }
-    } catch (persistError) {
-      logger.warn("Failed to persist AI tutor session", {
-        detail: persistError instanceof Error ? persistError.message : String(persistError),
-      });
-    }
-
-    return NextResponse.json({
-      content: response.content,
-      sources: response.sources,
-      sessionId: resolvedSessionId,
-      model: outcome.model,
-      usage: outcome.summary,
+    return new NextResponse(stream, {
+      headers: { "content-type": "application/x-ndjson", "cache-control": "no-store" },
     });
   } catch (error) {
     return aiErrorResponse(error);

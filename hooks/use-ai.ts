@@ -82,6 +82,84 @@ export function useAI(initialSessionId?: string) {
           signal: abortControllerRef.current.signal,
         });
 
+        // Streaming path: NDJSON token/done/error events arrive as the answer generates, so
+        // the student sees text within ~1s instead of waiting for the full completion.
+        const contentType = response.headers.get("content-type") ?? "";
+        if (contentType.includes("application/x-ndjson") && response.body) {
+          const assistantId = (Date.now() + 1).toString();
+          setMessages((prev) => [
+            ...prev,
+            { id: assistantId, role: "assistant", content: "", timestamp: new Date() },
+          ]);
+          const removePlaceholderIfEmpty = () =>
+            setMessages((prev) => prev.filter((m) => !(m.id === assistantId && !m.content.trim())));
+          const reader = response.body.getReader();
+          const decoder = new TextDecoder();
+          let buffer = "";
+          try {
+            for (;;) {
+              const { done, value } = await reader.read();
+              if (done) break;
+              buffer += decoder.decode(value, { stream: true });
+              let nl = buffer.indexOf("\n");
+              while (nl >= 0) {
+                const line = buffer.slice(0, nl).trim();
+                buffer = buffer.slice(nl + 1);
+                nl = buffer.indexOf("\n");
+                if (!line) continue;
+                const evt = JSON.parse(line) as {
+                  type?: string;
+                  text?: string;
+                  content?: string;
+                  sources?: unknown;
+                  sessionId?: string;
+                  usage?: AIUsageSummary;
+                  error?: string;
+                  code?: string;
+                  retryable?: boolean;
+                };
+                if (evt.type === "token" && evt.text) {
+                  const text = evt.text;
+                  setMessages((prev) =>
+                    prev.map((m) => (m.id === assistantId ? { ...m, content: m.content + text } : m)),
+                  );
+                } else if (evt.type === "done") {
+                  if (evt.usage) setUsage(evt.usage);
+                  if (evt.sessionId) setSessionId(evt.sessionId);
+                  const finalContent = evt.content;
+                  const finalSources = evt.sources;
+                  setMessages((prev) =>
+                    prev.map((m) =>
+                      m.id === assistantId
+                        ? {
+                            ...m,
+                            content: finalContent ?? m.content,
+                            ...(Array.isArray(finalSources) && finalSources.length > 0
+                              ? { sources: finalSources as AIMessage["sources"] }
+                              : {}),
+                          }
+                        : m,
+                    ),
+                  );
+                } else if (evt.type === "error") {
+                  setError(evt.error || "The AI tutor couldn't answer that request. Please try again in a moment.");
+                  setErrorCode(evt.code ?? "unknown");
+                  setCanRetry(evt.retryable === true);
+                  removePlaceholderIfEmpty();
+                }
+              }
+            }
+          } catch (streamError) {
+            if (streamError instanceof Error && streamError.name === "AbortError") {
+              removePlaceholderIfEmpty();
+              return;
+            }
+            throw streamError;
+          }
+          removePlaceholderIfEmpty();
+          return;
+        }
+
         const data = (await response.json().catch(() => null)) as
           | (ErrorPayload & {
               content?: string;
