@@ -1,9 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { toast } from "sonner";
 import { PricingCards, type PlanCardData, type AuthState } from "@/components/landing/pricing-cards";
-import { ensurePaddle } from "@/lib/paddle-checkout";
 
 /**
  * Client wrapper around the (presentational) pricing cards. The plan data itself is fetched
@@ -15,9 +13,9 @@ import { ensurePaddle } from "@/lib/paddle-checkout";
  * include the pricing section stay statically rendered; Cloudflare serves the prerendered
  * HTML straight from the assets binding.
  *
- * This page is also Paddle's default payment link, so a checkout link lands here as
- * `?_ptxn=<transaction id>`. Initializing Paddle.js is all that's needed: it detects the
- * parameter and opens the checkout overlay for that transaction automatically.
+ * Checkout is Polar's hosted page: signed-in CTAs lead to /settings/billing, which creates
+ * the Polar checkout server-side and redirects the student to pay. The subscription state
+ * shown here comes from the webhook-provisioned row, so it is correct on the next load.
  */
 export function PricingCardsWithAuth({ plans }: { plans: PlanCardData[] }) {
   const [authState, setAuthState] = useState<AuthState>({
@@ -27,35 +25,17 @@ export function PricingCardsWithAuth({ plans }: { plans: PlanCardData[] }) {
 
   useEffect(() => {
     let cancelled = false;
-    const hasHostedTransaction = new URLSearchParams(window.location.search).get("_ptxn");
-
-    const initHostedCheckout = (paddleCustomerId?: string) => {
-      void ensurePaddle(paddleCustomerId).then((readiness) => {
-        if (cancelled) return;
-        if (readiness === "no-token") {
-          toast.error("Checkout isn't configured yet. Please contact support.");
-        } else if (readiness === "failed") {
-          toast.error("Could not load the secure checkout. Please refresh and try again.");
-        }
-        // "ready": Paddle.js opens the checkout for the _ptxn transaction by itself.
-      });
-    };
 
     fetch("/api/subscription")
       .then((res) => (res.ok ? res.json() : null))
-      .then((data: { plan?: string; paddleCustomerId?: string | null } | null) => {
+      .then((data: { plan?: string } | null) => {
         if (cancelled) return;
         if (data?.plan) {
           setAuthState({ authenticated: true, currentPlanKey: data.plan });
         }
-        // Initialize AFTER the subscription fetch so a signed-in customer's Paddle customer
-        // ID can be passed as pwCustomer (Retain) on this first Initialize.
-        if (hasHostedTransaction) initHostedCheckout(data?.paddleCustomerId ?? undefined);
       })
       .catch(() => {
-        // Signed out (401) or offline — the default signed-out state is correct, but a hosted
-        // checkout transaction still needs Paddle.js initialized to open.
-        if (!cancelled && hasHostedTransaction) initHostedCheckout();
+        // Signed out (401) or offline — the default signed-out state is correct.
       });
     return () => {
       cancelled = true;

@@ -12,14 +12,13 @@ import { Check, CreditCard, Tag, HelpCircle } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { EntitlementPicker } from "@/components/study/entitlement-picker";
 import { cancelSubscription } from "@/actions/account";
-import { openPaddleCheckout } from "@/lib/paddle-checkout";
 
 export interface BillingPlan {
   id: string;
   planKey: string;
   name: string;
   priceMonthly: number;
-  /** cents; yearly charge (kept equal to the Paddle yearly price — 10× monthly) */
+  /** cents; yearly charge (kept equal to the Polar yearly price — 10× monthly) */
   priceYearly: number | null;
   features: string[];
   isPopular: boolean;
@@ -38,7 +37,6 @@ interface SubscriptionInfo {
   status: string;
   currentPeriodEnd: string | null;
   cancelAtPeriodEnd: boolean;
-  paddleCustomerId?: string | null;
 }
 
 const PLAN_TONE: Record<string, string> = {
@@ -136,13 +134,10 @@ export function BillingClient({ initialPlans }: { initialPlans: BillingPlan[] })
         return;
       }
 
-      if (data.transactionId || data.url) {
-        // pwCustomer: prefer the fresh ID from checkout creation, else the subscription's.
-        await openPaddleCheckout(
-          data.transactionId,
-          data.url,
-          data.paddleCustomerId ?? subscription?.paddleCustomerId ?? undefined
-        );
+      if (data.url) {
+        // Hosted Polar checkout — leave the app to pay; Polar redirects back to billing
+        // and the webhook provisions the plan.
+        window.location.href = data.url;
         return;
       }
 
@@ -219,7 +214,7 @@ export function BillingClient({ initialPlans }: { initialPlans: BillingPlan[] })
                 <div className="rounded-lg border bg-muted/30 p-3">
                   <p className="text-xs text-muted-foreground">Payment method</p>
                   <p className="mt-1 font-semibold">
-                    {isPaidPlan ? "Managed by Paddle" : "None required"}
+                    {isPaidPlan ? "Managed by Polar" : "None required"}
                   </p>
                 </div>
               </div>
@@ -237,7 +232,7 @@ export function BillingClient({ initialPlans }: { initialPlans: BillingPlan[] })
                         {cancelling ? "Cancelling..." : "Cancel subscription"}
                       </Button>
                       <p className="text-xs text-muted-foreground">
-                        Payments are handled by Paddle — cancel anytime; you keep full access until{" "}
+                        Payments are handled by Polar — cancel anytime; you keep full access until{" "}
                         {formatDate(subscription?.currentPeriodEnd ?? null)}.
                       </p>
                     </>
@@ -254,7 +249,7 @@ export function BillingClient({ initialPlans }: { initialPlans: BillingPlan[] })
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h2 className="text-lg font-semibold">Plans</h2>
-            <p className="text-sm text-muted-foreground">Upgrade, downgrade, or switch — checkout is handled securely by Paddle.</p>
+            <p className="text-sm text-muted-foreground">Upgrade, downgrade, or switch — checkout is handled securely by Polar.</p>
           </div>
           <div className="flex items-center gap-2">
             <Tag className="h-4 w-4 text-muted-foreground" />
