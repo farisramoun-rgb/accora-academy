@@ -120,6 +120,21 @@ describe("Malibu provider", () => {
     expect(fetchMock).toHaveBeenCalledTimes(1);
   });
 
+  test("returns the requested model even when the gateway reports a backend variant id", async () => {
+    const fetchMock = vi.fn().mockResolvedValue(
+      jsonResponse({
+        id: "chatcmpl_2",
+        model: "Solstice-AI/GLM-5.3-Flash-UNCENSORED-mlx-oQ4e-DFlash2",
+        choices: [{ finish_reason: "stop", message: { content: "Assets equal liabilities plus equity." } }],
+        usage: { prompt_tokens: 10, completion_tokens: 7, total_tokens: 17 },
+      }),
+    );
+    vi.stubGlobal("fetch", fetchMock);
+
+    const result = await malibu.chat(chatRequest());
+    expect(result.model).toBe("glm-5.3-flash-uncensored");
+  });
+
   test("classifies an empty completion as invalid_response", async () => {
     const fetchMock = vi.fn().mockResolvedValue(
       jsonResponse({

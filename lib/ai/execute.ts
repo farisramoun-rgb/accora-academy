@@ -23,6 +23,7 @@ import {
   type AiUsageSummary,
 } from "@/lib/ai/usage-limits";
 import { withConcurrencySlot } from "@/lib/ai/rate-limit";
+import { getActiveProvider, resolveAiModel } from "@/lib/ai/active-provider";
 
 export class AiTutorDisabledError extends Error {
   constructor() {
@@ -73,7 +74,8 @@ export async function executeMeteredAi<T>(params: {
   const primaryModel = resolveModel(settings, false);
   const reservation = await reserveAiUsage({
     userId: params.userId,
-    model: primaryModel,
+    model: resolveAiModel(primaryModel),
+    provider: getActiveProvider().id,
     reservedTokens: params.estimatedInputTokens + settings.maxOutputTokens,
     settings,
   });

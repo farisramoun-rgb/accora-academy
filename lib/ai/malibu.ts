@@ -403,7 +403,9 @@ class MalibuProvider implements AiProvider {
       },
       finishReason: choice.finish_reason,
       providerRequestId: parsed.id,
-      model: parsed.model ?? request.model,
+      // Malibu reports the backend variant id (e.g. an MLX quant build), not the requested
+      // free-pool model. Return the requested model so follow-up turns stay on the allowlist.
+      model: request.model,
       warnings: notedWarnings(parsed),
     };
   }
