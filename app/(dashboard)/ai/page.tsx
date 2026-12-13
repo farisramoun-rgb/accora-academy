@@ -222,7 +222,7 @@ export default function AIPage() {
         </Tabs>
       </div>
 
-      <div className="w-full space-y-6 overflow-y-auto lg:w-80 lg:pb-6">
+      <div className="min-h-0 w-full space-y-6 overflow-y-auto lg:min-h-0 lg:w-80 lg:self-stretch lg:rounded-xl lg:border lg:bg-card lg:p-4 lg:pb-6">
         <QuickActions onSelect={handleQuickAction} />
         <RecentChats sessions={sessions} activeSessionId={activeSessionId} onSelect={handleSelectRecentChat} />
         <StudyInsights {...insights} />
