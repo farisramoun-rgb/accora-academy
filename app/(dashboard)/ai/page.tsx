@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, useCallback } from "react";
+import { useEffect, useRef, useState, useCallback } from "react";
 import { PageHeader } from "@/components/shared/page-header";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { useAI } from "@/hooks/use-ai";
@@ -73,6 +73,21 @@ export default function AIPage() {
   useEffect(() => {
     refreshUsage();
   }, [refreshUsage]);
+
+  // Restore the most recent chat after a refresh: sessions persist server-side, but the
+  // in-memory hook state does not. Auto-load once, only while the chat tab is untouched.
+  const autoLoadedRef = useRef(false);
+  useEffect(() => {
+    if (autoLoadedRef.current || sessions.length === 0) return;
+    if (chatAI.sessionId || chatAI.messages.length > 0) {
+      autoLoadedRef.current = true;
+      return;
+    }
+    const latest = sessions.find((s) => s.mode === "CHAT") ?? sessions[0];
+    if (!latest) return;
+    autoLoadedRef.current = true;
+    void handleSelectRecentChat(latest.id);
+  }, [sessions, chatAI.sessionId, chatAI.messages.length]);
 
   async function handleSelectRecentChat(id: string) {
     const found = sessions.find((s) => s.id === id);
