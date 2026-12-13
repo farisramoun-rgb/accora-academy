@@ -9,10 +9,8 @@ import {
   type AiProviderMessage,
   type AiUsageStats,
 } from "@/lib/ai/provider";
-import {
-  experientialLabs,
-  WEB_SEARCH_TOOL,
-} from "@/lib/ai/experiential-labs";
+import { WEB_SEARCH_TOOL } from "@/lib/ai/experiential-labs";
+import { getActiveProvider, resolveAiModel } from "@/lib/ai/active-provider";
 import {
   EXPLAIN_SYSTEM_PROMPT,
   FLASHCARDS_SYSTEM_PROMPT,
@@ -181,7 +179,7 @@ export async function chat(params: ChatParams, ai: AiRuntime): Promise<ChatResul
   let searchesLeft = searchAllowed ? skill.maxSearches ?? 0 : 0;
   const sources: WebSearchResult[] = [];
   let usage = emptyUsage();
-  let model = ai.model;
+  let model = resolveAiModel(ai.model);
   let providerRequestId: string | undefined;
   const deadline = Date.now() + ai.timeoutMs;
 
@@ -190,7 +188,7 @@ export async function chat(params: ChatParams, ai: AiRuntime): Promise<ChatResul
     if (remaining < 1_000) {
       throw new AiProviderError("timeout", "AI request exceeded its time budget", { retryable: true });
     }
-    const response = await experientialLabs.chat({
+    const response = await getActiveProvider().chat({
       model,
       messages,
       tools: toolsAllowed ? [WEB_SEARCH_TOOL] : [],
@@ -309,8 +307,8 @@ async function runJsonFeature<T>(
   prompt: string,
   schema: z.ZodType<T>,
 ): Promise<AiFeatureResult<T>> {
-  const response = await experientialLabs.chat({
-    model: ai.model,
+  const response = await getActiveProvider().chat({
+    model: resolveAiModel(ai.model),
     messages: [
       { role: "system", content: system },
       { role: "user", content: prompt },

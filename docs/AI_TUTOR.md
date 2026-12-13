@@ -1,10 +1,26 @@
-# AI Tutor — Experiential Labs (Free plan)
+# AI Tutor — Malibu (free pool, default) / Experiential Labs (Free plan)
 
-The tutor is provider-neutral at the service boundary, with Experiential Labs as the only
-implementation today. Every AI feature (tutor chat, explain, summarize, flashcards) is metered
-by the same application-side guards. The UI is the existing Accora Tutor; nothing was restyled.
+The tutor is provider-neutral at the service boundary. **Malibu is the active provider**
+(selected by `AI_PROVIDER`, defaulting to Malibu when `MALIBU_API_KEY` is set);
+Experiential Labs remains implemented but dormant. Every AI feature (tutor chat, explain,
+summarize, flashcards) is metered by the same application-side guards. The UI is the
+existing Accora Tutor; nothing was restyled.
 
 ## Provider and free-plan limits
+
+**Malibu (active by default when `MALIBU_API_KEY` is set):**
+
+- Base URL: `https://api.malibu.tech/v1` (override with `MALIBU_API_BASE`)
+- Endpoint: `POST /chat/completions`, OpenAI-compatible, `Authorization: Bearer …`
+- Free model: `glm-5.3-flash-uncensored` (single-model allowlist; paid-credit models are
+  never sent — the provider rejects any other model before calling)
+- Free allowance: 1M tokens/day shared pool, reset daily; exhaustion classifies as
+  `quota_exhausted` (student sees the standard free-allowance message). The pool is shared
+  with other users, so transient 429s/latency are normal — existing retry/queue handles them.
+- Vision: image parts are forwarded OpenAI-style; support on this model is unverified, so
+  image failures surface as the standard bad-request message. Do not send PII or payment data.
+
+**Experiential Labs (dormant unless `AI_PROVIDER=experiential`):**
 
 - Base URL: `https://api.experientiallabs.ai/v1` (override with `EXPERIENTIAL_LABS_BASE_URL`)
 - Endpoint: `POST /chat/completions`, OpenAI-compatible, `Authorization: Bearer …`
@@ -31,6 +47,8 @@ details is an owner action — the application never does it and never changes t
 | --- | --- |
 | `lib/ai/provider.ts` | Vendor-neutral request/response types, `AiProviderError`, safe copy, token estimate |
 | `lib/ai/experiential-labs.ts` | Free-model allowlist, OpenAI-compatible client, timeout, exponential backoff, error classification |
+| `lib/ai/malibu.ts` | Malibu free-pool provider (single free model allowlist, same client semantics) |
+| `lib/ai/active-provider.ts` | Env-based provider selection (`AI_PROVIDER`) + free-model resolution |
 | `lib/ai/usage-limits.ts` | Settings (DB + env), UTC day caps, atomic reservation, usage rows, model resolution |
 | `lib/ai/rate-limit.ts` | In-process FIFO + cross-isolate DB lease, capped by `maxConcurrent` |
 | `lib/ai/execute.ts` | One metered turn: settings → reserve → concurrency → call → record |
@@ -85,7 +103,10 @@ pnpm exec tsx scripts/check-ai-tables.ts .env.production
 
 | Variable | Default | Notes |
 | --- | --- | --- |
-| `EXPERIENTIAL_LABS_API_KEY` | — | **Required**, server-only. Never `NEXT_PUBLIC_*`. |
+| `AI_PROVIDER` | `malibu` if `MALIBU_API_KEY` set, else `experiential` | `malibu` or `experiential`; deployment decision, never automatic per request |
+| `MALIBU_API_KEY` | — | **Required for Malibu**, server-only. Never `NEXT_PUBLIC_*`. |
+| `MALIBU_API_BASE` | `https://api.malibu.tech/v1` | Optional |
+| `EXPERIENTIAL_LABS_API_KEY` | — | Required only when `AI_PROVIDER=experiential`; server-only. Never `NEXT_PUBLIC_*`. |
 | `EXPERIENTIAL_LABS_BASE_URL` | `https://api.experientiallabs.ai/v1` | Optional |
 | `AI_TUTOR_ENABLED` | `true` | Emergency switch fallback |
 | `AI_MODEL` | `deepseek-v4.1-flash` | Must be a free chat model |
