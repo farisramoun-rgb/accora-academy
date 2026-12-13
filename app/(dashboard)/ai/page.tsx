@@ -113,7 +113,7 @@ export default function AIPage() {
   const activeSessionId = sessionIdByTab[activeTab];
 
   return (
-    <div className="flex h-[calc(100dvh-8rem)] flex-col gap-6 lg:flex-row">
+    <div className="flex min-h-[calc(100dvh-8rem)] flex-col gap-6 lg:flex-row">
       <div className="flex min-h-0 flex-1 flex-col overflow-hidden">
         <PageHeader
           title="AI Tutor"
@@ -135,7 +135,7 @@ export default function AIPage() {
             <AgentPicker value={agentId} onChange={setAgentId} disabled={activeSessionId !== undefined} />
           </div>
 
-          <div className="mt-4 min-h-0 flex-1 overflow-hidden rounded-xl border bg-card">
+          <div className="mt-4 min-h-[45dvh] flex-1 overflow-hidden rounded-xl border bg-card">
             <TabsContent value="chat" className="h-full">
               <ChatPanel
                 messages={chatAI.messages}

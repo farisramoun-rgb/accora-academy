@@ -18,11 +18,11 @@ export default function DashboardLayout({
         <ServiceWorkerRegister />
         <SessionGuard />
         <ImpersonationBanner />
-        <div className="flex flex-1 overflow-hidden">
+        <div className="flex min-h-0 flex-1 overflow-hidden">
           <Sidebar />
-          <div className="ml-3 flex flex-1 flex-col overflow-hidden">
+          <div className="ml-3 flex min-h-0 flex-1 flex-col overflow-hidden">
             <Topbar />
-            <main data-slot="dashboard-main" className="flex-1 overflow-y-auto p-4 lg:p-6">
+            <main data-slot="dashboard-main" className="min-h-0 flex-1 overflow-y-auto p-4 lg:p-6">
               {children}
             </main>
           </div>
