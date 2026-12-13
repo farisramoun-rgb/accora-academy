@@ -79,7 +79,7 @@ describe("AI daily usage reservation", { timeout: 30_000 }, () => {
     expect((error as AiQuotaError).scope).toBe("student_tokens");
   });
 
-  test("a failed call releases its token reservation but keeps the request slot", async () => {
+  test("a failed call releases its token reservation and its request slot", async () => {
     const user = await ensureUser();
     const config = settings({ perStudentDailyTokens: 1_000 });
 
@@ -91,8 +91,9 @@ describe("AI daily usage reservation", { timeout: 30_000 }, () => {
     });
     await recordAiUsageFailure({ id: first.id, errorCode: "timeout", latencyMs: 10 });
 
-    // The 900-token reservation is gone, so a fresh 900-token request fits. The failed request
-    // still counts as one of the day's requests.
+    // The 900-token reservation is gone, so a fresh 900-token request fits. The failed call
+    // consumes neither tokens nor a request slot, so the student is not charged for
+    // provider-side failures (429/timeout/quota).
     await expect(
       reserveAiUsage({
         userId: user.id,
@@ -103,7 +104,7 @@ describe("AI daily usage reservation", { timeout: 30_000 }, () => {
     ).resolves.toMatchObject({ day: expect.any(String) });
 
     const summary = await getUsageSummary(user.id, config);
-    expect(summary.requestsUsed).toBe(2);
+    expect(summary.requestsUsed).toBe(1);
     expect(summary.tokensUsed).toBe(900);
   });
 

@@ -221,9 +221,9 @@ interface UsageCountsRow {
 async function readCounts(day: string, userId: string) {
   const rows = await prisma.$queryRaw<UsageCountsRow[]>`
     SELECT
-      (SELECT COUNT(*)::int FROM "AiUsage" WHERE "userId" = ${userId} AND "day" = ${day}) AS user_requests,
+      (SELECT COUNT(*)::int FROM "AiUsage" WHERE "userId" = ${userId} AND "day" = ${day} AND "status" <> 'ERROR') AS user_requests,
       (SELECT COALESCE(SUM("totalTokens"), 0)::int FROM "AiUsage" WHERE "userId" = ${userId} AND "day" = ${day}) AS user_tokens,
-      (SELECT COUNT(*)::int FROM "AiUsage" WHERE "day" = ${day}) AS global_requests,
+      (SELECT COUNT(*)::int FROM "AiUsage" WHERE "day" = ${day} AND "status" <> 'ERROR') AS global_requests,
       (SELECT COALESCE(SUM("totalTokens"), 0)::int FROM "AiUsage" WHERE "day" = ${day}) AS global_tokens
   `;
   return rows[0] ?? { user_requests: 0, user_tokens: 0, global_requests: 0, global_tokens: 0 };
@@ -278,9 +278,9 @@ export async function reserveAiUsage(params: {
 
       const rows = await tx.$queryRaw<UsageCountsRow[]>`
         SELECT
-          (SELECT COUNT(*)::int FROM "AiUsage" WHERE "userId" = ${userId} AND "day" = ${day}) AS user_requests,
+          (SELECT COUNT(*)::int FROM "AiUsage" WHERE "userId" = ${userId} AND "day" = ${day} AND "status" <> 'ERROR') AS user_requests,
           (SELECT COALESCE(SUM("totalTokens"), 0)::int FROM "AiUsage" WHERE "userId" = ${userId} AND "day" = ${day}) AS user_tokens,
-          (SELECT COUNT(*)::int FROM "AiUsage" WHERE "day" = ${day}) AS global_requests,
+          (SELECT COUNT(*)::int FROM "AiUsage" WHERE "day" = ${day} AND "status" <> 'ERROR') AS global_requests,
           (SELECT COALESCE(SUM("totalTokens"), 0)::int FROM "AiUsage" WHERE "day" = ${day}) AS global_tokens
       `;
       const counts = rows[0] ?? {
@@ -363,7 +363,8 @@ export async function recordAiUsageFailure(params: {
       where: { id: params.id },
       data: {
         status: "ERROR",
-        // Failed calls keep their request slot but must not consume the token budget.
+        // Failed calls consume neither the token budget nor a request slot: provider-side
+        // failures (429/timeout/quota) must not burn the student's allowance.
         inputTokens: 0,
         outputTokens: 0,
         totalTokens: 0,

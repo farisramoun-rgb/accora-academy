@@ -26,9 +26,11 @@ import {
 } from "@/lib/ai/provider";
 
 /** The one model on the AI Studio free tier used for the tutor. Paid models are never sent. */
-export const FREE_MODELS = ["gemini-3.5-flash-lite"] as const;
+export const FREE_MODELS = ["gemini-3.5-flash-lite", "gemini-3.1-flash-lite-preview"] as const;
 export type FreeModel = (typeof FREE_MODELS)[number];
 export const DEFAULT_FREE_MODEL: FreeModel = "gemini-3.5-flash-lite";
+/** Secondary free model retried once when the primary's daily free quota is exhausted. */
+const FALLBACK_FREE_MODEL: FreeModel = "gemini-3.1-flash-lite-preview";
 
 export function isFreeModel(model: string): model is FreeModel {
   return (FREE_MODELS as readonly string[]).includes(model);
@@ -251,6 +253,23 @@ class GeminiProvider implements AiProvider {
   readonly id = "gemini";
 
   async chat(request: AiChatRequest): Promise<AiChatResponse> {
+    try {
+      return await this.chatOnce(request);
+    } catch (error) {
+      // Free-tier quota on the primary model: retry once on the secondary free model.
+      // Both models are free-tier only; paid models are never reachable from here.
+      if (
+        error instanceof AiProviderError &&
+        error.code === "quota_exhausted" &&
+        request.model === DEFAULT_FREE_MODEL
+      ) {
+        return this.chatOnce({ ...request, model: FALLBACK_FREE_MODEL });
+      }
+      throw error;
+    }
+  }
+
+  private async chatOnce(request: AiChatRequest): Promise<AiChatResponse> {
     if (!isFreeModel(request.model)) {
       // Defence in depth: even if a settings row were tampered with, never send a paid model.
       throw new AiProviderError("model_not_allowed", `Model "${request.model}" is not on the free allowlist`);
@@ -304,6 +323,23 @@ class GeminiProvider implements AiProvider {
   }
 
   async chatStream(request: AiChatRequest, handlers: AiStreamHandlers = {}): Promise<AiChatResponse> {
+    try {
+      return await this.chatStreamOnce(request, handlers);
+    } catch (error) {
+      // Quota errors are classified from the HTTP response before any token is emitted,
+      // so falling back here can never duplicate already-streamed output.
+      if (
+        error instanceof AiProviderError &&
+        error.code === "quota_exhausted" &&
+        request.model === DEFAULT_FREE_MODEL
+      ) {
+        return this.chatStreamOnce({ ...request, model: FALLBACK_FREE_MODEL }, handlers);
+      }
+      throw error;
+    }
+  }
+
+  private async chatStreamOnce(request: AiChatRequest, handlers: AiStreamHandlers = {}): Promise<AiChatResponse> {
     if (!isFreeModel(request.model)) {
       throw new AiProviderError("model_not_allowed", `Model "${request.model}" is not on the free allowlist`);
     }

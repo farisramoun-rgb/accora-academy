@@ -81,14 +81,49 @@ describe("Gemini provider", () => {
     expect(fetchMock).toHaveBeenCalledTimes(1);
   });
 
-  test("classifies a quota 429 as quota exhaustion and never retries", async () => {
-    const fetchMock = vi.fn().mockResolvedValue(
-      jsonResponse({ error: { code: "RESOURCE_EXHAUSTED", message: "quota exceeded" } }, 429),
-    );
+  test("classifies a quota 429 as quota exhaustion after the free fallback also exhausts", async () => {
+    const fetchMock = vi
+      .fn()
+      .mockImplementation(() =>
+        Promise.resolve(
+          jsonResponse({ error: { code: "RESOURCE_EXHAUSTED", message: "quota exceeded" } }, 429),
+        ),
+      );
     vi.stubGlobal("fetch", fetchMock);
 
     await expectProviderError(gemini.chat(chatRequest()), "quota_exhausted");
-    expect(fetchMock).toHaveBeenCalledTimes(1);
+    // Primary model, then one retry on the secondary free model.
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+  });
+
+  test("falls back to the secondary free model when the primary quota is exhausted", async () => {
+    const fetchMock = vi
+      .fn()
+      .mockResolvedValueOnce(
+        jsonResponse({ error: { code: "RESOURCE_EXHAUSTED", message: "quota exceeded" } }, 429),
+      )
+      .mockResolvedValueOnce(
+        jsonResponse({
+          id: "chatcmpl_fb",
+          model: "gemini-3.1-flash-lite-preview",
+          choices: [
+            {
+              finish_reason: "stop",
+              message: { content: "Accrual accounting records revenue when earned." },
+            },
+          ],
+          usage: { prompt_tokens: 12, completion_tokens: 9, total_tokens: 21 },
+        }),
+      );
+    vi.stubGlobal("fetch", fetchMock);
+
+    const result = await gemini.chat(chatRequest());
+
+    expect(result.content).toContain("Accrual accounting");
+    expect(result.model).toBe("gemini-3.1-flash-lite-preview");
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+    const secondBody = JSON.parse((fetchMock.mock.calls[1][1] as RequestInit).body as string);
+    expect(secondBody.model).toBe("gemini-3.1-flash-lite-preview");
   });
 
   test("streams content deltas via onToken", async () => {
