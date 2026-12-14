@@ -18,11 +18,16 @@ const STRUCTURAL_LABEL =
   /^(event|given|solution|conclusion|equation|reason|element classification|journal entr(y|ies)?|analysis|computation|calculation)[:：]/i;
 
 /** A paragraph that ends an exam-insight run: the next step, a structural label
- *  ("Equation:", "Event: …"), a short label line ("June 1 sale:"), or a heading. */
+ *  ("Equation:", "Event: …"), a short label line ("June 1 sale:"), a heading, or a
+ *  table-row line ("Owner investment — Assets ↑, Equity ↑ — Revenue") from a summary
+ *  table stored as text. */
 function isTerminator(paragraph: string): boolean {
   if (/^step\s+\d+/i.test(paragraph)) return true;
   if (STRUCTURAL_LABEL.test(paragraph)) return true;
   if (/[:：]$/.test(paragraph) && paragraph.length <= 60 && paragraph.split(/\s+/).length <= 6) return true;
+  const fields = paragraph.split(/\s—\s/).map((f) => f.trim());
+  if (fields.length >= 3 && fields.every(Boolean) && paragraph.length <= 140) return true;
+  if (fields.length === 2 && fields[0].length <= 40 && fields[1].length <= 40) return true;
   return looksLikeHeading(paragraph);
 }
 

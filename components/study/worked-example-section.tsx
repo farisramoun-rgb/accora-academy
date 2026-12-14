@@ -3,6 +3,7 @@ import { Calculator, FileBarChart } from "lucide-react";
 import { SectionHeader } from "@/components/study/section-header";
 import { BlockView, RichText } from "@/components/study/content-blocks";
 import { containsExamInsight, splitExamInsightSegments } from "@/lib/exam-insight";
+import { splitTextIntoTables } from "@/lib/conclusion-tables";
 import { contentBlockHasContent, type ContentBlock, type WorkedExample } from "@/types/topic-content";
 
 /** Violet exam-insight callout, matching the concept-section exam insight cards. */
@@ -83,6 +84,23 @@ function GivenList({ given }: { given: string[] }) {
   );
 }
 
+/** Renders conclusion prose with summary line-runs ("Revenues — $40,000" ×8) as
+ *  real tables instead of a text wall. */
+function ConclusionBody({ text }: { text: string }) {
+  const segments = splitTextIntoTables(text);
+  return (
+    <div className="space-y-3">
+      {segments.map((segment, i) =>
+        segment.kind === "table" ? (
+          <BlockView key={i} block={{ id: `conclusion-table-${i}`, kind: "table", rows: segment.rows }} />
+        ) : (
+          <RichText key={i} text={segment.text} />
+        ),
+      )}
+    </div>
+  );
+}
+
 export function WorkedExampleSection({ example, number }: { example: WorkedExample; number?: number }) {
   const conclusionSegments = example.conclusion ? splitExamInsightSegments(example.conclusion) : [];
   const conclusionText = conclusionSegments
@@ -137,7 +155,7 @@ export function WorkedExampleSection({ example, number }: { example: WorkedExamp
             <p className="mb-1 text-xs font-semibold uppercase tracking-wide text-emerald-700 dark:text-emerald-400">
               Conclusion
             </p>
-            <RichText text={conclusionText} />
+            <ConclusionBody text={conclusionText} />
           </div>
         )}
 

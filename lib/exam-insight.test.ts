@@ -48,6 +48,30 @@ describe("splitExamInsightSegments", () => {
     for (const word of ["Buying", "expense", "Event:", "June", "$14"]) expect(rejoined).toContain(word);
   });
 
+  test("stops an insight at em-dash summary table rows", () => {
+    const text = [
+      "Exam insight:",
+      "OCI affects equity and comprehensive income, but it does not flow through net income.",
+      "Owner investment — Assets ↑, Equity ↑ — Investments by owners",
+      "Dividend — Assets ↓, Equity ↓ — Distributions to owners",
+      "Revenues — $40,000",
+      "Net income — $27,200",
+    ].join("\n\n");
+
+    expect(splitExamInsightSegments(text)).toEqual([
+      { kind: "examInsight", text: "OCI affects equity and comprehensive income, but it does not flow through net income." },
+      {
+        kind: "text",
+        text: [
+          "Owner investment — Assets ↑, Equity ↑ — Investments by owners",
+          "Dividend — Assets ↓, Equity ↓ — Distributions to owners",
+          "Revenues — $40,000",
+          "Net income — $27,200",
+        ].join("\n\n"),
+      },
+    ]);
+  });
+
   test("merges adjacent insights and leaves plain text untouched", () => {
     expect(splitExamInsightSegments("Just a normal paragraph.\n\nAnother one.")).toEqual([
       { kind: "text", text: "Just a normal paragraph.\n\nAnother one." },
