@@ -119,6 +119,39 @@ describe("enrichConceptSection", () => {
     expect(part.blocks).toHaveLength(1);
   });
 
+  test("keeps a heading whole when its first paragraph starts with a label", () => {
+    const section: ConceptSection = {
+      id: "s1",
+      parts: [
+        {
+          id: "p1",
+          kind: "body",
+          title: "Cost of Equity = Risk-Free Rate + Beta × Market Risk Premium",
+          text: "BAR Trap: If the risk-free rate rises, the discount rate usually rises.",
+        },
+      ],
+    };
+    const parts = enrichConceptSection(section).parts!;
+    expect(parts.map((part) => part.kind)).toEqual(["concept", "examTrap"]);
+    expect(parts[0].title).toBe("Cost of Equity = Risk-Free Rate + Beta × Market Risk Premium");
+  });
+
+  test("does not lose a bare label at the end of a part", () => {
+    const section: ConceptSection = {
+      id: "s1",
+      parts: [
+        {
+          id: "p1",
+          kind: "body",
+          title: "For premium:",
+          text: "Interest revenue is lower than cash interest.\n\nMemory Aids",
+        },
+      ],
+    };
+    const [part] = enrichConceptSection(section).parts!;
+    expect(part.text).toBe("Interest revenue is lower than cash interest.\n\nMemory Aids:");
+  });
+
   test("merges a table-only part into the card that introduced it", () => {
     const section: ConceptSection = {
       id: "s1",

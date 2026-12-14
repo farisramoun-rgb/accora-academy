@@ -176,13 +176,29 @@ function splitBodyPart(part: ConceptPart): ConceptPart[] {
         // A bare label ("Examples include:") immediately followed by its list: the
         // label belongs to the list card, not an empty card of its own.
         intro = `${last.title}:`;
+        if (last.blocks.length === 0) segments.pop();
       }
       segments.push({ kind: "bullets", text: intro ? [intro] : [], blocks: listBlocks });
     }
   }
 
+  // A bare label at the very end ("Memory Aids") has no content of its own: keep its
+  // wording as the closing line of the card before it instead of an empty callout.
+  const tail = segments[segments.length - 1];
+  if (
+    segments.length > 1 &&
+    tail.title &&
+    !segmentText(tail) &&
+    tail.blocks.length === 0
+  ) {
+    segments[segments.length - 2].text.push(`${tail.title}:`);
+    segments.pop();
+  }
+
+  // Titled segments are real content (a heading, a formula, a callout label): never drop
+  // them, or the section silently loses the words that were in that heading.
   return segments
-    .filter((segment) => segmentText(segment) || segment.blocks.length > 0)
+    .filter((segment) => segment.title || segmentText(segment) || segment.blocks.length > 0)
     .map((segment, index) => toPart(part.id, index, segment));
 }
 
@@ -205,7 +221,7 @@ export function enrichConceptSection(section: ConceptSection): ConceptSection {
   const merged: ConceptPart[] = [];
   for (const part of out) {
     const empty = !part.text?.trim() && (part.blocks?.length ?? 0) === 0;
-    if (empty) continue;
+    if (empty && !part.title) continue;
     const tableOnly =
       (part.kind === "body" || part.kind === "concept") &&
       !part.title &&
