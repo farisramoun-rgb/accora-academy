@@ -1,8 +1,15 @@
-import { Compass, ArrowRight, TriangleAlert, Zap, Check } from "lucide-react";
+import { Compass, ArrowRight, TriangleAlert, Zap, Check, FileBarChart, X } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { SectionHeader } from "@/components/study/section-header";
 import { BulletList } from "@/components/study/content-blocks";
-import type { ExamStrategy, TextItem } from "@/types/topic-content";
+import { CalloutCard, CALLOUT_STYLES } from "@/components/study/callout-card";
+import {
+  isFailShortcutTitle,
+  isTrapShortcutTitle,
+  parseFailShortcutItems,
+  parseTrapShortcutGroup,
+} from "@/lib/strategy-groups";
+import { blockItemText, type ExamStrategy, type TextItem } from "@/types/topic-content";
 
 const FREQUENCY_LABEL: Record<string, string> = {
   LOW: "Low frequency on the exam",
@@ -56,12 +63,66 @@ export function ExamStrategySection({ strategy, number }: { strategy: ExamStrate
         )}
 
         {(strategy.shortcuts?.length ?? 0) > 0 &&
-          strategy.shortcuts!.map((group, gi) => (
-            <div key={group.id ?? gi}>
-              {group.title && <p className="mb-1.5 text-sm font-semibold">{group.title}</p>}
-              <BulletList items={group.items ?? []} />
-            </div>
-          ))}
+          strategy.shortcuts!.map((group, gi) => {
+            const groupTitle = group.title ?? "";
+            const items = (group.items ?? []).map((item) => blockItemText(item));
+
+            // "Most Students Miss Questions Because They:" — flat insight/Wrong/Right
+            // items become typed phrasing cards, one stack per fail reason.
+            if (isFailShortcutTitle(groupTitle)) {
+              const entries = parseFailShortcutItems(items);
+              return (
+                <div key={group.id ?? gi}>
+                  {groupTitle && <p className="mb-1.5 text-sm font-semibold">{groupTitle}</p>}
+                  <div className="space-y-2">
+                    {entries.map((entry, ei) => (
+                      <div key={ei} className="space-y-2">
+                        {entry.insight && (
+                          <CalloutCard label={`Q${ei + 1} · Exam Insight`} icon={FileBarChart} {...CALLOUT_STYLES.examInsight} text={entry.insight} />
+                        )}
+                        {entry.wrong && (
+                          <CalloutCard label="Wrong Phrasing" icon={X} {...CALLOUT_STYLES.examTrap} text={entry.wrong} />
+                        )}
+                        {entry.right && (
+                          <CalloutCard label="Right Phrasing" icon={Check} {...CALLOUT_STYLES.example} text={entry.right} />
+                        )}
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              );
+            }
+
+            // "Common Exam Traps" / "Trap N: …" — each trap is a rose question card
+            // plus an emerald correct-answer card. Consecutive trap groups share one
+            // "Common Exam Traps" heading.
+            if (isTrapShortcutTitle(groupTitle)) {
+              const { heading, traps } = parseTrapShortcutGroup(groupTitle, items);
+              const previousIsTrap = gi > 0 && isTrapShortcutTitle(strategy.shortcuts![gi - 1].title ?? "");
+              return (
+                <div key={group.id ?? gi}>
+                  {!previousIsTrap && <p className="mb-1.5 text-sm font-semibold">{heading}</p>}
+                  <div className="space-y-2">
+                    {traps.map((trap, ti) => (
+                      <div key={ti} className="space-y-2">
+                        <CalloutCard label={trap.label} icon={TriangleAlert} {...CALLOUT_STYLES.examTrap} text={trap.question} />
+                        {trap.answer && (
+                          <CalloutCard label="Correct Answer" icon={Check} {...CALLOUT_STYLES.example} text={trap.answer} />
+                        )}
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              );
+            }
+
+            return (
+              <div key={group.id ?? gi}>
+                {group.title && <p className="mb-1.5 text-sm font-semibold">{group.title}</p>}
+                <BulletList items={group.items ?? []} />
+              </div>
+            );
+          })}
 
         <SubList title="Computation Shortcuts" items={strategy.computationShortcuts} />
         <SubList title="Managerial Interpretation" items={strategy.managerialInterpretation} />
