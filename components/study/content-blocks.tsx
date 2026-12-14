@@ -178,10 +178,20 @@ export function RichText({ text, size = "sm", className, inline = false }: RichT
 
 export function BulletList({ items, className }: { items: TextItem[]; className?: string }) {
   return (
-    <ul className={cn("list-disc space-y-1.5 pl-5 text-sm marker:text-muted-foreground", className)}>
-      {items.map((item, i) => (
-        <li key={i}>{renderLead(blockItemText(item), `bl-${i}`)}</li>
-      ))}
+    <ul className={cn("space-y-1.5 pl-5 text-sm marker:text-primary", className)}>
+      {items.map((item, i) => {
+        const level = typeof item === "string" ? 0 : Math.max(0, item.level ?? 0);
+        const marker = level === 0 ? "list-disc" : level === 1 ? "list-[circle]" : "list-[square]";
+        return (
+          <li
+            key={i}
+            className={cn(marker, "pl-1.5 leading-6")}
+            style={level > 0 ? { marginLeft: `${level * 1.25}rem` } : undefined}
+          >
+            {renderLead(blockItemText(item), `bl-${i}`)}
+          </li>
+        );
+      })}
     </ul>
   );
 }

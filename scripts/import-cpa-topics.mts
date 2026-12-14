@@ -26,6 +26,7 @@ import { config } from "dotenv";
 import fs from "node:fs";
 import path from "node:path";
 import JSZip from "jszip";
+import { enrichConceptSections } from "../lib/concept-parts.ts";
 
 const APPLY = process.argv.includes("--apply");
 const PART_FILTER = (() => {
@@ -1231,7 +1232,14 @@ async function main() {
 
           const rich: any = {
             objectives: t.objectives.length ? t.objectives : undefined,
-            conceptSections: t.conceptSections.length ? t.conceptSections : undefined,
+            conceptSections: (() => {
+              // Re-shape the imported prose into the typed part cards (definition /
+              // plain language / example / exam insight / tip / trap / rule / bullets)
+              // without touching any wording; simulators ride along on the section.
+              const enriched = enrichConceptSections(t.conceptSections) ?? t.conceptSections;
+              t.conceptSections = enriched;
+              return enriched.length ? enriched : undefined;
+            })(),
             framework: t.framework.blocks.length ? { blocks: t.framework.blocks } : undefined,
             workedExample: t.workedExample,
             commonMistakes: t.commonMistakes.length ? t.commonMistakes : undefined,

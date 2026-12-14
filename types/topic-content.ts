@@ -20,6 +20,8 @@ export type ContentBlockKind = "text" | "notes" | "bulletList" | "steps" | "tabl
 export interface ContentBlockItem {
   id?: string;
   text: string;
+  /** Nesting depth for bullet lists: 0 = top level, 1 = sub-bullet, … */
+  level?: number;
 }
 
 export interface ContentBlock {

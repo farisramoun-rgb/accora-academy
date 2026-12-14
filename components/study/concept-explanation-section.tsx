@@ -1,4 +1,19 @@
-import { BookOpen, FileText, MessageCircle, Lightbulb, FileBarChart, NotebookPen, Scale, Brain } from "lucide-react";
+import {
+  AlertTriangle,
+  BookOpen,
+  Brain,
+  FileBarChart,
+  FileText,
+  Layers,
+  Lightbulb,
+  List,
+  MessageCircle,
+  NotebookPen,
+  PenLine,
+  Scale,
+  Sigma,
+  Sparkles,
+} from "lucide-react";
 import { SectionHeader } from "@/components/study/section-header";
 import { ConceptSimulator } from "@/components/study/concept-simulator";
 import { ContentBlocks, RichText } from "@/components/study/content-blocks";
@@ -14,59 +29,102 @@ interface ConceptExplanationSectionProps {
   number?: number;
 }
 
+/**
+ * One colour per study block, mirroring the CMA concept cards: definition is neutral,
+ * plain language/example are green-family, exam insight is violet, tips/traps/rules are
+ * warm warnings, concept cards are blue and bullet lists are cyan. Every tint has a
+ * dark-mode counterpart so the palette reads the same under the dark themes.
+ */
 const PART_STYLES: Record<string, { label: string; box: string; iconClassName: string; labelClassName: string }> = {
   definition: {
     label: "Definition",
-    box: "rounded-xl border bg-muted/40 p-4",
+    box: "rounded-xl border bg-muted/40 p-4 shadow-sm",
     iconClassName: "text-muted-foreground",
     labelClassName: "text-muted-foreground",
   },
   plainLanguage: {
     label: "In Plain Language",
-    box: "rounded-xl border border-emerald-200 bg-emerald-50 p-4 dark:border-emerald-900 dark:bg-emerald-950/30",
-    iconClassName: "text-emerald-600 dark:text-emerald-400",
-    labelClassName: "text-emerald-700 dark:text-emerald-400",
+    box: "rounded-xl border border-teal-200 bg-teal-50 p-4 shadow-sm dark:border-teal-900 dark:bg-teal-950/30",
+    iconClassName: "text-teal-600 dark:text-teal-400",
+    labelClassName: "text-teal-700 dark:text-teal-400",
   },
   example: {
     label: "Example",
-    box: "rounded-xl border border-emerald-200 bg-emerald-50 p-4 dark:border-emerald-900 dark:bg-emerald-950/30",
+    box: "rounded-xl border border-emerald-200 bg-emerald-50 p-4 shadow-sm dark:border-emerald-900 dark:bg-emerald-950/30",
     iconClassName: "text-emerald-600 dark:text-emerald-400",
     labelClassName: "text-emerald-700 dark:text-emerald-400",
   },
   examInsight: {
     label: "Exam Insight",
-    box: "rounded-xl border border-violet-200 bg-violet-50 p-4 dark:border-violet-900 dark:bg-violet-950/30",
+    box: "rounded-xl border border-violet-200 bg-violet-50 p-4 shadow-sm dark:border-violet-900 dark:bg-violet-950/30",
     iconClassName: "text-violet-600 dark:text-violet-400",
     labelClassName: "text-violet-700 dark:text-violet-400",
   },
-  analogy: {
-    label: "Analogy",
-    box: "rounded-xl border border-blue-200 bg-blue-50 p-4 dark:border-blue-900 dark:bg-blue-950/30",
-    iconClassName: "text-blue-600 dark:text-blue-400",
-    labelClassName: "text-blue-700 dark:text-blue-400",
-  },
-  rule: {
-    label: "Key Rule",
-    box: "rounded-xl border border-amber-200 bg-amber-50 p-4 dark:border-amber-900 dark:bg-amber-950/30",
+  examTip: {
+    label: "Exam Tip",
+    box: "rounded-xl border border-amber-200 bg-amber-50 p-4 shadow-sm dark:border-amber-900 dark:bg-amber-950/30",
     iconClassName: "text-amber-600 dark:text-amber-400",
     labelClassName: "text-amber-700 dark:text-amber-400",
   },
+  examTrap: {
+    label: "Exam Trap",
+    box: "rounded-xl border border-rose-200 bg-rose-50 p-4 shadow-sm dark:border-rose-900 dark:bg-rose-950/30",
+    iconClassName: "text-rose-600 dark:text-rose-400",
+    labelClassName: "text-rose-700 dark:text-rose-400",
+  },
+  analogy: {
+    label: "Analogy",
+    box: "rounded-xl border border-fuchsia-200 bg-fuchsia-50 p-4 shadow-sm dark:border-fuchsia-900 dark:bg-fuchsia-950/30",
+    iconClassName: "text-fuchsia-600 dark:text-fuchsia-400",
+    labelClassName: "text-fuchsia-700 dark:text-fuchsia-400",
+  },
+  rule: {
+    label: "Key Rule",
+    box: "rounded-xl border border-orange-200 bg-orange-50 p-4 shadow-sm dark:border-orange-900 dark:bg-orange-950/30",
+    iconClassName: "text-orange-600 dark:text-orange-400",
+    labelClassName: "text-orange-700 dark:text-orange-400",
+  },
   memoryAid: {
     label: "Memory Aid",
-    box: "rounded-xl border border-sky-200 bg-sky-50 p-4 dark:border-sky-900 dark:bg-sky-950/30",
+    box: "rounded-xl border border-sky-200 bg-sky-50 p-4 shadow-sm dark:border-sky-900 dark:bg-sky-950/30",
     iconClassName: "text-sky-600 dark:text-sky-400",
     labelClassName: "text-sky-700 dark:text-sky-400",
+  },
+  formula: {
+    label: "Formula",
+    box: "rounded-xl border border-indigo-200 bg-indigo-50 p-4 shadow-sm dark:border-indigo-900 dark:bg-indigo-950/30",
+    iconClassName: "text-indigo-600 dark:text-indigo-400",
+    labelClassName: "text-indigo-700 dark:text-indigo-400",
+  },
+  concept: {
+    label: "Concept",
+    box: "rounded-xl border border-blue-200 bg-blue-50 p-4 shadow-sm dark:border-blue-900 dark:bg-blue-950/30",
+    iconClassName: "text-blue-600 dark:text-blue-400",
+    labelClassName: "text-blue-700 dark:text-blue-400",
+  },
+  bullets: {
+    label: "Key Points",
+    box: "rounded-xl border border-cyan-200 bg-cyan-50 p-4 shadow-sm dark:border-cyan-900 dark:bg-cyan-950/30",
+    iconClassName: "text-cyan-600 dark:text-cyan-400",
+    labelClassName: "text-cyan-700 dark:text-cyan-400",
   },
 };
 
 function PartIcon({ kind, className }: { kind: string; className?: string }) {
-  if (kind === "definition") return <FileText className={cn("h-5 w-5 shrink-0", className)} />;
-  if (kind === "plainLanguage") return <MessageCircle className={cn("h-5 w-5 shrink-0", className)} />;
-  if (kind === "examInsight") return <FileBarChart className={cn("h-5 w-5 shrink-0", className)} />;
-  if (kind === "analogy") return <Lightbulb className={cn("h-5 w-5 shrink-0", className)} />;
-  if (kind === "rule") return <Scale className={cn("h-5 w-5 shrink-0", className)} />;
-  if (kind === "memoryAid") return <Brain className={cn("h-5 w-5 shrink-0", className)} />;
-  return <NotebookPen className={cn("h-5 w-5 shrink-0", className)} />;
+  const shared = cn("h-5 w-5 shrink-0", className);
+  if (kind === "definition") return <FileText className={shared} />;
+  if (kind === "plainLanguage") return <MessageCircle className={shared} />;
+  if (kind === "example") return <PenLine className={shared} />;
+  if (kind === "examInsight") return <FileBarChart className={shared} />;
+  if (kind === "examTip") return <Sparkles className={shared} />;
+  if (kind === "examTrap") return <AlertTriangle className={shared} />;
+  if (kind === "analogy") return <Lightbulb className={shared} />;
+  if (kind === "rule") return <Scale className={shared} />;
+  if (kind === "memoryAid") return <Brain className={shared} />;
+  if (kind === "formula") return <Sigma className={shared} />;
+  if (kind === "concept") return <Layers className={shared} />;
+  if (kind === "bullets") return <List className={shared} />;
+  return <NotebookPen className={shared} />;
 }
 
 function PartBody({ part }: { part: ConceptPart }) {
