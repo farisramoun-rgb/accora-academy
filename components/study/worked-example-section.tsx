@@ -1,8 +1,49 @@
 import { Fragment } from "react";
-import { Calculator, TriangleAlert } from "lucide-react";
+import { Calculator, FileBarChart } from "lucide-react";
 import { SectionHeader } from "@/components/study/section-header";
-import { ContentBlocks, RichText } from "@/components/study/content-blocks";
-import type { WorkedExample } from "@/types/topic-content";
+import { BlockView, RichText } from "@/components/study/content-blocks";
+import { containsExamInsight, splitExamInsightSegments } from "@/lib/exam-insight";
+import { contentBlockHasContent, type ContentBlock, type WorkedExample } from "@/types/topic-content";
+
+/** Violet exam-insight callout, matching the concept-section exam insight cards. */
+function ExamInsightCard({ text }: { text: string }) {
+  return (
+    <div className="flex gap-2 rounded-lg border border-violet-200 bg-violet-50 p-3 dark:border-violet-900 dark:bg-violet-950/30">
+      <FileBarChart className="h-4 w-4 shrink-0 text-violet-600 dark:text-violet-400" />
+      <div className="min-w-0">
+        <p className="text-xs font-semibold uppercase tracking-wide text-violet-700 dark:text-violet-400">Exam Insight</p>
+        <div className="mt-0.5 text-sm"><RichText text={text} /></div>
+      </div>
+    </div>
+  );
+}
+
+/** Renders a step's blocks, lifting "Exam insight:" passages buried in text blocks
+ *  into their own cards in place. Empty blocks render nothing. */
+function StepBlocks({ blocks }: { blocks: ContentBlock[] }) {
+  return (
+    <div className="mt-2 space-y-5">
+      {blocks.map((block) => {
+        if (!contentBlockHasContent(block) && !block.title) return null;
+        if ((block.kind === "text" || block.kind === "notes") && block.text && containsExamInsight(block.text)) {
+          return (
+            <div key={block.id} className="space-y-3">
+              {block.title ? <h4 className="mb-2 text-sm font-semibold text-foreground">{block.title}</h4> : null}
+              {splitExamInsightSegments(block.text).map((segment, i) =>
+                segment.kind === "examInsight" ? (
+                  <ExamInsightCard key={i} text={segment.text} />
+                ) : (
+                  <RichText key={i} text={segment.text} />
+                ),
+              )}
+            </div>
+          );
+        }
+        return <BlockView key={block.id} block={block} />;
+      })}
+    </div>
+  );
+}
 
 function GivenList({ given }: { given: string[] }) {
   const rows: Array<{ heading?: string; label: string; value?: string }> = [];
@@ -43,6 +84,13 @@ function GivenList({ given }: { given: string[] }) {
 }
 
 export function WorkedExampleSection({ example, number }: { example: WorkedExample; number?: number }) {
+  const conclusionSegments = example.conclusion ? splitExamInsightSegments(example.conclusion) : [];
+  const conclusionText = conclusionSegments
+    .filter((segment) => segment.kind === "text")
+    .map((segment) => segment.text)
+    .join("\n\n");
+  const conclusionInsights = conclusionSegments.filter((segment) => segment.kind === "examInsight");
+
   return (
     <div>
       <SectionHeader
@@ -68,7 +116,7 @@ export function WorkedExampleSection({ example, number }: { example: WorkedExamp
                   {(step.blocks?.length ?? 0) > 0 ? (
                     <>
                       <p className="text-sm font-semibold text-foreground">{step.text}</p>
-                      <ContentBlocks blocks={step.blocks!} className="mt-2" />
+                      <StepBlocks blocks={step.blocks!} />
                     </>
                   ) : step.text.length > 95 ? (
                     <RichText text={step.text} />
@@ -84,24 +132,20 @@ export function WorkedExampleSection({ example, number }: { example: WorkedExamp
           </ol>
         )}
 
-        {example.conclusion && (
+        {conclusionText && (
           <div className="rounded-lg border border-emerald-200 bg-emerald-50 p-3 dark:border-emerald-900 dark:bg-emerald-950/30">
             <p className="mb-1 text-xs font-semibold uppercase tracking-wide text-emerald-700 dark:text-emerald-400">
               Conclusion
             </p>
-            <RichText text={example.conclusion} />
+            <RichText text={conclusionText} />
           </div>
         )}
 
-        {example.examInsight && (
-          <div className="flex gap-2 rounded-lg border border-destructive/30 bg-destructive/5 p-3 text-sm">
-            <TriangleAlert className="h-4 w-4 shrink-0 text-destructive" />
-            <div className="min-w-0">
-              <p className="text-xs font-semibold uppercase tracking-wide text-destructive">Exam Insight</p>
-              <div className="mt-0.5"><RichText text={example.examInsight} /></div>
-            </div>
-          </div>
-        )}
+        {conclusionInsights.map((segment, i) => (
+          <ExamInsightCard key={i} text={segment.text} />
+        ))}
+
+        {example.examInsight && <ExamInsightCard text={example.examInsight} />}
       </div>
     </div>
   );

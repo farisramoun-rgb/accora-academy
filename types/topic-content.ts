@@ -41,6 +41,26 @@ export function blockItemText(item: TextItem): string {
   return typeof item === "string" ? item : item.text;
 }
 
+/** True when a block carries any visible content (text, list items, steps, or table cells). */
+export function contentBlockHasContent(block: ContentBlock): boolean {
+  if (block.text?.trim()) return true;
+  if ((block.items ?? []).some((item) => blockItemText(item).trim())) return true;
+  if ((block.steps ?? []).some((step) => blockItemText(step as TextItem).trim())) return true;
+  if ((block.rows ?? []).some((row) => row.some((cell) => String(cell ?? "").trim()))) return true;
+  return false;
+}
+
+/** True when a Logic / Framework section has anything to show. Empty framework objects
+ *  (imported topics whose framework block(s) hold no text) must not render an empty
+ *  bordered box on the study page. */
+export function frameworkHasContent(framework: Framework | undefined | null): boolean {
+  if (!framework) return false;
+  if (framework.mnemonic?.trim()) return true;
+  if (framework.notes?.trim()) return true;
+  if ((framework.steps ?? []).some((step) => step.text?.trim())) return true;
+  return (framework.blocks ?? []).some(contentBlockHasContent);
+}
+
 /** The "Logic / Framework" section — visual/structural study tools (mnemonics, step-by-step
  *  processes, decision trees, summary tables) rather than narrative explanation. `notes` is
  *  markdown (via the same MarkdownEditor/remark-gfm pipeline used elsewhere), which already

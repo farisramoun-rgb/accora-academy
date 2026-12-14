@@ -2,11 +2,13 @@ import { Sparkles } from "lucide-react";
 import { SectionHeader } from "@/components/study/section-header";
 import { ContentBlocks, RichText } from "@/components/study/content-blocks";
 import type { Framework } from "@/types/topic-content";
+import { contentBlockHasContent, frameworkHasContent } from "@/types/topic-content";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 
 export function FrameworkSection({ framework, number }: { framework: Framework; number?: number }) {
-  const blocks = framework.blocks ?? [];
+  if (!frameworkHasContent(framework)) return null;
+  const blocks = (framework.blocks ?? []).filter((block) => contentBlockHasContent(block) || block.title?.trim());
   return (
     <div>
       <SectionHeader

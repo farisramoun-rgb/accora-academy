@@ -28,7 +28,7 @@ import { TopicAiPanel } from "@/components/ai/topic-ai-panel";
 import { ThemeToggle } from "@/components/shared/theme-toggle";
 import { ResourceList } from "@/components/study/resource-list";
 import { ListenButton } from "@/components/study/listen-button";
-import { type TopicRichContent, type AttachmentRecord } from "@/types/topic-content";
+import { frameworkHasContent, type TopicRichContent, type AttachmentRecord } from "@/types/topic-content";
 import { getUserAccount } from "@/actions/account";
 import { usePreferences } from "@/hooks/use-preferences";
 import { cn } from "@/lib/utils";
@@ -299,7 +299,7 @@ export default function TopicPage() {
         s.definitionAr || s.plainLanguageAr || s.analogyAr || s.bodyAr || s.examInsightAr ||
         (s.parts?.some((p) => p.text?.trim() || (p.blocks?.length ?? 0) > 0))
     ) || topic.lessons.length > 0;
-  const hasFramework = !!rich?.framework;
+  const hasFramework = frameworkHasContent(rich?.framework);
   const hasWorkedExample = !!rich?.workedExample;
   const hasCommonMistakes = !!rich?.commonMistakes && rich.commonMistakes.length > 0;
   const hasExamStrategy = !!rich?.examStrategy;

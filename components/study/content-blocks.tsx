@@ -235,7 +235,7 @@ function BlockTable({ block }: { block: ContentBlock }) {
   );
 }
 
-function BlockView({ block }: { block: ContentBlock }) {
+export function BlockView({ block }: { block: ContentBlock }) {
   const title = block.title ? <h4 className="mb-2 text-sm font-semibold text-foreground">{block.title}</h4> : null;
 
   switch (block.kind) {
