@@ -38,6 +38,7 @@ interface TopicResponse {
   title: string;
   content: string | null;
   richContent: TopicRichContent | null;
+  richContentAr: TopicRichContent | null;
   titleAr: string | null;
   contentAr: string | null;
   attachments: AttachmentRecord[];
@@ -277,8 +278,13 @@ export default function TopicPage() {
 
   const canUseArabic = availableLanguages.includes("ar");
   const isArabic = language === "ar" && canUseArabic;
-  const conceptSections = topic.richContent?.conceptSections ?? [];
+  // When Arabic is selected and a full Arabic mirror exists, render from it (every
+  // section — worked example, framework, mistakes, strategy — in Arabic); otherwise
+  // render the English rich content with legacy per-field Arabic overrides below.
+  const rich = isArabic && topic.richContentAr ? topic.richContentAr : topic.richContent;
+  const conceptSections = rich?.conceptSections ?? [];
   const hasArabicContent = !!(
+    topic.richContentAr ||
     topic.titleAr ||
     topic.contentAr ||
     conceptSections.some((s) => s.titleAr || s.definitionAr || s.plainLanguageAr || s.analogyAr || s.bodyAr || s.examInsightAr)
@@ -286,7 +292,6 @@ export default function TopicPage() {
 
   const displayTitle = isArabic && topic.titleAr ? topic.titleAr : topic.title;
   const displayContent = isArabic && topic.contentAr ? topic.contentAr : topic.content;
-  const rich = topic.richContent;
   const objectives = rich?.objectives ?? [];
 
   const status = topic.progress?.status ?? "NOT_STARTED";

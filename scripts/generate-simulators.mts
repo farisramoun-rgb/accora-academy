@@ -409,7 +409,7 @@ async function main() {
 
     const onlyRateLimited =
       failures.length > 0 &&
-      failures.every((f) => /429|rate.?limit|free-models|quota|credits|fetch failed|network|econnreset|etimedout|socket hang up/i.test(f.error));
+      failures.every((f) => /429|5\d\d|rate.?limit|free-models|quota|credits|fetch failed|network|econnreset|etimedout|timed\s?out|timeout|aborted|socket hang up/i.test(f.error));
     if (!LOOP || !onlyRateLimited || round >= 40) {
       if (failures.length > 0 && !onlyRateLimited) console.log("Non-retryable failures remain — see scripts/simulators-report.json.");
       break;

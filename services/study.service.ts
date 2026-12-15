@@ -258,7 +258,11 @@ export async function getTopicBySlugs(chapterSlug: string, topicSlug: string) {
   });
   if (!topic) return null;
 
-  return { ...topic, richContent: normalizeRichContent(topic.richContent) };
+  return {
+    ...topic,
+    richContent: normalizeRichContent(topic.richContent),
+    richContentAr: topic.richContentAr ? normalizeRichContent(topic.richContentAr) : null,
+  };
 }
 
 export async function getUserProgress(userId: string) {
