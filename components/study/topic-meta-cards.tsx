@@ -1,10 +1,11 @@
-import { Star, Clock, HelpCircle, TrendingUp, Calendar } from "lucide-react";
+import { Star, Clock, HelpCircle, TrendingUp, Calendar, Gauge } from "lucide-react";
 import { cn } from "@/lib/utils";
 import type { WeightLevel } from "@/types/topic-content";
 
 interface TopicMetaCardsProps {
   examWeight?: WeightLevel;
   learningTimeMinutes?: number;
+  difficulty?: string;
   questionsRange?: string;
   tbsChance?: WeightLevel;
   lastUpdated: string;
@@ -46,6 +47,7 @@ function WeightStars({ level }: { level: WeightLevel }) {
 export function TopicMetaCards({
   examWeight,
   learningTimeMinutes,
+  difficulty,
   questionsRange,
   tbsChance,
   lastUpdated,
@@ -60,6 +62,11 @@ export function TopicMetaCards({
       icon: Clock,
       label: "Learning Time",
       value: <span className="font-medium">{learningTimeMinutes} min</span>,
+    },
+    difficulty && {
+      icon: Gauge,
+      label: "Difficulty",
+      value: <span className="font-medium">{difficulty}</span>,
     },
     questionsRange && {
       icon: HelpCircle,
@@ -79,7 +86,12 @@ export function TopicMetaCards({
   ].filter(Boolean) as { icon: typeof Star; label: string; value: React.ReactNode }[];
 
   return (
-    <div className="grid max-w-4xl grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+    <div
+      className={cn(
+        "grid max-w-4xl grid-cols-2 gap-3 sm:grid-cols-3",
+        cards.length >= 6 ? "lg:grid-cols-6" : "lg:grid-cols-5",
+      )}
+    >
       {cards.map((card) => (
         <div key={card.label} className="flex items-center gap-2 rounded-lg border bg-card p-3">
           <card.icon className="h-4 w-4 shrink-0 text-muted-foreground" />

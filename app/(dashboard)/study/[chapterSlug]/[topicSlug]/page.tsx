@@ -323,7 +323,13 @@ export default function TopicPage() {
 
   // The stored intro text starts with a bare "Concept Explanation" heading line; the page
   // already has its own title hierarchy, so drop that duplicated line before rendering.
-  const introContent = displayContent?.replace(/^\s*Concept Explanation\s*(?:\n+|$)/, "").trim() || null;
+  // CPA intro lines also embed "Duration: … Difficulty: …" — those now render as meta
+  // cards above, so strip them from the displayed intro to avoid duplication.
+  const introContent =
+    (displayContent?.replace(/^\s*Concept Explanation\s*(?:\n+|$)/, "").trim() || null)?.replace(
+      /\s*Duration:\s*\d+\s*minutes/gi,
+      "",
+    ).replace(/\s*Difficulty:\s*\[[^\]]*\]/gi, "").replace(/\s*Difficulty:\s*(Easy|Medium|Hard)\b/gi, "").replace(/\s{2,}/g, " ").replace(/\s+([.,])/g, "$1").trim() || null;
 
   const speakableText = [
     displayTitle,
@@ -422,6 +428,7 @@ export default function TopicPage() {
           <TopicMetaCards
             examWeight={rich.examWeight}
             learningTimeMinutes={rich.learningTimeMinutes}
+            difficulty={rich.difficulty}
             questionsRange={rich.questionsRange}
             tbsChance={rich.tbsChance}
             lastUpdated={new Date(topic.updatedAt).toLocaleDateString(undefined, {

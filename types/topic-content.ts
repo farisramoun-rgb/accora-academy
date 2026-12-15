@@ -225,6 +225,7 @@ export interface TopicRichContent {
   objectives?: LearningObjective[];
   examWeight?: WeightLevel;
   learningTimeMinutes?: number;
+  difficulty?: string;
   questionsRange?: string;
   tbsChance?: WeightLevel;
   conceptSections?: ConceptSection[];
