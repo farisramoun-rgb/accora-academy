@@ -18,7 +18,10 @@ import {
 } from "../lib/generated-questions.ts";
 import { TBS_BATCH_A } from "./generated/cpa-tbs-batch1.mts";
 import { TBS_BATCH_B } from "./generated/cpa-tbs-batch2.mts";
+import { TBS_BATCH_C } from "./generated/cpa-tbs-batch3.mts";
+import { TBS_BATCH_D } from "./generated/cpa-tbs-batch4.mts";
 import { MCQ_BATCH_1 } from "./generated/cpa-mcq-batch1.mts";
+import { MCQ_BATCH_2 } from "./generated/cpa-mcq-batch2.mts";
 
 config({ path: ".env.production", override: true });
 
@@ -146,8 +149,8 @@ async function insertMcq(item: Any): Promise<void> {
   console.log(`${APPLY ? "+" : "[dry]"} MCQ ${item.section} :: ${item.topicTitle} :: ${parsed.value.stem.slice(0, 70)}…`);
 }
 
-for (const item of [...TBS_BATCH_A, ...TBS_BATCH_B]) await insertTbs(item);
-for (const item of MCQ_BATCH_1) await insertMcq(item);
+for (const item of [...TBS_BATCH_A, ...TBS_BATCH_B, ...TBS_BATCH_C, ...TBS_BATCH_D]) await insertTbs(item);
+for (const item of [...MCQ_BATCH_1, ...MCQ_BATCH_2]) await insertMcq(item);
 
 console.log(`\n${APPLY ? "inserted" : "[dry-run] would insert"}: TBS=${tbsInserted} MCQ=${mcqInserted} skipped=${skipped} problems=${problems.length}`);
 for (const p of problems) console.log("  PROBLEM:", p);
