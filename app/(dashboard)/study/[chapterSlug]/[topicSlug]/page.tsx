@@ -323,10 +323,15 @@ export default function TopicPage() {
 
   // The stored intro text starts with a bare "Concept Explanation" heading line; the page
   // already has its own title hierarchy, so drop that duplicated line before rendering.
-  // CPA intro lines also embed "Duration: … Difficulty: …" — those now render as meta
-  // cards above, so strip them from the displayed intro to avoid duplication.
+  // CPA intro lines also embed "Blueprint Area: … Estimated Weighting: … Duration: …
+  // Difficulty: … Status: …" — the meta segments now render as cards above and the
+  // blueprint/weighting/status line is dropped entirely, so strip them all from the
+  // displayed intro to avoid duplication.
   const introContent =
     (displayContent?.replace(/^\s*Concept Explanation\s*(?:\n+|$)/, "").trim() || null)?.replace(
+      /\s*Blueprint Area:[\s\S]*?2026 AICPA\/CIMA Aligned/gi,
+      " ",
+    ).replace(/Blueprint Area:[^\n]*/gi, "").replace(
       /\s*Duration:\s*\d+\s*minutes/gi,
       "",
     ).replace(/\s*Difficulty:\s*\[[^\]]*\]/gi, "").replace(/\s*Difficulty:\s*(Easy|Medium|Hard)\b/gi, "").replace(/\s{2,}/g, " ").replace(/\s+([.,])/g, "$1").trim() || null;
