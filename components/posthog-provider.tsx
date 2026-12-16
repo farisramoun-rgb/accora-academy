@@ -9,6 +9,20 @@ import posthog from "posthog-js";
  *  their values to analytics. */
 const SENSITIVE_PARAMS = ["token", "code", "access_token", "refresh_token", "api_key", "key", "password"];
 
+// Initialize at module load (client only) rather than in an effect: child effects
+// run before parent effects in React, so an effect-based init races the initial
+// $pageview capture and the first pageview is lost.
+if (typeof window !== "undefined") {
+  const key = process.env.NEXT_PUBLIC_POSTHOG_KEY;
+  if (key && !posthog.__loaded) {
+    posthog.init(key, {
+      api_host: process.env.NEXT_PUBLIC_POSTHOG_HOST || "https://us.i.posthog.com",
+      capture_pageview: false, // manual capture in PageviewCapture (sanitized URLs)
+      person_profiles: "identified_only",
+    });
+  }
+}
+
 export function sanitizeUrl(url: string): string {
   try {
     const parsed = new URL(url);
@@ -45,16 +59,6 @@ function PageviewCapture() {
 export function PostHogProvider({ children }: { children: React.ReactNode }) {
   const { data: session } = useSession();
   const identifiedIdRef = useRef<string | null>(null);
-
-  useEffect(() => {
-    const key = process.env.NEXT_PUBLIC_POSTHOG_KEY;
-    if (!key || posthog.__loaded) return;
-    posthog.init(key, {
-      api_host: process.env.NEXT_PUBLIC_POSTHOG_HOST || "https://us.i.posthog.com",
-      capture_pageview: false, // manual capture in PageviewCapture (sanitized URLs)
-      person_profiles: "identified_only",
-    });
-  }, []);
 
   useEffect(() => {
     if (!posthog.__loaded) return;
