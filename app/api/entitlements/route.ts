@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { auth } from "@/lib/auth";
 import { routeErrorResponse } from "@/lib/api-error";
 import { prisma } from "@/lib/prisma";
+import { visibleCertificationWhere } from "@/lib/certifications";
 import { getUserEntitlement, setEntitlements } from "@/services/entitlement.service";
 import { invalidateServerCache, withServerCache } from "@/lib/server-cache";
 
@@ -24,6 +25,7 @@ export async function GET() {
       const [certifications, grantDetails] = await Promise.all([
         withServerCache("certifications:options", 60_000, () =>
           prisma.certification.findMany({
+            where: visibleCertificationWhere,
             select: {
               id: true,
               name: true,

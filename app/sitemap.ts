@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { prisma } from "@/lib/prisma";
+import { visibleCertificationWhere } from "@/lib/certifications";
 import { listPublishedPosts } from "@/services/blog.service";
 
 const SITE_URL = process.env.NEXTAUTH_URL || "https://accoraacademy.com";
@@ -8,7 +9,7 @@ const STATIC_ROUTES = ["", "/features", "/pricing", "/certifications", "/about",
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [certifications, posts] = await Promise.all([
-    prisma.certification.findMany({ select: { slug: true, updatedAt: true } }),
+    prisma.certification.findMany({ where: visibleCertificationWhere, select: { slug: true, updatedAt: true } }),
     listPublishedPosts(),
   ]);
 

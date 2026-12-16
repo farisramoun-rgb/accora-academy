@@ -19,6 +19,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { prisma } from "@/lib/prisma";
+import { isHiddenCertificationSlug, visibleCertificationWhere } from "@/lib/certifications";
 import { PLANS } from "@/lib/plan-config";
 import { certAccessLabel } from "@/lib/plan-labels";
 import { CertificationStartCta } from "@/components/landing/certification-start-cta";
@@ -38,6 +39,7 @@ const ICON_MAP: Record<string, LucideIcon> = {
 };
 
 async function getCertification(slug: string) {
+  if (isHiddenCertificationSlug(slug)) return null;
   return prisma.certification.findUnique({
     where: { slug },
     select: {
@@ -82,7 +84,7 @@ async function getCertification(slug: string) {
 /** Sibling certifications for cross-navigation (name/slug/icon/color only — light query). */
 async function getOtherCertifications(excludeId: string) {
   return prisma.certification.findMany({
-    where: { id: { not: excludeId } },
+    where: { id: { not: excludeId }, ...visibleCertificationWhere },
     orderBy: { name: "asc" },
     select: { name: true, slug: true, icon: true, color: true, description: true },
   });

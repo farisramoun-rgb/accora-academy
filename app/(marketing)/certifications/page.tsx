@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { prisma } from "@/lib/prisma";
+import { visibleCertificationWhere } from "@/lib/certifications";
 import { CertificationsExplorer, type CertData } from "@/components/landing/certifications-explorer";
 
 const TITLE = "Certifications | Accora Academy";
@@ -14,6 +15,7 @@ export const metadata: Metadata = {
 
 export default async function CertificationsPage() {
   const certs = await prisma.certification.findMany({
+    where: visibleCertificationWhere,
     orderBy: { name: "asc" },
     select: {
       id: true,

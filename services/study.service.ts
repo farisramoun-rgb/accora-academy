@@ -1,5 +1,6 @@
 ﻿import { prisma } from "@/lib/prisma";
 import { logger } from "@/lib/logger";
+import { isHiddenCertificationSlug, visibleCertificationWhere } from "@/lib/certifications";
 import { invalidateServerCache, withServerCache } from "@/lib/server-cache";
 import { checkAndAwardAchievements } from "@/services/progress.service";
 import { normalizeRichContent } from "@/lib/rich-content-adapter";
@@ -73,7 +74,10 @@ export async function getCertifications(): Promise<Certification[]> {
   // memory: the previous deep include (books→chapters→topics→lessons for every certification)
   // ran as 100+ sequential Neon queries and failed cold requests past the subrequest budget.
   return withServerCache("certifications:all", 60_000, async () => {
-    const certifications = await prisma.certification.findMany({ orderBy: { name: "asc" } });
+    const certifications = await prisma.certification.findMany({
+      where: visibleCertificationWhere,
+      orderBy: { name: "asc" },
+    });
     const certIds = certifications.map((c) => c.id);
 
     const [books, chapters] = await Promise.all([
@@ -145,6 +149,7 @@ export async function getCertifications(): Promise<Certification[]> {
 }
 
 export async function getCertificationBySlug(slug: string) {
+  if (isHiddenCertificationSlug(slug)) return null;
   return withServerCache(`certification-slug:${slug}`, 60_000, async () => {
     const certification = await prisma.certification.findUnique({ where: { slug } });
     if (!certification) return null;

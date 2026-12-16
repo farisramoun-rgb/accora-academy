@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
+import { visibleCertificationWhere } from "@/lib/certifications";
 import { routeErrorResponse } from "@/lib/api-error";
 import { getUserEntitlement } from "@/services/entitlement.service";
 import { cacheApiGet, cacheApiPut, getServerCache, setServerCache } from "@/lib/server-cache";
@@ -190,6 +191,7 @@ async function handleOverview(request: NextRequest) {
 
   const [allCertifications, profile, entitlement] = await Promise.all([
     prisma.certification.findMany({
+      where: visibleCertificationWhere,
       select: { id: true, name: true, slug: true, icon: true },
       orderBy: { name: "asc" },
     }),

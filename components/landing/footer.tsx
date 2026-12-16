@@ -3,6 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Logo } from "@/components/shared/logo";
 import { ArrowRight } from "lucide-react";
 import { prisma } from "@/lib/prisma";
+import { visibleCertificationWhere } from "@/lib/certifications";
 
 const PRODUCT_LINKS = [
   { title: "Features", href: "/features" },
@@ -26,7 +27,7 @@ const LEGAL_LINKS = [
  * `components/landing/certifications.tsx` so the footer never advertises a cert that isn't
  * actually offered. */
 async function getCertNames() {
-  const certs = await prisma.certification.findMany({ orderBy: { name: "asc" }, select: { name: true } });
+  const certs = await prisma.certification.findMany({ where: visibleCertificationWhere, orderBy: { name: "asc" }, select: { name: true } });
   return certs.map((c) => c.name);
 }
 

@@ -1,4 +1,5 @@
 import { prisma } from "@/lib/prisma";
+import { visibleCertificationWhere } from "@/lib/certifications";
 
 /**
  * Capability signals for the hero band — counts verifiable from real content, never
@@ -7,7 +8,7 @@ import { prisma } from "@/lib/prisma";
  */
 export async function getCapabilitySignals() {
   const [certifications, topics, questions] = await Promise.all([
-    prisma.certification.count(),
+    prisma.certification.count({ where: visibleCertificationWhere }),
     prisma.topic.count({ where: { isPublished: true } }),
     prisma.question.count(),
   ]);

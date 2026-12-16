@@ -7,7 +7,7 @@ import { RevealOnScroll } from "@/components/landing/reveal-on-scroll";
 import { HeroNodeGraphic } from "@/components/landing/hero-node-graphic";
 import { ProgressRing } from "@/components/study/progress-ring";
 
-const CERTS = ["CPA", "CMA", "ACCA"];
+const CERTS = ["CPA", "CMA"];
 
 const FEATURES = [
   { icon: Bot, label: "AI tutor that knows your weak areas" },

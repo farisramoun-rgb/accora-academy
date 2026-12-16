@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
+import { visibleCertificationWhere } from "@/lib/certifications";
 
 export async function GET(request: NextRequest) {
   const session = await auth();
@@ -26,7 +27,7 @@ export async function GET(request: NextRequest) {
       take: 5,
     }),
     prisma.certification.findMany({
-      where: { name: { contains: q, mode: "insensitive" } },
+      where: { name: { contains: q, mode: "insensitive" }, ...visibleCertificationWhere },
       select: { id: true, name: true, slug: true },
       take: 3,
     }),
