@@ -10,7 +10,7 @@ export const EMAIL_SENDER = {
 };
 
 export async function sendWelcomeEmail(email: string, name: string) {
-  await resend.emails.send({
+  const { error } = await resend.emails.send({
     from: `${EMAIL_SENDER.name} <${EMAIL_SENDER.email}>`,
     to: email,
     subject: "Welcome to Accora Academy!",
@@ -30,6 +30,12 @@ export async function sendWelcomeEmail(email: string, name: string) {
       </div>
     `,
   });
+  // Resend reports failures in the result instead of throwing — surface them so the
+  // callers' catch/log paths (and server logs) actually see a failed welcome email.
+  if (error) {
+    console.error("[email] welcome send failed:", error);
+    throw new Error(`Welcome email send failed: ${error.message ?? JSON.stringify(error)}`);
+  }
 }
 
 export async function sendPasswordResetEmail(email: string, resetToken: string) {

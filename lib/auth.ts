@@ -7,6 +7,8 @@ import Credentials from "next-auth/providers/credentials";
 import Google from "next-auth/providers/google";
 import { PrismaAdapter } from "@auth/prisma-adapter";
 import { prisma } from "./prisma";
+import { sendWelcomeEmail } from "./resend";
+import { logger } from "./logger";
 import { updateStreak, verifyCredentials } from "@/services/auth.service";
 import { verifyTwoFactorCode } from "@/services/two-factor.service";
 import { recordLoginEvent, isLoginEventRevoked } from "@/services/login-event.service";
@@ -17,6 +19,20 @@ export const authOptions: AuthOptions = {
   pages: {
     signIn: "/login",
     error: "/login",
+  },
+  events: {
+    // OAuth (Google) new users are created by the adapter, bypassing the credentials
+    // register flow in services/auth.service createUser (which already sends the
+    // welcome email) — send it here exactly once for first-time sign-ins.
+    async signIn({ user, isNewUser }) {
+      if (isNewUser && user.email) {
+        try {
+          await sendWelcomeEmail(user.email, user.name ?? "there");
+        } catch (error) {
+          logger.warn("Failed to send welcome email (OAuth sign-up)", { error: String(error) });
+        }
+      }
+    },
   },
   providers: [
     Google({
