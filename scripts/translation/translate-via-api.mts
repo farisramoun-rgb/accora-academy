@@ -30,7 +30,7 @@ const BASE = option("base") ?? "http://127.0.0.1:4097";
 const MODEL = option("model") ?? "muse-ember-1.1-free";
 // The "max" variant only applies to the Savant model; Muse Ember takes no variant.
 const VARIANT = option("variant") ?? (MODEL.includes("savant") ? "max" : undefined);
-const WORKERS = Math.max(1, Number(option("workers") ?? 8));
+const WORKERS = Math.max(1, Number(option("workers") ?? 12));
 const LIMIT = Number(option("limit") ?? Infinity);
 
 const GLOSSARY_PATH = path.join(WORKSPACE, "glossary.json");
