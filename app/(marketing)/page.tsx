@@ -7,9 +7,9 @@ import { TestimonialsSection } from "@/components/landing/testimonials-section";
 import { FAQ } from "@/components/landing/faq";
 import { FinalCta } from "@/components/landing/final-cta";
 
-const TITLE = "Accora Academy | AI-Powered CPA, CMA & ACCA Exam Prep";
+const TITLE = "Accora Academy | AI-Powered CPA & CMA Exam Prep";
 const DESCRIPTION =
-  "Master CPA, CMA, ACCA and more with AI-guided study plans, instant explanations, and adaptive practice exams.";
+  "Master CPA, CMA and more with AI-guided study plans, instant explanations, and adaptive practice exams.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -27,6 +27,10 @@ export const metadata: Metadata = {
     images: ["/logo.png"],
   },
 };
+
+// Force-dynamic: the persistent ISR cache would otherwise keep serving pages rendered
+// before a certification was hidden (see lib/certifications.ts).
+export const dynamic = "force-dynamic";
 
 // Navbar and Footer are provided by app/(marketing)/layout.tsx.
 export default function MarketingPage() {

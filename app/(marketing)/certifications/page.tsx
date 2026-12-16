@@ -13,6 +13,10 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION, images: ["/logo.png"] },
 };
 
+// Force-dynamic: the persistent ISR cache would otherwise keep serving pages rendered
+// before a certification was hidden (see lib/certifications.ts).
+export const dynamic = "force-dynamic";
+
 export default async function CertificationsPage() {
   const certs = await prisma.certification.findMany({
     where: visibleCertificationWhere,

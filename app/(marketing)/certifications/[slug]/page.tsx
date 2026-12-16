@@ -27,6 +27,10 @@ import { Check, Lock } from "lucide-react";
 
 const SITE_URL = process.env.NEXTAUTH_URL || "https://accoraacademy.com";
 
+// Force-dynamic: the persistent ISR cache would otherwise keep serving pages rendered
+// before a certification was hidden (see lib/certifications.ts).
+export const dynamic = "force-dynamic";
+
 const ICON_MAP: Record<string, LucideIcon> = {
   Award,
   TrendingUp,
