@@ -1,6 +1,7 @@
 import { PLANS } from "@/lib/stripe";
 import { prisma } from "@/lib/prisma";
 import { logger } from "@/lib/logger";
+import { captureServerEvent } from "@/lib/posthog-server";
 import { invalidateServerCache } from "@/lib/server-cache";
 import type { PlanType } from "@/lib/stripe";
 import { validateDiscountCode, incrementDiscountRedemption } from "@/services/monetization.service";
@@ -245,6 +246,14 @@ async function syncPolarSubscription(data: PolarSubscriptionData) {
     await prisma.subscription.create({ data: { userId, ...fields } });
   }
 
+  if ((status === "ACTIVE" || status === "TRIALING") && (!existing || existing.plan !== newPlan)) {
+    await captureServerEvent(userId, "subscription started", {
+      plan: newPlan,
+      price_id: priceId,
+      plan_changed: !!existing,
+    });
+  }
+
   invalidateServerCache(`dashboard:${userId}`);
   invalidateServerCache(`progress:${userId}`);
   invalidateServerCache(`exams-summary:${userId}`);
@@ -294,6 +303,14 @@ async function recordPolarOrder(data: PolarOrderData) {
       description: `Polar payment for ${subscription?.plan ?? metadataString(data, "plan") ?? ""} plan`,
     },
   });
+
+  if (paid) {
+    await captureServerEvent(userId, "subscription payment succeeded", {
+      plan: subscription?.plan ?? metadataString(data, "plan") ?? null,
+      amount_cents: typeof data.total_amount === "number" ? data.total_amount : null,
+      currency: (data.currency ?? "usd").toLowerCase(),
+    });
+  }
 
   if (paid && metadataString(data, "discountCode")) {
     await incrementDiscountRedemption(metadataString(data, "discountCode")!).catch(() => undefined);

@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { auth } from "@/lib/auth";
 import { startTemplate } from "@/services/exam-template.service";
+import { captureServerEvent } from "@/lib/posthog-server";
 
 export async function POST(
   request: NextRequest,
@@ -14,6 +15,11 @@ export async function POST(
   const { id } = await params;
   try {
     const exam = await startTemplate(id, session.user.id);
+    await captureServerEvent(session.user.id, "mock exam started", {
+      exam_id: exam.id,
+      template_id: id,
+      exam_title: exam.title,
+    });
     return NextResponse.json({
       data: {
         ...exam,

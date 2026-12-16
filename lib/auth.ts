@@ -8,6 +8,7 @@ import Google from "next-auth/providers/google";
 import { PrismaAdapter } from "@auth/prisma-adapter";
 import { prisma } from "./prisma";
 import { sendWelcomeEmail } from "./resend";
+import { captureServerEvent } from "./posthog-server";
 import { logger } from "./logger";
 import { updateStreak, verifyCredentials } from "@/services/auth.service";
 import { verifyTwoFactorCode } from "@/services/two-factor.service";
@@ -24,13 +25,22 @@ export const authOptions: AuthOptions = {
     // OAuth (Google) new users are created by the adapter, bypassing the credentials
     // register flow in services/auth.service createUser (which already sends the
     // welcome email) — send it here exactly once for first-time sign-ins.
-    async signIn({ user, isNewUser }) {
+    async signIn({ user, account, isNewUser }) {
       if (isNewUser && user.email) {
         try {
           await sendWelcomeEmail(user.email, user.name ?? "there");
         } catch (error) {
           logger.warn("Failed to send welcome email (OAuth sign-up)", { error: String(error) });
         }
+        // Server-side sign-up event on the same distinct ID the browser identify()
+        // uses (the DB user id — looked up by email, as first-time OAuth users may
+        // not carry the DB id in this callback yet).
+        const dbUser = await prisma.user
+          .findUnique({ where: { email: user.email }, select: { id: true } })
+          .catch(() => null);
+        await captureServerEvent(dbUser?.id, "user signed up", {
+          login_type: account?.provider ?? "oauth",
+        });
       }
     },
   },

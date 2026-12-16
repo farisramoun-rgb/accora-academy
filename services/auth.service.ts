@@ -1,6 +1,7 @@
 import { prisma } from "@/lib/prisma";
 import { hash, compare } from "bcryptjs";
 import { sendWelcomeEmail } from "@/lib/resend";
+import { captureServerEvent } from "@/lib/posthog-server";
 import { logger } from "@/lib/logger";
 
 export async function createUser(data: {
@@ -44,6 +45,8 @@ export async function createUser(data: {
   } catch (error) {
     logger.warn("Failed to send welcome email", { error: String(error) });
   }
+
+  await captureServerEvent(user.id, "user signed up", { login_type: "email" });
 
   return user;
 }

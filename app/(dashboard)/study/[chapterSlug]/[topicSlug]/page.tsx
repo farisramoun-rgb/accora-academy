@@ -113,7 +113,7 @@ export default function TopicPage() {
   useEffect(() => {
     if (topic?.id && topicViewedRef.current !== topic.id) {
       topicViewedRef.current = topic.id;
-      trackEvent("topic_viewed", { topic_id: topic.id, topic_title: topic.title });
+      trackEvent("topic viewed", { topic_id: topic.id, topic_title: topic.title });
     }
   }, [topic?.id, topic?.title]);
 

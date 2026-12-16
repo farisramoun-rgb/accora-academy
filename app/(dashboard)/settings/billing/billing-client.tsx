@@ -12,6 +12,7 @@ import { Check, CreditCard, Tag, HelpCircle } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { EntitlementPicker } from "@/components/study/entitlement-picker";
 import { cancelSubscription } from "@/actions/account";
+import { trackEvent } from "@/lib/analytics";
 
 export interface BillingPlan {
   id: string;
@@ -135,6 +136,7 @@ export function BillingClient({ initialPlans }: { initialPlans: BillingPlan[] })
       }
 
       if (data.url) {
+        trackEvent("checkout started", { plan, interval: billingInterval });
         // Hosted Polar checkout — leave the app to pay; Polar redirects back to billing
         // and the webhook provisions the plan.
         window.location.href = data.url;

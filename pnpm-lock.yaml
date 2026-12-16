@@ -77,6 +77,9 @@ importers:
       posthog-js:
         specifier: ^1.464.0
         version: 1.464.0(@types/react@19.2.17)(preact-render-to-string@6.5.11(preact@10.24.3))(react@19.2.4)
+      posthog-node:
+        specifier: ^6.10.0
+        version: 6.10.0
       qrcode:
         specifier: ^1.5.4
         version: 1.5.4
@@ -4920,6 +4923,21 @@ packages:
       '@types/react':
         optional: true
       react:
+        optional: true
+
+  posthog-node@6.10.0:
+    resolution: {integrity: sha512-nv7uqNV40UGlNiS+9IJyY1WV0Ip4Nq0gF7Gme2axewZI5La6zZDzCbBkbDiH/wxETpsPEWkERrmsjLanPzD+jw==}
+    engines: {node: '>=22.22.0'}
+    peerDependencies:
+      '@opentelemetry/api': ^1.2.0
+      '@react-email/render': ^2.1.0
+      rxjs: ^7.0.0
+    peerDependenciesMeta:
+      '@opentelemetry/api':
+        optional: true
+      '@react-email/render':
+        optional: true
+      rxjs:
         optional: true
 
   powershell-utils@0.1.0:
@@ -11205,6 +11223,10 @@ snapshots:
       react: 19.2.4
     transitivePeerDependencies:
       - preact-render-to-string
+
+  posthog-node@6.10.0:
+    dependencies:
+      '@posthog/core': 1.73.6
 
   powershell-utils@0.1.0: {}
 

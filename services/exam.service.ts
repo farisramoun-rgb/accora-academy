@@ -1,5 +1,6 @@
 import { prisma } from "@/lib/prisma";
 import { logger } from "@/lib/logger";
+import { captureServerEvent } from "@/lib/posthog-server";
 import { sampleQuestions } from "@/services/question-bank.service";
 import { checkAndAwardAchievements } from "@/services/progress.service";
 import type { Exam, ExamResult } from "@/types/exam";
@@ -186,6 +187,18 @@ export async function submitExam(
   }
 
   await checkAndAwardAchievements(userId);
+
+  await captureServerEvent(userId, "exam submitted", {
+    exam_id: examId,
+    exam_title: exam.title,
+    exam_type: exam.examType,
+    template_id: exam.templateId ?? null,
+    certification_id: exam.certificationId ?? null,
+    score: Math.round(score),
+    passed,
+    passing_score: exam.passingScore,
+    total_questions: scoredTotal,
+  });
 
   return {
     attemptId: attempt.id,
