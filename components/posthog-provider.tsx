@@ -17,7 +17,6 @@ if (typeof window !== "undefined") {
   if (key && !posthog.__loaded) {
     posthog.init(key, {
       api_host: process.env.NEXT_PUBLIC_POSTHOG_HOST || "https://us.i.posthog.com",
-      defaults: "2026-08-30",
       capture_pageview: false, // manual capture in PageviewCapture (sanitized URLs)
       person_profiles: "identified_only",
     });

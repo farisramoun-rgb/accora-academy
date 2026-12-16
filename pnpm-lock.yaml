@@ -75,8 +75,8 @@ importers:
         specifier: ^12.0.1
         version: 12.0.1
       posthog-js:
-        specifier: ^1.464.0
-        version: 1.464.0(@types/react@19.2.17)(preact-render-to-string@6.5.11(preact@10.24.3))(react@19.2.4)
+        specifier: ^1.461.0
+        version: 1.461.0(@types/react@19.2.17)(preact-render-to-string@6.5.11(preact@10.24.3))(react@19.2.4)
       qrcode:
         specifier: ^1.5.4
         version: 1.5.4
@@ -4911,8 +4911,8 @@ packages:
     resolution: {integrity: sha512-nAUSGfSDGOaOAEGwqsRY27GPOea7CNipJPOA7lPbdEpx5Kg3qzdP0AaWC5MlhTWV9s4hFX39nomVZ+C4tnGOJQ==}
     engines: {node: '>=12'}
 
-  posthog-js@1.464.0:
-    resolution: {integrity: sha512-XVis2t3qV/X4vB35zyhtYskYDUaOQ1+M/YimXnZZEXg4NcTaF2V8hU2Z7fXHduLP1UvFPidwTlhPMcTRVd70EA==}
+  posthog-js@1.461.0:
+    resolution: {integrity: sha512-zX9gHPD7vIwKU9qoOtsn0Q+Eu6gQ1NmT2W8yyOoDBvRsERJrYmj19JDe6GSWS1mZdUQynFUtHqtLK6o1PArcgw==}
     peerDependencies:
       '@types/react': '>=16.8.0'
       react: '>=16.8.0'
@@ -5000,6 +5000,9 @@ packages:
   qs@6.15.3:
     resolution: {integrity: sha512-O9gl3zCl5h5blw1KGUzQKhA5oUXSl8rwUIM5o0S3nCXMliSvy5Dzx7/DJcI+SwgICv+IneSZwhBh1oSyEHA71A==}
     engines: {node: '>=0.6'}
+
+  query-selector-shadow-dom@1.0.1:
+    resolution: {integrity: sha512-lT5yCqEBgfoMYpf3F2xQRK7zEr1rhIIZuceDK6+xRkJQ4NMbHTwXqk4NkwDwQMNqXgG9r9fyHnzwNVs6zV5KRw==}
 
   queue-microtask@1.2.3:
     resolution: {integrity: sha512-NuaNSa6flKT5JaSYQzJok04JzTL1CA6aGhv5rfLW3PgqA+M2ChpZQnAC8h8i4ZFkBS8X5RqkDBHA7r4hej3K9A==}
@@ -11189,7 +11192,7 @@ snapshots:
 
   postgres-array@3.0.4: {}
 
-  posthog-js@1.464.0(@types/react@19.2.17)(preact-render-to-string@6.5.11(preact@10.24.3))(react@19.2.4):
+  posthog-js@1.461.0(@types/react@19.2.17)(preact-render-to-string@6.5.11(preact@10.24.3))(react@19.2.4):
     dependencies:
       '@posthog/browser-common': 0.16.8(preact-render-to-string@6.5.11(preact@10.24.3))
       '@posthog/core': 1.73.6
@@ -11198,6 +11201,7 @@ snapshots:
       dompurify: 3.5.1
       fflate: 0.4.9
       preact: 10.29.8(preact-render-to-string@6.5.11(preact@10.24.3))
+      query-selector-shadow-dom: 1.0.1
       web-vitals: 6.2.3
       web-vitals-soft-navs: web-vitals@6.2.1
     optionalDependencies:
@@ -11274,6 +11278,8 @@ snapshots:
     dependencies:
       es-define-property: 1.0.1
       side-channel: 1.1.1
+
+  query-selector-shadow-dom@1.0.1: {}
 
   queue-microtask@1.2.3: {}
 
