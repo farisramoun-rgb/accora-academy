@@ -30,7 +30,7 @@ const BOOK = option("book")?.toUpperCase();
 const LIMIT = Number(option("limit") ?? Infinity);
 const TOPIC_TITLE = option("topic-title")?.toLowerCase();
 const FORCE = args.includes("--force");
-const CHUNK_MAX = 6000;
+const CHUNK_MAX = Number(option("chunk-max") ?? 6000);
 
 const defaultOut = path.join(
   process.env.TEMP ?? ".",
