@@ -14,7 +14,9 @@ const SENSITIVE_PARAMS = ["token", "code", "access_token", "refresh_token", "api
 // $pageview capture and the first pageview is lost.
 if (typeof window !== "undefined") {
   const key = process.env.NEXT_PUBLIC_POSTHOG_KEY;
-  if (key && !posthog.__loaded) {
+  // Per PostHog JS docs: don't send test data while developing.
+  const isLocalHost = ["localhost", "127.0.0.1", "[::1]"].includes(window.location.hostname);
+  if (key && !isLocalHost && !posthog.__loaded) {
     posthog.init(key, {
       api_host: process.env.NEXT_PUBLIC_POSTHOG_HOST || "https://us.i.posthog.com",
       defaults: "2026-08-30",
