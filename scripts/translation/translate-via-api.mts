@@ -27,8 +27,9 @@ if (!WORKSPACE) {
   process.exit(1);
 }
 const BASE = option("base") ?? "http://127.0.0.1:4097";
-const MODEL = option("model") ?? "subq-savant-1.4-free";
-const VARIANT = option("variant") ?? "max"; // max reaches the finish with less reasoning latency than the default
+const MODEL = option("model") ?? "muse-ember-1.1-free";
+// The "max" variant only applies to the Savant model; Muse Ember takes no variant.
+const VARIANT = option("variant") ?? (MODEL.includes("savant") ? "max" : undefined);
 const WORKERS = Math.max(1, Number(option("workers") ?? 8));
 const LIMIT = Number(option("limit") ?? Infinity);
 
@@ -61,7 +62,7 @@ async function sendMessage(sessionId: string, text: string): Promise<string> {
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({
       model: { providerID: "opencode", modelID: MODEL },
-      variant: VARIANT,
+      ...(VARIANT ? { variant: VARIANT } : {}),
       parts: [{ type: "text", text }],
     }),
     signal: AbortSignal.timeout(600_000),
@@ -105,9 +106,9 @@ async function translateChunk(
 
   let lastIssue = "";
   for (let attempt = 1; attempt <= 2; attempt++) {
-    // Reuse a worker's session for several chunks (session creation is slow).
-    // Refresh periodically to avoid unbounded context accumulation.
-    if (!sessions.id || sessions.used >= 8) {
+    // Fresh session per chunk: reused sessions accumulate context and start failing
+    // with fetch errors after a few large chunks (observed at reuse limit 8).
+    if (!sessions.id || sessions.used >= 1) {
       sessions.id = await createSession();
       sessions.used = 0;
     }
