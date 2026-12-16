@@ -28,6 +28,7 @@ import { TopicAiPanel } from "@/components/ai/topic-ai-panel";
 import { ThemeToggle } from "@/components/shared/theme-toggle";
 import { ResourceList } from "@/components/study/resource-list";
 import { ListenButton } from "@/components/study/listen-button";
+import { trackEvent } from "@/lib/analytics";
 import { frameworkHasContent, type TopicRichContent, type AttachmentRecord } from "@/types/topic-content";
 import { getUserAccount } from "@/actions/account";
 import { usePreferences } from "@/hooks/use-preferences";
@@ -106,6 +107,15 @@ export default function TopicPage() {
   // page session — after that, manual toggles (via the button below) win on subsequent
   // topic navigations instead of snapping back to the saved default every time.
   const appliedPreferredLangRef = useRef(false);
+
+  // User-behavior analytics: one topic_viewed event per topic opened.
+  const topicViewedRef = useRef<string | null>(null);
+  useEffect(() => {
+    if (topic?.id && topicViewedRef.current !== topic.id) {
+      topicViewedRef.current = topic.id;
+      trackEvent("topic_viewed", { topic_id: topic.id, topic_title: topic.title });
+    }
+  }, [topic?.id, topic?.title]);
 
   const fetchTopic = useCallback(async () => {
     setLoading(true);

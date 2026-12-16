@@ -46,6 +46,10 @@ jobs:
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
           # Baked into prerendered pages (sitemap, metadata, RSS) at build time.
           NEXTAUTH_URL: https://accoraacademy.com
+          # PostHog project token (public phc_… key, safe to bake in) — analytics
+          # stays disabled until this secret is set in the repo settings.
+          NEXT_PUBLIC_POSTHOG_KEY: ${{ secrets.NEXT_PUBLIC_POSTHOG_KEY }}
+          NEXT_PUBLIC_POSTHOG_HOST: ${{ vars.NEXT_PUBLIC_POSTHOG_HOST }}
           # Paddle's public client token is read at request time from Worker variables
           # (see /api/paddle/config), so it is deliberately not passed at build time.
 
