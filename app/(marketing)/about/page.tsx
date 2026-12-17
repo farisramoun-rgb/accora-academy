@@ -23,7 +23,7 @@ import { FinalCta } from "@/components/landing/final-cta";
 
 export const metadata: Metadata = {
   title: "About | Accora Academy",
-  description: "AI-powered, exam-focused prep for CPA, CMA, and ACCA.",
+  description: "AI-powered, exam-focused prep for CPA and CMA.",
 };
 
 const DIFFERENTIATORS: { icon: LucideIcon; title: string; description: string }[] = [

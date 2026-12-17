@@ -56,7 +56,7 @@ export default async function AuthHero() {
           </h1>
 
           <p className="mt-6 text-lg text-white/85">
-            Your AI-powered partner for CPA, CMA, and ACCA.
+            Your AI-powered partner for CPA and CMA.
           </p>
         </div>
 

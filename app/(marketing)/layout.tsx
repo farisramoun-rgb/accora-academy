@@ -35,7 +35,7 @@ const organizationJsonLd = {
   name: "Accora Academy",
   url: SITE_URL,
   logo: `${SITE_URL}/logo.png`,
-  description: "AI-powered accounting certification preparation for CPA, CMA, ACCA and more.",
+  description: "AI-powered accounting certification preparation for CPA and CMA.",
 };
 
 // Marketing site uses the same 6-theme system as the dashboard (via MarketingShell + the shared

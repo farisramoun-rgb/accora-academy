@@ -20,7 +20,7 @@ import { FinalCta } from "@/components/landing/final-cta";
 
 const TITLE = "Features | Accora Academy";
 const DESCRIPTION =
-  "A curriculum-grounded AI tutor, interactive concept simulators, timed mock exams, and honest progress tracking for CPA, CMA, and ACCA.";
+  "A curriculum-grounded AI tutor, interactive concept simulators, timed mock exams, and honest progress tracking for CPA and CMA.";
 
 export const metadata: Metadata = {
   title: TITLE,

@@ -5,7 +5,7 @@
 export const FAQ_ITEMS = [
   {
     question: "What certifications do you support?",
-    answer: "We support CPA, CMA, ACCA, CIA, EA, and many more accounting certifications. Our content is regularly updated to match the latest exam standards.",
+    answer: "We support CPA and CMA today, with more accounting certifications being added over time. Our content is regularly updated to match the latest exam standards.",
   },
   {
     question: "How does the AI tutor work?",

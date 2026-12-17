@@ -125,7 +125,7 @@ export const HERO_DEFAULTS: HeroContent = {
   headlineTop: "Master Accounting.",
   headlineHighlight: "Pass Your Exam.",
   subtitle:
-    "Your AI-powered partner for CPA, CMA, ACCA and more. Practice smarter, not harder, with personalized study plans and instant explanations.",
+    "Your AI-powered partner for CPA and CMA. Practice smarter, not harder, with personalized study plans and instant explanations.",
   primaryCta: { label: "Start for free", href: "/register" },
   secondaryCta: { label: "Watch demo", href: "/features" },
   // No fabricated popularity/outcome stats (ADR 0001). The real landing hero uses honest

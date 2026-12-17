@@ -64,7 +64,7 @@ export async function Footer() {
               <Logo size="sm" />
             </Link>
             <p className="text-balance text-sm leading-relaxed text-muted-foreground">
-              AI-powered prep for CPA, CMA, and ACCA.
+              AI-powered prep for CPA and CMA.
             </p>
             <Button size="sm" className="rounded-full" asChild>
               <Link href="/register">

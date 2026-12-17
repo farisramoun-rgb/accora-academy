@@ -28,7 +28,7 @@ const geistMono = Geist_Mono({
 const SITE_URL = process.env.NEXTAUTH_URL || "https://accoraacademy.com";
 const SITE_TITLE = "Accora Academy | Master Accounting Certifications";
 const SITE_DESCRIPTION =
-  "AI-powered platform for CPA, CMA, ACCA and more. Practice smarter with personalized study plans and instant explanations.";
+  "AI-powered platform for CPA and CMA. Practice smarter with personalized study plans and instant explanations.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

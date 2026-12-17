@@ -18,7 +18,6 @@ import {
 const AUDIENCES = [
   "CPA candidate",
   "CMA candidate",
-  "ACCA candidate",
   "Other certification",
   "Accounting firm / employer",
   "Press / media",

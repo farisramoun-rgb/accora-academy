@@ -2,7 +2,7 @@ import { Target, Bot, ClipboardCheck, TrendingUp, type LucideIcon } from "lucide
 import { RevealOnScroll } from "@/components/landing/reveal-on-scroll";
 
 const steps: { icon: LucideIcon; title: string; description: string }[] = [
-  { icon: Target, title: "Pick your certification", description: "Choose CPA, CMA, ACCA or another track and get a study plan built around it." },
+  { icon: Target, title: "Pick your certification", description: "Choose CPA or CMA and get a study plan built around it." },
   { icon: Bot, title: "Study with AI", description: "Work through topics with an AI tutor that explains concepts and answers your questions instantly." },
   { icon: ClipboardCheck, title: "Practice mock exams", description: "Sit realistic timed exams drawn from a real question bank, with full explanations." },
   { icon: TrendingUp, title: "Track your progress", description: "See where you're strong and where to focus next, so your study time actually counts." },

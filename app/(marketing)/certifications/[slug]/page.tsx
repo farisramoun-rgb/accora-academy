@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import {
   GraduationCap,
   Award,
@@ -124,6 +124,8 @@ export default async function CertificationDetailPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
+  // Hidden certifications must not be reachable by direct URL either.
+  if (isHiddenCertificationSlug(slug)) redirect("/certifications");
   const cert = await getCertification(slug);
   if (!cert) notFound();
   const otherCerts = await getOtherCertifications(cert.id);
