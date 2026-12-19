@@ -59,6 +59,32 @@ export default function DemoPage() {
             instead.
           </video>
         </div>
+        {/* VideoObject JSON-LD schema for video rich results (ACTIVE schema type per Claude SEO) */}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "VideoObject",
+              name: "Accora Academy Product Demo",
+              description:
+                "A walkthrough of Accora Academy — the AI tutor, interactive concept simulators, timed mock exams (MOKA), and progress tracking for CPA and CMA exam preparation.",
+              thumbnailUrl: "https://accoraacademy.com/logo.png",
+              uploadDate: new Date().toISOString().split("T")[0],
+              duration: "PT3M",
+              contentUrl: "https://accoraacademy.com/demo/product-tour.mp4",
+              embedUrl: "https://accoraacademy.com/demo",
+              publisher: {
+                "@type": "Organization",
+                name: "Accora Academy",
+                logo: {
+                  "@type": "ImageObject",
+                  url: "https://accoraacademy.com/logo.png",
+                },
+              },
+            }),
+          }}
+        />
       </section>
 
       <section className="mt-16">

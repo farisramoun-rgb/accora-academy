@@ -104,7 +104,12 @@ export default async function BlogPostPage({
     description: post.excerpt,
     datePublished: post.publishedAt?.toISOString(),
     dateModified: post.updatedAt.toISOString(),
-    author: { "@type": "Person", name: post.authorName },
+    author: {
+      "@type": "Person",
+      name: post.authorName,
+      url: `${SITE_URL}/about`,
+      sameAs: [],
+    },
     publisher: {
       "@type": "Organization",
       name: "Accora Academy",
@@ -118,6 +123,13 @@ export default async function BlogPostPage({
     image: coverImage,
     articleSection: categoryLabel,
     keywords: [post.category, categoryLabel, "accounting", "exam prep", "CPA", "CMA"],
+  };
+
+  const authorBio = {
+    name: post.authorName,
+    title: "Accounting Education Lead",
+    bio:
+      "Accora Academy's accounting education team creates curriculum-grounded study content for CPA and CMA exam candidates. All articles are reviewed against current exam standards before publication.",
   };
 
   return (
@@ -140,6 +152,7 @@ export default async function BlogPostPage({
         <AuthorAvatar name={post.authorName} />
         <div className="text-sm">
           <p className="font-medium">{post.authorName}</p>
+          <p className="text-xs text-muted-foreground">{authorBio.title}</p>
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted-foreground">
             <span className="flex items-center gap-1">
               <Calendar className="h-3 w-3" aria-hidden="true" />
@@ -152,6 +165,10 @@ export default async function BlogPostPage({
             {showUpdated && <span>Updated {formatDate(post.updatedAt)}</span>}
           </div>
         </div>
+      </div>
+
+      <div className="mt-8 p-4 rounded-xl border bg-muted/50">
+        <p className="text-sm text-muted-foreground">{authorBio.bio}</p>
       </div>
 
       {coverImage && (
