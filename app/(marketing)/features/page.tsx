@@ -15,7 +15,6 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { RevealOnScroll } from "@/components/landing/reveal-on-scroll";
-import { DemoVideo } from "@/components/landing/demo-video";
 import { FinalCta } from "@/components/landing/final-cta";
 
 const TITLE = "Features | Accora Academy";
@@ -141,7 +140,33 @@ export default function FeaturesPage() {
         </RevealOnScroll>
       </div>
 
-      <DemoVideo />
+      {/* Prominent demo video — right after the hero so it can't be missed */}
+      <section className="py-20 bg-muted/30">
+        <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+          <div className="text-center">
+            <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">Watch the product demo</h2>
+            <p className="mt-4 text-lg text-muted-foreground max-w-2xl mx-auto">
+              See Accora Academy in action — AI tutor, concept simulators, timed mock exams,
+              and progress tracking for CPA and CMA exam prep.
+            </p>
+          </div>
+          <div className="mt-12 rounded-3xl border bg-card p-4 shadow-sm">
+            <video
+              controls
+              preload="auto"
+              src="/demo/product-tour.mp4"
+              className="w-full rounded-2xl block"
+              poster="/logo.png"
+            >
+              Your browser doesn&apos;t support embedded video.{" "}
+              <a href="/demo/product-tour.mp4" className="text-primary underline underline-offset-4">
+                Download the demo video
+              </a>
+              instead.
+            </video>
+          </div>
+        </div>
+      </section>
 
       {/* Flagship deep dives */}
       <section className="py-16">
