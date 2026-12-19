@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { prisma } from "@/lib/prisma";
 import { visibleCertificationWhere } from "@/lib/certifications";
 import { CertificationsExplorer, type CertData } from "@/components/landing/certifications-explorer";
+import { Breadcrumb } from "@/components/shared/breadcrumb";
 
 const TITLE = "Certifications | Accora Academy";
 const DESCRIPTION = "Browse our comprehensive certification courses";
@@ -80,6 +81,13 @@ export default async function CertificationsPage() {
 
   return (
     <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-24">
+      <Breadcrumb
+        items={[
+          { label: "Home", href: "/" },
+          { label: "Certifications", href: "/certifications" },
+        ]}
+      />
+
       <div className="text-center">
         <h1 className="text-4xl font-bold tracking-tight">Certifications</h1>
         <p className="mt-4 text-lg text-muted-foreground">

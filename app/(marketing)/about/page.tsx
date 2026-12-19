@@ -23,7 +23,19 @@ import { FinalCta } from "@/components/landing/final-cta";
 
 export const metadata: Metadata = {
   title: "About | Accora Academy",
-  description: "AI-powered, exam-focused prep for CPA and CMA.",
+  description: "AI-powered, exam-focused prep for CPA and CMA. Learn about Accora Academy's mission to help accounting students pass their certification exams.",
+  openGraph: {
+    title: "About | Accora Academy",
+    description: "AI-powered, exam-focused prep for CPA and CMA. Learn about Accora Academy's mission to help accounting students pass their certification exams.",
+    type: "website",
+    images: ["/logo.png"],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "About | Accora Academy",
+    description: "AI-powered, exam-focused prep for CPA and CMA. Learn about Accora Academy's mission to help accounting students pass their certification exams.",
+    images: ["/logo.png"],
+  },
 };
 
 const DIFFERENTIATORS: { icon: LucideIcon; title: string; description: string }[] = [

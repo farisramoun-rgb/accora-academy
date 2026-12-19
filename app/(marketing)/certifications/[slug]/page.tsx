@@ -24,6 +24,7 @@ import { PLANS } from "@/lib/plan-config";
 import { certAccessLabel } from "@/lib/plan-labels";
 import { CertificationStartCta } from "@/components/landing/certification-start-cta";
 import { Check, Lock } from "lucide-react";
+import { Breadcrumb } from "@/components/shared/breadcrumb";
 
 const SITE_URL = process.env.NEXTAUTH_URL || "https://accoraacademy.com";
 
@@ -158,13 +159,13 @@ export default async function CertificationDetailPage({
     <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(courseJsonLd) }} />
 
-      <nav aria-label="Breadcrumb" className="mb-6 flex items-center gap-1.5 text-sm text-muted-foreground">
-        <Link href="/certifications" className="hover:text-foreground hover:underline">
-          Certifications
-        </Link>
-        <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
-        <span className="text-foreground">{cert.name}</span>
-      </nav>
+      <Breadcrumb
+        items={[
+          { label: "Home", href: "/" },
+          { label: "Certifications", href: "/certifications" },
+          { label: cert.name, href: `/certifications/${cert.slug}` },
+        ]}
+      />
 
       <div className="relative overflow-hidden rounded-3xl border bg-gradient-to-br from-primary/[0.07] via-background to-accent/[0.06] p-6 sm:p-10">
         <div

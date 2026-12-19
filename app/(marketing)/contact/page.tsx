@@ -6,7 +6,19 @@ import { RevealOnScroll } from "@/components/landing/reveal-on-scroll";
 
 export const metadata: Metadata = {
   title: "Contact | Accora Academy",
-  description: "Get in touch with the Accora Academy team.",
+  description: "Get in touch with the Accora Academy team about CPA and CMA exam prep, billing, or support.",
+  openGraph: {
+    title: "Contact | Accora Academy",
+    description: "Get in touch with the Accora Academy team about CPA and CMA exam prep, billing, or support.",
+    type: "website",
+    images: ["/logo.png"],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Contact | Accora Academy",
+    description: "Get in touch with the Accora Academy team about CPA and CMA exam prep, billing, or support.",
+    images: ["/logo.png"],
+  },
 };
 
 // Real, verified self-serve paths — not invented shortcuts. Settings > Billing is where both

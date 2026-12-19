@@ -7,6 +7,7 @@ import { Calendar, Clock, ArrowRight, ArrowLeft } from "lucide-react";
 import { getPublishedPostBySlug, getRelatedPosts, getPostNeighbors } from "@/services/blog.service";
 import { CategoryBadge, CategoryThumbnail } from "@/components/blog/category";
 import { AuthorAvatar } from "@/components/blog/author-avatar";
+import { Breadcrumb } from "@/components/shared/breadcrumb";
 import type { BlogCategory } from "@prisma/client";
 
 const UPDATED_THRESHOLD_MS = 7 * 24 * 60 * 60 * 1000;
@@ -32,6 +33,12 @@ export async function generateMetadata({
   const post = await getPublishedPostBySlug(slug);
   if (!post) return { title: "Post not found | Accora Academy" };
 
+  const SITE_URL = process.env.NEXTAUTH_URL || "https://accoraacademy.com";
+  const categoryLabel = post.category
+    .split("_")
+    .map((w) => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase())
+    .join(" ");
+
   return {
     title: `${post.title} | Accora Academy`,
     description: post.excerpt,
@@ -43,6 +50,22 @@ export async function generateMetadata({
       publishedTime: post.publishedAt?.toISOString(),
       modifiedTime: post.updatedAt.toISOString(),
       authors: [post.authorName],
+      url: `${SITE_URL}/blog/${post.slug}`,
+      siteName: "Accora Academy",
+      images: [
+        {
+          url: "/logo.png",
+          width: 512,
+          height: 512,
+          alt: post.title,
+        },
+      ],
+    } as Metadata["openGraph"],
+    twitter: {
+      card: "summary_large_image",
+      title: post.title,
+      description: post.excerpt,
+      images: ["/logo.png"],
     },
   };
 }
@@ -55,6 +78,12 @@ export default async function BlogPostPage({
   const { slug } = await params;
   const post = await getPublishedPostBySlug(slug);
   if (!post) notFound();
+
+  const SITE_URL = process.env.NEXTAUTH_URL || "https://accoraacademy.com";
+  const categoryLabel = post.category
+    .split("_")
+    .map((w) => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase())
+    .join(" ");
 
   const [related, { prev, next }] = await Promise.all([
     getRelatedPosts(post.category, post.id),
@@ -73,18 +102,33 @@ export default async function BlogPostPage({
     description: post.excerpt,
     datePublished: post.publishedAt?.toISOString(),
     dateModified: post.updatedAt.toISOString(),
-    author: { "@type": "Organization", name: post.authorName },
+    author: { "@type": "Person", name: post.authorName },
+    publisher: {
+      "@type": "Organization",
+      name: "Accora Academy",
+      url: SITE_URL,
+      logo: { "@type": "ImageObject", url: `${SITE_URL}/logo.png` },
+    },
+    mainEntityOfPage: {
+      "@type": "WebPage",
+      "@id": `${SITE_URL}/blog/${post.slug}`,
+    },
+    articleSection: categoryLabel,
+    keywords: [post.category, categoryLabel, "accounting", "exam prep", "CPA", "CMA"],
   };
 
   return (
     <div className="mx-auto max-w-3xl px-4 py-24 sm:px-6 lg:px-8">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
-      <nav aria-label="Breadcrumb" className="text-sm text-muted-foreground">
-        <Link href="/blog" className="hover:text-foreground hover:underline">
-          Blog
-        </Link>
-      </nav>
+      <Breadcrumb
+        items={[
+          { label: "Home", href: "/" },
+          { label: "Blog", href: "/blog" },
+          { label: categoryLabel, href: `/blog?category=${post.category}` },
+          { label: post.title, href: `/blog/${post.slug}` },
+        ]}
+      />
 
       <CategoryBadge category={post.category} className="mt-4" />
       <h1 className="mt-4 text-3xl font-bold tracking-tight sm:text-4xl">{post.title}</h1>

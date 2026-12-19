@@ -8,6 +8,7 @@ import { CategoryThumbnail, CategoryBadge, BLOG_CATEGORIES, CATEGORY_META } from
 import { AuthorAvatar } from "@/components/blog/author-avatar";
 import { NewsletterForm } from "@/components/blog/newsletter-form";
 import { RevealOnScroll } from "@/components/landing/reveal-on-scroll";
+import { Breadcrumb } from "@/components/shared/breadcrumb";
 import type { BlogCategory } from "@prisma/client";
 
 export const metadata: Metadata = {
@@ -42,6 +43,13 @@ export default async function BlogPage({
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-24 sm:px-6 lg:px-8">
+      <Breadcrumb
+        items={[
+          { label: "Home", href: "/" },
+          { label: "Blog", href: "/blog" },
+        ]}
+      />
+
       <div className="text-center">
         <h1 className="text-4xl font-bold tracking-tight">The Accora blog</h1>
         <p className="mt-4 text-lg text-muted-foreground">

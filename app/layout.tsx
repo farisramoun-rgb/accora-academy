@@ -26,27 +26,62 @@ const geistMono = Geist_Mono({
 });
 
 const SITE_URL = process.env.NEXTAUTH_URL || "https://accoraacademy.com";
-const SITE_TITLE = "Accora Academy | Master Accounting Certifications";
+const SITE_TITLE = "Accora Academy | CPA & CMA Exam Prep";
 const SITE_DESCRIPTION =
-  "AI-powered platform for CPA and CMA. Practice smarter with personalized study plans and instant explanations.";
+  "AI-powered platform for CPA and CMA exam preparation. Personalized study plans, AI tutor, simulators, and mock exams to help you pass your accounting certification.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: SITE_TITLE,
   description: SITE_DESCRIPTION,
+  keywords: [
+    "CPA exam prep",
+    "CMA exam prep",
+    "accounting certification",
+    "CPA study guide",
+    "CMA study guide",
+    "Certified Public Accountant",
+    "Certified Management Accountant",
+    "accounting exam simulator",
+    "CPA mock exam",
+    "CMA mock exam",
+  ],
+  authors: [{ name: "Accora Team", url: `${SITE_URL}/about` }],
+  publisher: "Accora Academy",
+  category: "Education",
+  formatDetection: {
+    telephone: false,
+    address: false,
+    email: false,
+  },
+  robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-video-preview": -1, "max-image-preview": "large", "max-snippet": -1 } },
   openGraph: {
     title: SITE_TITLE,
     description: SITE_DESCRIPTION,
     url: SITE_URL,
     siteName: "Accora Academy",
-    images: ["/logo.png"],
+    images: [
+      {
+        url: "/logo.png",
+        width: 512,
+        height: 512,
+        alt: "Accora Academy logo",
+      },
+    ],
     type: "website",
+    locale: "en_US",
   },
   twitter: {
     card: "summary_large_image",
     title: SITE_TITLE,
     description: SITE_DESCRIPTION,
     images: ["/logo.png"],
+    creator: "@accoraacademy",
+  },
+  other: {
+    "application-name": "Accora Academy",
+    "apple-mobile-web-app-title": "Accora Academy",
+    "theme-color": "#ffffff",
   },
 };
 
