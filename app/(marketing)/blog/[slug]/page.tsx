@@ -34,6 +34,7 @@ export async function generateMetadata({
   if (!post) return { title: "Post not found | Accora Academy" };
 
   const SITE_URL = process.env.NEXTAUTH_URL || "https://accoraacademy.com";
+  const coverImage = `${SITE_URL}/images/blog/${slug}.svg`;
   const categoryLabel = post.category
     .split("_")
     .map((w) => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase())
@@ -50,13 +51,13 @@ export async function generateMetadata({
       publishedTime: post.publishedAt?.toISOString(),
       modifiedTime: post.updatedAt.toISOString(),
       authors: [post.authorName],
-      url: `${SITE_URL}/blog/${post.slug}`,
+      url: `${SITE_URL}/blog/${slug}`,
       siteName: "Accora Academy",
       images: [
         {
-          url: "/logo.png",
-          width: 512,
-          height: 512,
+          url: coverImage,
+          width: 1200,
+          height: 630,
           alt: post.title,
         },
       ],
@@ -65,7 +66,7 @@ export async function generateMetadata({
       card: "summary_large_image",
       title: post.title,
       description: post.excerpt,
-      images: ["/logo.png"],
+      images: [coverImage],
     },
   };
 }
@@ -80,6 +81,7 @@ export default async function BlogPostPage({
   if (!post) notFound();
 
   const SITE_URL = process.env.NEXTAUTH_URL || "https://accoraacademy.com";
+  const coverImage = `${SITE_URL}/images/blog/${post.slug}.svg`;
   const categoryLabel = post.category
     .split("_")
     .map((w) => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase())
@@ -111,8 +113,9 @@ export default async function BlogPostPage({
     },
     mainEntityOfPage: {
       "@type": "WebPage",
-      "@id": `${SITE_URL}/blog/${post.slug}`,
+      "@id": `${SITE_URL}/blog/${slug}`,
     },
+    image: coverImage,
     articleSection: categoryLabel,
     keywords: [post.category, categoryLabel, "accounting", "exam prep", "CPA", "CMA"],
   };
@@ -150,6 +153,22 @@ export default async function BlogPostPage({
           </div>
         </div>
       </div>
+
+      {coverImage && (
+        <figure className="mt-10 rounded-2xl border bg-muted/10 p-4 shadow-sm overflow-hidden">
+          <img
+            src={coverImage}
+            alt={post.title}
+            className="w-full h-auto rounded-xl block max-w-[1200px] mx-auto"
+            width={1200}
+            height={630}
+            loading="eager"
+          />
+          <figcaption className="mt-2 text-[11px] text-muted-foreground text-center">
+            Accora Academy — {categoryLabel}
+          </figcaption>
+        </figure>
+      )}
 
       <div className="prose prose-neutral dark:prose-invert mt-10 max-w-none">
         <ReactMarkdown remarkPlugins={[remarkGfm]}>{post.content}</ReactMarkdown>
