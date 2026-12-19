@@ -1,6 +1,7 @@
 export const MARKETING_NAV_ITEMS = [
   { title: "Features", href: "/features" },
   { title: "Pricing", href: "/pricing" },
+  { title: "Demo", href: "/demo" },
   { title: "Certifications", href: "/certifications" },
   { title: "About", href: "/about" },
   { title: "Blog", href: "/blog" },
@@ -25,6 +26,7 @@ export const PUBLIC_ROUTES = [
   "/",
   "/features",
   "/pricing",
+  "/demo",
   "/certifications",
   "/about",
   "/contact",
